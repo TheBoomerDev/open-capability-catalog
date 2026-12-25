@@ -1,0 +1,43 @@
+{
+  "profile": "octp/0.1-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "independencia-de-fuentes",
+  "version": "0.1.0",
+  "name": "Independencia de fuentes",
+  "license": "CC-BY-4.0",
+  "family": {
+    "purpose": "Decidir si varias fuentes corroboran una afirmación o repiten un mismo origen.",
+    "inputs": ["Una afirmación concreta", "Las fuentes que la respaldan, con acceso a sus referencias"],
+    "outputs": ["Agrupación de las fuentes por origen", "Dictamen motivado: corroborada, origen único o indeterminada"],
+    "exclusions": ["Juzgar si la afirmación es verdadera", "Fijar cuántas fuentes exige una decisión concreta", "Resolver quién tiene atribuciones para decidir"]
+  },
+  "semantics": ["context/conceptos.md"],
+  "procedure": ["skills/evaluar-independencia/SKILL.md"],
+  "judgment": ["criteria/criterios.md"],
+  "requirements": [
+    {"id": "acceso-a-referencias", "description": "Poder consultar las fuentes y seguir sus referencias."},
+    {"id": "norma-de-suficiencia", "description": "Regla local sobre qué respaldo basta para actuar y quién decide."}
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": ["No se puede rastrear el origen de una fuente que cambiaría el dictamen", "Falta la norma local de suficiencia y se pide una decisión"],
+    "prohibitions": ["Suponer independencia cuando el origen se desconoce"]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Ejemplo ilustrativo. No se ha medido adquisición, conservación ni transferencia en ningún receptor.",
+    "resources": []
+  },
+  "needs": [
+    {"concept": "origen", "resolved_by": "context/conceptos.md"},
+    {"concept": "independencia", "resolved_by": "context/conceptos.md"},
+    {"concept": "fuente primaria", "resolved_by": "context/conceptos.md"},
+    {"concept": "origen desconocido", "resolved_by": "criteria/criterios.md"},
+    {"concept": "seguimiento de referencias", "resolved_by": "requirement:acceso-a-referencias"},
+    {"concept": "respaldo suficiente", "resolved_by": "requirement:norma-de-suficiencia"}
+  ],
+  "entrypoints": {
+    "operational": "skills/evaluar-independencia/SKILL.md",
+    "cognitive": "context/conceptos.md"
+  }
+}
