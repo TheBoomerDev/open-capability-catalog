@@ -4,9 +4,23 @@ Catálogo abierto de **Capabilities**: representaciones versionadas de una prác
 
 Es la aplicación práctica de la tesis [*Exogenous Training*](docs/tesis/Exogenous_Training_ES.md) (Mónica González Paz, 2026) y de su perfil de intercambio, OCTP.
 
-> **Estado: borrador de investigación.** El esquema `octp/0.1-draft` es una primera concreción y puede cambiar. Figurar en el catálogo no acredita que una Capability funcione: consulta su evidencia y pruébala en tu entorno.
+> **Estado: borrador de investigación.** El esquema `octp/0.2-draft` es una concreción provisional y puede cambiar. Figurar en el catálogo no acredita que una Capability funcione: consulta su evidencia y pruébala en tu entorno.
 
 **[Ver el catálogo](CATALOGO.md)** · [`index.json`](index.json) para consultarlo por programa
+
+## Savia en cualquier harness
+
+El catálogo incluye **933 Capabilities convertidas desde [Savia](https://github.com/gonzalezpazmonica/savia)**: 558 comandos, 157 skills, 83 agentes, 133 guardarraíles y 2 de contexto. Claude Code, Codex, Copilot, Antigravity, Freehand y otros las buscan y cargan una a una, sin llenar el contexto.
+
+```bash
+git clone https://github.com/gonzalezpazmonica/capability-catalog ~/capability-catalog
+cd /ruta/a/tu/proyecto
+python3 ~/capability-catalog/tools/capacidades.py conectar codex   # claude, copilot, antigravity, freehand…
+```
+
+Después basta con pedir lo que necesites o escribir un comando de Savia, como `/sprint-status`. La guía explica la conexión, los guardarraíles y las diferencias con Savia: **[Conectar un harness](docs/conectar.md)**.
+
+Ninguna tiene todavía evidencia de adquisición: la conversión conserva las instrucciones y los scripts, y falta medir su efecto en cada destino.
 
 ## La tesis
 
@@ -39,7 +53,7 @@ Plantea que una parte del criterio adquirido durante el trabajo puede conservars
 
 El modelo formal está en el apartado III de la tesis; su concreción en este repositorio, en [docs/formato.md](docs/formato.md).
 
-## Uso
+## Mantener el catálogo
 
 ```bash
 pip install -r requirements.txt
@@ -49,10 +63,10 @@ python tools/catalogo.py verificar dist/independencia-de-fuentes-0.1.0.zip
 python tools/catalogo.py indexar
 ```
 
-Las herramientas leen las Capabilities como datos y nunca ejecutan su contenido. La autorización para actuar se decide siempre en el destino.
+Estas herramientas leen las Capabilities como datos y nunca ejecutan su contenido. En el cliente, la única excepción es `guardia`, que evalúa una acción con los guardarraíles de Savia. La autorización para actuar se decide siempre en el destino.
 
 Para proponer una, lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-[CC BY 4.0](LICENSE), también para la tesis, salvo que una Capability declare otra en su carpeta.
+[CC BY 4.0](LICENSE), también para la tesis, salvo que una Capability declare otra. Las de Savia y su base compartida son MIT; los componentes de terceros que incluye conservan sus propias licencias.

@@ -1,0 +1,242 @@
+# ── Claude Code internals ─────────────────────────────────────────────────────
+.claude/worktrees/
+.claude/scheduled_tasks.lock
+.claude/sessions/
+.pr-plan-ok
+.pr-summary.md
+
+# ── Credenciales y secretos — NUNCA commitear ────────────────────────────────
+.claude/.env
+.claude/settings.local.json
+.claude/profiles/active-user.md
+.env
+.env.*
+*.pat
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+**/*-secret*
+**/*-credentials*
+**/*-secrets*
+# Excepciones exactas: código y docs del escáner de secretos, no secretos.
+# Enumeradas una a una para no abrir el patrón (un *-secret* nuevo sigue ignorado).
+!.claude/skills/git-secret-scanner/
+!docs/propuestas/SE-239-git-history-secret-scanning.md
+!docs/specs/SE-353-sentinel-secrets.spec.md
+!scripts/git-history-secret-remediate.sh
+!scripts/git-history-secret-scan.sh
+!tests/test-git-secret-scanner.bats
+
+# ── Proyectos: todo ignorado por defecto, solo se publican los de ejemplo ─────
+# Cualquier proyecto nuevo queda automáticamente excluido sin necesidad de
+# nombrarlo aquí. Solo se declaran explícitamente los proyectos de ejemplo.
+projects/*
+!projects/README.md
+!projects/PROJECT_TEMPLATE.md
+!projects/proyecto-alpha/
+!projects/sala-reservas/
+!projects/savia-monitor/
+!projects/savia-web/
+!projects/savia-mobile-android/
+!projects/savia-vaults/
+!projects/savia-sonora/
+!projects/soul-continuity/
+!projects/pulse/
+!projects/proyecto-beta/
+!projects/sala-reservas/
+!projects/savia-mobile-android/
+!projects/savia-web/
+!projects/savia-monitor/
+
+# ── Datos generados y sensibles (incluso dentro de proyectos de ejemplo) ──────
+projects/*/sprints/
+projects/*/test-data/
+projects/*/source/
+
+# ── Datos de equipo con información personal (RGPD) ──────────────────────────
+projects/*/evaluaciones/
+projects/*/privacy/
+projects/*/onboarding/
+
+# ── Tarifas de coste (información salarial, billing-model.md) ────────────────
+# Rate table global y overrides por proyecto, también en proyectos de ejemplo.
+.flow-data/rates.json
+**/.rates.local.json
+
+# ── Outputs generados ────────────────────────────────────────────────────────
+output/
+/tmp/
+
+# ── Node ─────────────────────────────────────────────────────────────────────
+**/node_modules/
+**/package-lock.json
+# SE-425: lockfiles versionados donde la instalación debe ser reproducible
+!scripts/package-lock.json
+!projects/savia-vaults/package-lock.json
+**/dist/
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# ── Binarios ──────────────────────────────────────────────────────────────────
+*.apk
+*.aab
+*.ipa
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Configuración privada de reglas ──────────────────────────────────────────
+.claude/rules/pm-config.local.md
+
+# ── Perfiles de usuario (datos personales — RGPD) ──────────────────────────
+# Solo se commitea la plantilla. Perfiles reales son privados.
+.claude/profiles/users/*
+!.claude/profiles/users/template/
+
+# ── Claude Code — preferencias personales (no compartir) ─────────────────────
+CLAUDE.local.md
+
+# ── Agent memory — tres niveles ──────────────────────────────────────────────
+# public-agent-memory/    ← SI en git (best practices genericas, sin PII)
+# private-agent-memory/   ← NO en git (contexto personal, equipo, proyectos)
+# projects/*/agent-memory/ ← NO en git (datos especificos de cada proyecto)
+.claude/agent-memory/
+.claude/agent-memory-local/
+private-agent-memory/
+
+# ── Decision log — privado del PM ─────────────────────────────────────────────
+decision-log.md
+
+# ── Perfiles de miembros del equipo (datos personales — RGPD) ──────────────
+# Contienen nombre, email, localidad, vacaciones. Solo se commitea la plantilla.
+# Estructura de equipos (dept.md, team.md, deps.md) SÍ se commitea.
+teams/*
+!teams/members/template.md
+
+# ── Confidence Log — Datos privados del sistema de calibración ─────────────────
+/data/*
+!/data/agent-actuals.example.jsonl
+# SE-258: Ledger identity asset — never track in public repo
+/data/relacion/
+backups/
+
+# Capturas de pantalla de los test
+scripts/tests/screenshots
+
+# Configuraciones locales
+.claude/settings.local.*
+scripts/confidentiality-blocklist.local.txt
+.claude/rules/twin-anon-projects.local.txt
+
+# Informes de auditoria
+audit-report-*
+
+# Backups
+*.backup
+
+#Context cache
+.claude/context-cache/
+
+#Local Settings
+.claude/settings.local.json
+
+# ── Dev-session locks (estado temporal de sesiones) ─────────────────────────
+.claude/sessions/
+
+# ── Personal Vault (N3 — datos personales del usuario, repo independiente) ──
+personal-vault/
+.savia/
+
+# ── SPEC-110 — Memoria externa canónica parent-relative ─────────────────────
+# El store vive en ../.savia-memory/ (parent del repo, fuera de git por diseño).
+# Estos son los punteros locales del bridge interno:
+.claude/external-memory
+.claude/external-memory-target
+/.savia-memory/
+
+# ── Savia Shield — config local (mask-map con datos reales N4, NUNCA commit) ──
+config.local/
+
+# ── ZeroClaw local data (firmware cache, local config, generated audio) ──────
+zeroclaw/.cache/
+
+# ── Infraestructura local del PM (no parte del producto) ────────────────────
+git/
+data/skill-invocations*.jsonl*
+.claude/skill-manifests.json
+projects/*/backlog/_config.yaml
+
+# Local browser automation artifacts
+.playwright-mcp/
+playwright-mcp/
+console-*.log
+
+# Obsidian workspace vault
+vault/.obsidian/
+.obsidian/workspace.json
+
+# KG snapshot dir (opt-in versioning via .gitattributes)
+.savia-kg/*.db
+.cursor/
+.windsurf/
+vaults/
+labs/
+labs
+
+# Savia Vaults runtime state (MCP quota store, regenerable)
+savia-vaults.quotas.json
+# Registro local de cúpulas: rutas del HOME y cúpulas privadas (copiar el .example.json)
+savia-vaults.domes.json
+tests/bats/.deps.json
+
+# ── Índices AST (regenerables, N4: nunca en git) ─────────────────────────────
+.codegraph/
+.codebase-memory/
+scripts/opencode-plugin/savia-gates/manifest.json
+
+# SE-357: artefactos de test de control bands (recreados por bats)
+intent/intent-control-band-*
+
+# Claude Code Bash-sandbox placeholders (0-byte, read-only) + local MCP config
+/.bash_profile
+/.bashrc
+/.gitconfig
+/.idea
+/.profile
+/.ripgreprc
+/.zprofile
+/.zshrc
+/.mcp.json
+test_se211.db
+test_warn2.db
+
+# Savia School: datos de menores (SCHOOL_BASE por defecto = cwd); nunca versionar
+school-savia/
+
+# ── SE-501: derivados (D) — se generan con `bash scripts/derived.sh ensure`, nunca se versionan ──
+# Lista cerrada: scripts/derived-paths.txt (fuente única). Las declaraciones de .scm/ editadas a mano
+# (sam-declarations.json, sam-runtime-declarations.json, sam-verification-declarations.json,
+# sam.schema.json, runtime-surface/) sí se versionan.
+/.confidentiality-signature
+/.scm/sam.json
+/.scm/registry.json
+/.scm/resources.json
+/.scm/INDEX.scm
+/.scm/views/
+/.scm/reports/
+/.scm/categories/
+/.scm/.derived-stamp
+/docs/rules/INDEX.md
+/docs/rules/domain/rule-manifest.json
+/docs/rules/.derived-stamp
+
+# Temporal de scripts/web-guidance-import.sh junto al destino; un SIGKILL antes del trap lo deja ahí.
+/references/.wg.*/
+config/merge-sprint-approval-policy.json

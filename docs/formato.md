@@ -8,6 +8,26 @@ Cada Capability vive en `capabilities/<id>/`, con `README.md`, `LICENSE` y `capa
 
 `capability.json` sigue [este esquema](../schemas/capability.schema.json) †.
 
+La versión `0.2` añade campos opcionales: `kind` (skill, comando, agente, guardarraíl o contexto), `origin`, `tags` y `related`. Las declaraciones `0.1` siguen siendo válidas.
+
+## Base compartida †
+
+Muchas habilidades de Savia usan los mismos scripts, que se localizan entre sí por ruta. En lugar de repetirlos en cada carpeta, `compartido/savia/` guarda una sola copia con la disposición original y `compartido/savia.json` registra el commit y la huella de cada archivo.
+
+`compartido.json`, junto a `capability.json`, indica qué archivos toma la Capability. Al empaquetar se resuelven y el ZIP sale con ellos dentro. El cierre sigue las citas directas de las instrucciones y todo lo que necesita el código. Los documentos citados por otros documentos se resuelven en el espacio de trabajo, y por eso figura como requisito.
+
+### Convertir una versión nueva de Savia
+
+```bash
+git clone --depth 1 https://github.com/gonzalezpazmonica/savia /tmp/savia
+python tools/importar_savia.py /tmp/savia
+python tools/catalogo.py indexar
+```
+
+Antes de publicar, sube `VERSION` en el importador. La conversión lee el clon sin ejecutarlo, se detiene si detecta posibles secretos y deja en `compartido/savia-informe.json` las referencias que no se pueden resolver. Ahora hay 117 Capabilities con alguna; la mayoría apunta a archivos que tampoco existen en Savia o que se crean al usarla.
+
+Las declaraciones se deducen del texto original. Requisitos y efectos proceden de patrones, así que pueden omitir o añadir alguno.
+
 ## Paquete
 
 `empaquetar` genera un ZIP con un `capability.ocp` en la raíz: un sobre [DSSE](https://github.com/secure-systems-lab/dsse) cuyo contenido es la declaración más un inventario de rutas, tamaños y huellas SHA-256. El inventario cubre todos los recursos salvo el propio sobre.
@@ -35,4 +55,4 @@ Guarda `editor.pem` fuera del repositorio. Quien recibe el paquete debe obtener 
 - Los supuestos que nadie escribió. Se detectan probando la Capability en otro entorno.
 - La calidad o la seguridad del contenido.
 - La vigencia: una firma antigua puede ser válida tras una retirada. Consulta `retiradas.json`.
-- La indexación de repositorios externos, todavía sin implementar.
+- La indexación directa de repositorios externos. Savia entra por conversión.

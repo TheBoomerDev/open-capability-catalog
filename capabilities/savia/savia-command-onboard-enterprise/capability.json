@@ -1,0 +1,95 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/onboard-enterprise.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Argumentos: [import|checklist|progress|knowledge-transfer] [--file data.csv] [--person nombre] [--project proyecto]"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Enterprise onboarding at scale — batch import, per-role checklists, knowledge transfer"
+ },
+ "id": "savia-command-onboard-enterprise",
+ "judgment": [
+  ".claude/commands/onboard-enterprise.md"
+ ],
+ "kind": "command",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "onboard-enterprise",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/commands/onboard-enterprise.md"
+  },
+  {
+   "concept": ".claude/commands/team-orchestrator.md",
+   "resolved_by": ".claude/commands/team-orchestrator.md"
+  },
+  {
+   "concept": ".claude/skills/enterprise-onboarding/SKILL.md",
+   "resolved_by": ".claude/skills/enterprise-onboarding/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/onboarding-enterprise.md",
+   "resolved_by": "docs/rules/domain/onboarding-enterprise.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/onboard-enterprise.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/onboard-enterprise.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-profile-setup",
+  "savia-command-sprint-status",
+  "savia-command-team-orchestrator",
+  "savia-skill-enterprise-onboarding"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/onboard-enterprise.md"
+ ],
+ "tags": [
+  "core",
+  "mid"
+ ],
+ "version": "0.1.0"
+}

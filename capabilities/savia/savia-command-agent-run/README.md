@@ -1,0 +1,10 @@
+# agent-run
+
+Launch a Claude agent on a Spec or batch of pending specs
+
+- **Tipo:** comando
+- **Instrucciones:** [`.claude/commands/agent-run.md`](../../../compartido/savia/.claude/commands/agent-run.md)
+- **Evidencia:** sin evaluar fuera de Savia
+- **Origen:** Savia, commit `8cf541cf0a3c` (MIT)
+
+Se carga con `python tools/capacidades.py cargar savia-command-agent-run`.

@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/profile-setup.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Onboarding adaptativo — Savia configura lo que necesita cualquier persona, sea cual sea su oficio (SE-484)."
+ },
+ "id": "savia-command-profile-setup",
+ "judgment": [
+  ".claude/commands/profile-setup.md"
+ ],
+ "kind": "command",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Ejecuta scripts locales del espacio de trabajo de Savia."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "profile-setup",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/commands/profile-setup.md"
+  },
+  {
+   "concept": ".claude/commands/references/profile-agent-setup.md",
+   "resolved_by": ".claude/commands/references/profile-agent-setup.md"
+  },
+  {
+   "concept": ".claude/profiles/savia.md",
+   "resolved_by": ".claude/profiles/savia.md"
+  },
+  {
+   "concept": "docs/onboarding/capabilities.yaml",
+   "resolved_by": "docs/onboarding/capabilities.yaml"
+  },
+  {
+   "concept": "docs/rules/domain/profile-onboarding.md",
+   "resolved_by": "docs/rules/domain/profile-onboarding.md"
+  },
+  {
+   "concept": "docs/rules/domain/vertical-detection.md",
+   "resolved_by": "docs/rules/domain/vertical-detection.md"
+  },
+  {
+   "concept": "scripts/onboarding-plan.py",
+   "resolved_by": "scripts/onboarding-plan.py"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/profile-setup.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/profile-setup.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-profile-edit",
+  "savia-command-sprint-status",
+  "savia-skill-context-interview-conductor"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Perfil de la persona (opcional; sin él se usa el comportamiento por defecto).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/profile-setup.md"
+ ],
+ "tags": [
+  "core"
+ ],
+ "version": "0.1.0"
+}

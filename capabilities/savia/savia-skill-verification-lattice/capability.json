@@ -1,0 +1,89 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/verification-lattice/DOMAIN.md",
+  "operational": ".claude/skills/verification-lattice/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Pipeline de verificacion multi-capa (5 niveles) mas alla de code review. L1 determinista + L2 semantico + L3 seguridad + L4 agentico + L5 humano. Adapta capas obligatorias segun risk score."
+  ],
+  "purpose": "Usar cuando se necesita verificación multi-capa más allá del code review estándar."
+ },
+ "id": "savia-skill-verification-lattice",
+ "judgment": [
+  ".claude/skills/verification-lattice/SKILL.md",
+  ".claude/skills/verification-lattice/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "verification-lattice",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/verification-lattice/SKILL.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/verification-lattice/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/verification-lattice/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-code-reviewer",
+  "savia-command-verify-full",
+  "savia-command-verify-layer"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/verification-lattice/DOMAIN.md",
+  ".claude/skills/verification-lattice/SKILL.md"
+ ],
+ "tags": [
+  "governance",
+  "multi-layer",
+  "pipeline",
+  "quality-gate",
+  "verification"
+ ],
+ "version": "0.1.0"
+}

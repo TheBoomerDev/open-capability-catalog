@@ -1,0 +1,96 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/professional-domain/labour/labour-conflict-resolver/DOMAIN.md",
+  "operational": ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Recibe descripción de conflicto laboral + partes + situación actual + resultado deseado. Produce análisis legal, mínimo 3 opciones (negociar/SMAC/litigar) con pros/contras/riesgo/coste, camino recomendado y consideraciones críticas. Requiere siempre validación por abogado laboralista."
+  ],
+  "purpose": "Analiza conflictos laborales (individuales y colectivos) y propone mínimo 3 opciones de resolución con base legal, coste estimado y recomendación. Incluye cálculo de improcedente."
+ },
+ "id": "savia-skill-labour-conflict-resolver",
+ "judgment": [
+  ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md",
+  ".claude/skills/professional-domain/labour/labour-conflict-resolver/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "labour-conflict-resolver",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/professional-domain/labour/labour-conflict-resolver/DOMAIN.md",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-conflict-resolver/DOMAIN.md"
+  },
+  {
+   "concept": ".claude/skills/professional-domain/labour/labour-conflict-resolver/prompt.md",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-conflict-resolver/prompt.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-labour-convention-analyzer",
+  "savia-skill-labour-document-drafter",
+  "savia-skill-labour-onboarding-offboarding"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/professional-domain/labour/labour-conflict-resolver/DOMAIN.md",
+  ".claude/skills/professional-domain/labour/labour-conflict-resolver/SKILL.md"
+ ],
+ "tags": [
+  "conflicto-laboral",
+  "despido-improcedente",
+  "es",
+  "et",
+  "negociacion",
+  "professional-domain-labour",
+  "smac"
+ ],
+ "version": "0.1.0"
+}

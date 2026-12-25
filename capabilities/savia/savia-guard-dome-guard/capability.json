@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/dome-guard.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Evento del harness en JSON por la entrada estándar",
+   "Eventos en Savia: PreToolUse (Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Glob|LS|Bash|mcp__savia-vaults__.*)"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Guardarraíl «dome-guard»: Guard de cúpulas en el motor (SE-436 S5, D30-4). PreToolUse."
+ },
+ "id": "savia-guard-dome-guard",
+ "judgment": [
+  ".claude/hooks/dome-guard.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede bloquear una acción o añadir avisos.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "dome-guard",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/hooks/dome-guard.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/dome_guard.py",
+   "resolved_by": ".claude/hooks/lib/dome_guard.py"
+  },
+  {
+   "concept": "scripts/opencode-plugin/savia-gates/lib/dome-guard.ts",
+   "resolved_by": "scripts/opencode-plugin/savia-gates/lib/dome-guard.ts"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/dome-guard.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/dome-guard.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/dome-guard.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

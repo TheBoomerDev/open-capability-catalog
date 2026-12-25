@@ -1,0 +1,112 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/tier3-probes/DOMAIN.md",
+  "operational": ".claude/skills/tier3-probes/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Aggregator skill listando 6 probes Slice 1 de champions Tier 3. Cada probe verifica preconditions (Python version, pip deps, disk, browser opcional) antes de adoptar stack. Zero-egress, exit codes estables (0/1/2)."
+  ],
+  "purpose": "Usar cuando se valida la viabilidad de herramientas Tier 3 antes de adoptarlas en el workspace."
+ },
+ "id": "savia-skill-tier3-probes",
+ "judgment": [
+  ".claude/skills/tier3-probes/SKILL.md",
+  ".claude/skills/tier3-probes/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede consultar la red.",
+   "Ejecuta scripts locales del espacio de trabajo de Savia."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "tier3-probes",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/tier3-probes/SKILL.md"
+  },
+  {
+   "concept": "docs/ROADMAP.md",
+   "resolved_by": "docs/ROADMAP.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-032-reranker-layer.md",
+   "resolved_by": "docs/propuestas/SE-032-reranker-layer.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-061-scrapling-research-backend.md",
+   "resolved_by": "docs/propuestas/SE-061-scrapling-research-backend.md"
+  },
+  {
+   "concept": "scripts/scrapling-probe.sh",
+   "resolved_by": "scripts/scrapling-probe.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/tier3-probes/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/tier3-probes/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/tier3-probes/DOMAIN.md",
+  ".claude/skills/tier3-probes/SKILL.md"
+ ],
+ "tags": [
+  "dependencies",
+  "feasibility",
+  "probes",
+  "quality",
+  "tier3",
+  "viability"
+ ],
+ "version": "0.1.0"
+}

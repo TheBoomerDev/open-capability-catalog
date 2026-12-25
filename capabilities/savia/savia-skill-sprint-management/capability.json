@@ -1,0 +1,128 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/sprint-management/DOMAIN.md",
+  "operational": ".claude/skills/sprint-management/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Estado completo del sprint: items, progreso, burndown, velocity. Consulta Azure DevOps via WIQL. Genera resumenes para daily, review y retro. Output: dashboard + fichero en output/."
+  ],
+  "purpose": "Usar cuando se consulta el estado del sprint, se actualizan items o se genera el resumen."
+ },
+ "id": "savia-skill-sprint-management",
+ "judgment": [
+  ".claude/skills/sprint-management/SKILL.md",
+  ".claude/skills/sprint-management/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede consultar la red.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "sprint-management",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/sprint-management/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/sprint-management/references/progress-metrics.md",
+   "resolved_by": ".claude/skills/sprint-management/references/progress-metrics.md"
+  },
+  {
+   "concept": ".claude/skills/sprint-management/references/sprint-summary-template.md",
+   "resolved_by": ".claude/skills/sprint-management/references/sprint-summary-template.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/sprint-management/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/sprint-management/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-azure-devops-operator",
+  "savia-command-sprint-plan",
+  "savia-command-sprint-review",
+  "savia-command-sprint-status",
+  "savia-skill-azure-devops-queries"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "programa-az"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_DEFAULT_PROJECT`.",
+   "id": "entorno-azure-devops-default-project"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_DEFAULT_TEAM`.",
+   "id": "entorno-azure-devops-default-team"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_ORG_URL`.",
+   "id": "entorno-azure-devops-org-url"
+  },
+  {
+   "description": "Variable de entorno `ORG_URL`.",
+   "id": "entorno-org-url"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/sprint-management/DOMAIN.md",
+  ".claude/skills/sprint-management/SKILL.md"
+ ],
+ "tags": [
+  "planning",
+  "pm-operations",
+  "scrum",
+  "sprint",
+  "velocity"
+ ],
+ "version": "0.1.0"
+}

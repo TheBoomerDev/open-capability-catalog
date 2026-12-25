@@ -1,0 +1,108 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/business-analyst.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Análisis de reglas de negocio, descomposición de PBIs, criterios de aceptación y evaluación de competencias del equipo. Usar PROACTIVELY cuando: se analiza un PBI antes de descomponerlo, hay ambigüedades en los requisitos, se necesita validar que una implementación cumple las reglas de negocio del proyecto, se escriben criterios de aceptación, se evalúa el impacto de un cambio en las reglas, o se calibra una evaluación de competencias de un programador. También para resolver conflictos entre requisitos o detectar casos no cubiertos."
+ },
+ "id": "savia-agent-business-analyst",
+ "judgment": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Nivel de permiso declarado en Savia: L1."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "business-analyst",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/business-analyst.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/politica-estimacion.md",
+   "resolved_by": "docs/politica-estimacion.md"
+  },
+  {
+   "concept": "docs/reglas-scrum.md",
+   "resolved_by": "docs/reglas-scrum.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/business-analyst.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-sdd-spec-writer",
+  "savia-command-team-evaluate",
+  "savia-skill-pbi-decomposition",
+  "savia-skill-product-discovery"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "programa-az"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "programa-git"
+  },
+  {
+   "description": "Subagentes con contexto aislado. Si el harness no los tiene, cada rol se ejecuta por turnos y se avisa de que la independencia es menor.",
+   "id": "subagentes"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,106 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/emergency-mode/DOMAIN.md",
+  "operational": ".claude/skills/emergency-mode/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "SPEC-122 Slice 2: skill que documenta y orquesta el modo emergencia. Usa `scripts/localai-readiness-check.sh` para verificar el stack local antes de proponer el switchover. NO modifica variables de entorno automáticamente — solo emite el plan. Decisión del switchover es humana."
+  ],
+  "purpose": "Usar cuando la API de Anthropic está caída y se necesita continuar operando con LocalAI."
+ },
+ "id": "savia-skill-emergency-mode",
+ "judgment": [
+  ".claude/skills/emergency-mode/SKILL.md",
+  ".claude/skills/emergency-mode/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Ejecuta scripts locales del espacio de trabajo de Savia."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "emergency-mode",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/emergency-mode/SKILL.md"
+  },
+  {
+   "concept": "docs/propuestas/SPEC-122-localai-emergency-hardening.md",
+   "resolved_by": "docs/propuestas/SPEC-122-localai-emergency-hardening.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "docs/rules/domain/emergency-mode-protocol.md",
+   "resolved_by": "docs/rules/domain/emergency-mode-protocol.md"
+  },
+  {
+   "concept": "scripts/localai-readiness-check.sh",
+   "resolved_by": "scripts/localai-readiness-check.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/emergency-mode/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/emergency-mode/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/emergency-mode/DOMAIN.md",
+  ".claude/skills/emergency-mode/SKILL.md"
+ ],
+ "tags": [
+  "emergency",
+  "localai",
+  "resilience",
+  "sovereignty",
+  "spec-122"
+ ],
+ "version": "0.1.0"
+}

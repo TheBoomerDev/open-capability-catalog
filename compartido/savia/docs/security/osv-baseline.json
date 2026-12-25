@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "doc": "SE-466 S3. Excepciones del gate OSV (scripts/osv-lockfile-audit.py --fail-on high). Cada entrada: {\"id\": aviso o alias, \"motivo\": \"no alcanzable: ...\" | \"sin versión corregida: ...\" (tope 180 días) | \"pendiente de subida: ...\" (tope 90 días), \"caduca\": \"AAAA-MM-DD\", \"ecosystem\": \"PyPI\", \"package\": nombre, \"version\": versión o lista de versiones} (ecosistema, paquete y versión son obligatorios: la excepción solo cubre el aviso si TODOS los paquetes afectados coinciden). Una caducada vuelve a bloquear. La lista solo encoge: el job de CI pasa --ratchet-base contra main y una alta o una caducidad ampliada sale en rojo hasta que la revise una persona. Línea base inicial del 2026-11-28, podada el 2026-12-05 a los 40 avisos que siguen vigentes (el resto ya estaba corregido por las subidas de versión), como deuda pendiente de S2 (subir versiones) y S5 (laboratorio de pentest).",
+  "exceptions": [
+    {
+      "id": "CVE-2025-45768",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-752w-5fwx-jx9f",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (critical; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-p4g4-x82p-q773",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-x33g-cr3x-6449",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "motivo": "pendiente de subida: PyPI:pyjwt@2.10.1 (high; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "PyPI",
+      "package": "pyjwt",
+      "version": "2.10.1"
+    },
+    {
+      "id": "RUSTSEC-2024-0370",
+      "motivo": "pendiente de subida: crates.io:proc-macro-error@1.0.4 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "proc-macro-error",
+      "version": "1.0.4"
+    },
+    {
+      "id": "RUSTSEC-2025-0057",
+      "motivo": "pendiente de subida: crates.io:fxhash@0.2.1 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "fxhash",
+      "version": "0.2.1"
+    },
+    {
+      "id": "RUSTSEC-2026-0370",
+      "motivo": "pendiente de subida: crates.io:zvariant@5.10.0 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "zvariant",
+      "version": "5.10.0"
+    },
+    {
+      "id": "RUSTSEC-2026-0371",
+      "motivo": "pendiente de subida: crates.io:zbus_names@4.3.1 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "zbus_names",
+      "version": "4.3.1"
+    },
+    {
+      "id": "RUSTSEC-2026-0372",
+      "motivo": "pendiente de subida: crates.io:zvariant_derive@5.10.0 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "zvariant_derive",
+      "version": "5.10.0"
+    },
+    {
+      "id": "RUSTSEC-2026-0543",
+      "motivo": "pendiente de subida: crates.io:chrono@0.4.44 (sin severidad; SE-466 S2/S5, línea base inicial 2026-11-28)",
+      "caduca": "2027-02-26",
+      "ecosystem": "crates.io",
+      "package": "chrono",
+      "version": "0.4.44"
+    }
+  ]
+}

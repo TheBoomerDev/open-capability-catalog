@@ -1,0 +1,90 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/rbac-management/DOMAIN.md",
+  "operational": ".claude/skills/rbac-management/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Control de acceso basado en roles: grant, revoke, audit. Gestiona permisos por usuario/equipo/proyecto. Output: matriz de permisos + log de cambios."
+  ],
+  "purpose": "Usar cuando se gestionan roles, permisos o se audita el acceso de usuarios."
+ },
+ "id": "savia-skill-rbac-management",
+ "judgment": [
+  ".claude/skills/rbac-management/SKILL.md",
+  ".claude/skills/rbac-management/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "rbac-management",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/rbac-management/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/rbac-model.md",
+   "resolved_by": "docs/rules/domain/rbac-model.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/rbac-management/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/rbac-management/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/rbac-management/DOMAIN.md",
+  ".claude/skills/rbac-management/SKILL.md"
+ ],
+ "tags": [
+  "access-control",
+  "governance",
+  "permissions",
+  "rbac",
+  "roles"
+ ],
+ "version": "0.1.0"
+}

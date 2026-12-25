@@ -14,3 +14,7 @@ La revisión comprueba si alguien ajeno a la práctica puede aplicarla, o al men
 Una edición publicada no se modifica: cualquier cambio de contenido sube `version`. El catálogo muestra la última; las anteriores quedan en el historial y en los ZIP publicados.
 
 Para retirar una edición, añade a `retiradas.json` un objeto con `publisher`, `id`, `version`, `issuer`, `effective` y `reason`.
+
+## Capabilities de Savia
+
+No edites a mano `capabilities/savia/` ni `compartido/`: se regeneran. Corrige el original en Savia y [vuelve a convertirlo](docs/formato.md#convertir-una-versión-nueva-de-savia).

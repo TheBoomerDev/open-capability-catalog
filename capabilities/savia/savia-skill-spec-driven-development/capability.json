@@ -1,0 +1,165 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/spec-driven-development/DOMAIN.md",
+  "operational": ".claude/skills/spec-driven-development/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Genera specs ejecutables. Flujo: analyst->architect->spec-writer->developer->test. Input: Task ADO."
+  ],
+  "purpose": "Usar cuando se escribe, valida o implementa una spec ejecutable SDD."
+ },
+ "id": "savia-skill-spec-driven-development",
+ "judgment": [
+  ".claude/skills/spec-driven-development/SKILL.md",
+  ".claude/skills/spec-driven-development/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede consultar la red.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "spec-driven-development",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/spec-driven-development/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/pbi-decomposition/SKILL.md",
+   "resolved_by": ".claude/skills/pbi-decomposition/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/REFERENCE.md",
+   "resolved_by": ".claude/skills/spec-driven-development/REFERENCE.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/agent-invocation.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/agent-invocation.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/compliance-matrix.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/compliance-matrix.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/implementation-preflight.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/implementation-preflight.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/layer-assignment-matrix.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/layer-assignment-matrix.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/review-metrics.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/review-metrics.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/spec-template.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/spec-template.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/spec-driven-development/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/spec-driven-development/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-agent-security-guardian",
+  "savia-agent-test-engineer",
+  "savia-command-security-review",
+  "savia-command-spec-generate",
+  "savia-command-spec-implement",
+  "savia-command-spec-review",
+  "savia-command-spec-verify",
+  "savia-skill-azure-devops-queries",
+  "savia-skill-pbi-decomposition"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "npm (`npm`).",
+   "id": "programa-npm"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "programa-dotnet"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "programa-curl"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_ORG_URL`.",
+   "id": "entorno-azure-devops-org-url"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_PAT_FILE`.",
+   "id": "entorno-azure-devops-pat-file"
+  },
+  {
+   "description": "Variable de entorno `TEST_PROJECT`.",
+   "id": "entorno-test-project"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/spec-driven-development/DOMAIN.md",
+  ".claude/skills/spec-driven-development/SKILL.md"
+ ],
+ "tags": [
+  "agents",
+  "development",
+  "sdd",
+  "sdd-framework",
+  "specs"
+ ],
+ "version": "0.1.0"
+}

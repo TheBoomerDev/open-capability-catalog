@@ -1,0 +1,145 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/regulatory-compliance/DOMAIN.md",
+  "operational": ".claude/skills/regulatory-compliance/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Validacion de marcos regulatorios por sector (HIPAA, GDPR, SOX...). Deteccion automatica en 5 fases con scoring ponderado. Output: informe de compliance con gaps y correcciones."
+  ],
+  "purpose": "Usar cuando se valida el cumplimiento de marcos regulatorios sectoriales."
+ },
+ "id": "savia-skill-regulatory-compliance",
+ "judgment": [
+  ".claude/skills/regulatory-compliance/SKILL.md",
+  ".claude/skills/regulatory-compliance/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede actuar sobre infraestructura.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "regulatory-compliance",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/regulatory-compliance/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/framework-aepd-agentic.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/framework-aepd-agentic.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-defense-military.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-defense-military.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-education.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-education.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-energy-utilities.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-energy-utilities.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-finance.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-finance.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-food-agriculture.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-food-agriculture.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-healthcare.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-healthcare.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-insurance.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-insurance.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-justice-legal.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-justice-legal.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-pharma.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-pharma.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-public-admin.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-public-admin.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-telecom.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-telecom.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/sector-transport-automotive.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/sector-transport-automotive.md"
+  },
+  {
+   "concept": "package.json",
+   "resolved_by": "package.json"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/regulatory-compliance/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/regulatory-compliance/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/regulatory-compliance/DOMAIN.md",
+  ".claude/skills/regulatory-compliance/SKILL.md"
+ ],
+ "tags": [
+  "compliance",
+  "gdpr",
+  "governance",
+  "regulatory",
+  "sector-detection"
+ ],
+ "version": "0.1.0"
+}

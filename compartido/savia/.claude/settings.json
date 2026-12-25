@@ -1,0 +1,1555 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/windows-links.sh repair --quiet >/dev/null 2>&1 || echo \"[windows-links] enlaces del repositorio sin materializar — run: bash scripts/windows-links.sh check\"",
+            "timeout": 30,
+            "statusMessage": "Comprobando enlaces del repositorio..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/session-init.sh",
+            "timeout": 15,
+            "statusMessage": "Inicializando sesión PM-Workspace..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/shield-autostart.sh",
+            "timeout": 25,
+            "statusMessage": "Savia Shield: levantando daemon + proxy..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/scripts/check-daemon-auth.sh >/dev/null 2>&1 || echo \"[SPEC-SH02] browser-daemon auth expired — run: bash scripts/check-daemon-auth.sh\"",
+            "timeout": 5,
+            "statusMessage": "SPEC-SH02: verificando auth de browser-daemon..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/emergency-mode-readiness.sh",
+            "timeout": 12,
+            "statusMessage": "Emergency-mode: verificando LocalAI fallback..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cache-hygiene-hook.sh start",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/mind-virus-load-gate.sh",
+            "timeout": 15,
+            "statusMessage": "SE-345: verificando memoria antes de cargar..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/recursion-guard.sh",
+            "timeout": 5,
+            "statusMessage": "Recursion guard: verificando contexto de loop..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/pr-summary-gate.sh",
+            "timeout": 100,
+            "statusMessage": "Revisando .pr-summary.md antes de abrir el PR..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-credential-leak.sh",
+            "blocking": true,
+            "timeout": 5,
+            "statusMessage": "Savia Shield: detectando credenciales..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-force-push.sh",
+            "blocking": true,
+            "timeout": 5,
+            "statusMessage": "Savia Shield: bloqueando force-push..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-branch-switch-dirty.sh",
+            "timeout": 5,
+            "statusMessage": "Verificando cambios antes de cambiar rama..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-git-discipline.sh",
+            "blocking": true,
+            "timeout": 5,
+            "statusMessage": "SE-266: verificando disciplina git para agentes..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-infra-destructive.sh",
+            "blocking": true,
+            "timeout": 5,
+            "statusMessage": "Savia Shield: bloqueando infra destructiva..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-git-discipline.sh",
+            "blocking": true,
+            "timeout": 5,
+            "statusMessage": "SE-266: verificando disciplina de agentes (git + rm)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/validate-bash-global.sh",
+            "blocking": true,
+            "statusMessage": "Validando comando...",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/android-adb-validate.sh",
+            "name": "android-adb-validate",
+            "blocking": true,
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/prompt-hook-commit.sh",
+            "timeout": 5,
+            "statusMessage": "Prompt hook: validando semántica..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/compliance-gate.sh",
+            "timeout": 30,
+            "statusMessage": "Compliance gate: verificando reglas..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-commit-to-main.sh",
+            "timeout": 3,
+            "statusMessage": "Commit-guard (SE-337): verificando rama..."
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-dispatch-validate.sh",
+            "timeout": 5,
+            "statusMessage": "Validando contexto del agente..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/spec156-token-budget-projection.sh",
+            "timeout": 5,
+            "statusMessage": "SPEC-156: proyectando token budget..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/context-preflight-check.sh",
+            "timeout": 8,
+            "statusMessage": "SPEC-157: preflight multi-source..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/subagent-audience-filter.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "Audience filter (SE-221)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-tool-call-validate.sh",
+            "timeout": 5,
+            "statusMessage": "Validando parámetros de tool call..."
+          }
+        ]
+      },
+      {
+        "matcher": "Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/acm-enforcement.sh",
+            "timeout": 3,
+            "statusMessage": "ACM enforcement (SE-063)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/ast-comprehend-hook.sh",
+            "timeout": 15,
+            "statusMessage": "AST Comprehension: leyendo mapa estructural..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/memory-verified-gate.sh",
+            "timeout": 5,
+            "statusMessage": "SE-072: verificando provenance de memoria..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/tdd-gate.sh",
+            "timeout": 10,
+            "statusMessage": "TDD gate: tests antes que código..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/plan-gate.sh",
+            "statusMessage": "Verificando spec aprobada...",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-project-whitelist.sh",
+            "timeout": 5,
+            "statusMessage": "Verificando privacidad de proyectos..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/data-sovereignty-gate.sh",
+            "timeout": 15,
+            "statusMessage": "Savia Shield: scanning..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/vault-frontmatter-gate.sh",
+            "timeout": 5,
+            "statusMessage": "Vault frontmatter gate: validating YAML..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-gitignored-references.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for gitignored content in public files..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/responsibility-judge.sh",
+            "timeout": 5,
+            "statusMessage": "Responsibility Judge: evaluando decisión..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/validate-layer-contract.sh",
+            "timeout": 5,
+            "statusMessage": "SE-001: Core/Enterprise layer contract check..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cognitive-debt-hypothesis-first.sh",
+            "name": "cognitive-debt-hypothesis-first",
+            "blocking": false,
+            "timeout": 3
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/blast-radius-hook.sh",
+            "timeout": 8,
+            "statusMessage": "Blast-radius (SE-318): comprobando impacto del cambio..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/permission-mode-gate.sh",
+            "timeout": 5,
+            "statusMessage": "SE-354: verificando modo de permisos de sesión..."
+          }
+        ],
+        "_comment": "SE-354 read-only permission mode (policy as code)"
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-hook-premerge.sh",
+            "timeout": 30,
+            "statusMessage": "Agent hook: pre-merge quality gate..."
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/tool-call-healing.sh",
+            "timeout": 3,
+            "statusMessage": "Validando parametros..."
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/live-progress-hook.sh",
+            "async": true,
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/prompt-injection-guard.sh",
+            "timeout": 10,
+            "statusMessage": "P1-3: escaneo de inyección en ficheros leídos por Bash"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/prompt-injection-guard.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/context-greedy-inject.sh",
+            "timeout": 8,
+            "statusMessage": "SPEC-189: greedy context budget (shadow mode)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/context-sanitize-input.sh",
+            "timeout": 8,
+            "statusMessage": "SPEC-193: sanitizando input Unicode..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/memory-write-sanitize.sh",
+            "timeout": 8,
+            "statusMessage": "SPEC-193: sanitizando escritura de memoria..."
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/delegation-guard.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "_comment": "model-tier-inject: SPEC-127 — resolves agent model_tier to the local tiers.claude-code selector. Master switch: SAVIA_MODEL_TIER_INJECT=off",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/model-tier-inject.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/protected-job-guard.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(git commit*)",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "A git commit command is about to run. Evaluate if the commit message accurately describes the intent of the changes based on the command context.\n\nCommand: $ARGUMENTS\n\nRespond with {\"ok\": true} if the message is descriptive and follows conventional commit format (type(scope): description). Respond with {\"ok\": false, \"reason\": \"brief explanation\"} if the message is misleading, too vague, or does not match what the changes seem to do.",
+            "timeout": 10,
+            "statusMessage": "Semantic commit validation (fast model)..."
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.opencode/hooks/savia-budget-guard.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/auto-grill-me.sh",
+            "name": "auto-grill-me",
+            "blocking": false,
+            "timeout": 5,
+            "statusMessage": "SE-091: grill-me — hunting weaknesses..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/auto-zoom-out.sh",
+            "name": "auto-zoom-out",
+            "blocking": false,
+            "timeout": 5,
+            "statusMessage": "SE-091: zoom-out — checking second-order effects..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/project-isolation-gate.sh",
+            "name": "project-isolation-gate",
+            "blocking": false,
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/contract-test-guard.sh",
+            "timeout": 3,
+            "statusMessage": "Verificando contract tests sellados (SPEC-188-P3)"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/block-pat-file-write.sh",
+            "timeout": 5,
+            "statusMessage": "Savia Shield: bloqueando escritura a paths de credenciales..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Glob|LS|Bash|mcp__savia-vaults__.*",
+        "_comment": "SE-436 S5 guard de cúpulas (DUAL_BINDING con savia-gates lib/dome-guard.ts)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/dome-guard.sh",
+            "timeout": 15,
+            "statusMessage": "Guard de cúpulas (SE-436)..."
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*|WebFetch|WebSearch",
+        "_comment": "SE-508 S1 guard previo de efectos MCP/WebFetch/WebSearch (DUAL_BINDING con savia-gates lib/mcp-effect-guard.ts)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/mcp-effect-guard.sh",
+            "timeout": 30,
+            "statusMessage": "Guard de efectos MCP y web (SE-508)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/mind-virus-write-gate.sh",
+            "timeout": 10,
+            "statusMessage": "SE-345: gate de escritura en memoria..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/config-snapshot-hook.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/repeat-tool-guard.sh",
+            "timeout": 5,
+            "statusMessage": "Loop-guard bloqueante en modos autonomos (SE-445)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/turn-budget-inject.sh",
+            "timeout": 3,
+            "statusMessage": "Presupuesto de turnos (SE-445, opt-in)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/action-review.sh",
+            "timeout": 35,
+            "statusMessage": "Revisor de acciones (SE-445, opt-in)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/operator-grant.sh guard",
+            "timeout": 15,
+            "statusMessage": "SE-343: protegiendo la raíz de confianza del grant de merge..."
+          }
+        ],
+        "_comment": "SE-343 LAW-HUMAN-002: veta modificar config/operator-grant-signers"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch|Bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/prompt-injection-guard.sh",
+            "timeout": 10,
+            "statusMessage": "P1-3: escaneo de inyección en salida no fiable"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/acm-turn-marker.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "ACM turn marker (SE-063)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/context-origin-stamp.sh",
+            "async": false,
+            "timeout": 5,
+            "statusMessage": "Origin tagging (SE-221)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-edit-lint.sh",
+            "async": true,
+            "timeout": 30,
+            "statusMessage": "Auto-lint en background..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/memory-auto-capture.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Capturando en memoria..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/pbi-history-capture.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Registrando historial PBI..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/token-tracker-middleware.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Monitorizando contexto..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/data-sovereignty-audit.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Savia Shield: auditoria post-escritura..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-report-write.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Truth Tribunal: encolando informe..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/ast-quality-gate-hook.sh",
+            "async": true,
+            "timeout": 60,
+            "statusMessage": "AST Quality Gate: analizando código..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/dual-estimation-gate.sh",
+            "timeout": 5,
+            "statusMessage": "Dual Estimation: verificando escalas..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-write-validate.sh",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-spec-edit-reindex.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Specs INDEX.md auto-regen (SE-222 S2)..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/propuestas-index-refresh.sh",
+            "async": true,
+            "timeout": 15,
+            "statusMessage": "SE-222: regenerando propuestas/index.md..."
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/sycophancy-strip.sh",
+            "async": false,
+            "timeout": 5,
+            "statusMessage": "SPEC-192: anti-adulation Layer 1 (shadow)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agent-trace-log.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Registrando traza de agente..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/compress-agent-output.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Comprimiendo output de agente..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/bash-output-compress.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Comprimiendo output de bash..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/competence-tracker.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Registrando competencia..."
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cognitive-debt-telemetry.sh",
+            "name": "cognitive-debt-telemetry",
+            "blocking": false,
+            "timeout": 2
+          }
+        ]
+      },
+      {
+        "matcher": "Read|WebFetch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/context-drop-after-use.sh",
+            "async": false,
+            "timeout": 8,
+            "statusMessage": "Drop-after-use (SE-221)..."
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/output-verbosity-sentinel.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "Verbosity sentinel (SE-224)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/repeat-tool-guard.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Loop-guard (SE-326)..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/discovery-order-telemetry.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "Discovery-order telemetry (SE-336)..."
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/speculative-pre-execute.sh"
+          }
+        ],
+        "_comment": "Fires after any tool call (SE-220)"
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/memory-origin-gate.sh"
+          }
+        ],
+        "_comment": "SE-352 taint de turno por origen de red (memory provenance)"
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/criterion-simulation-challenge.sh"
+          }
+        ],
+        "_comment": "Evalúa framing de sub-tareas delegadas (SPEC-194)"
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/router-mode-dispatch.sh"
+          }
+        ],
+        "_comment": "Clasifica Task calls mode1/mode2 (SPEC-163)"
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/speculative-skill-preload.sh"
+          }
+        ],
+        "_comment": "Hint de skill al input de sub-agente (SE-220 S3)"
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/memory-feedback-task.sh"
+          }
+        ],
+        "_comment": "Extrae outcomes de agentes (SPEC-164)"
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/cognitive-debt-check.sh"
+          }
+        ],
+        "_comment": "Mide duración de sesión (SPEC-107)"
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/live-progress-emitter.sh"
+          }
+        ],
+        "_comment": "Progreso por cada tool call (SPEC-042)"
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/decision-trace-capture.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/learning-capture-hook.sh"
+          }
+        ],
+        "_comment": "Detecta decisiones (SPEC-188 F3) + errores reconocidos para el bucle SCL-001"
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/bus-factor-warn.sh",
+            "async": true,
+            "timeout": 5,
+            "status": "warn-only"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*",
+        "_comment": "twin-posttooluse: NO-OP without TWIN_HOOK_ENABLED=true — tracks MCP tool calls for code twin (SPEC-190)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/twin-posttooluse.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task|Write|Edit|Bash|WebFetch",
+        "_comment": "judge-auto-router: SE-273 S1 — auto-triggers judges based on output content patterns. Master switch: SAVIA_JUDGE_AUTO_ROUTER=off",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/judge-auto-router.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-digestion-kg-extract.sh",
+            "async": true,
+            "timeout": 30,
+            "statusMessage": "Extracting knowledge graph..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash(gh pr create*)|Bash(gh pr merge*)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/fronesis-gate-reminder.sh",
+            "timeout": 5,
+            "async": true,
+            "status": "warn-only"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/edit-ledger-record.sh",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/session-end-snapshot.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Guardando snapshot de sesión..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/pre-commit-review.sh",
+            "timeout": 30,
+            "statusMessage": "Revisando ficheros staged..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/stop-quality-gate.sh",
+            "timeout": 15,
+            "statusMessage": "Verificando quality gates..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/scope-guard.sh",
+            "timeout": 10,
+            "statusMessage": "Verificando scope de la spec..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/stop-memory-extract.sh",
+            "async": true,
+            "timeout": 30,
+            "statusMessage": "Extrayendo memoria de sesion..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/emotional-regulation-monitor.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Evaluando bienestar de sesión..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/postponement-judge.sh",
+            "timeout": 5,
+            "statusMessage": "Verificando postergaciones injustificadas..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/stop-dod-gate.sh",
+            "timeout": 10,
+            "statusMessage": "DoD Gate (SE-336): validando respuesta final..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/agents-md-auto-regenerate.sh",
+            "async": true,
+            "timeout": 10,
+            "statusMessage": "Regenerando AGENTS.md..."
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/session-end-memory.sh",
+            "timeout": 1500,
+            "statusMessage": "Extrayendo memoria de sesión..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cache-hygiene-hook.sh end",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/user-prompt-intercept.sh",
+            "timeout": 3000,
+            "statusMessage": "Pre-procesando input..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/stress-awareness-nudge.sh",
+            "timeout": 2000,
+            "statusMessage": "Emotional awareness check..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/memory-prime-hook.sh",
+            "async": true,
+            "timeout": 5000,
+            "statusMessage": "Memory context priming..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/learning-recall-hook.sh",
+            "timeout": 5000,
+            "statusMessage": "SCL-003: recuperando lecciones aprendidas..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cache-hygiene-hook.sh preturn",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/re-anchor-redlines.sh",
+            "timeout": 5,
+            "statusMessage": "SPEC-193: re-anchor L1-L5 periodico..."
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "_comment": "recommendation-tribunal-followup: WIRE-READY, NO-OP by default — captures tribunal follow-up actions",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/recommendation-tribunal-followup.sh"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/turn-budget-inject.sh",
+            "timeout": 3,
+            "statusMessage": "Presupuesto de turnos (SE-445, opt-in)..."
+          }
+        ]
+      }
+    ],
+    "CwdChanged": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/cwd-changed-hook.sh",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/pre-compact-backup.sh",
+            "timeout": 10,
+            "statusMessage": "Backup pre-compactación..."
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/post-compaction.sh",
+            "timeout": 10,
+            "statusMessage": "Recuperando memoria persistente tras compactación..."
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/post-tool-failure-log.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Registrando fallo de herramienta..."
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/subagent-lifecycle.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Tracking agent lifecycle..."
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/subagent-lifecycle.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Logging agent completion..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/runs-cost-capture-hook.sh",
+            "async": true,
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "TaskCreated": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/task-lifecycle.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Logging task creation..."
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/task-lifecycle.sh",
+            "async": true,
+            "timeout": 5,
+            "statusMessage": "Logging task completion..."
+          }
+        ]
+      }
+    ],
+    "FileChanged": [
+      {
+        "matcher": "*.cs|*.py|*.ts|*.tsx|*.js|*.jsx|*.go|*.java|*.rs|*.rb|*.php",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/file-changed-staleness.sh",
+            "async": true,
+            "timeout": 2,
+            "statusMessage": "Checking map staleness..."
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/instructions-tracker.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "Tracking instructions..."
+          }
+        ]
+      }
+    ],
+    "ConfigChange": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.opencode/hooks/config-reload.sh",
+            "async": true,
+            "timeout": 3,
+            "statusMessage": "Reloading config..."
+          }
+        ]
+      }
+    ]
+  },
+  "_doc_se202_example": "SE-202 agent hook pattern — to enable: add to PreToolUse hooks: { \"type\": \"command\", \"command\": \"bash \\\"$CLAUDE_PROJECT_DIR\\\"/scripts/agent-hook-runner.sh --agent security-guardian --event \\\"{\\\"tool\\\":\\\"$TOOL_NAME\\\",\\\"tool_input\\\":\\\"$TOOL_INPUT\\\"}\\\"\", \"timeout\": 30 } — exit 0=allow, exit 2=deny. Ref: docs/rules/domain/agent-hook-protocol.md",
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Edit(~/.savia/preferences.yaml)",
+      "Edit(//**/.savia/preferences.yaml)",
+      "Write(~/.savia/preferences.yaml)",
+      "Write(//**/.savia/preferences.yaml)",
+      "MultiEdit(~/.savia/preferences.yaml)",
+      "MultiEdit(//**/.savia/preferences.yaml)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "75",
+    "BASH_MAX_OUTPUT_LENGTH": "80000",
+    "TASK_MAX_OUTPUT_LENGTH": "80000",
+    "ENABLE_TOOL_SEARCH": "auto",
+    "CLAUDE_CODE_NO_FLICKER": "1"
+  },
+  "skillOverrides": {
+    "a11y-audit": "name-only",
+    "a11y-fix": "name-only",
+    "a11y-monitor": "name-only",
+    "a11y-report": "name-only",
+    "accreditation-track": "name-only",
+    "adoption-assess": "name-only",
+    "adoption-plan": "name-only",
+    "adoption-sandbox": "name-only",
+    "adoption-track": "name-only",
+    "adr-create": "name-only",
+    "agent-efficiency": "name-only",
+    "agent-notes-archive": "name-only",
+    "agent-trace": "name-only",
+    "ai-audit-log": "name-only",
+    "ai-boundary": "name-only",
+    "ai-confidence": "name-only",
+    "ai-incident": "name-only",
+    "ai-risk-assessment": "name-only",
+    "ai-safety-config": "name-only",
+    "arch-compare": "name-only",
+    "arch-detect": "name-only",
+    "arch-fitness": "name-only",
+    "arch-health": "name-only",
+    "arch-recommend": "name-only",
+    "arch-suggest": "name-only",
+    "async-standup": "name-only",
+    "audit-alert": "name-only",
+    "audit-export": "name-only",
+    "audit-search": "name-only",
+    "audit-trail": "name-only",
+    "bias-check": "name-only",
+    "biblio-search": "name-only",
+    "billing-rate": "name-only",
+    "burnout-radar": "name-only",
+    "cache-invalidate": "name-only",
+    "cache-optimize": "name-only",
+    "cache-strategy": "name-only",
+    "cache-warm": "name-only",
+    "capacity-forecast-telco": "name-only",
+    "changelog-update": "name-only",
+    "chat-notify": "name-only",
+    "chat-setup": "name-only",
+    "code-patterns": "name-only",
+    "cognitive-status": "name-only",
+    "company-edit": "name-only",
+    "company-setup": "name-only",
+    "company-vertical": "name-only",
+    "compliance-matrix": "name-only",
+    "component-search": "name-only",
+    "confidentiality-check": "name-only",
+    "conflict-check": "name-only",
+    "confluence-publish": "name-only",
+    "context-age": "name-only",
+    "context-benchmark": "name-only",
+    "context-compress": "name-only",
+    "context-defer": "name-only",
+    "context-load": "name-only",
+    "context-optimize": "name-only",
+    "context-profile": "name-only",
+    "contribute": "name-only",
+    "court-calendar": "name-only",
+    "credential-scan": "name-only",
+    "cross-project-search": "name-only",
+    "dataset-version": "name-only",
+    "debt-budget": "name-only",
+    "debt-prioritize": "name-only",
+    "deep-work": "name-only",
+    "dependencies-audit": "name-only",
+    "devops-validate": "name-only",
+    "diagram-config": "name-only",
+    "drift-check": "name-only",
+    "drive-setup": "name-only",
+    "drive-sync": "name-only",
+    "dx-core4": "name-only",
+    "dx-dashboard": "name-only",
+    "dx-recommendations": "name-only",
+    "dx-survey": "name-only",
+    "emergency-plan": "name-only",
+    "epic-plan": "name-only",
+    "error-investigate": "name-only",
+    "ethics-protocol": "name-only",
+    "eval-create": "name-only",
+    "eval-report": "name-only",
+    "eval-run": "name-only",
+    "excel-report": "name-only",
+    "experiment-log": "name-only",
+    "feature-impact": "name-only",
+    "feedback": "name-only",
+    "figma-extract": "name-only",
+    "flow-board": "name-only",
+    "flow-intake": "name-only",
+    "flow-protect": "name-only",
+    "flow-setup": "name-only",
+    "flow-spec": "name-only",
+    "gdrive-upload": "name-only",
+    "github-activity": "name-only",
+    "github-issues": "name-only",
+    "github-projects": "name-only",
+    "governance-certify": "name-only",
+    "governance-policy": "name-only",
+    "governance-report": "name-only",
+    "grant-track": "name-only",
+    "graph-impact": "name-only",
+    "headroom-analyze": "name-only",
+    "headroom-apply": "name-only",
+    "health-kpi": "name-only",
+    "hw-bom": "name-only",
+    "hw-revision": "name-only",
+    "impact-metric": "name-only",
+    "incident-correlate": "name-only",
+    "incident-postmortem": "name-only",
+    "incident-register": "name-only",
+    "instinct-manage": "name-only",
+    "insurance-claim": "name-only",
+    "insurance-policy": "name-only",
+    "inventory-manage": "name-only",
+    "jira-connect": "name-only",
+    "jira-sync": "name-only",
+    "knowledge-prime": "name-only",
+    "legal-deadline": "name-only",
+    "legal-template": "name-only",
+    "linear-sync": "name-only",
+    "mcp-browse": "name-only",
+    "mcp-server": "name-only",
+    "mcp-server-config": "name-only",
+    "mcp-server-start": "name-only",
+    "mcp-server-status": "name-only",
+    "meeting-agenda": "name-only",
+    "meeting-summarize": "name-only",
+    "memory-compress": "name-only",
+    "memory-graph": "name-only",
+    "memory-importance": "name-only",
+    "memory-index": "name-only",
+    "memory-prune": "name-only",
+    "memory-save": "name-only",
+    "memory-search": "name-only",
+    "memory-stats": "name-only",
+    "memory-sync": "name-only",
+    "my-learning": "name-only",
+    "nctalk-search": "name-only",
+    "network-incident": "name-only",
+    "notify-nctalk": "name-only",
+    "notify-slack": "name-only",
+    "notify-whatsapp": "name-only",
+    "notion-sync": "name-only",
+    "obs-connect": "name-only",
+    "obs-dashboard": "name-only",
+    "obs-query": "name-only",
+    "okr-align": "name-only",
+    "okr-define": "name-only",
+    "okr-track": "name-only",
+    "order-track": "name-only",
+    "org-metrics": "name-only",
+    "outcome-track": "name-only",
+    "pbi-assign": "name-only",
+    "pbi-decompose-batch": "name-only",
+    "pbi-from-rules": "name-only",
+    "pbi-from-rules-report": "name-only",
+    "pbi-plan-sprint": "name-only",
+    "pdca-cycle": "name-only",
+    "platform-migrate": "name-only",
+    "playbook-create": "name-only",
+    "playbook-evolve": "name-only",
+    "playbook-library": "name-only",
+    "playbook-reflect": "name-only",
+    "po-wizard": "name-only",
+    "portfolio-deps": "name-only",
+    "portfolio-overview": "name-only",
+    "postmortem-create": "name-only",
+    "postmortem-heuristics": "name-only",
+    "postmortem-review": "name-only",
+    "prevention-metrics": "name-only",
+    "product-catalog": "name-only",
+    "profile-edit": "name-only",
+    "project-kickoff": "name-only",
+    "promotion-engine": "name-only",
+    "qa-bug-triage": "name-only",
+    "qa-dashboard": "name-only",
+    "qa-regression-plan": "name-only",
+    "qa-wizard": "name-only",
+    "record-export": "name-only",
+    "record-replay": "name-only",
+    "record-start": "name-only",
+    "record-stop": "name-only",
+    "ref-list": "name-only",
+    "ref-resolve": "name-only",
+    "release-readiness": "name-only",
+    "repos-branches": "name-only",
+    "repos-pr-create": "name-only",
+    "repos-pr-list": "name-only",
+    "repos-pr-review": "name-only",
+    "repos-search": "name-only",
+    "retro-actions": "name-only",
+    "retro-patterns": "name-only",
+    "review-cache-clear": "name-only",
+    "review-community": "name-only",
+    "risk-assess": "name-only",
+    "risk-log": "name-only",
+    "risk-policy": "name-only",
+    "savia-hub": "name-only",
+    "savia-persona-tune": "name-only",
+    "savia-status": "name-only",
+    "sbom-generate": "name-only",
+    "scheduled-create": "name-only",
+    "scheduled-list": "name-only",
+    "scheduled-setup": "name-only",
+    "scheduled-test": "name-only",
+    "sdlc-advance": "name-only",
+    "sdlc-policy": "name-only",
+    "sdlc-status": "name-only",
+    "security-alerts": "name-only",
+    "security-audit": "name-only",
+    "security-auto-remediation": "name-only",
+    "security-pipeline": "name-only",
+    "self-audit": "name-only",
+    "sentry-bugs": "name-only",
+    "sentry-health": "name-only",
+    "service-catalog-telco": "name-only",
+    "session-save": "name-only",
+    "sheets-report": "name-only",
+    "sheets-setup": "name-only",
+    "sheets-sync": "name-only",
+    "slack-search": "name-only",
+    "solvency-report": "name-only",
+    "spec-explore": "name-only",
+    "spec-review": "name-only",
+    "spec-status": "name-only",
+    "spec-verify": "name-only",
+    "stakeholder-align": "name-only",
+    "stakeholder-report": "name-only",
+    "stakeholder-view": "name-only",
+    "strategy-map": "name-only",
+    "subscriber-lifecycle": "name-only",
+    "sustainable-pace": "name-only",
+    "team-sentiment": "name-only",
+    "team-skills-matrix": "name-only",
+    "tenant-create": "name-only",
+    "tenant-share": "name-only",
+    "testplan-generate": "name-only",
+    "testplan-results": "name-only",
+    "testplan-status": "name-only",
+    "threat-model": "name-only",
+    "trace-analyze": "name-only",
+    "trace-search": "name-only",
+    "training-compliance": "name-only",
+    "travel-clean": "name-only",
+    "travel-pack": "name-only",
+    "travel-sync": "name-only",
+    "travel-unpack": "name-only",
+    "travel-verify": "name-only",
+    "underwriting-rule": "name-only",
+    "validate-consensus": "name-only",
+    "value-stream-map": "name-only",
+    "vault-export": "name-only",
+    "vault-init": "name-only",
+    "vault-restore": "name-only",
+    "vault-status": "name-only",
+    "vault-sync": "name-only",
+    "verify-full": "name-only",
+    "verify-layer": "name-only",
+    "vertical-propose": "name-only",
+    "visual-qa": "name-only",
+    "visual-regression": "name-only",
+    "volunteer-manage": "name-only",
+    "webhook-config": "name-only",
+    "whatsapp-search": "name-only",
+    "wiki-publish": "name-only",
+    "wiki-sync": "name-only",
+    "wireframe-check": "name-only",
+    "workload-balance": "name-only",
+    "worktree-setup": "name-only"
+  }
+}

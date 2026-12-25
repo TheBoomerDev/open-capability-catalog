@@ -1,0 +1,85 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/coherence-stage-judge.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Coherence Court judge — stage output against premises fixed earlier, one mode per call (factual, scope, objectives, premise-drift). Use when coherence-court-orchestrator reviews a stage of a multi-stage flow."
+ },
+ "id": "savia-agent-coherence-stage-judge",
+ "judgment": [
+  ".opencode/agents/coherence-stage-judge.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Nivel de permiso declarado en Savia: L1."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "coherence-stage-judge",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/coherence-stage-judge.md"
+  },
+  {
+   "concept": "docs/rules/domain/review-agents-reporting-policy.md",
+   "resolved_by": "docs/rules/domain/review-agents-reporting-policy.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/coherence-stage-judge.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/coherence-stage-judge.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/coherence-stage-judge.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,110 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/rules-traceability/DOMAIN.md",
+  "operational": ".claude/skills/rules-traceability/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Mapea reglas de negocio (RN-XXX-NN) a PBIs con matriz de trazabilidad. Detecta reglas sin PBI y PBIs sin regla. Output: matriz + informe de cobertura."
+  ],
+  "purpose": "Usar cuando se mapean reglas de negocio a PBIs para trazabilidad completa."
+ },
+ "id": "savia-skill-rules-traceability",
+ "judgment": [
+  ".claude/skills/rules-traceability/SKILL.md",
+  ".claude/skills/rules-traceability/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede consultar la red.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "rules-traceability",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/rules-traceability/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/SKILL.md",
+   "resolved_by": ".claude/skills/product-discovery/SKILL.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/rules-traceability/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/rules-traceability/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-skill-azure-devops-queries",
+  "savia-skill-product-discovery"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "programa-curl"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_ORG_URL`.",
+   "id": "entorno-azure-devops-org-url"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/rules-traceability/DOMAIN.md",
+  ".claude/skills/rules-traceability/SKILL.md"
+ ],
+ "tags": [
+  "business-rules",
+  "governance",
+  "matrix",
+  "pbi",
+  "traceability"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,139 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/azure-devops-queries/DOMAIN.md",
+  "operational": ".claude/skills/azure-devops-queries/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Operaciones CRUD con Azure DevOps: queries WIQL, work items, sprint status, capacity. Autenticacion via PAT o az CLI. Input: proyecto + query. Output: datos estructurados."
+  ],
+  "purpose": "Usar cuando se necesitan consultas WIQL, actualización de work items o datos de sprint en Azure DevOps."
+ },
+ "id": "savia-skill-azure-devops-queries",
+ "judgment": [
+  ".claude/skills/azure-devops-queries/SKILL.md",
+  ".claude/skills/azure-devops-queries/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede consultar la red."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "azure-devops-queries",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/references/wiql-fields.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/references/wiql-fields.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/references/wiql-patterns.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/references/wiql-patterns.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/references/wiql-queries.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/references/wiql-queries.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/azure-devops-queries/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/azure-devops-queries/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-azure-devops-operator"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "programa-az"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "programa-curl"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_ORG_URL`.",
+   "id": "entorno-azure-devops-org-url"
+  },
+  {
+   "description": "Variable de entorno `AZURE_DEVOPS_PAT_FILE`.",
+   "id": "entorno-azure-devops-pat-file"
+  },
+  {
+   "description": "Variable de entorno `B64_PAT`.",
+   "id": "entorno-b64-pat"
+  },
+  {
+   "description": "Variable de entorno `BASE_TEAM`.",
+   "id": "entorno-base-team"
+  },
+  {
+   "description": "Variable de entorno `ORG_URL`.",
+   "id": "entorno-org-url"
+  },
+  {
+   "description": "`.claude/.env`: Variables de entorno locales.",
+   "id": "config-env"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/azure-devops-queries/DOMAIN.md",
+  ".claude/skills/azure-devops-queries/SKILL.md"
+ ],
+ "tags": [
+  "api",
+  "azure-devops",
+  "devops",
+  "wiql",
+  "work-items"
+ ],
+ "version": "0.1.0"
+}

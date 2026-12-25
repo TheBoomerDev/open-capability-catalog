@@ -1,0 +1,92 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/context-task-classifier/DOMAIN.md",
+  "operational": ".claude/skills/context-task-classifier/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Usar antes de compactar contexto para clasificar la tarea del turno actual."
+ },
+ "id": "savia-skill-context-task-classifier",
+ "judgment": [
+  ".claude/skills/context-task-classifier/SKILL.md",
+  ".claude/skills/context-task-classifier/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "context-task-classifier",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/context-task-classifier/SKILL.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-029-rate-distortion-context.md",
+   "resolved_by": "docs/propuestas/SE-029-rate-distortion-context.md"
+  },
+  {
+   "concept": "scripts/context-distortion-measure.sh",
+   "resolved_by": "scripts/context-distortion-measure.sh"
+  },
+  {
+   "concept": "scripts/context-task-classify.sh",
+   "resolved_by": "scripts/context-task-classify.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/context-task-classifier/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/context-task-classifier/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/context-task-classifier/DOMAIN.md",
+  ".claude/skills/context-task-classifier/SKILL.md"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

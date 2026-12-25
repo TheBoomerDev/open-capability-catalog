@@ -1,0 +1,123 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/web-research/DOMAIN.md",
+  "operational": ".claude/skills/web-research/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Busca en la web para resolver gaps de contexto: documentacion, versiones, CVEs, best practices. Auto-inicia SearxNG Docker si disponible, fallback a WebSearch. Cache local con TTL."
+  ],
+  "purpose": "Usar cuando se necesita buscar en la web para resolver gaps de contexto (docs, versiones, CVEs)."
+ },
+ "id": "savia-skill-web-research",
+ "judgment": [
+  ".claude/skills/web-research/SKILL.md",
+  ".claude/skills/web-research/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede consultar la red.",
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "web-research",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/web-research/SKILL.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-061-scrapling-research-backend.md",
+   "resolved_by": "docs/propuestas/SE-061-scrapling-research-backend.md"
+  },
+  {
+   "concept": "docs/propuestas/SPEC-003-web-research-system.md",
+   "resolved_by": "docs/propuestas/SPEC-003-web-research-system.md"
+  },
+  {
+   "concept": "docs/rules/domain/research-stack.md",
+   "resolved_by": "docs/rules/domain/research-stack.md"
+  },
+  {
+   "concept": "docs/rules/domain/web-research-config.md",
+   "resolved_by": "docs/rules/domain/web-research-config.md"
+  },
+  {
+   "concept": "docs/web-research.en.md",
+   "resolved_by": "docs/web-research.en.md"
+  },
+  {
+   "concept": "docs/web-research.md",
+   "resolved_by": "docs/web-research.md"
+  },
+  {
+   "concept": "scripts/scrapling-fetch.sh",
+   "resolved_by": "scripts/scrapling-fetch.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/web-research/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/web-research/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/web-research/DOMAIN.md",
+  ".claude/skills/web-research/SKILL.md"
+ ],
+ "tags": [
+  "cache",
+  "citations",
+  "gap-detection",
+  "quality",
+  "search",
+  "searxng",
+  "web"
+ ],
+ "version": "0.1.0"
+}

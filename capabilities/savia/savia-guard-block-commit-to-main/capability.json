@@ -1,0 +1,105 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/block-commit-to-main.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Evento del harness en JSON por la entrada estándar",
+   "Eventos en Savia: PreToolUse (Bash)"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Guardarraíl «block-commit-to-main»: Binarios solo de directorios del sistema no escribibles (barrido-rutas 3): un jq o un python3"
+ },
+ "id": "savia-guard-block-commit-to-main",
+ "judgment": [
+  ".claude/hooks/block-commit-to-main.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede bloquear una acción o añadir avisos.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "block-commit-to-main",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/hooks/block-commit-to-main.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/safe-env.sh",
+   "resolved_by": ".claude/hooks/lib/safe-env.sh"
+  },
+  {
+   "concept": "scripts/lib/git_op_targets.py",
+   "resolved_by": "scripts/lib/git_op_targets.py"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/block-commit-to-main.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/block-commit-to-main.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "programa-git"
+  },
+  {
+   "description": "Variable de entorno `COMMIT_TOKEN`.",
+   "id": "entorno-commit-token"
+  },
+  {
+   "description": "Variable de entorno `GIT_TOKEN`.",
+   "id": "entorno-git-token"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/block-commit-to-main.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

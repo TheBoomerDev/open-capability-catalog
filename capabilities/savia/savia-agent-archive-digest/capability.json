@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/archive-digest.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Digestión de formatos de archivo y contenido comprimido via markitdown (SE-172). Soporta ZIP (itera contenidos), EPub, Outlook .msg. Usa markitdown como capa 0 universal de extracción e indexa el output en memoria del proyecto. Usar cuando aparece un ZIP, EPub o .msg que hay que digerir."
+ },
+ "id": "savia-agent-archive-digest",
+ "judgment": [
+  ".opencode/agents/archive-digest.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Nivel de permiso declarado en Savia: L2."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "archive-digest",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/archive-digest.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "README.md",
+   "resolved_by": "README.md"
+  },
+  {
+   "concept": "scripts/digest-extract.sh",
+   "resolved_by": "scripts/digest-extract.sh"
+  },
+  {
+   "concept": "scripts/markitdown-digest-wrapper.py",
+   "resolved_by": "scripts/markitdown-digest-wrapper.py"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/archive-digest.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/archive-digest.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-agent-memory"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/archive-digest.md"
+ ],
+ "tags": [
+  "fast"
+ ],
+ "version": "0.1.0"
+}

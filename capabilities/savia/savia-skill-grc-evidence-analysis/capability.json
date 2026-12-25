@@ -1,0 +1,89 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/grc-evidence-analysis/DOMAIN.md",
+  "operational": ".claude/skills/grc-evidence-analysis/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Valida procedencia y suficiencia de pruebas GRC. Usar cuando se evalúan controles, se revisan evidencias o se detectan contradicciones."
+ },
+ "id": "savia-skill-grc-evidence-analysis",
+ "judgment": [
+  ".claude/skills/grc-evidence-analysis/SKILL.md",
+  ".claude/skills/grc-evidence-analysis/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "grc-evidence-analysis",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/grc-evidence-analysis/SKILL.md"
+  },
+  {
+   "concept": "docs/grc/README.md",
+   "resolved_by": "docs/grc/README.md"
+  },
+  {
+   "concept": "scripts/grc-audit.py",
+   "resolved_by": "scripts/grc-audit.py"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/grc-evidence-analysis/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/grc-evidence-analysis/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/grc-evidence-analysis/DOMAIN.md",
+  ".claude/skills/grc-evidence-analysis/SKILL.md"
+ ],
+ "tags": [
+  "audit",
+  "evidence",
+  "governance",
+  "grc"
+ ],
+ "version": "0.1.0"
+}

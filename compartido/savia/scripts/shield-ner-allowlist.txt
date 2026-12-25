@@ -1,0 +1,244 @@
+# Shield NER Allow-List — Technical terms that are NOT PII
+# One term per line. Lines starting with # are comments.
+# spaCy ES model misclassifies these English terms as entities.
+# Add terms here when Shield produces false positives on technical docs.
+
+# Access modifiers
+PUBLIC
+PRIVATE
+PROTECTED
+INTERNAL
+
+# Project management
+Tier
+Tiers
+Phase
+Sprint
+Milestone
+Backlog
+Pipeline
+Roadmap
+Showcase
+
+# Severity / scoring
+Critical
+High
+Medium
+Low
+Blocker
+Compliant
+Exemplary
+Partial
+Absent
+
+# Quality / governance
+Credibility
+Compliance
+Governance
+Deduplicated
+Aggregated
+Consolidated
+
+# Totals / reporting
+Grand Total
+Subtotal
+Summary
+
+# Architecture
+Frontend
+Backend
+Fullstack
+DevOps
+CI/CD
+Docker
+Kubernetes
+Repository
+Monorepo
+Polyrepo
+Hexagonal
+Microservices
+Monolith
+CRUD
+REST
+GraphQL
+gRPC
+
+# General technical terms
+Technical
+Showcase
+Combined
+Target
+Overview
+Integration
+Deployment
+Configuration
+Implementation
+Authentication
+Authorization
+
+# Acronyms
+DORA
+OWASP
+SOLID
+DRY
+SDD
+SPA
+SSR
+SSG
+NER
+NLP
+LLM
+AI
+
+# Claude model IDs (contain digit sequences that trigger PHONE_NUMBER)
+claude-opus-4-6
+claude-sonnet-4-6
+claude-haiku-4-5-20251001
+
+# Frameworks / tools
+Vue
+React
+Angular
+Svelte
+Rust
+Kotlin
+Swift
+Flutter
+Pinia
+Vite
+Tauri
+Axum
+Playwright
+Vitest
+Jest
+xUnit
+
+# Environment / system terms
+Export
+environ
+argv
+dirs
+
+# Python stdlib / pathlib terms
+Path
+pathlib
+expanduser
+rglob
+parent
+MEMORY_BASE
+MEMORY_DIRS
+MEMORY_CACHE_DIRS
+mem_dirs
+memory_base
+
+# Public provider domains — handled by filter 0a (substring match) in daemon
+# Listed here for reference / tooling discovery. Do NOT remove the filter.
+# Microsoft / Office 365
+microsoft.com
+microsoft365.com
+office.com
+office365.com
+sharepoint.com
+onedrive.live.com
+outlook.com
+outlook.office.com
+outlook.office365.com
+stream.office.com
+login.microsoftonline.com
+login.live.com
+graph.microsoft.com
+teams.microsoft.com
+# Google
+google.com
+gmail.com
+googleapis.com
+drive.google.com
+# Dev / code hosting
+github.com
+gitlab.com
+bitbucket.org
+dev.azure.com
+# Workspace own path markers (user path is not PII to block for self)
+OneDrive
+Documentos
+Documents
+
+# HTTP / SharePoint common English nouns (frequent false PERSON/ORG)
+Accept
+Cookie
+Cookies
+Header
+Headers
+Recording
+Recordings
+File
+Files
+Folder
+Folders
+Status
+Length
+Name
+# Connection string / infra terms (false positive as PERSON)
+Server
+Password
+Database
+Localhost
+# Lorem ipsum (Latin placeholder text, not PII)
+Lorem
+consectetur
+adipiscing
+elit
+ipsum
+amet
+tempor
+eiusmod
+
+# BATS test framework annotations (not PII / not organization)
+BATS_TEST_DIRNAME
+BATS_TEST_FILENAME
+
+# ── SE-348 calibración 2026-08-28: falsos positivos de es_core_news_md ──
+# Palabras comunes / términos de workspace que el modelo ES marca como
+# PERSON/LOC/ORG sin serlo. (Los nombres reales de personas NO van aquí:
+# siguen bloqueados en destinos N1/N2.)
+Savia
+I+D
+ASIs
+ASI
+Valida
+criterio
+frónesis
+fronesis
+Gartner
+Deloitte
+OpenAI
+DeepMind
+Anthropic
+Hugging Face
+LeRobot
+Unitree
+MuJoCo
+ROS2
+sim2real
+VLA
+dominio
+destilación
+cúpula
+señales
+escenario
+recomendación
+
+# ── 2026-09-26: frontends y términos de runtime (falsos positivos PERSON/ORG/LOC) ──
+Claude Code
+Claude
+OpenCode
+Codex
+LC_ALL
+stdin
+stdout
+stderr
+Opus
+Sonnet
+Haiku
+Fable
+Qué

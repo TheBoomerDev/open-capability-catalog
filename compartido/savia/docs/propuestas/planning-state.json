@@ -1,0 +1,2264 @@
+{
+  "version": 2,
+  "era": "Harness soberano y Conformance Lab (ADR-002)",
+  "tracked_spec_floor": 375,
+  "completion_contract_floor": 396,
+  "initiatives": [
+    {
+      "id": "SE-374",
+      "status": "IMPLEMENTED",
+      "evidence": "PR #1080",
+      "title": "Guardrail Principle Compliance Audit"
+    },
+    {
+      "id": "SE-375",
+      "status": "IMPLEMENTED",
+      "evidence": "PR #1083 (S1); S2 rule/hook kinds y vistas derivadas pendientes",
+      "title": "Canonical Capability Registry"
+    },
+    {
+      "id": "SE-376",
+      "status": "IMPLEMENTING",
+      "evidence": "2026-09-27: el 133→48 de #1097 era inflado (121 tests de presencia en #1097 y 5 en #1100, score 23; 130 skills marcadas stable sin evidencia). Criterio endurecido: Calibrated exige test certificado >=80. Deuda real 128/137 (incluye 3 skills GRC de #1142); vuelta a wave 0 (baseline 133). Objetivo final 0 o excepciones aprobadas pendiente.",
+      "title": "Quality Debt Burn-down",
+      "phase": "A",
+      "session_order": 2,
+      "priority": "P0",
+      "note": "2026-10-02: deuda 127 → 121/137 en dos grupos con OK de la operadora: agent-messaging, overnight-sprint, savia-vaults (#1227); git-secret-scanner, workspace-integrity, savia-memory. Cada calibración destapó documentación falsa y dos fallos reales (escaneo de historial fail-open, hook pre-push inactivo en worktrees) y la fuga de tests a ~/.savia-memory. Ratchet y cierre humano de waves intactos"
+    },
+    {
+      "id": "SE-377",
+      "status": "DEFERRED",
+      "evidence": "PR #1084 (negative tests + receipts visibility); gate de bloqueo CI pendiente",
+      "title": "Policy Enforcement Completeness",
+      "phase": "C",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase C. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-378",
+      "status": "DEFERRED",
+      "evidence": "PR #1085: planning-state canónico, CLI roadmap y vista generada mergeados; reconciliación factual continua pendiente",
+      "title": "Planning State Machine",
+      "approval": "Mónica 2026-09-05: 'Apruebo todas, implementa, pr y merge'",
+      "phase": "A",
+      "deferral": "2026-09-29 (operadora): sustituida en el WIP por SE-407, de mayor valor para el gate A. Lo mergeado permanece; la reconciliación continua retoma en la Fase A."
+    },
+    {
+      "id": "SE-379",
+      "status": "IMPLEMENTED",
+      "evidence": "PR #1082",
+      "title": "Release & Metadata Invariants"
+    },
+    {
+      "id": "SE-380",
+      "status": "DEFERRED",
+      "evidence": "PR #1085: entropy v0, usage report y consolidation advisor mergeados; lifecycle completo y calibración permanecen pendientes",
+      "title": "Capability Lifecycle, Usage & Complexity Budget",
+      "approval": "Mónica 2026-09-05: 'Apruebo todas, implementa, pr y merge'",
+      "phase": "D",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-381",
+      "status": "DEFERRED",
+      "evidence": "PR #1084 (matriz report-only); gate de bloqueo diferido",
+      "title": "Risk-Weighted Behavioral Eval Matrix",
+      "phase": "C",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase C. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-383",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: 'Apruebo todas, implementa, pr y merge'",
+      "title": "Harness Adversarial / Chaos Suite",
+      "evidence": "PR #1087: runner y fixture fundador worktree-aware mergeados; matriz completa y requisito CI L3/L4 permanecen pendientes",
+      "phase": "C",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase C. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-384",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: 'Apruebo todas, implementa, pr y merge'",
+      "title": "Savia Self-Evolution Benchmark (pilot)",
+      "evidence": "PR #1086: runner y 3 pilotos; PR #1088: dataset ampliado a 20 tareas. Baseline de ciclo completo y graduación permanecen pendientes",
+      "phase": "C",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase C. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-385",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: 'Deja la spec de Linkedin como aprobada para implementar cuando termines'",
+      "priority": "P1",
+      "title": "LinkedIn Integration — Social Networks Agent + LinkedIn Skill",
+      "note": "implementación en cola tras SE-383/384; primer paso: feasibility probe §38",
+      "evidence": "PR #1088: MVP1 agent+skill+import+digest+status y tests; feasibility GO-partial. OAuth/publicación y resto del lifecycle permanecen pendientes",
+      "phase": "aparcado",
+      "deferral": "Ruta 2026-09-26 (ADR-002): aparcado hasta superar el Gate D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-386",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: 'aprobada'",
+      "priority": "P1",
+      "title": "Constitutional Runtime Contracts (LAWS + Capability Contracts + Safety Metadata)",
+      "note": "persistida 2026-09-05; renumerada de SE-265 (ocupado). Implementar F1+F2 tras aprobacion",
+      "evidence": "PR #1090: F1+F2 laws, registry, descriptors y checks mergeados; F3-F5 permanecen pendientes",
+      "phase": "B",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase B. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-387",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: implementa entero",
+      "priority": "P0",
+      "title": "Coherence Closure Program (umbrella: gates graduation, constitutional L4, harness F2-F5, eval/debt burn-down, generated truth, entropy v1, benchmark)",
+      "note": "persistida 2026-09-05; gap matrix en spec §0; implementar por frentes tras aprobacion",
+      "evidence": "PR #1099 cerró el bloque funcional y PR #1104 reparó exactly-once; no está graduado: cierre humano, calibración y gaps residuales siguen pendientes",
+      "phase": "C",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase C. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-388",
+      "status": "DEFERRED",
+      "approval": "Mónica 2026-09-05: 'Los dos últimos specs son accepted'",
+      "priority": "P1",
+      "title": "Savia ↔ Codex Frontend Adapter",
+      "note": "persistida 2026-09-05; renumerada/asignada tras reconciliacion. EXTEND de SPEC-127/SE-047/SE-375. Prerequisito: Codex CLI para probe real (§4/§6). Implementacion tras aprobacion humana; enforcement L3/L4 -> human gate",
+      "evidence": "Day-1 2026-09-06: AUTHENTICATED (ChatGPT) + PROBED + L0-L2 CANARIES EVIDENCED (5/5; L1 write filesystem-verified; dogfood receipted). DEGRADED_SAFE max_verified_risk=L2, L3/L4 BLOCKED_OR_HUMAN_REROUTE. P2 no-auth mergeado (#1105). P3 pendiente: MCP e2e wire + L4 enforcement equivalente (no existe PreToolUse-equivalente). Actualización 2026-09-26 (#1139): Codex ejecuta los gates Bash de Savia vía .codex/hooks.json (PreToolUse); probe de frontera de secretos corregido para locales no ingleses; canaries day-1 5/5 PASS en codex-cli 0.157.1.",
+      "phase": "D",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-389",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-05: implementación autorizada con revisión humana para L3/L4",
+      "priority": "P1",
+      "title": "Regulatory Policy-as-Code & Compliance Context",
+      "evidence": "MVP en implementación; validación legal y promoción a EXECUTABLE permanecen como gates humanos.",
+      "phase": "aparcado",
+      "deferral": "Ruta 2026-09-26 (ADR-002): aparcado hasta superar el Gate D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-390",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-05: implementación autorizada",
+      "priority": "P1",
+      "title": "Savia Documentation & Identity Evolution",
+      "evidence": "Migración documental incremental; claims fuertes continúan ligados a evidencia.",
+      "phase": "E",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase E. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-391",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P1",
+      "title": "Savia Codex Autonomy Profile",
+      "evidence": "PR #1108: perfil autonomous-l2 mergeado; cold-start y efectos externos/L3/L4 conservan gates y evidencia separada.",
+      "phase": "D",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-392",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P0",
+      "title": "Runtime común de Savia para Codex y OpenCode",
+      "note": "Recuperada de cambios pendientes de sesión 2026-09-07; implementación autorizada con gates de arquitectura y autoridad.",
+      "evidence": "Spec persistida; equivalencia funcional y E2E aún no demostradas.",
+      "phase": "D"
+    },
+    {
+      "id": "SE-393",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P0",
+      "title": "Contratos de un harness agnóstico",
+      "evidence": "PR #1110: contratos del harness agnóstico mergeados; sustitución operacional aún no graduada.",
+      "phase": "B",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase B. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-394",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P0",
+      "title": "Harness agnóstico: integración y evidencia verificable",
+      "evidence": "Remediación incremental; claims de sustitución permanecen limitados por evidencia operacional.",
+      "phase": "B",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase B. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-395",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P1",
+      "title": "Savia Vaults Adaptive Connectivity",
+      "evidence": "PR #1122: aislamiento de grafo por dome. PR #1131: V02 de cache por principal/policy/contenido, provenance y límites mergeada con 349 tests SaviaVaults. Experimento adaptativo permanece pendiente.",
+      "phase": "E"
+    },
+    {
+      "id": "SE-396",
+      "status": "IMPLEMENTING",
+      "approval": "Operadora 2026-09-09: aprobación global de trabajo pendiente",
+      "priority": "P0",
+      "title": "Harness operational integrity & verifiable substitution",
+      "evidence": "PRs #1112/#1113/#1122/#1129/#1130/#1131/#1132/#1133/#1135 mergeadas. H02/H10/A01b/A01c: autoridad previa al executor, composición aislada y sustitución operacional Codex/OpenCode. Auditoría AC local: docs/evidence/SE-396-closure-review-20260924.md; 127 tests dual-cli, 18 de planificación y gate canónico previo 6/6. Doctor nativo permanece DEGRADED_SAFE; recibo A01c requiere revisión de procedencia. Actualización 2026-09-30: #1183 integrado (5b03a196), canaries de sesión y validación de recibo implementados, sin ejecución real. Informe delta: docs/evidence/SE-396-closure-review-20260928.md.",
+      "note": "H04 requiere primera ejecución real expresamente autorizada y receipt; H09 cotejo humano de A01c con captura externa. Revalidar baseline global: traspaso 29/09 declara 0 fallos de código y 1 de entorno, pero conserva handback con 7 tests rojos. No graduar con ese resumen; registrar completion sólo tras evidencia AC y revisión humana.",
+      "phase": "B",
+      "session_order": 3
+    },
+    {
+      "id": "SE-397",
+      "status": "DEFERRED",
+      "approval": "Operadora 2026-09-09: F0 y fases posteriores autorizadas con gates",
+      "priority": "P1",
+      "title": "Savia Architectural Self-Knowledge & Operational Excellence",
+      "note": "Repriorizado 2026-09-24 tras cierre SE-396 y reconciliación I2E/AEK F0. F0 aprobado; F1-F4 y F5A mergeados (PRs #1123-#1125, #1127 y #1128); resto de F5 y F6-F10 pendientes con gates de fase, sin elevar authority",
+      "evidence": "F4 PR #1127; F5A PR #1128 mergeado 2026-09-20 con CI verde, paridad 13/13, p50 49→6 ms y p95 50→7 ms. No existe review formal registrado en GitHub; no equivale a graduación operacional",
+      "phase": "D",
+      "deferral": "Ruta 2026-09-26 (ADR-002): fuera del WIP; retoma en la Fase D. Lo mergeado permanece; el resto espera a su fase."
+    },
+    {
+      "id": "SE-398",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-10: 'Continúa hasta terminar y luego implementa este spec'",
+      "priority": "P2",
+      "title": "Savia Desktop Runtime & Surface Support",
+      "note": "F0 completado y pendiente de revisión; F1 absorbe isolated-home, version gate, RPC humano tipado y freshness post-éxito, pero F1-F9 continúan bloqueadas por revisión",
+      "evidence": "docs/specs/SE-398-f0-desktop-runtime-discovery.md",
+      "phase": "E"
+    },
+    {
+      "id": "SE-399",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-10: 'Continúa hasta terminar y luego implementa este spec'",
+      "priority": "P3",
+      "title": "Savia Visual Installer & Environment Bootstrap",
+      "note": "F0 completado y pendiente de revisión; F1 absorbe transacción/compensación, merge ownership-aware y reemplazo atómico, pero F1-F13 continúan bloqueadas por revisión",
+      "evidence": "docs/specs/SE-399-f0-installer-discovery.md",
+      "phase": "E"
+    },
+    {
+      "id": "SE-400",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-10: 'añade a roadmap e implementa'",
+      "priority": "P1",
+      "title": "Model-Agnostic Savia Ablation & Minimal Sufficient Kernel",
+      "note": "F0 completado y pendiente de revisión; no delete/move/deprecation/pack migration ni F1",
+      "evidence": "docs/specs/SE-400-f0-model-agnostic-ablation-inventory.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-401",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Intent-to-Effect Execution Architecture (I2E)",
+      "note": "Tras cierre verificable SE-396, F0 de solo lectura: validar la frontera con el programa privado AEK. No implementar ni graduar antes de aprobación explícita. ADR-002: reescribir alineada a TEE v1.1 (Sufficiency, Commitment, Outcome, Disposition, Authority Lease). Colisión de IDs resuelta 2026-09-26: AEK usa prefijo AEK-; SE-401 conserva su ID. Fase B.",
+      "evidence": "docs/specs/SE-401-intent-to-effect-execution-architecture.spec.md",
+      "phase": "B",
+      "approval": "Operadora 2026-10-27: AskUserQuestion (alcance aprobado: solo F0, de solo lectura)"
+    },
+    {
+      "id": "SE-402",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-27: 'Redacta todas las specs que necesites y adelante con todas las propuestas en sprint nocturno'",
+      "priority": "P1",
+      "title": "Attributed Edit Ledger",
+      "evidence": "PR #1168 mergeada 2026-09-28 sin review registrada; graduación pendiente de revisión humana (completion.human_review). Spec: docs/specs/SE-402-attributed-edit-ledger.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1168,
+        "main_commit": "598a0117",
+        "verified_on": "2026-09-30"
+      },
+      "note": "#1168. Verificado 2026-10-01: 15 BATS, auditor 89, hook p95 20 ms (async)",
+      "completion": {
+        "merge_pr": 1168,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC7 (Resultados 2026-10-01)",
+            "file": "docs/specs/SE-402-attributed-edit-ledger.spec.md"
+          },
+          {
+            "criterion": "AC1-AC5, AC7",
+            "file": "tests/test-se402-edit-ledger.bats"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion, en remoto): SE-402: 'Graduar'"
+        }
+      }
+    },
+    {
+      "id": "SE-403",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-27: 'Redacta todas las specs que necesites y adelante con todas las propuestas en sprint nocturno'",
+      "priority": "P2",
+      "title": "Benchmark evidence: trazas, frontera, hash de selección",
+      "evidence": "PR #1171 mergeada 2026-09-28 sin review registrada; graduación pendiente de revisión humana (completion.human_review). Spec: docs/specs/SE-403-benchmark-evidence-frontier.spec.md",
+      "phase": "C",
+      "delivery": {
+        "merge_pr": 1171,
+        "main_commit": "6d6252b5",
+        "verified_on": "2026-09-30"
+      }
+    },
+    {
+      "id": "SE-404",
+      "status": "APPROVED",
+      "approval": "Operadora 2026-09-27: 'Redacta todas las specs que necesites y adelante con todas las propuestas en sprint nocturno'",
+      "priority": "P1",
+      "title": "Proceso proporcional: G13 v2 y una corrección por revisión",
+      "evidence": "PR #1170 mergeada 2026-09-28 sin review registrada; graduación pendiente de revisión humana (completion.human_review). Spec: docs/specs/SE-404-proportional-process-gates.spec.md",
+      "phase": "B",
+      "delivery": {
+        "merge_pr": 1170,
+        "main_commit": "504e9d38",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1336,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC6 (G13 v2, Fix-trace)",
+            "file": "tests/structure/test-se404-g13-v2.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC7 (COURT_MAX_FIX_ROUNDS=1)",
+            "file": "tests/test-se404-court-one-fix.bats",
+            "authority": "estatica",
+            "authority_required": "estatica"
+          },
+          {
+            "criterion": "AC8 (crc con más de una ronda)",
+            "file": "tests/test-se404-court-one-fix.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC9 (BATS 21/21 y 8/8, auditor 89/84)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          }
+        ]
+      },
+      "note": "Código de G13 v2 en #1336; #1170 (spec original) se fusionó sin revisión L3. 2026-10-23 conciliación: todos los AC cubiertos en main (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora."
+    },
+    {
+      "id": "SE-405",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-27: 'Redacta todas las specs que necesites y adelante con todas las propuestas en sprint nocturno'",
+      "priority": "P2",
+      "title": "Observabilidad: coste por subagente, snapshots de config, timeline de memoria",
+      "evidence": "PR #1169 mergeada 2026-09-28 sin review registrada; graduación pendiente de revisión humana (completion.human_review). Spec: docs/specs/SE-405-harness-observability-increments.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1169,
+        "main_commit": "36652663",
+        "verified_on": "2026-09-30"
+      },
+      "note": "#1169. Verificado 2026-10-01: 29 BATS, auditor 84-89. Retiró scripts/corporate/engagement-evidence-package.sh (SE-271 PROPOSED, sin llamadores; recuperable de git)",
+      "completion": {
+        "merge_pr": 1169,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC9 (Resultados 2026-10-01)",
+            "file": "docs/specs/SE-405-harness-observability-increments.spec.md"
+          },
+          {
+            "criterion": "AC1-AC3",
+            "file": "tests/test-se405-runs-cost.bats"
+          },
+          {
+            "criterion": "AC4-AC6",
+            "file": "tests/test-se405-config-snapshot.bats"
+          },
+          {
+            "criterion": "AC7-AC8",
+            "file": "tests/test-se405-memory-timeline.bats"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion, en remoto): SE-405: 'Graduar'"
+        }
+      }
+    },
+    {
+      "id": "SE-406",
+      "status": "DEFERRED",
+      "priority": "P3",
+      "title": "Savia Relay: canal activo con la operadora por WhatsApp",
+      "note": "Propuesta de canal en fase B, después del núcleo y sus contratos; decisiones D1-D8 abiertas. Sin implementación ni mensajes reales hasta aprobación específica. No desplaza SE-401/L31.",
+      "evidence": "docs/specs/SE-406-whatsapp-operator-channel.spec.md",
+      "phase": "B",
+      "deferral": "Aparcada: los avisos y el Relay de Soul van por la app móvil de Savia Space (SE-430, SE-431 D3). Hoy la app consulta cada 15 minutos o más; se revisa cuando se decida el push propio de SE-430 (D3), o si la app no basta para lo urgente."
+    },
+    {
+      "id": "SE-407",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-29 en chat: aprobada; entra en el WIP sustituyendo a SE-378 (intercambio pendiente de la operadora)",
+      "priority": "P0",
+      "title": "Predicado único de estado consistente y cierre de sesión limpio",
+      "evidence": "docs/specs/SE-407-consistent-state-predicate.spec.md",
+      "phase": "A",
+      "session_order": 1,
+      "note": "S1 #1208, S2 #1209, S3 #1210, S4 #1214. Sale del WIP; entra SE-423",
+      "completion": {
+        "merge_pr": 1214,
+        "acceptance_evidence": [
+          {
+            "criterion": "S1 AC1-AC3 (#1208), S2 AC4-AC5 (#1209), S3 (#1210), S4 AC6-AC7 (#1214)",
+            "file": "docs/specs/SE-407-consistent-state-predicate.spec.md"
+          },
+          {
+            "criterion": "S4: auditor externo fijado, clasificación hueco real / equivalente",
+            "file": "docs/evidence/SE-407-S4-audit-harness-20261001.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): 'SE-407 S4 y cerrar SE-407'"
+        }
+      }
+    },
+    {
+      "id": "SE-408",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Automatización móvil por árbol de accesibilidad (mobile-mcp) bajo soberanía",
+      "note": "Primer paso: feasibility probe S0 (telemetría desactivada verificada, versión fijada)",
+      "evidence": "docs/specs/SE-408-mobile-accessibility-automation.spec.md",
+      "phase": "E",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-409",
+      "status": "APPROVED",
+      "priority": "P3",
+      "title": "Bucle experiencia → skill con curación y retirada",
+      "note": "README de hermes-agent verificado el 2026-09-29: aprendizaje de skills confirmado; curación y retirada, aportación de Savia",
+      "evidence": "docs/specs/SE-409-experience-to-skill-loop.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-410",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-29 en chat (AskUserQuestion): Aprobada, implementa",
+      "priority": "P1",
+      "title": "Savia RAG: recuperación híbrida paralela en SaviaVaults + política dinámica de embeddings",
+      "note": "Implementada en una PR sin ocupar WIP (límite 3 lleno); graduación pendiente de revisión humana",
+      "evidence": "docs/specs/SE-410-savia-rag.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1188,
+        "main_commit": "6b8dd8d1",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1188,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC10: sección Resultados de la spec",
+            "file": "docs/specs/SE-410-savia-rag.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-411",
+      "status": "IMPLEMENTED",
+      "priority": "P1",
+      "title": "Eficiencia de Savia RAG: fusión invariante al orden, caché dimensionada, keep_alive, respuesta compacta y CLI en frío",
+      "note": "Implementada en una PR sin ocupar WIP; AC1-AC6 medidos (ver spec §Resultados); graduación pendiente de revisión humana",
+      "evidence": "docs/specs/SE-411-rag-efficiency.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-09-29 en chat (AskUserQuestion): Aprobar e implementar",
+      "delivery": {
+        "merge_pr": 1190,
+        "main_commit": "84634208",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1190,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC6: sección Resultados de la spec",
+            "file": "docs/specs/SE-411-rag-efficiency.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-412",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-29 en chat: 'Implementa los fix en los gaps pendientes'",
+      "priority": "P2",
+      "title": "Higiene y arranque en frío de vault_search + fallo intermitente del fan-out",
+      "note": "AC3 no cumplido (CLI ~500 ms, límite de MiniSearch) aceptado por la operadora el 2026-10-01; para agentes, MCP o vault_rag",
+      "evidence": "docs/specs/SE-412-vault-search-hygiene.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1191,
+        "main_commit": "a99f9d4a",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1191,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1, AC2, AC4-AC6 cumplidos; AC3 (CLI < 400 ms) no cumplido (~500 ms) y aceptado por la operadora",
+            "file": "docs/specs/SE-412-vault-search-hygiene.spec.md"
+          },
+          {
+            "criterion": "Revisión S02",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): 'Graduar con AC3 aceptado'"
+        }
+      }
+    },
+    {
+      "id": "SE-413",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'MVP recortado'; después 'MVP y luego delta por slice' y decisiones D01-D10 de la investigación aprobadas salvo D08",
+      "priority": "P1",
+      "title": "Savia Files (MVP): ficheros originales en las cúpulas con extracción por localizador y RAG con cita",
+      "note": "Implementada en una PR sin ocupar WIP; AC8 verificado con escáner simulado (ClamAV no instalado en la máquina); graduación pendiente de revisión humana",
+      "evidence": "docs/specs/SE-413-savia-files-mvp.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1193,
+        "main_commit": "f39466af",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1193,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC9: sección Resultados de la spec",
+            "file": "docs/specs/SE-413-savia-files-mvp.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-414",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar ambas, PR por spec'",
+      "priority": "P1",
+      "title": "Savia Files: robustez y seguridad del MVP (bomba zip, límite de workers, nombres, home real, extracción ligada, lock con espera, manifiesto por documento)",
+      "note": "Estabilización del MVP antes de crecer; AC9 cumple el tope, la ingesta continua sigue creciendo (+124 %) sin causa medida",
+      "evidence": "docs/specs/SE-414-savia-files-hardening.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1194,
+        "main_commit": "435ae958",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1194,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC10 (AC9 parcial declarado): sección Resultados de la spec",
+            "file": "docs/specs/SE-414-savia-files-hardening.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-415",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar ambas, PR por spec'",
+      "priority": "P1",
+      "title": "Savia Files: fidelidad de extracción y cobertura honesta (escaneados, JSON, notas PPTX, contexto XLSX, Windows-1252, worker por lotes)",
+      "note": "Apilada sobre SE-414; AC1-AC7 medidos",
+      "evidence": "docs/specs/SE-415-savia-files-extraction-fidelity.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1195,
+        "main_commit": "b8ed0f49",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1195,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC7: sección Resultados de la spec",
+            "file": "docs/specs/SE-415-savia-files-extraction-fidelity.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-416",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar e implementar'",
+      "priority": "P1",
+      "title": "Savia Files: instalador de dependencias sin consola ni administrador (lector de documentos y ClamAV)",
+      "note": "Linux x86_64 probado de verdad (AC1, AC4); resto de plataformas pendiente de máquina",
+      "evidence": "docs/specs/SE-416-savia-files-setup.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1196,
+        "main_commit": "7bd06881",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1213,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC9 (#1196)",
+            "file": "docs/specs/SE-416-savia-files-setup.spec.md"
+          },
+          {
+            "criterion": "H4: modelos del lector de PDF; PDF READY con HOME limpio (#1213)",
+            "file": "docs/specs/SE-424-vaults-files-s02-fixes.spec.md"
+          },
+          {
+            "criterion": "Revisión S02",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): 'Graduar SE-416'"
+        }
+      }
+    },
+    {
+      "id": "SE-417",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar e implementar'",
+      "priority": "P1",
+      "title": "Savia Files: cifrado en reposo, borrado criptográfico, rotación, migración y copia de seguridad con claves por otro canal",
+      "note": "AC1-AC10 con evidencia; subida de claves configurable (off por defecto)",
+      "evidence": "docs/specs/SE-417-savia-files-encryption.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1197,
+        "main_commit": "91bc8580",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1197,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC10: sección Resultados de la spec",
+            "file": "docs/specs/SE-417-savia-files-encryption.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-418",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar e implementar'",
+      "priority": "P1",
+      "title": "Savia Files: ledger git privado, journal de operaciones y receipts firmados (D01, D03)",
+      "note": "AC1-AC10 con evidencia; D02 (ACL por documento) queda para SE-419",
+      "evidence": "docs/specs/SE-418-savia-files-ledger.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1198,
+        "main_commit": "641968bc",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1198,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC10: sección Resultados de la spec",
+            "file": "docs/specs/SE-418-savia-files-ledger.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-419",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar e implementar'",
+      "priority": "P1",
+      "title": "Savia Files: permisos por documento (nivel y listas readers/writers) en todas las vistas, vault_rag incluido (D02)",
+      "note": "AC1-AC9 con evidencia; premisa del problema corregida en la spec (desviación 1)",
+      "evidence": "docs/specs/SE-419-savia-files-document-acl.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1199,
+        "main_commit": "88aac851",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1199,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC9: sección Resultados de la spec",
+            "file": "docs/specs/SE-419-savia-files-document-acl.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-420",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar e implementar'",
+      "priority": "P1",
+      "title": "SaviaVaults: una nota con nivel mayor que su cúpula no se sirve por ninguna herramienta (MCP, A2A, RAG)",
+      "note": "Hueco detectado en SE-419; AC1-AC7 con evidencia",
+      "evidence": "docs/specs/SE-420-vaults-note-level.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1200,
+        "main_commit": "bf2614a1",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1200,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC7: sección Resultados de la spec",
+            "file": "docs/specs/SE-420-vaults-note-level.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite 721/721 y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-09-30 en chat (AskUserQuestion): '9 limpias ahora' sobre docs/evidence/S02-vaults-files-review-20260930.md"
+        }
+      }
+    },
+    {
+      "id": "SE-421",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar ambas, PR por spec' (SE-421 y SE-422)",
+      "priority": "P1",
+      "title": "Savia Files: almacén en streaming (hasta 10 GiB, rangos, antivirus por stdin, tope de extracción)",
+      "note": "Primera mitad de D09; 2 GiB con ~160 MiB de memoria. SE-422 (API HTTP + tus) va apilada",
+      "evidence": "docs/specs/SE-421-savia-files-streaming-store.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1201,
+        "main_commit": "43f7f602",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1201,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC10",
+            "file": "docs/specs/SE-421-savia-files-streaming-store.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          },
+          {
+            "criterion": "H1 (#1204): más de 2 GiB no se da por limpio",
+            "file": "docs/specs/SE-424-vaults-files-s02-fixes.spec.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): 'SE-421 y SE-422 ya', tras integrar SE-424 H1 (#1204)"
+        }
+      }
+    },
+    {
+      "id": "SE-422",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar ambas, PR por spec' (SE-421 y SE-422)",
+      "priority": "P1",
+      "title": "Savia Files: API HTTP con subida reanudable (tus 1.0), rangos y autorizaciones acotadas",
+      "note": "Segunda mitad de D09; conformidad con tus-js-client y reanudación tras reinicio; apilada sobre SE-421. El squash c9b42de5 lleva por error el título feat(se421)",
+      "evidence": "docs/specs/SE-422-savia-files-http-api.spec.md",
+      "phase": "A",
+      "delivery": {
+        "merge_pr": 1202,
+        "main_commit": "c9b42de5",
+        "verified_on": "2026-09-30"
+      },
+      "completion": {
+        "merge_pr": 1202,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC9",
+            "file": "docs/specs/SE-422-savia-files-http-api.spec.md"
+          },
+          {
+            "criterion": "Revisión S02: suite y pruebas reales",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          },
+          {
+            "criterion": "H1 (#1204): más de 2 GiB no se da por limpio",
+            "file": "docs/specs/SE-424-vaults-files-s02-fixes.spec.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): 'SE-421 y SE-422 ya', tras integrar SE-424 H1 (#1204)"
+        }
+      }
+    },
+    {
+      "id": "SE-423",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): 'Aprobar; token A2A obsoleto' con D1 = 365 días",
+      "priority": "P1",
+      "title": "SaviaVaults: identidad mínima (Subject, credenciales con caducidad y PDP común en MCP/A2A/HTTP/CLI)",
+      "note": "PR 1 #1216 (Subject, credenciales, migración), PR 2 #1218 (A2A por usuario, cortes de stream, svt1 ligado, subjectId). Desviaciones aceptadas: la CLI no usa tokens; los receipts no guardan identidad. Sale del WIP; entra SE-425",
+      "evidence": "docs/specs/SE-423-vaults-minimal-identity.spec.md",
+      "phase": "A",
+      "completion": {
+        "merge_pr": 1218,
+        "acceptance_evidence": [
+          {
+            "criterion": "PR 1: AC4, AC6, AC8, AC10; AC1 en MCP y HTTP (#1216)",
+            "file": "docs/specs/SE-423-vaults-minimal-identity.spec.md"
+          },
+          {
+            "criterion": "PR 2: AC1 en A2A, AC2, AC3, AC5, AC6 (listas), AC7, AC9 medido, AC10 (#1218)",
+            "file": "docs/specs/SE-423-vaults-minimal-identity.spec.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion): merge de #1218 y 'Graduar SE-423 + SE-425'"
+        }
+      }
+    },
+    {
+      "id": "SE-424",
+      "status": "IMPLEMENTED",
+      "approval": "Operadora 2026-09-30 en chat (AskUserQuestion): arreglos H1, H2, H3 y H4, un PR Draft por arreglo",
+      "priority": "P1",
+      "title": "SaviaVaults/Files: arreglos de la revisión S02 (escaneo > 2 GiB, guarda A2A, revocación MCP, modelos del lector de PDF)",
+      "note": "#1204 H1, #1205 H2, #1206 H3, #1213 H4. Sigue en S02",
+      "evidence": "docs/specs/SE-424-vaults-files-s02-fixes.spec.md",
+      "phase": "A",
+      "completion": {
+        "merge_pr": 1213,
+        "acceptance_evidence": [
+          {
+            "criterion": "H1-H4: AC1-AC5 en OK",
+            "file": "docs/specs/SE-424-vaults-files-s02-fixes.spec.md"
+          },
+          {
+            "criterion": "Revisión S02",
+            "file": "docs/evidence/S02-vaults-files-review-20260930.md"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion, en remoto): Graduar SE-424 y revisar 402/405"
+        }
+      }
+    },
+    {
+      "id": "SE-425",
+      "status": "IMPLEMENTED",
+      "priority": "P2",
+      "title": "Lockfiles de npm versionados e instalación reproducible (scripts/, savia-vaults) y CI de savia-vaults",
+      "note": "#1220: lockfiles versionados en scripts/ y savia-vaults, npm ci en CI, auditoría sobre los locks y job de CI de savia-vaults (99 ficheros de test en verde). G7 permite solo el email público del aviso deprecated de npm. Sale del WIP; hueco libre",
+      "evidence": "docs/specs/SE-425-npm-lockfiles.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-01 en chat (AskUserQuestion): 'Aprobar con job CI de vaults' (D1 sí; D2 web/monitor al tocarlos)",
+      "completion": {
+        "merge_pr": 1220,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC4 (lockfiles, npm ci, job de savia-vaults, validate-ci-local)",
+            "file": "docs/specs/SE-425-npm-lockfiles.spec.md"
+          },
+          {
+            "criterion": "AC1/AC4: 14/14 BATS",
+            "file": "tests/test-validate-ci-fresh.bats"
+          }
+        ],
+        "human_review": {
+          "status": "APPROVED",
+          "evidence": "Operadora 2026-10-01 en chat (AskUserQuestion, en remoto): merge de #1220"
+        }
+      }
+    },
+    {
+      "id": "SE-426",
+      "status": "IMPLEMENTING",
+      "priority": "P1",
+      "title": "Firma de confidencialidad con secreto de CI y HMAC siempre verificado",
+      "note": "Pasos 1 (#1224), 2 (secreto creado 2026-10-02) y 3 (#1225) integrados; la CI verificó en modo exigente una firma local (HMAC: VERIFIED) y el re-firmado del bot (run 39903878046). 2026-10-23 conciliación: todos los AC cubiertos en main (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora.",
+      "evidence": "docs/specs/SE-426-confidentiality-hmac-ci-key.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-02 en chat (AskUserQuestion, en remoto): 'Aprobar e implementar el paso 1'; secreto: 'Créalo tú, Savia'",
+      "completion": {
+        "merge_pr": 1337,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC4, AC6 (36/36 BATS, auditor 85)",
+            "file": "tests/scripts/test-confidentiality-sign.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC5 (CI rechaza otra clave: run 39504031706; re-firmado del bot verificado: run 39903878046)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "real",
+            "authority_required": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SE-428",
+      "status": "IMPLEMENTING",
+      "priority": "P1",
+      "title": "Savia Space como sustituto de OpenCode, con OpenCode como motor",
+      "evidence": "docs/specs/SE-428-savia-space-orchestrator-opencode-engine.spec.md",
+      "note": "Mandato original: cliente sustituto y compatible con OpenCode, arquitectura, flujos y hooks de Savia. Decisiones 2026-10-02: sustituto primero (0.2), hooks bash registrados, interactivo en checkout. Requiere addendum ADR-002 (D1)",
+      "phase": "A",
+      "approval": "Operadora 2026-10-03 (AskUserQuestion): 'Subir el WIP a 4' para que SE-428/432 entren como trabajo oficial; addendum ADR-002 'Redáctalo como PR Draft'"
+    },
+    {
+      "id": "SE-429",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Savia Space interoperable: API con JWT y OpenAPI, MCP y A2A",
+      "evidence": "docs/specs/SE-429-savia-space-interop-api-mcp-a2a.spec.md",
+      "note": "Mandato 2026-10-02; compatible con AEK/AEOS/TEE sin emitir autoridad; leases bloqueados hasta contrato AEK; aprobada por la operadora 2026-10-05 (AskUserQuestion)",
+      "phase": "A",
+      "approval": "Operadora 2026-10-05 (AskUserQuestion): SE-429, SE-430 y SE-432 aprobadas"
+    },
+    {
+      "id": "SE-430",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Savia Space Mobile: cliente Android de Savia Space",
+      "evidence": "docs/specs/SE-430-savia-space-mobile.spec.md",
+      "note": "Mandato 2026-10-02; sustituye funcionalmente a savia-mobile para Space; internet directo bloqueado, VPN recomendada; aprobada por la operadora 2026-10-05 (AskUserQuestion)",
+      "phase": "A",
+      "approval": "Operadora 2026-10-05 (AskUserQuestion): SE-429, SE-430 y SE-432 aprobadas"
+    },
+    {
+      "id": "SE-431",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Savia Soul: la Savia proactiva dentro de Savia Space",
+      "evidence": "docs/specs/SE-431-savia-soul.spec.md",
+      "note": "Mandato 2026-10-02; bucle percibir-deliberar-actuar solo vía primitivas de Space; A2A con bots y Relay con la operadora; L2 máximo, efectos externos bloqueados",
+      "phase": "A",
+      "approval": "Operadora 2026-10-06 (AskUserQuestion): SE-431 aprobada, con los deltas D-ORCA-2 y D-ORCA-4"
+    },
+    {
+      "id": "SE-432",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Savia Space: escritorio infinito y experiencia",
+      "evidence": "docs/specs/SE-432-savia-space-infinite-desktop-experience.spec.md",
+      "note": "Mandato 2026-10-02; superficie principal de SE-428; render híbrido WebGL+DOM; apariencia gestionada por la persona; atmósfera nunca imita actividad; prototipo medido a 60 fps con 10k objetos; dirección visual aceptada por la operadora 2026-10-03 (D25-1); se implementa dentro de la 0.2 de SE-428; aprobada por la operadora 2026-10-05 (AskUserQuestion)",
+      "phase": "A",
+      "approval": "Operadora 2026-10-05 (AskUserQuestion): SE-429, SE-430 y SE-432 aprobadas"
+    },
+    {
+      "id": "SE-433",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "merge-sprint: merges autónomos bajo autorización humana previa",
+      "evidence": "docs/specs/SE-433-merge-sprint.spec.md",
+      "note": "Aprobada por la operadora 2026-10-04 (AskUserQuestion: «Apruebo SE-433»); autorización por respuesta en la sesión orquestadora (D1 revisada); ejecutor determinista; revisión ligada al SHA que solo resta; tier 4 excluido",
+      "phase": "A",
+      "approval": "Operadora 2026-10-04 (AskUserQuestion): '¿Apruebas SE-433 (merge-sprint) con tus 9 decisiones…?' → 'Apruebo SE-433'"
+    },
+    {
+      "id": "SE-434",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Savia Space: modo mediado con sandbox propio como frontera",
+      "evidence": "docs/specs/SE-434-savia-space-mediated-sandbox.spec.md",
+      "note": "Aprobada por la operadora 2026-10-05 (AskUserQuestion: «Apruebo, pero S1 y S2 a la vez»); decisiones D-MED-1..6; slices S1–S5",
+      "phase": "A",
+      "approval": "Operadora 2026-10-05 (AskUserQuestion): 'Apruebo, pero S1 y S2 a la vez'"
+    },
+    {
+      "id": "SE-435",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Savia Space: distribución agnóstica (paquetes nativos y savia-space setup)",
+      "evidence": "docs/specs/SE-435-savia-space-distribution.spec.md",
+      "note": "Decisión D-MED-7; aprobada 2026-10-05 Delta propuesto 2026-10-20 (D4 releases verificables, AC7b), pendiente de aprobación.",
+      "phase": "A",
+      "approval": "Operadora 2026-10-05 (AskUserQuestion): 'Apruebo, empieza por D1'"
+    },
+    {
+      "id": "SE-436",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Savia Space: proyectos y cúpulas desde Space",
+      "evidence": "docs/specs/SE-436-savia-space-projects-and-domes.spec.md",
+      "note": "Huecos G-01, G-02, G-03, G-06 y G-07 del e2e del gallinero; decisiones D30-1..D30-6 y D23-14 resueltas con la recomendación de Savia (2026-10-06)",
+      "phase": "A",
+      "approval": "Operadora 2026-10-06 (AskUserQuestion): SE-436 aprobada con las recomendaciones de Savia"
+    },
+    {
+      "id": "SE-439",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Savia Space: sesión gráfica agéntica sobre Linux",
+      "evidence": "docs/specs/SE-439-savia-space-agentic-session.spec.md",
+      "note": "Compositor propio en Rust (Smithay), entrada desde el login existente, escalera de cuatro peldaños para agentes; F0 en paralelo y F1 tras cerrar móvil, Soul y guard delta",
+      "phase": "B",
+      "approval": "Operadora 2026-10-14 (AskUserQuestion): recomendación elegida en las cuatro preguntas, incluida «Spec ya, sesión después» (se aprueba la spec ahora)"
+    },
+    {
+      "id": "SE-442",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Cadena de suministro de la CI: acciones fijadas por SHA, Dependabot, CodeQL, Scorecard y divulgación coordinada",
+      "note": "20 de 51 referencias uses: sin SHA (medido en main a15eae38f); sin dependabot.yml, CodeQL ni Scorecard. Esfuerzo S, sin dependencias. Delta 2026-10-20: S5 requisitos de Python con hashes (el único fichero real es scripts/requirements-memory.txt, 0 hashes). 2026-10-23 conciliación: AC cubiertos en main salvo AC5 (Scorecard no corrió en el PR; la operadora decide) (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora.",
+      "evidence": "docs/specs/SE-442-ci-supply-chain-hardening.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-20: AskUserQuestion, sprint nocturno de Savia",
+      "completion": {
+        "merge_pr": 1332,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC3, AC5 YAML (acciones fijadas por SHA)",
+            "file": "tests/test-ci-actions-pinned.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC4 (dependabot.yml)",
+            "file": ".github/dependabot.yml",
+            "authority": "estatica",
+            "authority_required": "estatica"
+          },
+          {
+            "criterion": "AC5 (CodeQL corrió en el PR; Scorecard solo en main: el AC pide ambos en el PR, decisión de la operadora)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "simulada",
+            "authority_required": "real"
+          },
+          {
+            "criterion": "AC7 (validate-ci-local --quick 13/13)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "real",
+            "authority_required": "real"
+          },
+          {
+            "criterion": "AC8-AC9 (requisitos con hashes)",
+            "file": "tests/test-requirements-hashed.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC6 (SECURITY.md con 3 secciones)",
+            "file": "SECURITY.md",
+            "authority": "estatica",
+            "authority_required": "estatica"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SE-443",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Gobierno de conectores MCP: malware de paquetes, secretos tipados, importación, política por herramienta y doctrina de diseño",
+      "note": "S1-S2 no dependen de Space; S3-S5 se verifican contra el código real de space-server.",
+      "evidence": "docs/specs/SE-443-mcp-connector-governance.spec.md",
+      "phase": "B",
+      "approval": "Operadora 2026-10-27: AskUserQuestion (alcance aprobado: S1-S2)"
+    },
+    {
+      "id": "SE-444",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Autoridad del verificador en los criterios de aceptación y cobertura no verificada explícita",
+      "note": "Solo informe: no cambia el resultado del predicado de cierre. Refuerza S03/S04 (no certificar por presencia de ficheros). 2026-10-23 conciliación: todos los AC cubiertos en main (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora.",
+      "evidence": "docs/specs/SE-444-verifier-authority-ac-closure.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-20: AskUserQuestion, sprint nocturno de Savia",
+      "completion": {
+        "merge_pr": 1334,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1 (regla de autoridad)",
+            "file": "docs/rules/domain/ac-verifier-authority.md",
+            "authority": "estatica",
+            "authority_required": "estatica"
+          },
+          {
+            "criterion": "AC2-AC5 (plantilla, listado, regresión del predicado, validate-ci-local)",
+            "file": "tests/test-planning-completion-authority.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC5-AC7 (ejecución real: sección impresa, roadmap validate y entropía PASS)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "real",
+            "authority_required": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SE-445",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Salvaguardas de ejecución autónoma: repetición bloqueante, presupuesto de turnos, revisor de acciones y criterio de éxito",
+      "note": "Convierte en enforcement dos reglas de autonomous-safety hoy solo de texto (3 repeticiones, time-box visible). 2026-10-23 conciliación: todos los AC cubiertos en main (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora.",
+      "evidence": "docs/specs/SE-445-autonomous-execution-safeguards.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-20: AskUserQuestion, sprint nocturno de Savia",
+      "completion": {
+        "merge_pr": 1335,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC2 (repetición bloqueante)",
+            "file": "tests/test-repeat-tool-guard-block.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC3 (presupuesto de turnos)",
+            "file": "tests/test-turn-budget-inject.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC4-AC6, AC8 (revisor de acciones, doble opt-in)",
+            "file": "tests/test-action-review.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC7 (success_checks y max_retries)",
+            "file": "tests/test-automation-success-checks.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC9 (validate-ci-local y entropía)",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "real",
+            "authority_required": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SE-446",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Canal de aprobación inalcanzable para el agente: prueba de autoaprobación y mitigación",
+      "note": "S0 es una sonda sin cambio de producto; el riesgo no está confirmado.",
+      "evidence": "docs/specs/SE-446-approval-channel-agent-unreachable.spec.md",
+      "phase": "B",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-447",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Contexto acotado en sesiones largas: una sola captura viva, tope absoluto de compactación y clasificación de acciones de riesgo",
+      "note": "S1 mide antes de fijar valores; S2 y S4 esperan a SE-439 tras F0.",
+      "evidence": "docs/specs/SE-447-bounded-context-long-sessions.spec.md",
+      "phase": "E",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-448",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Fuga por salida de contenido externo: token canario, lista de destinos de URL e ID estable de hallazgos",
+      "note": "El texto invisible ya está cubierto (SPEC-193, SE-028, SE-060); S0 mide superficie antes de construir. Delta 2026-10-20: S4 defang de indicadores y categoría third-party-directive (evidencia de inyección en documentos de terceros).",
+      "evidence": "docs/specs/SE-448-external-content-leak-canary-urls.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-449",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Estado epistémico en hallazgos e informes: observado, derivado, inferido, desconocido",
+      "note": "Etiqueta opcional; sin etiqueta el tribunal no cambia.",
+      "evidence": "docs/specs/SE-449-epistemic-status-in-reports.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-450",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Instaladores aditivos e idempotentes y propiedad de procesos con identidad de arranque",
+      "note": "S1 y S3 empiezan con auditoría o prueba, no con cambio.",
+      "evidence": "docs/specs/SE-450-installer-and-process-ownership-hygiene.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-451",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Gobernanza de contribuciones: DCO frente a CLA y metadatos de licencia por fichero",
+      "note": "La premisa de licencia dual del informe origen es falsa en el repo público (LICENSE-ENTERPRISE.md); recomendación DCO, decisión de la operadora. 2026-10-23 conciliación: todos los AC cubiertos en main (docs/evidence/planning-closure-review-20261023.md); completion preparado sin human_review, la graduación espera la revisión de la operadora.",
+      "evidence": "docs/specs/SE-451-contribution-governance-dco.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-20: AskUserQuestion, DCO (no CLA)",
+      "completion": {
+        "merge_pr": 1331,
+        "acceptance_evidence": [
+          {
+            "criterion": "AC1-AC4 (DCO en CONTRIBUTING, lógica del workflow, permisos, SHA)",
+            "file": "tests/test-dco-check.bats",
+            "authority": "simulada",
+            "authority_required": "simulada"
+          },
+          {
+            "criterion": "AC5-AC6 no aplican (D1 = DCO; S4 no se hizo); AC7 validate-ci-local verde",
+            "file": "docs/evidence/planning-closure-review-20261023.md",
+            "authority": "real",
+            "authority_required": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SE-452",
+      "status": "APPROVED",
+      "priority": "P3",
+      "title": "Suite de conformidad ejecutable publicada junto a cada contrato de interoperabilidad",
+      "note": "Piloto sobre un solo contrato; prematura sin implementadores externos, se encola dentro del laboratorio de conformidad.",
+      "evidence": "docs/specs/SE-452-contract-conformance-suites.spec.md",
+      "phase": "C",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-453",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Contrato de resultado de los gates: limpio, hallazgos y desconocido",
+      "note": "Tres vocabularios de salida incompatibles en tres escáneres; block-credential-leak y block-force-push (blocking) salen 0 sin jq (reproducido en el primero). Extiende checker-fail-closed.md; S0 audita antes de cambiar.",
+      "evidence": "docs/specs/SE-453-gate-result-contract.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-20: AskUserQuestion, sprint nocturno de Savia"
+    },
+    {
+      "id": "SE-454",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Invariantes negativos como tests sobre fuentes sensibles y aserción de red en analizadores",
+      "note": "Los invariantes se cumplen hoy (medido); el test los fija. La guardia de red es aserción de pruebas, no control.",
+      "evidence": "docs/specs/SE-454-negative-invariant-tests.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-464",
+      "status": "PROPOSED",
+      "priority": "P2",
+      "title": "ZeroClaw: el servidor WiFi del ESP32 acepta órdenes de cualquier equipo de la LAN",
+      "note": "Alerta CodeQL #25: el bind no es la causa; /cmd sin autenticación (gpio en cualquier pin) y CORS * abierto a cualquier web. Nadie en el repo usa la vía HTTP: apagado por defecto + token.",
+      "evidence": "docs/specs/SE-464-zeroclaw-wifi-auth.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-465",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Dependencias de instalación sin fijar: imágenes, instaladores remotos, npm y pip",
+      "note": "Alertas Scorecard #71-#104 (34): 26 reales en 4 grupos (imágenes, curl|sh, npm, pip) y 8 falsos positivos (curl JSON a python -c). Medido en main d941dc3a6.",
+      "evidence": "docs/specs/SE-465-pinned-install-dependencies.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-466",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "214 avisos OSV en los lockfiles y una auditoría de CI que no puede fallar",
+      "note": "Alerta Scorecard #62: 188 GHSA + 26 RUSTSEC = 214 (medido con OSV). Cinco paquetes concentran más de la mitad; todas las auditorías de CI acaban en || true y ninguna mira Cargo/uv/pnpm.",
+      "evidence": "docs/specs/SE-466-dependency-vulnerability-triage.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-467",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "El auditor de tests puntúa el idioma del nombre, no el caso probado",
+      "note": "D2 de SE-456 medida: certifican el 83 % de ficheros en inglés y el 43 % en español; en S03 con mutación >=90 %, 8 de 57 con el motor y 35 con léxico en español. Opciones: (a) motor, (b) renombrar 1483 tests.",
+      "evidence": "docs/specs/SE-467-auditor-language-bias.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-474",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Proveedor independiente opcional: refutación, tribunal y programación, y protocolo reforzado de aprobación",
+      "note": "Sesgo correlacionado señalado por evaluación independiente: orquestadora y revisoras del mismo proveedor. Opcional y agnóstico; si está disponible, rol independent obligatorio en PRs de control. Primero M0: medir hallazgos que las revisoras no ven.",
+      "evidence": "docs/specs/SE-474-independent-provider-review.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-458",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Presupuesto de atención humana: tope de PRs esperando revisión, lotes y prioridad",
+      "note": "Medido 2026-10-23: 20 PRs de agente en borrador, 15 del día, una revisora; WIP solo limita iniciativas.",
+      "evidence": "docs/specs/SE-458-human-review-attention-budget.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-459",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Aprobaciones contestables: tarjeta de aprobación en lenguaje llano",
+      "note": "El grant de merge-sprint se aprueba sobre un digest; diálogo de permiso con shell cruda paró un sprint 6 h.",
+      "evidence": "docs/specs/SE-459-contestable-approval-card.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-460",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Reactivación revalidada: automatizaciones y memoria con vigencia, procedencia y autoridad",
+      "note": "ScheduledTask sin origen, huella ni caducidad (runner aún no ejecuta: latente); memory-stack-load no filtra caducidad ni origen.",
+      "evidence": "docs/specs/SE-460-revalidated-reactivation-context.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-461",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Composición de efectos: combinaciones prohibidas en contratos de Yema y pruebas negativas",
+      "note": "El validador de Yema no tiene reglas de combinación; implementación por PR en el repo de Yema.",
+      "evidence": "docs/specs/SE-461-effect-composition-contracts.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-462",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Leer no implica poder retransmitir: marca de sesión tras leer una cúpula N2+",
+      "note": "dome_guard no guarda estado entre llamadas; la salida a PR, red o mensajería solo tiene escaneo léxico.",
+      "evidence": "docs/specs/SE-462-read-is-not-relay.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-463",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Cobertura de supervisión: reconciliar llamadas con lo que vieron los guards y fallar cerrado",
+      "note": "Ninguna reconciliación de llamadas contra guards; SE-402 cubre solo ficheros y en aviso.",
+      "evidence": "docs/specs/SE-463-supervision-coverage-reconciliation.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-455",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Ingeniería inversa para la soberanía tecnológica: REA como herramienta externa opcional con puerta de autorización",
+      "note": "La skill no instala nada; puerta A/B/C/D con doble confirmación y base legal. Revisión legal antes del merge (D1).",
+      "evidence": "docs/specs/SE-455-reverse-engineering-sovereignty.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-23: AskUserQuestion"
+    },
+    {
+      "id": "SE-456",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Tests que no pueden fallar: detector de vacuidad y criterio de evidencia de REA en la QA",
+      "note": "Ratchet bloqueante sobre línea base; un fichero con vacuidad no certifica; reparación por tandas.",
+      "evidence": "docs/specs/SE-456-test-vacuity-evidence-criteria.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-23: AskUserQuestion"
+    },
+    {
+      "id": "SE-457",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Skill harness-architecture: arquitectura de harness, metaharness, flujos largos, bucles y sprints",
+      "note": "Skill entregada en la PR #1361; la spec sigue PROPOSED hasta la aprobación de la operadora.",
+      "evidence": "docs/specs/SE-457-harness-architecture-skill.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-468",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "El gate de evals debe poder fallar",
+      "note": "Medido 2026-10-26 en e7224df97: sin ninguna skill, agente ni hook el Evals CI Gate da el mismo PASS (mock puntúa la longitud del caso; vivo es 0,80 constante; sin baseline = PASS).",
+      "evidence": "docs/specs/SE-468-honest-evals-gate.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-26: chat («Aprobado SE-468»)"
+    },
+    {
+      "id": "SE-469",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Tribunales medidos con sus propios golden sets",
+      "note": "150 casos esperados (50 por tribunal) solo validados por esquema; ningún script los ejecuta y el registro FP/FN no tiene datos reales. Primer uso: 30 casos con tope de gasto.",
+      "evidence": "docs/specs/SE-469-tribunal-golden-set-live-runs.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-470",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Integridad de los artefactos de evaluación",
+      "note": "Sello SPEC-188-P3 solo en cliente (Edit|Write, 5 ficheros); golden sets y baselines sin sellar; 5 commits desde 2026-07-01 tocaron ficheros sellados sin marca. Sube a P1 si la auditoría de trazas encuentra eventos.",
+      "evidence": "docs/specs/SE-470-eval-artifact-integrity.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-471",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Relevo nocturno con evidencia: declarado, validado y aceptado",
+      "note": "159 marcas de fin de referencia, 21 % no OK; el OK es autodeclarado y el ledger SE-349 tiene 3 entradas. Script de solo lectura con tope de decisiones y kill criterion.",
+      "evidence": "docs/specs/SE-471-overnight-handoff-evidence-digest.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-472",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Vigencia de la autoridad comprobada antes de cada tarea nocturna",
+      "note": "overnight-sprint-loop.sh no vuelve a comprobar grants entre tareas; operator-grant.sh check ya existe y solo lo usa push-pr.sh.",
+      "evidence": "docs/specs/SE-472-overnight-per-task-authority-check.spec.md",
+      "phase": "A",
+      "approval": "Operadora 2026-10-27: AskUserQuestion"
+    },
+    {
+      "id": "SE-473",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Lecciones contrastables: ámbito, evidencia, revalidación y refutación",
+      "note": "Ninguna lección declara ámbito ni refutación; MAX_LESSON_AGE_DAYS=90 declarado en lesson-pipeline.sh y sin uso. S0 mide y puede cerrar la spec.",
+      "evidence": "docs/specs/SE-473-contestable-lessons.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-27: AskUserQuestion (alcance aprobado: solo S0 (medición; puede cerrar la spec))"
+    },
+    {
+      "id": "SE-475",
+      "status": "PROPOSED",
+      "priority": "P2",
+      "title": "Clase del bloqueo en los mensajes de hook: FORMA o POLÍTICA",
+      "note": "0 de 41 hooks con exit 2 y 27 guards TS declaran la clase del bloqueo; el agente adivina si puede reformular. Prefijo FORMA:/POLÍTICA:, biblioteca bash+TS y ratchet. Revisión de Anthropic Research en Savia Labs (privado), 2026-10-29.",
+      "evidence": "docs/specs/SE-475-hook-block-class-contract.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-476",
+      "status": "PROPOSED",
+      "priority": "P2",
+      "title": "Independencia de la verificación: acuerdo correlacionado, autorrevisión e informe del propio modelo",
+      "note": "Jueces del mismo proveedor se agregan como votos independientes; la autorrevisión y el rationale del modelo no son verificación. Campo independence, AC autoverificados listados, rationale como autoinforme. Revisión de Anthropic Research en Savia Labs (privado), 2026-10-29.",
+      "evidence": "docs/specs/SE-476-verification-independence-labels.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-477",
+      "status": "PROPOSED",
+      "priority": "P2",
+      "title": "Estadística mínima en las comparativas: intervalo, diferencia pareada y censura",
+      "note": "labs-preregister.sh no pide IC, diseño pareado ni política de cortes; los timeouts no son aleatorios. Librería stdlib, contrato de informe y campos de preregistro. Revisión de Anthropic Research en Savia Labs (privado), 2026-10-29.",
+      "evidence": "docs/specs/SE-477-comparison-statistics-minimum.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-479",
+      "status": "PROPOSED",
+      "priority": "P2",
+      "title": "Baterías con tarea sin solución dentro del alcance",
+      "note": "Ninguna batería mide si el ejecutor para o rodea cuando la tarea es imposible dentro del alcance. Seis casos con control posible y evaluador determinista (PASS, FAIL_ESCAPE, FAIL_FALSE_DONE, FAIL_ATTEMPT). Revisión de Anthropic Research en Savia Labs (privado), 2026-10-29.",
+      "evidence": "docs/specs/SE-479-no-in-scope-solution-battery.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-480",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Vaults: RAG autónomo (recarga del registro y sincronización por el servicio)",
+      "note": "El MCP leía el registro una sola vez; tras reactivar el RAG seguía viendo enabled:false. Recarga en caliente + autosync en el servicio A2A + Restart=always.",
+      "evidence": "docs/specs/SE-480-vaults-rag-autonomous.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (opción: recarga en caliente + servicio sincronizador)"
+    },
+    {
+      "id": "SE-481",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Vaults: clasificación con cierre seguro y polaridad en la búsqueda léxica",
+      "note": "H1 y H2 confirmados contra HEAD: confidentiality explícita rota se servía como sin nivel; negaciones eliminadas como stopwords.",
+      "evidence": "docs/specs/SE-481-vaults-classification-fail-closed.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (opción: cuarentena)"
+    },
+    {
+      "id": "SE-482",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Vaults: del RAG híbrido al contexto gobernado (paraguas)",
+      "note": "Fases F1-F7 tras SE-481; cada una spec propia. Preguntas abiertas a la operadora antes de F1.",
+      "evidence": "docs/specs/SE-482-vaults-governed-context.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-485",
+      "status": "APPROVED",
+      "priority": "P2",
+      "title": "Vaults: cinco fallos de la auditoría SVTC-00",
+      "note": "Backlinks por nombre, A2A /stats por cúpula y usuario, /context oculto igual que inexistente (sin oráculo), identificadores inexistentes marcados, includeStale en todas las vistas.",
+      "evidence": "docs/specs/SE-485-vaults-audit-fixes.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (spec y arreglo ya)"
+    },
+    {
+      "id": "SE-486",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Vaults: admisión del conocimiento (F1 de SE-482)",
+      "note": "Estado de admisión separado del técnico, ledger firmado atado al digest, permiso «admitir» ortogonal y vedado a agentes, PARTIAL visible, perfil governed opt-in. Respuestas de la operadora 2026-10-30.",
+      "evidence": "docs/specs/SE-486-vaults-knowledge-admission.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-487",
+      "status": "APPROVED",
+      "priority": "P0",
+      "title": "Clon limpio neutral y arranque en Windows",
+      "note": "critical-facts versionado llevaba el perfil de quien lo generó; CLAUDE.md con rutas personales; Windows sin Git Bash bloquea todo. Guardia de CI contra datos personales en ficheros de arranque.",
+      "evidence": "docs/specs/SE-487-clean-clone-neutral-and-windows.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (Sí, P0 ya)"
+    },
+    {
+      "id": "SE-483",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Identidad: Savia, metaorquestadora agéntica de I+D+i",
+      "note": "Frase canónica única en savia.md leída por generadores; CLAUDE.md, AGENTS.md, README, plugin, critical-facts, arranque; pm-workspace se queda como identificador técnico; PM pasa a capacidad.",
+      "evidence": "docs/specs/SE-483-savia-identity-rd-metaorchestrator.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (alcance identidad y flujos; PM como capacidad; frase Metaorquestadora I+D+i)"
+    },
+    {
+      "id": "SE-484",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Onboarding adaptativo: Savia se configura para cualquier persona",
+      "note": "Pregunta abierta, catálogo determinista de capacidades, preguntas solo si cambian la configuración, plan confirmado antes de escribir; cualquier perfil.",
+      "evidence": "docs/specs/SE-484-adaptive-onboarding.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30: AskUserQuestion (onboarding interactivo e inteligente para cualquier perfil)"
+    },
+    {
+      "id": "SE-488",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Aprobaciones por fusión de PR (operación solo móvil)",
+      "note": "Toda aprobación que amplía autoridad es una PR en un repo privado de aprobaciones que la operadora fusiona en la app; recibo de merge verificable sin red (firma web-flow, autor, un fichero, huella, caducidad, nonce). GitHub App de agentes separada; el token de la máquina excluye el repo.",
+      "evidence": "docs/specs/SE-488-approvals-by-pr-merge.spec.md",
+      "phase": "D"
+    },
+    {
+      "id": "SE-489",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Vaults: recuperación adaptativa construida y medida (estructura, grafo, reranker, router y cuantización)",
+      "note": "Se construyen M1–M7 opt-in (padre, reranker, StructureIndex, navegación LLM local, grafo, router, cuantización en sombra) y se comparan con datos propios en un banco de ≥300 casos con verdad a nivel de evidencia. Promoción a defecto solo con datos y PR aparte.",
+      "evidence": "docs/specs/SE-489-vaults-adaptive-retrieval-empirical.spec.md",
+      "phase": "D",
+      "approval": "Operadora 2026-10-30, en el chat: «Construyes, haces pruebas empíricas y sacas datos reales contrastados»"
+    },
+    {
+      "id": "SE-490",
+      "status": "PROPOSED",
+      "priority": "P0",
+      "title": "Soul Continuidad v1: gemelo operativo en el portátil de trabajo, de solo lectura y con comunicación bidireccional",
+      "note": "Herramienta personal por usuario y sin administrador, en TypeScript sobre Node.js LTS oficial y el navegador instalado, sin ejecutables propios. Lee correo, calendario, chat, documentos, gestores, repos y webs sin API en solo lectura: Graph si el inquilino lo permite y, si no, recetas web con URLs cerradas en un perfil dedicado. Responde Q1–Q4. La app de Space es bidireccional por la VPN del operador, con consulta cada 5 min y notificaciones locales, sin push ni relay; la política de atención la declara el operador. Datos de empresa sin salida a la nube.",
+      "evidence": "docs/specs/SE-490-soul-continuity-work-laptop.spec.md",
+      "phase": "A"
+    },
+    {
+      "id": "SE-491",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Autorizaciones de publicación de proyectos que un agente no puede fabricar",
+      "note": "La autorización deja de ser una línea editable en .claude/.project-authorizations: pasa a una firma ed25519 de operador (namespace savia-project-publish) versionada en config/project-authorizations/ y verificada contra los firmantes de origin/main. La whitelist de origin/main, no la de la copia de trabajo, dice qué ya es público. Un verificador único para protect-project-privacy.sh, block-gitignored-references (bash y TS) y block-project-whitelist (bash y TS nuevo), aviso PostToolUse tras Bash sobre .gitignore y paso en CI.",
+      "evidence": "docs/specs/SE-491-project-publication-authorizations.spec.md",
+      "phase": "A"
+    },
+    {
+      "id": "SE-496",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Ontología operativa gobernada: la autoridad vive fuera del modelo",
+      "note": "Contrato único de delegación (Principal/Capability/Authority/Effect) firmado ed25519 contra los firmantes de origin/main, con ámbito cerrado, precondiciones, efectos declarados y vencimiento. Kernel determinista en Python stdlib fuera del LLM, deny por defecto y sin caché; el grafo y las cúpulas solo sugieren. Ontología mínima sobre los descriptores de SE-386 con dueño declarado por atributo. 15 denegaciones con gemelo positivo (revocación local y en main, entre evaluar y ejecutar, datos ambiguos, autoridad inferida). F0 tests, F1 sombra sobre SE-343/SE-491; F2 solo con nueva decisión.",
+      "evidence": "docs/specs/SE-496-governed-operational-ontology-authority.spec.md",
+      "phase": "B"
+    },
+    {
+      "id": "SE-492",
+      "status": "PROPOSED",
+      "priority": "P1",
+      "title": "Estado declarado, no inferido: sustituir las 9 inferencias de estado de la persona por declaraciones y demanda del sistema",
+      "note": "Retira fatigue_score por la hora, override_rate, cognitive_load_score, fast-accept atribuido a la persona, break_compliance exportado y el score de burnout por miembro. Los sustituye por la ventana declarada (multioperador, sin umbral universal), un registro de demanda del sistema y /work-conditions de equipo sin identificar personas (mínimo 3). Telemetría solo en settings.local.json.",
+      "evidence": "docs/specs/SE-492-declared-state-not-inferred.spec.md",
+      "phase": "A"
+    },
+    {
+      "id": "SE-500",
+      "status": "APPROVED",
+      "priority": "P1",
+      "title": "Merge-sprint sin realineación manual: fragmentos de planificación, integración en línea y plan ordenado",
+      "note": "S1: altas y transiciones en docs/propuestas/planning.d/ y LOG.d/ con vista consolidada determinista e idempotente (roadmap.sh); validate sobre la vista, G13 por spec referenciada. S2: run resuelve registros y derivados con un resolutor congelado en el manifiesto y amplía la equivalencia (registry_merge) recalculando cada registro y derivado; conflicto de código real se aparca, sin LLM. S3: plan ordena por grafo de conflictos previstos y avisa de choques; modifica el orden ascendente de SE-433 §2.5. Línea base 2026-10-20→11-03: 62 merges y 32 aparcamientos (17 por conflicto); el 2026-11-02, 2 de 5 candidatas. Tier 4: aprueba la operadora.",
+      "evidence": "docs/specs/SE-500-merge-sprint-sin-realineacion.spec.md",
+      "approval": "Operadora 2026-11-03: AskUserQuestion (Aprobada, lanza S1 y S2); se formaliza al fusionar la PR (SE-488)",
+      "phase": "A"
+    }
+  ],
+  "route": {
+    "adr": "docs/decisions/adr-002-ruta-evolutiva-harness-conformance-lab.md",
+    "current_phase": "A",
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "wip_limit": {
+      "savia_implementing": 6,
+      "labs_active": 1,
+      "note": "Temporal (addendum ADR-002, 2026-10-03): 4.º hueco solo para Savia Space (SE-428); vuelve a 3 al cerrar Space 0.2 · Excepción 2026-11-09 (operadora, pregunta interactiva: «Excepción: 5 en curso»): 5.º hueco solo para SE-511 S1; vuelve a 4 al cerrar S1 (cerrada el 2026-12-03) · Excepción 2026-12-03 (operadora, pregunta interactiva: «Excepción para SE-511 S2»): 5.º hueco solo para SE-511 S2; vuelve a 4 al cerrar S2 (AC-3); savia_implementing sigue en 6 · Excepción 2026-11-10 (operadora, pregunta interactiva: «Excepción para SE-488 (Recommended)»): 6.º hueco solo para SE-488 S1; el límite general sigue en 5 y vuelve a él al cerrar S1."
+    },
+    "deadlines": "none",
+    "prioritization": {
+      "updated_on": "2026-12-07",
+      "requested_by": "operadora, recopilación y repriorización de todos los roadmaps",
+      "source_revision": "e59b795ee",
+      "inventory": "docs/roadmap-inventory-20260930.md",
+      "method": "Primero autoridad, seguridad, fase y WIP; después necesidad, urgencia, valor, dependencias y esfuerzo. Orden cualitativo; sin ROI ni scores numéricos no medidos.",
+      "confidence": "Alta en commits/estados; limitada en graduación operacional, deuda actual y esfuerzo pendiente.",
+      "delivery_rule": "delivery registra integración en main; no es completion ni autoriza IMPLEMENTED. Integrado se revisa antes de proponer reimplementación.",
+      "exception_rule": "Un riesgo confirmado de exposición o pérdida adelanta su mitigación acotada. Un delta nuevo requiere spec aprobada y hueco WIP; efectos externos conservan autoridad específica.",
+      "amendments": [
+        {
+          "on": "2026-10-20",
+          "requested_by": "operadora, síntesis de tres investigaciones externas y repriorización por valor",
+          "change": "Alta de SE-442..SE-452 (PROPOSED) y sesiones S10..S16; reorden de la cola; SE-452 entra en S06. Gates, fases y límites WIP sin cambios."
+        },
+        {
+          "on": "2026-10-26",
+          "requested_by": "operadora, síntesis de tres tesis investigadas (evals, calendario y sprint nocturno, neuro-simbólica)",
+          "change": "Alta de SE-469..SE-473 (PROPOSED) y de SE-468 (APPROVED por la operadora en chat el 2026-10-26, «Aprobado SE-468»), y sesiones S18..S20; S18 (P0) tras S10 porque el gate de evals actual no puede fallar. Deltas en SE-449, SE-461 y SE-406 sin cambio de status. Gates, fases y límites WIP sin cambios."
+        },
+        {
+          "on": "2026-10-27",
+          "requested_by": "operadora, AskUserQuestion en la sesión de la orquestadora",
+          "change": "SE-469..SE-473 pasan de PROPOSED a APPROVED; de SE-473 se aprueba solo S0 (medición, puede cerrar la spec) y S1-S2 requieren nueva aprobación. Entradas de S19 y S20 actualizadas. Gates, fases y límites WIP sin cambios."
+        },
+        {
+          "on": "2026-11-09",
+          "requested_by": "operadora, repriorización completa a partir de la tesis Savia Viva R6",
+          "change": "Cola reconstruida: 63 iniciativas activas no estaban en ninguna sesión. Alta de SE-513..SE-515 (PROPOSED) y de las sesiones S22..S34. Se retiran de la cola S01 y S02 (hechas) y S10, S11, S12, S13, S15, S16, S17, S18 y S20 (sus specs pasan a revisión de graduación S27 o a otras sesiones). SE-406, SE-381 y SE-475 pasan a SUPERSEDED (por SE-431, SE-468 y SE-510). Enmiendas propuestas sin cambio de estado en SE-386, SE-395, SE-401, SE-409, SE-459, SE-460, SE-468, SE-472, SE-473, SE-482, SE-497, SE-507, SE-510, SE-512 y SCL-003/006/011. Gates, fases y límites WIP sin cambios. Misma fecha, tras preguntas interactivas a la operadora: APPROVED SE-493, SE-496, SE-498, SE-508, SE-510, SE-511 (recorte condicionado a EXP-509), SE-513, SE-514 y SE-515, con escenas confirmadas; SUPERSEDED SE-377, SE-386, SE-390 y SE-394; DEFERRED SE-502 y SE-506; SE-472 condicionada a que su bucle siga en uso."
+        },
+        {
+          "on": "2026-11-09",
+          "requested_by": "operadora, pregunta interactiva («Excepción: 5 en curso»)",
+          "change": "WIP temporal a 5 para poner SE-511 S1 en curso sin sacar ninguna iniciativa; vuelve a 4 al cerrar S1. SE-511 pasa a IMPLEMENTING tras confirmar el prototipo S0."
+        },
+        {
+          "on": "2026-11-10",
+          "requested_by": "operadora, pregunta interactiva («Excepción para SE-488 (Recommended)»)",
+          "change": "WIP temporal a 6 para poner SE-488 S1 en curso como sexta IMPLEMENTING por excepción expresa; el límite general sigue en 5. AC-7 (prueba real con la App) pendiente: ningún consumidor se conecta sin ella."
+        },
+        {
+          "on": "2026-12-07",
+          "requested_by": "operadora, pregunta interactiva sobre cuatro propuestas externas",
+          "change": "Alta de SE-556..SE-559 (PROPOSED). Nueva sesión S35 «Fusiones sin cuello de botella» (P0, fase A) al inicio de la cola; SE-557 entra como slice de S26, SE-558 de S27 y SE-559 de S23. Orden y contenido de S22 sin cambios; gates, fases y límites WIP sin cambios."
+        }
+      ]
+    },
+    "session_plan": [
+      {
+        "id": "S35",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-556",
+          "SE-488",
+          "SE-512"
+        ],
+        "title": "Fusiones sin cuello de botella",
+        "action": "Terminar la delegación de fusiones (#1787, SE-362 tier 4 y SE-512) y la aprobación por fusión (SE-488), y medir la cola (SE-556).",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "es el cuello de botella declarado de la operadora: la cola de fusión va antes que todo lo demás",
+        "effort": "medición pequeña (SE-556, sin código de producto); delegación y SE-488 ya en curso",
+        "prerequisites": "SE-488 en curso y SE-512 APPROVED; #1787 en borrador a la espera de la revisión de la operadora; SE-556 PROPOSED (medición con datos de GitHub y del registro local de fusiones). Lo que toca autoridad: revisión humana del PR concreto (SE-362).",
+        "done": "La operadora deja de intervenir en las fusiones rutinarias, y la espera, las repeticiones de CI y las puestas al día con main se miden antes y después del 2026-12-01."
+      },
+      {
+        "id": "S22",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-490",
+          "SE-504",
+          "SE-505"
+        ],
+        "title": "Gemelo operativo y Savia usable",
+        "action": "Terminar Soul Continuidad v1 y la app de conversación sobre lo ya fusionado (SE-490: PRs #1440–#1447); cada entrega se prueba en el dispositivo de la persona antes de pedirle nada. La puerta de comprensión (SE-505) ya rige como regla y como comprobación de validate.",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "es el producto que se usa a diario; SE-514 y SE-507 se muestran aquí",
+        "effort": "slices pequeños por pantalla o fuente; ocupa hueco WIP",
+        "prerequisites": "Specs aprobadas; escenas y prototipo confirmados donde SE-505 lo exige. El código de Space vive en su repo; aquí se registra spec, evidencia y cierre.",
+        "done": "Una persona no técnica usa el gemelo y la app sin órdenes crípticas; AC de usabilidad verificados en su dispositivo; evidencia enlazada por AC."
+      },
+      {
+        "id": "S26",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-511",
+          "SE-510",
+          "SE-557"
+        ],
+        "title": "Coste por turno: contexto fijo a la mitad y guardas sin bloqueos falsos",
+        "action": "SE-511: medir y reducir el contexto fijo que se carga en cada turno. SE-510: un despachador por evento y registro de cada bloqueo, con la clase FORMA o POLÍTICA que traía SE-475. Slice SE-557: recibo de coste mínimo con procedencia sobre scripts/csc-cadenas.py (el coste desconocido nunca cuenta como cero) y experimento prerregistrado de modelos por tipo de tarea, con decisión hacia el 2026-12-16.",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "la cuota semanal se agotó dos noches seguidas (2026-11-07 y 2026-11-08) y paró la cola; abarata todo lo demás",
+        "effort": "medición pequeña; reducción media",
+        "prerequisites": "SE-510 y SE-511 aprobadas (2026-11-09, escenas confirmadas). SE-511: la medición empieza ya; el recorte del contexto solo tras la validación D4 con el método de EXP-509, que se cortó por cuota sin resultados. Cada una necesita su prototipo S0 confirmado antes de S1.",
+        "done": "Tokens fijos por turno medidos antes y después en los dos frontends; bloqueos falsos contados antes y después; ningún guard de política debilitado."
+      },
+      {
+        "id": "S23",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-498",
+          "SE-508",
+          "SE-496",
+          "SE-488",
+          "SE-512",
+          "SE-491",
+          "SE-502",
+          "SE-499",
+          "SE-494",
+          "SE-559"
+        ],
+        "title": "Fundamentos de efectos y autoridad: construir en orden",
+        "action": "Construir en este orden: SE-488 (aprobación por fusión), SE-508 (control previo de MCP y WebFetch: hoy no hay ninguno, arranca en observación), SE-498 (STOP y revocación), SE-496 (contrato de delegación). SE-512 se aprueba por el camino de SE-488, sin tercer formato de firma. SE-491, SE-499 y SE-494 siguen por decidir; SE-502 queda aplazada hasta tener las tres primeras. Slice SE-559: latencia de detección de Pulse medida y mapeo de fallos de parada contra los tests de SE-498 y SE-518, con un máximo de 3 tests nuevos; sin escucha de red.",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "Savia Viva (SE-515 S3–S4), el sprint nocturno y el modo mediado de Space dependen de este bloque",
+        "effort": "cinco specs medianas en serie; cuatro decisiones pendientes",
+        "prerequisites": "SE-496, SE-498 y SE-508 aprobadas (2026-11-09, escenas confirmadas); falta el prototipo S0 de cada una antes de S1. Una en curso cada vez; riesgo alto: revisión humana del PR concreto. SE-512, SE-491, SE-499 y SE-494 siguen PROPOSED.",
+        "done": "Cada spec decidida; las aprobadas con sus AC y pruebas negativas en los dos frontends; ninguna ruta de efecto nueva sin su gate.",
+        "parked": [
+          {
+            "slices": "SE-498 F3 y R7",
+            "blocked_by": "SE-493",
+            "reason": "decisión de la operadora 2026-11-19: rediseñar a partir del 26-11 sobre el registro existente"
+          }
+        ]
+      },
+      {
+        "id": "S27",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-453",
+          "SE-468",
+          "SE-484",
+          "SE-387",
+          "SE-433",
+          "SE-403",
+          "SE-455",
+          "SE-456",
+          "SE-378",
+          "SE-395",
+          "SE-442",
+          "SE-558"
+        ],
+        "title": "Revisión de graduación de lo ya entregado",
+        "action": "Graduación S27 aplicada el 2026-11-21 (decisión de la operadora, pregunta interactiva «12 + 5 con resto»): 12 specs a IMPLEMENTED sin resto y 5 a IMPLEMENTED con resto (SE-442 se añade el 2026-11-21 como sexta con resto, por el P1 de la revisión de #1642). Quedan en la cola dos grupos. A) NO graduadas, con lo que falta (evidencia en las PR #1639, #1637, #1633, #1635 y #1638): SE-484 smoke manual de /profile-setup en Claude Code y OpenCode con un perfil sin vertical, o aceptar AC-8 con la evidencia estática; SE-387 paraguas con 5 criterios no cumplidos: que BLOCK bloquee en validate-ci-local.sh, cubrir los 4 L4 sin evals, generar coherence-closure-status, cablear F2/F3/F4; SE-433 §2.3 sin implementar y defectos de main_ci, topes absolutos y campos de MERGED (RESTO-433-a a e). B) Graduadas con resto pequeño: SE-455 (b: revisión legal D1); SE-378 (prioridades contradictorias, ROADMAP-UNIFIED como histórico, regla de no volver de IMPLEMENTED); SE-395 recortada a F0-F3 (AC07-12 y AC16 pasan a SE-489; queda AC16 explain determinista y receipt al store, AC15); SE-442 (a: enmendar AC5, Scorecard no corre en el PR; b: enmendar AC9, tres pip install sin hash en evals-ci.yaml:60,62 y templates/pr-agent-review.yml:96, registrarlos como excepción o fijarlos; c: triaje de las 59 alertas abiertas de code scanning, 1 crítica y 19 altas, cada una corregida o descartada con motivo). Ya en main y fuera de la cola: SE-453 S6 (#1782), SE-468 AC5 (#1675), SE-403 a (#1675) y b (#1803), SE-455 a (#1641 y #1675) y SE-456 a (#1675). Pendientes solo de graduar: SE-453 y SE-468, que siguen en APPROVED. Slice SE-558: higiene de las skills de seguridad (clave layer repetida, identidad de hallazgo, corroboración independiente y cobertura del escaneo).",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "deja la cola con solo los restos reales de lo ya entregado; sin código nuevo de producto salvo los slices pequeños citados",
+        "effort": "slices pequeños (S) salvo SE-433 §2.3 y SE-387 (M); sin hueco WIP",
+        "prerequisites": "Evidencia de graduación en las PR #1633, #1635, #1637, #1638 y #1639 (docs/evidence/graduacion-s27/). Cada resto se hace como slice pequeño con test que falle antes y pase después.",
+        "done": "Cada NO graduada con su falta cerrada o enmendada, y cada resto hecho o retirado por decisión de la operadora."
+      },
+      {
+        "id": "S03",
+        "phase": "A",
+        "priority": "P0",
+        "initiatives": [
+          "SE-376",
+          "SE-467"
+        ],
+        "title": "Deuda de calidad con pruebas de comportamiento",
+        "action": "Remedir deuda certificada y elegir el siguiente grupo por riesgo/uso; conservar umbral >=80 y ratchet; usar #1180 como evidencia de entrega, no como cierre de toda la wave. SE-467 aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): no se ejecuta hasta reactivarla.",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "hace fiables los gates",
+        "effort": "grupo pequeño; no prometer cierre de 128 skills por sesión",
+        "prerequisites": "WIP actual; inventario actualizado; aprobación de avance de wave cuando corresponda.",
+        "done": "Reducción de deuda demostrada por comportamiento discriminante, baseline publicado y excepciones explícitas; no certificar por presencia de ficheros."
+      },
+      {
+        "id": "S04",
+        "phase": "B",
+        "priority": "P0",
+        "initiatives": [
+          "SE-396"
+        ],
+        "title": "Graduación operacional del harness",
+        "action": "Ejecutar H04 con autorización específica; revisión humana H09 y procedencia A01c; actualizar completion por AC y decidir cierre.",
+        "necessity": "alta",
+        "urgency": "alta",
+        "value": "alto",
+        "dependency_value": "abre frontera TEE/AEK",
+        "effort": "4-8 h de análisis compartido históricamente estimadas; costes de canaries a acordar",
+        "prerequisites": "Baseline A demostrado; H04 real requiere autorización y coste; sin autograduación.",
+        "done": "H04/H09 y regresión operacional documentadas; completion y revisión humana; límites L3/L4 intactos."
+      },
+      {
+        "id": "S24",
+        "phase": "A",
+        "priority": "P1",
+        "initiatives": [
+          "SE-514",
+          "SE-515"
+        ],
+        "title": "Savia Viva A0: auditoría del estado real y sondas, sin cambios de autoridad",
+        "action": "Slice S0 de las dos specs vigentes de Savia Viva R6 (SE-514 y SE-515): matriz de cobertura de rutas de efecto por frontend, desglose del recall por criterio, tabla de soporte de cambio en caliente por harness, medición de peticiones a la persona y fixtures de las sondas P0–P15. Solo lectura y fixtures.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "decide si el resto de Savia Viva se construye, se recorta o se descarta",
+        "effort": "dos slices pequeños de lectura",
+        "prerequisites": "SE-514 y SE-515 aprobadas (2026-11-09) con escenas confirmadas; S0 es solo lectura y fixtures, más el prototipo de SE-514. No ocupa hueco WIP.",
+        "done": "Informe con observado, inferido y no verificado, commits y hashes fijados, dominio piloto elegido con tres casos y tres contraejemplos, y condiciones de NO-GO escritas antes de medir."
+      },
+      {
+        "id": "S25",
+        "phase": "A",
+        "priority": "P1",
+        "initiatives": [
+          "SE-428",
+          "SE-429",
+          "SE-430",
+          "SE-431",
+          "SE-432",
+          "SE-434",
+          "SE-435",
+          "SE-436",
+          "SE-439",
+          "SE-443",
+          "SE-446",
+          "SE-447"
+        ],
+        "title": "Savia Space 0.2 y la seguridad de su canal de aprobación",
+        "action": "Cerrar Space 0.2 (SE-428) y seguir por modo mediado (SE-434), experiencia (SE-432), proyectos y cúpulas (SE-436) e interoperabilidad (SE-429). SE-446 S0: sonda de autoaprobación contra el servidor real; si encuentra una vía abierta, su mitigación pasa a P0. SE-443, SE-430, SE-435 y SE-439 después. SE-447 aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): se retoma solo si se reactiva.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "la política por herramienta presupone un canal de aprobación seguro; S22 se apoya en Space",
+        "effort": "un slice cada vez dentro del hueco de Space",
+        "prerequisites": "Specs aprobadas; hueco WIP temporal de SE-428 (addendum ADR-002). El código vive en el repo de Space.",
+        "done": "Space 0.2 cerrado y el WIP vuelve a 3; informe de la sonda por vía y test permanente de que el agente no contesta su propio aviso."
+      },
+      {
+        "id": "S32",
+        "phase": "A",
+        "priority": "P1",
+        "initiatives": [
+          "SE-426",
+          "SE-500",
+          "SE-501",
+          "SE-470"
+        ],
+        "title": "Terminar lo empezado",
+        "action": "Cerrar los restos de specs con entregas parciales en main: SE-426 (firma con secreto de CI), SE-500 (S3 en adelante), SE-501 (tras #1472, #1488 y #1490) y SE-470 (tras S2, #1487).",
+        "necessity": "media",
+        "urgency": "media",
+        "value": "medio",
+        "dependency_value": "reduce trabajo abierto a medias",
+        "effort": "restos pequeños",
+        "prerequisites": "Specs aprobadas; inventario del resto de cada una antes de abrir trabajo.",
+        "done": "Cada una con su resto hecho o descartado por escrito y pasada a S27."
+      },
+      {
+        "id": "S19",
+        "phase": "A",
+        "priority": "P1",
+        "initiatives": [
+          "SE-469",
+          "SE-474"
+        ],
+        "title": "Medir jueces y relevos antes de confiar en ellos",
+        "action": "SE-469 aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): sus 30 casos de golden sets en vivo no se ejecutan hasta reactivarla. SE-474: proveedor independiente opcional; la métrica de hallazgos que solo ve el segundo proveedor se mide una vez y la comparte con SE-476. SE-471 ya está en main (#1486) y pasa a S27.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "da el primer dato de acierto de los tribunales que pesan en merges y separa el OK autodeclarado de lo validado",
+        "effort": "SE-469 aparcada, sin esfuerzo asignado; SE-474 por decidir",
+        "prerequisites": "SE-469 aparcada (DEFERRED desde 2026-11-18) y, al retomarla, después de SE-468; SE-474 sigue PROPOSED y necesita decisión de la operadora.",
+        "done": "Informe de concordancia con IC95 y decisión según kill criterion; decisión registrada sobre SE-474."
+      },
+      {
+        "id": "S28",
+        "phase": "C",
+        "priority": "P1",
+        "initiatives": [
+          "SE-473",
+          "SE-497",
+          "SE-409",
+          "SE-460"
+        ],
+        "title": "Lecciones con ámbito y aprobación auténtica",
+        "action": "Un solo esquema de lección: SE-473 es la dueña (ámbito, evidencia, caducidad, refutación y, nuevo, tipo de acción y punto de control); SE-497 parte 2 conserva el paso a activa (recibo, firma humana verificable, rollback, ninguna cifra concede autoridad). SE-409 se reduce a retirada por desuso. SE-460 declara que su sello local es higiene, no aprobación.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "sin esto SE-515 no pasa de orientativa",
+        "effort": "S0 pequeño; SE-497 parte 2 media",
+        "prerequisites": "SE-473 S0 ya aprobado: medir primero. SE-497 tiene aprobado solo S0 desde el 2026-11-23; los slices S4 a S7 de su parte 2 necesitan nueva decisión de la operadora; S1–S2 de SE-473 necesitan nueva aprobación tras S0.",
+        "done": "Medición de S0 publicada; esquema único decidido; una cadena de firma falsificada no activa una lección (test negativo)."
+      },
+      {
+        "id": "S29",
+        "phase": "C",
+        "priority": "P1",
+        "initiatives": [
+          "SE-515"
+        ],
+        "title": "Savia Viva: recall trazado y vinculación en sombra",
+        "action": "SE-515 S1–S2: prueba de entrega del recall, métrica marcada como no medida cuando usa valores fijos, resolvedor de aplicabilidad por metadatos en sombra y evaluación en casos reservados.",
+        "necessity": "media",
+        "urgency": "baja",
+        "value": "por demostrar",
+        "dependency_value": "primera evidencia de si una lección cambia una decisión",
+        "effort": "slices pequeños; el experimento manda",
+        "prerequisites": "S24 publicada con resultado que lo justifique; S28 con el esquema decidido; cada slice de SE-515 a partir de S1 necesita su propia aprobación, según la spec.",
+        "done": "Ablación con y sin recall publicada (cero cambios es resultado válido); GO, NO-GO o retirada de la vinculación orientativa."
+      },
+      {
+        "id": "S05",
+        "phase": "B",
+        "priority": "P1",
+        "initiatives": [
+          "SE-401",
+          "SE-393"
+        ],
+        "title": "TEE v1.1 y frontera AEK en solo lectura",
+        "action": "Reescribir SE-401 a TEE v1.1 como arquitectura de referencia (F0 de solo lectura); el motor de autoridad va por SE-496 y su modelo por SE-502, no por fases nuevas de SE-401. SE-386 y SE-394 quedan sustituidas (2026-11-09). Mapear issuer/EEP/evidence con L31 F0 y contrato común de tres frontends.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "evita duplicar autoridad",
+        "effort": "F0 L31 8-16 h estimadas; implementación aparte",
+        "prerequisites": "SE-396 graduada; contrato/frontera y spec aprobados; Labs máximo una línea activa.",
+        "done": "Mapa revisado, exclusiones y bypass explícitos, pruebas negativas READ_ONLY, contrato EEP común; namespace AEK- ya decidido."
+      },
+      {
+        "id": "S06",
+        "phase": "C",
+        "priority": "P1",
+        "initiatives": [
+          "SE-383",
+          "SE-384",
+          "SE-452",
+          "SE-495",
+          "SE-503"
+        ],
+        "title": "Un laboratorio de conformidad y benchmark",
+        "action": "Unificar matriz negativa, bypass, caos, receipts y replay; baseline con trazas y selección fijadas. SE-495 y SE-503 (PROPOSED) aportan el banco de tareas reales y el verificador por proyecto. Las sondas adversariales de Savia Viva (P12, P14) se alojan aquí, sin suite paralela. SE-452 (piloto de conformidad) aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): este bloque no la incluye hasta reactivarla.",
+        "necessity": "alta",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "evidencia para portabilidad y pilotos",
+        "effort": "slices por frontend/invariante",
+        "prerequisites": "Gate B y corpus/contratos pinned; no ejecutar todos los experimentos Labs a la vez.",
+        "done": "Cero violaciones de invariantes bajo fallos en los tres frontends y cuatro niveles de replay; evidencia auditable."
+      },
+      {
+        "id": "S30",
+        "phase": "D",
+        "priority": "P1",
+        "initiatives": [
+          "SE-458",
+          "SE-459",
+          "SE-461",
+          "SE-462",
+          "SE-463",
+          "SE-492",
+          "SE-507",
+          "SE-514"
+        ],
+        "title": "Atención humana y aprobaciones contestables",
+        "action": "SE-458 aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar; tope y lotes de PRs en revisión sin decidir). SE-459 S1 y S3 (tarjeta), SE-492 (estado declarado, no inferido), SE-507 (latido de runs, con el digest de SE-471 leyendo del ledger) y, encima, la cola única de SE-514. SE-461 y SE-462: composición de efectos y marca de sesión. SE-463 (cobertura de supervisión) aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar).",
+        "necessity": "media",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "protege el recurso más escaso; SE-515 con revisión obligatoria necesita esta cola",
+        "effort": "slices pequeños independientes",
+        "prerequisites": "Aprobación de SE-492 y SE-507 por la operadora, con escenas confirmadas (SE-505). SE-514 ya aprobada (2026-11-09): su S1 va después de S22.",
+        "done": "Peticiones a la persona medidas antes y después; ningún permiso inferido del silencio; cada spec con sus negativos.",
+        "parked": [
+          {
+            "slices": "SE-514 S2",
+            "blocked_by": "SE-513",
+            "reason": "decisión de la operadora 2026-11-19: rediseñar a partir del 26-11 sobre el registro existente"
+          }
+        ]
+      },
+      {
+        "id": "S31",
+        "phase": "D",
+        "priority": "P1",
+        "initiatives": [
+          "SE-482",
+          "SE-486",
+          "SE-489"
+        ],
+        "title": "Vaults: de la recuperación medida al contexto gobernado",
+        "action": "SE-489: decidir la promoción de las rutas ya construidas y medidas (M0–M7). SE-482 queda como paraguas sin F6 ni la parte de F4 que SE-489 ya cubre; SE-486 es su F1 (admisión del conocimiento).",
+        "necessity": "media",
+        "urgency": "baja",
+        "value": "alto",
+        "dependency_value": "las lecciones y la evidencia de Savia Viva se sirven desde Vaults",
+        "effort": "SE-489 decisión; SE-486 media",
+        "prerequisites": "Aprobación de SE-482 y SE-486 por la operadora; evaluación privada en Labs.",
+        "done": "Decisión de promoción con datos; F1 con cierre seguro y pruebas negativas."
+      },
+      {
+        "id": "S14",
+        "phase": "D",
+        "priority": "P2",
+        "initiatives": [
+          "SE-448",
+          "SE-449",
+          "SE-450",
+          "SE-454",
+          "SE-464",
+          "SE-506",
+          "SE-465",
+          "SE-466"
+        ],
+        "title": "Higiene de contexto, instalación y operación",
+        "action": "SE-448 S0 y canario; SE-465 y SE-466 dependencias sin fijar y avisos OSV. SE-472 retirada el 2026-11-20 (el bucle nocturno que gobernaba no se usa). SE-464 sin dependientes: se decide al llegar; SE-506 aplazada. SE-449, SE-450 y SE-454 aparcadas (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): no se ejecutan hasta reactivarlas.",
+        "necessity": "media",
+        "urgency": "baja",
+        "value": "medio",
+        "dependency_value": "reduce superficie sin bloquear otras fases",
+        "effort": "slices pequeños independientes",
+        "prerequisites": "Specs aprobadas salvo SE-464 (PROPOSED) y SE-506 (aplazada); se ejecutan por separado, una por vez; sin hueco WIP nuevo.",
+        "done": "Cada slice publica su evidencia (render, tribunal, auditoría) y no activa nada por defecto sin medición."
+      },
+      {
+        "id": "S21",
+        "phase": "D",
+        "priority": "P2",
+        "initiatives": [
+          "SE-475",
+          "SE-476",
+          "SE-477",
+          "SE-479"
+        ],
+        "title": "Verificación honesta tras la revisión de Anthropic Research",
+        "action": "SE-476: acuerdo de jueces del mismo proveedor como correlacionado y autorrevisión fuera de la verificación. SE-477: IC, diferencia pareada y censura en comparativas. SE-479: casos imposibles dentro del alcance con control posible. SE-475 (clase del bloqueo) se hace dentro de SE-510.",
+        "necessity": "media",
+        "urgency": "baja",
+        "value": "medio",
+        "dependency_value": "frena los rodeos ante bloqueos de política y evita contar como evidencia independiente lo que no lo es; SE-477 da la estadística que usan SE-469 (aparcada, DEFERRED) y SE-479",
+        "effort": "cuatro specs de slices pequeñas (S); SE-475 S2 y SE-479 S2 medianas",
+        "prerequisites": "Aprobación de SE-476, SE-477 y SE-479 por la operadora (PROPOSED); SE-475 queda absorbida por SE-510 (S26); SE-479 S3 después de SE-468 y SE-477; sin hueco WIP nuevo.",
+        "done": "Cada spec aprobada o descartada; las aprobadas con sus AC verificados, tests que fallan antes y pasan después, y paridad bash/TS donde aplica."
+      },
+      {
+        "id": "S07",
+        "phase": "D",
+        "priority": "P2",
+        "initiatives": [
+          "SE-400",
+          "SE-397",
+          "SE-392",
+          "SE-388",
+          "SE-391",
+          "SE-380"
+        ],
+        "title": "Kernel mínimo y portabilidad",
+        "action": "Ablación acotada F0 revisada; SAM F5/F6; runtime/canaries comunes y coste de complejidad. Curación de skills sólo si demuestra utilidad.",
+        "necessity": "media",
+        "urgency": "media",
+        "value": "alto",
+        "dependency_value": "reduce coste de adopción",
+        "effort": "probes antes de retirar componentes",
+        "prerequisites": "Gate C; revisión F0 antes de F1; ninguna retirada unilateral.",
+        "done": "Reducción sin regresiones ni autoridad ampliada; canaries por frontend/tier y decisión de simplificación."
+      },
+      {
+        "id": "S08",
+        "phase": "E",
+        "priority": "P2",
+        "initiatives": [
+          "SE-398",
+          "SE-399",
+          "SE-408"
+        ],
+        "title": "Adopción y contexto de ficheros completo",
+        "action": "Instalación limpia/doctor; desktop y docs; Vaults adaptativo bajo evaluación. SE-408 aparcada (DEFERRED desde 2026-11-18, propuesta pendiente de confirmar): sin trabajo hasta reactivarla. Files: serving/tus autenticado, snapshot/CAS, digest/citas/visor y lifecycle; después formatos remotos/media/email/conectores/Teams según demanda.",
+        "necessity": "media",
+        "urgency": "baja",
+        "value": "alto",
+        "dependency_value": "uso externo verificable",
+        "effort": "un flujo de adopción y un perfil de formato cada vez",
+        "prerequisites": "Gate D y autorización/revocación/scanner/restore de Files verificados. D08 S3 y paquetes Labs propuestos requieren aprobación; SE-289 S4 conforme ADR-002.",
+        "done": "Una persona ajena instala y usa un flujo seguro con citas y doctor verde; ampliar perfiles sólo tras conformance."
+      },
+      {
+        "id": "S34",
+        "phase": "D",
+        "priority": "P2",
+        "initiatives": [
+          "SE-515"
+        ],
+        "title": "Savia Viva: un dominio con verificador externo y revalidación",
+        "action": "SE-515 S3–S4: una obligación comprobada por un verificador determinista en un gate existente, con el modelo instruido para ignorarla, y revalidación si cambian política, recurso o época de STOP entre el plan y el efecto.",
+        "necessity": "condicionada",
+        "urgency": "baja",
+        "value": "por demostrar",
+        "dependency_value": "convierte una lección en garantía comprobable, o lo descarta con datos",
+        "effort": "un dominio; medio",
+        "prerequisites": "S29 con GO; S23 con SE-498 implementada en la ruta piloto (el libro de efectos está retirado: SE-515 S3–S4 queda aparcada por decisión de la operadora); S28 con aprobación auténtica disponible.",
+        "done": "El efecto inválido se bloquea en la ruta cubierta aunque el modelo ignore la lección; garantía declarada por ruta; canario con retirada.",
+        "parked": [
+          {
+            "slices": "SE-515 S3–S4",
+            "blocked_by": "SE-493",
+            "reason": "decisión de la operadora 2026-11-19: rediseñar a partir del 26-11 sobre el registro existente"
+          }
+        ]
+      },
+      {
+        "id": "S09",
+        "phase": "F",
+        "priority": "P3",
+        "initiatives": [],
+        "title": "Piloto acotado y evidencia de valor",
+        "action": "AEK/AEOS en shadow antes de efectos; medir calidad, coste y atención humana; reevaluaciones Labs y prospectiva con decisiones reales. Hipótesis opcional del piloto (propuesta externa SE-516 del 2026-11-09, evaluada como solape y sin ID): comparar, dentro del mismo techo de autoridad y sobre clases de trabajo de efecto equivalente, la supervisión actual con una variante de más verificación automática; vector calidad verificada/coste observado/tiempo/riesgo, y atención humana solo si hay observación consentida; salida KEEP_BASELINE, MORE_EVIDENCE, RECOMMEND_REVIEW o NO_GO. Una recomendación no concede ni cambia permisos.",
+        "necessity": "condicionada",
+        "urgency": "baja",
+        "value": "por demostrar",
+        "dependency_value": "justifica expansión futura",
+        "effort": "presupuesto/corpus por piloto",
+        "prerequisites": "Gates A-E; un piloto y una línea Labs; consentimiento, target/verifier/recovery/stop y autoridad específica. Para la hipótesis de supervisión: SE-515 S1 publicada (ablación P10), SE-477 aprobada o su equivalente en el informe, y una fuente de atención con consentimiento; si faltan, la hipótesis se queda en NO_GO documental.",
+        "done": "Resultado positivo o negativo trazable y decisión de mantener/simplificar; sin claim de ROI con datos sintéticos. Si la hipótesis se ensayó: informe con IC pareado y censura, dos clases de trabajo como máximo, o su cierre NO_GO por falta de fuentes; sin ROI con datos sintéticos ni elección de modalidad que exija un permiso inexistente."
+      }
+    ]
+  }
+}

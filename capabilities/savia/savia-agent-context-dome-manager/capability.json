@@ -1,0 +1,110 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/context-dome-manager.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Arquitecto de conocimiento — disena, audita y evoluciona cupulas de contexto (SaviaVaults). Decide estructura, federacion, confidencialidad, publicacion. Planifica la digestion y clasifica el conocimiento resultante. Usar PROACTIVELY cuando: se crea una nueva cupula, se rediseña la arquitectura de conocimiento, se auditan cupulas existentes, se evalua publicacion de conocimiento, se integran fuentes externas de documentacion."
+ },
+ "id": "savia-agent-context-dome-manager",
+ "judgment": [
+  ".opencode/agents/context-dome-manager.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Nivel de permiso declarado en Savia: L4."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "context-dome-manager",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/context-dome-manager.md"
+  },
+  {
+   "concept": "INDEX.md",
+   "resolved_by": "INDEX.md"
+  },
+  {
+   "concept": "MAP.md",
+   "resolved_by": "MAP.md"
+  },
+  {
+   "concept": "docs/memory-system.md",
+   "resolved_by": "docs/memory-system.md"
+  },
+  {
+   "concept": "docs/rules/domain/context-placement-confirmation.md",
+   "resolved_by": "docs/rules/domain/context-placement-confirmation.md"
+  },
+  {
+   "concept": "scripts/knowledge-graph.sh",
+   "resolved_by": "scripts/knowledge-graph.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/context-dome-manager.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/context-dome-manager.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-drift-auditor",
+  "savia-agent-reconciler",
+  "savia-skill-bus-factor-analysis",
+  "savia-skill-context-dome",
+  "savia-skill-knowledge-graph",
+  "savia-skill-savia-vaults",
+  "savia-skill-ubiquitous-language"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/context-dome-manager.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

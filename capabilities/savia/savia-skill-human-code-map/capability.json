@@ -1,0 +1,114 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/human-code-map/DOMAIN.md",
+  "operational": ".claude/skills/human-code-map/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Pipeline de 4 fases: cargar .acm del componente → analizar código real → generar borrador narrativo → ciclo de validación humana. Output: fichero .hcm con story, modelo mental, gotchas, decisiones y debt-score."
+  ],
+  "purpose": "Usar cuando se incorpora un dev nuevo, se toca un módulo sin mapa, o alguien re-lee el mismo código repetidamente."
+ },
+ "id": "savia-skill-human-code-map",
+ "judgment": [
+  ".claude/skills/human-code-map/SKILL.md",
+  ".claude/skills/human-code-map/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede actuar sobre infraestructura.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "human-code-map",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/human-code-map/SKILL.md"
+  },
+  {
+   "concept": ".agent-maps/INDEX.acm",
+   "resolved_by": ".agent-maps/INDEX.acm"
+  },
+  {
+   "concept": ".claude/skills/human-code-map/DOMAIN.md",
+   "resolved_by": ".claude/skills/human-code-map/DOMAIN.md"
+  },
+  {
+   "concept": "docs/cognitive-debt-guide.md",
+   "resolved_by": "docs/cognitive-debt-guide.md"
+  },
+  {
+   "concept": "docs/rules/domain/hcm-maps.md",
+   "resolved_by": "docs/rules/domain/hcm-maps.md"
+  },
+  {
+   "concept": "scripts/cognitive-debt.sh",
+   "resolved_by": "scripts/cognitive-debt.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/human-code-map/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/human-code-map/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "programa-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/human-code-map/DOMAIN.md",
+  ".claude/skills/human-code-map/SKILL.md"
+ ],
+ "tags": [
+  "cognitive-debt",
+  "comprehension",
+  "documentation",
+  "mental-model",
+  "onboarding",
+  "quality"
+ ],
+ "version": "0.1.0"
+}

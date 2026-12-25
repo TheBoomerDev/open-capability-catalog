@@ -1,0 +1,90 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/enterprise-dashboard.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Argumentos: [portfolio|team-health|risk-matrix|forecast] [--project proyecto] [--team equipo] [--quarters 2]"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Enterprise analytics — portfolio metrics, team health, risk matrix, forecasting"
+ },
+ "id": "savia-command-enterprise-dashboard",
+ "judgment": [
+  ".claude/commands/enterprise-dashboard.md"
+ ],
+ "kind": "command",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "enterprise-dashboard",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/commands/enterprise-dashboard.md"
+  },
+  {
+   "concept": ".claude/skills/enterprise-analytics/SKILL.md",
+   "resolved_by": ".claude/skills/enterprise-analytics/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/enterprise-metrics.md",
+   "resolved_by": "docs/rules/domain/enterprise-metrics.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/enterprise-dashboard.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/enterprise-dashboard.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-ceo-report",
+  "savia-command-team-evaluate",
+  "savia-skill-enterprise-analytics"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/enterprise-dashboard.md"
+ ],
+ "tags": [
+  "core",
+  "mid"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,137 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/data-sovereignty-gate.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Evento del harness en JSON por la entrada estándar",
+   "Eventos en Savia: PreToolUse (Edit|Write)"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Guardarraíl «data-sovereignty-gate»: Savia Shield unified gate hook (-e omitted: grep returns 1)"
+ },
+ "id": "savia-guard-data-sovereignty-gate",
+ "judgment": [
+  ".claude/hooks/data-sovereignty-gate.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede bloquear una acción o añadir avisos.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "data-sovereignty-gate",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/hooks/data-sovereignty-gate.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/hook-input.sh",
+   "resolved_by": ".claude/hooks/lib/hook-input.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/safe-env.sh",
+   "resolved_by": ".claude/hooks/lib/safe-env.sh"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "config/sovereignty-thresholds.yaml",
+   "resolved_by": "config/sovereignty-thresholds.yaml"
+  },
+  {
+   "concept": "scripts/lib/sh01-code-allowlist.sh",
+   "resolved_by": "scripts/lib/sh01-code-allowlist.sh"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/data-sovereignty-gate.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/data-sovereignty-gate.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "programa-jq"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "programa-curl"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "programa-git"
+  },
+  {
+   "description": "Variable de entorno `CROSSWRITE_PAT`.",
+   "id": "entorno-crosswrite-pat"
+  },
+  {
+   "description": "Variable de entorno `IN_PUBLIC_PROJECT`.",
+   "id": "entorno-in-public-project"
+  },
+  {
+   "description": "Variable de entorno `SHIELD_TOKEN`.",
+   "id": "entorno-shield-token"
+  },
+  {
+   "description": "Variable de entorno `SHIELD_URL`.",
+   "id": "entorno-shield-url"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/data-sovereignty-gate.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

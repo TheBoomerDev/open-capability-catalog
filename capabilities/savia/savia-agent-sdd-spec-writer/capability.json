@@ -1,0 +1,118 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/sdd-spec-writer.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Generación y validación de Specs SDD (Spec-Driven Development) como contratos ejecutables. Usar PROACTIVELY cuando: se genera una Spec desde una Task de Azure DevOps, se refina una Spec existente, se valida que una Spec es lo suficientemente precisa para ser implementada por un agente Claude, o se crea la estructura de specs para un sprint. Este agente sintetiza el trabajo de architect y business-analyst en un contrato de implementación accionable."
+ },
+ "id": "savia-agent-sdd-spec-writer",
+ "judgment": [
+  ".opencode/agents/sdd-spec-writer.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Nivel de permiso declarado en Savia: L3."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "sdd-spec-writer",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/sdd-spec-writer.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/SKILL.md",
+   "resolved_by": ".claude/skills/spec-driven-development/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/layer-assignment-matrix.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/layer-assignment-matrix.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/references/spec-template.md",
+   "resolved_by": ".claude/skills/spec-driven-development/references/spec-template.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/agent-handoff-protocol.md",
+   "resolved_by": "docs/rules/domain/agent-handoff-protocol.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/sdd-spec-writer.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/sdd-spec-writer.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-business-analyst",
+  "savia-agent-dotnet-developer",
+  "savia-agent-frontend-developer",
+  "savia-command-security-review",
+  "savia-skill-pbi-decomposition",
+  "savia-skill-spec-driven-development"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "programa-az"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "programa-dotnet"
+  },
+  {
+   "description": "Subagentes con contexto aislado. Si el harness no los tiene, cada rol se ejecuta por turnos y se avisa de que la independencia es menor.",
+   "id": "subagentes"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/sdd-spec-writer.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

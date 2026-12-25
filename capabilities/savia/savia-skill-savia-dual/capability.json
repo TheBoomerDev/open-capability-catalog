@@ -1,0 +1,116 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/savia-dual/DOMAIN.md",
+  "operational": ".claude/skills/savia-dual/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Runs a local proxy at 127.0.0.1:8787 that routes Claude Code requests to Anthropic when available and transparently falls back to a local Ollama gemma4 instance on network failure, 5xx, 429, or timeout. Cloud for quality, local for continuity."
+  ],
+  "purpose": "Usar cuando la inferencia cloud falla, es lenta o está rate-limited y se necesita failover local."
+ },
+ "id": "savia-skill-savia-dual",
+ "judgment": [
+  ".claude/skills/savia-dual/SKILL.md",
+  ".claude/skills/savia-dual/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Ejecuta scripts locales del espacio de trabajo de Savia."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "savia-dual",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/savia-dual/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-dual.md",
+   "resolved_by": "docs/rules/domain/savia-dual.md"
+  },
+  {
+   "concept": "docs/savia-dual.md",
+   "resolved_by": "docs/savia-dual.md"
+  },
+  {
+   "concept": "scripts/savia-double-optin-check.sh",
+   "resolved_by": "scripts/savia-double-optin-check.sh"
+  },
+  {
+   "concept": "scripts/savia-dual-proxy.py",
+   "resolved_by": "scripts/savia-dual-proxy.py"
+  },
+  {
+   "concept": "scripts/setup-savia-dual.ps1",
+   "resolved_by": "scripts/setup-savia-dual.ps1"
+  },
+  {
+   "concept": "scripts/setup-savia-dual.sh",
+   "resolved_by": "scripts/setup-savia-dual.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/savia-dual/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/savia-dual/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-help",
+  "savia-command-savia-dual",
+  "savia-command-sprint-status"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/savia-dual/DOMAIN.md",
+  ".claude/skills/savia-dual/SKILL.md"
+ ],
+ "tags": [
+  "governance"
+ ],
+ "version": "0.1.0"
+}

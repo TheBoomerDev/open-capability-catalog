@@ -1,0 +1,101 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/attack-surface-mapper/DOMAIN.md",
+  "operational": ".claude/skills/attack-surface-mapper/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "OSINT y enumeracion de subdominios con subfinder, httpx, theHarvester y dnstwist. REQUIERE autorizacion explicita del propietario del dominio antes de ejecutar. Output: subdomains.txt + typosquatting.json + surface-map-{target}-YYYYMMDD.json"
+  ],
+  "purpose": "Mapear la superficie de ataque de un dominio (subdominios, OSINT, typosquatting). Usar solo en pruebas autorizadas, cuando haya que inventariar la exposición externa de un dominio propio o contratado."
+ },
+ "id": "savia-skill-attack-surface-mapper",
+ "judgment": [
+  ".claude/skills/attack-surface-mapper/SKILL.md",
+  ".claude/skills/attack-surface-mapper/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede enviar tráfico a sistemas objetivo; exige autorización de su titular.",
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "attack-surface-mapper",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/attack-surface-mapper/SKILL.md"
+  },
+  {
+   "concept": "scripts/attack-surface-map.sh",
+   "resolved_by": "scripts/attack-surface-map.sh"
+  },
+  {
+   "concept": "scripts/surface-map-authorize.sh",
+   "resolved_by": "scripts/surface-map-authorize.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/attack-surface-mapper/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/attack-surface-mapper/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-pentesting"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/attack-surface-mapper/DOMAIN.md",
+  ".claude/skills/attack-surface-mapper/SKILL.md"
+ ],
+ "tags": [
+  "attack-surface",
+  "dnstwist",
+  "osint",
+  "security",
+  "subdominios",
+  "subfinder"
+ ],
+ "version": "0.1.0"
+}

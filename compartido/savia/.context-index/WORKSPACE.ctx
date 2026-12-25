@@ -1,0 +1,45 @@
+# Workspace Context Index
+# counts: rules=147 agents=56 skills=91 commands=513 hooks=52
+> Where to find and store information at workspace level (N1 public)
+
+## Rules & Governance
+[location] docs/rules/domain/ — 147 domain rules loaded on demand via @
+[location] docs/rules/languages/ — language conventions (auto-load by file type)
+[intent: "what are the rules for X"] → scan docs/rules/domain/ by keyword
+
+## Agents
+[location] .claude/agents/ — 56 agent definitions
+[intent: "which agent handles X"] → agents-catalog.md or assignment-matrix.md
+
+## Skills & Commands
+[location] .claude/skills/ — 91 skills with SKILL.md + DOMAIN.md
+[location] .claude/commands/ — 513 slash command definitions
+[intent: "how to do X"] → scan skills by name/description
+[intent: "what command does X"] → command-catalog.md or /help
+
+## Profiles & Identity
+[location] .claude/profiles/savia.md — Savia personality
+[location] .claude/profiles/users/{slug}/ — user profiles (N3)
+
+## Agent Memory (3 levels)
+[location] public-agent-memory/{agent}/ — shared best practices (N1)
+[location] private-agent-memory/{agent}/ — org-specific patterns (N2, gitignored)
+[location] projects/{p}/agent-memory/{agent}/ — project-specific (N4)
+[digest-target] Generic best practice → public-agent-memory/
+[digest-target] Project-specific knowledge → projects/{p}/agent-memory/
+
+## Memory & Docs
+[location] ~/.claude/projects/*/memory/ — auto-memory per project context
+[location] docs/ — workspace documentation
+[location] docs/propuestas/ — SPEC proposals
+[intent: "what do we know about X"] → memory-store search or /memory-recall
+
+## Projects
+[location] projects/ — active projects: listed in CLAUDE.local.md (N2, private)
+
+## Output, Scripts, Tests
+[location] output/ — generated reports, audits, dev-sessions
+[location] scripts/ — automation scripts
+[location] .claude/hooks/ — 52 lifecycle hooks
+[location] tests/ — BATS test suites
+[digest-target] Generated reports → output/

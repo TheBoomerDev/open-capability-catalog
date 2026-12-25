@@ -1,0 +1,307 @@
+#!/usr/bin/env bash
+# propuestas-index-gen.sh — SE-222 S2: auto-generate INDEX.md for docs/propuestas/
+#
+# Scans docs/propuestas/*.md, extracts frontmatter (spec_id, title, status,
+# priority, effort, era), and generates an INDEX.md grouped by status.
+#
+# The INDEX.md is marked @generated and should NOT be hand-edited. It is
+# regenerated on demand or by a PostToolUse hook (post-spec-edit-reindex.sh).
+#
+# Sentinel compatibility (SPEC-180): the INDEX.md includes a `@generated`
+# marker so other tools know not to touch it.
+#
+# Modes:
+#   default       Generate INDEX.md (overwrites existing)
+#   --dry-run     Print to stdout, don't write file
+#   --check       Exit 1 if INDEX.md exists but is stale (different from
+#                 what would be generated); used by CI
+#
+# Usage:
+#   bash scripts/propuestas-index-gen.sh
+#   bash scripts/propuestas-index-gen.sh --dry-run
+#   bash scripts/propuestas-index-gen.sh --check
+#
+# Exit codes:
+#   0 — Success (or --check passes)
+#   1 — --check failed (stale)
+#   2 — Usage error
+#
+# Ref: SE-222 S2 OKF Adoptable Patterns (index.md progressive disclosure)
+
+set -uo pipefail
+# Orden determinista: `sort` depende del idioma del sistema; sin esto, una máquina en es_ES y la CI (C)
+# generan INDEX.md distintos y cada una ve desfasado lo que generó la otra.
+export LC_ALL=C.UTF-8
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROPUESTAS_DIR="${PROPUESTAS_DIR_OVERRIDE:-$PROJECT_ROOT/docs/propuestas}"
+INDEX_FILE="${INDEX_FILE_OVERRIDE:-$PROPUESTAS_DIR/INDEX.md}"
+
+MODE="generate"
+
+usage() {
+  cat <<EOF
+Usage: $0 [--dry-run|--check]
+
+Generate or verify $INDEX_FILE from spec files in $PROPUESTAS_DIR.
+
+Modes:
+  default       Generate INDEX.md (overwrites)
+  --dry-run     Print to stdout, don't write
+  --check       Exit 1 if INDEX.md is stale (different from generated)
+
+Exit codes:
+  0  Success / not stale
+  1  --check found drift
+  2  Usage error
+
+Ref: SE-222 S2 OKF Adoptable Patterns
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) MODE="dry-run"; shift ;;
+    --check)   MODE="check"; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "ERROR: unknown arg '$1'" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+[[ ! -d "$PROPUESTAS_DIR" ]] && { echo "ERROR: $PROPUESTAS_DIR not found" >&2; exit 2; }
+
+# El directorio por defecto ha de ser el del repo: si docs/ o docs/propuestas son enlaces, no se lee ni se
+# escribe fuera. Los *_OVERRIDE son elección explícita de quien llama.
+if [[ -z "${PROPUESTAS_DIR_OVERRIDE:-}" ]]; then
+  if [[ "$(cd "$PROPUESTAS_DIR" && pwd -P)" != "$(cd "$PROJECT_ROOT" && pwd -P)/docs/propuestas" ]]; then
+    echo "ERROR: $PROPUESTAS_DIR resolves outside the repository; refusing" >&2
+    exit 2
+  fi
+fi
+# mv sobre un directorio (o un enlace a uno) metería el índice dentro de él.
+[[ -d "$INDEX_FILE" ]] && { echo "ERROR: $INDEX_FILE is a directory; refusing" >&2; exit 2; }
+
+# Extract a YAML frontmatter field from a file. Returns empty string if absent.
+get_field() {
+  local file="$1" field="$2"
+  awk -v fld="$field" '
+    NR==1 && $0 != "---" { exit }
+    NR==1 { in_fm=1; next }
+    in_fm && /^---$/ { exit }
+    in_fm && $0 ~ "^"fld"[[:space:]]*:" {
+      sub("^"fld"[[:space:]]*:[[:space:]]*", "")
+      gsub(/^"|"$/, "")
+      print
+      exit
+    }
+  ' "$file"
+}
+
+# Status categories (display order)
+STATUSES=(PROPOSED DRAFT APPROVED ACCEPTED IN_PROGRESS IMPLEMENTED DONE DEPRECATED REJECTED DISCARDED SUPERSEDED RETIRED UNLABELED)
+
+# Normalize a status string to one of the canonical categories (case-insensitive)
+normalize_status() {
+  local s="$1"
+  s="${s^^}"  # uppercase
+  for canonical in "${STATUSES[@]}"; do
+    [[ "$s" == "$canonical" ]] && { printf '%s' "$canonical"; return; }
+  done
+  # Special cases
+  case "$s" in
+    PROPOSED*|PROPUESTO*) printf 'PROPOSED' ;;
+    DRAFT*) printf 'DRAFT' ;;
+    APPROVED*|APROBADO*) printf 'APPROVED' ;;
+    ACCEPTED*|ACEPTADO*) printf 'ACCEPTED' ;;
+    IN_PROGRESS*|EN_PROGRESO*) printf 'IN_PROGRESS' ;;
+    IMPLEMENTED*|IMPLEMENTADO*|DONE*) printf 'IMPLEMENTED' ;;
+    REJECTED*|RECHAZADO*) printf 'REJECTED' ;;
+    DEPRECATED*) printf 'DEPRECATED' ;;
+    RETIRED*) printf 'RETIRED' ;;
+    DISCARDED*|DESCARTADO*) printf 'DISCARDED' ;;
+    SUPERSEDED*) printf 'SUPERSEDED' ;;
+    *) printf 'UNLABELED' ;;
+  esac
+}
+
+# Celda de tabla segura (en REPLY): sin tabuladores (separan columnas internas), sin `|` y sin `<` que abra
+# HTML o un comentario. `<4KB` no abre nada y se deja como está.
+clean_cell() {
+  local v="${1//$'\t'/ }" next
+  v="${v//$'\r'/}"
+  v="${v//|/-}"
+  while [[ "$v" =~ \<([A-Za-z!/?]) ]]; do
+    next="${BASH_REMATCH[1]}"
+    v="${v//"<$next"/"&lt;$next"}"
+  done
+  REPLY="$v"
+}
+
+# Generate the INDEX.md content to stdout
+generate_index() {
+  local total_count=0
+  local timestamp
+  timestamp="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+  printf '<!-- @generated by scripts/propuestas-index-gen.sh — DO NOT EDIT -->\n'
+  printf '<!-- Last regenerated: %s -->\n' "$timestamp"
+  printf '# Specs Index\n\n'
+  printf '> Auto-generated index of specs in docs/propuestas/, grouped by status.\n'
+  printf '> Ref: SE-222 S2 OKF Adoptable Patterns (index.md progressive disclosure).\n'
+  printf '> To regenerate: `bash scripts/propuestas-index-gen.sh`\n\n'
+
+  # Build a sortable table: status|spec_id|title|priority|effort|era|filename
+  local tmp
+  tmp="$(mktemp)"
+  while IFS= read -r -d '' file; do
+    # Skip non-spec files (LOG.md, INDEX.md, README.md, etc.)
+    local basename_f
+    basename_f="$(basename "$file")"
+    case "$basename_f" in
+      LOG.md|INDEX.md|README.md|index.md|log.md|_template*.md) continue ;;
+    esac
+
+    # Skip files without frontmatter
+    local first_line
+    first_line="$(head -1 "$file" 2>/dev/null)"
+    [[ "$first_line" != "---" ]] && continue
+
+    local spec_id title status priority effort era
+    spec_id="$(get_field "$file" "spec_id")"
+    title="$(get_field "$file" "title")"
+    status="$(get_field "$file" "status")"
+    priority="$(get_field "$file" "priority")"
+    effort="$(get_field "$file" "effort")"
+    era="$(get_field "$file" "era")"
+
+    # Fallback: derive spec_id from filename or alternative field "id:"
+    if [[ -z "$spec_id" ]]; then
+      spec_id="$(get_field "$file" "id")"
+    fi
+    if [[ -z "$spec_id" ]]; then
+      # Extract first SE-NNN or SPEC-NNN pattern from filename
+      spec_id="$(basename "$file" .md | grep -oE '^(SE|SPEC)-[A-Z0-9]+(-[0-9]+)?' | head -1)"
+    fi
+    if [[ -z "$spec_id" ]]; then
+      # Use filename as ID (truncated to 25 chars)
+      spec_id="$(basename "$file" .md)"
+      spec_id="$(printf '%s' "${spec_id//[[:cntrl:]]/ }" | cut -c1-25)"
+      spec_id="${spec_id//\\/\\\\}"
+      spec_id="${spec_id//\[/\\[}"
+      spec_id="${spec_id//\]/\\]}"
+      spec_id="${spec_id//\`/\\\`}"
+      spec_id="${spec_id//>/"&gt;"}"
+      # GFM enlaza solo `www.`, correos, `mailto:` y `xmpp:` (`://` no cabe en un nombre, no hay `/`).
+      # Un U+2060 invisible corta el patrón.
+      spec_id="$(printf '%s' "$spec_id" | sed -E \
+        -e $'s/(www)\\./\\1\u2060./Ig' -e $'s/(mailto|xmpp):/\\1\u2060:/Ig' -e $'s/@/\u2060@/g')"
+    fi
+
+    # Fallback: derive status
+    status_norm="$(normalize_status "${status:-UNLABELED}")"
+
+    # Sanitize every frontmatter value before it reaches the table
+    clean_cell "$spec_id"; spec_id="$REPLY"
+    clean_cell "$title"; title="$REPLY"
+    clean_cell "$priority"; priority="$REPLY"
+    clean_cell "$effort"; effort="$REPLY"
+    clean_cell "$era"; era="$REPLY"
+
+    # Un salto o un tabulador en el nombre partiría el registro: viajan codificados y python los recupera.
+    local fname="${basename_f//%/%25}"
+    fname="${fname//$'\t'/%09}"
+    fname="${fname//$'\n'/%0A}"
+    fname="${fname//$'\r'/%0D}"
+
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$status_norm" "$spec_id" "$title" "$priority" "$effort" "$era" "$fname" >> "$tmp"
+    total_count=$((total_count + 1))
+  done < <(find "$PROPUESTAS_DIR" -maxdepth 2 -type f -name "*.md" -print0 | sort -z)
+
+  # Per-status sections (rendered via python to handle empty fields correctly)
+  for st in "${STATUSES[@]}"; do
+    local count
+    count=$(awk -F'\t' -v s="$st" '$1==s' "$tmp" | wc -l)
+    [[ "$count" -eq 0 ]] && continue
+    printf '## %s (%d)\n\n' "$st" "$count"
+    printf '| ID | Title | Priority | Effort | Era | File |\n'
+    printf '|---|---|---|---|---|---|\n'
+    awk -F'\t' -v s="$st" '$1==s' "$tmp" | sort | python3 -c '
+import os, re, sys
+
+# El nombre de fichero es dato ajeno. Uno normal (también con acentos) sale tal cual.
+def pct(c):
+    return "".join("%%%02X" % b for b in os.fsencode(c))
+
+def link_text(name):
+    name = "".join(c if c.isprintable() else pct(c) for c in name)
+    name = re.sub(r"([\\\[\]`|])", r"\\\1", name)
+    return name.replace("<", "&lt;").replace(">", "&gt;")
+
+def link_dest(name):
+    return "".join(pct(c) if c in " %|<>()[]\\`\"#?&" or not c.isprintable() else c for c in name)
+
+for line in sys.stdin:
+    parts = line.rstrip("\n").split("\t")
+    while len(parts) < 7:
+        parts.append("")
+    _, sid, title, prio, eff, era, fname = parts[:7]
+    title = title or "—"
+    prio = prio or "—"
+    eff = eff or "—"
+    era = era or "—"
+    if fname:
+        fname = re.sub("%(25|09|0A|0D)", lambda m: chr(int(m[1], 16)), fname)
+        print(f"| {sid} | {title} | {prio} | {eff} | {era} | [{link_text(fname)}](./{link_dest(fname)}) |")
+    else:
+        print(f"| {sid} | {title} | {prio} | {eff} | {era} | — |")
+'
+    printf '\n'
+  done
+
+  printf -- '---\n\n'
+  printf '**Total specs**: %d\n' "$total_count"
+  # En un tramo de código solo escapan el acento grave y el salto de línea.
+  local source_dir="${PROPUESTAS_DIR#"$PROJECT_ROOT"/}"
+  source_dir="${source_dir//\`/\'}"
+  printf '**Source**: `%s`\n' "${source_dir//[[:cntrl:]]/ }"
+
+  rm -f "$tmp"
+}
+
+case "$MODE" in
+  generate)
+    # mktemp crea un fichero nuevo (O_EXCL): un INDEX.md.tmp enlazado de antemano no se sigue.
+    tmp_index="$(mktemp "$INDEX_FILE.XXXXXX")" || { echo "ERROR: cannot create temp file for $INDEX_FILE" >&2; exit 2; }
+    trap 'rm -f "$tmp_index"' EXIT
+    chmod "$(printf '%o' $((0666 & ~8#$(umask))))" "$tmp_index"
+    generate_index > "$tmp_index"
+    # Idempotente: si solo cambiaría la marca de tiempo, no se reescribe (evita
+    # diffs espurios en cada edición de spec vía post-spec-edit-reindex).
+    if [[ -f "$INDEX_FILE" ]] && diff -q <(grep -v '^<!-- Last regenerated:' "$INDEX_FILE") \
+         <(grep -v '^<!-- Last regenerated:' "$tmp_index") >/dev/null; then
+      rm -f "$tmp_index"
+      echo "Unchanged: $INDEX_FILE"
+    else
+      mv "$tmp_index" "$INDEX_FILE"
+      echo "Wrote: $INDEX_FILE"
+    fi
+    ;;
+  dry-run)
+    generate_index
+    ;;
+  check)
+    current=""
+    [[ -f "$INDEX_FILE" ]] && current="$(cat "$INDEX_FILE")"
+    generated="$(generate_index)"
+    # Strip the timestamp line for comparison
+    current_no_ts="$(printf '%s' "$current" | grep -v '^<!-- Last regenerated:')"
+    generated_no_ts="$(printf '%s' "$generated" | grep -v '^<!-- Last regenerated:')"
+    if [[ "$current_no_ts" != "$generated_no_ts" ]]; then
+      echo "STALE: $INDEX_FILE differs from generated (excluding timestamp)" >&2
+      echo "Run: bash scripts/propuestas-index-gen.sh" >&2
+      exit 1
+    fi
+    echo "OK: $INDEX_FILE is up-to-date"
+    ;;
+esac

@@ -1,0 +1,99 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/pbi-prd.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Genera un Product Requirements Document (PRD) para un PBI. Lee el JTBD previo (si existe) y formaliza los requisitos funcionales, no funcionales, dependencias, riesgos y criterios de aceptación enriquecidos. Paso previo a /pbi-decompose."
+ },
+ "id": "savia-command-pbi-prd",
+ "judgment": [
+  ".claude/commands/pbi-prd.md"
+ ],
+ "kind": "command",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "pbi-prd",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/commands/pbi-prd.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/SKILL.md",
+   "resolved_by": ".claude/skills/product-discovery/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/references/prd-template.md",
+   "resolved_by": ".claude/skills/product-discovery/references/prd-template.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/pbi-prd.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/pbi-prd.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-command-pbi-decompose",
+  "savia-command-pbi-jtbd",
+  "savia-skill-product-discovery"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "programa-az"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/pbi-prd.md"
+ ],
+ "tags": [
+  "core"
+ ],
+ "version": "0.1.0"
+}

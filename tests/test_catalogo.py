@@ -13,7 +13,7 @@ class Pruebas(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.tmp = Path(t.name)
-        shutil.copytree(RAIZ / "capabilities", self.tmp / "capabilities")
+        shutil.copytree(RAIZ / "capabilities/independencia-de-fuentes", self.tmp / "capabilities/independencia-de-fuentes")
         (self.tmp / "retiradas.json").write_text("[]")
         self.cap = self.tmp / "capabilities/independencia-de-fuentes"
 
@@ -81,6 +81,13 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(json.loads(c.construir_indice(self.tmp)["index.json"])["capabilities"][0]["status"], "withdrawn")
         (self.tmp / "retiradas.json").write_text(json.dumps([r]))
         self.falla("incompleta", c.construir_indice, self.tmp)
+
+    def test_savia_se_empaqueta_autocontenida(self):
+        for i in ("savia-command-sprint-status", "savia-agent-court-orchestrator"):
+            z = c.empaquetar(RAIZ / "capabilities/savia" / i, self.tmp / "d")
+            d, _ = c.verificar(z)
+            self.assertEqual(d["id"], i)
+            self.assertIn("LICENSE", {r["path"] for r in d["inventory"]})
 
 
 if __name__ == "__main__":

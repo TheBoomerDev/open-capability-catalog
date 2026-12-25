@@ -1,0 +1,118 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/tech-research-agent/DOMAIN.md",
+  "operational": ".claude/skills/tech-research-agent/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Agente de investigacion tecnica autonoma: investiga temas, genera informes y notifica al humano designado. Output: informe en output/research-*. Rama agent/research-*."
+  ],
+  "purpose": "Usar cuando se necesita investigación técnica autónoma sobre un tema específico."
+ },
+ "id": "savia-skill-tech-research-agent",
+ "judgment": [
+  ".claude/skills/tech-research-agent/SKILL.md",
+  ".claude/skills/tech-research-agent/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede consultar la red.",
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "tech-research-agent",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/tech-research-agent/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "docs/rules/domain/loop-phasing.md",
+   "resolved_by": "docs/rules/domain/loop-phasing.md"
+  },
+  {
+   "concept": "docs/rules/domain/research-stack.md",
+   "resolved_by": "docs/rules/domain/research-stack.md"
+  },
+  {
+   "concept": "scripts/coherence-court.sh",
+   "resolved_by": "scripts/coherence-court.sh"
+  },
+  {
+   "concept": "scripts/savia-double-optin-check.sh",
+   "resolved_by": "scripts/savia-double-optin-check.sh"
+  },
+  {
+   "concept": "scripts/scrapling-fetch.sh",
+   "resolved_by": "scripts/scrapling-fetch.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/tech-research-agent/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/tech-research-agent/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-command-coherence-court",
+  "savia-command-tech-research"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/tech-research-agent/DOMAIN.md",
+  ".claude/skills/tech-research-agent/SKILL.md"
+ ],
+ "tags": [
+  "autonomous",
+  "investigation",
+  "reports",
+  "research",
+  "sdd-framework"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,97 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/meeting-digest.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Digestion de transcripciones de reuniones (VTT, DOCX, TXT). Extrae datos estructurados de personas, contexto de negocio y action items. Delega el juicio de confidencialidad en meeting-confidentiality-judge y el analisis de riesgos en meeting-risk-analyst (tier heavy). Usar PROACTIVELY cuando: se procesan transcripciones de one-to-one, se actualizan perfiles de equipo desde reuniones, o se necesita extraer informacion de negocio de una conversacion grabada."
+ },
+ "id": "savia-agent-meeting-digest",
+ "judgment": [
+  ".opencode/agents/meeting-digest.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Nivel de permiso declarado en Savia: L4."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "meeting-digest",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".opencode/agents/meeting-digest.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "README.md",
+   "resolved_by": "README.md"
+  },
+  {
+   "concept": "docs/rules/domain/transcription-resolution.md",
+   "resolved_by": "docs/rules/domain/transcription-resolution.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/meeting-digest.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/meeting-digest.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-meeting-confidentiality-judge",
+  "savia-agent-meeting-risk-analyst",
+  "savia-command-agent-memory"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Subagentes con contexto aislado. Si el harness no los tiene, cada rol se ejecuta por turnos y se avisa de que la independencia es menor.",
+   "id": "subagentes"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/meeting-digest.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

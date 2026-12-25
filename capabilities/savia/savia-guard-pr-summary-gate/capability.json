@@ -1,0 +1,116 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/pr-summary-gate.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Evento del harness en JSON por la entrada estándar",
+   "Eventos en Savia: PreToolUse (Bash)"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de entrada."
+  ],
+  "purpose": "Guardarraíl «pr-summary-gate»: Bloquea gh pr create si .pr-summary.md no pasa revision LLM"
+ },
+ "id": "savia-guard-pr-summary-gate",
+ "judgment": [
+  ".claude/hooks/pr-summary-gate.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede bloquear una acción o añadir avisos."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "pr-summary-gate",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/hooks/pr-summary-gate.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/hook-input.sh",
+   "resolved_by": ".claude/hooks/lib/hook-input.sh"
+  },
+  {
+   "concept": "docs/rules/domain/pr-natural-language-summary.md",
+   "resolved_by": "docs/rules/domain/pr-natural-language-summary.md"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/pr-summary-gate.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/pr-summary-gate.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "GitHub CLI (`gh`).",
+   "id": "programa-gh"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "programa-python3"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "programa-curl"
+  },
+  {
+   "description": "Variable de entorno `ANTHROPIC_API_KEY`.",
+   "id": "entorno-anthropic-api-key"
+  },
+  {
+   "description": "Variable de entorno `ANTHROPIC_BASE_URL`.",
+   "id": "entorno-anthropic-base-url"
+  },
+  {
+   "description": "Variable de entorno `PROXY_URL`.",
+   "id": "entorno-proxy-url"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/pr-summary-gate.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

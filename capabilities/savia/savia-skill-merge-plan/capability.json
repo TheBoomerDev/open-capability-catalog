@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/merge-plan/DOMAIN.md",
+  "operational": ".claude/skills/merge-plan/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Plan ordenado de merge-sprint (SE-500 S3): order y collisions en el manifiesto, cubiertos por el digest; avisos de choque para la pregunta del grant."
+  ],
+  "purpose": "Prepara el plan ordenado de un merge-sprint y lee sus choques previstos. Usar cuando se va a pedir un grant de merge, se revisa el orden del manifiesto, o aparece «#A chocará con #B»."
+ },
+ "id": "savia-skill-merge-plan",
+ "judgment": [
+  ".claude/skills/merge-plan/SKILL.md",
+  ".claude/skills/merge-plan/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "merge-plan",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/merge-plan/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety-merge-grant.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety-merge-grant.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety-merge-sprint.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety-merge-sprint.md"
+  },
+  {
+   "concept": "docs/rules/domain/loop-phasing.md",
+   "resolved_by": "docs/rules/domain/loop-phasing.md"
+  },
+  {
+   "concept": "docs/specs/SE-500-merge-sprint-sin-realineacion.spec.md",
+   "resolved_by": "docs/specs/SE-500-merge-sprint-sin-realineacion.spec.md"
+  },
+  {
+   "concept": "scripts/merge-sprint.sh",
+   "resolved_by": "scripts/merge-sprint.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/merge-plan/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/merge-plan/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-dev-orchestrator"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "programa-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/merge-plan/DOMAIN.md",
+  ".claude/skills/merge-plan/SKILL.md"
+ ],
+ "tags": [
+  "grant",
+  "merge-sprint",
+  "plan",
+  "pm-operations",
+  "se-433",
+  "se-500"
+ ],
+ "version": "0.1.0"
+}

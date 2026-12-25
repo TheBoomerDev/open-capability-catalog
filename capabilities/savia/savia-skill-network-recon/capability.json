@@ -1,0 +1,98 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/network-recon/DOMAIN.md",
+  "operational": ".claude/skills/network-recon/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Escaneo conservador de puertos y deteccion de servicios para infraestructura propia. REQUIERE autorizacion explicita. Modo discovery (enumeracion, sin explotacion). Output: ports-open.txt + services.json + network-recon-{target}-YYYYMMDD.json"
+  ],
+  "purpose": "Reconocimiento de red (puertos con nmap/RustScan, servicios HTTP con httpx). Usar solo en pruebas autorizadas, cuando haya que inventariar los servicios expuestos de una red en alcance."
+ },
+ "id": "savia-skill-network-recon",
+ "judgment": [
+  ".claude/skills/network-recon/SKILL.md",
+  ".claude/skills/network-recon/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede enviar tráfico a sistemas objetivo; exige autorización de su titular.",
+   "Ejecuta scripts locales del espacio de trabajo de Savia.",
+   "Puede crear o modificar archivos locales."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "network-recon",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/network-recon/SKILL.md"
+  },
+  {
+   "concept": "scripts/network-recon.sh",
+   "resolved_by": "scripts/network-recon.sh"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/network-recon/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/network-recon/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-pentesting"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  },
+  {
+   "description": "Bash (en Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/network-recon/DOMAIN.md",
+  ".claude/skills/network-recon/SKILL.md"
+ ],
+ "tags": [
+  "httpx",
+  "network-recon",
+  "nmap",
+  "port-scan",
+  "recon",
+  "rustscan",
+  "security"
+ ],
+ "version": "0.1.0"
+}

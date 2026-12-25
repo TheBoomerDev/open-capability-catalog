@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/diagram-import/DOMAIN.md",
+  "operational": ".claude/skills/diagram-import/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Importa diagramas (Draw.io, Miro, Mermaid), extrae entidades y genera Features/PBIs en Azure DevOps. Valida reglas de negocio antes de crear work items."
+  ],
+  "purpose": "Usar cuando se importa un diagrama existente para extraer entidades y crear PBIs."
+ },
+ "id": "savia-skill-diagram-import",
+ "judgment": [
+  ".claude/skills/diagram-import/SKILL.md",
+  ".claude/skills/diagram-import/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Puede leer o modificar datos en Azure DevOps.",
+   "Puede actuar sobre infraestructura."
+  ],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "diagram-import",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/diagram-import/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-import/references/business-rules-validation.md",
+   "resolved_by": ".claude/skills/diagram-import/references/business-rules-validation.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-import/references/diagram-to-domain-mapping.md",
+   "resolved_by": ".claude/skills/diagram-import/references/diagram-to-domain-mapping.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-import/references/templates-and-examples.md",
+   "resolved_by": ".claude/skills/diagram-import/references/templates-and-examples.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/politica-estimacion.md",
+   "resolved_by": "docs/politica-estimacion.md"
+  },
+  {
+   "concept": "docs/rules/domain/diagram-config.md",
+   "resolved_by": "docs/rules/domain/diagram-config.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/diagram-import/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/diagram-import/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-agent-diagram-architect",
+  "savia-command-diagram-import"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/diagram-import/DOMAIN.md",
+  ".claude/skills/diagram-import/SKILL.md"
+ ],
+ "tags": [
+  "devops",
+  "diagram-import",
+  "entities",
+  "parsing",
+  "work-items"
+ ],
+ "version": "0.1.0"
+}

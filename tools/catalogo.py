@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Valida, empaqueta, verifica e indexa Capabilities. Nunca ejecuta su contenido."""
-import argparse, base64, hashlib, json, stat, sys, zipfile
+import argparse, base64, functools, hashlib, json, stat, sys, zipfile
 from pathlib import Path, PurePosixPath
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.serialization import load_pem_private_key, load_pem_public_key
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cierre import Fondo
+
 RAIZ = Path(__file__).resolve().parent.parent
 ESQUEMA = json.loads((RAIZ / "schemas/capability.schema.json").read_text("utf-8"))
-TIPO = "application/vnd.octp.capability+json;version=0.1-draft"
-FUENTE, SOBRE = "capability.json", "capability.ocp"
+VALIDADOR = Draft202012Validator(ESQUEMA)
+TIPOS = {f"application/vnd.octp.capability+json;version={v}": f"octp/{v}" for v in ("0.1-draft", "0.2-draft")}
+FUENTE, SOBRE, COMPARTIDO = "capability.json", "capability.ocp", "compartido.json"
 MAX_ARCHIVOS, MAX_ARCHIVO, MAX_TOTAL = 1000, 10 * 2**20, 50 * 2**20
 
 
@@ -39,7 +43,7 @@ def ruta_segura(ruta):
 def comprobar(decl, rutas):
     """Esquema, rutas existentes y cierre de las necesidades declaradas."""
     errores = [f"{'/'.join(map(str, e.path)) or 'raíz'}: {e.message}"
-               for e in Draft202012Validator(ESQUEMA).iter_errors(decl)]
+               for e in VALIDADOR.iter_errors(decl)]
     exigir(not errores, "declaración inválida:\n  " + "\n  ".join(errores))
     citadas = decl["semantics"] + decl["procedure"] + decl["judgment"] \
         + decl["evidence"]["resources"] + list(decl["entrypoints"].values())
@@ -53,6 +57,19 @@ def comprobar(decl, rutas):
     exigir(not faltan, "referencias sin resolver: " + "; ".join(faltan))
 
 
+@functools.lru_cache(None)
+def fondo(nombre):
+    exigir(nombre.isidentifier(), f"fondo no admitido: {nombre}")
+    m = leer_json((RAIZ / "compartido" / f"{nombre}.json").read_bytes(), nombre)["files"]
+    raiz = RAIZ / "compartido" / nombre
+    reales = {p.relative_to(raiz).as_posix() for p in raiz.rglob("*") if p.is_file() or p.is_symlink()}
+    exigir(reales == set(m), f"el fondo {nombre} no coincide con su manifiesto: {sorted(reales ^ set(m))[:5]}")
+    f = Fondo(raiz, m)
+    malas = [r for r in m if hashlib.sha256(f.leer(r)).hexdigest() != m[r]["sha256"]]
+    exigir(not malas, f"huellas incorrectas en {nombre}: {malas[:5]}")
+    return f
+
+
 def cargar_carpeta(carpeta):
     carpeta = Path(carpeta)
     exigir((carpeta / FUENTE).is_file(), f"{carpeta}: falta {FUENTE}")
@@ -64,6 +81,14 @@ def cargar_carpeta(carpeta):
             exigir(rel != SOBRE, f"{SOBRE} lo genera la herramienta")
             exigir(ruta_segura(rel), f"ruta no admitida: {rel}")
             recursos[rel] = p.read_bytes()
+    if COMPARTIDO in recursos:
+        c = leer_json(recursos.pop(COMPARTIDO), COMPARTIDO)
+        f = fondo(c["pool"])
+        ajenas = [e for e in c["entries"] if e not in f.archivos]
+        exigir(not ajenas, f"{carpeta}: entradas ausentes del fondo: {ajenas}")
+        for r in f.cierre(c["entries"]):
+            exigir(ruta_segura(r) and r not in (SOBRE, FUENTE), f"ruta no admitida: {r}")
+            recursos.setdefault(r, f.leer(r))
     for r in ("README.md", "LICENSE"):
         exigir(r in recursos, f"{carpeta}: falta {r}")
     decl = leer_json((carpeta / FUENTE).read_bytes(), FUENTE)
@@ -83,11 +108,12 @@ def empaquetar(carpeta, salida, clave=None):
     decl["inventory"] = [{"path": r, "size": len(d), "sha256": hashlib.sha256(d).hexdigest()}
                          for r, d in sorted(recursos.items())]
     cuerpo = json.dumps(decl, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    tipo = next(t for t, p in TIPOS.items() if p == decl["profile"])
     firmas = []
     if clave:
         privada = load_pem_private_key(Path(clave).read_bytes(), None)
-        firmas = [{"sig": base64.b64encode(privada.sign(pae(TIPO, cuerpo))).decode()}]
-    sobre = json.dumps({"payloadType": TIPO, "payload": base64.b64encode(cuerpo).decode(),
+        firmas = [{"sig": base64.b64encode(privada.sign(pae(tipo, cuerpo))).decode()}]
+    sobre = json.dumps({"payloadType": tipo, "payload": base64.b64encode(cuerpo).decode(),
                         "signatures": firmas}, indent=2).encode()
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
@@ -129,7 +155,7 @@ def verificar(ruta_zip, clave_publica=None):
         cuerpo = base64.b64decode(sobre["payload"], validate=True)
     except (KeyError, TypeError, ValueError):
         raise Fallo("sobre DSSE mal formado")
-    exigir(tipo == TIPO, f"tipo de contenido desconocido: {tipo}")
+    exigir(tipo in TIPOS, f"tipo de contenido desconocido: {tipo}")
 
     firmada = False
     if clave_publica:
@@ -144,6 +170,7 @@ def verificar(ruta_zip, clave_publica=None):
 
     decl = leer_json(cuerpo, "declaración")
     comprobar(decl, datos)
+    exigir(decl["profile"] == TIPOS[tipo], "el perfil no coincide con el tipo firmado")
     exigir("inventory" in decl, "falta el inventario")
     inventario = {r["path"]: r for r in decl["inventory"]}
     exigir(len(inventario) == len(decl["inventory"]), "inventario con rutas repetidas")
@@ -159,6 +186,9 @@ ESTADO = {"active": "vigente", "withdrawn": "retirada"}
 EVIDENCIA = {"not_evaluated": "sin evaluar", "partial": "parcial", "evaluated": "evaluada"}
 
 
+GRUPOS = {"context": "Contexto", "skill": "Skills", "command": "Comandos", "agent": "Agentes", "guard": "Guardarraíles"}
+
+
 def construir_indice(raiz=RAIZ):
     retiradas = {}
     for r in leer_json((raiz / "retiradas.json").read_bytes(), "retiradas.json"):
@@ -166,28 +196,44 @@ def construir_indice(raiz=RAIZ):
                "retirada incompleta: hacen falta publisher, id, version, issuer, effective y reason")
         retiradas[r["publisher"], r["id"], r["version"]] = r
     entradas, vistas = [], set()
-    for f in sorted((raiz / "capabilities").glob(f"*/{FUENTE}")):
+    for f in sorted((raiz / "capabilities").rglob(FUENTE)):
         d, _ = cargar_carpeta(f.parent)
         clave = d["publisher"], d["id"], d["version"]
         exigir(clave not in vistas, f"edición repetida: {clave}")
         exigir(f.parent.name == d["id"], f"la carpeta {f.parent.name} debe llamarse {d['id']}")
         vistas.add(clave)
+        compartido = f.parent / COMPARTIDO
+        propias = sorted(p.relative_to(f.parent).as_posix() for p in f.parent.rglob("*") if p.is_file() and p.name not in (FUENTE, COMPARTIDO))
+        salida = d["family"]["outputs"][0]
         entradas.append({
             **{k: d[k] for k in ("publisher", "id", "version", "name", "license")},
-            "purpose": d["family"]["purpose"], "exclusions": d["family"]["exclusions"],
-            "requirements": d["requirements"], "effects": d["limits"]["effects"],
-            "evidence": d["evidence"]["status"], "routes": sorted(d["entrypoints"]),
+            "kind": d.get("kind", "skill"), "purpose": d["family"]["purpose"],
+            **({"summary": salida} if not salida.startswith("Resultado descrito") else {}),
+            "exclusions": d["family"]["exclusions"], "requirements": d["requirements"], "effects": d["limits"]["effects"],
+            "tags": d.get("tags", []), "related": d.get("related", []), "evidence": d["evidence"]["status"],
+            "routes": sorted(d["entrypoints"]), "entry": d["entrypoints"].get("operational") or d["entrypoints"]["cognitive"],
+            "entries": leer_json(compartido.read_bytes(), COMPARTIDO)["entries"] if compartido.is_file() else propias,
+            **({"origin": d["origin"]} if "origin" in d else {}),
             "status": "withdrawn" if clave in retiradas else "active",
             "withdrawal": retiradas.get(clave), "path": f.parent.relative_to(raiz).as_posix()})
+    ids = {e["id"] for e in entradas}
+    exigir(len(ids) == len(entradas), "hay identificadores repetidos")
+    sueltas = {(e["id"], r) for e in entradas for r in e["related"] if r not in ids}
+    exigir(not sueltas, f"relaciones con Capabilities inexistentes: {sorted(sueltas)[:5]}")
     huerfanas = set(retiradas) - vistas
     exigir(not huerfanas, f"retiradas sin edición: {sorted(huerfanas)}")
-    indice = json.dumps({"profile": "octp/0.1-draft", "capabilities": entradas}, ensure_ascii=False, indent=2) + "\n"
-    celda = lambda s: s.replace("|", "\\|").replace("\n", " ")
-    md = ["# Catálogo", "", "Generado por `tools/catalogo.py indexar`. No editar a mano.", "",
-          "| Capability | Versión | Propósito | Evidencia | Estado |", "|---|---|---|---|---|"]
-    md += [f"| [{celda(e['name'])}]({e['path']}/) | {e['version']} | {celda(e['purpose'])} | "
-           f"{EVIDENCIA[e['evidence']]} | {ESTADO[e['status']]} |" for e in entradas]
-    return {"index.json": indice, "CATALOGO.md": "\n".join(md) + "\n"}
+    filas = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entradas)
+    indice = '{"profile":"octp/0.2-draft","capabilities":[\n' + filas + "\n]}\n"
+    celda = lambda s: s.replace("|", "\\|").replace("<", "&lt;").replace("\n", " ")
+    md = ["# Catálogo", "", "Generado por `tools/catalogo.py indexar`. No editar a mano.", ""]
+    grupos = [(t, [e for e in entradas if e["kind"] == k]) for k, t in GRUPOS.items()]
+    md += [f"- [{t}](#{t.lower()}): {len(es)}" for t, es in grupos if es] + [""]
+    for t, es in grupos:
+        if es:
+            md += [f"## {t}", "", "| Capability | Propósito | Versión | Evidencia | Estado |", "|---|---|---|---|---|"]
+            md += [f"| [{celda(e['name'])}]({e['path']}/) | {celda(e['purpose'])} | {e['version']} | "
+                   f"{EVIDENCIA[e['evidence']]} | {ESTADO[e['status']]} |" for e in es] + [""]
+    return {"index.json": indice, "CATALOGO.md": "\n".join(md)}
 
 
 def main():

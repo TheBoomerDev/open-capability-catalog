@@ -1,88 +1,295 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Declaración de una Capability (perfil OCTP, borrador 0.1)",
+  "title": "Declaración de una Capability (perfil OCTP, borrador 0.2)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["profile", "publisher", "id", "version", "name", "license", "family", "semantics", "procedure", "judgment", "requirements", "limits", "evidence", "needs", "entrypoints"],
+  "required": [
+    "profile",
+    "publisher",
+    "id",
+    "version",
+    "name",
+    "license",
+    "family",
+    "semantics",
+    "procedure",
+    "judgment",
+    "requirements",
+    "limits",
+    "evidence",
+    "needs",
+    "entrypoints"
+  ],
   "$defs": {
-    "text": {"type": "string", "minLength": 1},
-    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
-    "someTexts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
-    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}
-  },
-  "properties": {
-    "profile": {"const": "octp/0.1-draft"},
-    "publisher": {"$ref": "#/$defs/text"},
-    "id": {"$ref": "#/$defs/slug"},
-    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
-    "name": {"$ref": "#/$defs/text"},
-    "license": {"$ref": "#/$defs/text"},
-    "family": {
-      "description": "F: cuándo viene al caso",
-      "type": "object", "additionalProperties": false,
-      "required": ["purpose", "inputs", "outputs", "exclusions"],
-      "properties": {
-        "purpose": {"$ref": "#/$defs/text"},
-        "inputs": {"$ref": "#/$defs/someTexts"},
-        "outputs": {"$ref": "#/$defs/someTexts"},
-        "exclusions": {"$ref": "#/$defs/someTexts"}
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
       }
     },
-    "semantics": {"description": "O: rutas con conceptos y relaciones", "$ref": "#/$defs/someTexts"},
-    "procedure": {"description": "P: rutas con el procedimiento", "$ref": "#/$defs/someTexts"},
-    "judgment": {"description": "J: rutas con criterios y excepciones", "$ref": "#/$defs/someTexts"},
+    "someTexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    }
+  },
+  "properties": {
+    "profile": {
+      "enum": [
+        "octp/0.1-draft",
+        "octp/0.2-draft"
+      ]
+    },
+    "publisher": {
+      "$ref": "#/$defs/text"
+    },
+    "id": {
+      "$ref": "#/$defs/slug"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "kind": {
+      "description": "Forma de uso en el harness (0.2)",
+      "enum": [
+        "skill",
+        "command",
+        "agent",
+        "guard",
+        "context"
+      ]
+    },
+    "license": {
+      "$ref": "#/$defs/text"
+    },
+    "origin": {
+      "description": "De dónde se convirtió (0.2)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/text"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "related": {
+      "description": "Otras Capabilities que cita (0.2)",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "family": {
+      "description": "F: cuándo viene al caso",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "inputs",
+        "outputs",
+        "exclusions"
+      ],
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "inputs": {
+          "$ref": "#/$defs/someTexts"
+        },
+        "outputs": {
+          "$ref": "#/$defs/someTexts"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/someTexts"
+        }
+      }
+    },
+    "semantics": {
+      "description": "O: rutas con conceptos y relaciones",
+      "$ref": "#/$defs/someTexts"
+    },
+    "procedure": {
+      "description": "P: rutas con el procedimiento",
+      "$ref": "#/$defs/someTexts"
+    },
+    "judgment": {
+      "description": "J: rutas con criterios y excepciones",
+      "$ref": "#/$defs/someTexts"
+    },
     "requirements": {
       "description": "R: qué debe aportar el destino",
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["id", "description"],
-        "properties": {"id": {"$ref": "#/$defs/slug"}, "description": {"$ref": "#/$defs/text"}}
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/slug"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "limits": {
       "description": "L: dónde termina la actuación",
-      "type": "object", "additionalProperties": false,
-      "required": ["effects", "stop_conditions", "prohibitions"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effects",
+        "stop_conditions",
+        "prohibitions"
+      ],
       "properties": {
-        "effects": {"description": "Vacío si no produce efectos externos", "$ref": "#/$defs/texts"},
-        "stop_conditions": {"$ref": "#/$defs/someTexts"},
-        "prohibitions": {"$ref": "#/$defs/texts"}
+        "effects": {
+          "description": "Vacío si no produce efectos externos",
+          "$ref": "#/$defs/texts"
+        },
+        "stop_conditions": {
+          "$ref": "#/$defs/someTexts"
+        },
+        "prohibitions": {
+          "$ref": "#/$defs/texts"
+        }
       }
     },
     "evidence": {
       "description": "E: qué se ha comprobado ya",
-      "type": "object", "additionalProperties": false,
-      "required": ["status", "scope", "resources"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "scope",
+        "resources"
+      ],
       "properties": {
-        "status": {"enum": ["not_evaluated", "partial", "evaluated"]},
-        "scope": {"$ref": "#/$defs/text"},
-        "resources": {"$ref": "#/$defs/texts"}
+        "status": {
+          "enum": [
+            "not_evaluated",
+            "partial",
+            "evaluated"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "resources": {
+          "$ref": "#/$defs/texts"
+        }
       },
-      "if": {"properties": {"status": {"enum": ["partial", "evaluated"]}}},
-      "then": {"properties": {"resources": {"minItems": 1}}}
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "partial",
+              "evaluated"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "resources": {
+            "minItems": 1
+          }
+        }
+      }
     },
     "needs": {
       "description": "Prueba de cierre: cada necesidad apunta a una ruta interna o a requirement:<id>",
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["concept", "resolved_by"],
-        "properties": {"concept": {"$ref": "#/$defs/text"}, "resolved_by": {"$ref": "#/$defs/text"}}
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept",
+          "resolved_by"
+        ],
+        "properties": {
+          "concept": {
+            "$ref": "#/$defs/text"
+          },
+          "resolved_by": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "entrypoints": {
       "description": "Entrada para cada vía de absorción",
-      "type": "object", "additionalProperties": false, "minProperties": 1,
-      "properties": {"operational": {"$ref": "#/$defs/text"}, "cognitive": {"$ref": "#/$defs/text"}}
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "operational": {
+          "$ref": "#/$defs/text"
+        },
+        "cognitive": {
+          "$ref": "#/$defs/text"
+        }
+      }
     },
     "inventory": {
       "description": "Lo genera la herramienta al empaquetar; no se escribe a mano",
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false, "required": ["path", "size", "sha256"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "size",
+          "sha256"
+        ],
         "properties": {
-          "path": {"$ref": "#/$defs/text"},
-          "size": {"type": "integer", "minimum": 0},
-          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          "path": {
+            "$ref": "#/$defs/text"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
         }
       }
     }

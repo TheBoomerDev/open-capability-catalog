@@ -1,0 +1,89 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/org-meeting-capture/DOMAIN.md",
+  "operational": ".claude/skills/org-meeting-capture/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Produce insights (EXTRACTED/INFERRED/AMBIGUOUS), nodos propuestos en YAML y alertas. NUNCA escribe al grafo sin aprobación."
+  ],
+  "purpose": "Extrae decisores, acuerdos informales y señales políticas de transcripciones de reuniones. Usar cuando haya que capturar el conocimiento tácito de una reunión más allá del acta."
+ },
+ "id": "savia-skill-org-meeting-capture",
+ "judgment": [
+  ".claude/skills/org-meeting-capture/SKILL.md",
+  ".claude/skills/org-meeting-capture/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "org-meeting-capture",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/org-meeting-capture/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/org-intelligence-protocol.md",
+   "resolved_by": "docs/rules/domain/org-intelligence-protocol.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/org-meeting-capture/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/org-meeting-capture/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-org-political-landscape",
+  "savia-skill-org-stakeholder-mapper"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/org-meeting-capture/DOMAIN.md",
+  ".claude/skills/org-meeting-capture/SKILL.md"
+ ],
+ "tags": [
+  "acuerdos-informales",
+  "conocimiento-t-cito",
+  "org-intelligence",
+  "reuniones",
+  "transcripciones"
+ ],
+ "version": "0.1.0"
+}

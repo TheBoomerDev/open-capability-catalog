@@ -1,0 +1,92 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/DOMAIN.md",
+  "operational": ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Conversión automática desde Savia. No se ha medido su efecto en otros harnesses.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. La conversión no añade exclusiones propias: consulta las que fijen las instrucciones."
+  ],
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Analiza KPIs con fórmulas exactas, benchmarks sectoriales y semáforo. Identifica outliers y genera narrativa para controllers y dirección. Input: KPI data + benchmark + comparativa. Output: tabla evaluación + narrativa."
+  ],
+  "purpose": "Evalúa KPIs de gestión, identifica tendencias y genera narrativa comentada con semáforo y alertas."
+ },
+ "id": "savia-skill-controlling-kpi-analyst",
+ "judgment": [
+  ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md",
+  ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Aprobar, fusionar o decidir en nombre de la persona.",
+   "Escribir credenciales en texto claro.",
+   "Presentar como comprobado algo que no se ha verificado."
+  ],
+  "stop_conditions": [
+   "Falta un requisito declarado o no se puede comprobar.",
+   "La acción publica, fusiona, despliega, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ]
+ },
+ "name": "controlling-kpi-analyst",
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/professional-domain-disclaimer.md",
+   "resolved_by": "docs/rules/domain/professional-domain-disclaimer.md"
+  },
+  {
+   "concept": "documentos secundarios y estado",
+   "resolved_by": "requirement:espacio-savia"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-controlling-management-report",
+  "savia-skill-controlling-variance-analyzer"
+ ],
+ "requirements": [
+  {
+   "description": "Espacio de trabajo de Savia, preparado por el cliente del catálogo. Conserva el estado entre Capabilities y resuelve los documentos secundarios.",
+   "id": "espacio-savia"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/DOMAIN.md",
+  ".claude/skills/professional-domain/controlling/controlling-kpi-analyst/SKILL.md"
+ ],
+ "tags": [
+  "ccc",
+  "controlling",
+  "gesti-n",
+  "kpi",
+  "nof",
+  "professional-domain-controlling",
+  "ratios",
+  "roic"
+ ],
+ "version": "0.1.0"
+}
