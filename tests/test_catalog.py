@@ -68,6 +68,13 @@ class Tests(unittest.TestCase):
         self.fails("path not allowed", c.verify, self.rewrite(z, extra=["../outside"]))
         self.fails("duplicate", c.verify, self.rewrite(z, extra=["readme.md"]))
 
+    def test_python_cache_stays_out(self):
+        before = c.build_index(self.tmp)["index.json"]
+        (self.cap / "__pycache__").mkdir()
+        (self.cap / "__pycache__/x.pyc").write_bytes(b"x")
+        self.assertEqual(c.build_index(self.tmp)["index.json"], before)
+        self.assertNotIn("__pycache__/x.pyc", c.load_folder(self.cap)[1])
+
     def test_closure(self):
         self.edit(lambda d: d["needs"].append({"concept": "x", "resolved_by": "requirement:none"}))
         self.fails("unresolved", c.load_folder, self.cap)
