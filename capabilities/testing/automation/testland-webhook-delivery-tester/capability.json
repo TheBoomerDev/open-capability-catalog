@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-webhook-delivery-tester",
+ "version": "1.0.0",
+ "name": "webhook-delivery-tester",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use whenever webhooks need tests, on the sending or receiving side: HMAC-SHA256 signatures, retries with backoff and jitter, timestamp replay windows, ordering, dead letters and body encoding per Standard Webhooks, plus replaying captured inbound payloads with tampering and key rotation cases.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md",
+  "plugins/qa-notifications/skills/webhook-delivery-tester/references/inbound-replay.md",
+  "plugins/qa-notifications/skills/webhook-delivery-tester/references/vendor-payloads-and-retries.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-notifications/skills/webhook-delivery-tester/SKILL.md"
+ }
+}

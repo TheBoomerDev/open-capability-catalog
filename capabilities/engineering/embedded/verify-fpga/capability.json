@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "verify-fpga",
+  "version": "1.0.0",
+  "name": "Design and verify on FPGA with open tools",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "fpga",
+    "hdl",
+    "formal-verification",
+    "simulation"
+  ],
+  "related": [
+    "build-reproducible-firmware",
+    "audit-tests-with-mutants",
+    "design-electronic-circuit"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Toolchains by family and the meaning of each kind of proof"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Diseñar y verificar en FPGA con herramientas abiertas",
+      "purpose": "Elige cadena abierta y dispositivo, simula, prueba propiedades y separa lo demostrado de lo supuesto. Úsala con Verilog, SystemVerilog, VHDL, Yosys, nextpnr, cocotb o verificación formal (FPGA, HDL, RTL, formal verification, simulation, Yosys)."
+    }
+  },
+  "family": {
+    "purpose": "Chooses an open toolchain and device, simulates, proves properties and separates what is demonstrated from what is assumed. Use it with Verilog, SystemVerilog, VHDL, Yosys, nextpnr, cocotb or formal verification (HDL, RTL, simulation).",
+    "inputs": [
+      "Function, device or board and constraints"
+    ],
+    "outputs": [
+      "Design with tests, properties and checked timing closure"
+    ],
+    "exclusions": [
+      "ASIC for production"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Declaring as proven a bounded, unknown or not-run result"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

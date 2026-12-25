@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/team-coordination/DOMAIN.md",
+  "operational": ".claude/skills/team-coordination/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Orquestacion multi-equipo: crear equipos, asignar miembros, detectar bloqueantes cross-team y dependencias. Output: mapa de dependencias + alertas de bloqueo."
+  ],
+  "purpose": "Coordinates several teams, assigns members and detects cross-team blockers."
+ },
+ "id": "savia-skill-team-coordination",
+ "judgment": [
+  ".claude/skills/team-coordination/SKILL.md",
+  ".claude/skills/team-coordination/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "team-coordination",
+   "purpose": "Usar cuando se coordinan múltiples equipos, se asignan miembros o se detectan bloqueantes cross-team."
+  }
+ },
+ "name": "team-coordination",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/team-coordination/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/capacity-planning/SKILL.md",
+   "resolved_by": ".claude/skills/capacity-planning/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/team-structure.md",
+   "resolved_by": "docs/rules/domain/team-structure.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/team-coordination/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/team-coordination/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-command-profile-setup",
+  "savia-command-team-orchestrator",
+  "savia-skill-capacity-planning"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/team-coordination/DOMAIN.md",
+  ".claude/skills/team-coordination/SKILL.md"
+ ],
+ "tags": [
+  "blockers",
+  "coordination",
+  "multi-team",
+  "pm-operations",
+  "team"
+ ],
+ "version": "0.1.0"
+}

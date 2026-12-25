@@ -1,0 +1,119 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/reverse-engineering-sovereignty/DOMAIN.md",
+  "operational": ".claude/skills/reverse-engineering-sovereignty/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Ingeniería inversa para la soberanía tecnológica: comprobar lo que hace el software opaco y poder salir de él. Puerta de autorización A-D, líneas rojas e informe por clases de evidencia."
+  ],
+  "purpose": "Checks what opaque software you depend on does, or prepares a way out, through authorised reverse engineering."
+ },
+ "id": "savia-skill-reverse-engineering-sovereignty",
+ "judgment": [
+  ".claude/skills/reverse-engineering-sovereignty/SKILL.md",
+  ".claude/skills/reverse-engineering-sovereignty/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send traffic to target systems; requires authorisation from their owner."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "reverse-engineering-sovereignty",
+   "purpose": "Usar cuando se necesita comprobar qué hace un software opaco del que se depende, o poder salir de él, mediante ingeniería inversa autorizada con REA externo."
+  }
+ },
+ "name": "reverse-engineering-sovereignty",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/reverse-engineering-sovereignty/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/reverse-engineering-sovereignty/references/plantilla-informe.md",
+   "resolved_by": ".claude/skills/reverse-engineering-sovereignty/references/plantilla-informe.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-ethical-principles.md",
+   "resolved_by": "docs/rules/domain/savia-ethical-principles.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/reverse-engineering-sovereignty/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/reverse-engineering-sovereignty/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-legal-compliance",
+  "savia-command-legacy-assess",
+  "savia-skill-legal-compliance",
+  "savia-skill-mobile-security-scanner",
+  "savia-skill-pentesting",
+  "savia-skill-sovereignty-auditor"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "npm (`npm`).",
+   "id": "program-npm"
+  },
+  {
+   "description": "npx (`npx`).",
+   "id": "program-npx"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/reverse-engineering-sovereignty/DOMAIN.md",
+  ".claude/skills/reverse-engineering-sovereignty/SKILL.md"
+ ],
+ "tags": [
+  "evidence",
+  "exit-plan",
+  "governance",
+  "rea",
+  "reverse-engineering",
+  "sovereignty"
+ ],
+ "version": "0.1.0"
+}

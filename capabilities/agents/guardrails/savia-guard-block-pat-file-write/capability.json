@@ -1,0 +1,112 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/block-pat-file-write.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: PreToolUse (Write|Edit)"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “block-pat-file-write”: blocks writing access tokens to files."
+ },
+ "id": "savia-guard-block-pat-file-write",
+ "judgment": [
+  ".claude/hooks/block-pat-file-write.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "block-pat-file-write",
+   "purpose": "Guardrail “block-pat-file-write”: Binarios solo de directorios del sistema no escribibles (barrido-rutas 3): un jq o un python3"
+  }
+ },
+ "name": "block-pat-file-write",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/block-pat-file-write.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/safe-env.sh",
+   "resolved_by": ".claude/hooks/lib/safe-env.sh"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-enterprise/agent-jwt-mint.md",
+   "resolved_by": "docs/rules/domain/savia-enterprise/agent-jwt-mint.md"
+  },
+  {
+   "concept": "scripts/jwt-mint.sh",
+   "resolved_by": "scripts/jwt-mint.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/block-pat-file-write.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/block-pat-file-write.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/block-pat-file-write.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

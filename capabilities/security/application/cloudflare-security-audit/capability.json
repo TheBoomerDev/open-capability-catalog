@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudflare",
+ "id": "cloudflare-security-audit",
+ "version": "1.0.0",
+ "name": "security-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudflare/security-audit-skill",
+  "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "path": "skills/security-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, pen tests, or the security review of one change (a diff, branch, merge request, or pull request, in a session or in CI). Run a full audit only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/security-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/security-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/security-audit/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/security-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/security-audit/SKILL.md"
+ }
+}

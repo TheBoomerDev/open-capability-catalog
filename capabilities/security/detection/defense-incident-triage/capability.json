@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defense-incident-triage",
+ "version": "1.0.0",
+ "name": "incident-triage",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/incident-triage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide rapid triage and initial response to a live security incident happening right now (ransomware hitting a file server, an attacker still in the network, a new admin user nobody created, a host compromised through a CVE, or a SaaS vendor you use that was breached) following NIST SP 800-61 Rev. 3 (CSF 2.0 Respond and Recover) — declare, validate and prioritize, contain, preserve evidence, scope, extract IOCs, start the notification clocks, and hand off to eradication, recovery and lessons learned. Use when the user mentions 'incident response,' 'security incident,' 'incident triage,' 'active incident,' 'we've been hacked,' 'we've been breached,' 'compromised,' 'ransomware,' 'contain the incident,' 'malware detected,' 'suspicious activity,' 'IOC,' 'indicators of compromise,' 'vendor breach,' 'told to rotate keys,' 'coding agent ran it,' 'Railway RCA,' 'vendor build history,' 'vendor AI breach,' 'zero data retention,' 'Notion Insights,' 'Fireworks breach,' or needs help handling a security event.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/incident-triage/SKILL.md"
+ ],
+ "procedure": [
+  "skills/incident-triage/SKILL.md"
+ ],
+ "judgment": [
+  "skills/incident-triage/SKILL.md",
+  "skills/incident-triage/references/dev-tool-compromise.md",
+  "skills/incident-triage/references/vendor-breach-notice.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/incident-triage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/incident-triage/SKILL.md"
+ },
+ "related": [
+  "defense-secrets-audit"
+ ]
+}

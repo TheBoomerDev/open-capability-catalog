@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-research-lookup",
+ "version": "1.0.0",
+ "name": "research-lookup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/research-lookup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compiles current scholarly evidence for a scientific manuscript or research brief when the user explicitly asks to gather literature, references, background evidence, competing findings, or a manuscript research packet. Uses Parallel Search by default, Parallel Extract for source retrieval, Parallel Research for explicitly deep/exhaustive work, optional explicit Parallel Chat, and optional Perplexity only when requested or allowed as a failure fallback.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/research-lookup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/research-lookup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/research-lookup/SKILL.md",
+  "skills/research-lookup/references/api-contracts.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-openrouter-api-key",
+   "description": "Environment variable `OPENROUTER_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-parallel-api-key",
+   "description": "Environment variable `PARALLEL_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.10+ and network access; targets parallel-web-tools CLI 0.9.3 for Search, Extract, and Research. Explicit Chat requires requests and PARALLEL_API_KEY; optional Perplexity through openrouter.ai requires requests and OPENROUTER_API_KEY."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/research-lookup/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-openrouter-api-key",
+   "resolved_by": "requirement:env-openrouter-api-key"
+  },
+  {
+   "concept": "env-parallel-api-key",
+   "resolved_by": "requirement:env-parallel-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/research-lookup/SKILL.md"
+ }
+}

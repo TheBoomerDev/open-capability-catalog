@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-ncats-arax",
+ "version": "1.0.0",
+ "name": "ncats-arax",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/ncats-arax/SKILL.md"
+ },
+ "family": {
+  "purpose": "Queries the NCATS Translator ARAX production API for bounded, typed, provenance-rich one-hop and endpoint-pinned two-hop biomedical knowledge-graph relationships. Use for Biolink-constrained RTX-KG2 lookup, explicit selected-provider ARAX federation, separate entity normalization, qualifier-aware graph traversal, and inspection of TRAPI edge bindings, publications, and knowledge-source provenance. Do not use for inference, ranking, open-ended pathfinding, clinical guidance, or sensitive queries.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for inference, ranking, open-ended pathfinding, clinical guidance, or sensitive queries."
+  ]
+ },
+ "semantics": [
+  "skills/ncats-arax/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ncats-arax/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ncats-arax/SKILL.md",
+  "skills/ncats-arax/references/output-schema.md",
+  "skills/ncats-arax/references/query-contract.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.10+ and outbound HTTPS access to arax.transltr.io. The client uses only the Python standard library and needs no API key. Queries and caller metadata may be publicly visible; never submit sensitive or patient-specific content."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ncats-arax/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ncats-arax/SKILL.md"
+ }
+}

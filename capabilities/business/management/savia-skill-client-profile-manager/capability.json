@@ -1,0 +1,105 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/client-profile-manager/DOMAIN.md",
+  "operational": ".claude/skills/client-profile-manager/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Gestion CRUD de perfiles de cliente en SaviaHub. Crear, actualizar, listar y buscar clientes con datos de contacto, proyectos vinculados y notas. Datos en nivel N4 (proyecto)."
+  ],
+  "purpose": "Creates, updates and consults client profiles in SaviaHub."
+ },
+ "id": "savia-skill-client-profile-manager",
+ "judgment": [
+  ".claude/skills/client-profile-manager/SKILL.md",
+  ".claude/skills/client-profile-manager/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "client-profile-manager",
+   "purpose": "Usar cuando se crean, actualizan o consultan perfiles de cliente en SaviaHub."
+  }
+ },
+ "name": "client-profile-manager",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/client-profile-manager/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/client-profile-config.md",
+   "resolved_by": "docs/rules/domain/client-profile-config.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-hub-config.md",
+   "resolved_by": "docs/rules/domain/savia-hub-config.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/client-profile-manager/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/client-profile-manager/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-savia-hub"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/client-profile-manager/DOMAIN.md",
+  ".claude/skills/client-profile-manager/SKILL.md"
+ ],
+ "tags": [
+  "client",
+  "crud",
+  "pm-operations",
+  "profile",
+  "savia-hub"
+ ],
+ "version": "0.1.0"
+}

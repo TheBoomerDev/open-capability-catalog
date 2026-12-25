@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-migrate-dotnet9-to-dotnet10",
+ "version": "1.0.0",
+ "name": "migrate-dotnet9-to-dotnet10",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate a .NET 9 project or solution to .NET 10 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net9.0 to net10.0, fixing build errors after updating the .NET 10 SDK, resolving source and behavioral changes in .NET 10 / C# 14 / ASP.NET Core 10 / EF Core 10, updating Dockerfiles for Debian-to-Ubuntu base images, resolving obsoletion warnings (SYSLIB0058-SYSLIB0062), adapting to SDK/NuGet changes (NU1510, PrunePackageReference), migrating System.Linq.Async to built-in AsyncEnumerable, fixing OpenApi v2 API changes, cryptography renames, and C# 14 compiler changes (field keyword, extension keyword, span overloads). DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 8 or earlier (use migrate-dotnet8-to-dotnet9 first), greenfield .NET 10 projects, or cosmetic modernization. LOADS REFERENCES: csharp-compiler, core-libraries, sdk-msbuild (always); aspnet-core, efcore, cryptography, extensions-hosting, serialization-networking, winforms-wpf, containers-interop (selective).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 8 or earlier (use migrate-dotnet8-to-dotnet9 first), greenfield .NET 10 projects, or cosmetic modernization."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/aspnet-core-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/containers-interop-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/core-libraries-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/cryptography-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/csharp-compiler-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/efcore-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/extensions-hosting-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/sdk-msbuild-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/serialization-networking-dotnet9to10.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/references/winforms-wpf-dotnet9to10.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md"
+ }
+}

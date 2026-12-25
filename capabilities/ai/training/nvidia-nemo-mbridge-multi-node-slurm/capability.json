@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nemo-mbridge-multi-node-slurm",
+ "version": "1.0.0",
+ "name": "nemo-mbridge-multi-node-slurm",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nemo-mbridge-multi-node-slurm/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert single-node scripts to multi-node Slurm sbatch jobs and debug common multi-node failures. Covers srun-native vs uv run torch.distributed approaches, container setup, NCCL timeouts, OOM sizing for MoE models, and interactive allocation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/nemo-mbridge-multi-node-slurm/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nemo-mbridge-multi-node-slurm/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nemo-mbridge-multi-node-slurm/SKILL.md",
+  "skills/nemo-mbridge-multi-node-slurm/references/templates.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-gh-token",
+   "description": "Environment variable `GH_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-wandb-api-key",
+   "description": "Environment variable `WANDB_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nemo-mbridge-multi-node-slurm/SKILL.md"
+  },
+  {
+   "concept": "env-gh-token",
+   "resolved_by": "requirement:env-gh-token"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-wandb-api-key",
+   "resolved_by": "requirement:env-wandb-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nemo-mbridge-multi-node-slurm/SKILL.md"
+ }
+}

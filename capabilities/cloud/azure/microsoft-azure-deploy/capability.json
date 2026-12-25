@@ -1,0 +1,101 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-deploy",
+ "version": "1.0.0",
+ "name": "azure-deploy",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Execute Azure deployments for ALREADY-PREPARED applications that have existing .azure/deployment-plan.md and infrastructure files. DO NOT use this skill when the user asks to CREATE a new application — use azure-prepare instead. This skill runs azd up, azd deploy, terraform apply, and az deployment commands with built-in error recovery. Requires .azure/deployment-plan.md from azure-prepare and validated status from azure-validate. WHEN: \"run azd up\", \"run azd deploy\", \"execute deployment\", \"push to production\", \"push to cloud\", \"go live\", \"ship it\", \"bicep deploy\", \"terraform apply\", \"publish to Azure\", \"launch on Azure\". DO NOT USE WHEN: \"create and deploy\", \"build and deploy\", \"create a new app\", \"set up infrastructure\", \"create and deploy to Azure using Terraform\" — use azure-prepare for these.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT use this skill when the user asks to CREATE a new application — use azure-prepare instead.",
+   "DO NOT USE WHEN: \"create and deploy\", \"build and deploy\", \"create a new app\", \"set up infrastructure\", \"create and deploy to Azure using Terraform\" — use azure-prepare for these."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/auth-best-practices.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/global-rules.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/live-role-verification.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/pre-deploy-checklist.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/README.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azcli/README.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azcli/errors.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azcli/verify.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/README.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/ef-migrations.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/errors.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/functions-deploy.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/post-deployment.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/sql-entra-auth.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/sql-managed-identity.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/azd/verify.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/bicep/README.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/bicep/errors.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/bicep/verify.md",
+  ".github/plugins/azure-skills/skills/azure-deploy/references/recipes/cicd/README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-deploy/SKILL.md"
+ }
+}

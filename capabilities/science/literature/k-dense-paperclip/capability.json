@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-paperclip",
+ "version": "1.0.0",
+ "name": "paperclip",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/paperclip/SKILL.md"
+ },
+ "family": {
+  "purpose": "Searches and reads biomedical papers, FDA/PMDA/EMA documents, clinical trials, and protein records with the GXL Paperclip CLI and Python SDK. Supports source-scoped search, full-text grep, metadata SQL, map/reduce extraction, figure analysis, optional repositories and claim verification, and line-pinned citations. Use when a task names GXL paperclip, asks to install or authenticate it, or requests literature retrieval and evidence extraction through Paperclip.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/paperclip/SKILL.md"
+ ],
+ "procedure": [
+  "skills/paperclip/SKILL.md"
+ ],
+ "judgment": [
+  "skills/paperclip/SKILL.md",
+  "skills/paperclip/references/cli-reference.md",
+  "skills/paperclip/references/installation.md",
+  "skills/paperclip/references/map-reduce.md",
+  "skills/paperclip/references/python-sdk.md",
+  "skills/paperclip/references/repos-and-workspace.md",
+  "skills/paperclip/references/search-and-retrieval.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-paperclip-api-key",
+   "description": "Environment variable `PAPERCLIP_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires network access and the GXL paperclip CLI. The macOS/Linux installer requires Python 3.8+ plus curl or wget; it installs a Python launcher and private library, not an interpreter. Use PAPERCLIP_API_KEY or existing browser-login credentials. Hosted MCP is available without local CLI installation. Reviewed against CLI/SDK 0.7.92."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/paperclip/SKILL.md"
+  },
+  {
+   "concept": "env-paperclip-api-key",
+   "resolved_by": "requirement:env-paperclip-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/paperclip/SKILL.md"
+ }
+}

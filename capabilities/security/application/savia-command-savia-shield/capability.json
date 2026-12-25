@@ -1,0 +1,99 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/savia-shield.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Arguments: [enable|disable|status]"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Manages Savia Shield, the data sovereignty system: turn on, turn off and check the installation."
+ },
+ "id": "savia-command-savia-shield",
+ "judgment": [
+  ".claude/commands/savia-shield.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May use the network.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-shield",
+   "purpose": "Gestión de Savia Shield: activar, desactivar y comprobar instalación del sistema de soberanía de datos. Desactivado por defecto."
+  }
+ },
+ "name": "savia-shield",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/savia-shield.md"
+  },
+  {
+   "concept": "docs/savia-shield.md",
+   "resolved_by": "docs/savia-shield.md"
+  },
+  {
+   "concept": "scripts/savia-shield-setup.sh",
+   "resolved_by": "scripts/savia-shield-setup.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/savia-shield.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/savia-shield.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/savia-shield.md"
+ ],
+ "tags": [
+  "core",
+  "fast"
+ ],
+ "version": "0.1.0"
+}

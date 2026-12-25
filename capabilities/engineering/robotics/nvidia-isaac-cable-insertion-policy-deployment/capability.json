@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-isaac-cable-insertion-policy-deployment",
+ "version": "1.0.0",
+ "name": "isaac-cable-insertion-policy-deployment",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/isaac-cable-insertion-policy-deployment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Export a trained Isaac Lab DisplayPort task-space checkpoint with LEAPP, run it through Isaac ROS Deploy and Isaac Sim 6.0 in separate Docker containers, verify training asset parity, and record insertion video and measured results. Use for post-training simulation deployment and testing of cable insertion policies.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/isaac-cable-insertion-policy-deployment/SKILL.md"
+ ],
+ "procedure": [
+  "skills/isaac-cable-insertion-policy-deployment/SKILL.md"
+ ],
+ "judgment": [
+  "skills/isaac-cable-insertion-policy-deployment/SKILL.md",
+  "skills/isaac-cable-insertion-policy-deployment/references/dependencies.md",
+  "skills/isaac-cable-insertion-policy-deployment/references/interfaces.md",
+  "skills/isaac-cable-insertion-policy-deployment/references/setup.md",
+  "skills/isaac-cable-insertion-policy-deployment/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/isaac-cable-insertion-policy-deployment/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/isaac-cable-insertion-policy-deployment/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-migrate-vstest-to-mtp",
+ "version": "1.0.0",
+ "name": "migrate-vstest-to-mtp",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill before answering, planning, or editing whenever .NET tests or CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently. Triggers include \"switch from VSTest\"; MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport; translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI, or for moving .runsettings content into testconfig.json (use migrate-runsettings-to-testconfig).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for framework conversion, TFM, UWP, or WinUI, or for moving .runsettings content into testconfig.json (use migrate-runsettings-to-testconfig)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md"
+ }
+}

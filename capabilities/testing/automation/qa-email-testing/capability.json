@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-email-testing",
+ "version": "1.0.0",
+ "name": "email-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/email-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "End-to-end testing of email-dependent flows — signup confirmation, password reset, magic-link login, OTP/MFA codes, and notification emails. Covers the capture-inbox decision tree (Mailpit, Mailosaur, MailSlurp, ShazaMail, Ethereal), Playwright polling without fixed sleeps, template-aware extraction of links/OTPs from the email body, deterministic per-test addresses (plus-addressing, per-inbox), subject/from/header/link assertions, SPF/DKIM/DMARC deliverability checks as a separate suite, and a lint of the captured HTML against documented Outlook/Gmail/Yahoo limits. Use when: \"test the signup confirmation email,\" \"password reset email test,\" \"magic-link login test,\" \"capture OTP from email,\" \"Mailpit,\" \"Mailosaur,\" \"MailSlurp,\" \"ShazaMail,\" \"email arrives flaky in CI,\" \"assert email subject/from/links,\" \"email breaks in Outlook,\" \"lint the email HTML.\" Not for: Sending transactional email from your app code, or API-only contract tests of an email provider — those are api-testing / app concerns. How an email actually renders in a client (Outlook/Gmail layout, dark mode) is out of scope: the lint flags documented limits only (note rendering as a gap; use seed accounts, Litmus or visual-testing). Related: playwright-automation, api-testing, test-data-management, qa-project-context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/email-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/email-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/email-testing/SKILL.md",
+  "skills/email-testing/references/client-compatibility.md",
+  "skills/email-testing/references/deliverability.md",
+  "skills/email-testing/references/hosted-inboxes.md",
+  "skills/email-testing/references/mailpit-playwright.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/email-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/email-testing/SKILL.md"
+ }
+}

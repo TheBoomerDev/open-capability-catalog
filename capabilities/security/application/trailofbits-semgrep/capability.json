@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-semgrep",
+ "version": "1.0.0",
+ "name": "semgrep",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/static-analysis/skills/semgrep/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs a Semgrep security scan over a codebase: detects languages, selects rulesets, presents the plan for explicit approval, then runs every approved ruleset through scripts/run-scans.sh, which batches the semgrep processes and writes scans.json, and merges the output to SARIF. Supports two scan modes, \"run all\" for full ruleset coverage and \"important only\" for security findings at medium-to-high confidence and impact. Uses Semgrep Pro for cross-file taint analysis when it is available. Use when asked to scan code for vulnerabilities, run a security audit with Semgrep, find bugs, or perform static analysis. For the same scan without the approval gate, use the /static-analysis:semgrep-scan workflow.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/static-analysis/skills/semgrep/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/static-analysis/skills/semgrep/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/static-analysis/skills/semgrep/SKILL.md",
+  "plugins/static-analysis/skills/semgrep/references/rulesets.md",
+  "plugins/static-analysis/skills/semgrep/references/scan-modes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/static-analysis/skills/semgrep/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/static-analysis/skills/semgrep/SKILL.md"
+ }
+}

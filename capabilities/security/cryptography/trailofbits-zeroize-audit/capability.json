@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-zeroize-audit",
+ "version": "1.0.0",
+ "name": "zeroize-audit",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Detects missing zeroization of sensitive data in source code and identifies zeroization removed by compiler optimizations, with assembly-level analysis, and control-flow verification. Use for auditing C/C++/Rust code handling secrets, keys, passwords, or other sensitive data.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/compile-commands.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/detection-strategy.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/ir-analysis.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/mcp-analysis.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/poc-generation.md",
+  "plugins/zeroize-audit/skills/zeroize-audit/references/rust-zeroization-patterns.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/zeroize-audit/skills/zeroize-audit/SKILL.md"
+ }
+}

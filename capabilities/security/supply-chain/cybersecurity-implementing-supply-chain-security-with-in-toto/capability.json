@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-implementing-supply-chain-security-with-in-toto",
+ "version": "1.0.0",
+ "name": "implementing-supply-chain-security-with-in-toto",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/implementing-supply-chain-security-with-in-toto/SKILL.md"
+ },
+ "family": {
+  "purpose": "Implements supply chain integrity verification for container builds with the in-toto framework: generating signing keys, defining a supply chain layout, recording pipeline steps as signed link metadata, verifying before deployment, enforcing at Kubernetes admission, and integrating with SLSA. Use when attesting CI/CD pipeline steps, proving an image followed the approved build process, or enforcing provenance at admission. Keywords: in-toto, layout, link metadata, step, inspection, SLSA, provenance, admission. Do not use for signing and verifying images with Cosign - use implementing-image-provenance-verification-with-cosign.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for signing and verifying images with Cosign - use implementing-image-provenance-verification-with-cosign."
+  ]
+ },
+ "semantics": [
+  "skills/implementing-supply-chain-security-with-in-toto/SKILL.md"
+ ],
+ "procedure": [
+  "skills/implementing-supply-chain-security-with-in-toto/SKILL.md"
+ ],
+ "judgment": [
+  "skills/implementing-supply-chain-security-with-in-toto/SKILL.md",
+  "skills/implementing-supply-chain-security-with-in-toto/references/api-reference.md",
+  "skills/implementing-supply-chain-security-with-in-toto/references/standards.md",
+  "skills/implementing-supply-chain-security-with-in-toto/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/implementing-supply-chain-security-with-in-toto/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/implementing-supply-chain-security-with-in-toto/SKILL.md"
+ }
+}

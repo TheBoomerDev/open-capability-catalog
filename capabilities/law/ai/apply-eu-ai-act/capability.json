@@ -1,0 +1,108 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "apply-eu-ai-act",
+  "version": "1.0.0",
+  "name": "Apply the EU AI Act",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "ai-act",
+    "gdpr",
+    "compliance",
+    "governance"
+  ],
+  "related": [
+    "check-law-in-force",
+    "savia-command-ai-model-card",
+    "savia-command-aepd-compliance",
+    "spanish-law-gobernanza-ia-triaje",
+    "manage-people"
+  ],
+  "sources": [
+    {
+      "name": "Regulation (EU) 2024/1689, consolidated",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+      "contributes": "Roles, risk and obligations"
+    },
+    {
+      "name": "Regulation (EU) 2026/1744",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "contributes": "New dates"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Contrasted calendar, agentic systems and legal layers"
+    },
+    {
+      "name": "betobetico/claude-para-abogados",
+      "url": "https://github.com/betobetico/claude-para-abogados",
+      "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+      "license": "Apache-2.0",
+      "contributes": "Triage and assessment of systems"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Aplicar el Reglamento europeo de IA",
+      "purpose": "Determina el papel, el riesgo, las obligaciones y las fechas de un sistema de IA en la Unión Europea, junto con protección de datos, y prepara la evidencia. Úsala al construir, comprar o desplegar IA, agentes incluidos (AI Act, GDPR, RGPD, GPAI, high-risk, transparency, conformity)."
+    }
+  },
+  "family": {
+    "purpose": "Determines the role, risk, obligations and dates of an AI system in the European Union, together with data protection, and prepares the evidence. Use it when building, buying or deploying AI, chatbots and agents included (AI Act, GDPR, GPAI, high-risk, transparency).",
+    "inputs": [
+      "What the system does, for whom and who offers it"
+    ],
+    "outputs": [
+      "Reasoned classification, obligations by date and an evidence file"
+    ],
+    "exclusions": [
+      "Certifying compliance",
+      "Legal advice"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The purpose might be prohibited"
+    ],
+    "prohibitions": [
+      "Claiming that a system complies"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

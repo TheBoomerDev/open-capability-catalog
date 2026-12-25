@@ -1,0 +1,134 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "trace-agents",
+  "version": "1.0.0",
+  "name": "Trace, measure and explain what an agent did",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "observability",
+    "tracing",
+    "opentelemetry",
+    "llm",
+    "cost"
+  ],
+  "related": [
+    "instrument-and-operate",
+    "evaluate-agents",
+    "build-execution-kernel",
+    "llmobs-instrument-llm-observability",
+    "langfuse-langfuse",
+    "savia-command-agent-trace",
+    "otel-semantic-conventions"
+  ],
+  "sources": [
+    {
+      "name": "ContextJet-ai/awesome-llm-observability",
+      "url": "https://github.com/ContextJet-ai/awesome-llm-observability/blob/dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d/skills/trace-multi-agent-system/SKILL.md",
+      "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+      "path": "skills/trace-multi-agent-system/SKILL.md",
+      "license": "CC0-1.0",
+      "contributes": "Tree of runs, turns, tools and handoffs"
+    },
+    {
+      "name": "dash0hq/agent-skills",
+      "url": "https://github.com/dash0hq/agent-skills/blob/de1f0ab9f4ede91af782afa5a4aeba337c08af89/skills/otel-semantic-conventions/SKILL.md",
+      "commit": "de1f0ab9f4ede91af782afa5a4aeba337c08af89",
+      "path": "skills/otel-semantic-conventions/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Standard names and their versions"
+    },
+    {
+      "name": "ContextJet-ai/awesome-llm-observability",
+      "url": "https://github.com/ContextJet-ai/awesome-llm-observability/blob/dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d/skills/instrument-llm-observability/SKILL.md",
+      "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+      "path": "skills/instrument-llm-observability/SKILL.md",
+      "license": "CC0-1.0",
+      "contributes": "Instrumentation, evaluation from traces, cost and redaction"
+    },
+    {
+      "name": "datadog-labs/agent-skills",
+      "url": "https://github.com/datadog-labs/agent-skills/blob/d3eca44756f516b88c59badca368f2414f5159c4/agent-observability/agent-observability-trace-rca/SKILL.md",
+      "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+      "path": "agent-observability/agent-observability-trace-rca/SKILL.md",
+      "license": "MIT",
+      "contributes": "Root cause from the symptom to the first deviation"
+    },
+    {
+      "name": "honeycombio/agent-skill",
+      "url": "https://github.com/honeycombio/agent-skill/blob/82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe/honeycomb/skills/otel-genai-instrumentation/SKILL.md",
+      "commit": "82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe",
+      "path": "honeycomb/skills/otel-genai-instrumentation/SKILL.md",
+      "license": "MIT",
+      "contributes": "GenAI instrumentation and verifying that the trace arrives"
+    },
+    {
+      "name": "Siddhant-K-code/agent-trace",
+      "url": "https://github.com/Siddhant-K-code/agent-trace/blob/443ca2a8d7c7275659989f81e6d98fb7f8096513/skills/agent-strace/SKILL.md",
+      "commit": "443ca2a8d7c7275659989f81e6d98fb7f8096513",
+      "path": "skills/agent-strace/SKILL.md",
+      "license": "MIT",
+      "contributes": "What a session did and did not prove"
+    }
+  ],
+  "family": {
+    "purpose": "Instruments agents and LLM applications to follow each run from request to result: calls, tools, handoffs, cost, quality and causes of failure. Use it to debug an agent, control its spend or watch it in production (agent observability, LLM tracing, OpenTelemetry GenAI, Langfuse, Phoenix, telemetry, traceability).",
+    "inputs": [
+      "Agent or application, framework and questions to answer"
+    ],
+    "outputs": [
+      "Traces with useful structure, panels, alerts and cases for the evaluation set"
+    ],
+    "exclusions": [
+      "Instrumenting an ordinary service: use instrument-and-operate",
+      "Comparing versions: use evaluate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Sends run data to an observability backend."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "It is not decided where the traces are stored or who sees them"
+    ],
+    "prohibitions": [
+      "Recording full prompts, answers or documents with personal data by default"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

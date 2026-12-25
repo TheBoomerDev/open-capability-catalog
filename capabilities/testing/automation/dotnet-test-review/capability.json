@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-test-review",
+ "version": "1.0.0",
+ "name": "test-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-test/skills/test-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "ALWAYS USE for read-only test quality reviews, audits, or per-test grading in ANY language (C#/.NET, Python/pytest, JS/TS/Jest/Vitest, Java/JUnit, Go, Rust, C++, Ruby, Kotlin, Swift, PowerShell): grade tests, review a named test, Pass/Failed/Uncertain or A-F grades for methods, files, or bounded PR diffs; weak, shallow, self-referential, assertion-free, or Contains/fragment assertions on predictable output; severity-ranked audits of flaky, tautological, swallowed-exception, or order-dependent tests; testsmells.org 19-smell reviews (Assertion Roulette, Mystery Guest, Sleepy Test); static pseudo-mutation blind spots (\"would existing tests catch a bug?\"). DO NOT USE for writing/fixing tests (test-authoring), running tests, .NET coverage/CRAP (dotnet-test-runner), red-green proof, trait tagging/audits, or executed mutations (test-evidence), or C# production seams (dotnet-testability).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE for writing/fixing tests (test-authoring), running tests, .NET coverage/CRAP (dotnet-test-runner), red-green proof, trait tagging/audits, or executed mutations (test-evidence), or C# production seams (dotnet-testability)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-test/skills/test-review/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-test/skills/test-review/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-test/skills/test-review/SKILL.md",
+  "plugins/dotnet-test/skills/test-review/references/assertion-quality.md",
+  "plugins/dotnet-test/skills/test-review/references/grade-tests.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-cpp.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-dotnet.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-go.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-java.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-kotlin.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-powershell.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-python.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-ruby.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-rust.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-swift.md",
+  "plugins/dotnet-test/skills/test-review/references/lang-typescript.md",
+  "plugins/dotnet-test/skills/test-review/references/mutation-catalog.md",
+  "plugins/dotnet-test/skills/test-review/references/per-test-read-only.md",
+  "plugins/dotnet-test/skills/test-review/references/test-anti-patterns.md",
+  "plugins/dotnet-test/skills/test-review/references/test-gap-static.md",
+  "plugins/dotnet-test/skills/test-review/references/test-smell-catalog.md",
+  "plugins/dotnet-test/skills/test-review/references/test-smell-detection.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-test/skills/test-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-test/skills/test-review/SKILL.md"
+ }
+}

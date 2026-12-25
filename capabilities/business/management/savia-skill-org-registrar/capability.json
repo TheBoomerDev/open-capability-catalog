@@ -1,0 +1,103 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/org-registrar/DOMAIN.md",
+  "operational": ".claude/skills/org-registrar/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Company as Code (SE-365): valida/consulta el grafo organizacional (company/projects/resources) con vocabulario de relaciones controlado y escritura mediada por humano."
+  ],
+  "purpose": "Manages the graph of organisational entities: roles, units, people, policies and resources."
+ },
+ "id": "savia-skill-org-registrar",
+ "judgment": [
+  ".claude/skills/org-registrar/SKILL.md",
+  ".claude/skills/org-registrar/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "org-registrar",
+   "purpose": "Gestiona el grafo de entidades organizacionales (Company as Code, SE-365): valida entidades, indexa el grafo, consulta dependencias y prepara propuestas de escritura mediada. Usar cuando se consultan roles/unidades/personas/políticas/proyectos/recursos, o se propone una entidad nueva."
+  }
+ },
+ "name": "org-registrar",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/org-registrar/SKILL.md"
+  },
+  {
+   "concept": "CRITERIO.md",
+   "resolved_by": "CRITERIO.md"
+  },
+  {
+   "concept": "docs/specs/SE-365-company-as-code.spec.md",
+   "resolved_by": "docs/specs/SE-365-company-as-code.spec.md"
+  },
+  {
+   "concept": "scripts/org-registrar.sh",
+   "resolved_by": "scripts/org-registrar.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/org-registrar/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/org-registrar/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/org-registrar/DOMAIN.md",
+  ".claude/skills/org-registrar/SKILL.md"
+ ],
+ "tags": [
+  "governance"
+ ],
+ "version": "0.1.0"
+}

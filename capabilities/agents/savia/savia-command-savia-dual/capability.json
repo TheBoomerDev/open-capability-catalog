@@ -1,0 +1,124 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/savia-dual.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Arguments: {install|start|stop|status|test|logs}"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Manages Savia Dual: failover between cloud inference and a local model."
+ },
+ "id": "savia-command-savia-dual",
+ "judgment": [
+  ".claude/commands/savia-dual.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May use the network.",
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-dual",
+   "purpose": "Gestiona Savia Dual — inference sovereignty con failover entre Anthropic y gemma4 local"
+  }
+ },
+ "name": "savia-dual",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/savia-dual.md"
+  },
+  {
+   "concept": ".claude/skills/savia-dual/SKILL.md",
+   "resolved_by": ".claude/skills/savia-dual/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-dual.md",
+   "resolved_by": "docs/rules/domain/savia-dual.md"
+  },
+  {
+   "concept": "docs/savia-dual.md",
+   "resolved_by": "docs/savia-dual.md"
+  },
+  {
+   "concept": "scripts/savia-dual-proxy.py",
+   "resolved_by": "scripts/savia-dual-proxy.py"
+  },
+  {
+   "concept": "scripts/setup-savia-dual.sh",
+   "resolved_by": "scripts/setup-savia-dual.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/savia-dual.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/savia-dual.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-savia-dual"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  },
+  {
+   "description": "Environment variable `ANTHROPIC_API_KEY`.",
+   "id": "env-anthropic-api-key"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/savia-dual.md"
+ ],
+ "tags": [
+  "core",
+  "fast"
+ ],
+ "version": "0.1.0"
+}

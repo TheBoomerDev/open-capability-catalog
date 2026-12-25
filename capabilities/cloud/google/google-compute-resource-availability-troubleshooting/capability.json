@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-compute-resource-availability-troubleshooting",
+ "version": "1.0.0",
+ "name": "compute-resource-availability-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses, mitigates, and prevents Google Compute Engine resource availability and capacity stockout errors (ZONE_RESOURCE_POOL_EXHAUSTED, ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS, and machine type or accelerator unavailable in zone). Use ONLY when VM creation, Managed Instance Group (MIG) scale-out, or stopped instance startup fails due to regional or zonal hardware capacity exhaustion for GPUs, TPUs, or specific CPU shapes. DO NOT read or use for IAM permission errors, project quota limit increases without stockouts, general greenfield VM creation, or unexpected host reboots on already-running VMs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT read or use for IAM permission errors, project quota limit increases without stockouts, general greenfield VM creation, or unexpected host reboots on already-running VMs."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md",
+  "skills/cloud/compute-resource-availability-troubleshooting/references/attribution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md"
+ }
+}

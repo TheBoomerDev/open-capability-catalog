@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-income-tax-foreign-assignment",
+ "version": "1.0.0",
+ "name": "es-foral-income-tax-foreign-assignment",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Apply the 2026 foral exemption for employment work physically performed abroad by an ordinary resident employee of Bizkaia, Álava, Gipuzkoa or Navarra. Covers the eligible work and beneficiary conditions, the annual caps, specific and nonspecific pay, the literal day worksheet for part-year and successive employers, day and denominator boundaries, the excess-regime election, the foreign-tax credit on the nonexempt part, and exemption interactions. Use for exención por trabajos realizados en el extranjero, artículo 9.17, artículo 7(n) Navarra, desplazados, régimen de excesos, impatriados versus expatriados and doble imposición in the foral territories. Load es-foral-income-tax for residence, bases and the annual return. Split unchanged from es-foral-income-tax on 6 November 2026.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-income-tax-foreign-assignment/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-income-tax"
+ ]
+}

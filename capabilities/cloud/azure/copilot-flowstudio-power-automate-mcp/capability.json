@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "github",
+ "id": "copilot-flowstudio-power-automate-mcp",
+ "version": "1.0.0",
+ "name": "flowstudio-power-automate-mcp",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "path": "skills/flowstudio-power-automate-mcp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Foundation skill for Power Automate via FlowStudio MCP — auth setup, the reusable MCP helper (Python + Node.js), tool discovery via `list_skills` / `tool_search`, and oversized-response handling. Load this skill first when connecting an agent to Power Automate. For specialized workflows, load `flowstudio-power-automate-build`, `flowstudio-power-automate-debug`, `flowstudio-power-automate-monitoring` (Pro+), or `flowstudio-power-automate-governance` (Pro+) — each contains the workflow narrative, this skill provides the plumbing they all rely on. Requires a FlowStudio MCP subscription or compatible server — see https://mcp.flowstudio.app",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/flowstudio-power-automate-mcp/SKILL.md"
+ ],
+ "procedure": [
+  "skills/flowstudio-power-automate-mcp/SKILL.md"
+ ],
+ "judgment": [
+  "skills/flowstudio-power-automate-mcp/SKILL.md",
+  "skills/flowstudio-power-automate-mcp/references/MCP-BOOTSTRAP.md",
+  "skills/flowstudio-power-automate-mcp/references/action-types.md",
+  "skills/flowstudio-power-automate-mcp/references/connection-references.md",
+  "skills/flowstudio-power-automate-mcp/references/tool-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-your-api-key",
+   "description": "Environment variable `YOUR_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/flowstudio-power-automate-mcp/SKILL.md"
+  },
+  {
+   "concept": "env-your-api-key",
+   "resolved_by": "requirement:env-your-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/flowstudio-power-automate-mcp/SKILL.md"
+ }
+}

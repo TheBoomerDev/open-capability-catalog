@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-resource-lookup",
+ "version": "1.0.0",
+ "name": "azure-resource-lookup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md"
+ },
+ "family": {
+  "purpose": "List, find, and show Azure resources across subscriptions or resource groups. Handles prompts like \"list the websites in my subscription\", \"list my web apps\", \"show my app services\", \"list virtual machines\", \"list my VMs\", \"show storage accounts\", \"find container apps\", and \"what resources do I have\". USE FOR: list websites, list web apps, list app services, show websites in subscription, resource inventory, find resources by tag, tag analysis, orphaned resource discovery (not for cost analysis), unattached disks, count resources by type, cross-subscription lookup, and Azure Resource Graph queries. DO NOT USE FOR: deploying/changing resources (use azure-deploy), cost optimization (use cost-optimization from the optional azure-cost plugin), or non-Azure clouds.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: deploying/changing resources (use azure-deploy), cost optimization (use cost-optimization from the optional azure-cost plugin), or non-Azure clouds."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-resource-lookup/references/azure-resource-graph.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-resource-lookup/SKILL.md"
+ }
+}

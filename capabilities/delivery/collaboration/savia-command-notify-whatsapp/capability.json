@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/notify-whatsapp.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Sends notifications and reports by WhatsApp to the project manager or the team group."
+ },
+ "id": "savia-command-notify-whatsapp",
+ "judgment": [
+  ".claude/commands/notify-whatsapp.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send messages or post to external services.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "notify-whatsapp",
+   "purpose": "Enviar notificaciones e informes por WhatsApp al PM o al grupo del equipo. Funciona con cuenta personal de WhatsApp (no requiere Business)."
+  }
+ },
+ "name": "notify-whatsapp",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/notify-whatsapp.md"
+  },
+  {
+   "concept": "docs/rules/domain/messaging-config.md",
+   "resolved_by": "docs/rules/domain/messaging-config.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/notify-whatsapp.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/notify-whatsapp.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/notify-whatsapp.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

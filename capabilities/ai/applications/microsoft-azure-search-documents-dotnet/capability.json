@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-search-documents-dotnet",
+ "version": "1.0.0",
+ "name": "azure-search-documents-dotnet",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md"
+ },
+ "family": {
+  "purpose": "Azure AI Search SDK for .NET (Azure.Search.Documents). Use for building search applications with full-text, vector, semantic, and hybrid search. Covers SearchClient (queries, document CRUD), SearchIndexClient (index management), and SearchIndexerClient (indexers, skillsets). Triggers: \"Azure Search .NET\", \"SearchClient\", \"SearchIndexClient\", \"vector search C#\", \"semantic search .NET\", \"hybrid search\", \"Azure.Search.Documents\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md",
+  ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/references/semantic-search.md",
+  ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/references/vector-search.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-search-api-key",
+   "description": "Environment variable `SEARCH_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md"
+  },
+  {
+   "concept": "env-search-api-key",
+   "resolved_by": "requirement:env-search-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-sdk-dotnet/skills/azure-search-documents-dotnet/SKILL.md"
+ }
+}

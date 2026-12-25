@@ -1,0 +1,125 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "program-robots",
+  "version": "1.0.0",
+  "name": "Program robots",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "robotics",
+    "ros2",
+    "simulation",
+    "control",
+    "safety"
+  ],
+  "related": [
+    "robotics-physical-safety-protocol",
+    "dbwls99706-ros2-engineering-skills",
+    "deepmind-motion-planning",
+    "savia-skill-robotica-diseno",
+    "acquire-signals-and-telemetry"
+  ],
+  "sources": [
+    {
+      "name": "arpitg1304/robotics-agent-skills",
+      "url": "https://github.com/arpitg1304/robotics-agent-skills/blob/86d468d0e157e4adba26fa8dac37436038d41e41/skills/physical-safety-protocol/SKILL.md",
+      "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+      "path": "skills/physical-safety-protocol/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Informed permission per movement"
+    },
+    {
+      "name": "google-deepmind/robotics-antigravity-plugin",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/blob/d4a1de712f7be21e3838fe1a67ae9b92c97361bb/plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md",
+      "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+      "path": "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Several seeds and paired comparison"
+    },
+    {
+      "name": "dbwls99706/ros2-engineering-skills",
+      "url": "https://github.com/dbwls99706/ros2-engineering-skills",
+      "commit": "94ff52cdb516e682e07c5958ff2247d26469b721",
+      "license": "Apache-2.0",
+      "contributes": "ROS 2 practices"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Observation and action contract, and simulation bench"
+    },
+    {
+      "name": "NVIDIA/skills",
+      "url": "https://github.com/NVIDIA/skills",
+      "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+      "license": "Apache-2.0",
+      "contributes": "Accelerated simulation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Programar robots",
+      "purpose": "Desarrolla control, percepción y tareas para robots empezando en simulación y pasando a la máquina con límites y permiso. Úsala con ROS 2, MuJoCo, Isaac, brazos, móviles, visión o aprendizaje (robotics, ROS2, simulation, sim2real, manipulation, control)."
+    }
+  },
+  "family": {
+    "purpose": "Develops control, perception and tasks for robots, starting in simulation and moving to the machine with limits and permission. Use it with ROS 2, MuJoCo, Isaac, arms, mobile robots, vision or learning (robotics, sim2real, manipulation).",
+    "inputs": [
+      "Robot, task and environment",
+      "Who supervises the machine"
+    ],
+    "outputs": [
+      "Task validated in simulation, plan to move to the real one and a test log"
+    ],
+    "exclusions": [
+      "Certifying the safety of a machine"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May move real machines."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is no person supervising or no emergency stop"
+    ],
+    "prohibitions": [
+      "Moving hardware without a permission for that movement",
+      "Connecting a language model to the fast control loop"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

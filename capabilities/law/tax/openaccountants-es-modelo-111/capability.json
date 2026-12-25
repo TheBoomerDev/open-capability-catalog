@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-modelo-111",
+ "version": "1.0.0",
+ "name": "es-modelo-111",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-modelo-111/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this Guide to compute and reconcile Spanish common-territory Modelo 111 withholding remittances for payments made in 2026. It covers payer and recipient classification, professional standard and startup rates, employee withholding inputs, in-kind payments, distinct recipient counts, the numbered form boxes, complementary returns, filing frequency, payment dates, negative returns, annual Modelo 190 reconciliation and certificates. Trigger phrases include Modelo 111, retenciones profesionales, retención siete por ciento, retención quince por ciento, certificado de retenciones, perceptor, ingreso a cuenta, declaración negativa and autoliquidación complementaria. Obtain the paid-income register, recipient tax status, signed reduced-rate evidence, payroll calculations and accepted earlier filings. Corporate service invoices, property rents, capital income and ordinary non-resident payments require their own correctly classified route.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-modelo-111/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-modelo-111/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-modelo-111/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-modelo-111/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-modelo-111/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-estimated-tax",
+  "openaccountants-spain-payroll"
+ ]
+}

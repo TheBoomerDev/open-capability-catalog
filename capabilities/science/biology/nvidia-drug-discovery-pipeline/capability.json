@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-drug-discovery-pipeline",
+ "version": "1.0.0",
+ "name": "drug-discovery-pipeline",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+ },
+ "family": {
+  "purpose": "NOTE: molecule and target inputs and your NGC_API_KEY are transmitted to external NVIDIA-hosted API endpoints on every call. Use local NIM containers for confidential or proprietary data. Run a complete computational drug discovery pipeline using NVIDIA BioNeMo NIMs: generate drug-like molecules with GenMol, dock them to a protein target with DiffDock, then predict binding affinity with Boltz2. Use this skill whenever the user wants to generate and screen small molecule drug candidates, perform hit discovery, optimize leads against a protein target, or do virtual screening combining molecule generation, docking, and affinity prediction. Triggers on: drug discovery pipeline, hit discovery, lead optimization, virtual screening, molecule generation, molecular docking, binding affinity, GenMol, DiffDock, Boltz2, SMILES, SAFE notation, NIM microservice. This is a multi-step pipeline composing three BioNeMo NIMs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bionemo-drug-discovery-pipeline/SKILL.md"
+ }
+}

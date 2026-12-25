@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-clean-data-xls",
+ "version": "1.0.0",
+ "name": "clean-data-xls",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+ },
+ "family": {
+  "purpose": "Clean up messy spreadsheet data — trim whitespace, fix inconsistent casing, convert numbers-stored-as-text, standardize dates, remove duplicates, and flag mixed-type columns. Use when data is messy, inconsistent, or needs prep before analysis. Triggers on \"clean this data\", \"clean up this sheet\", \"normalize this data\", \"fix formatting\", \"dedupe\", \"standardize this column\", \"this data is messy\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Prepares analysis, not investment advice. A qualified person reviews figures and assumptions."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/vertical-plugins/financial-analysis/skills/clean-data-xls/SKILL.md"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/team-onboarding/DOMAIN.md",
+  "operational": ".claude/skills/team-onboarding/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Onboarding de nuevos miembros: documentacion auto-generada, plan personalizado 30/60/90 y agente buddy de 3 capas. Output: guia de onboarding + plan + checkpoints."
+  ],
+  "purpose": "Brings a new member into the team and assesses their skills."
+ },
+ "id": "savia-skill-team-onboarding",
+ "judgment": [
+  ".claude/skills/team-onboarding/SKILL.md",
+  ".claude/skills/team-onboarding/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "team-onboarding",
+   "purpose": "Usar cuando se incorpora un nuevo miembro al equipo y se evalúan sus competencias."
+  }
+ },
+ "name": "team-onboarding",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/team-onboarding/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/team-onboarding/references/expertise-mapping.md",
+   "resolved_by": ".claude/skills/team-onboarding/references/expertise-mapping.md"
+  },
+  {
+   "concept": ".claude/skills/team-onboarding/references/onboarding-checklist.md",
+   "resolved_by": ".claude/skills/team-onboarding/references/onboarding-checklist.md"
+  },
+  {
+   "concept": ".claude/skills/team-onboarding/references/privacy-notice-template.md",
+   "resolved_by": ".claude/skills/team-onboarding/references/privacy-notice-template.md"
+  },
+  {
+   "concept": ".claude/skills/team-onboarding/references/questionnaire-template.md",
+   "resolved_by": ".claude/skills/team-onboarding/references/questionnaire-template.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/team-onboarding/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/team-onboarding/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-tech-writer",
+  "savia-command-team-evaluate",
+  "savia-command-team-onboarding",
+  "savia-command-team-privacy-notice"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "program-dotnet"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/team-onboarding/DOMAIN.md",
+  ".claude/skills/team-onboarding/SKILL.md"
+ ],
+ "tags": [
+  "competencies",
+  "onboarding",
+  "pm-operations",
+  "ramp-up",
+  "team"
+ ],
+ "version": "0.1.0"
+}

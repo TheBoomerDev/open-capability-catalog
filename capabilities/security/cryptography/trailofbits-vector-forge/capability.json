@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-vector-forge",
+ "version": "1.0.0",
+ "name": "vector-forge",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/trailmark/skills/vector-forge/SKILL.md"
+ },
+ "family": {
+  "purpose": "Mutation-driven test vector generation. Finds implementations of a cryptographic algorithm or protocol, runs mutation testing to identify escaped mutants, then generates new test vectors that deliberately exercise the uncovered code paths. Compares before/after mutation kill rates to prove vector effectiveness. Use when generating cryptographic test vectors, measuring Wycheproof coverage gaps, finding escaped mutants via mutation testing, creating cross-implementation test suites, or improving test vector coverage for crypto primitives.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/trailmark/skills/vector-forge/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/trailmark/skills/vector-forge/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/trailmark/skills/vector-forge/SKILL.md",
+  "plugins/trailmark/skills/vector-forge/references/fault-simulation.md",
+  "plugins/trailmark/skills/vector-forge/references/lessons-learned.md",
+  "plugins/trailmark/skills/vector-forge/references/mutation-frameworks.md",
+  "plugins/trailmark/skills/vector-forge/references/report-template.md",
+  "plugins/trailmark/skills/vector-forge/references/vector-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/trailmark/skills/vector-forge/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/trailmark/skills/vector-forge/SKILL.md"
+ }
+}

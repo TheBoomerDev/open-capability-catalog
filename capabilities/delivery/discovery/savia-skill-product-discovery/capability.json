@@ -1,0 +1,106 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/product-discovery/DOMAIN.md",
+  "operational": ".claude/skills/product-discovery/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Analisis pre-implementacion: Jobs-to-be-Done y PRD. Cuando: antes de descomponer un PBI en tasks. Output: JTBD document + PRD con requisitos formalizados."
+  ],
+  "purpose": "JTBD and PRD analysis before breaking PBIs down."
+ },
+ "id": "savia-skill-product-discovery",
+ "judgment": [
+  ".claude/skills/product-discovery/SKILL.md",
+  ".claude/skills/product-discovery/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "product-discovery",
+   "purpose": "Usar antes de descomponer PBIs, cuando se necesita análisis JTBD y PRD del producto."
+  }
+ },
+ "name": "product-discovery",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/product-discovery/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/references/jtbd-template.md",
+   "resolved_by": ".claude/skills/product-discovery/references/jtbd-template.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/references/prd-template.md",
+   "resolved_by": ".claude/skills/product-discovery/references/prd-template.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/product-discovery/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/product-discovery/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-business-analyst",
+  "savia-agent-sdd-spec-writer",
+  "savia-command-pbi-decompose",
+  "savia-command-pbi-jtbd",
+  "savia-command-pbi-prd"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/product-discovery/DOMAIN.md",
+  ".claude/skills/product-discovery/SKILL.md"
+ ],
+ "tags": [
+  "discovery",
+  "jtbd",
+  "prd",
+  "product",
+  "quality"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defense-cicd-security",
+ "version": "1.0.0",
+ "name": "cicd-security",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/cicd-security/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit CI/CD pipelines (GitHub Actions; GitLab CI and CircleCI briefly) for paths giving an outsider code execution, secrets or a write token: pull_request_target and workflow_run running untrusted code, expression injection, missing or broad permissions, third-party actions not pinned to a SHA or lockfile, OIDC trust with wildcard subjects, self-hosted runners on public repos, secrets reaching forks, cache and artifact trust, and AI agents in CI reading issue or PR text with a write token, sandbox or not. Runs zizmor and actionlint read-only, writes findings.json. Use when the user mentions 'pull_request_target,' 'pwn request,' 'workflow injection,' 'zizmor,' 'actionlint,' 'pin actions to SHA,' 'actions.lock,' 'workflow lockfile,' 'GITHUB_TOKEN permissions,' 'self-hosted runner,' 'ACTIONS_RUNTIME_TOKEN,' 'stolen write token,' 'bot bypasses branch protection,' 'claude-code-action,' 'AI agent in CI,' 'GitLab CI security,' 'CircleCI security,' 'is this workflow safe,' or needs to secure a build pipeline.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cicd-security/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cicd-security/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cicd-security/SKILL.md",
+  "skills/cicd-security/references/ai-agents-in-ci.md",
+  "skills/cicd-security/references/checks.md",
+  "skills/cicd-security/references/findings-format.md",
+  "skills/cicd-security/references/gitlab-circleci.md",
+  "skills/cicd-security/references/severity-calibration.md",
+  "skills/cicd-security/references/verification.md",
+  "skills/cicd-security/references/worked-examples.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-gh-token",
+   "description": "Environment variable `GH_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-npm-token",
+   "description": "Environment variable `NPM_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-vercel-token",
+   "description": "Environment variable `VERCEL_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cicd-security/SKILL.md"
+  },
+  {
+   "concept": "env-gh-token",
+   "resolved_by": "requirement:env-gh-token"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  },
+  {
+   "concept": "env-npm-token",
+   "resolved_by": "requirement:env-npm-token"
+  },
+  {
+   "concept": "env-vercel-token",
+   "resolved_by": "requirement:env-vercel-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cicd-security/SKILL.md"
+ }
+}

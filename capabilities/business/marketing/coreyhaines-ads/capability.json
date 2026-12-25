@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-ads",
+ "version": "1.0.0",
+ "name": "ads",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/marketingskills",
+  "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+  "path": "skills/ads/SKILL.md"
+ },
+ "family": {
+  "purpose": "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimating. For ad copy, see ad-creative. For pixels and CAPI, see conversion-tracking. For landing pages, see cro.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ads/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ads/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ads/SKILL.md",
+  "skills/ads/references/abm-playbook.md",
+  "skills/ads/references/ad-copy-templates.md",
+  "skills/ads/references/audience-targeting.md",
+  "skills/ads/references/audit-guardrails.md",
+  "skills/ads/references/b2b-paid-playbook.md",
+  "skills/ads/references/chatgpt-ads.md",
+  "skills/ads/references/creative-research-automation.md",
+  "skills/ads/references/google-ads-audit-checklist.md",
+  "skills/ads/references/google-search-playbook.md",
+  "skills/ads/references/linkedin-b2b-playbook.md",
+  "skills/ads/references/meta-andromeda-playbook.md",
+  "skills/ads/references/meta-decision-system.md",
+  "skills/ads/references/operating-check.md",
+  "skills/ads/references/payback-period.md",
+  "skills/ads/references/platform-setup-checklists.md",
+  "skills/ads/references/reading-google-ads-data.md",
+  "skills/ads/references/rsa-output-spec.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ads/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ads/SKILL.md"
+ },
+ "related": [
+  "coreyhaines-ad-creative",
+  "coreyhaines-competitor-profiling",
+  "coreyhaines-conversion-tracking",
+  "coreyhaines-copywriting",
+  "coreyhaines-customer-research",
+  "coreyhaines-product-marketing"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-code-as-policy",
+ "version": "1.0.0",
+ "name": "code-as-policy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/code-as-policy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Entry point for writing robot behaviour as an executable program (a code policy): a program of named steps that perceives with cameras, moves with motion primitives, checks its own results and is repaired from recorded evidence. Use this skill whenever an agent is asked to make a robot, arm or simulated rig do a task by writing code: \"make the robot pick up the block\", \"write a policy for stacking\", \"code as policy\", \"program the arm from the camera\", \"run it in ARMATURE\", `rah live`, or any pick-and-place, sorting, stacking or manipulation task solved with a program rather than a trained model. It routes each stage to its skill: policy-perception, policy-motion, step-structured-programs, policy-monitoring, failure-repair, trial-evaluation, task-contracts, and for real hardware physical-safety-protocol and rig-onboarding.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/code-as-policy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/code-as-policy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/code-as-policy/SKILL.md",
+  "skills/code-as-policy/references/rah-policy-api.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/code-as-policy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/code-as-policy/SKILL.md"
+ }
+}

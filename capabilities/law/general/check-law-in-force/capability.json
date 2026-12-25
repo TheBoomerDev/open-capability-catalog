@@ -1,0 +1,110 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-law-in-force",
+  "version": "1.0.0",
+  "name": "Check the law in force",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "law",
+    "boe",
+    "eur-lex",
+    "regulation",
+    "legislation"
+  ],
+  "related": [
+    "apply-eu-ai-act",
+    "savia-skill-legal-compliance",
+    "spanish-law-laboral-revision-despido",
+    "certify-what-is-unknown"
+  ],
+  "sources": [
+    {
+      "name": "BOE, open data API",
+      "url": "https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf",
+      "contributes": "Access to rules and articles by version"
+    },
+    {
+      "name": "BOE, frequently asked questions",
+      "url": "https://www.boe.es/datosabiertos/faq/consolidada.php?lang=es",
+      "contributes": "Informative value of the consolidated text"
+    },
+    {
+      "name": "ComputingVictor/MCP-BOE",
+      "url": "https://github.com/ComputingVictor/MCP-BOE/blob/6b0bf48e4ca064dd9e84a0a4fe5112cc948be745/README.md",
+      "commit": "6b0bf48e4ca064dd9e84a0a4fe5112cc948be745",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Querying the BOE from an agent"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Separating proposal, approved text and date of application"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Comprobar la legislación vigente",
+      "purpose": "Localiza la norma aplicable, su texto vigente en la fecha que importa y sus cambios, en BOE, EUR-Lex y diarios autonómicos, y cita el artículo exacto. Úsala antes de responder sobre leyes, plazos, tipos u obligaciones (legislación, BOE, EUR-Lex, normativa, law, regulation)."
+    }
+  },
+  "family": {
+    "purpose": "Finds the applicable rule, its text in force on the date that matters and its changes, in the BOE, EUR-Lex and regional gazettes, and cites the exact article. Use it before answering about laws, deadlines, rates or obligations in Spain or the EU (legislation, regulation).",
+    "inputs": [
+      "Question, territory and date of the facts"
+    ],
+    "outputs": [
+      "Rule, article, version, official link and doubts of interpretation"
+    ],
+    "exclusions": [
+      "Giving legal advice",
+      "Predicting a ruling"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "A legal deadline is running: recommend professional help now"
+    ],
+    "prohibitions": [
+      "Citing a rule without having consulted it",
+      "Presenting a bill as law in force"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

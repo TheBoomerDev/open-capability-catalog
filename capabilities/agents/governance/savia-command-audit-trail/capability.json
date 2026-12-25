@@ -1,0 +1,87 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/audit-trail.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Immutable log of every Savia action: commands, recommendations, decisions and files changed."
+ },
+ "id": "savia-command-audit-trail",
+ "judgment": [
+  ".claude/commands/audit-trail.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "audit-trail",
+   "purpose": "Log inmutable de todas las acciones de Savia — comandos, recomendaciones, decisiones, archivos modificados. Cumplimiento EU AI Act."
+  }
+ },
+ "name": "audit-trail",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/audit-trail.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/audit-trail.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/audit-trail.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-audit-alert",
+  "savia-command-audit-export",
+  "savia-command-audit-search",
+  "savia-command-sprint-status"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/audit-trail.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

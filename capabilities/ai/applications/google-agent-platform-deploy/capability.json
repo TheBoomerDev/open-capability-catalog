@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-agent-platform-deploy",
+ "version": "1.0.0",
+ "name": "agent-platform-deploy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/agent-platform-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploy open models or custom weights from Model Garden to Agent Platform endpoints, check the status of an in-progress deployment operation, or clean up resources by undeploying models and deleting endpoints. Use when asked to actively deploy a model, list the Model Garden CATALOG of available models, check if a specific model is deployable (`gcloud ai model-garden models list-deployment-config`), query deployment cost, troubleshoot deployment errors (like quota limits), or undeploy/clean up endpoints. Also use when copying and deploying a 1P Tuned Model. Don't use for pure listing/discovery questions of the form \"is X deployed?\", \"list my endpoints\", or \"which regions have models running?\" — for those use `agent-platform-endpoint-management`. Don't use for running model evaluations (use `agent-platform-eval-flywheel` skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for pure listing/discovery questions of the form \"is X deployed?\", \"list my endpoints\", or \"which regions have models running?\" — for those use `agent-platform-endpoint-management`.",
+   "Don't use for running model evaluations (use `agent-platform-eval-flywheel` skill)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/agent-platform-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/agent-platform-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/agent-platform-deploy/SKILL.md",
+  "skills/cloud/agent-platform-deploy/references/attribution.md",
+  "skills/cloud/agent-platform-deploy/references/copy_deploy_guide.md",
+  "skills/cloud/agent-platform-deploy/references/region_availability.md",
+  "skills/cloud/agent-platform-deploy/references/troubleshooting.md",
+  "skills/cloud/agent-platform-deploy/references/undeploy_guide.md",
+  "skills/cloud/agent-platform-deploy/references/usage.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/agent-platform-deploy/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/agent-platform-deploy/SKILL.md"
+ }
+}

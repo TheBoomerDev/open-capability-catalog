@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defense-variant-analysis",
+ "version": "1.0.0",
+ "name": "variant-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/variant-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Start from a confirmed bug and hunt its siblings: generalize the root cause (source, sink, missing guard), encode it as a static-analysis query with positive and negative test cases, or a non-destructive nuclei template for variants visible only over HTTP, run it across the codebase or the whole org, close every hit with a verdict linked to the original, and keep the check in CI so the bug class stays fixed. Use when the user mentions 'variant analysis,' 'find variants,' 'where else does this bug exist,' 'are there more bugs like this,' 'same bug in other routes,' 'custom semgrep rule,' 'semgrep --test,' 'ruleid annotation,' 'CodeQL query for this bug,' 'CodeQL query test,' 'nuclei template for this bug,' 'turn this bug into a check,' 'stop this bug class coming back,' or has a known bug and wants every other instance of it.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/variant-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/variant-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/variant-analysis/SKILL.md",
+  "skills/variant-analysis/references/codeql-queries.md",
+  "skills/variant-analysis/references/findings-format.md",
+  "skills/variant-analysis/references/nuclei-templates.md",
+  "skills/variant-analysis/references/semgrep-rules.md",
+  "skills/variant-analysis/references/severity-calibration.md",
+  "skills/variant-analysis/references/verification.md",
+  "skills/variant-analysis/references/worked-example.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/variant-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/variant-analysis/SKILL.md"
+ }
+}

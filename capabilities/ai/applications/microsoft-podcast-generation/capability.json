@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-podcast-generation",
+ "version": "1.0.0",
+ "name": "podcast-generation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/skills/podcast-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate AI-powered podcast-style audio narratives using Azure OpenAI's GPT Realtime Mini model via WebSocket. Use when building text-to-speech features, audio narrative generation, podcast creation from content, or integrating with Azure OpenAI Realtime API for real audio output. Covers full-stack implementation from React frontend to Python FastAPI backend with WebSocket streaming.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/skills/podcast-generation/SKILL.md"
+ ],
+ "procedure": [
+  ".github/skills/podcast-generation/SKILL.md"
+ ],
+ "judgment": [
+  ".github/skills/podcast-generation/SKILL.md",
+  ".github/skills/podcast-generation/references/architecture.md",
+  ".github/skills/podcast-generation/references/code-examples.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/skills/podcast-generation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/skills/podcast-generation/SKILL.md"
+ }
+}

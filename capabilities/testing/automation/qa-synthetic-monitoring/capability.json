@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-synthetic-monitoring",
+ "version": "1.0.0",
+ "name": "synthetic-monitoring",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/synthetic-monitoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scheduled probes that run CONTINUOUSLY after release. Covers probe design for critical user journeys, alerting integration, SLA validation, multi-region monitoring, and the boundary between QA and SRE. Use when: \"synthetic monitoring,\" \"uptime testing,\" \"scheduled probes,\" \"SLA validation,\" \"availability monitoring,\" \"post-deploy checks.\" Not for: safe-release techniques during rollout — use testing-in-production. Not for: designing tests from prod telemetry — use observability-driven-testing. Not for: a one-shot post-deploy smoke gate tied to a release — use release-readiness. Related: testing-in-production, release-readiness, performance-testing, qa-metrics.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: designing tests from prod telemetry — use observability-driven-testing.",
+   "Not for: a one-shot post-deploy smoke gate tied to a release — use release-readiness."
+  ]
+ },
+ "semantics": [
+  "skills/synthetic-monitoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/synthetic-monitoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/synthetic-monitoring/SKILL.md",
+  "skills/synthetic-monitoring/references/platforms-and-ci.md",
+  "skills/synthetic-monitoring/references/probe-implementations.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/synthetic-monitoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/synthetic-monitoring/SKILL.md"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/iac-security-scanner/DOMAIN.md",
+  "operational": ".claude/skills/iac-security-scanner/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Escanea ficheros IaC con Trivy config mode. Detecta S3 públicos, SGs abiertos, IAM wildcards, cifrado ausente. Bloqueante: CRITICAL/HIGH → exit 1. Informativo: MEDIUM/LOW → exit 0. Error de herramienta o JSON inválido → exit 2 (nunca PASS). Genera report JSON + summary MD en output/security/."
+  ],
+  "purpose": "Scans infrastructure as code (Terraform, Bicep, Dockerfile) with Trivy for insecure configuration before merge."
+ },
+ "id": "savia-skill-iac-security-scanner",
+ "judgment": [
+  ".claude/skills/iac-security-scanner/SKILL.md",
+  ".claude/skills/iac-security-scanner/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "iac-security-scanner",
+   "purpose": "Usar cuando se escanea IaC (Terraform, Bicep, Dockerfile, docker-compose) con Trivy config para detectar misconfiguraciones de seguridad antes del merge."
+  }
+ },
+ "name": "iac-security-scanner",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/iac-security-scanner/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/iac-security-policy.md",
+   "resolved_by": "docs/rules/domain/iac-security-policy.md"
+  },
+  {
+   "concept": "scripts/iac-security-baseline.sh",
+   "resolved_by": "scripts/iac-security-baseline.sh"
+  },
+  {
+   "concept": "scripts/iac-security-scan.sh",
+   "resolved_by": "scripts/iac-security-scan.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/iac-security-scanner/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/iac-security-scanner/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-infrastructure-agent",
+  "savia-agent-terraform-developer"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Docker (`docker`).",
+   "id": "program-docker"
+  },
+  {
+   "description": "Terraform (`terraform`).",
+   "id": "program-terraform"
+  },
+  {
+   "description": "Trivy (`trivy`).",
+   "id": "program-trivy"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/iac-security-scanner/DOMAIN.md",
+  ".claude/skills/iac-security-scanner/SKILL.md"
+ ],
+ "tags": [
+  "devops",
+  "iac",
+  "misconfiguration",
+  "security",
+  "terraform",
+  "trivy"
+ ],
+ "version": "0.1.0"
+}

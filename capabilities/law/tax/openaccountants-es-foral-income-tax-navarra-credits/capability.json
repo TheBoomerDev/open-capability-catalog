@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-income-tax-navarra-credits",
+ "version": "1.0.0",
+ "name": "es-foral-income-tax-navarra-credits",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculate the 2026 Navarra IRPF quota credits and the housing benefits credited after the differential quota. Covers the ordinary Navarra quota-credit catalogue, benefits credited after the differential quota, the preserved pre-2013 home-purchase credit with its rates, lifetime capacity and income ceilings, and the Emanzipa and DAVID rent aid with the complete income measure and the monthly method. Use for deducciones Navarra, deducción por vivienda Navarra, Emanzipa, DAVID, ingresos familiares ponderados and abono anticipado in Navarra. Load es-foral-income-tax first for Navarra residence, the scales and the annual settlement. Basque residents use es-foral-income-tax-basque-credits. Originally split from es-foral-income-tax on 6 November 2026.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-income-tax-navarra-credits/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-income-tax",
+  "openaccountants-es-foral-income-tax-basque-credits"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-estimate-llm-cost",
+ "version": "1.0.0",
+ "name": "estimate-llm-cost",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/estimate-llm-cost/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to estimate what an LLM call or feature will cost, and to compare models on price, before or after shipping. Trigger on \"how much will this cost\", \"estimate my OpenAI/Anthropic bill\", \"is a cheaper model worth it\", \"cost of this prompt\", \"project my LLM spend\". Ships a runnable, tested calculator so the numbers are real, not hand-waved.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/estimate-llm-cost/SKILL.md"
+ ],
+ "procedure": [
+  "skills/estimate-llm-cost/SKILL.md"
+ ],
+ "judgment": [
+  "skills/estimate-llm-cost/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/estimate-llm-cost/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/estimate-llm-cost/SKILL.md"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-iso-standards-readiness",
+ "version": "1.0.0",
+ "name": "iso-standards-readiness",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/iso-standards-readiness/SKILL.md"
+ },
+ "family": {
+  "purpose": "Prepares and structurally reviews readiness evidence for ISO management-system and laboratory-competence standards - ISO 13485 medical device QMS, ISO 14971 device risk management, ISO/IEC 17025 testing and calibration laboratories, and ISO 15189 medical laboratories. Use when organizing declared scope, controlled documents, risk-management files, scope of accreditation, traceability, CAPA, external-provider controls, or bounded local evidence manifests, and when separating ISO certification from laboratory accreditation, FDA QMSR inspection, CLIA certification, MDSAP, and EU MDR/IVDR evidence boundaries. Not for legal applicability, compliance, certification, or accreditation decisions; contains no clause text.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for legal applicability, compliance, certification, or accreditation decisions; contains no clause text."
+  ]
+ },
+ "semantics": [
+  "skills/iso-standards-readiness/SKILL.md"
+ ],
+ "procedure": [
+  "skills/iso-standards-readiness/SKILL.md"
+ ],
+ "judgment": [
+  "skills/iso-standards-readiness/SKILL.md",
+  "skills/iso-standards-readiness/references/assurance-lanes.md",
+  "skills/iso-standards-readiness/references/evidence-architecture.md",
+  "skills/iso-standards-readiness/references/gap-analysis-checklist.md",
+  "skills/iso-standards-readiness/references/iso-13485.md",
+  "skills/iso-standards-readiness/references/iso-14971.md",
+  "skills/iso-standards-readiness/references/iso-15189.md",
+  "skills/iso-standards-readiness/references/iso-17025.md",
+  "skills/iso-standards-readiness/references/quality-manual-guide.md",
+  "skills/iso-standards-readiness/references/source-ledger.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.11+; bundled CLIs use only the standard library and bounded local JSON/Markdown files, with no network access or credentials."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/iso-standards-readiness/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/iso-standards-readiness/SKILL.md"
+ }
+}

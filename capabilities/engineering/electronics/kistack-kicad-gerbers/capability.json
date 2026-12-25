@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BackplaneWorks",
+ "id": "kistack-kicad-gerbers",
+ "version": "1.0.0",
+ "name": "kicad-gerbers",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BackplaneWorks/kistack",
+  "commit": "58081a5bdfb6513918524bbd16a42a7d13b6b1ca",
+  "path": "skills/gerbers/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate, render, and visually review KiCad Gerber layers as a fabrication-output inspection step.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/gerbers/SKILL.md"
+ ],
+ "procedure": [
+  "skills/gerbers/SKILL.md"
+ ],
+ "judgment": [
+  "skills/gerbers/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns electrical equipment. A mistake can cause electrocution, fire or damage: a qualified person reviews the design before manufacturing or connecting."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/gerbers/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/gerbers/SKILL.md"
+ }
+}

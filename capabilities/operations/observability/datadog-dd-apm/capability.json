@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-dd-apm",
+ "version": "1.0.0",
+ "name": "dd-apm",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "dd-apm/SKILL.md"
+ },
+ "family": {
+  "purpose": "APM - install, onboard, instrument, enable, set up, configure, traces, services, dependencies, performance analysis, Data Streams Monitoring (DSM), queue lag, pipeline latency, OpenTelemetry instrumentation (OTel, OTLP, DDOT SDKs, OpenTelemetry Operator). Use for any request involving Datadog APM setup, instrumentation (SSI, ddtrace, OpenTelemetry, agent install), or analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "dd-apm/SKILL.md"
+ ],
+ "procedure": [
+  "dd-apm/SKILL.md"
+ ],
+ "judgment": [
+  "dd-apm/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "dd-apm/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "dd-apm/SKILL.md"
+ }
+}

@@ -1,0 +1,130 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "map-code",
+  "version": "1.0.0",
+  "name": "Map code so you do not have to reread it",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "codegraph",
+    "codebase",
+    "call-graph",
+    "impact"
+  ],
+  "related": [
+    "savia-skill-agent-code-map",
+    "savia-skill-human-code-map",
+    "savia-skill-codegraph",
+    "graphify-graphify",
+    "codegraphcontext-codegraphcontext",
+    "athola-blast-radius",
+    "isolate-third-party-tool"
+  ],
+  "improves": [
+    "savia-skill-codebase-map"
+  ],
+  "sources": [
+    {
+      "name": "Savia",
+      "contributes": "Layered map with entry points, per-scope loading and a digest that reveals staleness"
+    },
+    {
+      "name": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify/blob/93060102f482ff4c757344187fe51b0192bdc3ad/skills/graphify/SKILL.md",
+      "commit": "93060102f482ff4c757344187fe51b0192bdc3ad",
+      "path": "skills/graphify/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Relations labelled as extracted or inferred, with an audit trail"
+    },
+    {
+      "name": "colbymchenry/codegraph",
+      "url": "https://github.com/colbymchenry/codegraph/blob/9d95e003003289cb82bb40d25e3cf44fb1aafd69/README.md",
+      "commit": "9d95e003003289cb82bb40d25e3cf44fb1aafd69",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "One strong tool, and its measured cost: fewer tokens processed, more context left resident"
+    },
+    {
+      "name": "glincker/stacklit",
+      "url": "https://github.com/glincker/stacklit/blob/a0e4e1aac1101cf6b36a79a71aef350328470291/skills/stacklit/SKILL.md",
+      "commit": "a0e4e1aac1101cf6b36a79a71aef350328470291",
+      "path": "skills/stacklit/SKILL.md",
+      "license": "MIT",
+      "contributes": "Small module index: purpose, dependants and what not to touch"
+    },
+    {
+      "name": "CodeGraphContext/CodeGraphContext",
+      "url": "https://github.com/CodeGraphContext/CodeGraphContext/blob/4884fc0918c9643d1195a1b5c7231c65c41d5133/.cursor/skills/codegraphcontext/SKILL.md",
+      "commit": "4884fc0918c9643d1195a1b5c7231c65c41d5133",
+      "path": ".cursor/skills/codegraphcontext/SKILL.md",
+      "license": "MIT",
+      "contributes": "Structure queries over a local graph"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Definition of the map formats for agents and people"
+    }
+  ],
+  "family": {
+    "purpose": "Builds or uses a map of a repository (files, symbols, calls, dependencies) so an agent knows where to start, what breaks if something changes and what to load, without crawling files. Use it in unfamiliar or large repositories, before a refactor or when exploration burns tokens (code graph, codebase map, call graph, blast radius, code intelligence).",
+    "inputs": [
+      "Repository and the question to answer",
+      "Size, languages and whether installing a tool is allowed"
+    ],
+    "outputs": [
+      "Answer with files and lines, or a map with its date, coverage and what it does not see"
+    ],
+    "exclusions": [
+      "Drawing the architecture for people: use draw-diagrams",
+      "Finding why something fails: use debug-root-cause"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May create index files in the repository or its cache."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The index is older than the code and cannot be regenerated"
+    ],
+    "prohibitions": [
+      "Presenting an inferred relation as observed",
+      "Installing an indexer or sending code to a service without permission"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

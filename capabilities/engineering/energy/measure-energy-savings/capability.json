@@ -1,0 +1,93 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "measure-energy-savings",
+  "version": "1.0.0",
+  "name": "Measure energy savings and emissions",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "energy",
+    "savings",
+    "carbon",
+    "scope-2",
+    "sustainability"
+  ],
+  "related": [
+    "simulate-grid-and-solar",
+    "acquire-signals-and-telemetry",
+    "preregister-experiments"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Baseline, validation, scope 2 and falsifiers"
+    },
+    {
+      "name": "GHG Protocol",
+      "url": "https://ghgprotocol.org/scope-2-guidance",
+      "contributes": "Location-based and market-based calculation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Medir ahorro de energía y emisiones",
+      "purpose": "Demuestra si una medida ahorró energía comparando con una línea base ajustada y calcula emisiones de la electricidad con trazabilidad. Úsala en eficiencia, auditorías energéticas, ESG o huella de carbono (energy savings, M&V, baseline, Scope 2, carbon footprint)."
+    }
+  },
+  "family": {
+    "purpose": "Shows whether a measure saved energy by comparing with an adjusted baseline, and calculates electricity emissions with traceability. Use it in efficiency, energy audits, ESG or carbon footprint (M&V, baseline, Scope 2).",
+    "inputs": [
+      "Consumption, climate, use and date of the change"
+    ],
+    "outputs": [
+      "Savings with an interval, assumptions and an emissions record"
+    ],
+    "exclusions": [
+      "Certifying or verifying officially"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Attributing savings without adjusting for conditions"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

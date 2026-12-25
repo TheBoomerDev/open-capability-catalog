@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-detecting-ransomware-encryption-behavior",
+ "version": "1.0.0",
+ "name": "detecting-ransomware-encryption-behavior",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/detecting-ransomware-encryption-behavior/SKILL.md"
+ },
+ "family": {
+  "purpose": "Detects ransomware encryption activity in real time using entropy analysis, file system I/O monitoring (Sysmon, watchdog, psutil), and behavioral scoring to identify mass file modification, abnormal entropy spikes in written data, and suspicious process behavior characteristic of encryption routines. Use when building real-time ransomware detection, tuning entropy thresholds, or investigating suspected active encryption on an endpoint.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/detecting-ransomware-encryption-behavior/SKILL.md"
+ ],
+ "procedure": [
+  "skills/detecting-ransomware-encryption-behavior/SKILL.md"
+ ],
+ "judgment": [
+  "skills/detecting-ransomware-encryption-behavior/SKILL.md",
+  "skills/detecting-ransomware-encryption-behavior/references/api-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/detecting-ransomware-encryption-behavior/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/detecting-ransomware-encryption-behavior/SKILL.md"
+ }
+}

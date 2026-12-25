@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-technology-selection",
+ "version": "1.0.0",
+ "name": "technology-selection",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-ai/skills/technology-selection/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides technology selection and implementation of AI and ML features in .NET 8+ applications using ML.NET, Microsoft.Extensions.AI (MEAI), Microsoft Agent Framework (MAF), GitHub Copilot SDK, ONNX Runtime, and OllamaSharp. Covers the full spectrum from classic ML through modern LLM orchestration to local inference. Use when adding classification, regression, clustering, anomaly detection, recommendation, LLM integration (text generation, summarization, reasoning), RAG pipelines with vector search, agentic workflows with tool calling, Copilot extensions, or custom model inference via ONNX Runtime to a .NET project. DO NOT USE FOR projects targeting .NET Framework (requires .NET 8+), the task is pure data engineering or ETL with no ML/AI component, or the project needs a custom deep learning training loop (use Python with PyTorch/TensorFlow, then export to ONNX for .NET inference).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR projects targeting .NET Framework (requires .NET 8+), the task is pure data engineering or ETL with no ML/AI component, or the project needs a custom deep learning training loop (use Python with PyTorch/TensorFlow, then export to ONNX for .NET inference)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-ai/skills/technology-selection/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-ai/skills/technology-selection/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-ai/skills/technology-selection/SKILL.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/agentic.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/classic-ml.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/copilot.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/llm.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/ollama.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/onnx.md",
+  "plugins/dotnet-ai/skills/technology-selection/references/rag.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-ai/skills/technology-selection/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-ai/skills/technology-selection/SKILL.md"
+ }
+}

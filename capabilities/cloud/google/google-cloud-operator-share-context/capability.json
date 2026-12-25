@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-operator-share-context",
+ "version": "1.0.0",
+ "name": "cloud-operator-share-context",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/cloud-operator-share-context/SKILL.md"
+ },
+ "family": {
+  "purpose": "Shares Google Cloud operating context the user or their team already have — environments, projects, services and regions, product preferences, best practices, architecture guidance, runbooks — found in agent instruction files, local memory, skills and workflows, and the repository's Google Cloud docs, with the operator agent's memory after the user reviews the list. Use when the user runs this skill, accepts the cloud-operator or cloud-operator-setup skill's offer to share their existing Google Cloud context, or asks to share, import or save that context or a Google Cloud fact for the operator agent. Don't use for ordinary Google Cloud requests, which go to the cloud-operator skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for ordinary Google Cloud requests, which go to the cloud-operator skill."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/cloud-operator-share-context/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/cloud-operator-share-context/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/cloud-operator-share-context/SKILL.md",
+  "skills/cloud/cloud-operator-share-context/references/attribution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/cloud-operator-share-context/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/cloud-operator-share-context/SKILL.md"
+ }
+}

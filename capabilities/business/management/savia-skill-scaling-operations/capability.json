@@ -1,0 +1,95 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/scaling-operations/DOMAIN.md",
+  "operational": ".claude/skills/scaling-operations/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Analiza tier de escalado, benchmarks y recomienda optimizaciones. Para organizaciones en crecimiento. Knowledge search integrado. Output: plan de escalado priorizado."
+  ],
+  "purpose": "Analyses a service's scale tier and its capacity optimisations."
+ },
+ "id": "savia-skill-scaling-operations",
+ "judgment": [
+  ".claude/skills/scaling-operations/SKILL.md",
+  ".claude/skills/scaling-operations/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "scaling-operations",
+   "purpose": "Usar cuando se analiza el tier de escala de un servicio o se necesitan optimizaciones de capacidad."
+  }
+ },
+ "name": "scaling-operations",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/scaling-operations/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/scaling-patterns.md",
+   "resolved_by": "docs/rules/domain/scaling-patterns.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/scaling-operations/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/scaling-operations/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/scaling-operations/DOMAIN.md",
+  ".claude/skills/scaling-operations/SKILL.md"
+ ],
+ "tags": [
+  "benchmark",
+  "optimization",
+  "quality",
+  "scaling",
+  "tier-analysis"
+ ],
+ "version": "0.1.0"
+}

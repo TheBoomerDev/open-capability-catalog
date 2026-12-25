@@ -1,0 +1,111 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-foundry",
+ "version": "1.0.0",
+ "name": "microsoft-foundry",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agents, models, and resources end to end. USE FOR: foundry, azd ai agent, azd provision/deploy, hosted agent scaffold/develop/run/deploy/troubleshoot, prompt agent, managed harness agent, Copilot harness, voice agent, create/update/invoke/evaluate agent, add tool to agent, agent insights, batch/continuous eval, continuous monitoring, agent CI/CD, optimize/improve prompt, optimize agent instructions, Agent Optimizer, dataset curation from traces, deploy model, model fine-tuning (SFT/DPO/RFT), Foundry project, RBAC, role assignment, permissions, quota, capacity, region, deployment failure, AI Services, create Foundry resource, knowledge index, customize deployment, onboard, availability, training-data, grader, distillation, large file upload. DO NOT USE FOR: Azure Functions, App Service, general Azure deploy (use azure-deploy), general Azure prep (use azure-prepare).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: Azure Functions, App Service, general Azure deploy (use azure-deploy), general Azure prep (use azure-prepare)."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/azd-setup.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/eval-yaml.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/optimize-workflow.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/python-patterns.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/agent-optimizer/references/scaffold.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/azd-guidance/references/azd-ai-cli.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/detect-existing-python-framework.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/enable-incoming-a2a.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/foundry-model.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/foundry-tool-catalog.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-api-create.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-attach.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/guardrails/guardrail-manage.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/langchain-langgraph-hosting.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/local-run.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/managed-harness-agent.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/re-host.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/sdk-operations.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/skills/managed-harness-agent-skill-attach.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/foundry-agent/create/references/skills/skill-attach.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md"
+ },
+ "related": [
+  "microsoft-deploy-model",
+  "microsoft-finetuning"
+ ]
+}

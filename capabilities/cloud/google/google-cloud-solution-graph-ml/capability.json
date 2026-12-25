@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-solution-graph-ml",
+ "version": "1.0.0",
+ "name": "google-cloud-solution-graph-ml",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+ },
+ "family": {
+  "purpose": "Orchestrates end-to-end Graph Machine Learning (GNN) solutions on Google Cloud, integrating Knowledge Catalog discovery (Dataplex, Collibra), BigQuery and Spanner Property Graph staging and readiness auditing, Distributed Graph Flow (dgf) pipeline synthesis, and Colab Enterprise training. Use when evaluating graph vs. tabular ML, staging enterprise sources (Drive, SharePoint, Salesforce, CSVs) into graphs, mapping ontologies and auditing foreign-key joins, super-hubs, or feature leakage, designing temporal splits and DGF GNN models, running multi-hop sampling on Dataflow or high-memory VMs, generating Colab Enterprise notebooks, or diagnosing GNN lift and Vizier tuning. Don't use for standalone Spanner Graph schema design, relational-to-graph migration, or GQL query tuning without ML (use spanner-graph-schema-best-practices, spanner-relational-to-graph, or spanner-graph-query-tuning), or non-graph tabular BigQuery ML (use bigquery-ai-ml).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for standalone Spanner Graph schema design, relational-to-graph migration, or GQL query tuning without ML (use spanner-graph-schema-best-practices, spanner-relational-to-graph, or spanner-graph-query-tuning), or non-graph tabular BigQuery ML (use bigquery-ai-ml)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cloud-solution-graph-ml/SKILL.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/01_business_and_domain_alignment.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/02_data_exploration.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/03_ontology_mapping.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/04_graph_readiness.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/05_gnn_architecture_and_labels.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/06_pipeline_synthesis_and_colab.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/07_training_and_tuning_runs.md",
+  "skills/cloud/google-cloud-solution-graph-ml/references/attribution.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cloud-solution-graph-ml/SKILL.md"
+ }
+}

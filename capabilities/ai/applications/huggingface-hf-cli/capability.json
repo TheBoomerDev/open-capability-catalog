@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "huggingface",
+ "id": "huggingface-hf-cli",
+ "version": "1.0.0",
+ "name": "hf-cli",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/hf-cli/SKILL.md"
+ },
+ "family": {
+  "purpose": "Requires a terminal. Hugging Face Hub CLI (`hf`): download, upload and manage models, datasets, Spaces, buckets, repos, Jobs, papers, collections, discussions, webhooks and Inference Endpoints. Use whenever the user mentions hf, Hugging Face or huggingface-cli, or needs Hub storage or compute for checkpoints, data, agent traces, training or inference. Do not use without a terminal, or for Python code that only uses Hugging Face libraries without a Hub action.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use without a terminal, or for Python code that only uses Hugging Face libraries without a Hub action."
+  ]
+ },
+ "semantics": [
+  "skills/hf-cli/SKILL.md"
+ ],
+ "procedure": [
+  "skills/hf-cli/SKILL.md"
+ ],
+ "judgment": [
+  "skills/hf-cli/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires a terminal where the `hf` CLI can be installed and run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/hf-cli/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/hf-cli/SKILL.md"
+ }
+}

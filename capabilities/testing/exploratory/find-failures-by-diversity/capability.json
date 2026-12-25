@@ -1,0 +1,85 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "find-failures-by-diversity",
+  "version": "1.0.0",
+  "name": "Find failures by covering different areas",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "testing",
+    "coverage",
+    "exploration",
+    "edge-cases"
+  ],
+  "related": [
+    "audit-tests-with-mutants",
+    "test-first",
+    "savia-command-testplan-generate"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Directed coverage versus random, with a first design invalidated by an excessive budget"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Buscar fallos recorriendo zonas distintas",
+      "purpose": "Reparte un presupuesto de pruebas entre combinaciones distintas para descubrir clases de fallo que el muestreo repetido no toca. Úsala al probar sistemas con muchas variables, agentes o prompts (exploratory testing, coverage, edge cases, combinatorial, fuzzing)."
+    }
+  },
+  "family": {
+    "purpose": "Spreads a testing budget over different combinations to discover classes of failure that repeated sampling does not touch. Use it to test systems with many variables, agents or prompts (exploratory testing, edge cases, combinatorial, fuzzing).",
+    "inputs": [
+      "Variables of the system and testing budget"
+    ],
+    "outputs": [
+      "Map of tested areas, failures grouped by class and areas not looked at"
+    ],
+    "exclusions": [
+      "Demonstrating a specific property: write that test"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

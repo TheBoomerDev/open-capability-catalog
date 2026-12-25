@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "thiagofgf",
+ "id": "thiagofgf-postmortem",
+ "version": "1.0.0",
+ "name": "postmortem",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/thiagofgf/postmortem-skill",
+  "commit": "69d7fc69cc0c3958139e14d15c0d82fa4f430f14",
+  "path": ".agents/skills/postmortem/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use whenever a production or staging incident, near miss, data-integrity failure, security/privacy exposure, cross-surface divergence, rollback, repeated regression, or materially misleading diagnosis needs to be documented, updated, or audited. Creates evidence-based blameless PM-NNN records, maintains docs/postmortems/INDEX.md, and keeps incident history distinct from ADRs, FDRs, stories, changelogs, and runbooks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/postmortem/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/postmortem/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/postmortem/SKILL.md",
+  ".agents/skills/postmortem/references/template.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): PM-001-example.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/postmortem/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/postmortem/SKILL.md"
+ }
+}

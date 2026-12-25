@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-application-integration-authoring",
+ "version": "1.0.0",
+ "name": "application-integration-authoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/application-integration-authoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds, versions, publishes, tests, and executes Google Cloud Application Integration workflows through the REST API and Python discovery client, and promotes versions across environments. Use when listing integrations, downloading or uploading integration versions as JSON, configuring API triggers or config variables, publishing drafts, invoking integrations, or automating CI/CD promotion. Do not use for initial region provisioning and IAM setup (use application-integration-basics) or diagnosing failed runs and logs (use application-integration-troubleshooting).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for initial region provisioning and IAM setup (use application-integration-basics) or diagnosing failed runs and logs (use application-integration-troubleshooting)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/application-integration-authoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/application-integration-authoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/application-integration-authoring/SKILL.md",
+  "skills/cloud/application-integration-authoring/references/attribution.md",
+  "skills/cloud/application-integration-authoring/references/cicd-promotion.md",
+  "skills/cloud/application-integration-authoring/references/integration-version-json.md",
+  "skills/cloud/application-integration-authoring/references/rest-api-cheatsheet.md",
+  "skills/cloud/application-integration-authoring/references/tasks-and-gotchas.md",
+  "skills/cloud/application-integration-authoring/references/triggers-and-execution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/application-integration-authoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/application-integration-authoring/SKILL.md"
+ }
+}

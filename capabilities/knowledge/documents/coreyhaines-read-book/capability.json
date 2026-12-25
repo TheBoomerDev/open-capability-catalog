@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-read-book",
+ "version": "1.0.0",
+ "name": "read-book",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/makerskills",
+  "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+  "path": "skills/read-book/SKILL.md"
+ },
+ "family": {
+  "purpose": "When you want to read and extract structured notes from a book — PDF, EPUB, MOBI, markdown, .txt, pasted text, or URL to a public-domain work. Reads in chunks (by chapter when a TOC exists, by 50-page blocks otherwise), extracts per-chapter TL;DR + key concepts + quotes + action items + frameworks, and offers to capture to second-brain raw/ as a highlights- file. Four modes — notes (default, chapter-by-chapter), summary (whole-book TL;DR + 3–5 takeaways), quotes (pull-quote highlights only), study (notes + Q&A spaced-rep prep). Triggers on \"/read-book,\" \"read this book,\" \"extract notes from this PDF,\" \"what's in this book,\" \"summarize this ebook,\" \"pull quotes from this.\" Sibling to watch-video (same content-consumption pattern, different medium).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/read-book/SKILL.md"
+ ],
+ "procedure": [
+  "skills/read-book/SKILL.md"
+ ],
+ "judgment": [
+  "skills/read-book/SKILL.md",
+  "skills/read-book/references/output-modes.md",
+  "skills/read-book/references/sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/read-book/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/read-book/SKILL.md"
+ }
+}

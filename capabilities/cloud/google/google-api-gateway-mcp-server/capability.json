@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-api-gateway-mcp-server",
+ "version": "1.0.0",
+ "name": "api-gateway-mcp-server",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/api-gateway-mcp-server/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures Google Cloud API Gateway to act as a remote Model Context Protocol (MCP) server (Public Preview) that exposes REST APIs as agent tools over HTTP (POST /mcp). Use when exposing an API Gateway API as MCP tools, migrating OpenAPI 2.0 specs to OpenAPI 3.x for MCP, annotating specs with x-google-api-management.mcp and x-google-mcp-tool, securing tools/list with JWTs or API keys, connecting Google ADK (McpToolset) or Apigee API hub and Agent Registry, or troubleshooting MCP JSON-RPC errors (-32601, -32602, -32000), /mcp HTTP 404 or 405 errors, and MCP errors from api-configs create. Do not use for a migration without MCP or another OpenAPI error from api-configs create (use api-gateway-openapi-spec-authoring), API key, JWT, or quota setup for REST only (use api-gateway-backend-security-and-rate-limiting), failing non-MCP requests (use api-gateway-troubleshooting), Apigee X proxy bundles, outbound LLM model routing, or GKE Gateway API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for a migration without MCP or another OpenAPI error from api-configs create (use api-gateway-openapi-spec-authoring), API key, JWT, or quota setup for REST only (use api-gateway-backend-security-and-rate-limiting), failing non-MCP requests (use api-gateway-troubleshooting), Apigee X proxy bundles, outbound LLM model routing, or GKE Gateway API."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/api-gateway-mcp-server/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/api-gateway-mcp-server/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/api-gateway-mcp-server/SKILL.md",
+  "skills/cloud/api-gateway-mcp-server/references/adk-and-api-hub-discovery.md",
+  "skills/cloud/api-gateway-mcp-server/references/attribution.md",
+  "skills/cloud/api-gateway-mcp-server/references/mcp-limitations-and-troubleshooting.md",
+  "skills/cloud/api-gateway-mcp-server/references/openapi-agent-tool-optimizer.md",
+  "skills/cloud/api-gateway-mcp-server/references/openapi-v2-to-v3-mcp-migration.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/api-gateway-mcp-server/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/api-gateway-mcp-server/SKILL.md"
+ }
+}

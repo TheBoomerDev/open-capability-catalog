@@ -1,0 +1,111 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/pbi-jtbd.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Generates a Jobs to be Done document for a PBI before breaking it down."
+ },
+ "id": "savia-command-pbi-jtbd",
+ "judgment": [
+  ".claude/commands/pbi-jtbd.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "pbi-jtbd",
+   "purpose": "Genera un documento Jobs to be Done (JTBD) para un PBI antes de descomponerlo en tasks técnicas. Captura el por qué del usuario: situación, motivación, resultado esperado, pain points y criterios de éxito."
+  }
+ },
+ "name": "pbi-jtbd",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/pbi-jtbd.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/SKILL.md",
+   "resolved_by": ".claude/skills/product-discovery/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/product-discovery/references/jtbd-template.md",
+   "resolved_by": ".claude/skills/product-discovery/references/jtbd-template.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/pbi-jtbd.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/pbi-jtbd.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-business-analyst",
+  "savia-command-pbi-decompose",
+  "savia-command-pbi-prd",
+  "savia-skill-product-discovery"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "program-az"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/pbi-jtbd.md"
+ ],
+ "tags": [
+  "core"
+ ],
+ "version": "0.1.0"
+}

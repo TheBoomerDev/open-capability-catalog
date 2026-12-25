@@ -1,0 +1,111 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "evaluate-agents",
+  "version": "1.0.0",
+  "name": "Evaluate agents",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "evals",
+    "benchmark",
+    "judge",
+    "baseline"
+  ],
+  "related": [
+    "preregister-experiments",
+    "savia-command-eval-run",
+    "measure-sycophancy"
+  ],
+  "improves": [
+    "savia-skill-evaluations-framework"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "Equal tools, order, hidden tests and blind judging"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "A set checked before and after; measurement of judges"
+    },
+    {
+      "name": "alchaincyf/darwin-skill",
+      "url": "https://github.com/alchaincyf/darwin-skill/blob/753ad572714a7d31045dd93d02ae888c398075f4/SKILL.md",
+      "commit": "753ad572714a7d31045dd93d02ae888c398075f4",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Held-out cases and a judge that does not know which is the new version"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Abstention, average versus critical failure and the bound with zero failures"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Evaluar agentes",
+      "purpose": "Compara agentes, modelos, prompts o skills con tareas reales, pruebas ocultas y juicio a ciegas, y lee el resultado con honestidad. Úsala antes de adoptar un modelo, un harness o una skill, o al afirmar que algo mejora (evals, benchmark, LLM judge, A/B, baseline)."
+    }
+  },
+  "family": {
+    "purpose": "Compares agents, models, prompts or skills with real tasks, hidden tests and blind judging, and reads the result honestly. Use it before adopting a model, a harness or a skill, or when claiming that something improves (evals, benchmark, LLM judge, A/B, baseline).",
+    "inputs": [
+      "Which decision depends on the result",
+      "The variants compared"
+    ],
+    "outputs": [
+      "Result with uncertainty, cost, critical failures and limitations"
+    ],
+    "exclusions": [
+      "Testing a specific function: use test-first"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Uses models and run time."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

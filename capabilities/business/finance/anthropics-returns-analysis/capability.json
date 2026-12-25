@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-returns-analysis",
+ "version": "1.0.0",
+ "name": "returns-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build quick IRR/MOIC sensitivity tables for PE deal evaluation. Models returns across entry multiple, leverage, exit multiple, growth, and hold period scenarios. Use when sizing up a deal, stress-testing assumptions, or preparing IC returns exhibits. Triggers on \"returns analysis\", \"IRR sensitivity\", \"MOIC table\", \"what's the return at\", \"model the returns\", or \"back of the envelope\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Prepares analysis, not investment advice. A qualified person reviews figures and assumptions."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/vertical-plugins/private-equity/skills/returns-analysis/SKILL.md"
+ }
+}

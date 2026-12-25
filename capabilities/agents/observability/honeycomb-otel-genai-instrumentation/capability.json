@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "honeycombio",
+ "id": "honeycomb-otel-genai-instrumentation",
+ "version": "1.0.0",
+ "name": "otel-genai-instrumentation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/honeycombio/agent-skill",
+  "commit": "82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe",
+  "path": "honeycomb/skills/otel-genai-instrumentation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Instrumenting GenAI/LLM applications with OpenTelemetry for Honeycomb, including content capture and agent failure detection. Trigger phrases: \"instrument my GenAI app\", \"add tracing to LLM calls\", \"trace AI agent\", \"instrument OpenAI\", \"instrument Anthropic\", \"GenAI observability\", \"trace tool calling\", \"LLM token usage\", \"instrument embeddings\", \"trace MCP\", \"GenAI metrics\", \"instrument LangChain\", \"add GenAI spans\", \"capture prompts\", \"capture LLM responses\", \"enable GenAI content capture\", \"streaming tracing\", \"trace streaming responses\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "honeycomb/skills/otel-genai-instrumentation/SKILL.md"
+ ],
+ "procedure": [
+  "honeycomb/skills/otel-genai-instrumentation/SKILL.md"
+ ],
+ "judgment": [
+  "honeycomb/skills/otel-genai-instrumentation/SKILL.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/agent-and-tool-patterns.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/auto-instrumentation-setup.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/content-capture-setup.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/genai-attributes-catalog.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/manual-instrumentation.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/mcp-instrumentation.md",
+  "honeycomb/skills/otel-genai-instrumentation/references/streaming-instrumentation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "honeycomb/skills/otel-genai-instrumentation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "honeycomb/skills/otel-genai-instrumentation/SKILL.md"
+ }
+}

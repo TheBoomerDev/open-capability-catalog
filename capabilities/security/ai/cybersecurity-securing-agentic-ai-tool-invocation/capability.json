@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-securing-agentic-ai-tool-invocation",
+ "version": "1.0.0",
+ "name": "securing-agentic-ai-tool-invocation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/securing-agentic-ai-tool-invocation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Implements defense-in-depth controls at an AI agent's tool-invocation boundary using tool allowlisting, least-privilege identity binding, NeMo Guardrails policy enforcement, human-in-the-loop approval, and audit logging. Use when hardening an agent that calls tools with real side effects (email, payments, file writes, code execution), mapping OWASP Agentic AI Top 10 controls, or bounding prompt-injection blast radius.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/securing-agentic-ai-tool-invocation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/securing-agentic-ai-tool-invocation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/securing-agentic-ai-tool-invocation/SKILL.md",
+  "skills/securing-agentic-ai-tool-invocation/references/api-reference.md",
+  "skills/securing-agentic-ai-tool-invocation/references/standards.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/securing-agentic-ai-tool-invocation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/securing-agentic-ai-tool-invocation/SKILL.md"
+ }
+}

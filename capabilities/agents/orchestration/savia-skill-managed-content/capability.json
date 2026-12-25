@@ -1,0 +1,103 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/managed-content/DOMAIN.md",
+  "operational": ".claude/skills/managed-content/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Gestiona secciones auto-generadas con marcadores safe-regeneration. Permite actualizar contenido automatico sin tocar contenido manual. Comandos: /managed-sync, /managed-scan."
+  ],
+  "purpose": "Regenerates auto-generated sections in documents with safety markers."
+ },
+ "id": "savia-skill-managed-content",
+ "judgment": [
+  ".claude/skills/managed-content/SKILL.md",
+  ".claude/skills/managed-content/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "managed-content",
+   "purpose": "Usar cuando se regeneran secciones auto-generadas en documentos con marcadores de seguridad."
+  }
+ },
+ "name": "managed-content",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/managed-content/SKILL.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "README.md",
+   "resolved_by": "README.md"
+  },
+  {
+   "concept": "plugin.json",
+   "resolved_by": "plugin.json"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/managed-content/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/managed-content/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-managed-scan",
+  "savia-command-managed-sync"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/managed-content/DOMAIN.md",
+  ".claude/skills/managed-content/SKILL.md"
+ ],
+ "tags": [
+  "auto-generated",
+  "governance",
+  "managed-content",
+  "markers",
+  "sync"
+ ],
+ "version": "0.1.0"
+}

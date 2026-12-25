@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "k8s-servant",
+ "id": "k8s-coredns-troubleshooting",
+ "version": "1.0.0",
+ "name": "k8s-coredns-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/k8s-servant/k8s-skills",
+  "commit": "f6eb5f65cf888b3767080c72a76da7d685a83e5a",
+  "path": "skills/k8s-coredns-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when cluster DNS itself misbehaves on Kubernetes: CoreDNS pods in CrashLoopBackOff (\"Error during parsing: Unknown directive\", \"plugin/loop: Loop ... detected\"), \"reload failed\" after a Corefile edit, external names failing while Service names resolve (\";; connection timed out; no servers could be reached\", SERVFAIL, \"plugin/errors: 2 ... i/o timeout\"), one domain or stub domain failing, rewrite or hosts entries that do not work, \"Plugins not ready: \\\"kubernetes\\\"\", REFUSED or \"concurrent queries exceeded maximum\", slow lookups (ndots, 5 s delays), NodeLocal DNSCache (169.254.20.10), or the AKS coredns-custom, EKS add-on and GKE kube-dns ConfigMaps. Investigates with kubectl get and logs, and proposes fixes. Reads first and asks before changing anything.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/k8s-coredns-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/k8s-coredns-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/k8s-coredns-troubleshooting/SKILL.md",
+  "skills/k8s-coredns-troubleshooting/references/clients-nodelocal-managed.md",
+  "skills/k8s-coredns-troubleshooting/references/corefile-and-plugins.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/k8s-coredns-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/k8s-coredns-troubleshooting/SKILL.md"
+ }
+}

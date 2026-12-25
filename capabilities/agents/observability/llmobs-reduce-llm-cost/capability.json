@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-reduce-llm-cost",
+ "version": "1.0.0",
+ "name": "reduce-llm-cost",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/reduce-llm-cost/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to cut the cost of an LLM app using observability data. Trigger on \"my OpenAI/Anthropic bill is too high\", \"reduce token usage\", \"the app is expensive\", \"optimize LLM cost\", \"why am I spending so much on the API\". Find the expensive spans first (measure), then apply the cheapest wins. Don't guess - the trace tells you where the money goes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't guess - the trace tells you where the money goes."
+  ]
+ },
+ "semantics": [
+  "skills/reduce-llm-cost/SKILL.md"
+ ],
+ "procedure": [
+  "skills/reduce-llm-cost/SKILL.md"
+ ],
+ "judgment": [
+  "skills/reduce-llm-cost/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/reduce-llm-cost/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/reduce-llm-cost/SKILL.md"
+ }
+}

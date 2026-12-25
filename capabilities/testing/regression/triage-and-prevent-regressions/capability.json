@@ -1,0 +1,147 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "triage-and-prevent-regressions",
+  "version": "1.0.0",
+  "name": "Triage bugs and prevent regressions",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "regression",
+    "bug-triage",
+    "flaky",
+    "qa"
+  ],
+  "related": [
+    "debug-root-cause",
+    "test-first",
+    "audit-tests-with-mutants",
+    "trailofbits-regression-hunt",
+    "savia-command-qa-regression-plan",
+    "savia-command-qa-bug-triage",
+    "tt-test-value"
+  ],
+  "improves": [
+    "qa-ai-bug-triage",
+    "testland-flaky-test-quarantine",
+    "testland-regression-suite-selector"
+  ],
+  "sources": [
+    {
+      "name": "petrkindlmann/qa-skills",
+      "url": "https://github.com/petrkindlmann/qa-skills/blob/8dc687df5fe2507a76600999e46a823b2198fcc7/skills/bug-reproduction/SKILL.md",
+      "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+      "path": "skills/bug-reproduction/SKILL.md",
+      "license": "MIT",
+      "contributes": "Reproduction, red test before the fix and proof by removing it"
+    },
+    {
+      "name": "petrkindlmann/qa-skills",
+      "url": "https://github.com/petrkindlmann/qa-skills/blob/8dc687df5fe2507a76600999e46a823b2198fcc7/skills/ai-bug-triage/SKILL.md",
+      "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+      "path": "skills/ai-bug-triage/SKILL.md",
+      "license": "MIT",
+      "contributes": "Deterministic fingerprint for duplicates; the model explains and proposes"
+    },
+    {
+      "name": "testland/qa",
+      "url": "https://github.com/testland/qa/blob/cfa6817f796fccdc1e7e70aecf3233a848ff83e5/plugins/qa-test-impact-analysis/skills/regression-suite-selector/SKILL.md",
+      "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+      "path": "plugins/qa-test-impact-analysis/skills/regression-suite-selector/SKILL.md",
+      "license": "MIT",
+      "contributes": "Affected, previously failed and new tests, with a full run as a safety net"
+    },
+    {
+      "name": "testland/qa",
+      "url": "https://github.com/testland/qa/blob/cfa6817f796fccdc1e7e70aecf3233a848ff83e5/plugins/qa-flake-triage/skills/flaky-test-quarantine/SKILL.md",
+      "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+      "path": "plugins/qa-flake-triage/skills/flaky-test-quarantine/SKILL.md",
+      "license": "MIT",
+      "contributes": "Causes of instability and quarantine with a date"
+    },
+    {
+      "name": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills/blob/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/regression-hunt/skills/regression-hunt/SKILL.md",
+      "license": "CC-BY-SA-4.0",
+      "contributes": "Locating the change that introduced it"
+    },
+    {
+      "name": "tt-a1i/test-value",
+      "url": "https://github.com/tt-a1i/test-value/blob/2fcf77f8250b74af9a99cd55101f202ac184f31f/SKILL.md",
+      "commit": "2fcf77f8250b74af9a99cd55101f202ac184f31f",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Whether a test earns its cost"
+    },
+    {
+      "name": "testland/qa",
+      "url": "https://github.com/testland/qa/blob/cfa6817f796fccdc1e7e70aecf3233a848ff83e5/plugins/qa-bug-repro/skills/defect-escape-taxonomy/SKILL.md",
+      "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+      "path": "plugins/qa-bug-repro/skills/defect-escape-taxonomy/SKILL.md",
+      "license": "MIT",
+      "contributes": "Patterns of defects that escape"
+    }
+  ],
+  "family": {
+    "purpose": "Sorts incoming failures, removes duplicates, assigns severity and turns each fixed bug into a guard that stops it coming back, choosing which regression tests to run. Use it for bug backlogs, red or flaky CI, escaped defects or releases that break what worked (bug triage, regression testing, flaky tests, QA, test impact analysis).",
+    "inputs": [
+      "Reports, CI results or a change about to be released",
+      "Test suite and history"
+    ],
+    "outputs": [
+      "Ordered failures with evidence and owner, regression set and gaps"
+    ],
+    "exclusions": [
+      "Finding the cause of one failure: use debug-root-cause",
+      "The service is down now: use respond-and-learn-from-incidents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May create or update tickets and tests."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Closing a report as a duplicate or deleting a test without saying why",
+      "Retrying until it turns green"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

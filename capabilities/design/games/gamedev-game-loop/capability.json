@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gamedev-skills",
+ "id": "gamedev-game-loop",
+ "version": "1.0.0",
+ "name": "game-loop",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "commit": "2edd54a2af7234030770e862b155057df79988be",
+  "path": "skills/workflows/game-loop/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds a complete playable game from a short idea, or keeps playing and improving an existing game autonomously. Use for \"make me a game\", \"surprise me with a game\", Game Loop, or repeated build, playtest and polish requests in any engine. Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for coding an update/render loop, one focused fix, a throwaway prototype (prototype-fast), a jam deadline (game-jam) or browser QA alone (web-game-playtest)."
+  ]
+ },
+ "semantics": [
+  "skills/workflows/game-loop/SKILL.md"
+ ],
+ "procedure": [
+  "skills/workflows/game-loop/SKILL.md"
+ ],
+ "judgment": [
+  "skills/workflows/game-loop/SKILL.md",
+  "skills/workflows/game-loop/references/checkpoints.md",
+  "skills/workflows/game-loop/references/direction.md",
+  "skills/workflows/game-loop/references/playtesting.md",
+  "skills/workflows/game-loop/references/ultra.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/workflows/game-loop/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/workflows/game-loop/SKILL.md"
+ }
+}

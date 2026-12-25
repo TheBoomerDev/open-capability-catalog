@@ -1,0 +1,111 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "manage-people",
+  "version": "1.0.0",
+  "name": "Manage people",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "hr",
+    "recruiting",
+    "performance",
+    "onboarding",
+    "people"
+  ],
+  "related": [
+    "hr-interviewing",
+    "hr-onboarding",
+    "hr-performance-management",
+    "savia-skill-labour-convention-analyzer",
+    "savia-skill-labour-conflict-resolver",
+    "apply-eu-ai-act"
+  ],
+  "sources": [
+    {
+      "name": "tuanductran/hr-skills",
+      "url": "https://github.com/tuanductran/hr-skills/blob/8b379bdc8c1c896651b9bf2e67b69a14f307fb65/skills/hr-interviewing/SKILL.md",
+      "commit": "8b379bdc8c1c896651b9bf2e67b69a14f307fb65",
+      "path": "skills/hr-interviewing/SKILL.md",
+      "license": "MIT",
+      "contributes": "Structured interview and common scale"
+    },
+    {
+      "name": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/human-resources/skills/performance-review/SKILL.md",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "human-resources/skills/performance-review/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Evidence-based appraisal"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Agreements, onboarding and labour conflicts"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Gestionar personas",
+      "purpose": "Cubre selección, incorporación, conversaciones, desempeño, desarrollo, conflictos y salida, con criterio justo, datos mínimos y decisión humana. Úsala en recursos humanos, entrevistas de trabajo, contratación, evaluación, formación o clima (HR, recruiting, onboarding, performance review, recursos humanos, talento)."
+    }
+  },
+  "family": {
+    "purpose": "Covers hiring, onboarding, conversations, performance, development, conflict and exit, with fair criteria, minimal data and a human decision. Use it for human resources, job interviews, hiring, appraisal, training or team climate (HR, recruiting, talent).",
+    "inputs": [
+      "Situation, post and rules of the company and collective agreement"
+    ],
+    "outputs": [
+      "Process, script or document ready for the responsible person to review"
+    ],
+    "exclusions": [
+      "Deciding alone on a hire, sanction or dismissal",
+      "Employment law advice"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The decision affects someone's job and there is no human responsible",
+      "There is a risk to someone's safety"
+    ],
+    "prohibitions": [
+      "Using protected data or inferring emotions",
+      "Deciding a hire, sanction or dismissal without a person"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

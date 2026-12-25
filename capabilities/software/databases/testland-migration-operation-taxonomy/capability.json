@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-migration-operation-taxonomy",
+ "version": "1.0.0",
+ "name": "migration-operation-taxonomy",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for any question about whether a database migration is safe to run in production, including quick ones (is adding a NOT NULL column to a big Postgres table safe?) and after a migration locked a table: rename or drop a column, add a default, index or foreign key, change a type on a large PostgreSQL or MySQL table. Classifies each statement (additive, locking, breaking, data-loss) by lock and rewrite.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md",
+  "plugins/qa-db-migrations/skills/migration-operation-taxonomy/references/engine-quick-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-db-migrations/skills/migration-operation-taxonomy/SKILL.md"
+ }
+}

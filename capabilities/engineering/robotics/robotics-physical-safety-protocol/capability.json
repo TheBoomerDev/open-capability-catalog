@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-physical-safety-protocol",
+ "version": "1.0.0",
+ "name": "physical-safety-protocol",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/physical-safety-protocol/SKILL.md"
+ },
+ "family": {
+  "purpose": "How a coding agent behaves around real robot hardware: asking for consent before each motion, previewing a motion and quoting its numbers before asking, starting small and slow, stopping first when something looks wrong, and never widening limits or running interactive hardware tools on its own. Use this skill whenever agent-written code or commands could move a real robot, arm, gripper, mobile base or actuator, including \"just run it\", \"try it on the robot\", \"go faster\", \"skip the check\", moving joints, enabling torque, running a policy or script on hardware, or changing speed, limit or workspace settings. Load it before rig-onboarding, step-structured-programs or any run on hardware, even when the user sounds in a hurry. Not needed for pure simulation, but use it when moving from simulation to a real robot.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/physical-safety-protocol/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physical-safety-protocol/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physical-safety-protocol/SKILL.md",
+  "skills/physical-safety-protocol/references/asking.md",
+  "skills/physical-safety-protocol/references/stacks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/physical-safety-protocol/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physical-safety-protocol/SKILL.md"
+ }
+}

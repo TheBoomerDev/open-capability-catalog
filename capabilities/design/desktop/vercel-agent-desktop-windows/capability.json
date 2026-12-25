@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "vercel-agent-desktop-windows",
+ "version": "1.0.0",
+ "name": "agent-desktop-windows",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/agent-desktop",
+  "commit": "433a9ca3624e44ebdd56827e9b5017fb19803a32",
+  "path": "skills/agent-desktop-windows/SKILL.md"
+ },
+ "family": {
+  "purpose": "Windows setup and troubleshooting for agent-desktop: PowerShell refs, interactive sessions, UIPI, foreground-safe routes, and verification.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/agent-desktop-windows/SKILL.md"
+ ],
+ "procedure": [
+  "skills/agent-desktop-windows/SKILL.md"
+ ],
+ "judgment": [
+  "skills/agent-desktop-windows/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drives the person's real desktop. Ask permission before sending, buying, deleting or opening data unrelated to the task."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/agent-desktop-windows/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/agent-desktop-windows/SKILL.md"
+ }
+}

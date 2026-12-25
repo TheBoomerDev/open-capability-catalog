@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BaratiLab",
+ "id": "mechanical-equation-discovery",
+ "version": "1.0.0",
+ "name": "equation-discovery",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BaratiLab/mechanical-engineering-skills",
+  "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+  "path": "skills/equation-discovery/SKILL.md"
+ },
+ "family": {
+  "purpose": "Discover interpretable equations from engineering or scientific data with the LLM-SR loop — you propose physically motivated equation skeletons as Python functions with free constants, the script fits the constants (BFGS, multi-start, sandboxed), scores train / in-domain / out-of-domain NMSE, keeps an experience buffer and builds the next prompt from the best programs; Pareto front of complexity vs error and polynomial baselines included. Based on LLM-SR (ICLR 2025 Oral) and LLM-SRBench (ICML 2025), Barati Farimani Lab with Reddy group. Use for constitutive laws, empirical correlations, process models, or \"find an equation that fits this data and extrapolates\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/equation-discovery/SKILL.md"
+ ],
+ "procedure": [
+  "skills/equation-discovery/SKILL.md"
+ ],
+ "judgment": [
+  "skills/equation-discovery/SKILL.md",
+  "skills/equation-discovery/references/paper-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A qualified person reviews engineering calculations before manufacturing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/equation-discovery/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/equation-discovery/SKILL.md"
+ }
+}

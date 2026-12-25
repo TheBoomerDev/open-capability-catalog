@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-trace-multi-agent-system",
+ "version": "1.0.0",
+ "name": "trace-multi-agent-system",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/trace-multi-agent-system/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to add observability to a multi-agent or agentic system (multiple agents, sub-agents, tool loops, handoffs). Trigger on \"trace my agents\", \"my agent crew is a black box\", \"which agent failed\", \"debug my LangGraph/CrewAI/AutoGen/agent workflow\", \"the agents loop forever\". Get a clear span tree across agents and tool calls so you can see who did what.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/trace-multi-agent-system/SKILL.md"
+ ],
+ "procedure": [
+  "skills/trace-multi-agent-system/SKILL.md"
+ ],
+ "judgment": [
+  "skills/trace-multi-agent-system/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/trace-multi-agent-system/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/trace-multi-agent-system/SKILL.md"
+ }
+}

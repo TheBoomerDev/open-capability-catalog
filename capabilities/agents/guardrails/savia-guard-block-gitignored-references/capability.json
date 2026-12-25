@@ -1,0 +1,116 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/block-gitignored-references.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: PreToolUse (Edit|Write)"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “block-gitignored-references”: blocks references to ignored private files."
+ },
+ "id": "savia-guard-block-gitignored-references",
+ "judgment": [
+  ".claude/hooks/block-gitignored-references.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "block-gitignored-references",
+   "purpose": "Guardrail “block-gitignored-references”: Binarios solo de directorios del sistema no escribibles (barrido-rutas 3): un jq o un python3"
+  }
+ },
+ "name": "block-gitignored-references",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/block-gitignored-references.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/analysis-deadline.sh",
+   "resolved_by": ".claude/hooks/lib/analysis-deadline.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/safe-env.sh",
+   "resolved_by": ".claude/hooks/lib/safe-env.sh"
+  },
+  {
+   "concept": "docs/rules/domain/zero-project-leakage.md",
+   "resolved_by": "docs/rules/domain/zero-project-leakage.md"
+  },
+  {
+   "concept": "scripts/protect-project-privacy.sh",
+   "resolved_by": "scripts/protect-project-privacy.sh"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/block-gitignored-references.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/block-gitignored-references.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/block-gitignored-references.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-detecting-container-runtime-threats-with-falco",
+ "version": "1.0.0",
+ "name": "detecting-container-runtime-threats-with-falco",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/detecting-container-runtime-threats-with-falco/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploys and operates Falco with the modern eBPF driver in Kubernetes and Docker, covering driver selection, Helm installation, output channels, and the built-in ruleset that detects container escape, namespace abuse, privileged mounts, and anomalous syscalls. Use when standing Falco up on a cluster, choosing between the eBPF and kernel-module drivers, routing Falco alerts into a SIEM or Falcosidekick, or upgrading an existing deployment. Keywords: Falco, modern_ebpf, kernel module, Helm, Falcosidekick, runtime security, syscall. Do not use for authoring individual escape rules - use detecting-container-escape-with-falco-rules.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for authoring individual escape rules - use detecting-container-escape-with-falco-rules."
+  ]
+ },
+ "semantics": [
+  "skills/detecting-container-runtime-threats-with-falco/SKILL.md"
+ ],
+ "procedure": [
+  "skills/detecting-container-runtime-threats-with-falco/SKILL.md"
+ ],
+ "judgment": [
+  "skills/detecting-container-runtime-threats-with-falco/SKILL.md",
+  "skills/detecting-container-runtime-threats-with-falco/references/api-reference.md",
+  "skills/detecting-container-runtime-threats-with-falco/references/standards.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/detecting-container-runtime-threats-with-falco/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/detecting-container-runtime-threats-with-falco/SKILL.md"
+ }
+}

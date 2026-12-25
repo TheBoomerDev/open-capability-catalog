@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "model-water-and-crops",
+  "version": "1.0.0",
+  "name": "Model water and crops",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "agriculture",
+    "irrigation",
+    "evapotranspiration",
+    "water"
+  ],
+  "related": [
+    "acquire-signals-and-telemetry",
+    "preregister-experiments"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Units, quality of series, AquaCrop licences and WaPOR versions"
+    },
+    {
+      "name": "FAO-56",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "contributes": "Crop evapotranspiration"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Modelar agua y cultivos",
+      "purpose": "Calcula necesidades de agua y estima cosechas con datos de clima, suelo y satélite, cuidando unidades y supuestos. Úsala en riego, estudios agronómicos o docencia (irrigation, evapotranspiration, FAO-56, AquaCrop, WaPOR, agriculture)."
+    }
+  },
+  "family": {
+    "purpose": "Calculates water needs and estimates harvests with climate, soil and satellite data, minding units and assumptions. Use it in irrigation, agronomic studies or teaching (evapotranspiration, FAO-56, AquaCrop, WaPOR, agriculture).",
+    "inputs": [
+      "Crop, place, dates, climate and soil"
+    ],
+    "outputs": [
+      "Balance with assumptions, data coverage and sensitivity"
+    ],
+    "exclusions": [
+      "Prescribing treatments or fertilisers",
+      "Deciding irrigation without checking in the field"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

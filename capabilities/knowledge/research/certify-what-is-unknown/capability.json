@@ -1,0 +1,96 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "certify-what-is-unknown",
+  "version": "1.0.0",
+  "name": "Certify what is not known",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "uncertainty",
+    "abstention",
+    "honesty",
+    "knowledge-gap"
+  ],
+  "related": [
+    "research-with-sources",
+    "calibrate-and-defer",
+    "savia-skill-epistemic-humility"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Certificates of ignorance and cross-domain confabulation, with synthetic data"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-011-cited-context.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-011-cited-context.md",
+      "license": "MIT",
+      "contributes": "Telling apart the reasons for an empty answer"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Certificar lo que no se sabe",
+      "purpose": "Convierte un «no lo sé» en una respuesta útil: qué falta, qué se necesitaría y qué consulta lo resolvería. Úsala cuando la evidencia no alcance, las fuentes no cubran la pregunta o la respuesta cruce dominios lejanos (uncertainty, abstain, I don't know, knowledge gap)."
+    }
+  },
+  "family": {
+    "purpose": "Turns an “I don't know” into a useful answer: what is missing, what would be needed and which query would settle it. Use it when evidence falls short, sources do not cover the question or the answer crosses distant domains (uncertainty, abstain, knowledge gap).",
+    "inputs": [
+      "A question without enough of an answer",
+      "Where it has been searched"
+    ],
+    "outputs": [
+      "Abstention with four actionable facts and what can be stated"
+    ],
+    "exclusions": [
+      "Avoiding an uncomfortable answer that is known"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Filling a gap with what is usually true"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "k8s-servant",
+ "id": "k8s-envoy-gateway-troubleshooting",
+ "version": "1.0.0",
+ "name": "k8s-envoy-gateway-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/k8s-servant/k8s-skills",
+  "commit": "f6eb5f65cf888b3767080c72a76da7d685a83e5a",
+  "path": "skills/k8s-envoy-gateway-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when Envoy Gateway (the Gateway API implementation by the Envoy project) does not route traffic in Kubernetes: a Gateway that is not Programmed (\"AddressNotAssigned\"), an HTTPRoute that is not Accepted (\"NoMatchingListenerHostname\", \"NotAllowedByListeners\") or whose ResolvedRefs is False (\"BackendNotFound\", \"RefNotPermitted\" without a ReferenceGrant), clients getting 404, 500 or 503 \"no healthy upstream\" from the gateway, a GatewayClass that is not Accepted, or BackendTrafficPolicy, ClientTrafficPolicy, SecurityPolicy and EnvoyProxy resources that do not apply. Investigates with kubectl get, describe, events and logs, and proposes fixes. Reads first and asks before changing anything.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/k8s-envoy-gateway-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/k8s-envoy-gateway-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/k8s-envoy-gateway-troubleshooting/SKILL.md",
+  "skills/k8s-envoy-gateway-troubleshooting/references/gateways-and-policies.md",
+  "skills/k8s-envoy-gateway-troubleshooting/references/routes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/k8s-envoy-gateway-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/k8s-envoy-gateway-troubleshooting/SKILL.md"
+ }
+}

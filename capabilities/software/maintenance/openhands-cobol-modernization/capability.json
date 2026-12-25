@@ -1,0 +1,84 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "OpenHands",
+ "id": "openhands-cobol-modernization",
+ "version": "1.0.0",
+ "name": "cobol-modernization",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/OpenHands/extensions",
+  "commit": "249254e38baf8246f673b7191e6617a3be44ac94",
+  "path": "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+ },
+ "family": {
+  "purpose": "End-to-end COBOL to Java migration workflow. Handles build setup, mainframe dependency removal, and code migration with test validation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-llm-api-key",
+   "description": "Environment variable `LLM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires GnuCOBOL, Java 11+, Maven/Gradle, Python 3.13 with uv"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+  },
+  {
+   "concept": "env-llm-api-key",
+   "resolved_by": "requirement:env-llm-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/cobol-modernization/skills/cobol-modernization/SKILL.md"
+ },
+ "related": [
+  "openhands-mainframe-planning",
+  "openhands-mainframe-removal",
+  "openhands-to-java-migration"
+ ]
+}

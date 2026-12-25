@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-detecting-ransomware-precursors-in-network",
+ "version": "1.0.0",
+ "name": "detecting-ransomware-precursors-in-network",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/detecting-ransomware-precursors-in-network/SKILL.md"
+ },
+ "family": {
+  "purpose": "Detects early-stage ransomware indicators in network traffic before encryption begins, including initial access broker activity, command-and-control beaconing, credential harvesting, reconnaissance scanning, and staging behavior. Uses network detection tools (Zeek, Suricata, Arkime), SIEM correlation rules, and threat intelligence feeds to identify ransomware precursor patterns such as Cobalt Strike beacons, Mimikatz network signatures, and RDP brute-force attempts. Activates for requests involving pre-ransomware detection, network-based ransomware indicators, or early warning ransomware monitoring.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/detecting-ransomware-precursors-in-network/SKILL.md"
+ ],
+ "procedure": [
+  "skills/detecting-ransomware-precursors-in-network/SKILL.md"
+ ],
+ "judgment": [
+  "skills/detecting-ransomware-precursors-in-network/SKILL.md",
+  "skills/detecting-ransomware-precursors-in-network/references/api-reference.md",
+  "skills/detecting-ransomware-precursors-in-network/references/standards.md",
+  "skills/detecting-ransomware-precursors-in-network/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/detecting-ransomware-precursors-in-network/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/detecting-ransomware-precursors-in-network/SKILL.md"
+ }
+}

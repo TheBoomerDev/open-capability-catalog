@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-literature-search-openalex",
+ "version": "1.0.0",
+ "name": "literature-search-openalex",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/science-skills",
+  "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+  "path": "skills/literature_search_openalex/SKILL.md"
+ },
+ "family": {
+  "purpose": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/literature_search_openalex/SKILL.md"
+ ],
+ "procedure": [
+  "skills/literature_search_openalex/SKILL.md"
+ ],
+ "judgment": [
+  "skills/literature_search_openalex/SKILL.md",
+  "skills/literature_search_openalex/references/authors.md",
+  "skills/literature_search_openalex/references/geo_and_language.md",
+  "skills/literature_search_openalex/references/institutions.md",
+  "skills/literature_search_openalex/references/publishers_funders.md",
+  "skills/literature_search_openalex/references/sources.md",
+  "skills/literature_search_openalex/references/taxonomy.md",
+  "skills/literature_search_openalex/references/topics.md",
+  "skills/literature_search_openalex/references/type_values.md",
+  "skills/literature_search_openalex/references/works.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-openalex-api-key",
+   "description": "Environment variable `OPENALEX_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/literature_search_openalex/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-openalex-api-key",
+   "resolved_by": "requirement:env-openalex-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/literature_search_openalex/SKILL.md"
+ }
+}

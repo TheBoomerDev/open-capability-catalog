@@ -1,0 +1,123 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "keep-accounts",
+  "version": "1.0.0",
+  "name": "Keep a company's accounts in Spain",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "accounting",
+    "pgc",
+    "bookkeeping",
+    "reconciliation",
+    "iva"
+  ],
+  "related": [
+    "openaccountants-spain-bookkeeping",
+    "openaccountants-es-vat-return",
+    "openaccountants-spain-financial-statements",
+    "audit-with-evidence",
+    "check-law-in-force"
+  ],
+  "sources": [
+    {
+      "name": "openaccountants/openaccountants",
+      "url": "https://github.com/openaccountants/openaccountants/blob/9025f85a00f33be12b287e2943eefe661bab77ea/agent-skills/spain-bookkeeping/SKILL.md",
+      "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+      "path": "agent-skills/spain-bookkeeping/SKILL.md",
+      "license": "AGPL-3.0",
+      "contributes": "Books, plan and calendar with an official source"
+    },
+    {
+      "name": "rubenzarroca/pacioli",
+      "url": "https://github.com/rubenzarroca/pacioli/blob/1440ab27ab1741381e80ce36921b303271893165/skills/pgc-espanol/SKILL.md",
+      "commit": "1440ab27ab1741381e80ce36921b303271893165",
+      "path": "skills/pgc-espanol/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Structure of the PGC"
+    },
+    {
+      "name": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation/SKILL.md",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "finance/skills/reconciliation/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Reconciliation and open items"
+    },
+    {
+      "name": "anthropics/financial-services",
+      "url": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/vertical-plugins/fund-admin/skills/gl-recon/SKILL.md",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "path": "plugins/vertical-plugins/fund-admin/skills/gl-recon/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Following a difference to its origin"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Llevar la contabilidad de una empresa en España",
+      "purpose": "Registra, concilia y cierra con el Plan General de Contabilidad, separa contabilidad de impuestos y deja cada asiento justificado. Úsala para asientos, cuentas del PGC, conciliaciones, cierre mensual o anual e informes (contabilidad, PGC, asientos, IVA, balance, accounting, bookkeeping)."
+    }
+  },
+  "family": {
+    "purpose": "Records, reconciles and closes with the Spanish General Accounting Plan (PGC), keeps accounting apart from tax and leaves every entry justified. Use it for journal entries, PGC accounts, reconciliations, month-end or year-end close and reports (accounting, bookkeeping, VAT, balance sheet).",
+    "inputs": [
+      "Documents, statements and period",
+      "Company type and regime"
+    ],
+    "outputs": [
+      "Proposed entries with support, reconciliations and a list of doubts"
+    ],
+    "exclusions": [
+      "Filing taxes or signing accounts",
+      "Reviewing accounts independently: use audit-with-evidence"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "A supporting document is missing that changes the treatment",
+      "There are signs of fraud: inform whoever is responsible"
+    ],
+    "prohibitions": [
+      "Inventing documents or adjusting to make it balance",
+      "Filing returns on behalf of the company"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

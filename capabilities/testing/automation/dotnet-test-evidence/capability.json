@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-test-evidence",
+ "version": "1.0.0",
+ "name": "test-evidence",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-test/skills/test-evidence/SKILL.md"
+ },
+ "family": {
+  "purpose": "ALWAYS USE when tagging or classifying tests with traits, proving tests detect a specific code change, or verifying/closing surviving mutation gaps in ANY language: tag, label, categorize, or audit existing tests by standard traits (positive, negative, boundary, critical-path, smoke, regression; audit happy-vs-error mix; Go defaults to reports); prove tests catch a PR, commit, bug fix, or feature defect with authorized red-green counterfactual runs, or statically predict detection for that identified change; verify surviving mutations (including guard/exception cases) or close verified gaps in a partial suite. DO NOT USE for grading or reviewing a supplied test (A-F, Pass/Failed, readiness), existing-suite blind spots, or \"would tests catch a bug?\" without an identified change or explicit mutation run request, or static gap/quality/smell/assertion reviews (all test-review); new suites (test-authoring); runner-only tasks (dotnet-test-runner); C# seams (dotnet-testability).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE for grading or reviewing a supplied test (A-F, Pass/Failed, readiness), existing-suite blind spots, or \"would tests catch a bug?\" without an identified change or explicit mutation run request, or static gap/quality/smell/assertion reviews (all test-review); new suites (test-authoring); runner-only tasks (dotnet-test-runner); C# seams (dotnet-testability)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-test/skills/test-evidence/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-test/skills/test-evidence/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-test/skills/test-evidence/SKILL.md",
+  "plugins/dotnet-test/skills/test-evidence/references/mutation-catalog.md",
+  "plugins/dotnet-test/skills/test-evidence/references/tagging-language-matrix.md",
+  "plugins/dotnet-test/skills/test-evidence/references/test-gap-verify.md",
+  "plugins/dotnet-test/skills/test-evidence/references/test-tagging.md",
+  "plugins/dotnet-test/skills/test-evidence/references/test-value-evidence.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-test/skills/test-evidence/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-test/skills/test-evidence/SKILL.md"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/debt-analyze.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Automatic technical debt analysis: hotspots, code smells, temporal coupling and change frequency."
+ },
+ "id": "savia-command-debt-analyze",
+ "judgment": [
+  ".claude/commands/debt-analyze.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "debt-analyze",
+   "purpose": "Análisis automático de deuda técnica — hotspots, code smells, coupling temporal. Detecta complejidad, cambios acoplados, olores de código, frecuencia de cambio, antigüedad de código. Integración opcional con SonarQube."
+  }
+ },
+ "name": "debt-analyze",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/debt-analyze.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/debt-analyze.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/debt-analyze.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-command-debt-prioritize"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/debt-analyze.md"
+ ],
+ "tags": [
+  "core",
+  "mid"
+ ],
+ "version": "0.1.0"
+}

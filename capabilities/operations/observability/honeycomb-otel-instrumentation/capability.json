@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "honeycombio",
+ "id": "honeycomb-otel-instrumentation",
+ "version": "1.0.0",
+ "name": "otel-instrumentation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/honeycombio/agent-skill",
+  "commit": "82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe",
+  "path": "honeycomb/skills/otel-instrumentation/SKILL.md"
+ },
+ "family": {
+  "purpose": "OpenTelemetry SDK setup, custom instrumentation, and sending data to Honeycomb. Trigger phrases: \"instrument my app\", \"add tracing\", \"set up OpenTelemetry\", \"configure OTel\", \"add custom spans\", \"add attributes to spans\", \"send traces to Honeycomb\", \"set up OTLP\", \"configure sampling\", \"add span events\", \"add span links\", \"set up tracing for [any language]\", \"configure the OTel Collector\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "honeycomb/skills/otel-instrumentation/SKILL.md"
+ ],
+ "procedure": [
+  "honeycomb/skills/otel-instrumentation/SKILL.md"
+ ],
+ "judgment": [
+  "honeycomb/skills/otel-instrumentation/SKILL.md",
+  "honeycomb/skills/otel-instrumentation/references/architectural-patterns.md",
+  "honeycomb/skills/otel-instrumentation/references/collector-config.md",
+  "honeycomb/skills/otel-instrumentation/references/custom-instrumentation.md",
+  "honeycomb/skills/otel-instrumentation/references/lambda.md",
+  "honeycomb/skills/otel-instrumentation/references/local-collector-debug-test.md",
+  "honeycomb/skills/otel-instrumentation/references/python.md",
+  "honeycomb/skills/otel-instrumentation/references/sdk-setup-by-language.md",
+  "honeycomb/skills/otel-instrumentation/references/wide-event-attributes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "env-your-api-key",
+   "description": "Environment variable `YOUR_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "honeycomb/skills/otel-instrumentation/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "env-your-api-key",
+   "resolved_by": "requirement:env-your-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "honeycomb/skills/otel-instrumentation/SKILL.md"
+ }
+}

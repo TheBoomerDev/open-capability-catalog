@@ -1,0 +1,99 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-rag-blueprint",
+ "version": "1.0.0",
+ "name": "rag-blueprint",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/rag-blueprint/SKILL.md"
+ },
+ "family": {
+  "purpose": "NVIDIA RAG Blueprint — deploy, configure, troubleshoot, and manage. Handles any RAG action: deploy, install, start, enable, disable, toggle, change, configure, troubleshoot, debug, fix, shutdown, stop, or tear down any RAG feature or service (Agentic RAG, VLM, guardrails, query rewriting, models, search, ingestion, observability, summarization, reasoning, and more).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rag-blueprint/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rag-blueprint/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rag-blueprint/SKILL.md",
+  "skills/rag-blueprint/references/configure/agentic-rag.md",
+  "skills/rag-blueprint/references/configure/api-reference.md",
+  "skills/rag-blueprint/references/configure/data-catalog.md",
+  "skills/rag-blueprint/references/configure/evaluation.md",
+  "skills/rag-blueprint/references/configure/guardrails.md",
+  "skills/rag-blueprint/references/configure/ingestion.md",
+  "skills/rag-blueprint/references/configure/mcp.md",
+  "skills/rag-blueprint/references/configure/migration.md",
+  "skills/rag-blueprint/references/configure/models-and-infrastructure.md",
+  "skills/rag-blueprint/references/configure/multimodal-query.md",
+  "skills/rag-blueprint/references/configure/notebooks.md",
+  "skills/rag-blueprint/references/configure/observability.md",
+  "skills/rag-blueprint/references/configure/query-and-conversation.md",
+  "skills/rag-blueprint/references/configure/reasoning-and-generation.md",
+  "skills/rag-blueprint/references/configure/search-and-retrieval.md",
+  "skills/rag-blueprint/references/configure/summarization.md",
+  "skills/rag-blueprint/references/configure/user-interface.md",
+  "skills/rag-blueprint/references/configure/vlm.md",
+  "skills/rag-blueprint/references/deploy.md",
+  "skills/rag-blueprint/references/deploy/docker-nvidia-hosted.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "NVIDIA RAG Blueprint repository checkout; Docker/Compose or Kubernetes/Helm for deployments; Python 3.11+ for library workflows; NVIDIA GPU tooling for self-hosted NIM services."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rag-blueprint/SKILL.md"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rag-blueprint/SKILL.md"
+ }
+}

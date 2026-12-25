@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "addxai",
+ "id": "addxai-sre-agent",
+ "version": "1.0.0",
+ "name": "sre-agent",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/addxai/enterprise-harness-engineering",
+  "commit": "0905dae0477eb500d9a46101e6ab27e9bfc96608",
+  "path": "skills/sre-agent/SKILL.md"
+ },
+ "family": {
+  "purpose": "SRE Agent: oncall alert triage, diagnosis root cause analysis, patrol preventive inspection, iteration self-improvement. Use when the user says \"oncall\", \"check alerts\", \"start oncall\", \"patrol\", \"health check\", \"retrospective\", \"iterate\", \"improve sre-agent\", or provides PagerDuty alert content, or asks to query/acknowledge/resolve PagerDuty incidents. Should also trigger even if the user just says \"check what alerts are there\", \"run a patrol\", or \"ack this alert\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/sre-agent/SKILL.md"
+ ],
+ "procedure": [
+  "skills/sre-agent/SKILL.md"
+ ],
+ "judgment": [
+  "skills/sre-agent/SKILL.md",
+  "skills/sre-agent/references/capability-feishu.md",
+  "skills/sre-agent/references/capability-pagerduty.md",
+  "skills/sre-agent/references/capability-scripts-cleanup.md",
+  "skills/sre-agent/references/infra-context.md",
+  "skills/sre-agent/references/known-issue-evidence-standard.md",
+  "skills/sre-agent/references/known-issues.md",
+  "skills/sre-agent/references/mode-diagnosis.md",
+  "skills/sre-agent/references/mode-iteration.md",
+  "skills/sre-agent/references/mode-oncall.md",
+  "skills/sre-agent/references/mode-patrol.md",
+  "skills/sre-agent/references/patrol-playbook.md",
+  "skills/sre-agent/references/report-standard.md",
+  "skills/sre-agent/references/role-diagnosis.md",
+  "skills/sre-agent/references/role-entry.md",
+  "skills/sre-agent/references/role-patrol-l1.md",
+  "skills/sre-agent/references/role-patrol-l2.md",
+  "skills/sre-agent/references/role-triage.md",
+  "skills/sre-agent/references/setup.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-pagerduty-api-token",
+   "description": "Environment variable `PAGERDUTY_API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/sre-agent/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-pagerduty-api-token",
+   "resolved_by": "requirement:env-pagerduty-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/sre-agent/SKILL.md"
+ }
+}

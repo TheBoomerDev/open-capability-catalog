@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-adaptyv",
+ "version": "1.0.0",
+ "name": "adaptyv",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/adaptyv/SKILL.md"
+ },
+ "family": {
+  "purpose": "Uses the Adaptyv Bio Foundry API and Python SDK to design protein characterization experiments, estimate costs, submit sequences, monitor laboratory progress, and retrieve results. Applies to Adaptyv Foundry, its target catalog, binding screening and affinity assays, thermostability, expression, fluorescence, epitope binning, and enzyme activity workflows, including code using adaptyv or FoundryClient.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/adaptyv/SKILL.md"
+ ],
+ "procedure": [
+  "skills/adaptyv/SKILL.md"
+ ],
+ "judgment": [
+  "skills/adaptyv/SKILL.md",
+  "skills/adaptyv/references/api-endpoints.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-adaptyv-api-key",
+   "description": "Environment variable `ADAPTYV_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-foundry-api-token",
+   "description": "Environment variable `FOUNDRY_API_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires network access, an Adaptyv Foundry account and bearer token. Python examples require Python 3.11+ and adaptyv-sdk installed from its official GitHub repository; direct REST examples use httpx."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/adaptyv/SKILL.md"
+  },
+  {
+   "concept": "env-adaptyv-api-key",
+   "resolved_by": "requirement:env-adaptyv-api-key"
+  },
+  {
+   "concept": "env-foundry-api-token",
+   "resolved_by": "requirement:env-foundry-api-token"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/adaptyv/SKILL.md"
+ }
+}

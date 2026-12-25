@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-troubleshoot-observability",
+ "version": "1.0.0",
+ "name": "troubleshoot-observability",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Coordinate Azure observability troubleshooting for application or agent health, runtime failures, operational latency, telemetry, monitoring, alerts, evidence-backed fixes and recovery. Use for an end-to-end observability investigation or explicit instrumentation, collection or alerting guidance. Not general resource/app/agent creation, model deployment, RBAC, cost or coding. Conceptual questions need no journey; explicit specialist requests stay direct. Actions require applicable approval.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/acquire-capability.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/canonical-dependencies.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/coverage.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/handoff.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/intent.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/README.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/SOURCE-NOTICE.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/references/confidence-assessment.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/references/foundry-agent-routing.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/references/managed-prometheus.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/references/portal-links.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/investigation/references/trace-query-patterns.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/journey-indicator.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/matching.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/monitoring-follow-up.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/next-actions.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/reporting.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/scope-permissions.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/selection.md",
+  ".github/plugins/azure-observability/skills/troubleshoot-observability/references/specialists.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-observability/skills/troubleshoot-observability/SKILL.md"
+ }
+}

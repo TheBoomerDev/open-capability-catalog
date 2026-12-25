@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-agent-observability-eval-bootstrap",
+ "version": "1.0.0",
+ "name": "agent-observability-eval-bootstrap",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+ },
+ "family": {
+  "purpose": "Bootstrap evaluators from production traces — by default propose online LLM-judge evaluators and, after you confirm, create them in Datadog as disabled drafts (never auto-enabled); on request emit Python SDK code or a framework-agnostic JSON spec instead. Use when user says \"bootstrap evaluators\", \"generate evaluators\", \"create evals from traces\", \"eval bootstrap\", \"write evaluators\", \"build eval suite\", \"publish evaluators\", or wants to generate BaseEvaluator/LLMJudge code or online judge configs from production LLM trace data. Works with ml_app and optional RCA report or failure hypothesis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+ ],
+ "procedure": [
+  "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+ ],
+ "judgment": [
+  "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-dd-api-key",
+   "description": "Environment variable `DD_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+  },
+  {
+   "concept": "env-dd-api-key",
+   "resolved_by": "requirement:env-dd-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-observability/agent-observability-eval-bootstrap/SKILL.md"
+ }
+}

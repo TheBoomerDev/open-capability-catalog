@@ -1,0 +1,92 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-irpf-deductions",
+ "version": "1.0.0",
+ "name": "es-irpf-deductions",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-irpf-deductions/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculate national IRPF credits for ordinary Spanish residents in 2026 and route regional credits to the right community. Covers startup subscriptions, donations, legacy home investment and rental transitions, business reinvestment, energy improvements, electric vehicles, renewable self-consumption, maternity, childcare and large-family or disability credits, the deduction ledger, the state and regional order of credits, the attributable-tax worksheet, advance-payment reconciliation, deadlines and penalties. The fifteen common-territory regional catalogues, with income gates, eligible bases, sharing, tax limits, holding conditions and authorised carry-forwards, are in one Guide per community (es-irpf-deductions-madrid and the others listed under Rates, bands and thresholds). Use for deducciones autonómicas, maternity deductions, family credits, alquiler, charitable gifts, home improvements, regional investment relief or unused deductions. Distinguishes state-only credits, shared nation",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-irpf-deductions/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-irpf-deductions/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-irpf-deductions/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): README.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-irpf-deductions/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-irpf-deductions/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-income-tax",
+  "openaccountants-es-income-tax",
+  "openaccountants-es-irpf-deductions-andalucia",
+  "openaccountants-es-irpf-deductions-aragon",
+  "openaccountants-es-irpf-deductions-asturias",
+  "openaccountants-es-irpf-deductions-attributable-tax",
+  "openaccountants-es-irpf-deductions-canarias",
+  "openaccountants-es-irpf-deductions-cantabria",
+  "openaccountants-es-irpf-deductions-castilla-la-mancha",
+  "openaccountants-es-irpf-deductions-castilla-y-leon",
+  "openaccountants-es-irpf-deductions-cataluna",
+  "openaccountants-es-irpf-deductions-comunitat-valenciana",
+  "openaccountants-es-irpf-deductions-extremadura",
+  "openaccountants-es-irpf-deductions-galicia",
+  "openaccountants-es-irpf-deductions-illes-balears",
+  "openaccountants-es-irpf-deductions-la-rioja",
+  "openaccountants-es-irpf-deductions-madrid",
+  "openaccountants-es-irpf-deductions-murcia"
+ ]
+}

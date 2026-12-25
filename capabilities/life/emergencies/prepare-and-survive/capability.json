@@ -1,0 +1,107 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "prepare-and-survive",
+  "version": "1.0.0",
+  "name": "Prepare for and survive an emergency",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "survival",
+    "emergency",
+    "preparedness",
+    "safety"
+  ],
+  "related": [
+    "first-aid",
+    "design-electrical-installation"
+  ],
+  "sources": [
+    {
+      "name": "Civil Protection (Valladolid)",
+      "url": "https://www.valladolid.es/en/gente/visitantes/utilidad/servicios/bomberos-proteccion-civil/proteccion-civil/recomendaciones-utiles-riesgos.files/17649-KitEmergencias.pdf",
+      "contributes": "Minimum means at home"
+    },
+    {
+      "name": "Civil Protection (Ceuta)",
+      "url": "https://www.ceuta.es/arce/documentos/publicaciones/GuiaAutoproteccion.pdf",
+      "contributes": "Self-protection by type of risk"
+    },
+    {
+      "name": "WHO, technical note 5",
+      "url": "https://wedc-knowledge.lboro.ac.uk/resources/who_notes/WHO_TNE_05_Emergency_treatment_of_drinking_water_at_the_point_of_use.pdf",
+      "contributes": "Emergency water treatment"
+    },
+    {
+      "name": "dungnotnull/survival-preparedness-strategist-agent-skill",
+      "url": "https://github.com/dungnotnull/survival-preparedness-strategist-agent-skill",
+      "commit": "a0991f805f9d8f32737fd171c230cad2756239f9",
+      "license": "No declarada",
+      "contributes": "Planning by horizons"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Prepararse y sobrevivir a una emergencia",
+      "purpose": "Prepara hogar y familia para apagones, inundaciones, incendios o aislamiento, y ordena prioridades si alguien se pierde o queda incomunicado. Úsala para planes familiares, kit de 72 horas, montaña o supervivencia (survival, emergency kit, preparedness, disaster, blackout, wilderness)."
+    }
+  },
+  "family": {
+    "purpose": "Prepares home and family for blackouts, floods, fires or isolation, and orders priorities if someone gets lost or cut off. Use it for family plans, a 72-hour kit, mountains or survival (emergency kit, preparedness, disaster, wilderness).",
+    "inputs": [
+      "Local risks, people and special needs"
+    ],
+    "outputs": [
+      "One-page plan, list of supplies and priorities for the situation"
+    ],
+    "exclusions": [
+      "Weapons or traps",
+      "Replacing official warnings"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is immediate danger and emergency services have not been called"
+    ],
+    "prohibitions": [
+      "Confirming that a plant, mushroom or water is safe from a photo or description",
+      "Contradicting an evacuation order"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,127 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/context-dome/DOMAIN.md",
+  "operational": ".claude/skills/context-dome/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Skill de documentacion automatica de conocimiento tacito por modulo. Complemento natural del bus-factor-analysis skill."
+  ],
+  "purpose": "Captures a module's tacit knowledge (decisions, dependencies and runbook) when few people know it or someone is leaving."
+ },
+ "id": "savia-skill-context-dome",
+ "judgment": [
+  ".claude/skills/context-dome/SKILL.md",
+  ".claude/skills/context-dome/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "context-dome",
+   "purpose": "Genera CONTEXT_DOME.md con el conocimiento tácito de un módulo. Usar cuando un módulo tiene bus factor bajo o alguien va a dejar el equipo y hay que capturar decisiones, dependencias y runbook."
+  }
+ },
+ "name": "context-dome",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/context-dome/SKILL.md"
+  },
+  {
+   "concept": ".claude/hooks/bus-factor-warn.sh",
+   "resolved_by": ".claude/hooks/bus-factor-warn.sh"
+  },
+  {
+   "concept": ".claude/skills/context-dome/DOMAIN.md",
+   "resolved_by": ".claude/skills/context-dome/DOMAIN.md"
+  },
+  {
+   "concept": "README.md",
+   "resolved_by": "README.md"
+  },
+  {
+   "concept": "package.json",
+   "resolved_by": "package.json"
+  },
+  {
+   "concept": "scripts/bus-factor-scan.sh",
+   "resolved_by": "scripts/bus-factor-scan.sh"
+  },
+  {
+   "concept": "scripts/context-dome-generate.sh",
+   "resolved_by": "scripts/context-dome-generate.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/context-dome/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/context-dome/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-guard-bus-factor-warn"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/context-dome/DOMAIN.md",
+  ".claude/skills/context-dome/SKILL.md"
+ ],
+ "tags": [
+  "bus-factor",
+  "context-dome",
+  "documentation",
+  "knowledge-management",
+  "knowledge-transfer",
+  "resilience"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-audit-context-building",
+ "version": "1.0.0",
+ "name": "audit-context-building",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+ },
+ "family": {
+  "purpose": "Understand a codebase before looking for bugs in it - what each function assumes, what it guarantees, and what it depends on elsewhere. Use when starting an audit, threat model, or architecture review on unfamiliar code, and before any vulnerability-hunting pass.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/audit-context-building/skills/audit-context-building/SKILL.md"
+ }
+}

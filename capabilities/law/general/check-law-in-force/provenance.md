@@ -1,0 +1,10 @@
+# Provenance: Check the law in force
+
+The text is new. The sources contribute criterion; their wording has not been copied.
+
+| Source | What it contributes | Licence |
+|---|---|---|
+| [BOE, open data API](https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf) | Access to rules and articles by version | Own |
+| [BOE, frequently asked questions](https://www.boe.es/datosabiertos/faq/consolidada.php?lang=es) | Informative value of the consolidated text | Own |
+| [ComputingVictor/MCP-BOE](https://github.com/ComputingVictor/MCP-BOE/blob/6b0bf48e4ca064dd9e84a0a4fe5112cc948be745/README.md) | Querying the BOE from an agent | MIT |
+| Savia Domains | Separating proposal, approved text and date of application | Own |

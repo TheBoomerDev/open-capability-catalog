@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/confidentiality-auditor.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Audits a pull request for a public repository, looking for sensitive workspace data in the diff, and gives a signed CLEAN or BLOCKED verdict."
+ },
+ "id": "savia-agent-confidentiality-auditor",
+ "judgment": [
+  ".opencode/agents/confidentiality-auditor.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "confidentiality-auditor",
+   "purpose": "Audita cumplimiento de confidencialidad en PRs de pm-workspace (repo publico). Descubre dinamicamente datos sensibles del workspace y verifica que no se filtran en el diff. Genera veredicto CLEAN/BLOCKED con firma si pasa. Usar cuando se prepara un PR al repo público."
+  }
+ },
+ "name": "confidentiality-auditor",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/confidentiality-auditor.md"
+  },
+  {
+   "concept": "docs/rules/domain/review-agents-reporting-policy.md",
+   "resolved_by": "docs/rules/domain/review-agents-reporting-policy.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/confidentiality-auditor.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/confidentiality-auditor.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  },
+  {
+   "description": "`.claude/rules/pm-config.local.md`: Local configuration of projects and connections.",
+   "id": "config-pm-config-local-md"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/confidentiality-auditor.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

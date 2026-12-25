@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-second-brain",
+ "version": "1.0.0",
+ "name": "second-brain",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/makerskills",
+  "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+  "path": "skills/second-brain/SKILL.md"
+ },
+ "family": {
+  "purpose": "When you want to capture into, compile, query, lint, or connect your personal Second Brain. Wraps the Karpathy LLM Wiki schema (Obsidian or any markdown vault) — raw/ (unprocessed sources), wiki/ (AI-compiled interlinked topic pages), outputs/ (generated artifacts). Vault defaults to ${SECOND_BRAIN_VAULT:-$HOME/Documents/SecondBrain}/. Six modes — capture (drop something into raw/), compile (process unprocessed raw files into wiki pages, update INDEX.md), query (answer a question from the wiki, save to outputs/), lint (orphans / contradictions / stale / unprocessed raw / topic gaps), connect (suggest new wikilinks between pages), search (quick lookup). Triggers on \"/second-brain,\" \"/sb,\" \"capture this,\" \"save this to my brain,\" \"compile the wiki,\" \"process raw notes,\" \"query my wiki,\" \"ask my brain,\" \"lint the wiki,\" \"find connections,\" \"search my notes.\" Complements deep-research (external corpus) — this is the internal corpus. Team knowledge goes to company-brain, not here.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/second-brain/SKILL.md"
+ ],
+ "procedure": [
+  "skills/second-brain/SKILL.md"
+ ],
+ "judgment": [
+  "skills/second-brain/SKILL.md",
+  "skills/second-brain/references/schema.md",
+  "skills/second-brain/references/templates/raw.md",
+  "skills/second-brain/references/templates/wiki.md",
+  "skills/second-brain/references/vault-config.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/second-brain/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/second-brain/SKILL.md"
+ }
+}

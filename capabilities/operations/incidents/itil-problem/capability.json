@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bouob",
+ "id": "itil-problem",
+ "version": "1.0.0",
+ "name": "problem",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bouob/sysadmin-skills",
+  "commit": "7993010feb2d56747b9f65b34934026ce6f34d79",
+  "path": "skills/problem/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user wants to open a problem record, register a known error (KEDB), or run root cause analysis (RCA, 5 Whys, Fishbone) on an IT issue. Trigger on explicit phrases: \"problem record\", \"problem ticket\", \"known error\", \"KEDB\", \"RCA\", \"root cause analysis\", \"systemic weakness\", \"latent risk\". Also trigger when the user describes a recurring failure (\"every Monday\", \"every Saturday night\", \"keeps happening weekly\", \"5 incidents this month all pointing at...\"), wants to proactively track a trending risk before it becomes an outage (\"disk trending to 100%\", \"capacity heading bad\", \"no smoke tests yet\"), or needs to link a workaround to a permanent fix. The user's intent is to track and eliminate an underlying cause across multiple occurrences — not to fight a live outage, not to write a postmortem for a single past incident, and not to draft a change request. If they say \"problem\", \"known error\", \"recurring\", or \"systemic\" in an ITSM context, use this skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/problem/SKILL.md"
+ ],
+ "procedure": [
+  "skills/problem/SKILL.md"
+ ],
+ "judgment": [
+  "skills/problem/SKILL.md",
+  "skills/problem/references/known-error-db.md",
+  "skills/problem/references/rca-techniques.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/problem/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/problem/SKILL.md"
+ }
+}

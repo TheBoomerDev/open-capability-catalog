@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-ginkgo-cloud-lab",
+ "version": "1.0.0",
+ "name": "ginkgo-cloud-lab",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/ginkgo-cloud-lab/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides protocol selection, input preparation, pricing checks, and browser ordering on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio). Applies to cell-free, E. coli, and Pichia protein expression; HiBiT, A280, and LabChip readouts; IVT mRNA/circRNA synthesis; thermal shift assays; Echo-MS methods; SPR target onboarding; plate-reader assay onboarding; and fluorescent pixel art.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ginkgo-cloud-lab/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ginkgo-cloud-lab/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ginkgo-cloud-lab/SKILL.md",
+  "skills/ginkgo-cloud-lab/references/cell-free-protein-expression-hibit.md",
+  "skills/ginkgo-cloud-lab/references/cell-free-protein-expression-optimization.md",
+  "skills/ginkgo-cloud-lab/references/cell-free-protein-expression-validation.md",
+  "skills/ginkgo-cloud-lab/references/cfps-expression-purification-quantification.md",
+  "skills/ginkgo-cloud-lab/references/cfps-strep-purification-thermal-shift.md",
+  "skills/ginkgo-cloud-lab/references/cfps-strep-tag-purification-a280.md",
+  "skills/ginkgo-cloud-lab/references/echo-ms-cfps-detection.md",
+  "skills/ginkgo-cloud-lab/references/echo-ms-method-onboarding.md",
+  "skills/ginkgo-cloud-lab/references/ecoli-expression-purification-quantification.md",
+  "skills/ginkgo-cloud-lab/references/ecoli-minibinder-expression-histag-a280.md",
+  "skills/ginkgo-cloud-lab/references/ecoli-protein-expression-hibit.md",
+  "skills/ginkgo-cloud-lab/references/ecoli-protein-expression-histag-a280.md",
+  "skills/ginkgo-cloud-lab/references/fluorescent-pixel-art-generation.md",
+  "skills/ginkgo-cloud-lab/references/ivt-rna-synthesis-qpcr.md",
+  "skills/ginkgo-cloud-lab/references/minibinder-strep-tag-a280.md",
+  "skills/ginkgo-cloud-lab/references/pichia-protein-expression-labchip.md",
+  "skills/ginkgo-cloud-lab/references/plate-reader-assay-onboarding.md",
+  "skills/ginkgo-cloud-lab/references/spr-target-onboarding.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires network access and a browser for Ginkgo Cloud Lab; account access may be needed for ordering and results."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ginkgo-cloud-lab/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ginkgo-cloud-lab/SKILL.md"
+ }
+}

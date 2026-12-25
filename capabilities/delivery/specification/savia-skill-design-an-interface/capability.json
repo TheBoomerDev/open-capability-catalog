@@ -1,0 +1,123 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/design-an-interface/DOMAIN.md",
+  "operational": ".claude/skills/design-an-interface/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Design-an-interface skill with N=3 parallel alternatives and architectural vocabulary. Use when designing a new module interface, when user mentions 'varias alternativas', 'design this module', or '/design-an-interface'."
+ },
+ "id": "savia-skill-design-an-interface",
+ "judgment": [
+  ".claude/skills/design-an-interface/SKILL.md",
+  ".claude/skills/design-an-interface/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "design-an-interface",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/design-an-interface/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/SKILL.md",
+   "resolved_by": ".claude/skills/spec-driven-development/SKILL.md"
+  },
+  {
+   "concept": ".opencode/agents/architect.md",
+   "resolved_by": ".opencode/agents/architect.md"
+  },
+  {
+   "concept": "INDEX.md",
+   "resolved_by": "INDEX.md"
+  },
+  {
+   "concept": "docs/ROADMAP.md",
+   "resolved_by": "docs/ROADMAP.md"
+  },
+  {
+   "concept": "docs/rules/domain/architectural-vocabulary.md",
+   "resolved_by": "docs/rules/domain/architectural-vocabulary.md"
+  },
+  {
+   "concept": "scripts/memory-store.sh",
+   "resolved_by": "scripts/memory-store.sh"
+  },
+  {
+   "concept": "scripts/parallel-specs-orchestrator.sh",
+   "resolved_by": "scripts/parallel-specs-orchestrator.sh"
+  },
+  {
+   "concept": "scripts/propuestas-index-gen.sh",
+   "resolved_by": "scripts/propuestas-index-gen.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/design-an-interface/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/design-an-interface/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-skill-spec-driven-development"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/design-an-interface/DOMAIN.md",
+  ".claude/skills/design-an-interface/SKILL.md"
+ ],
+ "tags": [
+  "architecture",
+  "interface-design",
+  "parallel-agents",
+  "sdd"
+ ],
+ "version": "0.1.0"
+}

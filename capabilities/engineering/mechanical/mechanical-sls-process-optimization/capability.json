@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BaratiLab",
+ "id": "mechanical-sls-process-optimization",
+ "version": "1.0.0",
+ "name": "sls-process-optimization",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BaratiLab/mechanical-engineering-skills",
+  "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+  "path": "skills/sls-process-optimization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Optimize polymer selective laser sintering (SLS) process parameters batch by batch — keep a build history, reduce ASTM D638 tensile and D790 flexural test data, compare against the material datasheet, and propose the next batch's fill energy density, hotspot overlap and surface temperature with a bounded Bayesian suggester, the agent explaining each change. Based on the Barati Farimani Lab's agentic SLS work (PA12 GF, PA11, PA12 blends on an SLS4All Inova). Use for SLS parameter development, new powders, or learning from ASTM results.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/sls-process-optimization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/sls-process-optimization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/sls-process-optimization/SKILL.md",
+  "skills/sls-process-optimization/references/paper-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A qualified person reviews engineering calculations before manufacturing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/sls-process-optimization/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/sls-process-optimization/SKILL.md"
+ }
+}

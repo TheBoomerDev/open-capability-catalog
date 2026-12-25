@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anmolg1997",
+ "id": "incidents-ai-incident-analyst",
+ "version": "1.0.0",
+ "name": "ai-incident-analyst",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anmolg1997/prepostmortem-skills",
+  "commit": "1d729f64a887f3a5271d24079a2464f32c695e40",
+  "path": "ai-incident-analyst/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when analyzing failures of AI/LLM/agentic systems, an agent took a destructive or unintended action, a chatbot hallucinated with real-world consequences, prompt injection or jailbreak, model-quality or behavior regression after an update, reviewing an agent system design for failure modes before launch, writing a postmortem for an AI incident, or when the user mentions AI incidents, agent safety review, guardrails, prompt injection precedent, or \"has an AI system done this before\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "ai-incident-analyst/SKILL.md"
+ ],
+ "procedure": [
+  "ai-incident-analyst/SKILL.md"
+ ],
+ "judgment": [
+  "ai-incident-analyst/SKILL.md",
+  "ai-incident-analyst/references/databases.md",
+  "ai-incident-analyst/references/failure-classes.md",
+  "ai-incident-analyst/references/mast-taxonomy.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "ai-incident-analyst/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "ai-incident-analyst/SKILL.md"
+ }
+}

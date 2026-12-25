@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/reranker/DOMAIN.md",
+  "operational": ".claude/skills/reranker/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Capa de reranking cross-encoder sobre top-K de retrieval (cosine). Filtra ruido antes de que el agente gaste tokens leyendo falsos positivos. Fallback automatico si sentence-transformers ausente."
+  ],
+  "purpose": "Reorders noisy top-K memory search results by relevance."
+ },
+ "id": "savia-skill-reranker",
+ "judgment": [
+  ".claude/skills/reranker/SKILL.md",
+  ".claude/skills/reranker/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "reranker",
+   "purpose": "Usar cuando se recibe un top-K ruidoso de búsqueda en memoria y se necesita reordenar por relevancia."
+  }
+ },
+ "name": "reranker",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/reranker/SKILL.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-032-reranker-layer.md",
+   "resolved_by": "docs/propuestas/SE-032-reranker-layer.md"
+  },
+  {
+   "concept": "scripts/rerank.py",
+   "resolved_by": "scripts/rerank.py"
+  },
+  {
+   "concept": "scripts/reranker-probe.sh",
+   "resolved_by": "scripts/reranker-probe.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/reranker/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/reranker/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/reranker/DOMAIN.md",
+  ".claude/skills/reranker/SKILL.md"
+ ],
+ "tags": [
+  "cross-encoder",
+  "memory",
+  "reranking",
+  "retrieval",
+  "tokens"
+ ],
+ "version": "0.1.0"
+}

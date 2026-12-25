@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "github",
+ "id": "copilot-java-diagnostics",
+ "version": "1.0.0",
+ "name": "java-diagnostics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "path": "skills/java-diagnostics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Symptom-first runtime diagnostics for JVM applications using JDK tools: jcmd, jstack, jmap, jstat, JFR, GC logs, async-profiler, Native Memory Tracking, and Eclipse MAT. Use when a Java app has high CPU, memory leaks or OutOfMemoryError, slow startup, deadlocks or thread starvation, long GC pauses, native memory growth, or slow requests. Includes permission tiers for safe use.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/java-diagnostics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/java-diagnostics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/java-diagnostics/SKILL.md",
+  "skills/java-diagnostics/references/async-profiler.md",
+  "skills/java-diagnostics/references/containers.md",
+  "skills/java-diagnostics/references/gc.md",
+  "skills/java-diagnostics/references/heap.md",
+  "skills/java-diagnostics/references/jcmd-basics.md",
+  "skills/java-diagnostics/references/jfr.md",
+  "skills/java-diagnostics/references/native-memory.md",
+  "skills/java-diagnostics/references/thread-dumps.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/java-diagnostics/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/java-diagnostics/SKILL.md"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-agentic-browser-testing",
+ "version": "1.0.0",
+ "name": "agentic-browser-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/agentic-browser-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Goal-driven E2E testing where a browser agent (Playwright MCP / computer-use) reads a natural-language goal and explores the app via the accessibility tree to assert outcomes — no pre-written script. Covers when intent-driven beats scripted, making agent runs repeatable and bounded (pinned model, temperature 0, seeded data, bounded steps, explicit success assertion, snapshot-not-pixel), cost/latency control, the accessibility-tree-first interaction model, CI gating, and graduating a stable run into a scripted Playwright test. Use when: \"agentic browser test,\" \"goal-driven browser test,\" \"let an agent explore the app,\" \"natural-language E2E,\" \"browser agent smoke test,\" \"Playwright MCP test.\" Not for: Writing/maintaining deterministic scripted Playwright tests — that is playwright-automation. Testing your product's OWN LLM features — that is ai-system-testing. Related: playwright-automation, ai-system-testing, exploratory-testing, test-reliability, qa-project-context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/agentic-browser-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/agentic-browser-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/agentic-browser-testing/SKILL.md",
+  "skills/agentic-browser-testing/references/gate-contract.md",
+  "skills/agentic-browser-testing/references/graduation-and-ci.md",
+  "skills/agentic-browser-testing/references/setup.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/agentic-browser-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/agentic-browser-testing/SKILL.md"
+ }
+}

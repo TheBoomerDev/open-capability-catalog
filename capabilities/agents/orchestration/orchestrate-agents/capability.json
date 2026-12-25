@@ -1,0 +1,123 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "orchestrate-agents",
+  "version": "1.0.0",
+  "name": "Orchestrate agents",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "subagents",
+    "multi-agent",
+    "parallel",
+    "delegation"
+  ],
+  "related": [
+    "savia-skill-dag-scheduling",
+    "design-agent-harness",
+    "delegate-to-another-harness"
+  ],
+  "improves": [
+    "savia-skill-parallel-dispatch"
+  ],
+  "sources": [
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "license": "MIT",
+      "contributes": "A clean agent per task, log and recorded decisions"
+    },
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "license": "MIT",
+      "contributes": "Conditions for parallelism"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/arena/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/arena/SKILL.md",
+      "license": "MIT",
+      "contributes": "Competition with criteria fixed beforehand"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Delegation bounds and a criterion for merging subagents"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Orquestar agentes",
+      "purpose": "Decide si conviene repartir un trabajo entre agentes y, si conviene, lo reparte con encargos autocontenidos, límites y revisión. Úsala con tareas paralelas, planes largos o cuando el contexto se llena (subagents, multi-agent, parallel, dispatch, delegation)."
+    }
+  },
+  "family": {
+    "purpose": "Decides whether to split work among agents and, if so, splits it with self-contained briefs, limits and review. Use it for parallel tasks, long plans or when the context fills up (subagents, multi-agent, parallel, dispatch, delegation).",
+    "inputs": [
+      "Work with its tasks and dependencies",
+      "Harness abilities: subagents, working copies, budget"
+    ],
+    "outputs": [
+      "Integrated result, decision log and final review"
+    ],
+    "exclusions": [
+      "A sequential task that shares context: do it in a single agent",
+      "Using a different harness as executor: use delegate-to-another-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "subagents-with-isolated-context",
+      "description": "Subagents with isolated context; without them, execution in turns."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Starts other agents, with their consumption."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The agreed budget runs out",
+      "An effect leaves the working copy"
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

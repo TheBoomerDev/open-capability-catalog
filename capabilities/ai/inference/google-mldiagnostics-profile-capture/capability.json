@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-mldiagnostics-profile-capture",
+ "version": "1.0.0",
+ "name": "mldiagnostics-profile-capture",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+ },
+ "family": {
+  "purpose": "Profiles active TPU and GPU training workloads on GKE, Slurm (Cluster Director), and Compute Engine VMs using managed Cloud XProf and gcloud alpha mldiagnostics: triggers live on-demand XProf captures, manages Preview continuous profiling sweeps and snapshots, and troubleshoots failed captures. Use when profiling a running JAX, PyTorch, or TorchTPU job, taking a live XProf trace or continuous snapshot, or fixing missing profiler targets, port 9999 errors, or FAILED_PRECONDITION capture errors. Don't use for discovering ML runs without a capture request (use mldiagnostics-mlrun-discovery), importing existing GCS or local .xplane.pb traces (use mldiagnostics-byo-profile), diagnosing run failures, hangs, or monitored events (use mldiagnostics-run-analysis), deep HLO or roofline trace analysis, cluster or daemon setup (use mldiagnostics-infra-setup), or SDK code edits.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for discovering ML runs without a capture request (use mldiagnostics-mlrun-discovery), importing existing GCS or local .xplane.pb traces (use mldiagnostics-byo-profile), diagnosing run failures, hangs, or monitored events (use mldiagnostics-run-analysis), deep HLO or roofline trace analysis, cluster or daemon setup (use mldiagnostics-infra-setup), or SDK code edits."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/mldiagnostics-profile-capture/SKILL.md",
+  "skills/cloud/mldiagnostics-profile-capture/references/attribution.md",
+  "skills/cloud/mldiagnostics-profile-capture/references/capture-troubleshooting.md",
+  "skills/cloud/mldiagnostics-profile-capture/references/tracer-levels.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/mldiagnostics-profile-capture/SKILL.md"
+ }
+}

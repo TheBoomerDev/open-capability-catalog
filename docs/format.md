@@ -1,0 +1,85 @@
+# Format
+
+A provisional reading of the OCTP profile. Decisions marked † belong to this repository; the [thesis](thesis/Exogenous_Training_ES.md) leaves them open.
+
+## Source folder
+
+Each Capability lives in `capabilities/<domain>/<subdomain>/<id>/` †, with `capability.json` and, unless its content is remote, `README.md` and `LICENSE`. Anything else is included only if it helps to take or check a decision.
+
+`capability.json` follows [this schema](../schemas/capability.schema.json) †. Version `0.2` adds optional fields:
+
+| Field | Meaning |
+|---|---|
+| `kind` | Skill, command, agent, guard or context |
+| `origin` | Repository, commit and path it was converted from |
+| `improves` | Capabilities whose judgement it gathers. Search offers it in their place |
+| `sources` | Where each criterion of a synthesis comes from |
+| `related`, `tags` | Capabilities it cites; labels |
+| `language` | Language of the instructions, if not English |
+| `locales` | Name and purpose in other languages, for search |
+
+`0.1` declarations are still valid.
+
+## Classification and map †
+
+The folder says what a Capability is about. Where it comes from is metadata, not a shelf.
+
+- `map/taxonomy.json`: domains, subdomains and ordered rules. The first rule that matches an identifier places it; without a match, the importer stops.
+- `map/routes.scm`: entry points and signals, in the words of whoever asks. Edited by hand.
+- `map/INDEX.scm` and `map/<domain>.scm`: generated. Each carries the digest of its content.
+
+`map <id>` shows the typed relations of a Capability: *gathers*, *gathered by*, *related*, *needs*, *effects* and *not for*. They come from its declaration.
+
+The idea comes from Savia's maps: `.scm` (which capability serves an intent), `.acm` (code for agents) and `.hcm` (code for people). For the last two, see `savia-skill-agent-code-map`, `savia-skill-human-code-map` and `map-code`.
+
+## Shared base †
+
+Many Savia skills use the same scripts, which find each other by path. Instead of repeating them in each folder, `shared/savia/` keeps a single copy with the original layout and `shared/savia.json` records the commit and the digest of each file.
+
+`shared.json`, next to `capability.json`, says which files the Capability takes. Packing resolves them and the ZIP comes out with them inside. The closure follows the direct citations of the instructions and everything the code needs. Documents cited by other documents are resolved in the workspace, which is why it appears as a requirement.
+
+### Convert a new version of Savia
+
+```bash
+git clone --depth 1 https://github.com/gonzalezpazmonica/savia /tmp/savia
+python tools/import_savia.py /tmp/savia
+python tools/catalog.py index
+```
+
+Before publishing, raise `VERSION` in the importer and add to `shared/savia-en.json` the English purpose of whatever is new. The conversion reads the clone without running it, stops if it detects possible secrets, and leaves in `shared/savia-report.json` the references it cannot resolve. There are 117 Capabilities with one; most point to files that do not exist in Savia either, or that are created on use.
+
+Requirements and effects are deduced from the original text by patterns, so some may be missing or superfluous.
+
+## Remote content †
+
+External Capabilities only carry `capability.json` and `remote.json`, which points to a manifest in `sources/` with the repository, the commit and the digest of each file. The content is downloaded when loading or packing, and checked before use. Paths keep the original layout so that links work.
+
+## Package
+
+`pack` builds a ZIP with a `capability.ocp` at the root: a [DSSE](https://github.com/secure-systems-lab/dsse) envelope holding the declaration plus an inventory of paths, sizes and SHA-256 digests. The inventory covers every resource except the envelope itself. The signature is Ed25519 †. Without `--key` you get an unsigned test package.
+
+```bash
+openssl genpkey -algorithm ed25519 -out publisher.pem
+openssl pkey -in publisher.pem -pubout -out publisher.pub
+python tools/catalog.py pack capabilities/<domain>/<subdomain>/<id> --key publisher.pem
+python tools/catalog.py verify dist/<id>-<version>.zip --public-key-file publisher.pub
+```
+
+Keep `publisher.pem` outside the repository. Whoever receives the package must obtain the public key through a channel they already trust.
+
+## What the tools check
+
+- The declaration meets the schema, and the folder matches a domain and subdomain.
+- Cited paths exist, and each declared need is resolved inside or through a requirement.
+- Relations and routes lead to Capabilities that exist.
+- The ZIP has no ambiguous paths, duplicates, symbolic links or undeclared resources, and respects the size limits †.
+- Digests match and, if a key is given, the signature is valid.
+
+These tools read Capabilities as data and never run their content. In the client, the only exception is `guard`.
+
+## What they do not check
+
+- Assumptions nobody wrote down. They show up when the Capability is tried elsewhere.
+- The quality or safety of the content.
+- Validity over time: an old signature may be valid after a withdrawal. See `withdrawals.json`.
+- What an external repository publishes later. Each source is pinned to a commit.

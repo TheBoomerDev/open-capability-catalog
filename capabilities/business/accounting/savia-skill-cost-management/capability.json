@@ -1,0 +1,119 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/cost-management/DOMAIN.md",
+  "operational": ".claude/skills/cost-management/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Gestion de costes: timesheets, presupuestos, forecasting e invoicing. Registra horas por tarea/proyecto, calcula desviaciones, genera facturas. Output: informes Excel/Word."
+  ],
+  "purpose": "Manages timesheets, budgets, invoices and cost forecasting."
+ },
+ "id": "savia-skill-cost-management",
+ "judgment": [
+  ".claude/skills/cost-management/SKILL.md",
+  ".claude/skills/cost-management/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "cost-management",
+   "purpose": "Usar cuando se gestionan timesheets, presupuestos, facturas o forecasting de costes."
+  }
+ },
+ "name": "cost-management",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/cost-management/SKILL.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/billing-model.md",
+   "resolved_by": "docs/rules/domain/billing-model.md"
+  },
+  {
+   "concept": "docs/rules/domain/cost-tracking.md",
+   "resolved_by": "docs/rules/domain/cost-tracking.md"
+  },
+  {
+   "concept": "scripts/test-cost-center.sh",
+   "resolved_by": "scripts/test-cost-center.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/cost-management/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/cost-management/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-command-cost-center",
+  "savia-command-profile-setup"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/cost-management/DOMAIN.md",
+  ".claude/skills/cost-management/SKILL.md"
+ ],
+ "tags": [
+  "budget",
+  "cost",
+  "forecasting",
+  "invoicing",
+  "reporting"
+ ],
+ "version": "0.1.0"
+}

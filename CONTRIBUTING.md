@@ -1,24 +1,28 @@
-# Cómo proponer una Capability
+# Proposing a Capability
 
-1. Copia `capabilities/independencia-de-fuentes` a `capabilities/<id>` y adapta `capability.json`.
-2. Elimina datos personales, secretos y material que no tengas derecho a distribuir.
-3. Declara en `needs` cada concepto o recurso del que dependa una decisión, y dónde se resuelve.
-4. Usa `not_evaluated` mientras no haya resultados. Con `partial` o `evaluated`, adjunta la evidencia e indica su alcance.
-5. Ejecuta `python tools/catalogo.py indexar` y `python -m unittest discover -s tests`.
-6. Abre una pull request.
+## Before adding one
 
-La revisión comprueba si alguien ajeno a la práctica puede aplicarla, o al menos decir con precisión qué le falta.
+Search first: `python tools/capabilities.py search "what it does"`. If one already serves that purpose, improve it with your judgement and add the source to `sources` and `provenance.md`. A new Capability covers a gap. If the text is someone else's, follow [this process](docs/selection.md#update-or-add-a-source).
 
-## Antes de añadir una
+## Steps
 
-Busca primero: `python tools/capacidades.py buscar "lo que hace"`. Si ya hay una con ese propósito, mejórala con tu criterio y añade la fuente en `sources` y `procedencia.md`. Una Capability nueva cubre un hueco. Si el texto es de otro autor, sigue [este proceso](docs/seleccion.md#actualizar-o-añadir-una-fuente).
+1. Copy `capabilities/knowledge/research/source-independence` to `capabilities/<domain>/<subdomain>/<id>` and adapt `capability.json`. Domains and subdomains are in [`map/taxonomy.json`](map/taxonomy.json).
+2. Write it in English. For search in other languages, add its name and purpose under `locales`.
+3. Remove personal data, secrets and material you have no right to distribute.
+4. Declare in `needs` every concept or resource a decision depends on, and where it is resolved.
+5. Use `not_evaluated` until there are results. With `partial` or `evaluated`, attach the evidence and state its scope.
+6. If it is an entry point, add a line to [`map/routes.scm`](map/routes.scm) with the words people use to ask for it.
+7. Run `python tools/catalog.py index` and `python -m unittest discover -s tests`.
+8. Open a pull request.
 
-## Nuevas versiones y retiradas
+Review checks whether someone outside the practice can apply it, or at least say precisely what is missing.
 
-Una edición publicada no se modifica: cualquier cambio de contenido sube `version`. El catálogo muestra la última; las anteriores quedan en el historial y en los ZIP publicados.
+## New versions and withdrawals
 
-Para retirar una edición, añade a `retiradas.json` un objeto con `publisher`, `id`, `version`, `issuer`, `effective` y `reason`.
+A published edition is not modified: any change of content raises `version`. The catalogue shows the latest; earlier ones stay in the history and in the published ZIPs.
 
-## Capabilities de Savia
+To withdraw an edition, add to `withdrawals.json` an object with `publisher`, `id`, `version`, `issuer`, `effective` and `reason`.
 
-No edites a mano `capabilities/savia/`, `compartido/`, `capabilities/adoptadas/` ni los manifiestos de `externas/`: se regeneran. Corrige el original en Savia y [vuelve a convertirlo](docs/formato.md#convertir-una-versión-nueva-de-savia).
+## Generated content
+
+Do not edit by hand `shared/`, folders starting with `savia-`, folders with `remote.json` or the manifests in `sources/`: they are regenerated. Fix the original in Savia and [convert it again](docs/format.md#convert-a-new-version-of-savia).

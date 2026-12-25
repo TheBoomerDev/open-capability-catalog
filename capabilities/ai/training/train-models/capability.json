@@ -1,0 +1,121 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "train-models",
+  "version": "1.0.0",
+  "name": "Train or fine-tune a model",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "fine-tuning",
+    "lora",
+    "training",
+    "machine-learning"
+  ],
+  "related": [
+    "compare-and-validate-models",
+    "tyh-labs-unsloth-buddy",
+    "preregister-experiments",
+    "evaluate-agents"
+  ],
+  "sources": [
+    {
+      "name": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "license": "MIT",
+      "contributes": "Training and tuning tools"
+    },
+    {
+      "name": "huggingface/skills",
+      "url": "https://github.com/huggingface/skills",
+      "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+      "license": "Apache-2.0",
+      "contributes": "Training and publishing models"
+    },
+    {
+      "name": "TYH-labs/unsloth-buddy",
+      "url": "https://github.com/TYH-labs/unsloth-buddy",
+      "commit": "e8e461ff894481090eff44be91638d6723f7e9c0",
+      "license": "MIT",
+      "contributes": "Prior interview and short trial"
+    },
+    {
+      "name": "NVIDIA/skills",
+      "url": "https://github.com/NVIDIA/skills",
+      "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+      "license": "Apache-2.0",
+      "contributes": "Distributed training"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Keeping criteria outside the parameters"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Entrenar o ajustar un modelo",
+      "purpose": "Decide si hace falta entrenar y, si compensa, prepara datos, línea base, ajuste y evaluación sin fugas. Úsala ante fine-tuning, LoRA, DPO, destilación, preentrenamiento o entrenamiento clásico (fine-tuning, LoRA, SFT, RLHF, distillation, training)."
+    }
+  },
+  "family": {
+    "purpose": "Decides whether training is needed and, if it pays off, prepares data, baseline, tuning and leak-free evaluation. Use it for fine-tuning, LoRA, DPO, distillation, pre-training or classical training (SFT, RLHF).",
+    "inputs": [
+      "Problem, examples and success measure",
+      "Compute and licences"
+    ],
+    "outputs": [
+      "Reasoned decision, a model with its card and a comparison with the baseline"
+    ],
+    "exclusions": [
+      "Comparing ready-made models: use compare-and-validate-models"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Uses compute and may generate high cost."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is no separate evaluation set",
+      "The right to use the data is not established"
+    ],
+    "prohibitions": [
+      "Tuning decisions by looking at the held-out set"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

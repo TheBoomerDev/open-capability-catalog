@@ -1,0 +1,97 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/criticality-rebalance.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Arguments: [--project nombre] [--team equipo] [--dry-run]"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Redistributes the team's workload respecting criticality and capacity."
+ },
+ "id": "savia-command-criticality-rebalance",
+ "judgment": [
+  ".claude/commands/criticality-rebalance.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "criticality-rebalance",
+   "purpose": "Redistribuir carga de trabajo del equipo respetando criticidad y capacidad"
+  }
+ },
+ "name": "criticality-rebalance",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/criticality-rebalance.md"
+  },
+  {
+   "concept": ".claude/skills/smart-calendar/SKILL.md",
+   "resolved_by": ".claude/skills/smart-calendar/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/smart-calendar/spec-task-criticality.md",
+   "resolved_by": ".claude/skills/smart-calendar/spec-task-criticality.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/criticality-rebalance.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/criticality-rebalance.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-criticality-dashboard",
+  "savia-command-team-workload",
+  "savia-skill-smart-calendar"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/criticality-rebalance.md"
+ ],
+ "tags": [
+  "core",
+  "mid"
+ ],
+ "version": "0.1.0"
+}

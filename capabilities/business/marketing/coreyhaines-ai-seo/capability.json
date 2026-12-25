@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-ai-seo",
+ "version": "1.0.0",
+ "name": "ai-seo",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/marketingskills",
+  "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+  "path": "skills/ai-seo/SKILL.md"
+ },
+ "family": {
+  "purpose": "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ai-seo/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ai-seo/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ai-seo/SKILL.md",
+  "skills/ai-seo/references/agent-defaults.md",
+  "skills/ai-seo/references/agent-readiness.md",
+  "skills/ai-seo/references/ai-attribution.md",
+  "skills/ai-seo/references/answer-accuracy.md",
+  "skills/ai-seo/references/citations-vs-recommendations.md",
+  "skills/ai-seo/references/content-patterns.md",
+  "skills/ai-seo/references/content-types.md",
+  "skills/ai-seo/references/fact-consistency.md",
+  "skills/ai-seo/references/format-volatility.md",
+  "skills/ai-seo/references/how-ai-search-works.md",
+  "skills/ai-seo/references/linkedin-ai-citations.md",
+  "skills/ai-seo/references/multilingual-and-commerce.md",
+  "skills/ai-seo/references/okf.md",
+  "skills/ai-seo/references/platform-ranking-factors.md",
+  "skills/ai-seo/references/positioning-and-consensus.md",
+  "skills/ai-seo/references/prompt-portfolio.md",
+  "skills/ai-seo/references/youtube-ai-citations.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ai-seo/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ai-seo/SKILL.md"
+ }
+}

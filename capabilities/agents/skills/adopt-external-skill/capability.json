@@ -1,0 +1,106 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "adopt-external-skill",
+  "version": "1.0.0",
+  "name": "Adopt an external skill",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "supply-chain",
+    "license",
+    "security",
+    "curation",
+    "skills"
+  ],
+  "related": [
+    "write-capabilities",
+    "isolate-third-party-tool"
+  ],
+  "sources": [
+    {
+      "name": "Savia",
+      "contributes": "Entry conditions for external skills"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Immutable commit and byte-by-byte verification"
+    },
+    {
+      "name": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/skill-scanner/SKILL.md",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/skill-scanner/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Risk signals in skills"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Closure, provenance and conflict between editions"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Adoptar una habilidad externa",
+      "purpose": "Incorpora una skill o Capability de terceros con origen fijo, licencia, revisión de seguridad, comparación con lo que ya existe y decisión humana. Úsala antes de instalar skills de GitHub o de un catálogo, y al ampliar este catálogo (skill security, supply chain, license, dedupe, curation)."
+    }
+  },
+  "family": {
+    "purpose": "Brings in a third-party skill or Capability with a pinned origin, licence, security review, comparison with what exists and a human decision. Use it before installing skills from GitHub or a catalogue, and when extending this catalogue (skill security, supply chain, license, dedupe, curation).",
+    "inputs": [
+      "Candidate skill and the need it would cover"
+    ],
+    "outputs": [
+      "Adopted, merged, linked or rejected, with its reason"
+    ],
+    "exclusions": [
+      "Installing a whole program: use isolate-third-party-tool"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Adds instructions other agents will follow."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Licence, origin or scanner verdict is missing"
+    ],
+    "prohibitions": [
+      "Confirming a source on behalf of the person"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

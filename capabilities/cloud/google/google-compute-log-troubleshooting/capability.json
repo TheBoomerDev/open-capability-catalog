@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-compute-log-troubleshooting",
+ "version": "1.0.0",
+ "name": "compute-log-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/compute-log-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses, filters, and resolves in-guest Google Compute Engine virtual machine (VM) OS, boot, agent, storage, and service authorization issues using Cloud Logging, Serial Console output, Cloud Monitoring, gcloud CLI, and MCP tools. Use only when analyzing Compute Engine VM system or application logs, investigating Out-of-Memory (OOM) process kills, full-disk (ENOSPC) or filesystem resize failures, startup-script or systemd unit errors, Ops Agent ingestion failures, or VM service account and OAuth access scope 403 errors. Don't use for creating new VMs (compute-vm-creation), physical host hardware errors (hostError), host maintenance policies or windows, Local SSD recovery timeouts, or Spot preemptions (compute-host-events-troubleshooting), MIG autoscaling (compute-mig-autoscaling-troubleshooting), GKE clusters or Pods, or multi-hop VPC packet-drop and NAT diagnostics (google-cloud-networking-observability).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for creating new VMs (compute-vm-creation), physical host hardware errors (hostError), host maintenance policies or windows, Local SSD recovery timeouts, or Spot preemptions (compute-host-events-troubleshooting), MIG autoscaling (compute-mig-autoscaling-troubleshooting), GKE clusters or Pods, or multi-hop VPC packet-drop and NAT diagnostics (google-cloud-networking-observability)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/compute-log-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/compute-log-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/compute-log-troubleshooting/SKILL.md",
+  "skills/cloud/compute-log-troubleshooting/references/attribution.md",
+  "skills/cloud/compute-log-troubleshooting/references/boot-ssh-firewall.md",
+  "skills/cloud/compute-log-troubleshooting/references/disk-full-resize.md",
+  "skills/cloud/compute-log-troubleshooting/references/iam-oauth-ops-agent.md",
+  "skills/cloud/compute-log-troubleshooting/references/oom-memory.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/compute-log-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/compute-log-troubleshooting/SKILL.md"
+ }
+}

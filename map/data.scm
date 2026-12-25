@@ -1,0 +1,9 @@
+# Data
+> a17e0f1484ec | 82 Capabilities | entry points only; `map data/<subdomain>` lists the rest
+
+## data/engineering (34) — Pipelines and platforms
+## data/analysis (44) — Analysis and statistics
+savia-skill-tabular-intelligence — Analyses tabular data (CSV, Excel, metrics): trends, distributions, correlations, outliers and statistical…
+k-dense-exploratory-data-analysis — Performs bounded, local exploratory analysis of explicitly supported scientific files. Supports redacted…
+k-dense-statistical-analysis — Guided statistical analysis for research data - test selection, assumption checking, effect sizes, power…
+## data/visualization (4) — Dashboards and visualisation

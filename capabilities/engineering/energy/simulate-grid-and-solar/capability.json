@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "simulate-grid-and-solar",
+  "version": "1.0.0",
+  "name": "Simulate power grids and solar production",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "solar",
+    "power-flow",
+    "simulation",
+    "energy",
+    "grid"
+  ],
+  "related": [
+    "design-electrical-installation",
+    "measure-energy-savings"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "PVGIS conventions, integration and check cases"
+    },
+    {
+      "name": "PVGIS",
+      "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/api-non-interactive-service_en",
+      "contributes": "Radiation and estimated production"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Simular redes eléctricas y producción solar",
+      "purpose": "Estima producción fotovoltaica y estudia flujos y balances con PVGIS, pvlib, pandapower o PyPSA, cuidando unidades y límites del modelo. Úsala en autoconsumo, estudios previos, docencia o planificación (solar, photovoltaic, power flow, grid simulation, storage)."
+    }
+  },
+  "family": {
+    "purpose": "Estimates photovoltaic production and studies flows and balances with PVGIS, pvlib, pandapower or PyPSA, minding units and model limits. Use it in self-consumption, preliminary studies, teaching or planning (solar panels, roof, power flow, storage).",
+    "inputs": [
+      "Place, equipment or grid, and question"
+    ],
+    "outputs": [
+      "Reproducible simulation with assumptions, checks and sensitivity"
+    ],
+    "exclusions": [
+      "Construction project or protections: requires a competent engineer"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

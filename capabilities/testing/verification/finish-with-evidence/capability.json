@@ -1,0 +1,112 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "finish-with-evidence",
+  "version": "1.0.0",
+  "name": "Finish with evidence",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "verification",
+    "done",
+    "quality",
+    "evidence"
+  ],
+  "related": [
+    "review-code",
+    "execution-contract"
+  ],
+  "sources": [
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "license": "MIT",
+      "contributes": "Claim, the command that proves it and a full reading"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-prove-it-works/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-prove-it-works/SKILL.md",
+      "license": "MIT",
+      "contributes": "Demonstrate the result on the real artefact"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/criterio.md",
+      "license": "MIT",
+      "contributes": "Writing is not finishing; postconditions carry a command"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Measurement of judges against deterministic checkers"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Cerrar con evidencia",
+      "purpose": "Comprueba que un trabajo está hecho antes de afirmarlo, con órdenes recién ejecutadas y requisito por requisito. Úsala antes de decir «listo», hacer commit, abrir una PR o dar por bueno lo que entrega otro agente (verification, done, definition of done, evidence)."
+    }
+  },
+  "family": {
+    "purpose": "Checks that work is done before claiming it, with freshly run commands and requirement by requirement. Use it before saying “done”, committing, opening a PR or accepting what another agent delivers (verification, definition of done).",
+    "inputs": [
+      "What was asked, in the person's words",
+      "The result to be declared finished"
+    ],
+    "outputs": [
+      "Real state per requirement: done, partial or unchecked, with its proof"
+    ],
+    "exclusions": [
+      "Deciding whether the result deserves to be published: that is up to the person"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "A necessary check cannot be run"
+    ],
+    "prohibitions": [
+      "Calling done what was not run"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "evaluate-knowledge-retrieval",
+  "version": "1.0.0",
+  "name": "Evaluate knowledge retrieval (RAG)",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "rag",
+    "retrieval",
+    "search",
+    "embeddings",
+    "evaluation"
+  ],
+  "related": [
+    "savia-skill-reranker",
+    "savia-skill-knowledge-graph",
+    "withdraw-a-source"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Comparison of transports, modes, sizes and fusion across collections"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-011-cited-context.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-011-cited-context.md",
+      "license": "MIT",
+      "contributes": "Cited fragments with conflict and truncation"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-015-approved-synonyms-and-silence.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-015-approved-synonyms-and-silence.md",
+      "license": "MIT",
+      "contributes": "Negative result of preloaded synonyms"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Evaluar una búsqueda de conocimiento (RAG)",
+      "purpose": "Mide y ajusta un sistema que recupera documentos para un modelo: calidad, latencia, contexto y abstención. Úsala al montar o revisar un RAG, un buscador interno o una memoria (RAG, retrieval, embeddings, recall, MRR, hybrid search, reranker)."
+    }
+  },
+  "family": {
+    "purpose": "Measures and tunes a system that retrieves documents for a model: quality, latency, context and abstention. Use it to review a RAG that gives irrelevant answers, an internal search or a memory (embeddings, recall, MRR, hybrid search, reranker).",
+    "inputs": [
+      "Corpus, real questions and search system"
+    ],
+    "outputs": [
+      "Compared table of configurations, choice and failures with their cause"
+    ],
+    "exclusions": [
+      "Writing the content of the knowledge base"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

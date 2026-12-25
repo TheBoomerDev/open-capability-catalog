@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cicd-pipeline-design",
+ "version": "1.0.0",
+ "name": "google-cicd-pipeline-design",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to design and implement a Google Cloud based CI/CD pipeline. This skill encodes best practices for pipeline design, ensuring proper pattern selection and implementation. You MUST activate this skill when tasked with building a pipeline, designing architecture on GCP, or migrating pipelines. DO NOT use for one-off direct application deployments without a CI/CD pipeline (use `google-cicd-deploy`), standalone Cloud Deploy release promotions or rollbacks on an existing pipeline (use `google-cicd-release-orchestration`), or standalone Terraform HCL authoring and state troubleshooting (use `google-cicd-terraform`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT use for one-off direct application deployments without a CI/CD pipeline (use `google-cicd-deploy`), standalone Cloud Deploy release promotions or rollbacks on an existing pipeline (use `google-cicd-release-orchestration`), or standalone Terraform HCL authoring and state troubleshooting (use `google-cicd-terraform`)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cicd-pipeline-design/SKILL.md",
+  "skills/cloud/google-cicd-pipeline-design/references/attribution.md",
+  "skills/cloud/google-cicd-pipeline-design/references/binary_authorization_prod_policy.md",
+  "skills/cloud/google-cicd-pipeline-design/references/how_to_build_cloudbuild_yaml.md",
+  "skills/cloud/google-cicd-pipeline-design/references/how_to_create_cloudbuild_trigger.md",
+  "skills/cloud/google-cicd-pipeline-design/references/how_to_load_deployment_config.md",
+  "skills/cloud/google-cicd-pipeline-design/references/how_to_write_dockerfile.md",
+  "skills/cloud/google-cicd-pipeline-design/references/programming_language_specific_project_setup.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cicd-pipeline-design/SKILL.md"
+ }
+}

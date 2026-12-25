@@ -1,0 +1,99 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/backlog-capture.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Creates PBIs from unstructured input: emails, meeting notes, support tickets or Slack conversations."
+ },
+ "id": "savia-command-backlog-capture",
+ "judgment": [
+  ".claude/commands/backlog-capture.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May send messages or post to external services."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "backlog-capture",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/backlog-capture.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/pbi-decomposition/SKILL.md",
+   "resolved_by": ".claude/skills/pbi-decomposition/SKILL.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/backlog-capture.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/backlog-capture.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-command-pbi-decompose",
+  "savia-command-project-audit",
+  "savia-command-slack-search",
+  "savia-command-sprint-plan",
+  "savia-skill-azure-devops-queries",
+  "savia-skill-pbi-decomposition"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/backlog-capture.md"
+ ],
+ "tags": [
+  "core"
+ ],
+ "version": "0.1.0"
+}

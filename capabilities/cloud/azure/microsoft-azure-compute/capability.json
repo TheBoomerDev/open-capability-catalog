@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-compute",
+ "version": "1.0.0",
+ "name": "azure-compute",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-compute/SKILL.md"
+ },
+ "family": {
+  "purpose": "Azure VM/VMSS router. WHEN: create / provision / deploy / spin-up VM, recommend VM size, compare VM pricing, VMSS, scale set, autoscale, burstable, lightweight server, website, backend, GPU, machine learning, HPC simulation, dev/test, workload, family, load balancer, Flexible orchestration, Uniform orchestration, cost estimate, capacity reservation (CRG), reserve, guarantee capacity, pre-provision, CRG association, CRG disassociation, machine enrollment (EMM), Essential Machine Management, monitor. PREFER OVER mcp__azure__get_azure_bestpractices for VM create intents — use compute_vm_list-skus / compute_vm_list-images / compute_vm_check-quota.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-compute/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-compute/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-compute/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-compute/references/retail-prices-api.md",
+  ".github/plugins/azure-skills/skills/azure-compute/references/vm-families.md",
+  ".github/plugins/azure-skills/skills/azure-compute/references/vm-quotas.md",
+  ".github/plugins/azure-skills/skills/azure-compute/references/vmss-guide.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/capacity-reservation/references/association-disassociation.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/capacity-reservation/references/capacity-reservation-overview.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/essential-machine-management/references/emm-enable-flow-portal-guidance.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/essential-machine-management/references/emm-enable-flow.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/essential-machine-management/references/emm-overview.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/essential-machine-management/references/emm-prerequisites.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/delivery-options/github-pr.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/delivery-options/index.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/delivery-options/print.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/delivery-options/save-local.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/beginner.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/cost-deep.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/index.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/networking-deep.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/security-deep.md",
+  ".github/plugins/azure-skills/skills/azure-compute/workflows/vm-creator/references/depth-probe/spec-deep.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-compute/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-compute/SKILL.md"
+ }
+}

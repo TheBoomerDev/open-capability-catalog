@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gke-ai-troubleshooting-tpu-mxla-hang",
+ "version": "1.0.0",
+ "name": "gke-ai-troubleshooting-tpu-mxla-hang",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose GKE Cloud TPU multi-slice training hangs (Megascale `HANG_DETECTED` logs and hang monitored events) using the ML Diagnostics `Megascale XLA (MXLA) Hang Analyzer` (`gcloud alpha mldiagnostics monitored-events`) and 1-minute Cloud Monitoring multi-slice latency metrics (`kubernetes.io/container/multislice/*`). Distinguishes XLA compiler/HLO launch divergence and host data-input stalls from TPU chip, SparseCore, ICI, or network fabric faults. Use when multi-slice TPU training jobs freeze without progressing steps, emit `HANG_DETECTED`, or stall in collective operations. Don't use for gradual step-time throughput drops without hangs (use gke-ai-troubleshooting-tpu-performance-degradation) or pod preemption/eviction restarts (use gke-ai-troubleshooting-jobset-interruption).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for gradual step-time throughput drops without hangs (use gke-ai-troubleshooting-tpu-performance-degradation) or pod preemption/eviction restarts (use gke-ai-troubleshooting-jobset-interruption)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/attribution.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/path-a-compiler-hlo-divergence.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/path-b-program-queueing-input-stall.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/path-c-hardware-network-faults.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/path-d-no-detected-or-unknown.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/references/path-e-healthy-telemetry.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md"
+ }
+}

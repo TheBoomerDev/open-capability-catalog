@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dzhng",
+ "id": "dzhng-close-spec",
+ "version": "1.0.0",
+ "name": "close-spec",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dzhng/skills",
+  "commit": "eac0baf1a947f59addcf2c25b285fbd12102e62b",
+  "path": "skills/implement/close-spec/SKILL.md"
+ },
+ "family": {
+  "purpose": "When a spec under specs/<feature>/ is done shipping (a write-spec build, or any planned task that produced a spec), archive it to specs/done/ and rewrite it from a build-plan into a durable rationale — the why, the principles, the invariants — pointing back to the real code for the how. Use when implementation has landed and the plan no longer matches what shipped, or the user says a feature/spec is finished. Pairs with [write-spec](../../plan/write-spec/SKILL.md) (the plan this closes) and [review](../../review/review/SKILL.md) (run before closing).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/implement/close-spec/SKILL.md"
+ ],
+ "procedure": [
+  "skills/implement/close-spec/SKILL.md"
+ ],
+ "judgment": [
+  "skills/implement/close-spec/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/implement/close-spec/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/implement/close-spec/SKILL.md"
+ },
+ "related": [
+  "dzhng-write-spec"
+ ]
+}

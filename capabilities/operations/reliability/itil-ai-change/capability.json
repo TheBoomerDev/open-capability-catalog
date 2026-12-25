@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bouob",
+ "id": "itil-ai-change",
+ "version": "1.0.0",
+ "name": "ai-change",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bouob/sysadmin-skills",
+  "commit": "7993010feb2d56747b9f65b34934026ce6f34d79",
+  "path": "skills/ai-change/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever the user wants change-management paperwork (RFC, change request, change record, governance doc, rollback doc, CAB submission) for anything AI or ML. This is the correct skill — not a generic RFC skill — any time the subject of the change is a model, LLM, chatbot, AI agent, prompt, RAG pipeline, embedding, knowledge base, training data, or fine-tuning job. Common situations: swapping LLM providers or model versions, deploying or retraining an ML model, RLHF or fine-tuning runs, editing production prompts, refreshing RAG sources, granting an agent new autonomous actions or tools, and emergency rollbacks when an AI is hallucinating or producing harmful output. Rule of thumb: if the user is asking for approval/governance paperwork AND the thing being changed could shift an AI's behavior, this skill wins over any general change-request skill. Also use for questions about ITIL v5 AI Governance or the 6C model (Creation, Curation, Clarification, Cognition, Communication, Coordination).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ai-change/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ai-change/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ai-change/SKILL.md",
+  "skills/ai-change/references/ai-rfc-template.md",
+  "skills/ai-change/references/bias-drift-assessment.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ai-change/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ai-change/SKILL.md"
+ }
+}

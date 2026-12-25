@@ -1,0 +1,114 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/mutation-audit/DOMAIN.md",
+  "operational": ".claude/skills/mutation-audit/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Mutation testing on-demand. Siembra mutantes determinísticos en un módulo y mide cuántos matan los tests. Detecta tests zombies (cobertura alta pero sin asserciones que capturen cambios lógicos)."
+  ],
+  "purpose": "Measures the real quality of tests through mutation testing."
+ },
+ "id": "savia-skill-mutation-audit",
+ "judgment": [
+  ".claude/skills/mutation-audit/SKILL.md",
+  ".claude/skills/mutation-audit/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "mutation-audit",
+   "purpose": "Usar cuando se quiere medir la calidad real de los tests mediante mutation testing."
+  }
+ },
+ "name": "mutation-audit",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/mutation-audit/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/mutation-audit/DOMAIN.md",
+   "resolved_by": ".claude/skills/mutation-audit/DOMAIN.md"
+  },
+  {
+   "concept": "docs/propuestas/SE-035-mutation-testing-skill.md",
+   "resolved_by": "docs/propuestas/SE-035-mutation-testing-skill.md"
+  },
+  {
+   "concept": "docs/rules/domain/checker-fail-closed.md",
+   "resolved_by": "docs/rules/domain/checker-fail-closed.md"
+  },
+  {
+   "concept": "scripts/mutation-audit.sh",
+   "resolved_by": "scripts/mutation-audit.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/mutation-audit/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/mutation-audit/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-test-engineer"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/mutation-audit/DOMAIN.md",
+  ".claude/skills/mutation-audit/SKILL.md"
+ ],
+ "tags": [
+  "ai-generated",
+  "mutation",
+  "quality",
+  "testing",
+  "zombies"
+ ],
+ "version": "0.1.0"
+}

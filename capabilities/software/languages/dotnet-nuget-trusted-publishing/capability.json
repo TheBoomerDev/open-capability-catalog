@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-nuget-trusted-publishing",
+ "version": "1.0.0",
+ "name": "nuget-trusted-publishing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up NuGet trusted publishing (OIDC) on a GitHub Actions repo — replaces long-lived API keys with short-lived tokens. USE FOR: trusted publishing, NuGet OIDC, keyless NuGet publish, migrate from NuGet API key, NuGet/login, secure NuGet publishing. DO NOT USE FOR: publishing to private feeds or Azure Artifacts (OIDC is nuget.org only). INVOKES: shell (powershell or bash), edit, create, ask_user for guided repo setup.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: publishing to private feeds or Azure Artifacts (OIDC is nuget.org only)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md",
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/references/package-types.md",
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/references/publish-workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-nuget-api-key",
+   "description": "Environment variable `NUGET_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+  },
+  {
+   "concept": "env-nuget-api-key",
+   "resolved_by": "requirement:env-nuget-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-unsloth",
+ "version": "1.0.0",
+ "name": "unsloth",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "03-fine-tuning/unsloth/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert guidance for fast fine-tuning with Unsloth - 2-5x faster training, 50-80% less memory, LoRA/QLoRA optimization",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "03-fine-tuning/unsloth/SKILL.md"
+ ],
+ "procedure": [
+  "03-fine-tuning/unsloth/SKILL.md"
+ ],
+ "judgment": [
+  "03-fine-tuning/unsloth/SKILL.md",
+  "03-fine-tuning/unsloth/references/index.md",
+  "03-fine-tuning/unsloth/references/llms-full.md",
+  "03-fine-tuning/unsloth/references/llms-txt.md",
+  "03-fine-tuning/unsloth/references/llms.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "03-fine-tuning/unsloth/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "03-fine-tuning/unsloth/SKILL.md"
+ }
+}

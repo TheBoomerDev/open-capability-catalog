@@ -1,0 +1,92 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/reconciler.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Classifies contradictions into 3 buckets: evolution, auto-resolve, conflict-doc. Invoked by drift-auditor. Use when drift-auditor finds contradictions to classify."
+ },
+ "id": "savia-agent-reconciler",
+ "judgment": [
+  ".opencode/agents/reconciler.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files.",
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "reconciler",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/reconciler.md"
+  },
+  {
+   "concept": "docs/rules/domain/reconciliation-decision-tree.md",
+   "resolved_by": "docs/rules/domain/reconciliation-decision-tree.md"
+  },
+  {
+   "concept": "scripts/timeline-append.sh",
+   "resolved_by": "scripts/timeline-append.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/reconciler.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/reconciler.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-drift-auditor"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/reconciler.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,118 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/onboard.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Arguments: --role \"<texto libre>\" [--project name]"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guided onboarding of a new person in a project: component map and a plan adapted to their role."
+ },
+ "id": "savia-command-onboard",
+ "judgment": [
+  ".claude/commands/onboard.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "onboard",
+   "purpose": "Onboarding guiado de una persona nueva en un proyecto: explora el proyecto, genera el mapa de componentes y un plan personalizado a partir de su papel, descrito en texto libre."
+  }
+ },
+ "name": "onboard",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/onboard.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/onboarding/capabilities.yaml",
+   "resolved_by": "docs/onboarding/capabilities.yaml"
+  },
+  {
+   "concept": "docs/rules/domain/profile-onboarding.md",
+   "resolved_by": "docs/rules/domain/profile-onboarding.md"
+  },
+  {
+   "concept": "docs/rules/domain/role-workflows.md",
+   "resolved_by": "docs/rules/domain/role-workflows.md"
+  },
+  {
+   "concept": "scripts/onboarding-plan.py",
+   "resolved_by": "scripts/onboarding-plan.py"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/onboard.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/onboard.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-onboard-enterprise",
+  "savia-command-profile-setup",
+  "savia-skill-team-onboarding"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/onboard.md"
+ ],
+ "tags": [
+  "core",
+  "mid"
+ ],
+ "version": "0.1.0"
+}

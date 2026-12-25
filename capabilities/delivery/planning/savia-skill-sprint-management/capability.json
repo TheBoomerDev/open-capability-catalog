@@ -1,0 +1,135 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/sprint-management/DOMAIN.md",
+  "operational": ".claude/skills/sprint-management/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Estado completo del sprint: items, progreso, burndown, velocity. Consulta Azure DevOps via WIQL. Genera resumenes para daily, review y retro. Output: dashboard + fichero en output/."
+  ],
+  "purpose": "Sprint status, item updates and summaries."
+ },
+ "id": "savia-skill-sprint-management",
+ "judgment": [
+  ".claude/skills/sprint-management/SKILL.md",
+  ".claude/skills/sprint-management/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May use the network.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "sprint-management",
+   "purpose": "Usar cuando se consulta el estado del sprint, se actualizan items o se genera el resumen."
+  }
+ },
+ "name": "sprint-management",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/sprint-management/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/sprint-management/references/progress-metrics.md",
+   "resolved_by": ".claude/skills/sprint-management/references/progress-metrics.md"
+  },
+  {
+   "concept": ".claude/skills/sprint-management/references/sprint-summary-template.md",
+   "resolved_by": ".claude/skills/sprint-management/references/sprint-summary-template.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/sprint-management/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/sprint-management/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-azure-devops-operator",
+  "savia-command-sprint-plan",
+  "savia-command-sprint-review",
+  "savia-command-sprint-status",
+  "savia-skill-azure-devops-queries"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "program-az"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Environment variable `AZURE_DEVOPS_DEFAULT_PROJECT`.",
+   "id": "env-azure-devops-default-project"
+  },
+  {
+   "description": "Environment variable `AZURE_DEVOPS_DEFAULT_TEAM`.",
+   "id": "env-azure-devops-default-team"
+  },
+  {
+   "description": "Environment variable `AZURE_DEVOPS_ORG_URL`.",
+   "id": "env-azure-devops-org-url"
+  },
+  {
+   "description": "Environment variable `ORG_URL`.",
+   "id": "env-org-url"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/sprint-management/DOMAIN.md",
+  ".claude/skills/sprint-management/SKILL.md"
+ ],
+ "tags": [
+  "planning",
+  "pm-operations",
+  "scrum",
+  "sprint",
+  "velocity"
+ ],
+ "version": "0.1.0"
+}

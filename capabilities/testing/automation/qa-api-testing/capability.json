@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-api-testing",
+ "version": "1.0.0",
+ "name": "api-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/api-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Test REST and GraphQL APIs with Playwright APIRequestContext, Supertest, or standalone HTTP clients. Covers schema validation with Zod 4/AJV, auth flow testing, CRUD lifecycle tests, error and header validation, pagination, and performance assertions. Use when: \"API test,\" \"endpoint test,\" \"REST test,\" \"GraphQL test,\" \"schema validation,\" \"Postman replacement,\" \"retry after a timeout,\" \"lost response,\" \"duplicate order on retry.\" Not for: consumer-driven contract verification (Pact, broker) — use contract-testing; browser UI flows — use playwright-automation. Related: contract-testing, test-data-management, ci-cd-integration, playwright-automation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/api-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/api-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/api-testing/SKILL.md",
+  "skills/api-testing/references/lost-reply-retry.md",
+  "skills/api-testing/references/playwright-setup.md",
+  "skills/api-testing/references/schema-validation.md",
+  "skills/api-testing/references/test-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/api-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/api-testing/SKILL.md"
+ }
+}

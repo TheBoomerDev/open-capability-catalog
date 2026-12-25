@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-android-tombstone-symbolication",
+ "version": "1.0.0",
+ "name": "android-tombstone-symbolication",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+ },
+ "family": {
+  "purpose": "Symbolicate the .NET runtime frames in an Android tombstone file. Extracts BuildIds and PC offsets from the native backtrace, downloads debug symbols from the Microsoft symbol server, and runs llvm-symbolizer to produce function names with source file and line numbers. USE FOR triaging a .NET MAUI or Mono Android app crash from a tombstone, resolving native backtrace frames in libmonosgen-2.0.so or libcoreclr.so to .NET runtime source code, or investigating SIGABRT, SIGSEGV, or other native signals originating from the .NET runtime on Android. DO NOT USE FOR pure Java/Kotlin crashes, managed .NET exceptions that are already captured in logcat, or iOS crash logs. INVOKES Symbolicate-Tombstone.ps1 script, llvm-symbolizer, Microsoft symbol server.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR pure Java/Kotlin crashes, managed .NET exceptions that are already captured in logcat, or iOS crash logs."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-diag/skills/android-tombstone-symbolication/SKILL.md"
+ }
+}

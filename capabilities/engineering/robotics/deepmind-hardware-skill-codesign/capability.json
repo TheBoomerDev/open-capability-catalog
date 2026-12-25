@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-hardware-skill-codesign",
+ "version": "1.0.0",
+ "name": "hardware-skill-codesign",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+  "path": "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md"
+ },
+ "family": {
+  "purpose": "Co-designs 3D-printable robot tools, jigs, fixtures, and articulated desktop robots with manipulation skills, dual-source electrical/BOM checks, modular swappable parts, fail-early photo/coupon/multimeter gates, and IKEA-simple hobbyist build packs. Use when building or iterating custom robot hardware with skills or sim. Don't use for fixed-hardware control (sim2real-iteration, pick-and-place), standalone CAD, or GPU RL (mujoco-playground-rl).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for fixed-hardware control (sim2real-iteration, pick-and-place), standalone CAD, or GPU RL (mujoco-playground-rl)."
+  ]
+ },
+ "semantics": [
+  "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md",
+  "plugins/robotics_hardware_design/skills/hardware-skill-codesign/references/runtime_skill_deployment.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/robotics_hardware_design/skills/hardware-skill-codesign/SKILL.md"
+ },
+ "related": [
+  "deepmind-printable-cad-to-mujoco"
+ ]
+}

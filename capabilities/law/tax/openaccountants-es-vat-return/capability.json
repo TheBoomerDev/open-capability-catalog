@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-vat-return",
+ "version": "1.0.0",
+ "name": "es-vat-return",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-vat-return/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculates ordinary Spanish IVA for 2026 and reconciles the return to invoices, bank settlements, customs assessments, registers and accepted prior returns, for sole traders and companies in the peninsula and Balearic Islands. Establishes tax points, rates, taxable consideration, invoice-supported input recovery, business and private use, blocked expenses, general and compulsory special prorrata, annual corrections and investment-good adjustments. Maps the ordinary result, reverse charges, imports and prior credit to the current Modelo 303 and records filing, SII, annual-summary and intra-EU reporting obligations. Distinguishes temporary energy measures and the December housing cutover from ordinary rates. Use for IVA, Modelo 303, revisar IVA, revisar Modelo 303, conciliación IVA, return review, deducibilidad, prorrata, mixed-use property, reverse charge, investment adjustment and unused VAT credit. Special regimes, territorial allocations and specific unresolved source interactions re",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-vat-return/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-vat-return/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-vat-return/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-vat-return/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-vat-return/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-canary-islands-igic",
+  "openaccountants-es-ceuta-melilla-ipsi"
+ ]
+}

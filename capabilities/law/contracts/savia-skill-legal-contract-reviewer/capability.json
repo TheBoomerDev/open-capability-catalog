@@ -1,0 +1,98 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/professional-domain/legal/legal-contract-reviewer/DOMAIN.md",
+  "operational": ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Analiza contratos (NDA, servicios, laboral, due diligence) bajo marco ES. Produce matriz de riesgos RAG + red flags + enmiendas sugeridas. Input: texto contrato + tipo + perfil de riesgo. Output: memorandum legal."
+  ],
+  "purpose": "Reviews contracts under Spanish law with a risk matrix, red flags and an executive summary."
+ },
+ "id": "savia-skill-legal-contract-reviewer",
+ "judgment": [
+  ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md",
+  ".claude/skills/professional-domain/legal/legal-contract-reviewer/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "legal-contract-reviewer",
+   "purpose": "Revisión de contratos con matriz de riesgos RAG, red flags y resumen ejecutivo. Jurisdicción española."
+  }
+ },
+ "name": "legal-contract-reviewer",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/professional-domain-disclaimer.md",
+   "resolved_by": "docs/rules/domain/professional-domain-disclaimer.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-legal-compliance-checker",
+  "savia-skill-legal-document-drafter"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/professional-domain/legal/legal-contract-reviewer/DOMAIN.md",
+  ".claude/skills/professional-domain/legal/legal-contract-reviewer/SKILL.md"
+ ],
+ "tags": [
+  "compliance",
+  "contratos",
+  "es",
+  "legal",
+  "nda",
+  "professional-domain-legal",
+  "riesgos"
+ ],
+ "version": "0.1.0"
+}

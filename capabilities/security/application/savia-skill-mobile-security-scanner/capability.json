@@ -1,0 +1,111 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/mobile-security-scanner/DOMAIN.md",
+  "operational": ".claude/skills/mobile-security-scanner/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Pipeline de seguridad para apps Android. Análisis estático con MobSF (Docker) o fallback básico (apktool + grep). Auditoría de AndroidManifest sin necesidad de MobSF. Output: findings clasificados CRITICAL/HIGH/MEDIUM/LOW en output/security/."
+  ],
+  "purpose": "Scans an Android APK or AAB for security vulnerabilities, with MobSF or a basic fallback."
+ },
+ "id": "savia-skill-mobile-security-scanner",
+ "judgment": [
+  ".claude/skills/mobile-security-scanner/SKILL.md",
+  ".claude/skills/mobile-security-scanner/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "mobile-security-scanner",
+   "purpose": "Usar cuando se escanea un APK/AAB Android en busca de vulnerabilidades de seguridad. Integra con MobSF (Docker) y análisis básico como fallback."
+  }
+ },
+ "name": "mobile-security-scanner",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/mobile-security-scanner/SKILL.md"
+  },
+  {
+   "concept": "scripts/android-manifest-audit.sh",
+   "resolved_by": "scripts/android-manifest-audit.sh"
+  },
+  {
+   "concept": "scripts/mobile-security-scan.sh",
+   "resolved_by": "scripts/mobile-security-scan.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/mobile-security-scanner/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/mobile-security-scanner/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Docker (`docker`).",
+   "id": "program-docker"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/mobile-security-scanner/DOMAIN.md",
+  ".claude/skills/mobile-security-scanner/SKILL.md"
+ ],
+ "tags": [
+  "android",
+  "apk",
+  "manifest",
+  "mobile",
+  "mobsf",
+  "security",
+  "static-analysis"
+ ],
+ "version": "0.1.0"
+}

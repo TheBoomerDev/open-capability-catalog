@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-academic-plotting",
+ "version": "1.0.0",
+ "name": "academic-plotting",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "20-ml-paper-writing/academic-plotting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates publication-quality figures for ML papers from research context. Given a paper section or description, extracts system components and relationships to generate architecture diagrams via Gemini. Given experiment results or data, auto-selects chart type and generates data-driven figures via matplotlib/seaborn. Use when creating any figure for a conference paper.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "20-ml-paper-writing/academic-plotting/SKILL.md"
+ ],
+ "procedure": [
+  "20-ml-paper-writing/academic-plotting/SKILL.md"
+ ],
+ "judgment": [
+  "20-ml-paper-writing/academic-plotting/SKILL.md",
+  "20-ml-paper-writing/academic-plotting/references/data-visualization.md",
+  "20-ml-paper-writing/academic-plotting/references/diagram-generation.md",
+  "20-ml-paper-writing/academic-plotting/references/style-guide.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "20-ml-paper-writing/academic-plotting/SKILL.md"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "20-ml-paper-writing/academic-plotting/SKILL.md"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BaratiLab",
+ "id": "mechanical-teardown",
+ "version": "1.0.0",
+ "name": "mechanical-teardown",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BaratiLab/mechanical-engineering-skills",
+  "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+  "path": "skills/mechanical-teardown/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reverse-engineers a physical product (power tool, appliance, consumer device, mechanism, vehicle part) as an engineering system — function structure, costed BOM, materials and processes, Boothroyd DFA index, should-cost, repairability, FMEA, design decisions worth copying, benchmark and redesign opportunities — and renders a print-ready HTML teardown report. Use when the user says \"tear down\", \"teardown\", \"reverse engineer\", \"how is this made\", \"what would this cost to make\", \"why is this designed this way\", or shares photos of a disassembled product or an exploded view.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/mechanical-teardown/SKILL.md"
+ ],
+ "procedure": [
+  "skills/mechanical-teardown/SKILL.md"
+ ],
+ "judgment": [
+  "skills/mechanical-teardown/SKILL.md",
+  "skills/mechanical-teardown/references/dfa_times.md",
+  "skills/mechanical-teardown/references/should_cost.md",
+  "skills/mechanical-teardown/references/teardown_protocol.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A qualified person reviews engineering calculations before manufacturing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/mechanical-teardown/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/mechanical-teardown/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-test-reliability",
+ "version": "1.0.0",
+ "name": "test-reliability",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/test-reliability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runtime per-test healing with evidence: multi-attribute selector healing, environment-aware diagnosis, flake classification, quarantine management, and confidence-scored auto-repair. Goes beyond simple locator fallbacks to cover action-level healing, data healing, and observable repair workflows. Use when: \"flaky test,\" \"test stability,\" \"self-healing locator,\" \"broken locator recovery,\" \"unreliable test,\" \"quarantine flaky test.\" Not for: bulk regenerating selectors after a planned UI refactor — use selector-drift-recovery (this skill heals ONE test at runtime; that one rewrites many tests offline). Not for: classifying/clustering CI failures into bug reports — use ai-bug-triage. Related: playwright-automation, selector-drift-recovery, ci-cd-integration, qa-metrics, ai-bug-triage.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: classifying/clustering CI failures into bug reports — use ai-bug-triage."
+  ]
+ },
+ "semantics": [
+  "skills/test-reliability/SKILL.md"
+ ],
+ "procedure": [
+  "skills/test-reliability/SKILL.md"
+ ],
+ "judgment": [
+  "skills/test-reliability/SKILL.md",
+  "skills/test-reliability/references/flaky-test-runbook.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/test-reliability/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/test-reliability/SKILL.md"
+ }
+}

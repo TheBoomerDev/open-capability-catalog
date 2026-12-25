@@ -1,0 +1,127 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/commit-guardian.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Checks that staged changes meet the workspace rules before a commit; if something fails, it does not commit and delegates the correction."
+ },
+ "id": "savia-agent-commit-guardian",
+ "judgment": [
+  ".opencode/agents/commit-guardian.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "Permission level declared in Savia: L4."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "commit-guardian",
+   "purpose": "Guardian de commits: verifica que todos los cambios staged cumplen las reglas del workspace ANTES de hacer el commit. Usar SIEMPRE antes de cualquier git commit. Si algo falla, NO hace el commit y delega la corrección al subagente responsable."
+  }
+ },
+ "name": "commit-guardian",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/commit-guardian.md"
+  },
+  {
+   "concept": ".claude/hooks/block-force-push.sh",
+   "resolved_by": ".claude/hooks/block-force-push.sh"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "scripts/blast-radius.sh",
+   "resolved_by": "scripts/blast-radius.sh"
+  },
+  {
+   "concept": "scripts/claude-md-drift-check.sh",
+   "resolved_by": "scripts/claude-md-drift-check.sh"
+  },
+  {
+   "concept": "scripts/confidentiality-scan.sh",
+   "resolved_by": "scripts/confidentiality-scan.sh"
+  },
+  {
+   "concept": "scripts/confidentiality-sign.sh",
+   "resolved_by": "scripts/confidentiality-sign.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/commit-guardian.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/commit-guardian.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-guard-block-force-push"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/commit-guardian.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

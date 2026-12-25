@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-agent-platform-alert-configuration",
+ "version": "1.0.0",
+ "name": "agent-platform-alert-configuration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures best-practice alerting policies for AI agents using OpenTelemetry (OTel) metrics, generating output as Terraform (.tf) configuration files. Use when analyzing, writing, or deploying alerting policies to monitor agent latency, error rates, token usage, and quality metrics. Don't use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts). NOTE: Reliability, Cost, Safety, and Security alerts use generic OTel metrics and work across runtimes (such as Cloud Run, Vertex AI). Quality alerts rely on Vertex AI Online Monitors and are strictly bound to Vertex AI deployments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for standard infrastructure monitoring unrelated to AI agents, or when the agent is not instrumented with OpenTelemetry (for Reliability, Cost, Safety, Security alerts)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/agent-platform-alert-configuration/SKILL.md",
+  "skills/cloud/agent-platform-alert-configuration/references/attribution.md",
+  "skills/cloud/agent-platform-alert-configuration/references/cost_alert_policies.md",
+  "skills/cloud/agent-platform-alert-configuration/references/has_historical_traffic_data.md",
+  "skills/cloud/agent-platform-alert-configuration/references/no_historical_traffic_data.md",
+  "skills/cloud/agent-platform-alert-configuration/references/quality_alert_policies.md",
+  "skills/cloud/agent-platform-alert-configuration/references/reliability_alert_policies.md",
+  "skills/cloud/agent-platform-alert-configuration/references/safety_alert_policies.md",
+  "skills/cloud/agent-platform-alert-configuration/references/security_alert_policies.md",
+  "skills/cloud/agent-platform-alert-configuration/references/telemetry_enablement.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/agent-platform-alert-configuration/SKILL.md"
+ }
+}

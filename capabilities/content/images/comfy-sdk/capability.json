@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Comfy-Org",
+ "id": "comfy-sdk",
+ "version": "1.0.0",
+ "name": "comfy-sdk",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Comfy-Org/comfy-skills",
+  "commit": "919ca17db5f3782353118bf2b96ddeb93ca70c0a",
+  "path": "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build an app that generates images, video or audio through Comfy Router using the Comfy SDK (Python `comfy-sdk` or TypeScript `@comfyorg/sdk`). Use when a task mentions the Comfy SDK, Comfy Router, `models.run`, or adding generation to an app via api.comfy.org. Not for driving the `comfy` CLI, ComfyUI workflows or custom nodes (see the `comfy` skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for driving the `comfy` CLI, ComfyUI workflows or custom nodes (see the `comfy` skill)."
+  ]
+ },
+ "semantics": [
+  "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+ ],
+ "procedure": [
+  "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+ ],
+ "judgment": [
+  "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-comfy-api-key",
+   "description": "Environment variable `COMFY_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+  },
+  {
+   "concept": "env-comfy-api-key",
+   "resolved_by": "requirement:env-comfy-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "claude-code-sdk/skills/comfy-sdk/SKILL.md"
+ }
+}

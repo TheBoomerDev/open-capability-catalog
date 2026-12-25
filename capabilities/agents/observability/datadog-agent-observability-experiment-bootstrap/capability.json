@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-agent-observability-experiment-bootstrap",
+ "version": "1.0.0",
+ "name": "agent-observability-experiment-bootstrap",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "agent-observability/agent-observability-experiment-bootstrap/SKILL.md"
+ },
+ "family": {
+  "purpose": "Bootstrap a reproducible LLM Observability experiment through the Python ddtrace SDK or the Node dd-trace SDK. Use for experiment, dataset, evaluator, benchmark, regression, or LLM-as-a-judge scaffolding. The legacy Python invocation remains supported.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-observability/agent-observability-experiment-bootstrap/SKILL.md"
+ ],
+ "procedure": [
+  "agent-observability/agent-observability-experiment-bootstrap/SKILL.md"
+ ],
+ "judgment": [
+  "agent-observability/agent-observability-experiment-bootstrap/SKILL.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/node/nodejs.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/evaluator-styles/class.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/evaluator-styles/function.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/evaluator-styles/remote.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/anthropic.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/bedrock.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/gemini.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/langchain.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/litellm.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/llamaindex.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/providers/openai.md",
+  "agent-observability/agent-observability-experiment-bootstrap/references/python/python.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-observability/agent-observability-experiment-bootstrap/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-observability/agent-observability-experiment-bootstrap/SKILL.md"
+ }
+}

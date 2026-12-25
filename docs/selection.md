@@ -1,0 +1,64 @@
+# Where the Capabilities come from and how they are chosen
+
+The aim is one good Capability per purpose. When several sources cover the same thing, their judgement is added up in one synthesis; when one covers a gap, it is adopted without touching its text.
+
+| Origin | What it is | How to recognise it |
+|---|---|---|
+| This catalogue | Syntheses of overlapping sources, and methods from the author's own projects (Savia Labs, Savia Cortex, Savia Domains, Yema) | `provenance.md` says where each criterion comes from |
+| Savia | Faithful conversion of Savia | `shared.json`; identifier `savia-…` |
+| External | Specialised skills from other repositories, unchanged and with their licence | `remote.json` |
+
+Search shows the synthesis in place of the ones it gathers (`improves`). Those stay available by name, because other skills cite them.
+
+## What was examined
+
+In late December 2026, more than 200 repositories were cloned, in three rounds:
+
+1. **Harnesses and general skills**: 82 repositories with 19,578 `SKILL.md` files; 10,352 after removing exact copies.
+2. **By trade**: 80 more on audio, ontologies, presentations, context, specifications, models, desktop programs, law, accounting, business, education, electronics, robotics and science.
+3. **Running and governing agents**: digital brains, agent memory, code graphs, governance and agent kernels, inference gateways, telemetry, exploratory testing, regressions, incidents and postmortems.
+
+The result is 105 adopted sources, plus the judgement of others in the syntheses.
+
+## How it is decided
+
+1. **Go to the original.** Aggregators copy other people's skills; they are discarded and the author is sought.
+2. **Check the right to redistribute**, in the repository and in the folder. Without a clear licence, or with a ban on commercial use, it is not adopted.
+3. **Pass the security filter**: invisible characters, orders to ignore instructions or hide things, credential reading, binaries and symbolic links. A signal is only lifted after reading its context, and the reading is tied to the file digest in [`sources/reviewed.json`](../sources/reviewed.json).
+4. **Require closure.** Files the skill cites outside its folder are included. If it cites references that do not exist, it is rejected, unless they were read and turned out to be examples.
+5. **Reject padding.** Skills that repeat the same text under another title are discarded by similarity.
+6. **Check the packages they tell you to install.** If the name does not exist in its registry, anyone could take it.
+7. **Resolve overlap.** What is general and repeated goes to a synthesis. What is specific to a technology or trade is adopted. Between two very similar ones, one stays.
+
+## What was left out
+
+| Reason | Examples |
+|---|---|
+| Collections that copy others | sickn33, davila7, ComposioHQ, affaan-m |
+| General collections of roles and methods, not reviewed one by one | alirezarezvani, wshobson, Jeffallan. They may hold judgement that is not here yet |
+| Non-commercial, restrictive, doubtful or missing licence | deanpeters, context-mode, oh-my-openagent, awesome-qa-skills; Anthropic's document skills |
+| They depend on the inside of a specific harness or project | Hermes, OpenClaw, Codex, Gemini CLI, Qwen Code, Cline, Pi |
+| Undocumented interface with the person's session | notebooklm-py and similar. For podcasts there are open alternatives |
+| Licence that limits use to one product | Unity |
+| Broken references or packages that do not exist | Some of Orchestra, Microsoft, .NET, CLI-Anything and Honeycomb |
+| Their judgement is already in a synthesis | Several of phuryn, awesome-copilot, Superpowers, Sentry, Addy Osmani and Matt Pocock |
+
+## What it guarantees and what it does not
+
+The catalogue guarantees that external text is, byte for byte, that of the stated commit. **It does not guarantee that it is correct or safe.** It went through an automatic filter, and nobody has read all of it. The Capabilities written here have not been measured either: their evidence is `not_evaluated`.
+
+Several methods from Savia Labs rest on small experiments or synthetic data; where it matters, the text says so.
+
+Those on law, tax, people, electricity, robots and security carry their own notice when loaded. Spanish tax ones come from a source with official links, but many are not signed by an accountant. Legal ones may miss recent case law.
+
+## Update or add a source
+
+The selection is in [`sources/selection.json`](../sources/selection.json): repository, commit, licence and skills.
+
+```bash
+git clone https://github.com/stripe/ai /tmp/sources/stripe+ai     # at the commit you are going to pin
+python tools/import_external.py --sources /tmp/sources            # needs every repository in the selection
+python tools/catalog.py index
+```
+
+The importer stops if a skill breaks the rules or has no domain. Changing the commit makes each person confirm that source again, and cancels its approval.

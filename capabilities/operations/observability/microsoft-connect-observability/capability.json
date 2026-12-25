@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-connect-observability",
+ "version": "1.0.0",
+ "name": "connect-observability",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-observability/skills/connect-observability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Find or connect an Azure application's or Foundry agent's telemetry for an explicit observability, monitoring, alerting, health or operational diagnosis request. Confirm source scope and task-specific telemetry access; not generic app connection, resource creation or deployment readiness. Instrumentation/collection design can precede deployment; answer conceptual questions directly. No automatic provisioning or changes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-observability/skills/connect-observability/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-observability/skills/connect-observability/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-observability/skills/connect-observability/SKILL.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/cli-setup.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/contract.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/routing.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/acquire-capability.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/canonical-dependencies.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/handoff.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/README.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/SOURCE-NOTICE.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/references/confidence-assessment.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/references/foundry-agent-routing.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/references/managed-prometheus.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/references/portal-links.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/investigation/references/trace-query-patterns.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/journey-indicator.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/matching.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/monitoring-follow-up.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/next-actions.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/specialists.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/trace-capabilities.md",
+  ".github/plugins/azure-observability/skills/connect-observability/references/shared/visual-evidence.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-observability/skills/connect-observability/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-observability/skills/connect-observability/SKILL.md"
+ }
+}

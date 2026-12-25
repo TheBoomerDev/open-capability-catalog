@@ -1,0 +1,100 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/block-sensitive-tracking.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Not registered in the current Savia configuration"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “block-sensitive-tracking”: blocks tracking sensitive files in git."
+ },
+ "id": "savia-guard-block-sensitive-tracking",
+ "judgment": [
+  ".claude/hooks/block-sensitive-tracking.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "block-sensitive-tracking",
+   "purpose": "Guardrail “block-sensitive-tracking”: tren-final: de main (tren A) los saltos de enlace intermedios; de la PR 1837 (tren B) el evento estricto y el registro con sensitive-registry.py que bloquea si no se interpreta."
+  }
+ },
+ "name": "block-sensitive-tracking",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/block-sensitive-tracking.sh"
+  },
+  {
+   "concept": "config/sensitive-paths.yaml",
+   "resolved_by": "config/sensitive-paths.yaml"
+  },
+  {
+   "concept": "scripts/check-staged-sensitive.sh",
+   "resolved_by": "scripts/check-staged-sensitive.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/block-sensitive-tracking.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/block-sensitive-tracking.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/block-sensitive-tracking.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

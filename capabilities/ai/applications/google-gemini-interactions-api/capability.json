@@ -1,0 +1,84 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gemini-interactions-api",
+ "version": "1.0.0",
+ "name": "gemini-interactions-api",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gemini-interactions-api/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides usage of the stateful, server-managed Gemini Interactions API on Gemini platform. Use for multi-turn conversations (`previous_interaction_id`), multi-model Planner + Executor orchestration, background execution, Long Decode continuation, streaming, structured output, function calling, and Managed Agents (`antigravity-preview-09-2026`, `deep-research-preview-04-2026`). Don't use for stateless `generate_content`, embeddings, Veo/Nano Banana/TTS, batch, or model tuning (gemini-api), Managed Agent CRUD (gemini-agents-api), or raw BidiGenerateContent WebSockets (gemini-live-api).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for stateless `generate_content`, embeddings, Veo/Nano Banana/TTS, batch, or model tuning (gemini-api), Managed Agent CRUD (gemini-agents-api), or raw BidiGenerateContent WebSockets (gemini-live-api)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gemini-interactions-api/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gemini-interactions-api/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gemini-interactions-api/SKILL.md",
+  "skills/cloud/gemini-interactions-api/references/attribution.md",
+  "skills/cloud/gemini-interactions-api/references/data_model.md",
+  "skills/cloud/gemini-interactions-api/references/orchestration_and_long_decode.md",
+  "skills/cloud/gemini-interactions-api/references/rest_api.md",
+  "skills/cloud/gemini-interactions-api/references/typescript.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-your-api-key",
+   "description": "Environment variable `YOUR_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires active Google Cloud credentials, billing enabled, and the Gemini platform API (aiplatform.googleapis.com) enabled."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/gemini-interactions-api/SKILL.md"
+  },
+  {
+   "concept": "env-your-api-key",
+   "resolved_by": "requirement:env-your-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gemini-interactions-api/SKILL.md"
+ }
+}

@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "decide-with-reviewable-evidence",
+  "version": "1.0.0",
+  "name": "Decide with evidence that can be reviewed",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "decision",
+    "adr",
+    "evidence",
+    "provenance"
+  ],
+  "related": [
+    "savia-command-adr-create",
+    "source-independence",
+    "withdraw-a-source",
+    "ask-for-a-decision"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/README.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Reviewable decisions, dissent and abstention"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-007-revisable-decisions.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-007-revisable-decisions.md",
+      "license": "MIT",
+      "contributes": "Records, transitions and separation of roles"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Architecture decision records"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Decidir con evidencia que se pueda revisar",
+      "purpose": "Registra una decisión con sus pruebas a favor y en contra, su vigencia y lo que la haría cambiar. Úsala en decisiones de arquitectura, producto, riesgo o publicación que alguien tendrá que explicar o corregir (decision record, ADR, evidence, provenance, audit)."
+    }
+  },
+  "family": {
+    "purpose": "Records a decision with its evidence for and against, its validity and what would change it. Use it for architecture, product, risk or publication decisions that someone will have to explain or correct (decision record, ADR, provenance).",
+    "inputs": [
+      "Pending decision and available evidence"
+    ],
+    "outputs": [
+      "Decision with citations, dissent, validity and review condition"
+    ],
+    "exclusions": [
+      "Small, reversible decisions"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

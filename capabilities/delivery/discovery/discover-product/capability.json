@@ -1,0 +1,115 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "discover-product",
+  "version": "1.0.0",
+  "name": "Discover which product to build",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "product",
+    "discovery",
+    "jtbd",
+    "prd",
+    "interviews",
+    "assumptions"
+  ],
+  "related": [
+    "savia-command-pbi-jtbd",
+    "savia-command-pbi-prd",
+    "clarify-before-building"
+  ],
+  "improves": [
+    "savia-skill-product-discovery"
+  ],
+  "sources": [
+    {
+      "name": "phuryn/pm-skills",
+      "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "path": "pm-product-discovery/skills/opportunity-solution-tree/SKILL.md",
+      "license": "MIT",
+      "contributes": "Opportunity tree and kinds of assumption"
+    },
+    {
+      "name": "phuryn/pm-skills",
+      "url": "https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-product-discovery/skills/interview-script/SKILL.md",
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "path": "pm-product-discovery/skills/interview-script/SKILL.md",
+      "license": "MIT",
+      "contributes": "Asking about past behaviour"
+    },
+    {
+      "name": "garrytan/gstack",
+      "url": "https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/office-hours/SKILL.md",
+      "commit": "5e799b65190b66681baa41d6810e049fb21b4ea0",
+      "path": "office-hours/SKILL.md",
+      "license": "MIT",
+      "contributes": "Attacking the premise and looking for real demand"
+    },
+    {
+      "name": "Savia",
+      "contributes": "JTBD and PRD from its commands"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Descubrir qué producto construir",
+      "purpose": "Averigua si un problema merece solución y qué probar primero, con entrevistas, supuestos y experimentos baratos. Úsala antes de escribir requisitos, al priorizar ideas o cuando una función no se usa (product discovery, JTBD, assumptions, PRD, opportunity, interviews)."
+    }
+  },
+  "family": {
+    "purpose": "Finds out whether a problem deserves a solution and what to test first, with interviews, assumptions and cheap experiments. Use it before writing requirements, when prioritising ideas or when a feature is not used (product discovery, JTBD, PRD, opportunity).",
+    "inputs": [
+      "Idea, segment or metric to move"
+    ],
+    "outputs": [
+      "Opportunities, riskiest assumption, experiment and criterion to go on or stop"
+    ],
+    "exclusions": [
+      "Launch and communication: look for the marketing Capabilities",
+      "Requirements already decided: use specify-and-plan"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Keitark",
+ "id": "pcba-schematic-humanizer",
+ "version": "1.0.0",
+ "name": "schematic-humanizer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Keitark/pcba-design-skills",
+  "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+  "path": ".agents/skills/schematic-humanizer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reorganize label-heavy or netlist-like electronic schematics into human-readable functional diagrams with visible local wiring while preserving proven connectivity. Use for schematic readability correction, overlapping wires or symbols, visually floating connectors or support logic, functional-sheet restructuring, bus presentation, layout annotations, or multi-EDA handoff across KiCad, Altium, EasyEDA, EAGLE/Fusion, gEDA/Lepton, SPICE/netlist, and PDF/image sources.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/schematic-humanizer/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/schematic-humanizer/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/schematic-humanizer/SKILL.md",
+  ".agents/skills/schematic-humanizer/references/adapters.md",
+  ".agents/skills/schematic-humanizer/references/layout-handoff-annotations.md",
+  ".agents/skills/schematic-humanizer/references/prompt-template.md",
+  ".agents/skills/schematic-humanizer/references/visual-audit-checklist.md",
+  ".agents/skills/schematic-humanizer/references/visual-audit-record.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns electrical equipment. A mistake can cause electrocution, fire or damage: a qualified person reviews the design before manufacturing or connecting."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/schematic-humanizer/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/schematic-humanizer/SKILL.md"
+ }
+}

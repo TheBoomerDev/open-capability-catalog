@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-torchdrug",
+ "version": "1.0.0",
+ "name": "torchdrug",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/torchdrug/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds and troubleshoots TorchDrug 0.2.1 workflows for molecular graphs, property prediction, self-supervised pretraining, molecule generation, retrosynthesis, protein representation learning, and knowledge graph reasoning. Use when code imports torchdrug or needs its datasets, models, tasks, or Engine.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/torchdrug/SKILL.md"
+ ],
+ "procedure": [
+  "skills/torchdrug/SKILL.md"
+ ],
+ "judgment": [
+  "skills/torchdrug/SKILL.md",
+  "skills/torchdrug/references/core_concepts.md",
+  "skills/torchdrug/references/datasets.md",
+  "skills/torchdrug/references/knowledge_graphs.md",
+  "skills/torchdrug/references/models_architectures.md",
+  "skills/torchdrug/references/molecular_generation.md",
+  "skills/torchdrug/references/molecular_property_prediction.md",
+  "skills/torchdrug/references/protein_modeling.md",
+  "skills/torchdrug/references/retrosynthesis.md",
+  "skills/torchdrug/references/review.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.7-3.10, PyTorch 1.8-2.0, compatible torch-scatter/torch-cluster, RDKit, and fair-esm. Apple Silicon is CPU-only and requires native builds; MPS is unsupported. Network access is needed for uncached datasets and weights."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/torchdrug/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/torchdrug/SKILL.md"
+ }
+}

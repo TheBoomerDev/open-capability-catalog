@@ -1,0 +1,115 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-triaging-security-incident-with-ir-playbook",
+ "version": "1.0.0",
+ "name": "triaging-security-incident-with-ir-playbook",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/triaging-security-incident-with-ir-playbook/SKILL.md"
+ },
+ "family": {
+  "purpose": "Classifies and prioritizes security incidents using structured IR playbooks and SIEM/case-management queries (Splunk, TheHive) to determine severity, assign response teams, and initiate the appropriate response procedures. Use when a new SOC alert needs triage, multiple concurrent incidents require prioritization, or automated triage rules need validation or tuning.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/triaging-security-incident-with-ir-playbook/SKILL.md"
+ ],
+ "procedure": [
+  "skills/triaging-security-incident-with-ir-playbook/SKILL.md"
+ ],
+ "judgment": [
+  "skills/triaging-security-incident-with-ir-playbook/SKILL.md",
+  "skills/triaging-security-incident-with-ir-playbook/references/api-reference.md",
+  "skills/triaging-security-incident-with-ir-playbook/references/standards.md",
+  "skills/triaging-security-incident-with-ir-playbook/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-cmdb-token",
+   "description": "Environment variable `CMDB_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-pd-token",
+   "description": "Environment variable `PD_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-splunk-token",
+   "description": "Environment variable `SPLUNK_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-thehive-api-key",
+   "description": "Environment variable `THEHIVE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-vt-api-key",
+   "description": "Environment variable `VT_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/triaging-security-incident-with-ir-playbook/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-cmdb-token",
+   "resolved_by": "requirement:env-cmdb-token"
+  },
+  {
+   "concept": "env-pd-token",
+   "resolved_by": "requirement:env-pd-token"
+  },
+  {
+   "concept": "env-splunk-token",
+   "resolved_by": "requirement:env-splunk-token"
+  },
+  {
+   "concept": "env-thehive-api-key",
+   "resolved_by": "requirement:env-thehive-api-key"
+  },
+  {
+   "concept": "env-vt-api-key",
+   "resolved_by": "requirement:env-vt-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/triaging-security-incident-with-ir-playbook/SKILL.md"
+ }
+}

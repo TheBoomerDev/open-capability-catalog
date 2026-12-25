@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-slack-gif-creator",
+ "version": "1.0.0",
+ "name": "slack-gif-creator",
+ "kind": "skill",
+ "license": "MPL-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/skills",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "path": "skills/slack-gif-creator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/slack-gif-creator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/slack-gif-creator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/slack-gif-creator/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/slack-gif-creator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/slack-gif-creator/SKILL.md"
+ }
+}

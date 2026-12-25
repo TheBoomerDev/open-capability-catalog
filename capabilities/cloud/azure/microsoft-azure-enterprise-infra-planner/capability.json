@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-enterprise-infra-planner",
+ "version": "1.0.0",
+ "name": "azure-enterprise-infra-planner",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md"
+ },
+ "family": {
+  "purpose": "Architect and provision enterprise Azure infrastructure from workload descriptions. For cloud architects and platform engineers planning networking, identity, security, compliance, and multi-resource topologies with WAF alignment. Generates Bicep or Terraform directly (no azd). WHEN: 'plan Azure infrastructure', 'architect Azure landing zone', 'design hub-spoke network', 'plan multi-region DR topology', 'set up VNets firewalls and private endpoints', 'subscription-scope Bicep deployment', 'Azure Backup for VM workloads'. PREFER azure-prepare FOR app-centric workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/bicep-generation.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/README.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/ai-ml.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/compute-apps.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/compute-infra.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/data-analytics.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/data-relational.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/messaging.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/monitoring.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/networking-connectivity.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/networking-core.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/networking-traffic.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/constraints/security.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/deployment.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/pairing-checks.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/phases/1-extract-insights.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/phases/2-research-best-practices.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/phases/3-research-resources.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/phases/4-generate-plan.md",
+  ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/references/phases/5-verify.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-enterprise-infra-planner/SKILL.md"
+ }
+}

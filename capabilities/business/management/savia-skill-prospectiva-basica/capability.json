@@ -1,0 +1,108 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/prospectiva-basica/DOMAIN.md",
+  "operational": ".claude/skills/prospectiva-basica/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Local systems foresight: driving and dependent variables (MICMAC) and actors, alliances and agreement zones (MACTOR)."
+ },
+ "id": "savia-skill-prospectiva-basica",
+ "judgment": [
+  ".claude/skills/prospectiva-basica/SKILL.md",
+  ".claude/skills/prospectiva-basica/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "prospectiva-basica",
+   "purpose": "Prospectiva sistemica local: micro-MICMAC (variables motrices vs dependientes) y micro-MACTOR (actores, alianzas, divergencias, zona de acuerdo). Usar cuando se analiza un sistema con variables interdependientes, se priorizan palancas de accion, o se mapean actores y conflictos. Triggers: 'micmac', 'mactor', 'analisis estructural', 'variables motrices', 'zona de acuerdo'."
+  }
+ },
+ "name": "prospectiva-basica",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/prospectiva-basica/SKILL.md"
+  },
+  {
+   "concept": "docs/harness-map.md",
+   "resolved_by": "docs/harness-map.md"
+  },
+  {
+   "concept": "scripts/mactor.py",
+   "resolved_by": "scripts/mactor.py"
+  },
+  {
+   "concept": "scripts/micmac.py",
+   "resolved_by": "scripts/micmac.py"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/prospectiva-basica/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/prospectiva-basica/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/prospectiva-basica/DOMAIN.md",
+  ".claude/skills/prospectiva-basica/SKILL.md"
+ ],
+ "tags": [
+  "analysis",
+  "foresight",
+  "mactor",
+  "micmac",
+  "prospectiva",
+  "sistemas"
+ ],
+ "version": "0.1.0"
+}

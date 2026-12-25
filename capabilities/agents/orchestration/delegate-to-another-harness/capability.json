@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "delegate-to-another-harness",
+  "version": "1.0.0",
+  "name": "Delegate to another harness or provider",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "multi-provider",
+    "routing",
+    "second-opinion",
+    "orchestration"
+  ],
+  "related": [
+    "orchestrate-agents",
+    "isolate-third-party-tool",
+    "savia-skill-savia-dual"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Decision levels, filters, routers that did not beat the simple rule, and receipts"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/codex-garantias.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/codex-garantias.md",
+      "license": "MIT",
+      "contributes": "Equivalence of guarantees between harnesses"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Delegar en otro harness o proveedor",
+      "purpose": "Elige y encarga trabajo a otro agente de línea de comandos o proveedor sin perder control de datos, autoridad ni presupuesto. Úsala al combinar Claude, Codex, Copilot, Gemini u otros, o al buscar una segunda opinión independiente (multi-provider, model routing, orchestration, second opinion)."
+    }
+  },
+  "family": {
+    "purpose": "Chooses and briefs another command-line agent or provider without losing control of data, authority or budget. Use it to combine Claude, Codex, Copilot, Gemini or others, or to get an independent second opinion (multi-provider, model routing).",
+    "inputs": [
+      "Task, data it contains and available harnesses"
+    ],
+    "outputs": [
+      "Brief, execution receipt and checked result"
+    ],
+    "exclusions": [
+      "Splitting among subagents of the same harness: use orchestrate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Sends content to another provider and uses quota."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The classification of the data is unknown"
+    ],
+    "prohibitions": [
+      "Sending data to an account not authorised for them",
+      "Using a personal account on behalf of others against its terms"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "grafana",
+ "id": "grafana-k6-test-maintenance",
+ "version": "1.0.0",
+ "name": "k6-test-maintenance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/grafana/skills",
+  "commit": "dabe5c7b560e7db1067efd0e9a62be3204cd18e8",
+  "path": "skills/grafana-k6/k6-test-maintenance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Maintain and improve existing k6 test scripts. Covers threshold tightening based on trend data, version migration between k6 releases, auto-fixing tests when the underlying service changes, refactoring for cleanliness, and auditing scripts against current best practices from docs. Use when the user asks to fix a failing k6 test, tighten thresholds, migrate a script to a new k6 version, refactor a test, update a script after a service change, or improve a script with best practices. Trigger on phrases like \"fix my k6 test\", \"tighten my thresholds\", \"migrate to k6 v2\", \"update my test script\", \"refactor this k6 test\", \"my test is failing after a deploy\", \"apply best practices to my script\", \"modernize my k6 test\", or \"the service changed and my test broke\". Also trigger when another skill (k6-trend-analysis or k6-cloud-investigate-test) hands off with a recommendation to edit a script. Maintains existing scripts; to author a new test use the k6 skill, or k6-browser-test for a browser test.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/grafana-k6/k6-test-maintenance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grafana-k6/k6-test-maintenance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grafana-k6/k6-test-maintenance/SKILL.md",
+  "skills/grafana-k6/k6-test-maintenance/references/verification.md",
+  "skills/grafana-k6/k6-test-maintenance/references/workflows.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grafana-k6/k6-test-maintenance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grafana-k6/k6-test-maintenance/SKILL.md"
+ }
+}

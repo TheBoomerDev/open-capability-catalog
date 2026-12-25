@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "using-system",
+ "id": "using-system-run-scenario",
+ "version": "1.0.0",
+ "name": "run-scenario",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/using-system/oddyssey",
+  "commit": "bad606e2031e644dc72b38d17c8282c5f0b292a0",
+  "path": ".apm/skills/run-scenario/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drive a reproducible request scenario against a locally running service - ad-hoc requests, or a stored k6 benchmark from .odd/benchmarks/ - and record it verbatim, so the telemetry it produces can be compared with a later run. Use when traffic must be generated before observing a service, when a stored k6 benchmark must be run, when an observation report needs a replayable scenario, or when verifying after a fix that the same scenario now measures better.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".apm/skills/run-scenario/SKILL.md"
+ ],
+ "procedure": [
+  ".apm/skills/run-scenario/SKILL.md"
+ ],
+ "judgment": [
+  ".apm/skills/run-scenario/SKILL.md",
+  ".apm/skills/run-scenario/references/benchmark-replay.md",
+  ".apm/skills/run-scenario/references/long-scenarios.md",
+  ".apm/skills/run-scenario/references/run-identity.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".apm/skills/run-scenario/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".apm/skills/run-scenario/SKILL.md"
+ }
+}

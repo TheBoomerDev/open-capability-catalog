@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-agent-observability-online-experiment",
+ "version": "1.0.0",
+ "name": "agent-observability-online-experiment",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "agent-observability/agent-observability-online-experiment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Load this skill when the user wants to run an online experiment (live-traffic A/B test) on an LLM application instrumented with Agent Observability: compare two versions of a prompt, model, or behavior using a Datadog feature flag, score metrics from evaluations, and cost and token metrics. Covers creating or reusing the flag, wiring the app, creating the experiment, attaching metrics, setting the traffic split, and starting it, including managed prompts and taking the change tested in an offline experiment onto live traffic. Triggers: online experiment, A/B test an LLM app, test a prompt change on live traffic, experiment with feature flag and evaluation score, start an online experiment from a managed prompt or offline experiment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-observability/agent-observability-online-experiment/SKILL.md"
+ ],
+ "procedure": [
+  "agent-observability/agent-observability-online-experiment/SKILL.md"
+ ],
+ "judgment": [
+  "agent-observability/agent-observability-online-experiment/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-observability/agent-observability-online-experiment/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-observability/agent-observability-online-experiment/SKILL.md"
+ }
+}

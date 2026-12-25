@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-docker-ros2-development",
+ "version": "1.0.0",
+ "name": "docker-ros2-development",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/docker-ros2-development/SKILL.md"
+ },
+ "family": {
+  "purpose": "Best practices for Docker-based ROS2 development including multi-stage Dockerfiles, docker-compose for multi-container robotic systems, DDS discovery across containers, GPU passthrough for perception, and dev-vs-deploy container patterns. Use this skill when containerizing ROS2 workspaces, setting up docker-compose for robot software stacks, debugging DDS communication between containers, configuring NVIDIA Container Toolkit for GPU workloads, forwarding X11/Wayland for rviz2 and GUI tools, or managing USB device passthrough for cameras and serial devices. Trigger whenever the user mentions Docker with ROS2, docker-compose for robots, Dockerfile for colcon workspaces, container networking for DDS, devcontainer for ROS2, multi-stage builds for ROS2, or deploying ROS2 in containers. Also trigger for CI/CD with Docker-based ROS2 builds, CycloneDDS or FastDDS configuration in containers, or shared memory in Docker. Covers Humble, Jazzy, and Rolling distributions across Ubuntu 22.04 and 24.04 base images.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/docker-ros2-development/SKILL.md"
+ ],
+ "procedure": [
+  "skills/docker-ros2-development/SKILL.md"
+ ],
+ "judgment": [
+  "skills/docker-ros2-development/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/docker-ros2-development/SKILL.md"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/docker-ros2-development/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "eliransu",
+ "id": "digital-brain-autoresearch",
+ "version": "1.0.0",
+ "name": "autoresearch",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/eliransu/digital-brain",
+  "commit": "38f1339d0a02c200a4d0a252338e18a94d80f6dc",
+  "path": "skills/autoresearch/SKILL.md"
+ },
+ "family": {
+  "purpose": "Autonomous iterative research loop. Takes a topic, runs web searches, fetches sources, synthesizes findings, and files everything into the wiki as structured pages. Based on Karpathy's autoresearch pattern: program.md configures objectives and constraints, the loop runs until depth is reached, output goes directly into the knowledge base. Triggers on: \"/digital-brain:autoresearch\", \"autoresearch\", \"research [topic]\", \"deep dive into [topic]\", \"investigate [topic]\", \"find everything about [topic]\", \"research and file\", \"go research\", \"build a wiki on\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/autoresearch/SKILL.md"
+ ],
+ "procedure": [
+  "skills/autoresearch/SKILL.md"
+ ],
+ "judgment": [
+  "skills/autoresearch/SKILL.md",
+  "skills/autoresearch/references/program.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/autoresearch/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/autoresearch/SKILL.md"
+ }
+}

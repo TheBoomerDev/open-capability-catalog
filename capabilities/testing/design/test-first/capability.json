@@ -1,0 +1,121 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "test-first",
+  "version": "1.0.0",
+  "name": "Tests first, in slices",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "tdd",
+    "testing",
+    "tests",
+    "quality"
+  ],
+  "related": [
+    "debug-root-cause",
+    "audit-tests-with-mutants"
+  ],
+  "improves": [
+    "savia-skill-tdd-vertical-slices"
+  ],
+  "sources": [
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/test-driven-development/SKILL.md",
+      "license": "MIT",
+      "contributes": "Watching the test fail and checking it again"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/tdd/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "license": "MIT",
+      "contributes": "Vertical slices and choice of test point"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/test-driven-development/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/test-driven-development/SKILL.md",
+      "license": "MIT",
+      "contributes": "First discover the project's tool"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Behaviour versus implementation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Pruebas primero, por rebanadas",
+      "purpose": "Desarrolla comportamiento con ciclos cortos: una prueba que falla, el código mínimo y limpieza. Úsala al añadir una función, arreglar un fallo o cambiar un comportamiento (TDD, test-driven, tests, red green refactor)."
+    }
+  },
+  "family": {
+    "purpose": "Develops behaviour in short cycles: a failing test, the minimal code and clean-up. Use it to add a feature, fix a bug or change behaviour (TDD, test-driven, write tests, red green refactor).",
+    "inputs": [
+      "Desired behaviour",
+      "Command the project uses to run its tests"
+    ],
+    "outputs": [
+      "Code with behaviour tests that fail if it breaks"
+    ],
+    "exclusions": [
+      "Throwaway prototypes, configuration and generated code",
+      "Measuring the strength of an existing suite: use audit-tests-with-mutants"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Creates and changes code and tests."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Changing an existing test to hide a regression"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

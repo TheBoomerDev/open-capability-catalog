@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "k8s-servant",
+ "id": "k8s-fluent-bit-troubleshooting",
+ "version": "1.0.0",
+ "name": "k8s-fluent-bit-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/k8s-servant/k8s-skills",
+  "commit": "f6eb5f65cf888b3767080c72a76da7d685a83e5a",
+  "path": "skills/k8s-fluent-bit-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when Fluent Bit on Kubernetes does not deliver logs: the DaemonSet crashes on a config error (\"tried to instance a plugin name that doesn't exist\", \"unknown configuration property\", \"configuration file contains errors\"), an output fails (\"failed to flush chunk\", \"cannot be retried\", \"no upstream connections available\", \"getaddrinfo\", \"Connection refused\"), records arrive without Kubernetes metadata (\"could not get meta for POD\"), lines arrive unparsed or not at all (tail path, parser, CRI versus Docker format), or inputs pause (\"paused (mem buf overlimit\"). Covers the Helm chart and the Fluent Operator. Investigates with kubectl get, logs and Fluent Bit's read-only HTTP endpoints, and proposes fixes. Reads first and asks before changing anything.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/k8s-fluent-bit-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/k8s-fluent-bit-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/k8s-fluent-bit-troubleshooting/SKILL.md",
+  "skills/k8s-fluent-bit-troubleshooting/references/config-and-operator.md",
+  "skills/k8s-fluent-bit-troubleshooting/references/pipeline.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/k8s-fluent-bit-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/k8s-fluent-bit-troubleshooting/SKILL.md"
+ }
+}

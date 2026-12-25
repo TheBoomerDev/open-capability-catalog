@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-modern-python",
+ "version": "1.0.0",
+ "name": "modern-python",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/modern-python/skills/modern-python/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures Python projects with modern tooling (uv, ruff, ty). Use when creating projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/modern-python/skills/modern-python/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modern-python/skills/modern-python/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modern-python/skills/modern-python/SKILL.md",
+  "plugins/modern-python/skills/modern-python/references/dependabot.md",
+  "plugins/modern-python/skills/modern-python/references/migration-checklist.md",
+  "plugins/modern-python/skills/modern-python/references/pep723-scripts.md",
+  "plugins/modern-python/skills/modern-python/references/prek.md",
+  "plugins/modern-python/skills/modern-python/references/pyproject.md",
+  "plugins/modern-python/skills/modern-python/references/ruff-config.md",
+  "plugins/modern-python/skills/modern-python/references/security-setup.md",
+  "plugins/modern-python/skills/modern-python/references/testing.md",
+  "plugins/modern-python/skills/modern-python/references/uv-commands.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modern-python/skills/modern-python/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modern-python/skills/modern-python/SKILL.md"
+ }
+}

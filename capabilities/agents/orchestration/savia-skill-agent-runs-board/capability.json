@@ -1,0 +1,110 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/agent-runs-board/DOMAIN.md",
+  "operational": ".claude/skills/agent-runs-board/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Ledger operativo de runs autónomos (SE-349): hechos durables + estado derivado en lectura + board Working/Needs you/In review/Review approved/Done. Guardrail: un run con PR vivo no es terminable."
+  ],
+  "purpose": "Operational ledger of autonomous runs with derived status: launch, supervise and consult them."
+ },
+ "id": "savia-skill-agent-runs-board",
+ "judgment": [
+  ".claude/skills/agent-runs-board/SKILL.md",
+  ".claude/skills/agent-runs-board/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "agent-runs-board",
+   "purpose": "Usar cuando se lanza, supervisa o consulta un run autónomo (overnight-sprint, code-improvement-loop, tech-research-agent, SDD) y se necesita el ledger operativo con estado derivado. Triggers: 'registra el run', 'board de runs', 'estado del run', 'savia-runs', '¿en qué columna está mi run?', 'ci_failed', 'needs_input', 'merge_conflict'."
+  }
+ },
+ "name": "agent-runs-board",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/agent-runs-board/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/loop-phasing.md",
+   "resolved_by": "docs/rules/domain/loop-phasing.md"
+  },
+  {
+   "concept": "docs/specs/SE-349-agent-runs-ledger.spec.md",
+   "resolved_by": "docs/specs/SE-349-agent-runs-ledger.spec.md"
+  },
+  {
+   "concept": "scripts/savia-runs.sh",
+   "resolved_by": "scripts/savia-runs.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/agent-runs-board/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/agent-runs-board/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-dev-orchestrator"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/agent-runs-board/DOMAIN.md",
+  ".claude/skills/agent-runs-board/SKILL.md"
+ ],
+ "tags": [
+  "autonomous",
+  "board",
+  "ledger",
+  "observability",
+  "pm-operations",
+  "se-349"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-spanner-relational-to-graph",
+ "version": "1.0.0",
+ "name": "spanner-relational-to-graph",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/spanner-relational-to-graph/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyzes existing Spanner relational schemas on Google Cloud (DDL, foreign keys, interleaved tables, and junction tables) and generates `CREATE PROPERTY GRAPH` DDL statements (`NODE TABLES`, `EDGE TABLES`) without modifying underlying relational tables. Use when mapping existing Spanner tables to a Spanner Graph, identifying node and edge candidates from relational tables, creating SQL bridge views for implicit `ARRAY`/`JSON` or type-mismatched relationships, mapping polymorphic or self-referential tables, or troubleshooting `CREATE PROPERTY GRAPH` DDL compiler errors. Don't use for greenfield physical table design (use spanner-graph-schema-best-practices) or tuning slow ISO GQL queries (use spanner-graph-query-tuning).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for greenfield physical table design (use spanner-graph-schema-best-practices) or tuning slow ISO GQL queries (use spanner-graph-query-tuning)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/spanner-relational-to-graph/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/spanner-relational-to-graph/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/spanner-relational-to-graph/SKILL.md",
+  "skills/cloud/spanner-relational-to-graph/references/attribution.md",
+  "skills/cloud/spanner-relational-to-graph/references/cloud-spanner-guide.md",
+  "skills/cloud/spanner-relational-to-graph/references/gql-cheat-sheet.md",
+  "skills/cloud/spanner-relational-to-graph/references/patterns.md",
+  "skills/cloud/spanner-relational-to-graph/references/spanner-graph-ddl-syntax.md",
+  "skills/cloud/spanner-relational-to-graph/references/structural-invariants.md",
+  "skills/cloud/spanner-relational-to-graph/references/synthesized-conversions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/spanner-relational-to-graph/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/spanner-relational-to-graph/SKILL.md"
+ }
+}

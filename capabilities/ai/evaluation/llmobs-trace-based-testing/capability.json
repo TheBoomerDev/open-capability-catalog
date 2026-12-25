@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-trace-based-testing",
+ "version": "1.0.0",
+ "name": "trace-based-testing",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/trace-based-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to turn real production traces into a regression test suite, so bugs you saw once never come back. Trigger on \"turn traces into tests\", \"capture this bug as a test\", \"build tests from production data\", \"my eval set is out of date\", or after debugging a production incident. This is the loop that connects observability to evaluation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/trace-based-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/trace-based-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/trace-based-testing/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/trace-based-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/trace-based-testing/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dzhng",
+ "id": "dzhng-eval-skills",
+ "version": "1.0.0",
+ "name": "eval-skills",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dzhng/skills",
+  "commit": "eac0baf1a947f59addcf2c25b285fbd12102e62b",
+  "path": "skills/authoring/eval-skills/SKILL.md"
+ },
+ "family": {
+  "purpose": "Eval and improve a skill against golden cases — run the target skill blind in a fresh, context-free subagent on each example input, grade the artifact against the expected outcome, and let the gaps drive the edits. Use when the user wants to test/eval/improve/harden a skill, says \"this skill keeps producing X / keeps missing Y\", or hands a skill plus example input→expected-output pairs. Pairs with [write-skills](../write-skills/SKILL.md) (the authoring principles every fix obeys).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/authoring/eval-skills/SKILL.md"
+ ],
+ "procedure": [
+  "skills/authoring/eval-skills/SKILL.md"
+ ],
+ "judgment": [
+  "skills/authoring/eval-skills/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/authoring/eval-skills/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/authoring/eval-skills/SKILL.md"
+ }
+}

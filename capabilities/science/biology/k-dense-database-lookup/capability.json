@@ -1,0 +1,131 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-database-lookup",
+ "version": "1.0.0",
+ "name": "database-lookup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/database-lookup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Queries documented public database APIs with explicit endpoints, filters, pagination, and provenance. Used when a scientific, regulatory, financial, or other database-backed fact must be retrieved reproducibly from a named source rather than inferred from general knowledge.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/database-lookup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/database-lookup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/database-lookup/SKILL.md",
+  "skills/database-lookup/references/addgene.md",
+  "skills/database-lookup/references/alphafold.md",
+  "skills/database-lookup/references/alphavantage.md",
+  "skills/database-lookup/references/bea.md",
+  "skills/database-lookup/references/bindingdb.md",
+  "skills/database-lookup/references/biogrid.md",
+  "skills/database-lookup/references/bls.md",
+  "skills/database-lookup/references/brenda.md",
+  "skills/database-lookup/references/cbioportal.md",
+  "skills/database-lookup/references/census.md",
+  "skills/database-lookup/references/chebi.md",
+  "skills/database-lookup/references/chembl.md",
+  "skills/database-lookup/references/clinicaltrials.md",
+  "skills/database-lookup/references/clinpgx.md",
+  "skills/database-lookup/references/clinvar.md",
+  "skills/database-lookup/references/cod.md",
+  "skills/database-lookup/references/cosmic.md",
+  "skills/database-lookup/references/dailymed.md",
+  "skills/database-lookup/references/database_selection_guide.md",
+  "skills/database-lookup/references/datacommons.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-addgene-api-key",
+   "description": "Environment variable `ADDGENE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-alphavantage-api-key",
+   "description": "Environment variable `ALPHAVANTAGE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-bea-api-key",
+   "description": "Environment variable `BEA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-biogrid-api-key",
+   "description": "Environment variable `BIOGRID_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-bls-api-key",
+   "description": "Environment variable `BLS_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-census-api-key",
+   "description": "Environment variable `CENSUS_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/database-lookup/SKILL.md"
+  },
+  {
+   "concept": "env-addgene-api-key",
+   "resolved_by": "requirement:env-addgene-api-key"
+  },
+  {
+   "concept": "env-alphavantage-api-key",
+   "resolved_by": "requirement:env-alphavantage-api-key"
+  },
+  {
+   "concept": "env-bea-api-key",
+   "resolved_by": "requirement:env-bea-api-key"
+  },
+  {
+   "concept": "env-biogrid-api-key",
+   "resolved_by": "requirement:env-biogrid-api-key"
+  },
+  {
+   "concept": "env-bls-api-key",
+   "resolved_by": "requirement:env-bls-api-key"
+  },
+  {
+   "concept": "env-census-api-key",
+   "resolved_by": "requirement:env-census-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/database-lookup/SKILL.md"
+ }
+}

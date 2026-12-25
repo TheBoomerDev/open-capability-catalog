@@ -1,0 +1,116 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "learn-from-work",
+  "version": "1.0.0",
+  "name": "Learn from work",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "retro",
+    "lessons",
+    "learning",
+    "memory"
+  ],
+  "related": [
+    "savia-command-lesson-extract",
+    "savia-command-memory-save",
+    "prune-instructions",
+    "write-capabilities"
+  ],
+  "sources": [
+    {
+      "name": "EveryInc/compound-engineering-plugin",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin/blob/b48030f6d0ca89090377649ef20b0195d43a14a5/skills/ce-compound/SKILL.md",
+      "commit": "b48030f6d0ca89090377649ef20b0195d43a14a5",
+      "path": "skills/ce-compound/SKILL.md",
+      "license": "MIT",
+      "contributes": "Threshold for storing and one lesson at a time"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-encode-lessons-in-structure/SKILL.md",
+      "license": "MIT",
+      "contributes": "Turning the lesson into structure"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/poda.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/poda.md",
+      "license": "MIT",
+      "contributes": "Ladder of remedies"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "A learning log without a recurrence metric does not prove learning"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Aprender del trabajo",
+      "purpose": "Decide qué merece conservarse de un trabajo terminado y lo guarda en la forma más barata que evita repetir el error. Úsala tras resolver algo difícil, en retrospectivas o cuando el agente repite un fallo (retro, lessons learned, compound, memory, AGENTS.md)."
+    }
+  },
+  "family": {
+    "purpose": "Decides what is worth keeping from finished work and stores it in the cheapest form that prevents repeating the error. Use it after solving something hard, in retrospectives or when the agent repeats a mistake (retro, lessons learned, continuous learning, AGENTS.md).",
+    "inputs": [
+      "A problem solved and checked, or a repeated correction"
+    ],
+    "outputs": [
+      "A change in code, test, document or instruction; or a reasoned decision to store nothing"
+    ],
+    "exclusions": [
+      "Unsolved problems",
+      "Personal or customer data"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May change code, tests, documents or memory."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Storing personal data or secrets",
+      "Extending its own authority"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

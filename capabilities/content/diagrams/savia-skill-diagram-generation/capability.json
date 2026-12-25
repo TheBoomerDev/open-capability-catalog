@@ -1,0 +1,128 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/diagram-generation/DOMAIN.md",
+  "operational": ".claude/skills/diagram-generation/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Genera diagramas de arquitectura y flujo desde codigo. Soporta Draw.io, Miro y Mermaid local. Output: diagrama exportado + metadata en projects/{p}/diagrams/."
+  ],
+  "purpose": "Generates architecture or flow diagrams from code or infrastructure."
+ },
+ "id": "savia-skill-diagram-generation",
+ "judgment": [
+  ".claude/skills/diagram-generation/SKILL.md",
+  ".claude/skills/diagram-generation/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May act on infrastructure."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "diagram-generation",
+   "purpose": "Usar cuando se necesita generar diagramas de arquitectura o flujo desde código o infraestructura."
+  }
+ },
+ "name": "diagram-generation",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/diagram-generation/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/references/diagram-entities.md",
+   "resolved_by": ".claude/skills/diagram-generation/references/diagram-entities.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/references/draw-io-shapes.md",
+   "resolved_by": ".claude/skills/diagram-generation/references/draw-io-shapes.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/references/mermaid-templates.md",
+   "resolved_by": ".claude/skills/diagram-generation/references/mermaid-templates.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/references/orgchart-mermaid-template.md",
+   "resolved_by": ".claude/skills/diagram-generation/references/orgchart-mermaid-template.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/references/orgchart-shapes.md",
+   "resolved_by": ".claude/skills/diagram-generation/references/orgchart-shapes.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/diagram-config.md",
+   "resolved_by": "docs/rules/domain/diagram-config.md"
+  },
+  {
+   "concept": "package.json",
+   "resolved_by": "package.json"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/diagram-generation/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/diagram-generation/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-diagram-architect",
+  "savia-command-diagram-generate",
+  "savia-skill-diagram-design"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/diagram-generation/DOMAIN.md",
+  ".claude/skills/diagram-generation/SKILL.md"
+ ],
+ "tags": [
+  "architecture",
+  "devops",
+  "diagrams",
+  "draw-io",
+  "mermaid"
+ ],
+ "version": "0.1.0"
+}

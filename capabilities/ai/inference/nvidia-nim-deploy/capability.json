@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nim-deploy",
+ "version": "1.0.0",
+ "name": "nim-deploy",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nim-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploys and verifies NVIDIA NIM LLMs with Docker, Helm (nim-llm) or the NIM Operator. Use when someone asks to deploy, render, apply, check, troubleshoot, stop or clean up a NIM image on a GPU host or Kubernetes cluster, or asks to free GPUs on such a host by stopping, killing or removing what uses them.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/nim-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nim-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nim-deploy/SKILL.md",
+  "skills/nim-deploy/references/docker.md",
+  "skills/nim-deploy/references/docs-sources.md",
+  "skills/nim-deploy/references/handoff.md",
+  "skills/nim-deploy/references/hook.md",
+  "skills/nim-deploy/references/kubernetes.md",
+  "skills/nim-deploy/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nim-deploy/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nim-deploy/SKILL.md"
+ }
+}

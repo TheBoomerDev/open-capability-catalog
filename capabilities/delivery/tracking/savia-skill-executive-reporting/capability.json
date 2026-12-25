@@ -1,0 +1,131 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/executive-reporting/DOMAIN.md",
+  "operational": ".claude/skills/executive-reporting/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Informes ejecutivos multi-proyecto para direccion. Formatos: PowerPoint y Word con formato corporativo. Datos: velocity, completion rate, riesgos, roadmap."
+  ],
+  "purpose": "Generates a multi-project executive report for management."
+ },
+ "id": "savia-skill-executive-reporting",
+ "judgment": [
+  ".claude/skills/executive-reporting/SKILL.md",
+  ".claude/skills/executive-reporting/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May use the network.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "executive-reporting",
+   "purpose": "Usar cuando se genera un informe ejecutivo multi-proyecto para dirección."
+  }
+ },
+ "name": "executive-reporting",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/executive-reporting/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/executive-reporting/references/pptx-structure.md",
+   "resolved_by": ".claude/skills/executive-reporting/references/pptx-structure.md"
+  },
+  {
+   "concept": ".claude/skills/executive-reporting/references/traffic-light-logic.md",
+   "resolved_by": ".claude/skills/executive-reporting/references/traffic-light-logic.md"
+  },
+  {
+   "concept": ".claude/skills/executive-reporting/references/visual-template.md",
+   "resolved_by": ".claude/skills/executive-reporting/references/visual-template.md"
+  },
+  {
+   "concept": ".claude/skills/sprint-management/SKILL.md",
+   "resolved_by": ".claude/skills/sprint-management/SKILL.md"
+  },
+  {
+   "concept": "scripts/report-generator.js",
+   "resolved_by": "scripts/report-generator.js"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/executive-reporting/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/executive-reporting/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-tech-writer",
+  "savia-command-report-executive",
+  "savia-skill-azure-devops-queries",
+  "savia-skill-sprint-management"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Node.js (`node`).",
+   "id": "program-node"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/executive-reporting/DOMAIN.md",
+  ".claude/skills/executive-reporting/SKILL.md"
+ ],
+ "tags": [
+  "executive",
+  "powerpoint",
+  "reporting",
+  "reports",
+  "word"
+ ],
+ "version": "0.1.0"
+}

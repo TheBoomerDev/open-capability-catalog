@@ -1,0 +1,108 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "ask-for-a-decision",
+  "version": "1.0.0",
+  "name": "Ask a person for a decision",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "approval",
+    "decision",
+    "escalation",
+    "human-in-the-loop"
+  ],
+  "related": [
+    "clarify-before-building",
+    "execution-contract",
+    "declared-attention"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/criterio.md",
+      "license": "MIT",
+      "contributes": "Plain context, options and recommendation"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/conversacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/conversacion.md",
+      "license": "MIT",
+      "contributes": "One approval per request"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/productivity/grilling/SKILL.md",
+      "license": "MIT",
+      "contributes": "Questions answered with a yes"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Pedir una decisión a una persona",
+      "purpose": "Presenta una decisión pendiente para que se pueda resolver en un minuto y con conocimiento. Úsala cuando un agente o equipo necesite aprobación, haya opciones con consecuencias o se acumulen preguntas (approval, decision request, escalation, human in the loop)."
+    }
+  },
+  "family": {
+    "purpose": "Presents a pending decision so it can be resolved in a minute and with knowledge. Use it when an agent or team needs approval, there are options with consequences or questions pile up (decision request, escalation, human in the loop).",
+    "inputs": [
+      "Pending decision and who can take it"
+    ],
+    "outputs": [
+      "Short request with context, options, recommendation and consequence of waiting"
+    ],
+    "exclusions": [
+      "Doubts you can resolve by looking",
+      "Minor decisions: decide and report it"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Hiding a known drawback"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

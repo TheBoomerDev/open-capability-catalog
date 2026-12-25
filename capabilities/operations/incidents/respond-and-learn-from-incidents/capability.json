@@ -1,0 +1,148 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "respond-and-learn-from-incidents",
+  "version": "1.0.0",
+  "name": "Respond to an incident and learn from it",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "incident",
+    "postmortem",
+    "on-call",
+    "sre",
+    "outage"
+  ],
+  "related": [
+    "debug-root-cause",
+    "recover-service",
+    "instrument-and-operate",
+    "incidents-postmortem-analyst",
+    "itil-problem",
+    "savia-command-incident-postmortem",
+    "learn-from-work"
+  ],
+  "improves": [
+    "thiagofgf-postmortem",
+    "testland-post-mortem-author",
+    "sre-incident-management",
+    "sre-learning-from-incidents"
+  ],
+  "sources": [
+    {
+      "name": "mawero83/google-sre-skills",
+      "url": "https://github.com/mawero83/google-sre-skills/blob/9a45c247912f12110976e3250b6906267800d8b4/.cursor/skills/incident-management/SKILL.md",
+      "commit": "9a45c247912f12110976e3250b6906267800d8b4",
+      "path": ".cursor/skills/incident-management/SKILL.md",
+      "license": "MIT",
+      "contributes": "Command, communication and operations roles, and blameless postmortem"
+    },
+    {
+      "name": "thiagofgf/postmortem-skill",
+      "url": "https://github.com/thiagofgf/postmortem-skill/blob/69d7fc69cc0c3958139e14d15c0d82fa4f430f14/.agents/skills/postmortem/SKILL.md",
+      "commit": "69d7fc69cc0c3958139e14d15c0d82fa4f430f14",
+      "path": ".agents/skills/postmortem/SKILL.md",
+      "license": "MIT",
+      "contributes": "When to write one, evidence and separating records"
+    },
+    {
+      "name": "anmolg1997/prepostmortem-skills",
+      "url": "https://github.com/anmolg1997/prepostmortem-skills/blob/1d729f64a887f3a5271d24079a2464f32c695e40/postmortem-analyst/SKILL.md",
+      "commit": "1d729f64a887f3a5271d24079a2464f32c695e40",
+      "path": "postmortem-analyst/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Library of real postmortems for precedents"
+    },
+    {
+      "name": "anmolg1997/prepostmortem-skills",
+      "url": "https://github.com/anmolg1997/prepostmortem-skills/blob/1d729f64a887f3a5271d24079a2464f32c695e40/ai-incident-analyst/SKILL.md",
+      "commit": "1d729f64a887f3a5271d24079a2464f32c695e40",
+      "path": "ai-incident-analyst/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Known failures of AI systems and agents"
+    },
+    {
+      "name": "bouob/sysadmin-skills",
+      "url": "https://github.com/bouob/sysadmin-skills/blob/7993010feb2d56747b9f65b34934026ce6f34d79/skills/problem/SKILL.md",
+      "commit": "7993010feb2d56747b9f65b34934026ce6f34d79",
+      "path": "skills/problem/SKILL.md",
+      "license": "MIT",
+      "contributes": "Incident, problem, change and communication as separate records"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Prevention measured by recurrence"
+    },
+    {
+      "name": "petrkindlmann/qa-skills",
+      "url": "https://github.com/petrkindlmann/qa-skills/blob/8dc687df5fe2507a76600999e46a823b2198fcc7/skills/quality-postmortem/SKILL.md",
+      "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+      "path": "skills/quality-postmortem/SKILL.md",
+      "license": "MIT",
+      "contributes": "Escaped defects and their patterns"
+    }
+  ],
+  "family": {
+    "purpose": "Guides an incident from the first alert to the postmortem and its follow-up: severity, roles, mitigation, communication, timeline, causes and actions that get done. Use it when production is down or degraded, for on-call, incident management, status notices or writing a postmortem (incident response, SRE, outage, root cause analysis, blameless).",
+    "inputs": [
+      "Symptoms, affected users and since when",
+      "Access to telemetry, recent changes and responsible people"
+    ],
+    "outputs": [
+      "Service restored, record of the incident and postmortem with owned actions"
+    ],
+    "exclusions": [
+      "A bug that affects nobody now: use debug-root-cause",
+      "An attack or data leak: also open the security and legal channel",
+      "Setting up alerts: use instrument-and-operate"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Mitigations may change production."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Mitigation is irreversible or loses data and whoever is responsible has not authorised it"
+    ],
+    "prohibitions": [
+      "Deleting evidence",
+      "Naming a guilty person",
+      "Sending a public notice without approval"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

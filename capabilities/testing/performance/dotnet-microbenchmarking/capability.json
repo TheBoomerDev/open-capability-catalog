@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-microbenchmarking",
+ "version": "1.0.0",
+ "name": "microbenchmarking",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md"
+ },
+ "family": {
+  "purpose": "Activate this skill when BenchmarkDotNet (BDN) is involved in the task — creating, running, configuring, or reviewing BDN benchmarks. Also activate when microbenchmarking .NET code would be useful and BenchmarkDotNet is the likely tool. Consider activating when answering a .NET performance question requires measurement and BenchmarkDotNet may be needed. Covers microbenchmark design, BDN configuration and project setup, how to run BDN microbenchmarks efficiently and effectively, and using BDN for side-by-side performance comparisons. Do NOT use for profiling/tracing .NET code (dotnet-trace, PerfView), production telemetry, or load/stress testing (Crank, k6).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for profiling/tracing .NET code (dotnet-trace, PerfView), production telemetry, or load/stress testing (Crank, k6)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md",
+  "plugins/dotnet-diag/skills/microbenchmarking/references/bdn-internals-and-tuning.md",
+  "plugins/dotnet-diag/skills/microbenchmarking/references/comparison-strategies.md",
+  "plugins/dotnet-diag/skills/microbenchmarking/references/diagnosers-and-exporters.md",
+  "plugins/dotnet-diag/skills/microbenchmarking/references/project-setup-and-running.md",
+  "plugins/dotnet-diag/skills/microbenchmarking/references/writing-benchmarks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-diag/skills/microbenchmarking/SKILL.md"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/adversarial-security/DOMAIN.md",
+  "operational": ".claude/skills/adversarial-security/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Pipeline Red Team + Blue Team + Auditor independiente. Scoring CVSS, mapeo STRIDE, gap analysis. Output: informe con score 0-100 y recomendaciones."
+  ],
+  "purpose": "Audits a project's security with a red team and blue team pipeline."
+ },
+ "id": "savia-skill-adversarial-security",
+ "judgment": [
+  ".claude/skills/adversarial-security/SKILL.md",
+  ".claude/skills/adversarial-security/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send traffic to target systems; requires authorisation from their owner.",
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "adversarial-security",
+   "purpose": "Usar cuando se necesita auditar la seguridad de un proyecto con pipeline Red Team / Blue Team."
+  }
+ },
+ "name": "adversarial-security",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/adversarial-security/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/adversarial-security/references/ia-agentes-mcp.md",
+   "resolved_by": ".claude/skills/adversarial-security/references/ia-agentes-mcp.md"
+  },
+  {
+   "concept": "scripts/savia-double-optin-check.sh",
+   "resolved_by": "scripts/savia-double-optin-check.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/adversarial-security/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/adversarial-security/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-security-attacker"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "npm (`npm`).",
+   "id": "program-npm"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "program-dotnet"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/adversarial-security/DOMAIN.md",
+  ".claude/skills/adversarial-security/SKILL.md"
+ ],
+ "tags": [
+  "adversarial",
+  "blue-team",
+  "governance",
+  "red-team",
+  "security"
+ ],
+ "version": "0.1.0"
+}

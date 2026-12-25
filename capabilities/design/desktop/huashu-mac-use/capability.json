@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "alchaincyf",
+ "id": "huashu-mac-use",
+ "version": "1.0.0",
+ "name": "huashu-mac-use",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/alchaincyf/huashu-mac-use",
+  "commit": "c9fa84c46bb3f6f0f748e0ad33ee3f968f212677",
+  "path": "SKILL.md"
+ },
+ "family": {
+  "purpose": "操控没有API的macOS原生app并留可复现取证：同桌面控件交agent-desktop无头操作，跨桌面走CDP与后台窗口截图，在场闸防抢焦点；探测app能否自动化、产品实测与多模型跑批。浏览器走huashu-chrome。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drives the person's real desktop. Ask permission before sending, buying, deleting or opening data unrelated to the task."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

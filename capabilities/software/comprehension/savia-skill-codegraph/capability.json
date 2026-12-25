@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/codegraph/DOMAIN.md",
+  "operational": ".claude/skills/codegraph/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "CodeGraph (colbymchenry/codegraph) indexa código en SQLite con tree-sitter y lo expone vía MCP stdio. Sustituye grep ad-hoc de .acm/ast-comprehension por queries semánticas. 35% menos coste y 70% menos tool calls (bench upstream). Opt-in por proyecto: requiere `codegraph init -i` y MCP habilitado en opencode.json. NO se carga al arranque (Rule #19)."
+  ],
+  "purpose": "Persistent syntax-tree index to navigate callers and callees in the code."
+ },
+ "id": "savia-skill-codegraph",
+ "judgment": [
+  ".claude/skills/codegraph/SKILL.md",
+  ".claude/skills/codegraph/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "codegraph",
+   "purpose": "Usar cuando se necesita indexación AST persistente para navegación de callers/callees en el código."
+  }
+ },
+ "name": "codegraph",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/codegraph/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/codegraph-confidentiality.md",
+   "resolved_by": "docs/rules/domain/codegraph-confidentiality.md"
+  },
+  {
+   "concept": "opencode.json",
+   "resolved_by": "opencode.json"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/codegraph/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/codegraph/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-agent-code-map",
+  "savia-skill-ast-comprehension",
+  "savia-skill-codebase-map",
+  "savia-skill-human-code-map"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "npm (`npm`).",
+   "id": "program-npm"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/codegraph/DOMAIN.md",
+  ".claude/skills/codegraph/SKILL.md"
+ ],
+ "tags": [
+  "acm-engine",
+  "ast",
+  "callers",
+  "impact",
+  "indexing",
+  "mcp",
+  "quality",
+  "tree-sitter"
+ ],
+ "version": "0.1.0"
+}

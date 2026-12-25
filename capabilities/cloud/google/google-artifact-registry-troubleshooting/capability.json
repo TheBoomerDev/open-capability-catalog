@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-artifact-registry-troubleshooting",
+ "version": "1.0.0",
+ "name": "artifact-registry-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/artifact-registry-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses push, pull, authentication, permission, remote/virtual repository, and cleanup policy failures on Google Cloud Artifact Registry. Use when Docker or package manager calls (`docker`, `helm`, `pip`, `npm`, `mvn`, `apt`, `yum`) return 401, 403 (`Unauthenticated request` or `Permission denied`), 404 (`MANIFEST_UNKNOWN`), 429, 502, or 504; when GKE (`ImagePullBackOff`), Cloud Run, Cloud Build, or Compute Engine fails to pull or push artifacts; when remote or virtual repositories fail upstream auth, VPC Service Controls, or priority routing; when cleanup policies fail to delete, keep unexpected versions, or produce no dry-run audit logs; or when validating a cleanup policy JSON file. Don't use for Artifact Analysis vulnerability scanning or SBOMs, Cloud Build build-step or trigger failures (or trigger setup via `cloud-build-basics`), GKE pod runtime crashes (`gke-workload-troubleshooting`), or CI/CD pipeline design (`google-cicd-pipeline-design`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for Artifact Analysis vulnerability scanning or SBOMs, Cloud Build build-step or trigger failures (or trigger setup via `cloud-build-basics`), GKE pod runtime crashes (`gke-workload-troubleshooting`), or CI/CD pipeline design (`google-cicd-pipeline-design`)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/artifact-registry-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/artifact-registry-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/artifact-registry-troubleshooting/SKILL.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/attribution.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/auth-iam-and-integrations.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/cleanup-policies.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/docker-and-package-formats.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/limits-and-escalation.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/remote-and-virtual-repos.md",
+  "skills/cloud/artifact-registry-troubleshooting/references/triage-and-logs.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/artifact-registry-troubleshooting/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/artifact-registry-troubleshooting/SKILL.md"
+ }
+}

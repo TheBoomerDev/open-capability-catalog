@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "grafana",
+ "id": "grafana-opentelemetry",
+ "version": "1.0.0",
+ "name": "opentelemetry",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/grafana/skills",
+  "commit": "dabe5c7b560e7db1067efd0e9a62be3204cd18e8",
+  "path": "skills/grafana-core/opentelemetry/SKILL.md"
+ },
+ "family": {
+  "purpose": "Instrument any app with OpenTelemetry and ship metrics / logs / traces to Grafana Cloud or self-hosted Mimir / Loki / Tempo / Pyroscope. Covers SDK auto-instrumentation for Go, Java (Grafana JVM agent), Python (`opentelemetry-instrument`), Node.js, .NET (`Grafana.OpenTelemetry`), Beyla eBPF for zero-code; Grafana Cloud OTLP gateway + Basic-auth (instanceID + API key, base64); env-var config (`OTEL_EXPORTER_OTLP_*`, `OTEL_RESOURCE_ATTRIBUTES`); Alloy / OTel-Collector pipelines; Kubernetes Operator inject-annotations; and head + tail sampling. Use when instrumenting a service, pointing OTLP at Grafana Cloud, switching from Jaeger / Datadog / New Relic, choosing head- vs tail-sampling, or debugging \"spans aren't showing in Explore\" — even when the user says \"auto-instrument my Java app\", \"send traces to Grafana\", \"what env vars do I set\", \"OTLP endpoint\", or \"Operator inject\" without naming OpenTelemetry.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/grafana-core/opentelemetry/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grafana-core/opentelemetry/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grafana-core/opentelemetry/SKILL.md",
+  "skills/grafana-core/opentelemetry/references/collector-config.md",
+  "skills/grafana-core/opentelemetry/references/instrumentation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grafana-core/opentelemetry/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grafana-core/opentelemetry/SKILL.md"
+ }
+}

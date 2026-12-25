@@ -1,0 +1,36 @@
+# Capability Catalog
+
+A catalogue of Capabilities (portable skills with their limits and evidence) and the client that serves them to any harness.
+
+## Use it
+
+Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task>"`, then `load --brief <id>`; if search misses, `map`.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `capabilities/<domain>/<subdomain>/<id>/` | One Capability per folder |
+| `map/taxonomy.json` | Domains, subdomains and the rules that place each identifier |
+| `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
+| `sources/selection.json` | External repositories, commit and chosen skills |
+| `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
+| `shared/savia/` | Verbatim copy of Savia. Partly in Spanish |
+| `index.json`, `CATALOG.md`, `catalog/`, other `map/*.scm` | Generated: `python tools/catalog.py index` |
+
+## Rules
+
+- Write in English. Search also works in Spanish through `locales` and `map/routes.scm`.
+- Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.
+- Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
+- The client uses only the standard library and must run on Python 3.9.
+- Adding a source to `sources/approved.json` goes through a pull request that a person merges.
+- Nothing private: no secrets, personal data, or names of private repositories.
+
+## Before finishing
+
+```bash
+pip install -r requirements.txt
+python tools/catalog.py index
+python -m unittest discover -s tests
+```

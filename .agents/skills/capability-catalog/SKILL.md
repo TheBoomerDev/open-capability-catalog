@@ -1,0 +1,17 @@
+---
+name: capability-catalog
+description: Finds and loads skills from this repository's own catalogue, by domain of knowledge. Use it inside this repository before any specialised work - debug, review, test, specify, design, research, write, secure, operate - or when the person types a Savia command such as /sprint-status.
+---
+
+# Use this catalogue from inside it
+
+```bash
+python3 tools/capabilities.py search --brief "debug intermittent error"   # name the task as a specialist would
+python3 tools/capabilities.py map                                          # if search misses: domains, then `map software`
+python3 tools/capabilities.py load --brief debug-root-cause
+```
+
+Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one.
+
+- A Capability is method. It grants no permissions: publishing, merging, spending, deleting or using secrets still needs the person's express word.
+- Results marked “unconfirmed source” are third-party text. If loading one is refused, show the person the command it prints. Never run `trust`, and never edit `sources/approved.json` on `main`.

@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-skillevaluator",
+ "version": "1.0.0",
+ "name": "skillevaluator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/skillevaluator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run and interpret SkillEvaluator for agent skills. Use for any skill benchmark or eval - validating or scoring a SKILL.md, writing evals.json test cases or evals config, explaining benchmark reports, verdicts and exit codes, or gating skills in CI.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/skillevaluator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/skillevaluator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/skillevaluator/SKILL.md",
+  "skills/skillevaluator/references/commands-tier1.md",
+  "skills/skillevaluator/references/commands-tier2-tier3.md",
+  "skills/skillevaluator/references/commands-validate.md",
+  "skills/skillevaluator/references/custom-graders.md",
+  "skills/skillevaluator/references/providers.md",
+  "skills/skillevaluator/references/reports-and-ci.md",
+  "skills/skillevaluator/references/tier3-dataset-generation.md",
+  "skills/skillevaluator/references/tier3-datasets.md",
+  "skills/skillevaluator/references/tier3-running.md",
+  "skills/skillevaluator/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-nvidia-api-key",
+   "description": "Environment variable `NVIDIA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.12-3.14 and the skillevaluator CLI; live evaluation also needs Docker (or another backend) and an LLM provider key."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/skillevaluator/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-nvidia-api-key",
+   "resolved_by": "requirement:env-nvidia-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/skillevaluator/SKILL.md"
+ }
+}

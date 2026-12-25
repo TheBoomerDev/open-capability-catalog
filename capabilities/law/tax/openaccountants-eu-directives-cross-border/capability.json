@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-eu-directives-cross-border",
+ "version": "1.0.0",
+ "name": "eu-directives-cross-border",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/eu-directives-cross-border/SKILL.md"
+ },
+ "family": {
+  "purpose": "Key EU directives governing cross-border corporate taxation within the EU. Covers the Parent-Subsidiary Directive (2011/96/EU), Interest & Royalties Directive (2003/49/EC), Anti-Tax Avoidance Directives (ATAD I & II), DAC6/DAC7/DAC8 mandatory disclosure rules, and the EU Merger Directive. Use when advising on cross-border dividend flows, intercompany interest/royalty payments, CFC rules, hybrid mismatches, exit taxation, mandatory reporting of cross-border arrangements, or tax-neutral reorganizations within the EU. Trigger on: \"Parent-Subsidiary Directive\", \"Interest and Royalties Directive\", \"ATAD\", \"CFC rules\", \"DAC6\", \"DAC7\", \"DAC8\", \"exit tax EU\", \"hybrid mismatch\", \"cross-border merger\", \"EU WHT exemption\", \"participation exemption\", or any question about EU-wide corporate tax harmonization measures.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/eu-directives-cross-border/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/eu-directives-cross-border/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/eu-directives-cross-border/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/eu-directives-cross-border/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/eu-directives-cross-border/SKILL.md"
+ }
+}

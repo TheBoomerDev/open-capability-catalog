@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-iap-agent-platform-troubleshooting",
+ "version": "1.0.0",
+ "name": "iap-agent-platform-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses Identity-Aware Proxy (IAP) denials of outbound requests from Gemini Enterprise Agent Platform agents that run on Agent Runtime and send traffic through Agent Gateway. Use when an agent request fails with \"Egress request is not authorized\", when Cloud Audit Logs show an IAP egressViaIAP decision with granted false, when IAP audit entries are missing while debugging agent egress, or when Access policies, IAP allow policies, policy bindings, or Agent Registry entries might block agent egress. Don't use for Gemini model IAM permission errors (such as aiplatform.endpoints.predict), Agent Platform API errors, or Agent Runtime deployment or 500 errors (use agent-platform-troubleshooting instead). Don't use for setting up, creating, or connecting an Agent Gateway, or for IAP web apps, IAP TCP forwarding, or SSH.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for Gemini model IAM permission errors (such as aiplatform.endpoints.predict), Agent Platform API errors, or Agent Runtime deployment or 500 errors (use agent-platform-troubleshooting instead).",
+   "Don't use for setting up, creating, or connecting an Agent Gateway, or for IAP web apps, IAP TCP forwarding, or SSH."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/agent-registry.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/attribution.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/audit-logs.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/cel-attributes.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/gateway-setup.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/policy-model.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/prerequisites.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/remediation-access-policies.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/remediation-gateway.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/remediation-registry.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/remediation-setup.md",
+  "skills/cloud/iap-agent-platform-troubleshooting/references/topology-agent-gateway.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/mcp-effect-guard.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: PreToolUse (mcp__.*|WebFetch|WebSearch)"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “mcp-effect-guard”: reviews effects of MCP and web tools before they run."
+ },
+ "id": "savia-guard-mcp-effect-guard",
+ "judgment": [
+  ".claude/hooks/mcp-effect-guard.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "mcp-effect-guard",
+   "purpose": "Guardrail “mcp-effect-guard”: Guard previo de efectos para tools MCP, WebFetch y WebSearch (SE-508 S1). PreToolUse."
+  }
+ },
+ "name": "mcp-effect-guard",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/mcp-effect-guard.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/mcp_effect_guard.py",
+   "resolved_by": ".claude/hooks/lib/mcp_effect_guard.py"
+  },
+  {
+   "concept": "config/mcp-effect-catalog.yaml",
+   "resolved_by": "config/mcp-effect-catalog.yaml"
+  },
+  {
+   "concept": "scripts/opencode-plugin/savia-gates/lib/mcp-effect-guard.ts",
+   "resolved_by": "scripts/opencode-plugin/savia-gates/lib/mcp-effect-guard.ts"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/mcp-effect-guard.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/mcp-effect-guard.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/mcp-effect-guard.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

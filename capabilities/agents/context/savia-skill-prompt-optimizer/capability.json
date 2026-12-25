@@ -1,0 +1,95 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/prompt-optimizer/DOMAIN.md",
+  "operational": ".claude/skills/prompt-optimizer/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Bucle auto-optimizador de prompts para skills y agentes. Ejecuta con test fixture, puntua contra checklist, modifica, re-ejecuta. Para cuando score >= 8/10 en 3 iteraciones. Bucle auto-optimizador de prompts para skills y agentes — patron AutoResearch. Ejecuta skill con test fixture, puntua output contra checklist, modifica prompt, re-ejecuta y compara scores. Guarda cambio si mejora, revierte si empeora. Criterio de parada: score >= 8/10 en 3 iteraciones consecutivas."
+  ],
+  "purpose": "Optimises the prompt of a skill or agent to make it more effective."
+ },
+ "id": "savia-skill-prompt-optimizer",
+ "judgment": [
+  ".claude/skills/prompt-optimizer/SKILL.md",
+  ".claude/skills/prompt-optimizer/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "prompt-optimizer",
+   "purpose": "Usar cuando se optimiza el prompt de un skill o agente para mejorar su efectividad."
+  }
+ },
+ "name": "prompt-optimizer",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/prompt-optimizer/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/prompt-optimizer/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/prompt-optimizer/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/prompt-optimizer/DOMAIN.md",
+  ".claude/skills/prompt-optimizer/SKILL.md"
+ ],
+ "tags": [
+  "autoresearch",
+  "optimization",
+  "prompt-engineering",
+  "quality",
+  "self-improvement"
+ ],
+ "version": "0.1.0"
+}

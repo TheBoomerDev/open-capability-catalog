@@ -1,0 +1,101 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/pr-agent-judge.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "External 5th judge of the Code Review Court — wraps qodo-ai/pr-agent OSS (SPEC-124). Opt-in via COURT_INCLUDE_PR_AGENT=true. Use when the Code Review Court is in session with COURT_INCLUDE_PR_AGENT=true."
+ },
+ "id": "savia-agent-pr-agent-judge",
+ "judgment": [
+  ".opencode/agents/pr-agent-judge.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "pr-agent-judge",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/pr-agent-judge.md"
+  },
+  {
+   "concept": ".claude/skills/pr-agent-judge/SKILL.md",
+   "resolved_by": ".claude/skills/pr-agent-judge/SKILL.md"
+  },
+  {
+   "concept": "docs/propuestas/SPEC-124-pr-agent-wrapper.md",
+   "resolved_by": "docs/propuestas/SPEC-124-pr-agent-wrapper.md"
+  },
+  {
+   "concept": "docs/rules/domain/review-agents-reporting-policy.md",
+   "resolved_by": "docs/rules/domain/review-agents-reporting-policy.md"
+  },
+  {
+   "concept": "scripts/pr-agent-run.sh",
+   "resolved_by": "scripts/pr-agent-run.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/pr-agent-judge.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/pr-agent-judge.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-court-orchestrator",
+  "savia-skill-pr-agent-judge"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/pr-agent-judge.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

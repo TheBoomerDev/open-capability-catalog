@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "getsentry",
+ "id": "sentry-secret-serialization",
+ "version": "1.0.0",
+ "name": "secret-serialization",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/getsentry/skills",
+  "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+  "path": "skills/secret-serialization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Finds secrets, tokens, passwords, and API keys that can leak through generated serialization: Python dataclass repr and asdict, attrs, pydantic model_dump, NamedTuple, JavaScript JSON.stringify and util.inspect, structured logs, tracing spans, and error reports. Use when asked to \"check for secret serialization\", \"credential in repr\", \"repr=False audit\", \"secret in spans\", \"token in logs\", or when a change adds a credential field to a dataclass, model, or config object, or adds code that stringifies whole objects or every kwarg into telemetry.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/secret-serialization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/secret-serialization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/secret-serialization/SKILL.md",
+  "skills/secret-serialization/references/javascript-typescript.md",
+  "skills/secret-serialization/references/python.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/secret-serialization/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/secret-serialization/SKILL.md"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-convert-to-cpm",
+ "version": "1.0.0",
+ "name": "convert-to-cpm",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert .NET projects and solutions (.sln, .slnx) to NuGet Central Package Management (CPM) using Directory.Packages.props. USE FOR: converting to CPM, centralizing or aligning NuGet package versions across multiple projects, inlining MSBuild version properties from Directory.Build.props into Directory.Packages.props, resolving version conflicts or mismatches across a solution or repository, updating or bumping or syncing package versions across projects. Also activate when packages are out of sync, drifting, or inconsistent -- even without the user mentioning CPM. Provides baseline build capture, version conflict resolution, build validation with binlog comparison, and a structured post-conversion report. DO NOT USE FOR: packages.config projects (must migrate to PackageReference first) or repositories that already have CPM fully enabled.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: packages.config projects (must migrate to PackageReference first) or repositories that already have CPM fully enabled."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/audit-complexities.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/baseline-comparison.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/directory-packages-props.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/msbuild-property-handling.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/report-template.md",
+  "plugins/dotnet-nuget/skills/convert-to-cpm/references/validation-and-errors.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md"
+ }
+}

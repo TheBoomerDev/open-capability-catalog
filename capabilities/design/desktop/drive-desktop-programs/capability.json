@@ -1,0 +1,142 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "drive-desktop-programs",
+  "version": "1.0.0",
+  "name": "Drive desktop programs precisely",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "blender",
+    "audacity",
+    "obs",
+    "automation",
+    "headless"
+  ],
+  "related": [
+    "cli-anything-audacity",
+    "cli-anything-obs-studio",
+    "blender-core",
+    "cli-anything-gimp",
+    "cli-anything-inkscape",
+    "cli-anything-libreoffice",
+    "kajisho5-ffmpeg-skill",
+    "cli-anything-freecad",
+    "cli-anything-qgis",
+    "vercel-agent-desktop",
+    "huashu-mac-use"
+  ],
+  "sources": [
+    {
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/HARNESS.md",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "path": "cli-anything-plugin/HARNESS.md",
+      "license": "Apache-2.0",
+      "contributes": "Use the real program, ways to control it and output checks"
+    },
+    {
+      "name": "EL4CTEO/blender-skills",
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/04fbfe6f4e93a9c9df623144e4ba64e43645a58b/skills/blender-core/SKILL.md",
+      "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+      "path": "skills/blender-core/SKILL.md",
+      "license": "MIT",
+      "contributes": "Open session versus separate process"
+    },
+    {
+      "name": "ironystock/agentic-obs",
+      "url": "https://github.com/ironystock/agentic-obs",
+      "commit": "81e61bee6bc1220815a49ecb68e4461954dda833",
+      "license": "MIT",
+      "contributes": "Scenes and broadcasting in OBS"
+    },
+    {
+      "name": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "commit": "c58c2ef535ec674cca61d876171cff5d0ded2851",
+      "license": "MIT",
+      "contributes": "Video editing with FFmpeg"
+    },
+    {
+      "name": "xDarkzx/Audacity-MCP",
+      "url": "https://github.com/xDarkzx/Audacity-MCP/blob/2835f96c18934fe93b0b0673ba18fc88d884a12b/README.md",
+      "commit": "2835f96c18934fe93b0b0673ba18fc88d884a12b",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Controlling Audacity through its script channel"
+    },
+    {
+      "name": "vercel-labs/agent-desktop",
+      "url": "https://github.com/vercel-labs/agent-desktop/blob/433a9ca3624e44ebdd56827e9b5017fb19803a32/skills/agent-desktop/SKILL.md",
+      "commit": "433a9ca3624e44ebdd56827e9b5017fb19803a32",
+      "path": "skills/agent-desktop/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Driving windows through the accessibility tree"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Controlar programas de escritorio con precisión",
+      "purpose": "Maneja Blender, Audacity, OBS, GIMP, Inkscape, LibreOffice, FreeCAD, QGIS, KiCad, FFmpeg y similares por su API, terminal o formato de archivo, con resultados repetibles y verificados. Úsala cuando un programa existente haga mejor el trabajo que generar el resultado con IA (automation, headless, CLI, blender, audacity, obs studio, deterministic)."
+    }
+  },
+  "family": {
+    "purpose": "Operates Blender, Audacity, OBS, GIMP, Inkscape, LibreOffice, FreeCAD, QGIS, KiCad, FFmpeg and similar through their API, terminal or file format, with repeatable, verified results. Use it when an existing program does the job better than generating the result with AI (desktop automation, headless, CLI, deterministic).",
+    "inputs": [
+      "Desired result and source files",
+      "Program and version installed"
+    ],
+    "outputs": [
+      "Final file, editable project and the command that reproduces it"
+    ],
+    "exclusions": [
+      "Building a new interface for another program: use design-agent-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Runs local programs and creates or changes files."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The program has unsaved changes made by the person"
+    ],
+    "prohibitions": [
+      "Broadcasting, recording or publishing without express permission"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

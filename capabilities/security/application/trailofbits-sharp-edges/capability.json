@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-sharp-edges",
+ "version": "1.0.0",
+ "name": "sharp-edges",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/sharp-edges/skills/sharp-edges/SKILL.md"
+ },
+ "family": {
+  "purpose": "Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or evaluating whether code follows 'secure by default' and 'pit of success' principles. Triggers: footgun, misuse-resistant, secure defaults, API usability, dangerous configuration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/sharp-edges/skills/sharp-edges/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/sharp-edges/skills/sharp-edges/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/auth-patterns.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/case-studies.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/config-patterns.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/crypto-apis.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-c.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-csharp.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-go.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-java.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-javascript.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-kotlin.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-php.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-python.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-ruby.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-rust.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/lang-swift.md",
+  "plugins/sharp-edges/skills/sharp-edges/references/language-specific.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/sharp-edges/skills/sharp-edges/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/sharp-edges/skills/sharp-edges/SKILL.md"
+ }
+}

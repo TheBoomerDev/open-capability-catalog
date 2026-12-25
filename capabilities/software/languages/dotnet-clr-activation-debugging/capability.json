@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-clr-activation-debugging",
+ "version": "1.0.0",
+ "name": "clr-activation-debugging",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses .NET Framework CLR activation issues using CLR activation logs (CLRLoad logs) produced by mscoree.dll. Use when: the shim picks the wrong runtime, fails to load any runtime, shows unexpected .NET 3.5 Feature-on-Demand (FOD) dialogs, unexpectedly does NOT show FOD dialogs, loads both v2 and v4 into the same process causing failures, or any time someone is wondering \"what is happening with .NET Framework activation?\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md",
+  "plugins/dotnet-diag/skills/clr-activation-debugging/references/activation-flow.md",
+  "plugins/dotnet-diag/skills/clr-activation-debugging/references/com-activation.md",
+  "plugins/dotnet-diag/skills/clr-activation-debugging/references/log-format.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-diag/skills/clr-activation-debugging/SKILL.md"
+ }
+}

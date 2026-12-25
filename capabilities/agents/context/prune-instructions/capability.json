@@ -1,0 +1,109 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "prune-instructions",
+  "version": "1.0.0",
+  "name": "Prune agent instructions",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "prompt",
+    "context",
+    "agents-md",
+    "ablation"
+  ],
+  "related": [
+    "learn-from-work",
+    "evaluate-agents",
+    "savia-skill-model-upgrade-audit"
+  ],
+  "improves": [
+    "savia-command-model-upgrade-audit"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/poda.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/poda.md",
+      "license": "MIT",
+      "contributes": "Four classes, ablation and ladder of remedies"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "The token cost of more structured instructions"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-subtract-before-you-add/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-subtract-before-you-add/SKILL.md",
+      "license": "MIT",
+      "contributes": "Subtract by default"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Podar instrucciones de agentes",
+      "purpose": "Reduce prompts, reglas, skills y controles acumulados quedándose solo con lo que evita un fallo observable. Úsala cuando el contexto fijo crece, el agente ignora reglas o cambia de modelo (prompt pruning, AGENTS.md, CLAUDE.md, context budget, ablation)."
+    }
+  },
+  "family": {
+    "purpose": "Reduces accumulated prompts, rules, skills and controls, keeping only what prevents an observable failure. Use it when the fixed context grows, the agent ignores rules or you change model (prompt pruning, AGENTS.md, CLAUDE.md, context budget, ablation).",
+    "inputs": [
+      "Current instructions, skills or controls",
+      "Tasks to measure with"
+    ],
+    "outputs": [
+      "List of what stays, moves or is retired, with evidence"
+    ],
+    "exclusions": [
+      "Shortening a text for people: use write-with-voice"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Changes agents' instructions."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Removing an authority limit to save context"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,81 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/correctness-judge.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Code Review Court judge — logic, tests, edge cases, error paths. Use when the Code Review Court (court-orchestrator) is in session."
+ },
+ "id": "savia-agent-correctness-judge",
+ "judgment": [
+  ".opencode/agents/correctness-judge.md"
+ ],
+ "kind": "agent",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "correctness-judge",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/correctness-judge.md"
+  },
+  {
+   "concept": "docs/rules/domain/review-agents-reporting-policy.md",
+   "resolved_by": "docs/rules/domain/review-agents-reporting-policy.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/correctness-judge.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/correctness-judge.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/correctness-judge.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

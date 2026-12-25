@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-copilot-sdk",
+ "version": "1.0.0",
+ "name": "copilot-sdk",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/skills/copilot-sdk/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build applications powered by GitHub Copilot using the Copilot SDK. Use when creating programmatic integrations with Copilot across Node.js/TypeScript, Python, Go, or .NET. Covers session management, custom tools, streaming, hooks, MCP servers, BYOK providers, session persistence, custom agents, skills, and deployment patterns. Requires GitHub Copilot CLI installed and a GitHub Copilot subscription (unless using BYOK).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/skills/copilot-sdk/SKILL.md"
+ ],
+ "procedure": [
+  ".github/skills/copilot-sdk/SKILL.md"
+ ],
+ "judgment": [
+  ".github/skills/copilot-sdk/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-foundry-api-key",
+   "description": "Environment variable `FOUNDRY_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-gh-token",
+   "description": "Environment variable `GH_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/skills/copilot-sdk/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-foundry-api-key",
+   "resolved_by": "requirement:env-foundry-api-key"
+  },
+  {
+   "concept": "env-gh-token",
+   "resolved_by": "requirement:env-gh-token"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/skills/copilot-sdk/SKILL.md"
+ }
+}

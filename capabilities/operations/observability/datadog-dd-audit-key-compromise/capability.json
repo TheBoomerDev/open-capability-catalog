@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-dd-audit-key-compromise",
+ "version": "1.0.0",
+ "name": "dd-audit-key-compromise",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "dd-audit/key-compromise/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigate a potentially compromised Datadog API key — timeline of actions, geo/IP breakdown, endpoints called, anomaly flags, and remediation steps.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "dd-audit/key-compromise/SKILL.md"
+ ],
+ "procedure": [
+  "dd-audit/key-compromise/SKILL.md"
+ ],
+ "judgment": [
+  "dd-audit/key-compromise/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-dd-api-key",
+   "description": "Environment variable `DD_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "dd-audit/key-compromise/SKILL.md"
+  },
+  {
+   "concept": "env-dd-api-key",
+   "resolved_by": "requirement:env-dd-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "dd-audit/key-compromise/SKILL.md"
+ }
+}

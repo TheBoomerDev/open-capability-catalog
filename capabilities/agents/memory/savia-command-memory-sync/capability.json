@@ -1,0 +1,94 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/memory-sync.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Synchronises sprint insights into the auto-memory topic files."
+ },
+ "id": "savia-command-memory-sync",
+ "judgment": [
+  ".claude/commands/memory-sync.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "memory-sync",
+   "purpose": "Sincroniza insights del sprint en los topic files de auto memory"
+  }
+ },
+ "name": "memory-sync",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/memory-sync.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/memory-sync.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/memory-sync.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/memory-sync.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-ads-api-account-diagnostics",
+ "version": "1.0.0",
+ "name": "google-ads-api-account-diagnostics",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses Google Ads account performance issues via the public Google Ads API (GAQL) and the Google Ads MCP Server, including conversion loss (value or volume), low lead flow/volume, and lost impression share (opportunities) due to ad rank, bids, or budgets. Use when troubleshooting sudden performance drops, analyzing campaign impression share metrics, investigating low lead flow, or searching for bidding and budget constraints through the Google Ads MCP Server. Don't use for setting up new campaigns, uploading conversion events directly, general Google Mobile Ads SDK integration issues (use google-mobile-ads-get-started instead), or workflows that do not target the public Google Ads API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for setting up new campaigns, uploading conversion events directly, general Google Mobile Ads SDK integration issues (use google-mobile-ads-get-started instead), or workflows that do not target the public Google Ads API."
+  ]
+ },
+ "semantics": [
+  "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Google Ads MCP Server (tools: search, list_accessible_customers, get_resource_metadata); see the google-ads-api-mcp-setup skill."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ads/google-ads-api-account-diagnostics/SKILL.md"
+ }
+}

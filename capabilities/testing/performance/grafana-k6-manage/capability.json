@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "grafana",
+ "id": "grafana-k6-manage",
+ "version": "1.0.0",
+ "name": "k6-manage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/grafana/skills",
+  "commit": "dabe5c7b560e7db1067efd0e9a62be3204cd18e8",
+  "path": "skills/grafana-k6/k6-manage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Interact with Grafana Cloud k6 (GCk6) — manage load tests, test runs, scripts, projects, schedules, env vars, fetch metrics or logs, and run scripts locally — using the `gcx` CLI (or direct curl when gcx is unavailable). Use this skill whenever the user mentions a k6 cloud test or run, asks to list/edit/create/start/abort k6 load tests, wants to fetch logs or metrics for a test run, manage k6 project limits or schedules, run a k6 script locally or via `k6 cloud run`, or needs to call any `/cloud/v6/`, `/cloud/v5/`, or k6-app Loki endpoint against a Grafana Cloud stack. Trigger even when the user doesn't explicitly say \"gcx\" or \"API\" — phrases like \"why did my k6 test fail\", \"show me logs for run X\", \"bump VUh limit on project Y\", or \"update my k6 script\" all qualify.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/grafana-k6/k6-manage/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grafana-k6/k6-manage/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grafana-k6/k6-manage/SKILL.md",
+  "skills/grafana-k6/k6-manage/references/metrics.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-k6-token",
+   "description": "Environment variable `K6_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grafana-k6/k6-manage/SKILL.md"
+  },
+  {
+   "concept": "env-k6-token",
+   "resolved_by": "requirement:env-k6-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grafana-k6/k6-manage/SKILL.md"
+ }
+}

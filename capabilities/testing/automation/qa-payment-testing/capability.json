@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-payment-testing",
+ "version": "1.0.0",
+ "name": "payment-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/payment-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Test payment and checkout flows end to end against PSP sandboxes — Stripe first, with the general pattern for Adyen/Braintree/PayPal. Covers Stripe test-mode card numbers and their decline codes, the 3DS/SCA challenge flow and its nested-iframe handling in Playwright, test clocks for subscription/billing-cycle simulation, webhook testing (stripe listen/trigger, signature verification, idempotency), failed/retried payments and refunds, and never using real cards. Use when: \"test Stripe checkout,\" \"payment test,\" \"3DS test,\" \"test webhook signature,\" \"test subscription renewal,\" \"test clock,\" \"refund test,\" \"decline card test,\" \"checkout E2E.\" Not for: General API contract testing of non-payment endpoints — api-testing. PCI-DSS/regulatory compliance audit — compliance-testing. Related: api-testing, playwright-automation, compliance-testing, test-data-management, qa-project-context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/payment-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/payment-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/payment-testing/SKILL.md",
+  "skills/payment-testing/references/multi-psp.md",
+  "skills/payment-testing/references/playwright-3ds.md",
+  "skills/payment-testing/references/stripe-test-cards.md",
+  "skills/payment-testing/references/webhooks-and-clocks.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-stripe-secret-key",
+   "description": "Environment variable `STRIPE_SECRET_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/payment-testing/SKILL.md"
+  },
+  {
+   "concept": "env-stripe-secret-key",
+   "resolved_by": "requirement:env-stripe-secret-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/payment-testing/SKILL.md"
+ }
+}

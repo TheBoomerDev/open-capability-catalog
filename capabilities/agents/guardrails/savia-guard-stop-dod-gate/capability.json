@@ -1,0 +1,118 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/stop-dod-gate.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: Stop"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “stop-dod-gate”: checks the definition of done before stopping."
+ },
+ "id": "savia-guard-stop-dod-gate",
+ "judgment": [
+  ".claude/hooks/stop-dod-gate.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "stop-dod-gate",
+   "purpose": "Guardrail “stop-dod-gate”: GIT_* heredadas mandan sobre el cwd: el diff que respalda la promesa sería de otro repo."
+  }
+ },
+ "name": "stop-dod-gate",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/stop-dod-gate.sh"
+  },
+  {
+   "concept": ".claude/hooks/postponement-judge.sh",
+   "resolved_by": ".claude/hooks/postponement-judge.sh"
+  },
+  {
+   "concept": ".claude/settings.json",
+   "resolved_by": ".claude/settings.json"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/stop-dod-gate.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/stop-dod-gate.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-guard-postponement-judge"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "Environment variable `TURN_KEY`.",
+   "id": "env-turn-key"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/stop-dod-gate.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

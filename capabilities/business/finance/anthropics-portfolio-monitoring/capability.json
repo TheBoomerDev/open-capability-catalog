@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-portfolio-monitoring",
+ "version": "1.0.0",
+ "name": "portfolio-monitoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Track and analyze portfolio company performance against plan. Ingests monthly/quarterly financial packages (Excel, PDF), extracts KPIs, flags variances to budget, and produces summary dashboards. Use when reviewing portfolio company financials, preparing board materials, or monitoring covenant compliance. Triggers on \"review portfolio company\", \"monthly financials\", \"how is [company] performing\", \"covenant check\", or \"portfolio update\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Prepares analysis, not investment advice. A qualified person reviews figures and assumptions."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/vertical-plugins/private-equity/skills/portfolio-monitoring/SKILL.md"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/emergency-mode-readiness.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: SessionStart"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “emergency-mode-readiness”: checks at start that the local model is ready."
+ },
+ "id": "savia-guard-emergency-mode-readiness",
+ "judgment": [
+  ".claude/hooks/emergency-mode-readiness.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "emergency-mode-readiness",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/emergency-mode-readiness.sh"
+  },
+  {
+   "concept": "scripts/localai-readiness-check.sh",
+   "resolved_by": "scripts/localai-readiness-check.sh"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/emergency-mode-readiness.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/emergency-mode-readiness.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-emergency-mode"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/emergency-mode-readiness.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

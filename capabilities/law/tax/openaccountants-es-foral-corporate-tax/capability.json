@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-corporate-tax",
+ "version": "1.0.0",
+ "name": "es-foral-corporate-tax",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-corporate-tax/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compute ordinary 2026 trading-company tax under Bizkaia, Álava, Gipuzkoa or Navarra law. Covers the governing law and collection allocation, size and activity tests, accounts-to-tax reconciliation, passenger vehicles, depreciation, financing, micro relief, reserves, losses, nominal rates, foreign credits, local minimum taxation, investment and employment credits, advance payments, annual filing and related-party documentation. Use for Impuesto sobre Sociedades foral, Hacienda Foral, Navarra corporate tax, cuota efectiva, tributación mínima and twelve-million territorial operations tests. Apply one selected substantive law before dividing collection. Supplies labelled ordinary extraordinary-profit methods for Bizkaia/Gipuzkoa and an own-law net-result interpretation for a fully taxable Álava PGC company. Other profit attribution, accounting and foreign-credit branches retain precise limits. Specialist entities need their separate confirmed method before a filing calculation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-corporate-tax/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-corporate-tax/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-corporate-tax/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-corporate-tax/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-corporate-tax/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-corporate-tax-credits",
+  "openaccountants-es-foral-corporate-tax-extraordinary-profit-surcharge",
+  "openaccountants-es-foral-non-resident-tax"
+ ]
+}

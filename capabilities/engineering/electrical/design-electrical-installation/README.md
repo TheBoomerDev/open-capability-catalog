@@ -1,0 +1,11 @@
+# Plan a low-voltage electrical installation
+
+Helps to plan loads, circuits, protections and paperwork under Spanish regulations, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption or household faults (REBT, circuit breaker, residual-current device, electrical installation).
+
+- [Instructions](SKILL.md)
+- [Test cases](cases.md)
+- [Provenance](provenance.md)
+
+**You get:** Load and circuit plan, questions for the installer and a checklist.
+
+**Do not use it for:** Carrying out work on the installation; High voltage.

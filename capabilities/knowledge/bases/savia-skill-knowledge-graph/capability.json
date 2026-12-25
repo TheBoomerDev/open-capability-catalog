@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/knowledge-graph/DOMAIN.md",
+  "operational": ".claude/skills/knowledge-graph/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Construye grafos de conocimiento de entidades PM y sus relaciones. Stakeholders, componentes, decisiones, dependencias. Consulta en lenguaje natural. Output: grafo Mermaid."
+  ],
+  "purpose": "Builds and queries the knowledge graph of project entities."
+ },
+ "id": "savia-skill-knowledge-graph",
+ "judgment": [
+  ".claude/skills/knowledge-graph/SKILL.md",
+  ".claude/skills/knowledge-graph/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "knowledge-graph",
+   "purpose": "Usar cuando se construye o consulta el grafo de conocimiento de entidades del proyecto."
+  }
+ },
+ "name": "knowledge-graph",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/knowledge-graph/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/knowledge-graph/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/knowledge-graph/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/knowledge-graph/DOMAIN.md",
+  ".claude/skills/knowledge-graph/SKILL.md"
+ ],
+ "tags": [
+  "communication",
+  "entities",
+  "knowledge-graph",
+  "queries",
+  "relations"
+ ],
+ "version": "0.1.0"
+}

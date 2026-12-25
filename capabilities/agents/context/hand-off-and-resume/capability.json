@@ -1,0 +1,112 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "hand-off-and-resume",
+  "version": "1.0.0",
+  "name": "Hand off and resume",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "handoff",
+    "resume",
+    "checkpoint",
+    "context",
+    "session"
+  ],
+  "related": [
+    "savia-command-session-save",
+    "savia-command-dev-session-resume",
+    "savia-skill-context-rot-strategy"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "license": "MIT",
+      "contributes": "Date, no duplication and hiding secrets"
+    },
+    {
+      "name": "OthmanAdi/planning-with-files",
+      "url": "https://github.com/OthmanAdi/planning-with-files/blob/82adfce16fc17cafae3b4c1d6999208fe8645a7c/skills/planning-with-files/SKILL.md",
+      "commit": "82adfce16fc17cafae3b4c1d6999208fe8645a7c",
+      "path": "skills/planning-with-files/SKILL.md",
+      "license": "MIT",
+      "contributes": "Plan, findings and progress in files; the plan does not authorise"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/criterio.md",
+      "license": "MIT",
+      "contributes": "Resumption test and literal sentences"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "A lost acknowledgement is not a rejection"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Traspasar y reanudar",
+      "purpose": "Deja el trabajo de forma que otra sesión, agente o persona lo continúe sin la conversación, y retoma con seguridad lo que dejó otra. Úsala al cerrar sesión, antes de compactar el contexto, en trabajos largos o al volver a una tarea (handoff, resume, checkpoint, context, session)."
+    }
+  },
+  "family": {
+    "purpose": "Leaves work so that another session, agent or person can go on without the conversation, and safely picks up what another left. Use it when closing a session, before compacting context, in long work or when returning to a task (handoff, continue tomorrow, checkpoint).",
+    "inputs": [
+      "Work in progress or a handoff document"
+    ],
+    "outputs": [
+      "Short, verifiable document, or a checked resumption plan"
+    ],
+    "exclusions": [
+      "Storing lasting knowledge: use learn-from-work or memory-with-approval"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Writes a handoff document."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-literature-review",
+ "version": "1.0.0",
+ "name": "literature-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/literature-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources. Use for research synthesis, reproducible literature searches, screening, citation checking, or preparing Markdown and PDF reviews. Tracks search coverage, records versus studies, and evidence limitations; supports meta-analysis planning but does not supply a meta-analysis engine.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/literature-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/literature-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/literature-review/SKILL.md",
+  "skills/literature-review/references/citation_styles.md",
+  "skills/literature-review/references/core_workflow.md",
+  "skills/literature-review/references/database_strategies.md",
+  "skills/literature-review/references/example_workflow.md",
+  "skills/literature-review/references/search_and_citation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-openrouter-api-key",
+   "description": "Environment variable `OPENROUTER_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-parallel-api-key",
+   "description": "Environment variable `PARALLEL_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+ with requests; network for DOI checks and searches. Optional parallel-cli requires Parallel authentication. PDF export needs Pandoc and XeLaTeX; AI schematics need OPENROUTER_API_KEY."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/literature-review/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-openrouter-api-key",
+   "resolved_by": "requirement:env-openrouter-api-key"
+  },
+  {
+   "concept": "env-parallel-api-key",
+   "resolved_by": "requirement:env-parallel-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/literature-review/SKILL.md"
+ }
+}

@@ -1,0 +1,107 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "measure-performance",
+  "version": "1.0.0",
+  "name": "Measure and improve performance",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "performance",
+    "latency",
+    "profiling",
+    "slow"
+  ],
+  "related": [
+    "savia-command-perf-audit",
+    "savia-command-perf-fix"
+  ],
+  "improves": [
+    "savia-skill-performance-audit"
+  ],
+  "sources": [
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/performance-optimization/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/performance-optimization/SKILL.md",
+      "license": "MIT",
+      "contributes": "Measure, identify, fix, verify and watch"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/benchmark-checklist/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/benchmark-checklist/SKILL.md",
+      "license": "MIT",
+      "contributes": "Conditions of a comparison"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "Run order and cache changed the advantage from −44 % to −12 %"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Medir y mejorar el rendimiento",
+      "purpose": "Mejora la velocidad o el consumo a partir de mediciones, no de intuiciones, y evita que empeore después. Úsala ante lentitud, consumo de memoria, consultas pesadas o presupuestos de rendimiento (performance, slow, latency, profiling, N+1, Core Web Vitals)."
+    }
+  },
+  "family": {
+    "purpose": "Improves speed or consumption from measurements, not hunches, and stops it getting worse later. Use it for slowness, memory use, heavy queries or performance budgets (slow, optimise, latency, profiling, N+1, Core Web Vitals).",
+    "inputs": [
+      "What is slow, for whom and with which data"
+    ],
+    "outputs": [
+      "Measured cause, improvement with before and after, and a regression guard"
+    ],
+    "exclusions": [
+      "Optimising without a symptom or a goal"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

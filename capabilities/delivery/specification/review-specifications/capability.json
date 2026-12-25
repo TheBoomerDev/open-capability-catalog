@@ -1,0 +1,127 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "review-specifications",
+  "version": "1.0.0",
+  "name": "Review a specification before building",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "spec",
+    "requirements",
+    "refinement",
+    "acceptance"
+  ],
+  "related": [
+    "specify-and-plan",
+    "clarify-before-building",
+    "dzhng-explore-unknowns",
+    "savia-command-spec-review",
+    "savia-command-backlog-groom",
+    "choose-specification-standard"
+  ],
+  "improves": [
+    "agile-v-logic-gatekeeper",
+    "testland-spec-testability-heuristics"
+  ],
+  "sources": [
+    {
+      "name": "Agile-V/agile_v_skills",
+      "url": "https://github.com/Agile-V/agile_v_skills/blob/1556a3b2403dc9af3bdba8d89ab934dc4bf1839f/skills/logic-gatekeeper/SKILL.md",
+      "commit": "1556a3b2403dc9af3bdba8d89ab934dc4bf1839f",
+      "path": "skills/logic-gatekeeper/SKILL.md",
+      "license": "CC-BY-SA-4.0",
+      "contributes": "Ambiguity, constraints, traceability and conflicts, by someone other than the author"
+    },
+    {
+      "name": "dzhng/skills",
+      "url": "https://github.com/dzhng/skills/blob/eac0baf1a947f59addcf2c25b285fbd12102e62b/skills/plan/explore-unknowns/SKILL.md",
+      "commit": "eac0baf1a947f59addcf2c25b285fbd12102e62b",
+      "path": "skills/plan/explore-unknowns/SKILL.md",
+      "license": "MIT",
+      "contributes": "Mapping the unknowns before writing"
+    },
+    {
+      "name": "testland/qa",
+      "url": "https://github.com/testland/qa/blob/cfa6817f796fccdc1e7e70aecf3233a848ff83e5/plugins/qa-shift-left/skills/spec-testability-heuristics/SKILL.md",
+      "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+      "path": "plugins/qa-shift-left/skills/spec-testability-heuristics/SKILL.md",
+      "license": "MIT",
+      "contributes": "Testability heuristics"
+    },
+    {
+      "name": "Agile-V/agile_v_skills",
+      "url": "https://github.com/Agile-V/agile_v_skills/blob/1556a3b2403dc9af3bdba8d89ab934dc4bf1839f/skills/impact-analysis-agent/SKILL.md",
+      "commit": "1556a3b2403dc9af3bdba8d89ab934dc4bf1839f",
+      "path": "skills/impact-analysis-agent/SKILL.md",
+      "license": "CC-BY-SA-4.0",
+      "contributes": "Impact and discarded scope"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Acceptance criteria that can be checked, with a negative case"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Quality of the specification and readiness gate"
+    }
+  ],
+  "family": {
+    "purpose": "Reviews requirements, specs, stories or acceptance criteria to find ambiguity, contradictions, gaps and untestable points while they are still cheap to fix. Use it before planning or giving a spec to an agent, and to refine a backlog (spec review, requirements analysis, refinement, grooming, definition of ready, acceptance criteria).",
+    "inputs": [
+      "Specification and its origin: what was asked, by whom",
+      "Code, contracts and rules it touches"
+    ],
+    "outputs": [
+      "Findings ordered by consequence, questions with a proposal and a verdict: ready, ready with conditions or not ready"
+    ],
+    "exclusions": [
+      "Writing the specification: use specify-and-plan",
+      "Reviewing the code: use review-code"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Two requirements exclude each other and nobody can decide"
+    ],
+    "prohibitions": [
+      "Editing the specification to resolve your own finding without whoever decides"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

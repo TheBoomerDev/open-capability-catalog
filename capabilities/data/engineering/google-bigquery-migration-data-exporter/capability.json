@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-bigquery-migration-data-exporter",
+ "version": "1.0.0",
+ "name": "bigquery-migration-data-exporter",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates type-safe, schema-aligned database data export SQL files (.sql) for Snowflake, Databricks, Teradata, Oracle, PostgreSQL, and Amazon Redshift directly from BigQuery Migration Service translation_output/metadata configs, exporting into target file formats (such as Parquet). Use when generating source database export SQL scripts for BigQuery ingestion without connecting to the source database. Don't use for executing SQL against source databases or streaming/staging exported files, extracting source database catalog metadata, translating SQL queries or DDL schemas (use bigquery-migration-sql-translator), loading staged Parquet files into BigQuery, or running post-migration data validation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for executing SQL against source databases or streaming/staging exported files, extracting source database catalog metadata, translating SQL queries or DDL schemas (use bigquery-migration-sql-translator), loading staged Parquet files into BigQuery, or running post-migration data validation."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/bigquery-migration-data-exporter/SKILL.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/attribution.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/databricks_parquet_mapping.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/oracle_parquet_mapping.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/postgres_parquet_mapping.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/redshift_parquet_mapping.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/snowflake_parquet_mapping.md",
+  "skills/cloud/bigquery-migration-data-exporter/references/teradata_parquet_mapping.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/bigquery-migration-data-exporter/SKILL.md"
+ }
+}

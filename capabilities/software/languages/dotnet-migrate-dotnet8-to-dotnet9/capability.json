@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-migrate-dotnet8-to-dotnet9",
+ "version": "1.0.0",
+ "name": "migrate-dotnet8-to-dotnet9",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate a .NET 8 project to .NET 9 and resolve all breaking changes. USE FOR: upgrading TargetFramework from net8.0 to net9.0, fixing build errors after updating the .NET 9 SDK, resolving behavioral changes in .NET 9 / C# 13 / ASP.NET Core 9 / EF Core 9, replacing BinaryFormatter (now always throws), resolving SYSLIB0054-SYSLIB0057, adapting to params span overload resolution, fixing C# 13 compiler changes, updating HttpClientFactory for SocketsHttpHandler, and resolving EF Core 9 migration/Cosmos DB changes. DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 7 or earlier, greenfield .NET 9 projects, or cosmetic modernization unrelated to the upgrade.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: .NET Framework migrations, upgrading from .NET 7 or earlier, greenfield .NET 9 projects, or cosmetic modernization unrelated to the upgrade."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/aspnet-core-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/containers-interop-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/core-libraries-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/cryptography-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/csharp-compiler-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/deployment-runtime-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/efcore-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/sdk-msbuild-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/serialization-networking-dotnet8to9.md",
+  "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/references/winforms-wpf-dotnet8to9.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md"
+ }
+}

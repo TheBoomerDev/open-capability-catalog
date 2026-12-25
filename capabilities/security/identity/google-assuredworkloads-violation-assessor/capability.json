@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-assuredworkloads-violation-assessor",
+ "version": "1.0.0",
+ "name": "assuredworkloads-violation-assessor",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/assuredworkloads-violation-assessor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read-only triage of Google Cloud Assured Workloads and Data Boundary compliance violations. Summarizes organization or workload violations across both monitoring views, narrows results with structured filters, and explains individual violations with their related findings. Use when asked to list, summarize, or filter compliance violations or inspect a violation ID. Do NOT use to fix or acknowledge violations (use assuredworkloads-violation-remediation), assess pre-onboarding readiness (use assuredworkloads-environment-assessor), or author frameworks (use assuredworkloads-frameworks-author).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use to fix or acknowledge violations (use assuredworkloads-violation-remediation), assess pre-onboarding readiness (use assuredworkloads-environment-assessor), or author frameworks (use assuredworkloads-frameworks-author)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/assuredworkloads-violation-assessor/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/assuredworkloads-violation-assessor/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/assuredworkloads-violation-assessor/SKILL.md",
+  "skills/cloud/assuredworkloads-violation-assessor/references/attribution.md",
+  "skills/cloud/assuredworkloads-violation-assessor/references/filters-and-regions.md",
+  "skills/cloud/assuredworkloads-violation-assessor/references/response-templates.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/assuredworkloads-violation-assessor/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/assuredworkloads-violation-assessor/SKILL.md"
+ }
+}

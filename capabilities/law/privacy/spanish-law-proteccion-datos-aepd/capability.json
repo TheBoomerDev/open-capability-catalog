@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-proteccion-datos-aepd",
+ "version": "1.0.0",
+ "name": "proteccion-datos-aepd",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "proteccion-datos/skills/aepd/SKILL.md"
+ },
+ "family": {
+  "purpose": "Gestiona la relación con la Agencia Española de Protección de Datos: reclamaciones recibidas, información previa al procedimiento sancionador, procedimientos sancionadores y recursos. Incluye plazos de respuesta, opciones estratégicas y preparación de alegaciones. Usar cuando el usuario dice \"reclamación AEPD\", \"expediente AEPD\", \"procedimiento sancionador\", \"nos ha llegado un requerimiento de la AEPD\", o necesita gestionar cualquier actuación de la AEPD.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "proteccion-datos/skills/aepd/SKILL.md"
+ ],
+ "procedure": [
+  "proteccion-datos/skills/aepd/SKILL.md"
+ ],
+ "judgment": [
+  "proteccion-datos/skills/aepd/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "proteccion-datos/skills/aepd/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "proteccion-datos/skills/aepd/SKILL.md"
+ }
+}

@@ -1,0 +1,116 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "manage-context",
+  "version": "1.0.0",
+  "name": "Manage an agent's context",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "context",
+    "compaction",
+    "memory",
+    "tokens"
+  ],
+  "related": [
+    "hand-off-and-resume",
+    "prune-instructions",
+    "savia-skill-context-task-classifier",
+    "savia-skill-context-caching",
+    "orchestrate-agents"
+  ],
+  "improves": [
+    "savia-skill-context-rot-strategy"
+  ],
+  "sources": [
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/context-degradation/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/context-degradation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Locating where the data was lost"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/context-compression/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/context-compression/SKILL.md",
+      "license": "MIT",
+      "contributes": "Summarising for the next decision"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/context-optimization/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/context-optimization/SKILL.md",
+      "license": "MIT",
+      "contributes": "Capacity and cost accounting"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Five options per turn and context classification"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Gestionar el contexto de un agente",
+      "purpose": "Decide qué entra, qué se resume, qué se busca y cuándo empezar de cero para que el agente siga acertando en trabajos largos. Úsala cuando se llena la ventana, el agente olvida instrucciones, repite trabajo o sube el coste (context engineering, compaction, context window, context rot, memory, KV cache)."
+    }
+  },
+  "family": {
+    "purpose": "Decides what goes in, what is summarised, what is searched and when to start afresh so the agent stays accurate in long work. Use it when the window fills up, the agent forgets instructions, repeats work or costs rise (context engineering, compaction, context rot, KV cache).",
+    "inputs": [
+      "Task, model and symptoms",
+      "A record of what the model receives"
+    ],
+    "outputs": [
+      "Context allocation, cut-off point and proof that it improves"
+    ],
+    "exclusions": [
+      "Memory across projects: use memory-with-approval",
+      "Trimming fixed rules: use prune-instructions"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

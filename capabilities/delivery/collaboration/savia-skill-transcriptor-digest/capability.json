@@ -1,0 +1,97 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/transcriptor-digest/DOMAIN.md",
+  "operational": ".claude/skills/transcriptor-digest/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Digests meeting transcripts and captures recorded by the Savia transcriber."
+ },
+ "id": "savia-skill-transcriptor-digest",
+ "judgment": [
+  ".claude/skills/transcriptor-digest/SKILL.md",
+  ".claude/skills/transcriptor-digest/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "transcriptor-digest",
+   "purpose": "Usar cuando se detectan carpetas nuevas en el directorio de reuniones del transcriptor o se quiere digerir transcripciones y capturas de reuniones capturadas por Savia Sonora (ex-Savia Transcriptor). Triggers: digerir reuniones, transcriptor, reuniones nuevas, digest de la reunion, capturas de la reunion."
+  }
+ },
+ "name": "transcriptor-digest",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/transcriptor-digest/SKILL.md"
+  },
+  {
+   "concept": "scripts/transcriptor-mark-digested.sh",
+   "resolved_by": "scripts/transcriptor-mark-digested.sh"
+  },
+  {
+   "concept": "scripts/transcriptor-scan.sh",
+   "resolved_by": "scripts/transcriptor-scan.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/transcriptor-digest/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/transcriptor-digest/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/transcriptor-digest/DOMAIN.md",
+  ".claude/skills/transcriptor-digest/SKILL.md"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

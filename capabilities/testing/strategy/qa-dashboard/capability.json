@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-dashboard",
+ "version": "1.0.0",
+ "name": "qa-dashboard",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/qa-dashboard/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build and visualize QA dashboards and reports with Allure Report, Grafana, and ReportPortal. Covers test execution visualization, stakeholder-facing quality reports, trend/flakiness panels, release-readiness gates, alerting, and CI integration for automated report generation. Use when: \"test dashboard,\" \"Allure,\" \"test report,\" \"quality dashboard,\" \"Grafana,\" \"ReportPortal,\" \"test results visualization.\" Not for: defining which KPIs to measure or how to interpret them — use qa-metrics (this skill builds the panels; qa-metrics decides what they should show). Related: qa-metrics, ci-cd-integration, ai-bug-triage.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/qa-dashboard/SKILL.md"
+ ],
+ "procedure": [
+  "skills/qa-dashboard/SKILL.md"
+ ],
+ "judgment": [
+  "skills/qa-dashboard/SKILL.md",
+  "skills/qa-dashboard/references/allure.md",
+  "skills/qa-dashboard/references/grafana.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-rp-api-key",
+   "description": "Environment variable `RP_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/qa-dashboard/SKILL.md"
+  },
+  {
+   "concept": "env-rp-api-key",
+   "resolved_by": "requirement:env-rp-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/qa-dashboard/SKILL.md"
+ }
+}

@@ -1,0 +1,119 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "work-in-loop",
+  "version": "1.0.0",
+  "name": "Work in a loop",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "loop",
+    "ralph",
+    "autonomous",
+    "iteration"
+  ],
+  "related": [
+    "execution-contract",
+    "finish-with-evidence",
+    "savia-skill-overnight-sprint",
+    "savia-skill-code-improvement-loop",
+    "hand-off-and-resume"
+  ],
+  "sources": [
+    {
+      "name": "snarktank/ralph",
+      "url": "https://github.com/snarktank/ralph/blob/6c53cb0b831ebe8739c6a003e22af14902d8b0b5/skills/ralph/SKILL.md",
+      "commit": "6c53cb0b831ebe8739c6a003e22af14902d8b0b5",
+      "path": "skills/ralph/SKILL.md",
+      "license": "MIT",
+      "contributes": "One-turn tasks and state in files"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/self-improvement-loops/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/self-improvement-loops/SKILL.md",
+      "license": "MIT",
+      "contributes": "Minimal change and held-out cases"
+    },
+    {
+      "name": "alchaincyf/darwin-skill",
+      "url": "https://github.com/alchaincyf/darwin-skill/blob/753ad572714a7d31045dd93d02ae888c398075f4/SKILL.md",
+      "commit": "753ad572714a7d31045dd93d02ae888c398075f4",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Keep or undo according to an independent test"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Levels of autonomy and drafts to review in the morning"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Trabajar en bucle",
+      "purpose": "Diseña un ciclo en el que un agente repite trabajo por sí mismo con tareas pequeñas, estado en disco, comprobación externa y condiciones de parada. Úsala para trabajo autónomo largo, nocturno o de mejora continua (agent loop, ralph, looping, autonomous, overnight, autoresearch)."
+    }
+  },
+  "family": {
+    "purpose": "Designs a cycle in which an agent repeats work by itself with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work (agent loop, ralph, unattended, autoresearch).",
+    "inputs": [
+      "List of tasks or a measure to improve",
+      "Permissions and budget"
+    ],
+    "outputs": [
+      "Bounded loop with a log of each turn and a reviewable result"
+    ],
+    "exclusions": [
+      "A task that finishes in one session",
+      "Splitting among several agents at once: use orchestrate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Runs repeated work without continuous supervision and spends credit."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is no external check",
+      "Three identical failures in a row, or the budget is exhausted"
+    ],
+    "prohibitions": [
+      "Editing the check that decides whether a turn is valid"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

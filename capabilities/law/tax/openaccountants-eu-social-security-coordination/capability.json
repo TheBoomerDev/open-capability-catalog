@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-eu-social-security-coordination",
+ "version": "1.0.0",
+ "name": "eu-social-security-coordination",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/eu-social-security-coordination/SKILL.md"
+ },
+ "family": {
+  "purpose": "EU social security coordination rules under Regulation (EC) No 883/2004 and Implementing Regulation (EC) No 987/2009. Determines which single EU/EEA/Swiss country's social security legislation applies to a cross-border worker. Use when the user asks about social security for workers active in multiple EU countries, posted workers, A1 certificates, which country to pay social insurance in, multi-state freelancers, or social security coordination between EU member states. Covers posted worker exception, multi-state worker rules, self-employed across borders, simultaneous employment/self-employment, EEA/Switzerland extension, and UK post-Brexit rules under the Trade and Cooperation Agreement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/eu-social-security-coordination/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/eu-social-security-coordination/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/eu-social-security-coordination/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/eu-social-security-coordination/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/eu-social-security-coordination/SKILL.md"
+ }
+}

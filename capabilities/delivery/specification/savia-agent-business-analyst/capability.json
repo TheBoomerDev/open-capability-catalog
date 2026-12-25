@@ -1,0 +1,115 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/business-analyst.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Analyses business rules, PBIs, acceptance criteria, conflicts between requirements and uncovered cases, and calibrates team competence assessments."
+ },
+ "id": "savia-agent-business-analyst",
+ "judgment": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "business-analyst",
+   "purpose": "Análisis de reglas de negocio, descomposición de PBIs, criterios de aceptación y evaluación de competencias del equipo. Usar PROACTIVELY cuando: se analiza un PBI antes de descomponerlo, hay ambigüedades en los requisitos, se necesita validar que una implementación cumple las reglas de negocio del proyecto, se escriben criterios de aceptación, se evalúa el impacto de un cambio en las reglas, o se calibra una evaluación de competencias de un programador. También para resolver conflictos entre requisitos o detectar casos no cubiertos."
+  }
+ },
+ "name": "business-analyst",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/business-analyst.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/politica-estimacion.md",
+   "resolved_by": "docs/politica-estimacion.md"
+  },
+  {
+   "concept": "docs/reglas-scrum.md",
+   "resolved_by": "docs/reglas-scrum.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/business-analyst.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-sdd-spec-writer",
+  "savia-command-team-evaluate",
+  "savia-skill-pbi-decomposition",
+  "savia-skill-product-discovery"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Azure CLI (`az`).",
+   "id": "program-az"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/business-analyst.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

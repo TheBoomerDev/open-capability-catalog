@@ -1,0 +1,186 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/session-init.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: SessionStart"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “session-init”: guaranteed session start, without network."
+ },
+ "id": "savia-guard-session-init",
+ "judgment": [
+  ".claude/hooks/session-init.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "session-init",
+   "purpose": "Guardrail “session-init”: Arranque garantizado: sin red, sin jq, fallo = salida limpia"
+  }
+ },
+ "name": "session-init",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/session-init.sh"
+  },
+  {
+   "concept": "scripts/build-skill-manifest.sh",
+   "resolved_by": "scripts/build-skill-manifest.sh"
+  },
+  {
+   "concept": "scripts/context-rotation.sh",
+   "resolved_by": "scripts/context-rotation.sh"
+  },
+  {
+   "concept": "scripts/context-snapshot.sh",
+   "resolved_by": "scripts/context-snapshot.sh"
+  },
+  {
+   "concept": "scripts/context-tracker.sh",
+   "resolved_by": "scripts/context-tracker.sh"
+  },
+  {
+   "concept": "scripts/focal-status.sh",
+   "resolved_by": "scripts/focal-status.sh"
+  },
+  {
+   "concept": "scripts/generate-capability-map.py",
+   "resolved_by": "scripts/generate-capability-map.py"
+  },
+  {
+   "concept": "scripts/learning-recall.sh",
+   "resolved_by": "scripts/learning-recall.sh"
+  },
+  {
+   "concept": "scripts/memory-canary-check.sh",
+   "resolved_by": "scripts/memory-canary-check.sh"
+  },
+  {
+   "concept": "scripts/memory-hygiene.sh",
+   "resolved_by": "scripts/memory-hygiene.sh"
+  },
+  {
+   "concept": "scripts/memory-store.sh",
+   "resolved_by": "scripts/memory-store.sh"
+  },
+  {
+   "concept": "scripts/model-capability-resolver.sh",
+   "resolved_by": "scripts/model-capability-resolver.sh"
+  },
+  {
+   "concept": "scripts/nd-autoconfig.sh",
+   "resolved_by": "scripts/nd-autoconfig.sh"
+  },
+  {
+   "concept": "scripts/otel-emit.sh",
+   "resolved_by": "scripts/otel-emit.sh"
+  },
+  {
+   "concept": "scripts/readiness-check.sh",
+   "resolved_by": "scripts/readiness-check.sh"
+  },
+  {
+   "concept": "scripts/savia-automations.sh",
+   "resolved_by": "scripts/savia-automations.sh"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "scripts/savia-memory-bootstrap.sh",
+   "resolved_by": "scripts/savia-memory-bootstrap.sh"
+  },
+  {
+   "concept": "scripts/session-registry.sh",
+   "resolved_by": "scripts/session-registry.sh"
+  },
+  {
+   "concept": "scripts/vaults-freshness.sh",
+   "resolved_by": "scripts/vaults-freshness.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/session-init.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/session-init.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-profile-setup"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  },
+  {
+   "description": "Environment variable `OLLAMA_URL`.",
+   "id": "env-ollama-url"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/session-init.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

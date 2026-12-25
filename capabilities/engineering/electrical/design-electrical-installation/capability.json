@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "design-electrical-installation",
+  "version": "1.0.0",
+  "name": "Plan a low-voltage electrical installation",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "electricity",
+    "rebt",
+    "installation",
+    "safety"
+  ],
+  "related": [
+    "simulate-grid-and-solar",
+    "design-electronic-circuit",
+    "check-law-in-force",
+    "first-aid"
+  ],
+  "sources": [
+    {
+      "name": "RD 614/2001 (BOE)",
+      "url": "https://www.boe.es/eli/es/rd/2001/06/08/614/con",
+      "contributes": "Dead working and qualification"
+    },
+    {
+      "name": "Madrid City Council",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/BomberosWeb/Publicaciones/TemarioBomberos2025_152Plazas/Ficheros/18_2_Riesgo_electrico.pdf",
+      "contributes": "Electrical risk and protection of people"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Limits of network models"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Preparar una instalación eléctrica de baja tensión",
+      "purpose": "Ayuda a prever cargas, circuitos, protecciones y documentación según el reglamento español, y a hablar con el instalador. Úsala para reformas, cuadros, recarga de vehículos, autoconsumo o averías domésticas (electricidad, REBT, cuadro eléctrico, diferencial, magnetotérmico, electrical installation)."
+    }
+  },
+  "family": {
+    "purpose": "Helps to plan loads, circuits, protections and paperwork under Spanish regulations, and to talk to the installer. Use it for renovations, distribution boards, vehicle charging, self-consumption or household faults (REBT, circuit breaker, residual-current device, electrical installation).",
+    "inputs": [
+      "Use, plan, power ratings and state of the installation"
+    ],
+    "outputs": [
+      "Load and circuit plan, questions for the installer and a checklist"
+    ],
+    "exclusions": [
+      "Carrying out work on the installation",
+      "High voltage"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The person is going to handle a live installation",
+      "There is smoke, fire, water or an electric shock"
+    ],
+    "prohibitions": [
+      "Giving instructions for live working",
+      "Recommending bypassing or oversizing a protection"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

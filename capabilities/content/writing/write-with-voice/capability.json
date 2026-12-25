@@ -1,0 +1,113 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "write-with-voice",
+  "version": "1.0.0",
+  "name": "Write with a voice of your own",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "writing",
+    "editing",
+    "tone",
+    "humanize",
+    "copy"
+  ],
+  "related": [
+    "savia-agent-tech-writer",
+    "savia-skill-social-linkedin"
+  ],
+  "sources": [
+    {
+      "name": "blader/humanizer",
+      "url": "https://github.com/blader/humanizer/blob/772ddef05eaca885ea74a24eb3ff56c96a200a3b/SKILL.md",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Starting from the reader and keeping the meaning"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/unslop/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/unslop/SKILL.md",
+      "license": "MIT",
+      "contributes": "Traits of automatic text"
+    },
+    {
+      "name": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/copy-editing/SKILL.md",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "path": "skills/copy-editing/SKILL.md",
+      "license": "MIT",
+      "contributes": "Editing passes"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Rules of honesty and direct style"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Escribir con voz propia",
+      "purpose": "Escribe o revisa textos para que suenen a quien los firma, sin muletillas de texto automático y sin cambiar lo que dicen. Úsala en publicaciones, correos, informes, documentación o al pedir que algo no parezca escrito por IA (humanize, writing, editing, tone, copy)."
+    }
+  },
+  "family": {
+    "purpose": "Writes or edits texts so that they sound like whoever signs them, without the tics of automatic text and without changing what they say. Use it for posts, emails, reports, documentation or when asked that something not sound like AI (humanize, writing, editing, tone, copy).",
+    "inputs": [
+      "Text or request, audience and channel",
+      "Samples from the author, if any"
+    ],
+    "outputs": [
+      "Finished text, with doubts and unconfirmed facts flagged"
+    ],
+    "exclusions": [
+      "Hiding the use of AI where it is forbidden or must be declared",
+      "Literal technical translation"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Inventing facts, quotes or experiences"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

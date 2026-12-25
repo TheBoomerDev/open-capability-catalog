@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "yctimlin",
+ "id": "yctimlin-excalidraw-skill",
+ "version": "1.0.0",
+ "name": "excalidraw-skill",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/yctimlin/mcp_excalidraw",
+  "commit": "891b02d3425c4bda09b70dcc1232da5eb06b5180",
+  "path": "skills/excalidraw-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Excalidraw canvas toolkit for creating, editing, and refining diagrams on a live canvas. Use when an agent needs to (1) draw or lay out diagrams, (2) iteratively refine them by describing the scene and screenshotting its own work, (3) export/import .excalidraw files or PNG/SVG images, (4) save/restore canvas snapshots, (5) convert Mermaid to Excalidraw, or (6) perform element-level CRUD, alignment, distribution, grouping, duplication, and locking. Primary interface is the bundled CLI (npx -y mcp-excalidraw-server <command>) which auto-starts the canvas server; MCP tools and a REST API are equivalent alternatives.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/excalidraw-skill/SKILL.md"
+ ],
+ "procedure": [
+  "skills/excalidraw-skill/SKILL.md"
+ ],
+ "judgment": [
+  "skills/excalidraw-skill/SKILL.md",
+  "skills/excalidraw-skill/references/cheatsheet.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/excalidraw-skill/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/excalidraw-skill/SKILL.md"
+ }
+}

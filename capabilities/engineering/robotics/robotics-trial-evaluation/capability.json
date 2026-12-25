@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-trial-evaluation",
+ "version": "1.0.0",
+ "name": "trial-evaluation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/trial-evaluation/SKILL.md"
+ },
+ "family": {
+  "purpose": "How to decide whether a robot program works, or whether a change helped, without fooling yourself: choose the trial budget before running, keep held-out trials out of development, report success rates with Wilson intervals, compare program versions on the same trials with a paired test, count unknowns and safety stops, and say what was not verified. Includes a dependency-free script for intervals, paired comparisons and trial budgets. Use this skill whenever someone asks how reliable a robot program, policy or skill is, whether version B is better than A, how many trials to run, or when reporting robot results: \"is it better now\", \"it works 9 out of 10\", \"run the held-out seeds\", \"benchmark this\", \"compare the two policies\", \"write up the results\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/trial-evaluation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/trial-evaluation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/trial-evaluation/SKILL.md",
+  "skills/trial-evaluation/references/report-template.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/trial-evaluation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/trial-evaluation/SKILL.md"
+ }
+}

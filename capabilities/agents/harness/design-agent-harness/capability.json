@@ -1,0 +1,122 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "design-agent-harness",
+  "version": "1.0.0",
+  "name": "Design an agent harness",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "harness",
+    "agent-loop",
+    "tools",
+    "sandbox",
+    "context"
+  ],
+  "related": [
+    "gate-outside-the-model",
+    "orchestrate-agents",
+    "prune-instructions",
+    "build-execution-kernel",
+    "mini-harness"
+  ],
+  "improves": [
+    "savia-skill-harness-architecture"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "Six measured lessons about controls and rejections"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Research on harness architectures and containment by the operating system"
+    },
+    {
+      "name": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "commit": "d6296ed4e308a09fee3500cb8a49e815f089641c",
+      "license": "MIT",
+      "contributes": "Minimal extensible core"
+    },
+    {
+      "name": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "commit": "f8cc658d4616a071489aa0d2d67a04b57cb20412",
+      "license": "Apache-2.0",
+      "contributes": "Isolation and approval kept separate"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/context-engineering/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/context-engineering/SKILL.md",
+      "license": "MIT",
+      "contributes": "Context hierarchy"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Diseñar un harness de agentes",
+      "purpose": "Decide cuánta estructura necesita un trabajo de agentes y diseña su bucle, herramientas, contexto, permisos, memoria y recuperación. Úsala al construir o revisar un agente, un orquestador o la configuración de un repositorio para agentes (agent harness, agent loop, tools, sandbox, context engineering)."
+    }
+  },
+  "family": {
+    "purpose": "Decides how much structure an agent job needs and designs its loop, tools, context, permissions, memory and recovery. Use it to build or review an agent, an orchestrator or a repository's agent setup (agent loop, tools, sandbox, context engineering).",
+    "inputs": [
+      "Work the agent will do and its risks",
+      "Available models and environment"
+    ],
+    "outputs": [
+      "Design with limits, stop conditions and a test plan"
+    ],
+    "exclusions": [
+      "Splitting a one-off task: use orchestrate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

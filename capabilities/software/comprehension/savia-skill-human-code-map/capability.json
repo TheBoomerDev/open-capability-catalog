@@ -1,0 +1,121 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/human-code-map/DOMAIN.md",
+  "operational": ".claude/skills/human-code-map/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Pipeline de 4 fases: cargar .acm del componente → analizar código real → generar borrador narrativo → ciclo de validación humana. Output: fichero .hcm con story, modelo mental, gotchas, decisiones y debt-score."
+  ],
+  "purpose": "Code map for people: the story, entry points, surprises and why it is built this way."
+ },
+ "id": "savia-skill-human-code-map",
+ "judgment": [
+  ".claude/skills/human-code-map/SKILL.md",
+  ".claude/skills/human-code-map/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "human-code-map",
+   "purpose": "Usar cuando se incorpora un dev nuevo, se toca un módulo sin mapa, o alguien re-lee el mismo código repetidamente."
+  }
+ },
+ "name": "human-code-map",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/human-code-map/SKILL.md"
+  },
+  {
+   "concept": ".agent-maps/INDEX.acm",
+   "resolved_by": ".agent-maps/INDEX.acm"
+  },
+  {
+   "concept": ".claude/skills/human-code-map/DOMAIN.md",
+   "resolved_by": ".claude/skills/human-code-map/DOMAIN.md"
+  },
+  {
+   "concept": "docs/cognitive-debt-guide.md",
+   "resolved_by": "docs/cognitive-debt-guide.md"
+  },
+  {
+   "concept": "docs/rules/domain/hcm-maps.md",
+   "resolved_by": "docs/rules/domain/hcm-maps.md"
+  },
+  {
+   "concept": "scripts/cognitive-debt.sh",
+   "resolved_by": "scripts/cognitive-debt.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/human-code-map/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/human-code-map/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/human-code-map/DOMAIN.md",
+  ".claude/skills/human-code-map/SKILL.md"
+ ],
+ "tags": [
+  "cognitive-debt",
+  "comprehension",
+  "documentation",
+  "mental-model",
+  "onboarding",
+  "quality"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/smart-routing/DOMAIN.md",
+  "operational": ".claude/skills/smart-routing/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Enrutamiento inteligente de comandos para 400+ herramientas. Capability groups + keyword matching + top-20 algorithm. Reduce tokens cargando solo el grupo relevante."
+  ],
+  "purpose": "Finds or routes to a specific Savia command among the hundreds available."
+ },
+ "id": "savia-skill-smart-routing",
+ "judgment": [
+  ".claude/skills/smart-routing/SKILL.md",
+  ".claude/skills/smart-routing/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "smart-routing",
+   "purpose": "Usar cuando se necesita descubrir o enrutar a un comando específico entre los 400+ disponibles."
+  }
+ },
+ "name": "smart-routing",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/smart-routing/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/smart-routing/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/smart-routing/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-tool-catalog",
+  "savia-command-tool-search"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/smart-routing/DOMAIN.md",
+  ".claude/skills/smart-routing/SKILL.md"
+ ],
+ "tags": [
+  "commands",
+  "discovery",
+  "intent",
+  "routing",
+  "sdd-framework"
+ ],
+ "version": "0.1.0"
+}

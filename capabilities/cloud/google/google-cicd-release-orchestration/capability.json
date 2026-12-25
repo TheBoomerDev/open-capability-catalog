@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cicd-release-orchestration",
+ "version": "1.0.0",
+ "name": "google-cicd-release-orchestration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when you need to design Cloud Deploy delivery pipelines or manage releases for applications deploying to Cloud Run or Google Kubernetes Engine (GKE). This skill encodes best practices for multi-environment deployment, deployment strategies (like canary), and release management (including rollbacks and automations). Always activate this skill for these tasks to ensure robust and consistent configuration. DO NOT use for single-step direct deployments to Cloud Storage, Cloud Run, or GKE without Cloud Deploy (use `google-cicd-deploy`), end-to-end CI/CD source-to-build trigger architecture design (use `google-cicd-pipeline-design`), or Terraform HCL infrastructure provisioning (use `google-cicd-terraform`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT use for single-step direct deployments to Cloud Storage, Cloud Run, or GKE without Cloud Deploy (use `google-cicd-deploy`), end-to-end CI/CD source-to-build trigger architecture design (use `google-cicd-pipeline-design`), or Terraform HCL infrastructure provisioning (use `google-cicd-terraform`)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cicd-release-orchestration/SKILL.md",
+  "skills/cloud/google-cicd-release-orchestration/references/attribution.md",
+  "skills/cloud/google-cicd-release-orchestration/references/basic-cloudrun-alerts.md",
+  "skills/cloud/google-cicd-release-orchestration/references/basic-cloudrun-manifests.md",
+  "skills/cloud/google-cicd-release-orchestration/references/basic-k8s-manifests.md",
+  "skills/cloud/google-cicd-release-orchestration/references/configure-automations.md",
+  "skills/cloud/google-cicd-release-orchestration/references/configure-pipelines.md",
+  "skills/cloud/google-cicd-release-orchestration/references/configure-skaffold.md",
+  "skills/cloud/google-cicd-release-orchestration/references/configure-targets.md",
+  "skills/cloud/google-cicd-release-orchestration/references/how_to_load_deployment_config.md",
+  "skills/cloud/google-cicd-release-orchestration/references/iam-permissions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cicd-release-orchestration/SKILL.md"
+ }
+}

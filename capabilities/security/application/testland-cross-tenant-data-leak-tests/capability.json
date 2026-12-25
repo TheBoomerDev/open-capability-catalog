@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-cross-tenant-data-leak-tests",
+ "version": "1.0.0",
+ "name": "cross-tenant-data-leak-tests",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when designing or adding tenant isolation tests to a multi-tenant app, adding a CI leak gate, or investigating a leak. Inventories tenant-bearing surfaces, then tests read-by-ID, list leaks, spoofed tenant IDs, JWT replay, storage IDOR, search, jobs and caches, plus Postgres row-level security.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/attack-patterns.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/ci-workflow.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/cockroachdb.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/create-policy-syntax.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/framework-skeletons.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/isolation-models.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/models.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/mysql-mariadb.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/other-engines.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/policy-and-bypass-patterns.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/row-level-security.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/sqlserver.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/tenant-context-patterns.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/test-surfaces.md",
+  "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/references/vitess.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-multi-tenancy/skills/cross-tenant-data-leak-tests/SKILL.md"
+ }
+}

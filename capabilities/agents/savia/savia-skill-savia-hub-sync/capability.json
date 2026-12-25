@@ -1,0 +1,110 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/savia-hub-sync/DOMAIN.md",
+  "operational": ".claude/skills/savia-hub-sync/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Init y sync (status/push/pull/flight) de SaviaHub con scripts deterministas. Nunca auto-resuelve conflictos; sin remote o sin red lo dice."
+  ],
+  "purpose": "Synchronises the SaviaHub repository with the local workspace."
+ },
+ "id": "savia-skill-savia-hub-sync",
+ "judgment": [
+  ".claude/skills/savia-hub-sync/SKILL.md",
+  ".claude/skills/savia-hub-sync/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May publish changes to a remote Git repository.",
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-hub-sync",
+   "purpose": "Usar cuando se sincroniza el repositorio SaviaHub con el workspace local."
+  }
+ },
+ "name": "savia-hub-sync",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/savia-hub-sync/SKILL.md"
+  },
+  {
+   "concept": "scripts/savia-hub-init.sh",
+   "resolved_by": "scripts/savia-hub-init.sh"
+  },
+  {
+   "concept": "scripts/savia-hub-sync.sh",
+   "resolved_by": "scripts/savia-hub-sync.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/savia-hub-sync/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/savia-hub-sync/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-git-secret-scanner"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/savia-hub-sync/DOMAIN.md",
+  ".claude/skills/savia-hub-sync/SKILL.md"
+ ],
+ "tags": [
+  "backup",
+  "pm-operations",
+  "repository",
+  "savia-hub",
+  "sync"
+ ],
+ "version": "0.1.0"
+}

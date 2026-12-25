@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-fine-tuning-serving-openpi",
+ "version": "1.0.0",
+ "name": "fine-tuning-serving-openpi",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "18-multimodal/openpi/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fine-tune and serve Physical Intelligence OpenPI models (pi0, pi0-fast, pi0.5) using JAX or PyTorch backends for robot policy inference across ALOHA, DROID, and LIBERO environments. Use when adapting pi0 models to custom datasets, converting JAX checkpoints to PyTorch, running policy inference servers, or debugging norm stats and GPU memory issues.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "18-multimodal/openpi/SKILL.md"
+ ],
+ "procedure": [
+  "18-multimodal/openpi/SKILL.md"
+ ],
+ "judgment": [
+  "18-multimodal/openpi/SKILL.md",
+  "18-multimodal/openpi/references/checkpoints-and-env-map.md",
+  "18-multimodal/openpi/references/config-recipes.md",
+  "18-multimodal/openpi/references/pytorch-gotchas.md",
+  "18-multimodal/openpi/references/remote-client-pattern.md",
+  "18-multimodal/openpi/references/training-debugging.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "18-multimodal/openpi/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "18-multimodal/openpi/SKILL.md"
+ }
+}

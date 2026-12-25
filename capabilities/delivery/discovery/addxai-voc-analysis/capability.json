@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "addxai",
+ "id": "addxai-voc-analysis",
+ "version": "1.0.0",
+ "name": "voc-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/addxai/enterprise-harness-engineering",
+  "commit": "0905dae0477eb500d9a46101e6ab27e9bfc96608",
+  "path": "skills/voc-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "VOC (Voice of Customer) analysis and competitive intelligence research. Collects user feedback from Reddit, Twitter, Amazon, App Store, YouTube, Facebook Groups, Discord, and other platforms via Apify Agent Skills and Web Search, performs semantic tagging, pain point mining, sentiment analysis, and competitive comparison, and generates data-driven market insight reports. Triggers when the user mentions VOC analysis, user feedback analysis, market research, competitive analysis, product review analysis, pain point analysis, customer feedback, competitive intelligence, customer sentiment, review analysis, or needs to collect and analyze user voices from multiple platforms. Should also trigger even if the user just says \"check how users rate this product\" or \"analyze competitors\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/voc-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/voc-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/voc-analysis/SKILL.md",
+  "skills/voc-analysis/references/amazon-guide.md",
+  "skills/voc-analysis/references/analysis-methodology.md",
+  "skills/voc-analysis/references/apify-setup.md",
+  "skills/voc-analysis/references/data-collection.md",
+  "skills/voc-analysis/references/failure-recovery.md",
+  "skills/voc-analysis/references/query-strategy.md",
+  "skills/voc-analysis/references/report-template.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-apify-token",
+   "description": "Environment variable `APIFY_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/voc-analysis/SKILL.md"
+  },
+  {
+   "concept": "env-apify-token",
+   "resolved_by": "requirement:env-apify-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/voc-analysis/SKILL.md"
+ }
+}

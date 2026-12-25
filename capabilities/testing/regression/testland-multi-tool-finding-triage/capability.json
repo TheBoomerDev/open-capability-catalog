@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-multi-tool-finding-triage",
+ "version": "1.0.0",
+ "name": "multi-tool-finding-triage",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when several security scanners (SAST, DAST, secrets, SCA, container, IaC) produce separate reports and the team needs one BLOCK or PASS. Normalizes and dedupes findings, records which scanners agree, rejects waivers without expiry or approver, adds EPSS and KEV, and writes one PR comment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md",
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/references/cve-enrichment.md",
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/references/finding-normalization.md",
+  "plugins/qa-security-scanning/skills/multi-tool-finding-triage/references/waiver-schema.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-gh-token",
+   "description": "Environment variable `GH_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md"
+  },
+  {
+   "concept": "env-gh-token",
+   "resolved_by": "requirement:env-gh-token"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-security-scanning/skills/multi-tool-finding-triage/SKILL.md"
+ }
+}

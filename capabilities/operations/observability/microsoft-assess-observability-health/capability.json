@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-assess-observability-health",
+ "version": "1.0.0",
+ "name": "assess-observability-health",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess operational Azure application/resource or Foundry-agent health from supplied evidence or authorized telemetry: failed requests, runtime/tool errors and application latency. Return ranked findings and gaps read-only. Not resource creation, general coding fixes or deployment readiness. Direct health requests do not require the coordinator; conceptual health/monitoring questions need no journey.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/SOURCE-NOTICE.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/application-health.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/evidence.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/foundry-agent-health.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/foundry-agent.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/health-contract.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/inline-health-visual.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/query-guidance.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/transaction-links.md",
+  ".github/plugins/azure-observability/skills/assess-observability-health/references/web-api.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Supplied evidence needs no Azure access, Python or persistence. Live reads require discovered authorized tools. Optional local helpers require an approved Python 3.9+ interpreter."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-observability/skills/assess-observability-health/SKILL.md"
+ }
+}

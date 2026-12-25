@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-pick-and-place",
+ "version": "1.0.0",
+ "name": "pick-and-place",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+  "path": "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md"
+ },
+ "family": {
+  "purpose": "Cross-embodiment robotic pick-and-place guide and gripper/wrist helpers for grasping, moving, rotating, stacking, binning, or placing objects in simulation or on hardware. Use when authoring or debugging robotic manipulation tasks. Don't use for pure robot bring-up, non-manipulation navigation, or non-robotics tasks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for pure robot bring-up, non-manipulation navigation, or non-robotics tasks."
+  ]
+ },
+ "semantics": [
+  "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md",
+  "plugins/robotics_planning_and_control/skills/pick-and-place/references/grasp_modes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/robotics_planning_and_control/skills/pick-and-place/SKILL.md"
+ },
+ "related": [
+  "deepmind-motion-planning",
+  "deepmind-rgb-object-localization",
+  "deepmind-robot-repl",
+  "deepmind-visual-servoing",
+  "deepmind-workspace-calibration"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-appservice-deploy",
+ "version": "1.0.0",
+ "name": "azure-appservice-deploy",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Code-only deploy to Linux Azure App Service: Python, Node.js, .NET, Java, PHP. WHEN: Flask, Django, FastAPI, Express, ASP.NET Core, Spring Boot, Laravel, Symfony. DO NOT USE FOR: Bicep, Terraform, IaC.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: Bicep, Terraform, IaC."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/create-app.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/deploy-azcli.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/deploy-azd.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/dotnet/README.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/dotnet/detect.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/dotnet/startup-commands.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/errors.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/java/README.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/java/detect.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/java/startup-commands.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/nodejs/README.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/nodejs/detect.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/nodejs/startup-commands.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/normalize-scripts.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/php/README.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/php/detect.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/php/package.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/php/startup-commands.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/post-deploy-message.md",
+  ".github/plugins/azure-skills/skills/azure-appservice-deploy/references/python/README.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-appservice-deploy/SKILL.md"
+ }
+}

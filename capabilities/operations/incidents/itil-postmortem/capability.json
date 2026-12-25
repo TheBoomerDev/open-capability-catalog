@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bouob",
+ "id": "itil-postmortem",
+ "version": "1.0.0",
+ "name": "postmortem",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bouob/sysadmin-skills",
+  "commit": "7993010feb2d56747b9f65b34934026ce6f34d79",
+  "path": "skills/postmortem/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user wants help writing up a resolved production incident, outage, or failure. This is the go-to skill for any request that involves turning \"something broke and we fixed it\" into a written document — whether the user calls it a postmortem, post-incident review, post-incident analysis, PIR, incident retrospective, blameless review, no-blame writeup, lessons learned, or just describes what broke (deploy, database, auth, payment, storage, backup, replication, service outage) along with details like severity, duration, users affected, or rollback, and asks for help documenting it. Also use when the user's goal is team learning or capturing details before they're forgotten from a past incident. Output is a blameless document with timeline, contributing factors, what went well, and action items. Do not use for active/ongoing incidents, sprint or agile retrospectives, code reviews, general project retros, problem records for recurring issues, change requests, or meeting agendas.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for active/ongoing incidents, sprint or agile retrospectives, code reviews, general project retros, problem records for recurring issues, change requests, or meeting agendas."
+  ]
+ },
+ "semantics": [
+  "skills/postmortem/SKILL.md"
+ ],
+ "procedure": [
+  "skills/postmortem/SKILL.md"
+ ],
+ "judgment": [
+  "skills/postmortem/SKILL.md",
+  "skills/postmortem/references/action-item-patterns.md",
+  "skills/postmortem/references/blameless-templates.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/postmortem/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/postmortem/SKILL.md"
+ }
+}

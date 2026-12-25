@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "create-vector-graphics",
+  "version": "1.0.0",
+  "name": "Create vector graphics",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "svg",
+    "vector",
+    "icon",
+    "illustration"
+  ],
+  "related": [
+    "lgwrightlab-schematic-figure",
+    "lgwrightlab-patent-drawing",
+    "cli-anything-inkscape",
+    "design-interface"
+  ],
+  "sources": [
+    {
+      "name": "lgwrightlab/schematic-figure",
+      "url": "https://github.com/lgwrightlab/schematic-figure/blob/09d8b6e98d04b91de6e8b6632b3356b9fc237417/.claude/skills/schematic-figure/SKILL.md",
+      "commit": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+      "path": ".claude/skills/schematic-figure/SKILL.md",
+      "license": "MIT",
+      "contributes": "Technical figures with visual review"
+    },
+    {
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/inkscape/agent-harness/cli_anything/inkscape/skills/SKILL.md",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "path": "inkscape/agent-harness/cli_anything/inkscape/skills/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Export with Inkscape from the terminal"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Crear gráficos vectoriales",
+      "purpose": "Dibuja o limpia SVG: iconos, ilustraciones, esquemas técnicos y logotipos originales, con geometría sencilla, accesibles y revisados a varios tamaños. Úsala al generar vectores, SVG, iconos o convertir un mapa de bits (vector, SVG, icon, illustration, inkscape, trace)."
+    }
+  },
+  "family": {
+    "purpose": "Draws or cleans SVG: icons, illustrations, technical figures and original logos, with simple geometry, accessible and checked at several sizes. Use it to generate vectors, SVG, icons or trace a bitmap (illustration, inkscape).",
+    "inputs": [
+      "What it represents, where it will be used and at what size"
+    ],
+    "outputs": [
+      "Clean SVG and checked exports"
+    ],
+    "exclusions": [
+      "Numeric vectors or embeddings: use build-rag",
+      "System diagrams: use draw-diagrams"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Reproducing brands, characters or works by others"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

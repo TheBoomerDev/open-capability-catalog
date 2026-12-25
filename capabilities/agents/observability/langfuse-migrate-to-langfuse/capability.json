@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "langfuse",
+ "id": "langfuse-migrate-to-langfuse",
+ "version": "1.0.0",
+ "name": "migrate-to-langfuse",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/langfuse/skills",
+  "commit": "e2b82c9d6b83520c1cba5476c98b3f9973f0d42d",
+  "path": "skills/migrate-to-langfuse/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate to Langfuse from another LLM observability/evals platform (LangSmith, Arize AX, Phoenix, Braintrust, Helicone, Promptfoo, ...). A one-off vendor switch: live tracing cutover plus transfer of historical traces, datasets, prompts, and evaluators. Not for anything Langfuse-to-Langfuse — SDK or version upgrades, project/region moves, self-hosted to Cloud — and not for moving in-code prompts into Langfuse; the main langfuse skill covers those.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for anything Langfuse-to-Langfuse — SDK or version upgrades, project/region moves, self-hosted to Cloud — and not for moving in-code prompts into Langfuse; the main langfuse skill covers those."
+  ]
+ },
+ "semantics": [
+  "skills/migrate-to-langfuse/SKILL.md"
+ ],
+ "procedure": [
+  "skills/migrate-to-langfuse/SKILL.md"
+ ],
+ "judgment": [
+  "skills/migrate-to-langfuse/SKILL.md",
+  "skills/migrate-to-langfuse/references/reingest-history.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-langfuse-secret-key",
+   "description": "Environment variable `LANGFUSE_SECRET_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/migrate-to-langfuse/SKILL.md"
+  },
+  {
+   "concept": "env-langfuse-secret-key",
+   "resolved_by": "requirement:env-langfuse-secret-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/migrate-to-langfuse/SKILL.md"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openai",
+ "id": "openai-cloudflare-deploy",
+ "version": "1.0.0",
+ "name": "cloudflare-deploy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "path": "skills/.curated/cloudflare-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, host, publish, or set up a project on Cloudflare.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/.curated/cloudflare-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/.curated/cloudflare-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/.curated/cloudflare-deploy/SKILL.md",
+  "skills/.curated/cloudflare-deploy/references/agents-sdk/README.md",
+  "skills/.curated/cloudflare-deploy/references/agents-sdk/api.md",
+  "skills/.curated/cloudflare-deploy/references/agents-sdk/configuration.md",
+  "skills/.curated/cloudflare-deploy/references/agents-sdk/gotchas.md",
+  "skills/.curated/cloudflare-deploy/references/agents-sdk/patterns.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/README.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/configuration.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/dynamic-routing.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/features.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/sdk-integration.md",
+  "skills/.curated/cloudflare-deploy/references/ai-gateway/troubleshooting.md",
+  "skills/.curated/cloudflare-deploy/references/ai-search/README.md",
+  "skills/.curated/cloudflare-deploy/references/ai-search/api.md",
+  "skills/.curated/cloudflare-deploy/references/ai-search/configuration.md",
+  "skills/.curated/cloudflare-deploy/references/ai-search/gotchas.md",
+  "skills/.curated/cloudflare-deploy/references/ai-search/patterns.md",
+  "skills/.curated/cloudflare-deploy/references/analytics-engine/README.md",
+  "skills/.curated/cloudflare-deploy/references/analytics-engine/api.md",
+  "skills/.curated/cloudflare-deploy/references/analytics-engine/configuration.md",
+  "skills/.curated/cloudflare-deploy/references/analytics-engine/gotchas.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-cloudflare-api-token",
+   "description": "Environment variable `CLOUDFLARE_API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/.curated/cloudflare-deploy/SKILL.md"
+  },
+  {
+   "concept": "env-cloudflare-api-token",
+   "resolved_by": "requirement:env-cloudflare-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/.curated/cloudflare-deploy/SKILL.md"
+ }
+}

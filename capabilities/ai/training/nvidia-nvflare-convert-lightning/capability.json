@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nvflare-convert-lightning",
+ "version": "1.0.0",
+ "name": "nvflare-convert-lightning",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nvflare-convert-lightning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert existing PyTorch Lightning training code into an NVFLARE federated job using the Lightning Client API patch, local validation, and job export; use only when the request names federated/NVFLARE conversion or asks multiple sites to train collaboratively while keeping each site's data local, and either names PyTorch Lightning or preliminary source inspection identifies one Lightning owner; do not use for non-federated Lightning work such as DDP, profiling, inference serving, or training-loop changes, nor for plain PyTorch, TensorFlow/Keras, other frameworks, deployment, POC/production lifecycle, or experiment workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/nvflare-convert-lightning/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nvflare-convert-lightning/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nvflare-convert-lightning/SKILL.md",
+  "skills/nvflare-convert-lightning/references/lightning-conversion.md",
+  "skills/nvflare-convert-lightning/references/lightning-ddp-and-tracking.md",
+  "skills/nvflare-convert-lightning/references/lightning-detection.md",
+  "skills/nvflare-convert-lightning/references/lightning-validation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nvflare-convert-lightning/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nvflare-convert-lightning/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-timezone-test-matrix-builder",
+ "version": "1.0.0",
+ "name": "timezone-test-matrix-builder",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for any question or task about which time zones, DST dates and leap-year cases to test, including bugs such as dates shown a day early or late for users in another zone. Finds where the codebase stores, computes, displays, schedules or bills times, picks the edge cases that matter and writes test stubs with the language's fake-clock library.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md",
+  "plugins/qa-time/skills/timezone-test-matrix-builder/references/test-catalog.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-time/skills/timezone-test-matrix-builder/SKILL.md"
+ }
+}

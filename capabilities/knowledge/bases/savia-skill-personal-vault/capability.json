@@ -1,0 +1,100 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/personal-vault/DOMAIN.md",
+  "operational": ".claude/skills/personal-vault/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Gestion del repositorio personal del usuario (nivel N3). Perfil, preferencias, memoria, instintos, cache. Cifrado AES-256, sync via git. Comandos vault-*."
+  ],
+  "purpose": "Reads and writes the user's personal repository: profile, preferences and memory."
+ },
+ "id": "savia-skill-personal-vault",
+ "judgment": [
+  ".claude/skills/personal-vault/SKILL.md",
+  ".claude/skills/personal-vault/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "personal-vault",
+   "purpose": "Usar cuando se lee o escribe el repositorio personal del usuario (perfil, preferencias, memoria)."
+  }
+ },
+ "name": "personal-vault",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/personal-vault/SKILL.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "README.md",
+   "resolved_by": "README.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/personal-vault/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/personal-vault/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-vault-export",
+  "savia-command-vault-init",
+  "savia-command-vault-restore",
+  "savia-command-vault-status",
+  "savia-command-vault-sync"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/personal-vault/DOMAIN.md",
+  ".claude/skills/personal-vault/SKILL.md"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

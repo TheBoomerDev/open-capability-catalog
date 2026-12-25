@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-radar",
+ "version": "1.0.0",
+ "name": "radar",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/makerskills",
+  "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+  "path": "skills/radar/SKILL.md"
+ },
+ "family": {
+  "purpose": "When you want to monitor known sources on a schedule and feed the good stuff into your second brain. Configure sources once (YouTube, RSS/newsletters, subreddits, Hacker News, Bluesky, Mastodon, X, LinkedIn, keyword searches); each run fetches only what's new, scores it against your stated focus, writes one digest to the vault, and auto-captures high-signal items into raw/. Everything else waits in the digest until you promote it. Modes — run, digest, promote, add / sources / pause, doctor, schedule (daily launchd or systemd job). Triggers on \"/radar,\" \"run my radar,\" \"check my sources,\" \"what's new from my sources,\" \"add a source,\" \"monitor this channel,\" \"watch this subreddit,\" \"track this account,\" \"daily digest,\" \"promote item 4,\" \"radar doctor.\" Complements second-brain (radar fills raw/, second-brain compiles it) and deep-research (standing surveillance vs a one-off dive).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/radar/SKILL.md"
+ ],
+ "procedure": [
+  "skills/radar/SKILL.md"
+ ],
+ "judgment": [
+  "skills/radar/SKILL.md",
+  "skills/radar/references/fetchers.md",
+  "skills/radar/references/scheduling.md",
+  "skills/radar/references/sources-schema.md",
+  "skills/radar/references/templates/digest.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-auth-token",
+   "description": "Environment variable `AUTH_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-scrapecreators-api-key",
+   "description": "Environment variable `SCRAPECREATORS_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/radar/SKILL.md"
+  },
+  {
+   "concept": "env-auth-token",
+   "resolved_by": "requirement:env-auth-token"
+  },
+  {
+   "concept": "env-scrapecreators-api-key",
+   "resolved_by": "requirement:env-scrapecreators-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/radar/SKILL.md"
+ }
+}

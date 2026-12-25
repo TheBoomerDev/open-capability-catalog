@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "grafana",
+ "id": "grafana-fleet-management",
+ "version": "1.0.0",
+ "name": "fleet-management",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/grafana/skills",
+  "commit": "dabe5c7b560e7db1067efd0e9a62be3204cd18e8",
+  "path": "skills/grafana-cloud/fleet-management/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manage a fleet of Grafana Alloy collectors with Fleet Management — author Alloy pipelines once, target them via attribute matchers (`env=\"production\"`, regex `region=~\"us-.*\"`), push remotely via OpAMP without restarting collectors. Covers pipeline create / update / matcher RPCs, collector attribute API, `remotecfg` bootstrap block (standalone + Helm), pre-deploy `alloy fmt` validation, the local Alloy UI at port 12345 for component health, and post-deploy `REMOTE_CONFIG_STATUS_APPLIED` verification. Use when standing up a Cloud Alloy fleet, pushing a config change to 200 collectors, hunting why one collector shows `REMOTE_CONFIG_STATUS_FAILED`, validating River syntax before saving, or wiring `discovery.kubernetes` → `prometheus.remote_write` — even when the user says \"configure Alloy\", \"remote config the collectors\", \"push pipeline\", \"OpAMP\", \"collector is unhealthy\", or \"manage agent config centrally\" without naming Fleet Management.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/grafana-cloud/fleet-management/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grafana-cloud/fleet-management/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grafana-cloud/fleet-management/SKILL.md",
+  "skills/grafana-cloud/fleet-management/references/api.md",
+  "skills/grafana-cloud/fleet-management/references/bootstrap.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-api-token",
+   "description": "Environment variable `API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grafana-cloud/fleet-management/SKILL.md"
+  },
+  {
+   "concept": "env-api-token",
+   "resolved_by": "requirement:env-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grafana-cloud/fleet-management/SKILL.md"
+ }
+}

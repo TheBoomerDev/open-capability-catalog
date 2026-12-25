@@ -1,0 +1,125 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/company-messaging/DOMAIN.md",
+  "operational": ".claude/skills/company-messaging/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Mensajeria interna Company Savia sobre ramas git con cifrado hibrido RSA+AES (confidencialidad, sin autenticacion ni integridad). Soporta mensajes directos, broadcasts y threading. Datos en company repo compartido. Nivel N2 (empresa)."
+  ],
+  "purpose": "Sends encrypted internal messages between members of the organisation."
+ },
+ "id": "savia-skill-company-messaging",
+ "judgment": [
+  ".claude/skills/company-messaging/SKILL.md",
+  ".claude/skills/company-messaging/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May act on infrastructure.",
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "company-messaging",
+   "purpose": "Usar cuando se envían mensajes internos cifrados entre miembros de la organización vía Company Savia."
+  }
+ },
+ "name": "company-messaging",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/company-messaging/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/messaging-subject-safety.md",
+   "resolved_by": "docs/rules/domain/messaging-subject-safety.md"
+  },
+  {
+   "concept": "scripts/privacy-check-company.sh",
+   "resolved_by": "scripts/privacy-check-company.sh"
+  },
+  {
+   "concept": "scripts/savia-branch.sh",
+   "resolved_by": "scripts/savia-branch.sh"
+  },
+  {
+   "concept": "scripts/savia-compat.sh",
+   "resolved_by": "scripts/savia-compat.sh"
+  },
+  {
+   "concept": "scripts/savia-crypto.sh",
+   "resolved_by": "scripts/savia-crypto.sh"
+  },
+  {
+   "concept": "scripts/savia-messaging.sh",
+   "resolved_by": "scripts/savia-messaging.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/company-messaging/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/company-messaging/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/company-messaging/DOMAIN.md",
+  ".claude/skills/company-messaging/SKILL.md"
+ ],
+ "tags": [
+  "communication",
+  "company",
+  "encryption",
+  "messaging",
+  "privacy"
+ ],
+ "version": "0.1.0"
+}

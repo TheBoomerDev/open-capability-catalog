@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "EL4CTEO",
+ "id": "blender-export-pipelines",
+ "version": "1.0.0",
+ "name": "blender-export-pipelines",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/EL4CTEO/blender-skills",
+  "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+  "path": "skills/blender-export-pipelines/SKILL.md"
+ },
+ "family": {
+  "purpose": "Export assets to Unity, Unreal, Roblox, Godot or the web in FBX, glTF/GLB and USD. Choose axes, clips and scale. Re-import the delivery to compare dimensions, UVs, materials, skin, morph targets and animated vertex positions. Diagnose broken deformation or round-trip losses.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/blender-export-pipelines/SKILL.md"
+ ],
+ "procedure": [
+  "skills/blender-export-pipelines/SKILL.md"
+ ],
+ "judgment": [
+  "skills/blender-export-pipelines/SKILL.md",
+  "skills/blender-export-pipelines/references/godot-web.md",
+  "skills/blender-export-pipelines/references/roblox.md",
+  "skills/blender-export-pipelines/references/unity.md",
+  "skills/blender-export-pipelines/references/unreal.md",
+  "skills/blender-export-pipelines/references/verify-delivery.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/blender-export-pipelines/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/blender-export-pipelines/SKILL.md"
+ }
+}

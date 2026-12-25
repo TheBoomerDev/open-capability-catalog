@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-agt-policy-authoring",
+ "version": "1.0.0",
+ "name": "agt-policy-authoring",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/agent-governance-toolkit",
+  "commit": "fff735d1c5ca1b9e8d6b954ff909466e76980f53",
+  "path": "docs/skills/agt-policy-authoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and validate a minimal AGT Copilot CLI policy tailored to the repository being inspected.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "docs/skills/agt-policy-authoring/SKILL.md"
+ ],
+ "procedure": [
+  "docs/skills/agt-policy-authoring/SKILL.md"
+ ],
+ "judgment": [
+  "docs/skills/agt-policy-authoring/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "docs/skills/agt-policy-authoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "docs/skills/agt-policy-authoring/SKILL.md"
+ }
+}

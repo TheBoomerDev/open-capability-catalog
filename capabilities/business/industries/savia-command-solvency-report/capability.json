@@ -1,0 +1,84 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/solvency-report.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Manages Solvency II reports: ratios, current state, submission to the regulator and history."
+ },
+ "id": "savia-command-solvency-report",
+ "judgment": [
+  ".claude/commands/solvency-report.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "solvency-report",
+   "purpose": "Gestiona reportes de solvencia Solvency II: cálculo de ratios, estado actual, sumisión a regulador y evolución histórica. Almacena en projects/{proyecto}/insurance/solvency/ con simplificación de fórmulas."
+  }
+ },
+ "name": "solvency-report",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/solvency-report.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/solvency-report.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/solvency-report.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/solvency-report.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

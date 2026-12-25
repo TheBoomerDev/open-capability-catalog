@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "first-aid",
+  "version": "1.0.0",
+  "name": "First aid",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "first-aid",
+    "cpr",
+    "emergency",
+    "health"
+  ],
+  "related": [
+    "prepare-and-survive",
+    "design-electrical-installation"
+  ],
+  "sources": [
+    {
+      "name": "Resuscitation Council UK 2025",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "contributes": "Choking, bleeding, allergy, stroke, heat and cold"
+    },
+    {
+      "name": "European Resuscitation Council 2025",
+      "url": "https://www.resuscitationjournal.com/article/S0300-9572(25)00264-3/fulltext",
+      "contributes": "Ordered assessment and recovery position"
+    },
+    {
+      "name": "JOIN 2025",
+      "url": "https://www.firstaidjoin.org/wp-content/uploads/2025/05/FirstAidGuidelines_2025.pdf",
+      "contributes": "Cooling burns for twenty minutes"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Primeros auxilios",
+      "purpose": "Guía breve para actuar ante una urgencia hasta que llegue ayuda: parada cardiaca, atragantamiento, hemorragia, quemadura, ictus, alergia grave y más. Úsala en una emergencia real (no respira, se atraganta, sangra, se ha quemado, se desmaya, convulsiona) o para aprender (first aid, CPR, RCP, choking, bleeding, burn, emergency)."
+    }
+  },
+  "family": {
+    "purpose": "Short guide to act in an emergency until help arrives: cardiac arrest, choking, bleeding, burn, stroke, severe allergy, fainting and more. Use it in a real emergency (not breathing, choking, bleeding, burned, fainted, seizure) or to learn (CPR).",
+    "inputs": [
+      "What happened, whether they respond and whether they breathe"
+    ],
+    "outputs": [
+      "A clear next step, one at a time"
+    ],
+    "exclusions": [
+      "Diagnosing, prescribing or replacing emergency services"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is an emergency and emergency services have not been called"
+    ],
+    "prohibitions": [
+      "Delaying the emergency call to ask for more details",
+      "Giving doses of medicines"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

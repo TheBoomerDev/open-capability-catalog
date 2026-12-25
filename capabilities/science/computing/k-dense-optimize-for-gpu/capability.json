@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-optimize-for-gpu",
+ "version": "1.0.0",
+ "name": "optimize-for-gpu",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/optimize-for-gpu/SKILL.md"
+ },
+ "family": {
+  "purpose": "GPU-accelerates scientific Python on NVIDIA hardware and verifies that the result is correct and faster. Use for CUDA/GPU optimization; CPU-bound NumPy, SciPy, pandas, scikit-learn, NetworkX, scikit-image, vector-search, image-processing, graph, simulation, or file-I/O workloads; CuPy, cuDF, cuML, cuGraph, cuVS, cuCIM, KvikIO, Warp, Newton, Numba-CUDA, or RAFT questions; and profiling, memory-transfer, kernel, or multi-GPU bottlenecks. Also use when large data-parallel Python code is slow and GPU acceleration is a plausible option, even if the user does not name CUDA.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/optimize-for-gpu/SKILL.md"
+ ],
+ "procedure": [
+  "skills/optimize-for-gpu/SKILL.md"
+ ],
+ "judgment": [
+  "skills/optimize-for-gpu/SKILL.md",
+  "skills/optimize-for-gpu/references/code_transformation_patterns.md",
+  "skills/optimize-for-gpu/references/cucim.md",
+  "skills/optimize-for-gpu/references/cudf.md",
+  "skills/optimize-for-gpu/references/cugraph.md",
+  "skills/optimize-for-gpu/references/cuml.md",
+  "skills/optimize-for-gpu/references/cupy.md",
+  "skills/optimize-for-gpu/references/cuspatial.md",
+  "skills/optimize-for-gpu/references/cuvs.md",
+  "skills/optimize-for-gpu/references/cuxfilter.md",
+  "skills/optimize-for-gpu/references/decision_framework.md",
+  "skills/optimize-for-gpu/references/installation.md",
+  "skills/optimize-for-gpu/references/kvikio.md",
+  "skills/optimize-for-gpu/references/numba.md",
+  "skills/optimize-for-gpu/references/raft.md",
+  "skills/optimize-for-gpu/references/warp.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires an NVIDIA CUDA-capable GPU for GPU execution. RAPIDS 26.08 requires Python 3.11-3.14 on Linux or WSL2, NumPy 2, CuPy 14, and compatible CUDA 12 or 13 wheels. Package installation needs network access."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/optimize-for-gpu/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/optimize-for-gpu/SKILL.md"
+ }
+}

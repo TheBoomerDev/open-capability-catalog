@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "OpenHands",
+ "id": "openhands-upstream-fork-sync",
+ "version": "1.0.0",
+ "name": "upstream-fork-sync",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/OpenHands/extensions",
+  "commit": "249254e38baf8246f673b7191e6617a3be44ac94",
+  "path": "skills/upstream-fork-sync/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill should be used when the user asks to \"keep a fork in sync\", \"rebase local changes on upstream\", \"sync my fork nightly\", \"long-lived fork\", or \"automate upstream rebases\". Guides the user through creating a cron automation that fetches upstream changes, rebases local customizations on top, verifies the software works, and replaces the running version when the rebase is clean.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/upstream-fork-sync/SKILL.md"
+ ],
+ "procedure": [
+  "skills/upstream-fork-sync/SKILL.md"
+ ],
+ "judgment": [
+  "skills/upstream-fork-sync/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/upstream-fork-sync/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/upstream-fork-sync/SKILL.md"
+ }
+}

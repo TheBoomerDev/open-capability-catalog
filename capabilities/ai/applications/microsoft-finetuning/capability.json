@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-finetuning",
+ "version": "1.0.0",
+ "name": "finetuning",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fine-tune models on Microsoft Foundry using SFT (supervised), DPO (preference), or RFT (reinforcement with graders). Covers dataset preparation, training job submission, deployment, and evaluation. USE FOR: fine-tune, SFT, DPO, RFT, training data, grader, distillation, fine-tuned model, training job, large file upload, calibrate grader, deploy fine-tuned model, evaluate fine-tuned model. DO NOT USE FOR: general model deployment without fine-tuning (use deploy-model), agent creation (use agents), prompt optimization without training (use prompt-optimizer).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: general model deployment without fine-tuning (use deploy-model), agent creation (use agents), prompt optimization without training (use prompt-optimizer)."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/agentic-rft.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/dataset-formats.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/deployment.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/evaluation.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/grader-design.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/hyperparameters.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/large-file-uploads.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/platform-gotchas.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/reward-hacking.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/training-curves.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/training-types.md",
+  ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/references/vision-fine-tuning.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/microsoft-foundry/finetuning/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bouob",
+ "id": "itil-done-ops",
+ "version": "1.0.0",
+ "name": "done-ops",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bouob/sysadmin-skills",
+  "commit": "7993010feb2d56747b9f65b34934026ce6f34d79",
+  "path": "skills/done-ops/SKILL.md"
+ },
+ "family": {
+  "purpose": "Operations task verification gate before claiming work is complete. This skill should be used before closing incidents, finalizing change requests, sending resolution notifications, or when asking \"is this resolved?\", \"can we close this?\", \"is the change complete?\", or verifying SLO compliance after an incident. Evidence before claims — verify operational status first.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/done-ops/SKILL.md"
+ ],
+ "procedure": [
+  "skills/done-ops/SKILL.md"
+ ],
+ "judgment": [
+  "skills/done-ops/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/done-ops/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/done-ops/SKILL.md"
+ }
+}

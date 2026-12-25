@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datadog-labs",
+ "id": "datadog-dd-logs",
+ "version": "1.0.0",
+ "name": "dd-logs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/datadog-labs/agent-skills",
+  "commit": "d3eca44756f516b88c59badca368f2414f5159c4",
+  "path": "dd-logs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Datadog Log Management. Search and analyze logs in Datadog, configure archives, log-based metrics, and exclusion filters, and control indexing and ingestion cost. Use for a Datadog logs request (\"search datadog logs\", \"why did log costs spike\", \"create a log-based metric\", \"set up archives\"). Not for writing application logging code or reading local or server log files.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for writing application logging code or reading local or server log files."
+  ]
+ },
+ "semantics": [
+  "dd-logs/SKILL.md"
+ ],
+ "procedure": [
+  "dd-logs/SKILL.md"
+ ],
+ "judgment": [
+  "dd-logs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "dd-logs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "dd-logs/SKILL.md"
+ }
+}

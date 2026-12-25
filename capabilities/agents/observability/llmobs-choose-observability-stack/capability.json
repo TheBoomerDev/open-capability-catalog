@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-choose-observability-stack",
+ "version": "1.0.0",
+ "name": "choose-observability-stack",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/choose-observability-stack/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to recommend an LLM observability / evaluation tool or stack for a specific situation. Trigger on \"which observability tool should I use\", \"compare Langfuse vs Phoenix vs LangSmith\", \"what's the best LLM monitoring for us\", or picking an eval/tracing/gateway tool given constraints (self-hosting, budget, compliance, existing stack). Ask about constraints, then recommend from the curated list - don't just name the most popular tool.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/choose-observability-stack/SKILL.md"
+ ],
+ "procedure": [
+  "skills/choose-observability-stack/SKILL.md"
+ ],
+ "judgment": [
+  "skills/choose-observability-stack/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/choose-observability-stack/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/choose-observability-stack/SKILL.md"
+ }
+}

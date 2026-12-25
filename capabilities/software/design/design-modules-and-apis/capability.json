@@ -1,0 +1,118 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "design-modules-and-apis",
+  "version": "1.0.0",
+  "name": "Design modules and APIs",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "api",
+    "architecture",
+    "interface",
+    "module",
+    "contract"
+  ],
+  "related": [
+    "savia-agent-architect",
+    "savia-command-adr-create",
+    "migrate-and-retire"
+  ],
+  "improves": [
+    "savia-skill-design-an-interface"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/codebase-design/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "license": "MIT",
+      "contributes": "Deep modules, deletion test and two adapters"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "license": "MIT",
+      "contributes": "Starting with what changes most"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/api-and-interface-design/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/api-and-interface-design/SKILL.md",
+      "license": "MIT",
+      "contributes": "Dependencies on what is observable, errors and pagination"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-make-operations-idempotent/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-make-operations-idempotent/SKILL.md",
+      "license": "MIT",
+      "contributes": "Repeatable operations"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Diseñar módulos y APIs",
+      "purpose": "Diseña o mejora las fronteras entre partes del software para que hagan mucho con poco que aprender y cueste usarlas mal. Úsala al crear una API, un módulo, un esquema o al revisar una arquitectura que cuesta cambiar (API design, interface, architecture, module, contract)."
+    }
+  },
+  "family": {
+    "purpose": "Designs or improves the boundaries between parts of software so that they do a lot with little to learn and are hard to misuse. Use it to create an API, a module or a schema, or to review an architecture that is hard to change (API design, interface, contract).",
+    "inputs": [
+      "Who will call and what they need",
+      "Existing code and decisions"
+    ],
+    "outputs": [
+      "Contract with errors, invariants and evolution, and discarded alternatives"
+    ],
+    "exclusions": [
+      "Internal adjustments that change no boundary"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

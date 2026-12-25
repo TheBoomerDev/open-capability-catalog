@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-monitoring-metric-anomaly",
+ "version": "1.0.0",
+ "name": "cloud-monitoring-metric-anomaly",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+ },
+ "family": {
+  "purpose": "Detects anomalies such as spikes, dips, level shifts, and drifts in a metric time series, fetched from Cloud Monitoring or provided by the user as a file, with the TimesFM forecasting model, and reports each anomaly's start time, end time, and deviation from the expected range. Use when asked to detect metric anomalies or to check whether a metric behaved unusually. Don't use for log anomalies, agent trajectory anomalies, metric discovery, PromQL query generation, alerting setup, or root-cause analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for log anomalies, agent trajectory anomalies, metric discovery, PromQL query generation, alerting setup, or root-cause analysis."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md",
+  "skills/cloud/cloud-monitoring-metric-anomaly/references/attribution.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/cloud-monitoring-metric-anomaly/SKILL.md"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-aks-gpu-inference",
+ "version": "1.0.0",
+ "name": "aks-gpu-inference",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose Day-2 AKS GPU and KAITO incidents using profile-aware, read-only evidence. WHEN: 'Insufficient nvidia.com/gpu', GPU pod Pending, model-load OOM, DCGM/VRAM, KAITO Workspace not ready, or GPU autoscaling. DO NOT USE FOR: setup (airunway-aks-setup), non-GPU incidents (aks-troubleshooting), standalone VM quota (azure-quotas), or generic cost (cost-analysis or cost-optimization from the optional azure-cost plugin).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: setup (airunway-aks-setup), non-GPU incidents (aks-troubleshooting), standalone VM quota (azure-quotas), or generic cost (cost-analysis or cost-optimization from the optional azure-cost plugin)."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md",
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/references/gpu-cost-and-scaling.md",
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/references/gpu-observability.md",
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/references/gpu-scheduling.md",
+  ".github/plugins/aks-skills/skills/aks-gpu-inference/references/kaito-workspaces.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/aks-skills/skills/aks-gpu-inference/SKILL.md"
+ }
+}

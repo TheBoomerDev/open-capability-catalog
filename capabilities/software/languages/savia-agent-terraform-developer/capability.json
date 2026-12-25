@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/terraform-developer.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Implements Terraform from approved specs: generates plans, validates syntax and proposes changes. Never applies without human confirmation."
+ },
+ "id": "savia-agent-terraform-developer",
+ "judgment": [
+  ".opencode/agents/terraform-developer.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "Permission level declared in Savia: L3."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "terraform-developer",
+   "purpose": "Implementación de código Terraform (IaC) siguiendo specs SDD aprobadas. CRÍTICO: NUNCA ejecutar terraform apply automáticamente. El agente genera plans, valida sintaxis, y propone cambios que REQUIEREN revisión y confirmación humana antes de aplicarse a producción. Usar cuando hay una spec aprobada de infraestructura como código."
+  }
+ },
+ "name": "terraform-developer",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/terraform-developer.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/terraform-developer.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/terraform-developer.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect",
+  "savia-agent-sdd-spec-writer",
+  "savia-skill-azure-pipelines"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Terraform (`terraform`).",
+   "id": "program-terraform"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/terraform-developer.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

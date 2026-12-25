@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "heygen-com",
+ "id": "heygen-slideshow",
+ "version": "1.0.0",
+ "name": "slideshow",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/heygen-com/hyperframes",
+  "commit": "c81470f7045049569f61d91c9dcdef2c8e69bb25",
+  "path": "skills/slideshow/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/slideshow/SKILL.md"
+ ],
+ "procedure": [
+  "skills/slideshow/SKILL.md"
+ ],
+ "judgment": [
+  "skills/slideshow/SKILL.md",
+  "skills/slideshow/references/standalone-harness.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/slideshow/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/slideshow/SKILL.md"
+ }
+}

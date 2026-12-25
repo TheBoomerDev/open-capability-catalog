@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-ads-api-quickstart",
+ "version": "1.0.0",
+ "name": "google-ads-api-quickstart",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/ads/google-ads-api-quickstart/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides developers through Google Ads API quickstart: credential setup, choosing from 6 client libraries/REST, configuring environments, and running a \"retrieve campaigns\" script. Troubleshoots common setup errors: USER_PERMISSION_DENIED, login_customer_id issues, and CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION (a Google Cloud project with Test access calling a production account). Use this skill when: - The user asks how to get started with the Google Ads API. - The user needs to set up Google Ads API access in a Google Cloud project or OAuth credentials. - The user wants to write a quickstart/example script for Google Ads. - The user encounters errors like USER_PERMISSION_DENIED, CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION, or the legacy DEVELOPER_TOKEN_NOT_APPROVED.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ads/google-ads-api-quickstart/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ads/google-ads-api-quickstart/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ads/google-ads-api-quickstart/SKILL.md",
+  "skills/ads/google-ads-api-quickstart/references/dotnet.md",
+  "skills/ads/google-ads-api-quickstart/references/java.md",
+  "skills/ads/google-ads-api-quickstart/references/perl.md",
+  "skills/ads/google-ads-api-quickstart/references/php.md",
+  "skills/ads/google-ads-api-quickstart/references/python.md",
+  "skills/ads/google-ads-api-quickstart/references/rest.md",
+  "skills/ads/google-ads-api-quickstart/references/ruby.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Outbound HTTPS connectivity required to access the Google Ads API and documentation. Note: If network access is restricted, the agent will fall back to using the last-known stable versions cached within the skill resources."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ads/google-ads-api-quickstart/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ads/google-ads-api-quickstart/SKILL.md"
+ }
+}

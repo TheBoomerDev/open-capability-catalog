@@ -1,0 +1,118 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "simplify-code",
+  "version": "1.0.0",
+  "name": "Simplify code",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "simplify",
+    "refactor",
+    "yagni",
+    "cleanup"
+  ],
+  "related": [
+    "savia-command-code-improve",
+    "savia-skill-code-improvement-loop",
+    "review-code"
+  ],
+  "sources": [
+    {
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "path": "skills/ponytail/SKILL.md",
+      "license": "MIT",
+      "contributes": "Ladder of solutions and what is never cut"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/code-simplification/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/code-simplification/SKILL.md",
+      "license": "MIT",
+      "contributes": "Preserve behaviour and understand before deleting"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-subtract-before-you-add/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-subtract-before-you-add/SKILL.md",
+      "license": "MIT",
+      "contributes": "Remove before adding"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/no-comments/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/no-comments/SKILL.md",
+      "license": "MIT",
+      "contributes": "Comments that are not needed"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Simplificar código",
+      "purpose": "Consigue lo mismo con menos código, tanto al escribirlo como al limpiar lo existente, sin perder comportamiento ni protecciones. Úsala ante sobreingeniería, abstracciones sin uso, código redundante o generado (simplify, refactor, YAGNI, cleanup, deslop)."
+    }
+  },
+  "family": {
+    "purpose": "Achieves the same with less code, both when writing it and when cleaning what exists, without losing behaviour or protections. Use it for over-engineering, unused abstractions, redundant or generated code (simplify, refactor, YAGNI, cleanup).",
+    "inputs": [
+      "Code or task",
+      "Tests that pin the behaviour, if any"
+    ],
+    "outputs": [
+      "The smallest change that solves the whole problem"
+    ],
+    "exclusions": [
+      "Changing what the program does",
+      "Redesigning boundaries between modules: use design-modules-and-apis"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Changes and deletes code."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is no way to check that behaviour is preserved"
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

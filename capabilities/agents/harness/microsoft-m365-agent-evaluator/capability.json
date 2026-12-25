@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-m365-agent-evaluator",
+ "version": "1.0.0",
+ "name": "m365-agent-evaluator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when a user wants to create, run, or analyze evaluation suites for Microsoft 365 Copilot declarative agents with the public @microsoft/m365-copilot-eval CLI. Trigger on intents such as \"evaluate my agent\", \"test my agent\", \"run my evals\", \"create eval prompts\", \"add multi-turn tests\", \"tune evaluator thresholds\", \"why is my agent failing\", or \"set up eval environment variables\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/azure-setup.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/eval-templates.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/guardrails.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/output-schema.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/pra-framework.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/remediation-patterns.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/result-analysis.md",
+  ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/references/workflow.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md"
+ }
+}

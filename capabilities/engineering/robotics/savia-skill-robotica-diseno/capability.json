@@ -1,0 +1,121 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/robotica-diseno/DOMAIN.md",
+  "operational": ".claude/skills/robotica-diseno/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Deep design of robotics, automation and hardware/software for the physical world: cells, sensors, servos, PLCs and machine vision."
+ },
+ "id": "savia-skill-robotica-diseno",
+ "judgment": [
+  ".claude/skills/robotica-diseno/SKILL.md",
+  ".claude/skills/robotica-diseno/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "robotica-diseno",
+   "purpose": "Diseño profundo de robótica, automatización y hardware/software para el mundo físico. Usar cuando se diseña un robot, una celda de automatización, integración de sensores, servos, PLCs, visión artificial, o cuando se conecta un agente a hardware físico."
+  }
+ },
+ "name": "robotica-diseno",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/robotica-diseno/SKILL.md"
+  },
+  {
+   "concept": "docs/domains/robotics/ROBOTICS-CRITERIO-20260828.md",
+   "resolved_by": "docs/domains/robotics/ROBOTICS-CRITERIO-20260828.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "scripts/memory-store.sh",
+   "resolved_by": "scripts/memory-store.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/robotica-diseno/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/robotica-diseno/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-tech-writer",
+  "savia-skill-architecture-intelligence",
+  "savia-skill-savia-vaults",
+  "savia-skill-spec-driven-development",
+  "savia-skill-tdd-vertical-slices"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/robotica-diseno/DOMAIN.md",
+  ".claude/skills/robotica-diseno/SKILL.md"
+ ],
+ "tags": [
+  "automation",
+  "dise-o",
+  "domain",
+  "hardware",
+  "mhs",
+  "mundo-fisico",
+  "plc",
+  "robotica",
+  "sensores",
+  "servos",
+  "software",
+  "vision"
+ ],
+ "version": "0.1.0"
+}

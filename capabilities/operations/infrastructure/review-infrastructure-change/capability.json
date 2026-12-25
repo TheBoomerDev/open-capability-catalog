@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "review-infrastructure-change",
+  "version": "1.0.0",
+  "name": "Review an infrastructure change",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "iac",
+    "terraform",
+    "infrastructure",
+    "drift"
+  ],
+  "related": [
+    "hashicorp-terraform-test",
+    "control-cloud-identity",
+    "recover-service",
+    "review-code"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Plan format, adoption, `moved` and state"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Revisar un cambio de infraestructura",
+      "purpose": "Lee un plan de Terraform, OpenTofu, Bicep, CloudFormation o Ansible y dice qué se destruye, qué se expone y qué no se sabe antes de aplicarlo. Úsala en PR de infraestructura, importaciones, refactorizaciones de módulos o deriva (IaC, terraform plan, drift, state, import, moved)."
+    }
+  },
+  "family": {
+    "purpose": "Reads a Terraform, OpenTofu, Bicep, CloudFormation or Ansible plan and says what is destroyed, what is exposed and what is unknown before applying it. Use it in infrastructure PRs, imports, module refactors or drift (IaC, terraform plan, state, moved).",
+    "inputs": [
+      "Generated plan, code and environment"
+    ],
+    "outputs": [
+      "Verdict by risk, questions and conditions for applying"
+    ],
+    "exclusions": [
+      "Applying the change without approval"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Data without a checked backup are destroyed"
+    ],
+    "prohibitions": [
+      "Applying or destroying without approval",
+      "Publishing the state or a plan with secrets"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

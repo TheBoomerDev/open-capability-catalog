@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-maui-doctor",
+ "version": "1.0.0",
+ "name": "dotnet-maui-doctor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses and fixes .NET MAUI development environment issues. Validates .NET SDK, workloads, Java JDK, Android SDK, Xcode, and Windows SDK. All version requirements discovered dynamically from NuGet WorkloadDependencies.json — never hardcoded. Use when: setting up MAUI development, build errors mentioning SDK/workload/JDK/Android, \"Android SDK not found\", \"Java version\" errors, \"Xcode not found\", environment verification after updates, or any MAUI toolchain issues. Do not use for: non-MAUI .NET projects, Xamarin.Forms apps, runtime app crashes unrelated to environment setup, or app store publishing issues. Works on macOS, Windows, and Linux.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for: non-MAUI .NET projects, Xamarin.Forms apps, runtime app crashes unrelated to environment setup, or app store publishing issues."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/installation-commands-macos.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/installation-commands-windows.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/installation-commands.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/microsoft-openjdk.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/platform-requirements-linux.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/platform-requirements-macos.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/platform-requirements-windows.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/troubleshooting-macos.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/troubleshooting-windows.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/troubleshooting.md",
+  "plugins/dotnet-maui/skills/dotnet-maui-doctor/references/workload-dependencies-discovery.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md"
+ }
+}

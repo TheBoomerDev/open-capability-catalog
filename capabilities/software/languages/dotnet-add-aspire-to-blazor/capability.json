@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-add-aspire-to-blazor",
+ "version": "1.0.0",
+ "name": "add-aspire-to-blazor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Add or complete .NET Aspire integration for an existing browser-hosted Blazor WebAssembly app or ASP.NET Core Blazor Web App. DO NOT USE FOR: .NET MAUI, Blazor Hybrid, BlazorWebView, or native-process telemetry, even if the request mentions Aspire or the Aspire dashboard. USE FOR: \"add Aspire to my Blazor app\", wiring a standalone WebAssembly gateway or a Blazor Web App into an AppHost, configuring service discovery and same-origin API proxying, or exporting OpenTelemetry from these web apps. Also exclude creating a new Blazor app (use create-blazor-project), general HTTP data loading (use fetch-and-send-data), non-Blazor apps, Azure/Kubernetes deployment, or AppHost databases/containers/messaging unrelated to the Blazor front end.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: .NET MAUI, Blazor Hybrid, BlazorWebView, or native-process telemetry, even if the request mentions Aspire or the Aspire dashboard."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md",
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/references/hosted-webapp.md",
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/references/standalone-gateway.md",
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/references/troubleshooting.md",
+  "plugins/dotnet-blazor/skills/add-aspire-to-blazor/references/wasm-client.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires .NET 11.0 or later and Aspire 17.0 or later. The browser recipes require Aspire.Hosting.Blazor."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-blazor/skills/add-aspire-to-blazor/SKILL.md"
+ }
+}

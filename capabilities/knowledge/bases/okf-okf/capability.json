@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "serradura",
+ "id": "okf-okf",
+ "version": "1.0.0",
+ "name": "okf",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/serradura/okf",
+  "commit": "a8f8853c24ceb532e70bbd3061ad631bc6afd04b",
+  "path": "skills/okf/SKILL.md"
+ },
+ "family": {
+  "purpose": "Be the expert on Open Knowledge Format (OKF) — portable project knowledge as a directory of markdown files with YAML frontmatter that humans and agents read from one source. Use when capturing knowledge into a bundle (a service, schema, metric, decision, runbook: \"document this in OKF\", \"capture this as a concept\"), converting existing docs into one (\"migrate/OKFy our docs into a bundle\"), retrieving from one without reading it whole (\"what do we know about X?\", \"where is X documented?\", \"search the bundle\"), updating one after code or docs change (\"update the knowledge bundle\"), checking its conformance or curation quality (\"validate/lint the bundle\"), serving or rendering it as a graph, or working in a repo that already carries an OKF bundle — a `.okf/` directory or a root `index.md` carrying `okf_version`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/okf/SKILL.md"
+ ],
+ "procedure": [
+  "skills/okf/SKILL.md"
+ ],
+ "judgment": [
+  "skills/okf/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/okf/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/okf/SKILL.md"
+ }
+}

@@ -1,0 +1,103 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "audit-tests-with-mutants",
+  "version": "1.0.0",
+  "name": "Audit tests with mutants",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "mutation",
+    "testing",
+    "coverage",
+    "quality"
+  ],
+  "related": [
+    "test-first"
+  ],
+  "improves": [
+    "savia-skill-mutation-audit"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/store-mutation-audit.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/store-mutation-audit.md",
+      "license": "MIT",
+      "contributes": "Manual method: from 57 to 65 killed out of 65 non-equivalent"
+    },
+    {
+      "name": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills/blob/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "license": "CC-BY-SA-4.0",
+      "contributes": "Mutation campaigns and result analysis"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Auditar pruebas con mutantes",
+      "purpose": "Comprueba si las pruebas detectan errores introduciendo fallos pequeños a propósito, y refuerza las que no se enteran. Úsala con código crítico, cobertura alta sospechosa o pruebas generadas por IA (mutation testing, test quality, coverage, zombie tests)."
+    }
+  },
+  "family": {
+    "purpose": "Checks whether tests detect errors by introducing small faults on purpose, and strengthens the ones that miss them. Use it on critical code, suspiciously high coverage or AI-generated tests (mutation testing, test quality).",
+    "inputs": [
+      "A module and its test command, which passes"
+    ],
+    "outputs": [
+      "Killed and surviving mutants, and new tests that catch them"
+    ],
+    "exclusions": [
+      "Modules without tests: write them first",
+      "Every PR of a large project: the cost does not pay off"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Changes code in a copy and runs tests."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Leaving a mutant in the code"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

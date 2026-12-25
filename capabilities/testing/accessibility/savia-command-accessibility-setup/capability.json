@@ -1,0 +1,105 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/accessibility-setup.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Sets Savia's accessibility preferences to fit your needs."
+ },
+ "id": "savia-command-accessibility-setup",
+ "judgment": [
+  ".claude/commands/accessibility-setup.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "accessibility-setup",
+   "purpose": "Configura las preferencias de accesibilidad de Savia para adaptarse a tus necesidades"
+  }
+ },
+ "name": "accessibility-setup",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/accessibility-setup.md"
+  },
+  {
+   "concept": ".claude/profiles/users/template/accessibility.md",
+   "resolved_by": ".claude/profiles/users/template/accessibility.md"
+  },
+  {
+   "concept": "scripts/nd-autoconfig.sh",
+   "resolved_by": "scripts/nd-autoconfig.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/accessibility-setup.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/accessibility-setup.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-accessibility-mode",
+  "savia-command-guided-work",
+  "savia-command-profile-setup"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "`.claude/profiles/active-user.md`: Profile of the person (optional; without it the default behaviour applies).",
+   "id": "config-active-user-md"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/accessibility-setup.md"
+ ],
+ "tags": [
+  "core",
+  "fast"
+ ],
+ "version": "0.1.0"
+}

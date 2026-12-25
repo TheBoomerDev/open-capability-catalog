@@ -1,0 +1,127 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "review-code",
+  "version": "1.0.0",
+  "name": "Review code",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "review",
+    "pr",
+    "diff",
+    "quality"
+  ],
+  "related": [
+    "savia-command-court-review",
+    "savia-command-pr-review",
+    "review-security",
+    "finish-with-evidence"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "license": "MIT",
+      "contributes": "Two separate lines and a fixed comparison point"
+    },
+    {
+      "name": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/find-bugs/SKILL.md",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/find-bugs/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Full reading and verification before reporting"
+    },
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/receiving-code-review/SKILL.md",
+      "license": "MIT",
+      "contributes": "Technical response to comments"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/blast-radius/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/blast-radius/SKILL.md",
+      "license": "MIT",
+      "contributes": "The fact on which the safety of the change depends"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Preregistered comparison of review panels"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Revisar código",
+      "purpose": "Revisa un cambio por dos vías separadas, lo que se pidió y cómo está hecho, y verifica cada hallazgo antes de contarlo. Úsala para revisar una rama, una PR o un diff, y también para responder a una revisión recibida (code review, pull request, PR, diff)."
+    }
+  },
+  "family": {
+    "purpose": "Reviews a change along two separate lines, what was asked and how it is done, and verifies each finding before reporting it. Use it to review a branch, a PR or a diff before merging, and also to respond to a review received (code review, pull request).",
+    "inputs": [
+      "Comparison point: base branch, commit or PR",
+      "Specification or original request, if any"
+    ],
+    "outputs": [
+      "Verified findings by severity, with file, line, failure scenario and fix"
+    ],
+    "exclusions": [
+      "Approving or merging: the person decides",
+      "Security audit of a whole system: use review-security"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "recommended-to-separate-the",
+      "description": "Recommended to separate the two lines; without subagents, two passes."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Approving or merging"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

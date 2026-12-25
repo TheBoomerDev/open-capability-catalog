@@ -1,0 +1,98 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-diagnostics",
+ "version": "1.0.0",
+ "name": "azure-diagnostics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Debug Azure production issues using AppLens, Azure Monitor, resource health, and safe triage, including evidence-only diagnosis without live access. WHEN: debug production issues, troubleshoot app service, app service high CPU, app service deployment failure, troubleshoot container apps, container app 503 or target port mismatch, troubleshoot functions, function telemetry missing or stopped after a config/connection-string change, troubleshoot AKS, VM RDP, Linux SSH, VM black screen, can't connect to VM, reset VM password, NSG or firewall blocking, kubectl cannot connect, kube-system/CoreDNS failures, pod pending, crashloop, node not ready, upgrade failures, analyze logs, KQL, insights, image pull failures, cold start issues, health probe failures, resource health, root cause of errors, troubleshoot event hubs, troubleshoot service bus, messaging SDK error, AMQP connection failure, message lock lost, lock renewal during long-running processing, service bus dead letter.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/app-service/README.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/azure-resource-graph.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/container-apps/README.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/functions/README.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/functions/durable.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/functions/triggers.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/references/kql-queries.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/aks/references/aks-mcp.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/aks/references/command-flows.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/aks/references/inspektor-gadget.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/aks/references/structured-input-modes.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/cannot-connect-to-vm.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/credential-auth-errors.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/firewall-blocking.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/network-connectivity.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/rdp-connectivity.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/rdp-service-config.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/ssh-connectivity.md",
+  ".github/plugins/azure-skills/skills/azure-diagnostics/troubleshooting/compute/references/vm-agent-not-responding.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-diagnostics/SKILL.md"
+ }
+}

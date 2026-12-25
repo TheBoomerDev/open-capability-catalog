@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-scientific-critical-thinking",
+ "version": "1.0.0",
+ "name": "scientific-critical-thinking",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/scientific-critical-thinking/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates scientific claims and evidence quality. Applies to experimental design validity, biases and confounders, statistical interpretation, evidence grading frameworks (GRADE, Cochrane Risk of Bias), and teaching critical analysis. Supports evidence appraisal and identifying flaws; formal peer review writing belongs to peer-review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/scientific-critical-thinking/SKILL.md"
+ ],
+ "procedure": [
+  "skills/scientific-critical-thinking/SKILL.md"
+ ],
+ "judgment": [
+  "skills/scientific-critical-thinking/SKILL.md",
+  "skills/scientific-critical-thinking/references/common_biases.md",
+  "skills/scientific-critical-thinking/references/core_capabilities.md",
+  "skills/scientific-critical-thinking/references/evidence_hierarchy.md",
+  "skills/scientific-critical-thinking/references/experimental_design.md",
+  "skills/scientific-critical-thinking/references/logical_fallacies.md",
+  "skills/scientific-critical-thinking/references/review_sources.md",
+  "skills/scientific-critical-thinking/references/scientific_method.md",
+  "skills/scientific-critical-thinking/references/statistical_pitfalls.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-openrouter-api-key",
+   "description": "Environment variable `OPENROUTER_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Analytical guidance needs no network. Optional figures via the scientific-schematics skill require OPENROUTER_API_KEY and outbound API access to OpenRouter."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/scientific-critical-thinking/SKILL.md"
+  },
+  {
+   "concept": "env-openrouter-api-key",
+   "resolved_by": "requirement:env-openrouter-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/scientific-critical-thinking/SKILL.md"
+ }
+}

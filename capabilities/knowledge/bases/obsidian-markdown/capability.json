@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "obsidianmd",
+ "id": "obsidian-markdown",
+ "version": "1.0.0",
+ "name": "obsidian-markdown",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/obsidianmd/obsidian-skills",
+  "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5",
+  "path": "plugins/obsidian/skills/obsidian-markdown/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/obsidian/skills/obsidian-markdown/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/obsidian/skills/obsidian-markdown/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
+  "plugins/obsidian/skills/obsidian-markdown/references/CALLOUTS.md",
+  "plugins/obsidian/skills/obsidian-markdown/references/EMBEDS.md",
+  "plugins/obsidian/skills/obsidian-markdown/references/PROPERTIES.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): Note%20Name.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/obsidian/skills/obsidian-markdown/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/obsidian/skills/obsidian-markdown/SKILL.md"
+ }
+}

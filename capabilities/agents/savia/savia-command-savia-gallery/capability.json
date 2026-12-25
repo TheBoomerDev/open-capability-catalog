@@ -1,0 +1,109 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/savia-gallery.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Interactive catalogue of commands, skills and agents by role and vertical."
+ },
+ "id": "savia-command-savia-gallery",
+ "judgment": [
+  ".claude/commands/savia-gallery.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-gallery",
+   "purpose": "Catálogo visual/interactivo de comandos, skills y agentes por rol y vertical"
+  }
+ },
+ "name": "savia-gallery",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/savia-gallery.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/SKILL.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/regulatory-compliance/references/aepd-framework.md",
+   "resolved_by": ".claude/skills/regulatory-compliance/references/aepd-framework.md"
+  },
+  {
+   "concept": "docs/best-practices-claude-code.md",
+   "resolved_by": "docs/best-practices-claude-code.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/savia-gallery.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/savia-gallery.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-aepd-compliance",
+  "savia-command-banking-bian",
+  "savia-command-banking-detect",
+  "savia-command-board-flow",
+  "savia-command-sprint-forecast",
+  "savia-command-sprint-plan",
+  "savia-command-sprint-status",
+  "savia-command-vertical-education",
+  "savia-command-vertical-finance",
+  "savia-command-vertical-healthcare",
+  "savia-command-vertical-legal",
+  "savia-skill-regulatory-compliance"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/savia-gallery.md"
+ ],
+ "tags": [
+  "core"
+ ],
+ "version": "0.1.0"
+}

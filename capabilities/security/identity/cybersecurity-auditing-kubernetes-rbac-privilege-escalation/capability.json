@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-auditing-kubernetes-rbac-privilege-escalation",
+ "version": "1.0.0",
+ "name": "auditing-kubernetes-rbac-privilege-escalation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Finds over-permissive RBAC roles and service-account token abuse paths in a Kubernetes cluster using kubectl auth can-i, rbac-police, kubectl-who-can, and rakkess, tracing which subjects can escalate toward cluster-admin. Use when reviewing who can escalate privileges in a cluster, hunting exploitable RoleBindings during an authorized review, or validating least privilege after an RBAC change. Keywords: RBAC, ClusterRoleBinding, service account token, auth can-i, rbac-police, escalate, bind, impersonate. Do not use for designing and applying hardened RBAC - use implementing-rbac-hardening-for-kubernetes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for designing and applying hardened RBAC - use implementing-rbac-hardening-for-kubernetes."
+  ]
+ },
+ "semantics": [
+  "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md",
+  "skills/auditing-kubernetes-rbac-privilege-escalation/references/api-reference.md",
+  "skills/auditing-kubernetes-rbac-privilege-escalation/references/standards.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/auditing-kubernetes-rbac-privilege-escalation/SKILL.md"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cicd-deploy",
+ "version": "1.0.0",
+ "name": "google-cicd-deploy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cicd-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when requested to deploy an application to Google Cloud (GCS, Cloud Run, GKE) or when analyzing an application to determine the best deployment target. **Why**: This skill enforces mandatory security protocols, specifically secret scanning, and guides the selection of the optimal deployment workflow, preventing security risks and inefficient resource use. Activation ensures compliance with these standards and best practices. DO NOT use when designing multi-stage CI/CD pipeline architectures (use `google-cicd-pipeline-design`), managing Cloud Deploy multi-environment release progressions or canary rollouts (use `google-cicd-release-orchestration`), or provisioning infrastructure with Terraform HCL (use `google-cicd-terraform`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT use when designing multi-stage CI/CD pipeline architectures (use `google-cicd-pipeline-design`), managing Cloud Deploy multi-environment release progressions or canary rollouts (use `google-cicd-release-orchestration`), or provisioning infrastructure with Terraform HCL (use `google-cicd-terraform`)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cicd-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cicd-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cicd-deploy/SKILL.md",
+  "skills/cloud/google-cicd-deploy/references/agent_registry_and_binauthz.md",
+  "skills/cloud/google-cicd-deploy/references/attribution.md",
+  "skills/cloud/google-cicd-deploy/references/how_to_deploy_to_gcs_with_gcloud.md",
+  "skills/cloud/google-cicd-deploy/references/how_to_deploy_to_gke_with_kubectl.md",
+  "skills/cloud/google-cicd-deploy/references/how_to_load_deployment_config.md",
+  "skills/cloud/google-cicd-deploy/references/how_to_write_dockerfile.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/google-cicd-deploy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cicd-deploy/SKILL.md"
+ }
+}

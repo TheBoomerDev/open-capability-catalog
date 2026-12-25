@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/savia-labs/DOMAIN.md",
+  "operational": ".claude/skills/savia-labs/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Research, experiments and epistemic audits: hypotheses, preregistration, divergence, blind spots and certificates of ignorance."
+ },
+ "id": "savia-skill-savia-labs",
+ "judgment": [
+  ".claude/skills/savia-labs/SKILL.md",
+  ".claude/skills/savia-labs/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-labs",
+   "purpose": "Usar cuando se investiga, experimenta o audita epistemicamente. Triggers: 'investiga', 'experimento', 'hipotesis', 'preregistro', 'labs', 'divergencia', 'certificado de ignorancia', 'corpus de desconocidos', 'auditoria de reclutamiento', 'federacion epistemica', 'diversidad de calidad', 'desconocidos desconocidos', 'punto ciego', 'preregistrar'."
+  }
+ },
+ "name": "savia-labs",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/savia-labs/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/savia-labs/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/savia-labs/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/savia-labs/DOMAIN.md",
+  ".claude/skills/savia-labs/SKILL.md"
+ ],
+ "tags": [
+  "divergencia",
+  "epistemologia",
+  "experimentos",
+  "investigacion",
+  "labs",
+  "preregistro",
+  "research"
+ ],
+ "version": "0.1.0"
+}

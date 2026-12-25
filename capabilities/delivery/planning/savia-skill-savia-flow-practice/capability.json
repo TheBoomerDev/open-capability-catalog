@@ -1,0 +1,112 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/savia-flow-practice/DOMAIN.md",
+  "operational": ".claude/skills/savia-flow-practice/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Implementacion practica de Savia Flow: dual-track (exploracion + produccion), specs ejecutables y metricas de flujo. Output: board configurado + metricas iniciales."
+  ],
+  "purpose": "Implements Savia Flow with dual-track and flow metrics in a project."
+ },
+ "id": "savia-skill-savia-flow-practice",
+ "judgment": [
+  ".claude/skills/savia-flow-practice/SKILL.md",
+  ".claude/skills/savia-flow-practice/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May read or change data in third-party services.",
+   "May act on infrastructure."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-flow-practice",
+   "purpose": "Usar cuando se implementa Savia Flow con dual-track y métricas de flujo en un proyecto."
+  }
+ },
+ "name": "savia-flow-practice",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/savia-flow-practice/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/savia-flow-practice/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/savia-flow-practice/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-flow-board",
+  "savia-command-flow-intake",
+  "savia-command-flow-metrics",
+  "savia-command-flow-setup",
+  "savia-command-flow-spec",
+  "savia-command-flow-timesheet",
+  "savia-command-flow-velocity",
+  "savia-skill-azure-devops-queries",
+  "savia-skill-capacity-planning",
+  "savia-skill-devops-validation",
+  "savia-skill-pbi-decomposition",
+  "savia-skill-product-discovery",
+  "savia-skill-spec-driven-development",
+  "savia-skill-sprint-management"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/savia-flow-practice/DOMAIN.md",
+  ".claude/skills/savia-flow-practice/SKILL.md"
+ ],
+ "tags": [
+  "dual-track",
+  "methodology",
+  "outcomes",
+  "pm-operations",
+  "savia-flow"
+ ],
+ "version": "0.1.0"
+}

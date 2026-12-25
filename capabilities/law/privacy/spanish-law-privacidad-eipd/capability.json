@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-privacidad-eipd",
+ "version": "1.0.0",
+ "name": "privacidad-eipd",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "privacidad/skills/eipd/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generador de Evaluación de Impacto en Protección de Datos (EIPD) — genera una EIPD en el formato house configurado. Evalúa si es obligatoria según art. 35 RGPD + lista AEPD, estructura el análisis de riesgos y propone medidas de mitigación. Usar cuando se plantee un nuevo tratamiento de datos, un cambio sustancial en uno existente, o el usuario diga \"necesito una EIPD\", \"evaluación de impacto\" o \"¿hay que hacer EIPD?\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "privacidad/skills/eipd/SKILL.md"
+ ],
+ "procedure": [
+  "privacidad/skills/eipd/SKILL.md"
+ ],
+ "judgment": [
+  "privacidad/skills/eipd/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "privacidad/skills/eipd/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "privacidad/skills/eipd/SKILL.md"
+ }
+}

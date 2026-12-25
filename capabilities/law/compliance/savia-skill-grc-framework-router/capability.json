@@ -1,0 +1,100 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/grc-framework-router/DOMAIN.md",
+  "operational": ".claude/skills/grc-framework-router/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Selects governance, risk and compliance frameworks and checks which version is in force."
+ },
+ "id": "savia-skill-grc-framework-router",
+ "judgment": [
+  ".claude/skills/grc-framework-router/SKILL.md",
+  ".claude/skills/grc-framework-router/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "grc-framework-router",
+   "purpose": "Selecciona marcos GRC y verifica vigencia. Usar cuando se prepara una auditoría, se compara normativa o se delimita aplicabilidad."
+  }
+ },
+ "name": "grc-framework-router",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/grc-framework-router/SKILL.md"
+  },
+  {
+   "concept": "docs/grc/README.md",
+   "resolved_by": "docs/grc/README.md"
+  },
+  {
+   "concept": "docs/specs/SE-GRC-001-grc-auditor.spec.md",
+   "resolved_by": "docs/specs/SE-GRC-001-grc-auditor.spec.md"
+  },
+  {
+   "concept": "scripts/grc-audit.py",
+   "resolved_by": "scripts/grc-audit.py"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/grc-framework-router/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/grc-framework-router/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/grc-framework-router/DOMAIN.md",
+  ".claude/skills/grc-framework-router/SKILL.md"
+ ],
+ "tags": [
+  "frameworks",
+  "governance",
+  "grc",
+  "regulation"
+ ],
+ "version": "0.1.0"
+}

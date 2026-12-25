@@ -1,0 +1,119 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "research-with-sources",
+  "version": "1.0.0",
+  "name": "Research with sources",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "research",
+    "sources",
+    "citations",
+    "fact-check"
+  ],
+  "related": [
+    "source-independence",
+    "savia-skill-tech-research-agent",
+    "certify-what-is-unknown"
+  ],
+  "improves": [
+    "savia-skill-web-research"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/.claude/skills/investigar/SKILL.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": ".claude/skills/investigar/SKILL.md",
+      "license": "MIT",
+      "contributes": "Opening each source before citing it: a rule born of a measured failure"
+    },
+    {
+      "name": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/literature-review/SKILL.md",
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "path": "skills/literature-review/SKILL.md",
+      "license": "MIT",
+      "contributes": "Documented, repeatable search"
+    },
+    {
+      "name": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/doublecheck/SKILL.md",
+      "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "path": "skills/doublecheck/SKILL.md",
+      "license": "MIT",
+      "contributes": "Extracting and verifying claims"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Independence of origins"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Investigar con fuentes",
+      "purpose": "Investiga una pregunta, contrasta fuentes que ha abierto de verdad y separa lo comprobado de lo que no. Úsala para comparar opciones, buscar documentación, estado del arte, versiones o verificar una afirmación (research, deep research, sources, fact check, citations)."
+    }
+  },
+  "family": {
+    "purpose": "Researches a question, contrasts sources it has actually opened and separates what is checked from what is not. Use it to compare options, find documentation, state of the art, versions or verify a claim (deep research, fact check, citations).",
+    "inputs": [
+      "The question and the decision it will support",
+      "Limits of time, sources or confidentiality"
+    ],
+    "outputs": [
+      "Answer with reasoned confidence, cited findings and what could not be confirmed"
+    ],
+    "exclusions": [
+      "Questions solved with one lookup",
+      "Designing your own experiment: use preregister-experiments"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Uses the network."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Citing a source that was not opened",
+      "Sending private data in a search"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

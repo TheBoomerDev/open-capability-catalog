@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "hminhphi",
+ "id": "hminhphi-pcb-current-check",
+ "version": "1.0.0",
+ "name": "pcb-current-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/hminhphi/kicad-pcb-workflow",
+  "commit": "7d457ccd2f8246f9cb9e9ef71db79e9de0bae45d",
+  "path": "skills/pcb-current-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Checks whether the power copper of a KiCad board carries its current - DC current flow per net from the .kicad_pcb (zones, tracks, pads, vias on F.Cu/B.Cu), voltage drop, copper loss, current per mm of width and the hot spots, with a picture per net. Use when asked whether a trace, pour, connector pad or via field can take N amps, after moving power parts or reshaping a pour, before ordering a board that carries high current, or to compare two layouts. Not for signal integrity, AC/switching loss or thermal simulation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for signal integrity, AC/switching loss or thermal simulation."
+  ]
+ },
+ "semantics": [
+  "skills/pcb-current-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pcb-current-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pcb-current-check/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns electrical equipment. A mistake can cause electrocution, fire or damage: a qualified person reviews the design before manufacturing or connecting."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/pcb-current-check/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pcb-current-check/SKILL.md"
+ }
+}

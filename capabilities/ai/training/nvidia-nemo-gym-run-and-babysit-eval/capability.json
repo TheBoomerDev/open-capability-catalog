@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nemo-gym-run-and-babysit-eval",
+ "version": "1.0.0",
+ "name": "nemo-gym-run-and-babysit-eval",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nemo-gym-run-and-babysit-eval/SKILL.md"
+ },
+ "family": {
+  "purpose": "Take a NeMo Gym evaluation from a request to a trusted result: compose the eval config when none exists (by following add-model-eval-config, in the same task), submit it, let the resumable Slurm chain continue through walltime limits, preemption and node loss, inspect and recover the run with `gym eval resubmit --recover`, check health and the acceptance gates, and decide when to stop a chain or start a fresh run. The entry point for \"run evaluations on model Y on benchmark Z\", with or without a ready config. Not for building a benchmark or harness (use add-benchmark or add-harness). Triggered by: \"run the eval\", \"run evaluations on model Y on benchmark Z with serving params X\", \"submit this benchmark\", \"the job timed out\", \"the chain stopped\", \"resume the run\", \"recover the run\", \"is the run done\", \"inspect the run\", \"gate the score\", \"restart the evaluation\". Also covers local runs, existing API endpoints, supported agents and Gym task folders.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for building a benchmark or harness (use add-benchmark or add-harness)."
+  ]
+ },
+ "semantics": [
+  "skills/nemo-gym-run-and-babysit-eval/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nemo-gym-run-and-babysit-eval/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nemo-gym-run-and-babysit-eval/SKILL.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/add-model-eval-config.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/benchmark-notes.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/local-and-api.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/local-results.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/supported-agents.md",
+  "skills/nemo-gym-run-and-babysit-eval/references/task-folders.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nemo-gym-run-and-babysit-eval/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nemo-gym-run-and-babysit-eval/SKILL.md"
+ }
+}

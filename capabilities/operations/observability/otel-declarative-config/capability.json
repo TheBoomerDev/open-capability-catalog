@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ollygarden",
+ "id": "otel-declarative-config",
+ "version": "1.0.0",
+ "name": "otel-declarative-config",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ollygarden/opentelemetry-agent-skills",
+  "commit": "2651922d906d2ae43f86d4e44efb4d5574c417b3",
+  "path": "skills/otel-declarative-config/SKILL.md"
+ },
+ "family": {
+  "purpose": "OpenTelemetry declarative YAML configuration for SDK setup. Use when configuring OpenTelemetry SDK providers (tracer, meter, logger), setting up OTLP exporters, defining sampling strategies, or writing otel config files. Triggers on \"otel config\", \"OpenTelemetry YAML\", \"declarative configuration\", \"otelconf\", \"OTEL_CONFIG_FILE\", \"file_format\", \"configure tracing/metrics/logs export\", or when the user is setting up telemetry pipelines via config files rather than code.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/otel-declarative-config/SKILL.md"
+ ],
+ "procedure": [
+  "skills/otel-declarative-config/SKILL.md"
+ ],
+ "judgment": [
+  "skills/otel-declarative-config/SKILL.md",
+  "skills/otel-declarative-config/references/runtime-compatibility.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/otel-declarative-config/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/otel-declarative-config/SKILL.md"
+ },
+ "related": [
+  "otel-python"
+ ]
+}

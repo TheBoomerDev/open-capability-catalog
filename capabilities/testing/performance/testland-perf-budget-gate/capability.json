@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-perf-budget-gate",
+ "version": "1.0.0",
+ "name": "perf-budget-gate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a deploy should be blocked by performance regressions from several tools. Combines k6, JMeter, Gatling or Locust results with Lighthouse CI Web Vitals, applies severity-aware thresholds against the main-branch baseline and returns one go/no-go with per-metric deltas.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md",
+  "plugins/qa-load-testing/skills/perf-budget-gate/references/ci-wiring-and-metric-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-load-testing/skills/perf-budget-gate/SKILL.md"
+ }
+}

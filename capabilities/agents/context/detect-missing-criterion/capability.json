@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "detect-missing-criterion",
+  "version": "1.0.0",
+  "name": "Detect where a criterion is missing",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "disagreement",
+    "policy",
+    "consensus",
+    "guidelines"
+  ],
+  "related": [
+    "savia-skill-consensus-validation",
+    "savia-agent-reconciler",
+    "ask-for-a-decision"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Divergence between instances, with synthetic data; taxonomy of stalls and blind second reading"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Detectar dónde falta criterio",
+      "purpose": "Usa los desacuerdos entre revisores, agentes o equipos para localizar reglas ambiguas o ausentes y proponer una decisión. Úsala cuando dos personas o agentes resuelven igual caso de forma distinta o las etiquetas no coinciden (disagreement, inter-rater, policy gap, guidelines, consensus)."
+    }
+  },
+  "family": {
+    "purpose": "Uses disagreements between reviewers, agents or teams to locate ambiguous or absent rules and propose a decision. Use it when two people or agents solve the same case differently or labels do not match (inter-rater, policy gap, guidelines, consensus).",
+    "inputs": [
+      "The same cases solved by two or more parties, blind to each other"
+    ],
+    "outputs": [
+      "Cases in disagreement, cause and proposed criterion for whoever decides"
+    ],
+    "exclusions": [
+      "Choosing by vote who is right"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Activating the proposed criterion on its own"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

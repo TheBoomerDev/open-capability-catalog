@@ -1,0 +1,129 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-paper-lookup",
+ "version": "1.0.0",
+ "name": "paper-lookup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/paper-lookup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Searches 18 scholarly APIs for papers, preprints, citations, open-access full text, repository records, and journal OA status, and returns results with reproducible provenance. Covers PubMed, PMC, Europe PMC, bioRxiv, medRxiv, arXiv, OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall, OpenCitations, PubTator3, Zenodo, Figshare, ROR, BioStudies, and DOAJ. Use when searching for papers, citations, DOI/PMID/arXiv lookups, abstracts, full text, open-access PDFs, preprints, citation graphs, author publications, biomedical entity annotations, deposited records (Zenodo, Figshare, BioStudies), institution ROR IDs, or any scholarly literature query. Triggers on mentions of any supported database or requests like \"find papers on X\", \"look up this DOI\", \"who cites this paper\", or \"get me the PDF\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/paper-lookup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/paper-lookup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/paper-lookup/SKILL.md",
+  "skills/paper-lookup/references/arxiv.md",
+  "skills/paper-lookup/references/biorxiv.md",
+  "skills/paper-lookup/references/biostudies.md",
+  "skills/paper-lookup/references/core.md",
+  "skills/paper-lookup/references/crossref.md",
+  "skills/paper-lookup/references/doaj.md",
+  "skills/paper-lookup/references/europepmc.md",
+  "skills/paper-lookup/references/figshare.md",
+  "skills/paper-lookup/references/medrxiv.md",
+  "skills/paper-lookup/references/openalex.md",
+  "skills/paper-lookup/references/opencitations.md",
+  "skills/paper-lookup/references/pmc.md",
+  "skills/paper-lookup/references/pubmed.md",
+  "skills/paper-lookup/references/pubtator.md",
+  "skills/paper-lookup/references/ror.md",
+  "skills/paper-lookup/references/semantic-scholar.md",
+  "skills/paper-lookup/references/unpaywall.md",
+  "skills/paper-lookup/references/zenodo.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-core-api-key",
+   "description": "Environment variable `CORE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-ncbi-api-key",
+   "description": "Environment variable `NCBI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openalex-api-key",
+   "description": "Environment variable `OPENALEX_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-s2-api-key",
+   "description": "Environment variable `S2_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Needs network access and curl. The bundled scripts require Python 3.11+ and use only the standard library. No credentials are required; NCBI_API_KEY, S2_API_KEY, CORE_API_KEY, and OPENALEX_API_KEY raise rate limits or unlock full text where noted."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/paper-lookup/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-core-api-key",
+   "resolved_by": "requirement:env-core-api-key"
+  },
+  {
+   "concept": "env-ncbi-api-key",
+   "resolved_by": "requirement:env-ncbi-api-key"
+  },
+  {
+   "concept": "env-openalex-api-key",
+   "resolved_by": "requirement:env-openalex-api-key"
+  },
+  {
+   "concept": "env-s2-api-key",
+   "resolved_by": "requirement:env-s2-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/paper-lookup/SKILL.md"
+ }
+}

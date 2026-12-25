@@ -1,0 +1,98 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/enterprise-analytics/DOMAIN.md",
+  "operational": ".claude/skills/enterprise-analytics/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Metricas empresariales: SPACE, agregacion de portfolio, salud de equipo, matriz de riesgo y forecasting. Para organizaciones con multiples proyectos. Output: dashboard ejecutivo."
+  ],
+  "purpose": "SPACE metrics, portfolio aggregation and enterprise forecasting."
+ },
+ "id": "savia-skill-enterprise-analytics",
+ "judgment": [
+  ".claude/skills/enterprise-analytics/SKILL.md",
+  ".claude/skills/enterprise-analytics/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May act on infrastructure."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "enterprise-analytics",
+   "purpose": "Usar cuando se necesitan métricas SPACE, aggregación de portfolio o forecasting empresarial."
+  }
+ },
+ "name": "enterprise-analytics",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/enterprise-analytics/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/enterprise-metrics.md",
+   "resolved_by": "docs/rules/domain/enterprise-metrics.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/enterprise-analytics/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/enterprise-analytics/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/enterprise-analytics/DOMAIN.md",
+  ".claude/skills/enterprise-analytics/SKILL.md"
+ ],
+ "tags": [
+  "analytics",
+  "forecasting",
+  "portfolio",
+  "reporting",
+  "space-metrics"
+ ],
+ "version": "0.1.0"
+}

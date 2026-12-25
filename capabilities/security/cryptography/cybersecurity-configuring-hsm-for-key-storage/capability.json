@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-configuring-hsm-for-key-storage",
+ "version": "1.0.0",
+ "name": "configuring-hsm-for-key-storage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/configuring-hsm-for-key-storage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures Hardware Security Modules for cryptographic key storage using the PKCS#11 standard interface, covering key generation, signing, encryption, and key management on physical HSMs and SoftHSM2 for development. Use when protecting cryptographic keys so they never leave a hardened device boundary, or when building and testing PKCS#11-based key management workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/configuring-hsm-for-key-storage/SKILL.md"
+ ],
+ "procedure": [
+  "skills/configuring-hsm-for-key-storage/SKILL.md"
+ ],
+ "judgment": [
+  "skills/configuring-hsm-for-key-storage/SKILL.md",
+  "skills/configuring-hsm-for-key-storage/references/api-reference.md",
+  "skills/configuring-hsm-for-key-storage/references/standards.md",
+  "skills/configuring-hsm-for-key-storage/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-cko-secret-key",
+   "description": "Environment variable `CKO_SECRET_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/configuring-hsm-for-key-storage/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-cko-secret-key",
+   "resolved_by": "requirement:env-cko-secret-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/configuring-hsm-for-key-storage/SKILL.md"
+ }
+}

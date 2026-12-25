@@ -1,0 +1,117 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "design-electronic-circuit",
+  "version": "1.0.0",
+  "name": "Design an electronic circuit",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "electronics",
+    "pcb",
+    "kicad",
+    "embedded",
+    "hardware"
+  ],
+  "related": [
+    "kistack-kicad-schematic",
+    "pcba-pcb-layout-review",
+    "hminhphi-pcb-current-check",
+    "ylongw-embedded-review",
+    "acquire-signals-and-telemetry",
+    "build-reproducible-firmware"
+  ],
+  "sources": [
+    {
+      "name": "BackplaneWorks/kistack",
+      "url": "https://github.com/BackplaneWorks/kistack/blob/58081a5bdfb6513918524bbd16a42a7d13b6b1ca/skills/schematic/SKILL.md",
+      "commit": "58081a5bdfb6513918524bbd16a42a7d13b6b1ca",
+      "path": "skills/schematic/SKILL.md",
+      "license": "MIT",
+      "contributes": "Readable, reviewable schematics"
+    },
+    {
+      "name": "Keitark/pcba-design-skills",
+      "url": "https://github.com/Keitark/pcba-design-skills",
+      "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+      "license": "MIT",
+      "contributes": "Review of circuit, board and manufacturing"
+    },
+    {
+      "name": "hminhphi/kicad-pcb-workflow",
+      "url": "https://github.com/hminhphi/kicad-pcb-workflow",
+      "commit": "7d457ccd2f8246f9cb9e9ef71db79e9de0bae45d",
+      "license": "MIT",
+      "contributes": "Track current and verification"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Signal acquisition and measurement contract"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Diseñar un circuito electrónico",
+      "purpose": "Lleva una idea a esquema, componentes, placa y prueba, con márgenes calculados, hojas de datos y verificación antes de fabricar. Úsala para electrónica, PCB, KiCad, microcontroladores, sensores o reparación de baja tensión (electronics, PCB, schematic, KiCad, datasheet, embedded)."
+    }
+  },
+  "family": {
+    "purpose": "Takes an idea to schematic, components, board and test, with calculated margins, datasheets and verification before manufacturing. Use it for electronics, PCB, KiCad, microcontrollers, sensors or low-voltage repair (circuit, schematic, datasheet, embedded).",
+    "inputs": [
+      "Function, power supply, environment and quantity"
+    ],
+    "outputs": [
+      "Schematic, bill of materials, reviewed board and bring-up plan"
+    ],
+    "exclusions": [
+      "Working on the mains: use design-electrical-installation",
+      "Medical or safety equipment without certification"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Prepares files from which hardware will be made."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is mains voltage, high energy or medical use without a qualified person"
+    ],
+    "prohibitions": [
+      "Making up values from a datasheet"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

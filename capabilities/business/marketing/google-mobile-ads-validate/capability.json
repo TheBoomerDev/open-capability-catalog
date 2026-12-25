@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-mobile-ads-validate",
+ "version": "1.0.0",
+ "name": "google-mobile-ads-validate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/ads/google-mobile-ads-validate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Validates a project's Google Mobile Ads (GMA) SDK integration for iOS, Android, or Unity projects. Use when conducting a full pre-launch audit of an app that integrates GMA SDK or when validating any individual GMA SDK integration checks, such as when validating ad unit IDs and ad formats, SKAdNetwork IDs, mediation adapter SDK version compatibility, or ad preloading.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ads/google-mobile-ads-validate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ads/google-mobile-ads-validate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ads/google-mobile-ads-validate/SKILL.md",
+  "skills/ads/google-mobile-ads-validate/references/ad-preloading.md",
+  "skills/ads/google-mobile-ads-validate/references/ad-units.md",
+  "skills/ads/google-mobile-ads-validate/references/application-id.md",
+  "skills/ads/google-mobile-ads-validate/references/google-skadnetwork-ids.md",
+  "skills/ads/google-mobile-ads-validate/references/mediation-adapter-compatibility.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ads/google-mobile-ads-validate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ads/google-mobile-ads-validate/SKILL.md"
+ }
+}

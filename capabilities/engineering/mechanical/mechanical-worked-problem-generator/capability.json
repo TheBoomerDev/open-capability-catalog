@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BaratiLab",
+ "id": "mechanical-worked-problem-generator",
+ "version": "1.0.0",
+ "name": "worked-problem-generator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BaratiLab/mechanical-engineering-skills",
+  "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+  "path": "skills/worked-problem-generator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates textbook-style mechanical engineering problems (statics, mechanics of materials, dynamics, machine design, thermo, fluids, heat transfer) at a chosen difficulty and Bloom level, with full step-by-step solutions verified by running code, plus variants with randomized values for exams. Use when the user wants practice problems, homework, exam questions, quiz items, or worked examples for teaching.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/worked-problem-generator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/worked-problem-generator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/worked-problem-generator/SKILL.md",
+  "skills/worked-problem-generator/references/problem_template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A qualified person reviews engineering calculations before manufacturing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/worked-problem-generator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/worked-problem-generator/SKILL.md"
+ }
+}

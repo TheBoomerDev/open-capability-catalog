@@ -1,0 +1,93 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "control-cloud-identity",
+  "version": "1.0.0",
+  "name": "Control identities and permissions in the cloud",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "iam",
+    "oidc",
+    "least-privilege",
+    "cloud",
+    "rbac"
+  ],
+  "related": [
+    "review-security",
+    "review-infrastructure-change",
+    "operate-kubernetes",
+    "defense-iam-audit"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Federation, policy evaluation, revocation and pipelines"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Controlar identidades y permisos en la nube",
+      "purpose": "Revisa quién puede hacer qué en AWS, Azure, Google Cloud, Kubernetes y pipelines, sustituye claves duraderas por federación y comprueba la revocación. Úsala en auditorías de IAM, OIDC de CI, accesos o salidas de personal (IAM, OIDC, least privilege, workload identity, RBAC)."
+    }
+  },
+  "family": {
+    "purpose": "Reviews who can do what in AWS, Azure, Google Cloud, Kubernetes and pipelines, replaces long-lived keys with federation and checks revocation. Use it in IAM audits, CI OIDC, access or staff departures (least privilege, workload identity, RBAC).",
+    "inputs": [
+      "Accounts, identities and sensitive resources"
+    ],
+    "outputs": [
+      "Map of effective access, corrections and proof of revocation"
+    ],
+    "exclusions": [
+      "Testing access on systems without authorisation"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Permission changes may cut services."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The change could leave administrators without access"
+    ],
+    "prohibitions": [
+      "Widening permissions to hide an error",
+      "Using other people's credentials"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

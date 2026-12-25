@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defense-agent-supply-chain-audit",
+ "version": "1.0.0",
+ "name": "agent-supply-chain-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/agent-supply-chain-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit the extensions AI coding agents load and trust (skills, plugins, marketplaces, hooks, settings, MCP servers, and instruction files like CLAUDE.md, AGENTS.md and .cursor/rules) across Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot. Read-only: inventories each item with its source and pin, greps for hidden instructions, exfiltration, credential reads, persistence, curl|bash and over-broad tool grants, reviews hooks and MCP pinning and tool poisoning, and gives each item a SAFE / CAUTION / DO-NOT-INSTALL verdict. Use when the user mentions 'audit my skills,' 'is this skill malicious,' 'is this skill safe,' 'is this MCP server safe,' 'review CLAUDE.md,' 'review AGENTS.md,' 'plugin security,' 'check my hooks,' 'CODEOWNERS for .claude,' 'audit my MCP servers,' 'agent supply chain,' 'SkillSpector,' 'tool poisoning,' 'rug pull,' 'audit my IDE extensions,' 'is this VS Code extension safe,' 'is this repo safe to open,' or is about to install a skill, plugin, MCP server, or IDE extension.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/agent-supply-chain-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/agent-supply-chain-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/agent-supply-chain-audit/SKILL.md",
+  "skills/agent-supply-chain-audit/references/browser-runtimes.md",
+  "skills/agent-supply-chain-audit/references/change-control.md",
+  "skills/agent-supply-chain-audit/references/content-checks.md",
+  "skills/agent-supply-chain-audit/references/findings-format.md",
+  "skills/agent-supply-chain-audit/references/ide-extensions.md",
+  "skills/agent-supply-chain-audit/references/launch-directories.md",
+  "skills/agent-supply-chain-audit/references/locations.md",
+  "skills/agent-supply-chain-audit/references/mcp-client.md",
+  "skills/agent-supply-chain-audit/references/severity-calibration.md",
+  "skills/agent-supply-chain-audit/references/web-to-agent-bridges.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/agent-supply-chain-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/agent-supply-chain-audit/SKILL.md"
+ }
+}

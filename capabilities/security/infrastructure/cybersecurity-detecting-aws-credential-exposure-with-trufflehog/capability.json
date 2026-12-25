@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "cybersecurity-detecting-aws-credential-exposure-with-trufflehog",
+ "version": "1.0.0",
+ "name": "detecting-aws-credential-exposure-with-trufflehog",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scan source code repositories, CI/CD pipelines, and configuration files for exposed AWS credentials using TruffleHog, git-secrets, and AWS-native detection. Use when integrating secrets scanning into CI/CD, auditing repositories (including git history) for historically committed AWS keys, responding to a GuardDuty alert about credential use from an unexpected location, or verifying credential rotation removed all exposed keys.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md"
+ ],
+ "procedure": [
+  "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md"
+ ],
+ "judgment": [
+  "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md",
+  "skills/detecting-aws-credential-exposure-with-trufflehog/references/api-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-gitlab-token",
+   "description": "Environment variable `GITLAB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  },
+  {
+   "concept": "env-gitlab-token",
+   "resolved_by": "requirement:env-gitlab-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/detecting-aws-credential-exposure-with-trufflehog/SKILL.md"
+ }
+}

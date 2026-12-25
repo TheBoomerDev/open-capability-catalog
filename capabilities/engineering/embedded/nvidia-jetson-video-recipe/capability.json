@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-jetson-video-recipe",
+ "version": "1.0.0",
+ "name": "jetson-video-recipe",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/jetson-video-recipe/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when turning a Jetson encoder use case into one surface-neutral recipe with native Video Codec SDK and PyNvVideoCodec projections.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/jetson-video-recipe/SKILL.md"
+ ],
+ "procedure": [
+  "skills/jetson-video-recipe/SKILL.md"
+ ],
+ "judgment": [
+  "skills/jetson-video-recipe/SKILL.md",
+  "skills/jetson-video-recipe/references/recipes-knobs-and-constraints.md",
+  "skills/jetson-video-recipe/references/recipes-workflow.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/jetson-video-recipe/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/jetson-video-recipe/SKILL.md"
+ }
+}

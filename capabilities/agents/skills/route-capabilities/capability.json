@@ -1,0 +1,114 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "route-capabilities",
+  "version": "1.0.0",
+  "name": "Decide which abilities to load, and when",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "routing",
+    "skills",
+    "capability-map",
+    "tool-selection"
+  ],
+  "related": [
+    "write-capabilities",
+    "manage-context",
+    "mini-harness",
+    "adopt-external-skill",
+    "savia-context-resolver"
+  ],
+  "sources": [
+    {
+      "name": "Savia",
+      "contributes": "Map of capabilities, one line per resource, by category"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Typed graph with origin for each relation and freshness by content"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Per-scope loading and “where to start”"
+    },
+    {
+      "name": "serradura/okf",
+      "url": "https://github.com/serradura/okf/blob/a8f8853c24ceb532e70bbd3061ad631bc6afd04b/skills/okf-principles/SKILL.md",
+      "commit": "a8f8853c24ceb532e70bbd3061ad631bc6afd04b",
+      "path": "skills/okf-principles/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Index first, keyed identity and bounding the worst case"
+    },
+    {
+      "name": "foryourhealth111-pixel/Vibe-Skills",
+      "url": "https://github.com/foryourhealth111-pixel/Vibe-Skills/blob/8a99c4e46026c9c61e408b866bf28fd8ba61f722/SKILL.md",
+      "commit": "8a99c4e46026c9c61e408b866bf28fd8ba61f722",
+      "path": "SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Audit of candidates against the task, with the agent as owner of the choice"
+    },
+    {
+      "name": "Savia",
+      "contributes": "More tools at once make choices worse"
+    }
+  ],
+  "family": {
+    "purpose": "Organises a large set of skills, tools or documents so the orchestrating model finds the right one with few tokens: domains, routes by task, typed relations and measured search. Use it when there are too many skills to list, the wrong ones load or none does (skill routing, tool selection, progressive disclosure, capability map).",
+    "inputs": [
+      "Inventory of abilities",
+      "Real requests, with the one that should be used"
+    ],
+    "outputs": [
+      "Map, routing rules and before-and-after measurement"
+    ],
+    "exclusions": [
+      "Writing one ability: use write-capabilities",
+      "Sending work to another model or provider: use delegate-to-another-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Loading an ability by its popularity instead of the task",
+      "Letting what was loaded widen permissions"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,99 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "owoevan-dev",
+ "id": "owoevan-dev-music-production",
+ "version": "1.0.0",
+ "name": "music-production",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/owoevan-dev/music-skill",
+  "commit": "a3b45fd28a6419acca65430d48190b8448aeafe5",
+  "path": "skills/music-production/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use whenever the user wants original instrumental music, even if they only ask for 'a song' or 'some music': game, film, video or visual novel music, an RPG scene, a horror or anime-opening-style cue, orchestral, baroque, piano, jazz, blues, bossa nova or organ music, pop ballads, rock, metal, EDM, techno, synthwave, chiptune, lo-fi, boom bap or trap beats, an arrangement, a revision of one phrase, editable MIDI, stems or a mix. The agent writes every note into a project file; scripts check the score, play it on sampled instruments (pianos, guitars, basses, drums, orchestra, saxophones, erhu, steel drum, mallets, organ), built-in synthesizers, Surge XT presets and drum machines with player-like timing, dynamics, swing and legato, mix it with buses, sidechain, delays and reverbs, and master it to MIDI, stems, an MP3 and game loops. No audio-generation model: every note can be changed and re-rendered.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/music-production/SKILL.md"
+ ],
+ "procedure": [
+  "skills/music-production/SKILL.md"
+ ],
+ "judgment": [
+  "skills/music-production/SKILL.md",
+  "skills/music-production/references/anime-opening.md",
+  "skills/music-production/references/arrangement.md",
+  "skills/music-production/references/baroque.md",
+  "skills/music-production/references/beats.md",
+  "skills/music-production/references/building-blocks.md",
+  "skills/music-production/references/character-words.md",
+  "skills/music-production/references/climax-and-melody.md",
+  "skills/music-production/references/commands.md",
+  "skills/music-production/references/compose-helpers-blocks.md",
+  "skills/music-production/references/compose-helpers.md",
+  "skills/music-production/references/development-and-groove.md",
+  "skills/music-production/references/electronic-sounds.md",
+  "skills/music-production/references/electronic.md",
+  "skills/music-production/references/film-score.md",
+  "skills/music-production/references/game-music.md",
+  "skills/music-production/references/harmony.md",
+  "skills/music-production/references/instrument-characters.md",
+  "skills/music-production/references/jazz-and-funk.md",
+  "skills/music-production/references/measuring.md",
+  "skills/music-production/references/moods.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+ with NumPy. FluidSynth 2.x and FFmpeg 6 or newer: pinned portable builds on Windows x64, the system packages on Linux and macOS. Sound banks are downloaded once from this project's GitHub release (twenty-six built here, six repacked unchanged from FreePats), each checked by its pinned SHA-256, with each publisher's own download as the fallback. No GPU, no audio model. Needs a shell, internet or the setup's files in a folder, and a folder that persists (tested: Claude Code, Codex)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/music-production/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/music-production/SKILL.md"
+ }
+}

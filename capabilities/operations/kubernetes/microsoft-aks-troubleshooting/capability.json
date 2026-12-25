@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-aks-troubleshooting",
+ "version": "1.0.0",
+ "name": "aks-troubleshooting",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Debug live Azure Kubernetes Service (AKS) incidents with a read-only, evidence-first investigation. WHEN: pod crashes or Pending, CrashLoopBackOff, OOMKilled, ImagePullBackOff, node NotReady, DNS or ingress failure, connectivity timeout, network policy, SNAT exhaustion, node-pool scaling blocked by QuotaExceeded or InsufficientVCPUQuota, upgrade stuck, spot or zone disruption, a bare VMExtensionProvisioningError or AllocationFailed wrapper, an uncataloged capacity symptom, or 'investigate my AKS cluster'. DO NOT USE FOR: packet capture (use aks-network-capture); GPU or model-serving issues (use aks-gpu-inference); cluster creation or provisioning (use azure-kubernetes); cost (use cost-analysis from the optional azure-cost plugin); pod rightsizing (use azure-kubernetes); a fully qualified documented AKS signature with every required nested qualifier (use aks-known-issues); standalone failures on non-AKS Azure resources (use azure-diagnostics). Unqualified errors and open-ended incidents stay here only for AKS.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: packet capture (use aks-network-capture); GPU or model-serving issues (use aks-gpu-inference); cluster creation or provisioning (use azure-kubernetes); cost (use cost-analysis from the optional azure-cost plugin); pod rightsizing (use azure-kubernetes); a fully qualified documented AKS signature with every required nested qualifier (use aks-known-issues); standalone failures on non-AKS Azure resources (use azure-diagnostics)."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/api-server-webhooks-tunnel.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/auto-upgrade-evidence.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/azure-mcp.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/azure-network-path.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/command-flows.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/inspektor-gadget.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/report-template.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/structured-input-modes.md",
+  ".github/plugins/aks-skills/skills/aks-troubleshooting/references/symptom-map.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/aks-skills/skills/aks-troubleshooting/SKILL.md"
+ }
+}

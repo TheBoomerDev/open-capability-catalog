@@ -1,0 +1,107 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "memory-with-approval",
+  "version": "1.0.0",
+  "name": "Agent memory with approval",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "memory",
+    "approval",
+    "prompt-injection",
+    "privacy"
+  ],
+  "related": [
+    "savia-skill-savia-memory",
+    "savia-command-memory-save",
+    "withdraw-a-source"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-008-mcp-proposals.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-008-mcp-proposals.md",
+      "license": "MIT",
+      "contributes": "Proposal, approval tied to the digest and a separate channel"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/contracts/threat-model-v0.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/contracts/threat-model-v0.md",
+      "license": "MIT",
+      "contributes": "Poisoning, impersonation and limits"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Memory with origin and trust levels"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Memoria de agente con aprobación",
+      "purpose": "Diseña u opera una memoria donde el agente propone y la persona decide qué se guarda, con origen, versión, caducidad y defensa contra envenenamiento. Úsala al montar memoria persistente, revisar recuerdos o evitar que texto externo se convierta en instrucción (agent memory, persistence, prompt injection, memory poisoning)."
+    }
+  },
+  "family": {
+    "purpose": "Designs or runs a memory where the agent proposes and the person decides what is stored, with origin, version, expiry and defence against poisoning. Use it to decide what enters a persistent memory, review memories or prevent external text from becoming an instruction (prompt injection, memory poisoning).",
+    "inputs": [
+      "What is to be remembered and why"
+    ],
+    "outputs": [
+      "Reviewable memory proposals or a design of the system"
+    ],
+    "exclusions": [
+      "Notes on the task in progress: use hand-off-and-resume",
+      "How memories are organised and recalled: use build-agent-memory"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Stores persistent information after approval."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Approving its own proposals",
+      "Storing secrets or inferences about the person"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/memory-check.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Health check of every Savia memory layer."
+ },
+ "id": "savia-command-memory-check",
+ "judgment": [
+  ".claude/commands/memory-check.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "memory-check",
+   "purpose": "Health check de las capas de memoria de Savia. Verifica auto-memory, memory-store, vectorial, SQLite cache, knowledge graph, agent memory, personal vault, session-hot e instincts."
+  }
+ },
+ "name": "memory-check",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/memory-check.md"
+  },
+  {
+   "concept": "scripts/install-memory-deps.sh",
+   "resolved_by": "scripts/install-memory-deps.sh"
+  },
+  {
+   "concept": "scripts/knowledge-graph.sh",
+   "resolved_by": "scripts/knowledge-graph.sh"
+  },
+  {
+   "concept": "scripts/memory-check.sh",
+   "resolved_by": "scripts/memory-check.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/memory-check.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/memory-check.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-backup",
+  "savia-command-memory-compress"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/memory-check.md"
+ ],
+ "tags": [
+  "core",
+  "fast"
+ ],
+ "version": "0.1.0"
+}

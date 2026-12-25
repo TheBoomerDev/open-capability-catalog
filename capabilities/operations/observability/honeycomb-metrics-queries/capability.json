@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "honeycombio",
+ "id": "honeycomb-metrics-queries",
+ "version": "1.0.0",
+ "name": "metrics-queries",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/honeycombio/agent-skill",
+  "commit": "82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe",
+  "path": "honeycomb/skills/metrics-queries/SKILL.md"
+ },
+ "family": {
+  "purpose": "Querying OpenTelemetry metrics datasets in Honeycomb, whose rules differ from trace/event datasets: bare COUNT, RATE_SUM, RATE_AVG, RATE_MAX and CONCURRENCY are forbidden, temporal aggregation is automatic, and each metric has its own attributes. Use for gauges, counters, histograms and sums; temporal aggregation (RATE, INCREASE, SUMMARIZE, LAST); finding the metrics dataset, metric names and attributes; unexpected metrics results; infrastructure metrics (CPU, memory, disk I/O, network). Not for instrumenting metrics (use otel-instrumentation), event datasets with \"metrics\" in their name, or conceptual questions (use observability-fundamentals).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for instrumenting metrics (use otel-instrumentation), event datasets with \"metrics\" in their name, or conceptual questions (use observability-fundamentals)."
+  ]
+ },
+ "semantics": [
+  "honeycomb/skills/metrics-queries/SKILL.md"
+ ],
+ "procedure": [
+  "honeycomb/skills/metrics-queries/SKILL.md"
+ ],
+ "judgment": [
+  "honeycomb/skills/metrics-queries/SKILL.md",
+  "honeycomb/skills/metrics-queries/references/metric-types.md",
+  "honeycomb/skills/metrics-queries/references/metrics-query-examples.md",
+  "honeycomb/skills/metrics-queries/references/temporal-aggregation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "honeycomb/skills/metrics-queries/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "honeycomb/skills/metrics-queries/SKILL.md"
+ }
+}

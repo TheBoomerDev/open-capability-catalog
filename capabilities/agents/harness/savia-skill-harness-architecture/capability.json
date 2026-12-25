@@ -1,0 +1,183 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/harness-architecture/DOMAIN.md",
+  "operational": ".claude/skills/harness-architecture/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Designs the architecture of an agent harness: single, orchestrated or meta-harness, long flows and loops."
+ },
+ "id": "savia-skill-harness-architecture",
+ "judgment": [
+  ".claude/skills/harness-architecture/SKILL.md",
+  ".claude/skills/harness-architecture/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "harness-architecture",
+   "purpose": "Diseña la arquitectura de un harness de agentes: único, orquestado o metaharness, flujos largos, bucles, sprints. Usar cuando se diseña o depura un harness, un bucle autónomo o un sprint nocturno."
+  }
+ },
+ "name": "harness-architecture",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/harness-architecture/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/automation-scheduler/SKILL.md",
+   "resolved_by": ".claude/skills/automation-scheduler/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/code-improvement-loop/SKILL.md",
+   "resolved_by": ".claude/skills/code-improvement-loop/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/dag-scheduling/SKILL.md",
+   "resolved_by": ".claude/skills/dag-scheduling/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/antipatrones.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/antipatrones.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/catalogo-patrones.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/catalogo-patrones.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/checklist-diseno.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/checklist-diseno.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/flujos-bucles-sprints.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/flujos-bucles-sprints.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/fuentes.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/fuentes.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/metaharness.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/metaharness.md"
+  },
+  {
+   "concept": ".claude/skills/harness-architecture/references/plantillas.md",
+   "resolved_by": ".claude/skills/harness-architecture/references/plantillas.md"
+  },
+  {
+   "concept": ".claude/skills/overnight-sprint/SKILL.md",
+   "resolved_by": ".claude/skills/overnight-sprint/SKILL.md"
+  },
+  {
+   "concept": "docs/agent-teams-sdd.md",
+   "resolved_by": "docs/agent-teams-sdd.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety-merge-sprint.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety-merge-sprint.md"
+  },
+  {
+   "concept": "docs/rules/domain/autonomous-safety.md",
+   "resolved_by": "docs/rules/domain/autonomous-safety.md"
+  },
+  {
+   "concept": "docs/rules/domain/checker-fail-closed.md",
+   "resolved_by": "docs/rules/domain/checker-fail-closed.md"
+  },
+  {
+   "concept": "docs/rules/domain/loop-phasing.md",
+   "resolved_by": "docs/rules/domain/loop-phasing.md"
+  },
+  {
+   "concept": "docs/rules/domain/maker-checker-protocol.md",
+   "resolved_by": "docs/rules/domain/maker-checker-protocol.md"
+  },
+  {
+   "concept": "docs/rules/domain/remedy-ladder.md",
+   "resolved_by": "docs/rules/domain/remedy-ladder.md"
+  },
+  {
+   "concept": "docs/specs/SE-457-harness-architecture-skill.spec.md",
+   "resolved_by": "docs/specs/SE-457-harness-architecture-skill.spec.md"
+  },
+  {
+   "concept": "scripts/memory-store.sh",
+   "resolved_by": "scripts/memory-store.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/harness-architecture/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/harness-architecture/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-automation-scheduler",
+  "savia-skill-code-improvement-loop",
+  "savia-skill-dag-scheduling",
+  "savia-skill-overnight-sprint",
+  "savia-skill-sprint-management"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/harness-architecture/DOMAIN.md",
+  ".claude/skills/harness-architecture/SKILL.md"
+ ],
+ "tags": [
+  "bucles",
+  "flujos-largos",
+  "harness",
+  "meta",
+  "metaharness",
+  "orquestacion",
+  "sprints"
+ ],
+ "version": "0.1.0"
+}

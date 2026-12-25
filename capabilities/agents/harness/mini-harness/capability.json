@@ -1,0 +1,112 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "mini-harness",
+  "version": "1.0.0",
+  "name": "Mini harness for any model",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "harness",
+    "agent",
+    "local-model",
+    "ollama"
+  ],
+  "related": [
+    "design-agent-harness",
+    "evaluate-agents",
+    "route-capabilities",
+    "execution-contract"
+  ],
+  "sources": [
+    {
+      "name": "Savia",
+      "contributes": "Minimal extensible core"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Agent loop with bounded context"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Large results to files and retiring old ones"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Authority outside the model and stop conditions"
+    }
+  ],
+  "family": {
+    "purpose": "Runs a small agent with any model or provider, cloud or local (Ollama, vLLM, OpenAI, Anthropic…), which loads its abilities from this catalogue on demand to spend few tokens and little context. Use it for an agent without a commercial harness, with a local model, in a script or in CI (lightweight agent, provider agnostic).",
+    "inputs": [
+      "Task and project folder",
+      "Model address and name"
+    ],
+    "outputs": [
+      "Answer, project changes and a log with turns and tokens"
+    ],
+    "exclusions": [
+      "Designing a harness of your own: use design-agent-harness",
+      "Splitting work between commercial harnesses: use delegate-to-another-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md",
+    "scripts/mini.py"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "Run `python3` (3.9 or later, no packages)."
+    },
+    {
+      "id": "a-model-reachable-over",
+      "description": "A model reachable over HTTP. With a key, its name in an environment variable."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Sends the task and what the agent reads to the chosen model.",
+      "May change files and run commands with the permissions granted at start-up."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The turn or token budget runs out",
+      "The same action gives the same result three times"
+    ],
+    "prohibitions": [
+      "Allowing with `--allow` an interpreter or a wildcard that amounts to everything",
+      "Using it as a security barrier against malicious code: commands run with your user"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Mechanics tested with a simulated model; no real model or harness has been measured.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

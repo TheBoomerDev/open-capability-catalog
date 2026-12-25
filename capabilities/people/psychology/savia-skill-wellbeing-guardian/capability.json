@@ -1,0 +1,95 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/wellbeing-guardian/DOMAIN.md",
+  "operational": ".claude/skills/wellbeing-guardian/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Sistema proactivo de bienestar: recordatorios de descanso, alertas fuera de horario, nudges de work-life balance. Configurable por usuario. No bloquea, solo sugiere."
+  ],
+  "purpose": "Watches signals of individual wellbeing in the team."
+ },
+ "id": "savia-skill-wellbeing-guardian",
+ "judgment": [
+  ".claude/skills/wellbeing-guardian/SKILL.md",
+  ".claude/skills/wellbeing-guardian/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "wellbeing-guardian",
+   "purpose": "Usar cuando se monitorizan señales de bienestar individual en el equipo."
+  }
+ },
+ "name": "wellbeing-guardian",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/wellbeing-guardian/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/wellbeing-config.md",
+   "resolved_by": "docs/rules/domain/wellbeing-config.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/wellbeing-guardian/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/wellbeing-guardian/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-wellbeing-guardian"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/wellbeing-guardian/DOMAIN.md",
+  ".claude/skills/wellbeing-guardian/SKILL.md"
+ ],
+ "tags": [
+  "burnout",
+  "communication",
+  "sustainable-pace",
+  "team-health",
+  "wellbeing"
+ ],
+ "version": "0.1.0"
+}

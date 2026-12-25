@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-validate",
+ "version": "1.0.0",
+ "name": "azure-validate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Pre-deployment validation for Azure readiness. Run deep checks on configuration, infrastructure (Bicep or Terraform), RBAC role assignments, managed identity permissions, and prerequisites before deploying. WHEN: validate my app, check deployment readiness, run preflight checks, verify configuration, check if ready to deploy, validate azure.yaml, validate Bicep, test before deploying, troubleshoot deployment errors, validate Azure Functions, validate function app, validate serverless deployment, verify RBAC roles, check role assignments, review managed identity permissions, what-if analysis, validate Container Apps deployment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-validate/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/aspire-functions-secrets.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/global-rules.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/policy-validation.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/README.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azcli/README.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azcli/errors.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azd/README.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azd/aspire.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azd/environment.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/azd/errors.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/bicep/README.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/bicep/errors.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/terraform/README.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/recipes/terraform/errors.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/region-availability.md",
+  ".github/plugins/azure-skills/skills/azure-validate/references/role-verification.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-validate/SKILL.md"
+ }
+}

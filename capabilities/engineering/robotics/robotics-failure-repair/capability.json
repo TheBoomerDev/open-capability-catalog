@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-failure-repair",
+ "version": "1.0.0",
+ "name": "failure-repair",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/failure-repair/SKILL.md"
+ },
+ "family": {
+  "purpose": "How to diagnose and repair a failing robot program from evidence instead of guesses: find the earliest step that went wrong, express geometry in the object's and target's frames, separate perception bugs from motion bugs using belief checks, change one thing per attempt, revert what does not help, fix collisions with collision-aware plans rather than clearance constants and retries, and treat your own account of the last change as unverified. Use this skill whenever a robot run, trial or episode fails, partly succeeds, or behaves differently than expected: \"why did the grasp fail\", \"it keeps dropping the block\", \"placement is off\", \"it worked yesterday\", \"fix the robot program\", a failed rah run, a safety stop, a flaky result, or a report full of failed relations. Use it on simulation and hardware alike.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/failure-repair/SKILL.md"
+ ],
+ "procedure": [
+  "skills/failure-repair/SKILL.md"
+ ],
+ "judgment": [
+  "skills/failure-repair/SKILL.md",
+  "skills/failure-repair/references/report-anatomy.md",
+  "skills/failure-repair/references/symptoms.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/failure-repair/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/failure-repair/SKILL.md"
+ }
+}

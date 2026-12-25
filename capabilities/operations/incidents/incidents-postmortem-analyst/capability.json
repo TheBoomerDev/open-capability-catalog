@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anmolg1997",
+ "id": "incidents-postmortem-analyst",
+ "version": "1.0.0",
+ "name": "postmortem-analyst",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anmolg1997/prepostmortem-skills",
+  "commit": "1d729f64a887f3a5271d24079a2464f32c695e40",
+  "path": "postmortem-analyst/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when analyzing an incident or outage and wanting precedent, researching how real companies failed (config errors, cascading failures, DNS/BGP, data loss, cloud outages), writing or reviewing a postmortem/incident report, running a pre-mortem or FMEA on a risky change or migration plan, mining a directory of past postmortems for recurring patterns, or when the user mentions danluu/post-mortems, incident retrospectives, RCA, blameless postmortems, or \"has anyone else hit this\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "postmortem-analyst/SKILL.md"
+ ],
+ "procedure": [
+  "postmortem-analyst/SKILL.md"
+ ],
+ "judgment": [
+  "postmortem-analyst/SKILL.md",
+  "postmortem-analyst/references/analysis.md",
+  "postmortem-analyst/references/config-errors.md",
+  "postmortem-analyst/references/conflicts.md",
+  "postmortem-analyst/references/database.md",
+  "postmortem-analyst/references/hardware-power-failures.md",
+  "postmortem-analyst/references/methodology.md",
+  "postmortem-analyst/references/other-lists-of-postmortems.md",
+  "postmortem-analyst/references/review-rubric.md",
+  "postmortem-analyst/references/sources.md",
+  "postmortem-analyst/references/taxonomy.md",
+  "postmortem-analyst/references/time.md",
+  "postmortem-analyst/references/uncategorized.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "postmortem-analyst/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "postmortem-analyst/SKILL.md"
+ }
+}

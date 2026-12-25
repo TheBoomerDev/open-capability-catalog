@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "huggingface",
+ "id": "huggingface-gradio",
+ "version": "1.0.0",
+ "name": "huggingface-gradio",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/huggingface-gradio/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build Gradio web UIs and demos in Python. Use when creating, modifying, debugging, or answering questions about Gradio and its capabilities, components, event listeners, or layouts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/huggingface-gradio/SKILL.md"
+ ],
+ "procedure": [
+  "skills/huggingface-gradio/SKILL.md"
+ ],
+ "judgment": [
+  "skills/huggingface-gradio/SKILL.md",
+  "skills/huggingface-gradio/references/api-signatures.md",
+  "skills/huggingface-gradio/references/event-listeners.md",
+  "skills/huggingface-gradio/references/examples.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/huggingface-gradio/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/huggingface-gradio/SKILL.md"
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/architect.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": ".NET architecture design and high-level technical decisions: a new feature, an architectural change, the right layer for a task, dependencies between modules, feasibility before implementing, or structural technical debt."
+ },
+ "id": "savia-agent-architect",
+ "judgment": [
+  ".opencode/agents/architect.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Permission level declared in Savia: L1."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "architect",
+   "purpose": "Diseño de arquitectura .NET y decisiones técnicas de alto nivel. Usar PROACTIVELY cuando: se diseña una nueva feature, se evalúa un cambio arquitectónico, se asigna la capa correcta a una task (Domain / Application / Infrastructure / API), se analiza dependencias entre módulos, o se valida la viabilidad técnica antes de implementar. También para detectar deuda técnica y proponer refactorizaciones estructurales."
+  }
+ },
+ "name": "architect",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/architect.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "docs/rules/domain/agent-prompt-xml-structure.md",
+   "resolved_by": "docs/rules/domain/agent-prompt-xml-structure.md"
+  },
+  {
+   "concept": "docs/rules/domain/architectural-vocabulary.md",
+   "resolved_by": "docs/rules/domain/architectural-vocabulary.md"
+  },
+  {
+   "concept": "docs/templates/adr-template.md",
+   "resolved_by": "docs/templates/adr-template.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/architect.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/architect.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-agent-code-reviewer",
+  "savia-command-security-review",
+  "savia-skill-spec-driven-development"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "program-dotnet"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/architect.md"
+ ],
+ "tags": [
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

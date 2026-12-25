@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-armor-crs-rule-upgrader",
+ "version": "1.0.0",
+ "name": "cloud-armor-crs-rule-upgrader",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+ },
+ "family": {
+  "purpose": "Upgrades Google Cloud Armor security policies from OWASP CRS 3.0 and 3.3 to OWASP CRS 4.22. Preserves signature opt-in and opt-out lists, translates evaluatePreconfiguredExpr to native evaluatePreconfiguredWaf dictionary parameters, remaps signature IDs to v042200, drops retired signature IDs, and updates structured preconfiguredWafConfig fine-tuning exclusions. Evaluates operational risk (High Breaking Change, Medium Attention Required, Low Clean Upgrade) including Method Enforcement breaking changes (PUT/PATCH/DELETE blocking) and sensitivity coverage expansions. Supports both in-place rule upgrades and smooth preview mode deployments with priority spacing and a 200-rule quota guardrail. Use when a user or agent needs to audit, upgrade, or transition Cloud Armor WAF rules to CRS 4.22. Don't use for non-WAF Cloud Armor rules (IP rate-limiting, geo-blocking, reCAPTCHA) or AWS/Azure WAF migrations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for non-WAF Cloud Armor rules (IP rate-limiting, geo-blocking, reCAPTCHA) or AWS/Azure WAF migrations."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md",
+  "skills/cloud/cloud-armor-crs-rule-upgrader/references/attribution.md",
+  "skills/cloud/cloud-armor-crs-rule-upgrader/references/contributing.md",
+  "skills/cloud/cloud-armor-crs-rule-upgrader/references/fine_tuning_and_cel.md",
+  "skills/cloud/cloud-armor-crs-rule-upgrader/references/gcloud_recipes.md",
+  "skills/cloud/cloud-armor-crs-rule-upgrader/references/ruleset_mappings.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Agile-V",
+ "id": "agile-v-sop-adapter",
+ "version": "1.0.0",
+ "name": "agile-v-sop-adapter",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/Agile-V/agile_v_skills",
+  "commit": "1556a3b2403dc9af3bdba8d89ab934dc4bf1839f",
+  "path": "skills/agile-v-sop-adapter/SKILL.md"
+ },
+ "family": {
+  "purpose": "Bind an organization's controlled SOPs (Standard Operating Procedures) to Agile-V controls, artifacts, and Human Gates so Agile-V execution conforms to the SOPs. Load when creating or checking `.agile-v/SOP_BINDING.yaml`, mapping SOP clauses to REQ/ART/TC/gate evidence, or auditing SOP conformance of an agentic run.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/agile-v-sop-adapter/SKILL.md"
+ ],
+ "procedure": [
+  "skills/agile-v-sop-adapter/SKILL.md"
+ ],
+ "judgment": [
+  "skills/agile-v-sop-adapter/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/agile-v-sop-adapter/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/agile-v-sop-adapter/SKILL.md"
+ }
+}

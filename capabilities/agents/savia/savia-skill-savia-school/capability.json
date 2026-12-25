@@ -1,0 +1,124 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/savia-school/DOMAIN.md",
+  "operational": ".claude/skills/savia-school/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Entorno educativo seguro: alias obligatorios, cifrado AES-256 de evaluaciones, rubricas personalizables, portfolio de estudiante, derecho al olvido Art. 17 y exportacion GDPR Art. 15."
+  ],
+  "purpose": "Adapts the workspace to a school environment with minors."
+ },
+ "id": "savia-skill-savia-school",
+ "judgment": [
+  ".claude/skills/savia-school/SKILL.md",
+  ".claude/skills/savia-school/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "savia-school",
+   "purpose": "Usar cuando el workspace se adapta para un entorno educativo con estudiantes menores de edad."
+  }
+ },
+ "name": "savia-school",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/savia-school/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/savia-school/references/school-safety-config.md",
+   "resolved_by": ".claude/skills/savia-school/references/school-safety-config.md"
+  },
+  {
+   "concept": "scripts/savia-school-security.sh",
+   "resolved_by": "scripts/savia-school-security.sh"
+  },
+  {
+   "concept": "scripts/savia-school.sh",
+   "resolved_by": "scripts/savia-school.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/savia-school/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/savia-school/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-command-school-analytics",
+  "savia-command-school-diary",
+  "savia-command-school-enroll",
+  "savia-command-school-evaluate",
+  "savia-command-school-export",
+  "savia-command-school-forget",
+  "savia-command-school-portfolio",
+  "savia-command-school-progress",
+  "savia-command-school-project",
+  "savia-command-school-rubric",
+  "savia-command-school-setup",
+  "savia-command-school-submit"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/savia-school/DOMAIN.md",
+  ".claude/skills/savia-school/SKILL.md"
+ ],
+ "tags": [
+  "education",
+  "gdpr",
+  "governance",
+  "minors",
+  "privacy",
+  "rubrics",
+  "school"
+ ],
+ "version": "0.1.0"
+}

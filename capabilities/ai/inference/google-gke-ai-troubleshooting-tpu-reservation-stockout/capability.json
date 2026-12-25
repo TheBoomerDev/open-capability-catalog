@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gke-ai-troubleshooting-tpu-reservation-stockout",
+ "version": "1.0.0",
+ "name": "gke-ai-troubleshooting-tpu-reservation-stockout",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose and resolve cluster-wide GKE TPU node pool creation or scale-up failures caused by Compute Engine reservation stockouts (GCE_STOCKOUT, ZONE_RESOURCE_POOL_EXHAUSTED) when existing unhealthy or NotReady TPU node pools in the cluster have node auto-repair disabled and hold reserved TPU capacity. Use when TPU node pool creation or scale-up fails with GCE_STOCKOUT, ZONE_RESOURCE_POOL_EXHAUSTED, or ZONE_RESOURCE_POOL_EXHAUSTED_WITH_DETAILS despite having a specific Compute Engine TPU reservation. Don't use for general pod scheduling without a TPU reservation or workload-level container crashes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for general pod scheduling without a TPU reservation or workload-level container crashes."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md",
+  "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/references/attribution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md"
+ }
+}

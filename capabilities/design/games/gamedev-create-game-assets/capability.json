@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gamedev-skills",
+ "id": "gamedev-create-game-assets",
+ "version": "1.0.0",
+ "name": "create-game-assets",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "commit": "2edd54a2af7234030770e862b155057df79988be",
+  "path": "skills/disciplines/create-game-assets/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans, generates or sources, and validates consistent game art: style guides, sprites, pixel art, tilesets, icons and textures, with QA and licence records. Use when making or AI-generating game art, fixing fake transparency, or checking Steam AI disclosure. Not for engine import (`godot-tilemap`, `godot-animation`, `unity-tilemap-2d`), UI layout (`game-ui-ux`) or sound (`audio-design`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for engine import (`godot-tilemap`, `godot-animation`, `unity-tilemap-2d`), UI layout (`game-ui-ux`) or sound (`audio-design`)."
+  ]
+ },
+ "semantics": [
+  "skills/disciplines/create-game-assets/SKILL.md"
+ ],
+ "procedure": [
+  "skills/disciplines/create-game-assets/SKILL.md"
+ ],
+ "judgment": [
+  "skills/disciplines/create-game-assets/SKILL.md",
+  "skills/disciplines/create-game-assets/references/art-direction.md",
+  "skills/disciplines/create-game-assets/references/provenance.md",
+  "skills/disciplines/create-game-assets/references/raster-pipeline.md",
+  "skills/disciplines/create-game-assets/references/three-d-pipeline.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/disciplines/create-game-assets/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/disciplines/create-game-assets/SKILL.md"
+ }
+}

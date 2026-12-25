@@ -1,0 +1,103 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/vault-frontmatter-gate.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: PreToolUse (Edit|Write)"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “vault-frontmatter-gate”: validates the header of vault notes."
+ },
+ "id": "savia-guard-vault-frontmatter-gate",
+ "judgment": [
+  ".claude/hooks/vault-frontmatter-gate.sh"
+ ],
+ "kind": "guard",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "vault-frontmatter-gate",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/vault-frontmatter-gate.sh"
+  },
+  {
+   "concept": ".claude/hooks/data-sovereignty-gate.sh",
+   "resolved_by": ".claude/hooks/data-sovereignty-gate.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/hook-input.sh",
+   "resolved_by": ".claude/hooks/lib/hook-input.sh"
+  },
+  {
+   "concept": "scripts/vault-validate.py",
+   "resolved_by": "scripts/vault-validate.py"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/vault-frontmatter-gate.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/vault-frontmatter-gate.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-guard-data-sovereignty-gate"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Python 3 (`python3`).",
+   "id": "program-python3"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/vault-frontmatter-gate.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

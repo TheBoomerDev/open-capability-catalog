@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-pubmed-database",
+ "version": "1.0.0",
+ "name": "pubmed-database",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/science-skills",
+  "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+  "path": "skills/pubmed_database/SKILL.md"
+ },
+ "family": {
+  "purpose": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/pubmed_database/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pubmed_database/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pubmed_database/SKILL.md",
+  "skills/pubmed_database/references/advanced-linking.md",
+  "skills/pubmed_database/references/advanced-search.md",
+  "skills/pubmed_database/references/bulk-workflows.md",
+  "skills/pubmed_database/references/citation-matching.md",
+  "skills/pubmed_database/references/cross-database-linking.md",
+  "skills/pubmed_database/references/fetch-and-resolve.md",
+  "skills/pubmed_database/references/search-and-discovery.md",
+  "skills/pubmed_database/references/utilities.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ncbi-api-key",
+   "description": "Environment variable `NCBI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/pubmed_database/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ncbi-api-key",
+   "resolved_by": "requirement:env-ncbi-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pubmed_database/SKILL.md"
+ }
+}

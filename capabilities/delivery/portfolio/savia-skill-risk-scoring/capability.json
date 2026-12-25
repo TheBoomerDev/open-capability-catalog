@@ -1,0 +1,92 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/risk-scoring/DOMAIN.md",
+  "operational": ".claude/skills/risk-scoring/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Calcula score de riesgo (0-100) para tasks y PRs. 8 factores: complejidad, seguridad, deps, cobertura, etc. Enruta a nivel de review apropiado (low/medium/high/critical)."
+  ],
+  "purpose": "Calculates the risk of a task to decide the level of review."
+ },
+ "id": "savia-skill-risk-scoring",
+ "judgment": [
+  ".claude/skills/risk-scoring/SKILL.md",
+  ".claude/skills/risk-scoring/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "risk-scoring",
+   "purpose": "Usar cuando se calcula el riesgo de una tarea para decidir el nivel de revisión requerido."
+  }
+ },
+ "name": "risk-scoring",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/risk-scoring/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/risk-scoring/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/risk-scoring/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-architect"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/risk-scoring/DOMAIN.md",
+  ".claude/skills/risk-scoring/SKILL.md"
+ ],
+ "tags": [
+  "escalation",
+  "quality",
+  "review-routing",
+  "risk",
+  "scoring"
+ ],
+ "version": "0.1.0"
+}

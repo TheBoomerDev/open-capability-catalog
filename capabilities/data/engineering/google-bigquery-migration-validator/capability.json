@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-bigquery-migration-validator",
+ "version": "1.0.0",
+ "name": "bigquery-migration-validator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/bigquery-migration-validator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Validates that tables migrated to BigQuery match their source (Teradata, Snowflake, Oracle, Redshift, Databricks, PostgreSQL, SQL Server, MySQL, MariaDB, Hive, Impala, Vertica) with the BigQuery Migration Service validation tool: schema and data type comparison, column aggregate comparison, and row-level data comparison. Use when generating or editing a validation config, running a validation, choosing sampling or partitioning, fixing connection or driver errors, or investigating validation results in BigQuery and Cloud Storage to decide which mismatches to fix. Don't use for SQL translation (use bigquery-migration-sql-translator), extracting source database catalog metadata or query logs, generating SQL scripts (such as COPY INTO) or exporting or unloading source tables to Parquet on Cloud Storage, loading staged files into BigQuery (such as bq load), or general BigQuery query failures and tuning (use bigquery-troubleshooting or bigquery-optimization).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for SQL translation (use bigquery-migration-sql-translator), extracting source database catalog metadata or query logs, generating SQL scripts (such as COPY INTO) or exporting or unloading source tables to Parquet on Cloud Storage, loading staged files into BigQuery (such as bq load), or general BigQuery query failures and tuning (use bigquery-troubleshooting or bigquery-optimization)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/bigquery-migration-validator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/bigquery-migration-validator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/bigquery-migration-validator/SKILL.md",
+  "skills/cloud/bigquery-migration-validator/references/attribution.md",
+  "skills/cloud/bigquery-migration-validator/references/cli.md",
+  "skills/cloud/bigquery-migration-validator/references/configuration.md",
+  "skills/cloud/bigquery-migration-validator/references/connections.md",
+  "skills/cloud/bigquery-migration-validator/references/dialect_mapping.md",
+  "skills/cloud/bigquery-migration-validator/references/investigation.md",
+  "skills/cloud/bigquery-migration-validator/references/performance_tuning.md",
+  "skills/cloud/bigquery-migration-validator/references/results.md",
+  "skills/cloud/bigquery-migration-validator/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/bigquery-migration-validator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/bigquery-migration-validator/SKILL.md"
+ }
+}

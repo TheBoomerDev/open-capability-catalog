@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-data-manager-api-setup",
+ "version": "1.0.0",
+ "name": "data-manager-api-setup",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/ads/data-manager-api-setup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides developers through client library installation and authentication setup steps for the Data Manager API. Use this skill when a user is getting started with the Data Manager API and needs to setup their local environment, install the client library, or setup access to the API. Don't use for implementing audience or event ingestion logic (use the data-manager-api-audience-ingestion or data-manager-api-event-ingestion skills instead), or for debugging UNAUTHENTICATED, PERMISSION_DENIED, or other errors from requests after setup (use the data-manager-api-troubleshooting skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for implementing audience or event ingestion logic (use the data-manager-api-audience-ingestion or data-manager-api-event-ingestion skills instead), or for debugging UNAUTHENTICATED, PERMISSION_DENIED, or other errors from requests after setup (use the data-manager-api-troubleshooting skill)."
+  ]
+ },
+ "semantics": [
+  "skills/ads/data-manager-api-setup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ads/data-manager-api-setup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ads/data-manager-api-setup/SKILL.md",
+  "skills/ads/data-manager-api-setup/references/dotnet.md",
+  "skills/ads/data-manager-api-setup/references/java.md",
+  "skills/ads/data-manager-api-setup/references/node.md",
+  "skills/ads/data-manager-api-setup/references/partner-links.md",
+  "skills/ads/data-manager-api-setup/references/php.md",
+  "skills/ads/data-manager-api-setup/references/python.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ads/data-manager-api-setup/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ads/data-manager-api-setup/SKILL.md"
+ }
+}

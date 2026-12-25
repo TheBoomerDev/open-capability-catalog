@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotics-rig-onboarding",
+ "version": "1.0.0",
+ "name": "rig-onboarding",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/rig-onboarding/SKILL.md"
+ },
+ "family": {
+  "purpose": "How a coding agent gets to know a robot setup (a rig: robot plus cameras and other devices) before writing programs for it: take the operator's description, compare it with what is actually connected, look through each camera and say what it sees, make one small approved motion and measure the result, then write a rig record that later work cites. Use this skill whenever a robot, arm, camera setup or rig is new to the session or has changed: \"this is my SO-101\", \"get to know my robot\", \"set up my arm and cameras\", \"I moved the camera\", \"which port is the follower\", \"check the robot works\", or before the first task on unfamiliar hardware. Also use it when a program fails on a rig nobody has checked recently. Pair it with physical-safety-protocol for the motion step.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rig-onboarding/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rig-onboarding/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rig-onboarding/SKILL.md",
+  "skills/rig-onboarding/references/rig-record.md",
+  "skills/rig-onboarding/references/stacks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rig-onboarding/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rig-onboarding/SKILL.md"
+ }
+}

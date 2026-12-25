@@ -1,0 +1,93 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/adoption-assess.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Assesses the team's AI adoption maturity with the ADKAR model."
+ },
+ "id": "savia-command-adoption-assess",
+ "judgment": [
+  ".claude/commands/adoption-assess.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "adoption-assess",
+   "purpose": "Evaluar madurez de adopción de IA del equipo usando modelo ADKAR"
+  }
+ },
+ "name": "adoption-assess",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/adoption-assess.md"
+  },
+  {
+   "concept": "docs/rules/domain/ai-competency-framework.md",
+   "resolved_by": "docs/rules/domain/ai-competency-framework.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/adoption-assess.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/adoption-assess.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-adoption-plan",
+  "savia-command-adoption-sandbox",
+  "savia-command-adoption-track",
+  "savia-command-sprint-status"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/adoption-assess.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

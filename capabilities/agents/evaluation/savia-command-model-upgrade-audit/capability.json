@@ -1,0 +1,89 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/model-upgrade-audit.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Arguments: [--scope full|agents|skills|rules] [--changed-since ERA-N]"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Audit workspace components for prompt debt that newer models may not need"
+ },
+ "id": "savia-command-model-upgrade-audit",
+ "judgment": [
+  ".claude/commands/model-upgrade-audit.md"
+ ],
+ "kind": "command",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "name": "model-upgrade-audit",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/model-upgrade-audit.md"
+  },
+  {
+   "concept": ".claude/skills/model-upgrade-audit/SKILL.md",
+   "resolved_by": ".claude/skills/model-upgrade-audit/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/model-upgrade-audit.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/model-upgrade-audit.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-model-upgrade-auditor",
+  "savia-skill-model-upgrade-audit"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/model-upgrade-audit.md"
+ ],
+ "tags": [
+  "core",
+  "heavy"
+ ],
+ "version": "0.1.0"
+}

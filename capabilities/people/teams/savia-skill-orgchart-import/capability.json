@@ -1,0 +1,111 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/orgchart-import/DOMAIN.md",
+  "operational": ".claude/skills/orgchart-import/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Importa organigramas (Mermaid, Draw.io XML, Miro) y genera estructura teams/ con departamentos, equipos y miembros. Pipeline de 7 fases. Inverso de diagram-generation orgchart. Pipeline de 7 fases para importar organigramas y generar estructura teams/. Soporta Mermaid, Draw.io XML y Miro. Inverso de diagram-generation orgchart."
+  ],
+  "purpose": "Imports an organisation chart to extract the team structure."
+ },
+ "id": "savia-skill-orgchart-import",
+ "judgment": [
+  ".claude/skills/orgchart-import/SKILL.md",
+  ".claude/skills/orgchart-import/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "orgchart-import",
+   "purpose": "Usar cuando se importa un organigrama para extraer la estructura del equipo."
+  }
+ },
+ "name": "orgchart-import",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/orgchart-import/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/orgchart-import/references/drawio-parser.md",
+   "resolved_by": ".claude/skills/orgchart-import/references/drawio-parser.md"
+  },
+  {
+   "concept": ".claude/skills/orgchart-import/references/mermaid-parser.md",
+   "resolved_by": ".claude/skills/orgchart-import/references/mermaid-parser.md"
+  },
+  {
+   "concept": ".claude/skills/orgchart-import/references/miro-parser.md",
+   "resolved_by": ".claude/skills/orgchart-import/references/miro-parser.md"
+  },
+  {
+   "concept": ".claude/skills/orgchart-import/references/org-model-schema.md",
+   "resolved_by": ".claude/skills/orgchart-import/references/org-model-schema.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/orgchart-import/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/orgchart-import/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-orgchart-import",
+  "savia-command-team-orchestrator"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/orgchart-import/DOMAIN.md",
+  ".claude/skills/orgchart-import/SKILL.md"
+ ],
+ "tags": [
+  "devops",
+  "hierarchy",
+  "import",
+  "orgchart",
+  "teams"
+ ],
+ "version": "0.1.0"
+}

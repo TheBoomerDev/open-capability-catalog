@@ -1,0 +1,95 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/content-fingerprint/DOMAIN.md",
+  "operational": ".claude/skills/content-fingerprint/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Short, deterministic, reproducible identifier derived from content: cache keys, pattern ids and document fingerprints."
+ },
+ "id": "savia-skill-content-fingerprint",
+ "judgment": [
+  ".claude/skills/content-fingerprint/SKILL.md",
+  ".claude/skills/content-fingerprint/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "content-fingerprint",
+   "purpose": "Usar cuando se necesita un identificador corto, deterministico y reproducible derivado del contenido de una cadena o fichero — cache keys, ids de patrones, fingerprints de docs."
+  }
+ },
+ "name": "content-fingerprint",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/content-fingerprint/SKILL.md"
+  },
+  {
+   "concept": "docs/specs/SE-151-content-fingerprint-consolidation.spec.md",
+   "resolved_by": "docs/specs/SE-151-content-fingerprint-consolidation.spec.md"
+  },
+  {
+   "concept": "scripts/content-fingerprint.sh",
+   "resolved_by": "scripts/content-fingerprint.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/content-fingerprint/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/content-fingerprint/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/content-fingerprint/DOMAIN.md",
+  ".claude/skills/content-fingerprint/SKILL.md"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

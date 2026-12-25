@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ollygarden",
+ "id": "otel-profiles",
+ "version": "1.0.0",
+ "name": "otel-profiles",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ollygarden/opentelemetry-agent-skills",
+  "commit": "2651922d906d2ae43f86d4e44efb4d5574c417b3",
+  "path": "skills/otel-profiles/SKILL.md"
+ },
+ "family": {
+  "purpose": "OpenTelemetry profiles signal and the eBPF profiler (otelcol-ebpf-profiler, `profiling` receiver). Use when setting up continuous profiling with OpenTelemetry, deploying the eBPF profiler on Linux hosts, Docker, or Kubernetes (DaemonSet, kind, k3d), building a profiles pipeline, sending OTLP profiles to Pyroscope, Grafana Cloud Profiles, or another backend, getting flame graphs from OTel, enabling off-CPU profiling, or debugging profiler errors about tracefs, PID namespaces, missing pods, or the service.profilesSupport feature gate. Not for SDK tracing or metrics setup.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for SDK tracing or metrics setup."
+  ]
+ },
+ "semantics": [
+  "skills/otel-profiles/SKILL.md"
+ ],
+ "procedure": [
+  "skills/otel-profiles/SKILL.md"
+ ],
+ "judgment": [
+  "skills/otel-profiles/SKILL.md",
+  "skills/otel-profiles/references/backends.md",
+  "skills/otel-profiles/references/kubernetes.md",
+  "skills/otel-profiles/references/nested-containers.md",
+  "skills/otel-profiles/references/receiver.md",
+  "skills/otel-profiles/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/otel-profiles/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/otel-profiles/SKILL.md"
+ }
+}

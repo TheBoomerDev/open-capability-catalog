@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-flake-axis-bisection",
+ "version": "1.0.0",
+ "name": "flake-axis-bisection",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when one test is known to fail intermittently and reading its code has not explained why. Varies one condition at a time (isolation, order, workers, viewport, latency, repetition), counts passes and failures with confidence intervals, and walks shared resources once parallelism is implicated.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md",
+  "plugins/qa-flake-triage/skills/flake-axis-bisection/references/parallel-collision-classes.md",
+  "plugins/qa-flake-triage/skills/flake-axis-bisection/references/reproduction-rate-statistics.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-flake-triage/skills/flake-axis-bisection/SKILL.md"
+ }
+}

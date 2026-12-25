@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "eliransu",
+ "id": "digital-brain-wiki-fold",
+ "version": "1.0.0",
+ "name": "wiki-fold",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/eliransu/digital-brain",
+  "commit": "38f1339d0a02c200a4d0a252338e18a94d80f6dc",
+  "path": "skills/wiki-fold/SKILL.md"
+ },
+ "family": {
+  "purpose": "Rollup of wiki log entries into meta-pages. Reads the last 2^k entries from wiki/log.md, writes a structurally-idempotent fold page to wiki/folds/ that links back to children. Extractive summarization (no invention). Dry-run by default, stdout-only; commit mode writes and accepts that the PostToolUse hook auto-commits. Triggers on: fold the log, run a fold, run wiki-fold, log rollup, roll up log entries.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/wiki-fold/SKILL.md"
+ ],
+ "procedure": [
+  "skills/wiki-fold/SKILL.md"
+ ],
+ "judgment": [
+  "skills/wiki-fold/SKILL.md",
+  "skills/wiki-fold/references/fold-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/wiki-fold/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/wiki-fold/SKILL.md"
+ }
+}

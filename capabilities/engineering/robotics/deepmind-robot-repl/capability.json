@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-robot-repl",
+ "version": "1.0.0",
+ "name": "robot-repl",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+  "path": "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+ },
+ "family": {
+  "purpose": "Persistent live Python REPL daemon for perceive-nudge robot control, live camera snaps, and safe park-before-close teardown. Use by default when driving physical or simulated robots (interactive or pre-script probing). Don't use for non-robotics REPLs, general servers, or pure offline code.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for non-robotics REPLs, general servers, or pure offline code."
+  ]
+ },
+ "semantics": [
+  "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/robotics_planning_and_control/skills/robot-repl/SKILL.md"
+ },
+ "related": [
+  "deepmind-iteration"
+ ]
+}

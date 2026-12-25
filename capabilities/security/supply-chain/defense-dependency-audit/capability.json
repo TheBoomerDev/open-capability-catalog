@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defense-dependency-audit",
+ "version": "1.0.0",
+ "name": "dependency-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/dependency-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit project dependencies, frameworks, languages, and dev tools for known vulnerabilities, CVEs, and security anti-patterns. Use when the user mentions 'dependency audit,' 'npm audit,' 'CVE,' 'vulnerable packages,' 'supply chain security,' 'outdated dependencies,' 'known vulnerabilities,' 'security advisory,' 'package security,' 'framework vulnerability,' 'is this package safe,' 'pnpm audit,' 'yarn audit,' 'bundle audit,' 'patch this CVE,' 'audit fix broke,' 'lockfile diff,' 'dependency confusion,' 'registry redirection,' 'MCP server pinning,' 'lookalike Claude Code package,' 'release pipeline,' or needs to check whether their stack, CI, or release pipeline has known security issues.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dependency-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dependency-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dependency-audit/SKILL.md",
+  "skills/dependency-audit/references/better-auth-expo.md",
+  "skills/dependency-audit/references/ci-release.md",
+  "skills/dependency-audit/references/diff-review.md",
+  "skills/dependency-audit/references/exploitation-signals.md",
+  "skills/dependency-audit/references/findings-format.md",
+  "skills/dependency-audit/references/fixing-safely.md",
+  "skills/dependency-audit/references/python-startup-hooks.md",
+  "skills/dependency-audit/references/runtime-exposure.md",
+  "skills/dependency-audit/references/severity-calibration.md",
+  "skills/dependency-audit/references/source-redirection.md",
+  "skills/dependency-audit/references/undici-nov-2026.md",
+  "skills/dependency-audit/references/verification.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-npm-token",
+   "description": "Environment variable `NPM_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked.",
+   "Use it only on your own systems or with written authorisation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dependency-audit/SKILL.md"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  },
+  {
+   "concept": "env-npm-token",
+   "resolved_by": "requirement:env-npm-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dependency-audit/SKILL.md"
+ }
+}

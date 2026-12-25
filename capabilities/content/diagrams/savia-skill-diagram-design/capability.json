@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/diagram-design/DOMAIN.md",
+  "operational": ".claude/skills/diagram-design/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Editorial design gate for technical diagrams: choose the type, trim complexity and review readability."
+ },
+ "id": "savia-skill-diagram-design",
+ "judgment": [
+  ".claude/skills/diagram-design/SKILL.md",
+  ".claude/skills/diagram-design/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "diagram-design",
+   "purpose": "Puerta de diseño editorial para diagramas. Usar cuando se va a dibujar o redibujar un diagrama técnico y hay que elegir tipo, recortar complejidad y revisar legibilidad."
+  }
+ },
+ "name": "diagram-design",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/diagram-design/SKILL.md"
+  },
+  {
+   "concept": ".claude/agents/diagram-architect.md",
+   "resolved_by": ".claude/agents/diagram-architect.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-design/references/connector-rules.md",
+   "resolved_by": ".claude/skills/diagram-design/references/connector-rules.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-design/references/semantic-patterns.md",
+   "resolved_by": ".claude/skills/diagram-design/references/semantic-patterns.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-design/references/type-selection.md",
+   "resolved_by": ".claude/skills/diagram-design/references/type-selection.md"
+  },
+  {
+   "concept": ".claude/skills/diagram-generation/SKILL.md",
+   "resolved_by": ".claude/skills/diagram-generation/SKILL.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/diagram-design/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/diagram-design/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-diagram-generation",
+  "savia-skill-obscura-browser"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/diagram-design/DOMAIN.md",
+  ".claude/skills/diagram-design/SKILL.md"
+ ],
+ "tags": [
+  "accessibility",
+  "design",
+  "devops",
+  "diagrams",
+  "editorial",
+  "svg"
+ ],
+ "version": "0.1.0"
+}

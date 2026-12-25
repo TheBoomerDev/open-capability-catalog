@@ -1,0 +1,93 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "connect-or-retire",
+  "version": "1.0.0",
+  "name": "Connect or retire",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "dead-code",
+    "unused",
+    "debt",
+    "cleanup"
+  ],
+  "related": [
+    "migrate-and-retire",
+    "simplify-code",
+    "savia-command-debt-analyze"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Audit of seven finished pieces without a consumer"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/adr/ADR-002-vaults-reuse.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/adr/ADR-002-vaults-reuse.md",
+      "license": "MIT",
+      "contributes": "Reuse before building"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Conectar o retirar",
+      "purpose": "Encuentra piezas terminadas que nadie usa y decide, una a una, si conectarlas o quitarlas. Úsala en auditorías de código muerto, proyectos con muchas funciones a medias o antes de construir algo nuevo (dead code, unused, wiring, tech debt, cleanup)."
+    }
+  },
+  "family": {
+    "purpose": "Finds finished pieces nobody uses and decides, one by one, whether to connect or remove them. Use it in dead-code audits, projects with many half-done features or before building something new (unused, wiring, tech debt, cleanup).",
+    "inputs": [
+      "Repository or system"
+    ],
+    "outputs": [
+      "Table of pieces with their real consumer, decision, cost and proof"
+    ],
+    "exclusions": [
+      "Migrating the users of something being retired: use migrate-and-retire"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

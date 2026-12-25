@@ -1,0 +1,108 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "audit-with-evidence",
+  "version": "1.0.0",
+  "name": "Audit with evidence",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "audit",
+    "controls",
+    "compliance",
+    "sampling"
+  ],
+  "related": [
+    "anthropics-audit-support",
+    "anthropics-audit-xls",
+    "keep-accounts",
+    "decide-with-reviewable-evidence",
+    "savia-command-governance-audit"
+  ],
+  "sources": [
+    {
+      "name": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/audit-support/SKILL.md",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "finance/skills/audit-support/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Scope, sampling and classification of deficiencies"
+    },
+    {
+      "name": "anthropics/financial-services",
+      "url": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/vertical-plugins/financial-analysis/skills/audit-xls/SKILL.md",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "path": "plugins/vertical-plugins/financial-analysis/skills/audit-xls/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Reviewing spreadsheets and models"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Compliance audits with traces"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Auditar con evidencia",
+      "purpose": "Planifica y ejecuta una auditoría interna, de cuentas, procesos, sistemas o cumplimiento: criterio, riesgo, muestra, prueba, hallazgo y seguimiento. Úsala para revisar controles, cuentas, ISO, SOX, proveedores o procesos (audit, internal control, sampling, materiality, compliance, findings)."
+    }
+  },
+  "family": {
+    "purpose": "Plans and runs an audit of accounts, processes, systems or compliance: criterion, risk, sample, test, finding and follow-up. Use it to review controls, accounts, ISO, SOX, suppliers or processes (internal control, sampling, materiality).",
+    "inputs": [
+      "Scope, criterion to compare against and period",
+      "Access to records"
+    ],
+    "outputs": [
+      "Working papers, findings with evidence and a follow-up plan"
+    ],
+    "exclusions": [
+      "Issuing a statutory audit opinion: requires a registered auditor"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Independence is missing and cannot be declared"
+    ],
+    "prohibitions": [
+      "Altering evidence",
+      "Issuing a statutory audit opinion without being licensed"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

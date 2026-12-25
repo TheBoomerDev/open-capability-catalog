@@ -1,0 +1,108 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "compare-and-validate-models",
+  "version": "1.0.0",
+  "name": "Compare and validate models",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "benchmark",
+    "evaluation",
+    "validation",
+    "models",
+    "llm-judge"
+  ],
+  "related": [
+    "evaluate-agents",
+    "preregister-experiments",
+    "measure-sycophancy",
+    "train-models",
+    "savia-command-model-upgrade-audit",
+    "serve-models"
+  ],
+  "sources": [
+    {
+      "name": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "license": "MIT",
+      "contributes": "Benchmarks and evaluation frameworks"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/advanced-evaluation/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/advanced-evaluation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Biases of models as judges"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Counting provider failures apart, and adverse results"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Critical failure and the bound with zero failures"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Comparar y validar modelos",
+      "purpose": "Evalúa modelos de lenguaje o predictivos con tus casos, controla contaminación, coste, sesgos y robustez, y evita elegir por una clasificación pública. Úsala al escoger modelo, validar uno antes de producción o diseñar un benchmark (benchmark, model evaluation, leaderboard, validation, LLM judge, drift)."
+    }
+  },
+  "family": {
+    "purpose": "Evaluates language or predictive models on your cases, controls contamination, cost, bias and robustness, and avoids choosing by a public leaderboard. Use it to choose a model, validate one before production or design a benchmark (model evaluation, LLM judge, drift).",
+    "inputs": [
+      "Intended use, candidate models and cases"
+    ],
+    "outputs": [
+      "Comparison with uncertainty, limits and recommended model per use"
+    ],
+    "exclusions": [
+      "Evaluating an agent with tools: use evaluate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

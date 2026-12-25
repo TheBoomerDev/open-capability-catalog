@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-sim2real-iteration",
+ "version": "1.0.0",
+ "name": "sim2real-iteration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+  "path": "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides disciplined MuJoCo robotics sim-to-real controller iteration using robosim_gauntlet verification, preflight scene/goal audits, deterministic episode forking, paired Common Random Numbers, and adversarial robotics critic reviews. Use only when iterating on MuJoCo robot manipulation controllers, triaging contact/safety failures, or comparing controller candidates. Don't use for RL training (use mujoco-playground-rl) or non-robotics tuning.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for RL training (use mujoco-playground-rl) or non-robotics tuning."
+  ]
+ },
+ "semantics": [
+  "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md",
+  "plugins/robotics_simulation/skills/sim2real-iteration/references/critic_rubric.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md"
+ }
+}

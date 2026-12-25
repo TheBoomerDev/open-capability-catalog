@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "nicobailon",
+ "id": "nicobailon-visual-explainer",
+ "version": "1.0.0",
+ "name": "visual-explainer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/nicobailon/visual-explainer",
+  "commit": "916b21212eac7ed002d00ef5dd12695099775521",
+  "path": "plugins/visual-explainer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate self-contained HTML visual explanations for systems, code changes, plans, data, and technical concepts. Use for diagrams, architecture overviews, diff or plan reviews, project recaps, comparison tables, slide decks, animated explainers, narrated MP4 videos, and other visual explanations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/visual-explainer/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/visual-explainer/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/visual-explainer/SKILL.md",
+  "plugins/visual-explainer/references/diagrams.md",
+  "plugins/visual-explainer/references/extras.md",
+  "plugins/visual-explainer/references/kit.md",
+  "plugins/visual-explainer/references/machines.md",
+  "plugins/visual-explainer/references/motion.md",
+  "plugins/visual-explainer/references/plans.md",
+  "plugins/visual-explainer/references/slides.md",
+  "plugins/visual-explainer/references/style-guide.md",
+  "plugins/visual-explainer/references/themes.md",
+  "plugins/visual-explainer/references/video.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires a browser to view generated HTML files. Optional surf-cli for AI image generation."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/visual-explainer/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/visual-explainer/SKILL.md"
+ }
+}

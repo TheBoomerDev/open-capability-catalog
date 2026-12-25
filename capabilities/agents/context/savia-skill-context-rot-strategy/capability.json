@@ -1,0 +1,113 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/context-rot-strategy/DOMAIN.md",
+  "operational": ".claude/skills/context-rot-strategy/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Meta-skill para gestionar context rot en sesiones con ventanas de 1M tokens (Opus 4.7). Rutea entre 5 opciones de gestion de contexto per turno: continue, rewind, /compact con hint, /clear, subagent. Propone proactive compact por encima de 75% antes de auto-compact."
+  ],
+  "purpose": "Decides what to compact when a long session approaches the context limit."
+ },
+ "id": "savia-skill-context-rot-strategy",
+ "judgment": [
+  ".claude/skills/context-rot-strategy/SKILL.md",
+  ".claude/skills/context-rot-strategy/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May use the network.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "context-rot-strategy",
+   "purpose": "Usar cuando una sesión larga se aproxima al límite de contexto y hay que decidir qué compactar."
+  }
+ },
+ "name": "context-rot-strategy",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/context-rot-strategy/SKILL.md"
+  },
+  {
+   "concept": ".claude/settings.json",
+   "resolved_by": ".claude/settings.json"
+  },
+  {
+   "concept": "docs/propuestas/SE-069-context-rot-strategy-skill.md",
+   "resolved_by": "docs/propuestas/SE-069-context-rot-strategy-skill.md"
+  },
+  {
+   "concept": "scripts/context-meter.sh",
+   "resolved_by": "scripts/context-meter.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/context-rot-strategy/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/context-rot-strategy/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-context-optimized-dev"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/context-rot-strategy/DOMAIN.md",
+  ".claude/skills/context-rot-strategy/SKILL.md"
+ ],
+ "tags": [
+  "1m",
+  "compact",
+  "context",
+  "context-engineering",
+  "opus-4-7",
+  "rot",
+  "session"
+ ],
+ "version": "0.1.0"
+}

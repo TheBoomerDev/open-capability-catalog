@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "huggingface",
+ "id": "huggingface-train-sentence-transformers",
+ "version": "1.0.0",
+ "name": "train-sentence-transformers",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/train-sentence-transformers/SKILL.md"
+ },
+ "family": {
+  "purpose": "Train or fine-tune sentence-transformers models across `SentenceTransformer` (bi-encoder, dense or static embedding model for retrieval, similarity, clustering, classification, paraphrase mining, dedup, multimodal), `CrossEncoder` (reranker, pair scoring for two-stage retrieval / pair classification), `SparseEncoder` (SPLADE, sparse embedding model for learned-sparse retrieval), and `MultiVectorEncoder` (ColBERT / late-interaction, per-token embeddings scored with MaxSim). Covers loss selection, hard-negative mining, evaluators, distillation, LoRA, Matryoshka, and Hugging Face Hub publishing. Use for any sentence-transformers training task.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/train-sentence-transformers/SKILL.md"
+ ],
+ "procedure": [
+  "skills/train-sentence-transformers/SKILL.md"
+ ],
+ "judgment": [
+  "skills/train-sentence-transformers/SKILL.md",
+  "skills/train-sentence-transformers/references/base_model_selection.md",
+  "skills/train-sentence-transformers/references/dataset_formats.md",
+  "skills/train-sentence-transformers/references/evaluators_cross_encoder.md",
+  "skills/train-sentence-transformers/references/evaluators_multi_vector_encoder.md",
+  "skills/train-sentence-transformers/references/evaluators_sentence_transformer.md",
+  "skills/train-sentence-transformers/references/evaluators_sparse_encoder.md",
+  "skills/train-sentence-transformers/references/hardware_guide.md",
+  "skills/train-sentence-transformers/references/hf_jobs_execution.md",
+  "skills/train-sentence-transformers/references/losses_cross_encoder.md",
+  "skills/train-sentence-transformers/references/losses_multi_vector_encoder.md",
+  "skills/train-sentence-transformers/references/losses_sentence_transformer.md",
+  "skills/train-sentence-transformers/references/losses_sparse_encoder.md",
+  "skills/train-sentence-transformers/references/model_architectures.md",
+  "skills/train-sentence-transformers/references/prompts_and_instructions.md",
+  "skills/train-sentence-transformers/references/training_args.md",
+  "skills/train-sentence-transformers/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/train-sentence-transformers/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/train-sentence-transformers/SKILL.md"
+ }
+}

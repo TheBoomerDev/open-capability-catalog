@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Keitark",
+ "id": "pcba-pcb-layout-review",
+ "version": "1.0.0",
+ "name": "pcb-layout-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Keitark/pcba-design-skills",
+  "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+  "path": ".agents/skills/pcb-layout-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit, finish, or port PCB placement and routing using circuit intent, mechanical constraints, sourcing evidence, native DRC/connectivity, rendered views, and manufacturing feedback. Use before routing, after autorouting, before fabrication release, when adapting a proven board to another connector, enclosure, platform, or regional variant, or when reviewing layers, GND references, power distribution, decoupling, buses, controlled interfaces, RF keepouts, vias, cost-driving features, opens, or DRC findings.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/pcb-layout-review/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/pcb-layout-review/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/pcb-layout-review/SKILL.md",
+  ".agents/skills/pcb-layout-review/references/connector-stack-and-fanout.md",
+  ".agents/skills/pcb-layout-review/references/eda-adapters.md",
+  ".agents/skills/pcb-layout-review/references/layout-review-checklist.md",
+  ".agents/skills/pcb-layout-review/references/layout-review-record.md",
+  ".agents/skills/pcb-layout-review/references/proven-lessons.md",
+  ".agents/skills/pcb-layout-review/references/variant-porting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns electrical equipment. A mistake can cause electrocution, fire or damage: a qualified person reviews the design before manufacturing or connecting."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/pcb-layout-review/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/pcb-layout-review/SKILL.md"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cameronfreer",
+ "id": "cameronfreer-lean4",
+ "version": "1.0.0",
+ "name": "lean4",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cameronfreer/lean4-skills",
+  "commit": "3f913c66251b8712bb58e6ce83a453fa96e3f94f",
+  "path": "plugins/lean4/skills/lean4/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when editing .lean files, debugging Lean 4 builds (type mismatch, sorry, failed to synthesize instance, axiom warnings, lake build errors), searching mathlib for lemmas, formalizing mathematics in Lean, finding a counterexample to, refuting, or disproving a Lean statement, or learning Lean 4 concepts. Also trigger when the user asks for help with Lean 4, mathlib, or lakefile. Do NOT trigger for Coq/Rocq, Agda, Isabelle, HOL4, Mizar, Idris, Megalodon, or other non-Lean theorem provers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT trigger for Coq/Rocq, Agda, Isabelle, HOL4, Mizar, Idris, Megalodon, or other non-Lean theorem provers."
+  ]
+ },
+ "semantics": [
+  "plugins/lean4/skills/lean4/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/lean4/skills/lean4/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/lean4/skills/lean4/SKILL.md",
+  "plugins/lean4/skills/lean4/references/agent-workflows.md",
+  "plugins/lean4/skills/lean4/references/axiom-elimination.md",
+  "plugins/lean4/skills/lean4/references/calc-patterns.md",
+  "plugins/lean4/skills/lean4/references/command-examples.md",
+  "plugins/lean4/skills/lean4/references/command-invocation.md",
+  "plugins/lean4/skills/lean4/references/compilation-errors.md",
+  "plugins/lean4/skills/lean4/references/compiler-guided-repair.md",
+  "plugins/lean4/skills/lean4/references/compiler-internals.md",
+  "plugins/lean4/skills/lean4/references/cycle-engine.md",
+  "plugins/lean4/skills/lean4/references/disprove-engine.md",
+  "plugins/lean4/skills/lean4/references/domain-patterns.md",
+  "plugins/lean4/skills/lean4/references/ffi-interop.md",
+  "plugins/lean4/skills/lean4/references/grind-tactic.md",
+  "plugins/lean4/skills/lean4/references/handoff-contract.md",
+  "plugins/lean4/skills/lean4/references/instance-pollution.md",
+  "plugins/lean4/skills/lean4/references/json-patterns.md",
+  "plugins/lean4/skills/lean4/references/lean-lsp-server.md",
+  "plugins/lean4/skills/lean4/references/lean-lsp-tools-api.md",
+  "plugins/lean4/skills/lean4/references/lean-phrasebook.md",
+  "plugins/lean4/skills/lean4/references/lean4-custom-syntax.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/lean4/skills/lean4/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/lean4/skills/lean4/SKILL.md"
+ }
+}

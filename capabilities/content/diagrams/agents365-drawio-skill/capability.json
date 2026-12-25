@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Agents365-ai",
+ "id": "agents365-drawio-skill",
+ "version": "1.0.0",
+ "name": "drawio-skill",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Agents365-ai/drawio-skill",
+  "commit": "c1f3c6d4cc201e71dbb295b40f06eb2963fe76f0",
+  "path": "skills/drawio-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and edit draw.io/diagrams.net diagrams as editable `.drawio` files. Covers architecture, UML/ERD/sequence, BPMN, network, and swimlane views authored from a description or converted from code, IaC, SQL, and API schemas, plus sync, query, test, review, export, and publish of existing diagrams. Use when the user asks for draw.io/diagrams.net or an editable diagram; prefer Mermaid/PlantUML when diagrams-as-code is enough.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/drawio-skill/SKILL.md"
+ ],
+ "procedure": [
+  "skills/drawio-skill/SKILL.md"
+ ],
+ "judgment": [
+  "skills/drawio-skill/SKILL.md",
+  "skills/drawio-skill/references/autolayout.md",
+  "skills/drawio-skill/references/ci-gate.md",
+  "skills/drawio-skill/references/cookbook.md",
+  "skills/drawio-skill/references/databricks.md",
+  "skills/drawio-skill/references/derasterize.md",
+  "skills/drawio-skill/references/diagram-ir.md",
+  "skills/drawio-skill/references/diagram-types.md",
+  "skills/drawio-skill/references/live-infra.md",
+  "skills/drawio-skill/references/mcp.md",
+  "skills/drawio-skill/references/mermaid-authoring.md",
+  "skills/drawio-skill/references/pr-bot.md",
+  "skills/drawio-skill/references/security.md",
+  "skills/drawio-skill/references/semantic-workflows.md",
+  "skills/drawio-skill/references/shapes.md",
+  "skills/drawio-skill/references/style-extraction.md",
+  "skills/drawio-skill/references/style-presets.md",
+  "skills/drawio-skill/references/toolbox.md",
+  "skills/drawio-skill/references/troubleshooting.md",
+  "skills/drawio-skill/references/tubemap.md",
+  "skills/drawio-skill/references/xml-authoring.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/drawio-skill/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/drawio-skill/SKILL.md"
+ }
+}

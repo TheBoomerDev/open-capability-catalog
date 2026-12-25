@@ -1,0 +1,98 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "preregister-experiments",
+  "version": "1.0.0",
+  "name": "Preregister experiments and read them honestly",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "experiment",
+    "hypothesis",
+    "statistics",
+    "research"
+  ],
+  "related": [
+    "savia-skill-savia-labs",
+    "evaluate-agents"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Including the review that downgraded one of its own results to exploratory"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/h1-preregistration.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/h1-preregistration.md",
+      "license": "MIT",
+      "contributes": "Conditions, invariants and possible results"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Experimental protocol and refutation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Prerregistrar experimentos y leerlos con honestidad",
+      "purpose": "Fija hipótesis, medida, umbral y análisis antes de ver datos, y evita declarar confirmado lo que el diseño ya garantizaba. Úsala al probar una idea, comparar opciones o revisar un resultado que suena demasiado bien (experiment, hypothesis, preregistration, statistics, validity)."
+    }
+  },
+  "family": {
+    "purpose": "Fixes hypothesis, measure, threshold and analysis before seeing data, and avoids declaring confirmed what the design already guaranteed. Use it to test an idea, compare options or review a result that sounds too good (experimental design, sample size, statistics, validity).",
+    "inputs": [
+      "Question and the decision that depends on it"
+    ],
+    "outputs": [
+      "Preregistration, result with uncertainty and a prudent verdict"
+    ],
+    "exclusions": [
+      "Comparing agents specifically: complete it with evaluate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Changing the criterion after seeing the result without declaring it"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

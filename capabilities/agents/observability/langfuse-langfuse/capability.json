@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "langfuse",
+ "id": "langfuse-langfuse",
+ "version": "1.0.0",
+ "name": "langfuse",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/langfuse/skills",
+  "commit": "e2b82c9d6b83520c1cba5476c98b3f9973f0d42d",
+  "path": "skills/langfuse/SKILL.md"
+ },
+ "family": {
+  "purpose": "Interact with Langfuse and access its documentation: tracing, monitoring, creating datasets, running experiments, and evaluating AI applications. Use when needing to (1) query or modify Langfuse data, (2) look up Langfuse documentation, concepts, integration guides, a feature or SDK usage, or (3) do any AI engineering task (AI observability, prompt engineering/management, evaluation and evaluator management, experimentation, dataset management, evaluation-driven CI/CD, feedback collection). Invoke it for tasks in this scope even when Langfuse is not configured or explicitly mentioned.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/langfuse/SKILL.md"
+ ],
+ "procedure": [
+  "skills/langfuse/SKILL.md"
+ ],
+ "judgment": [
+  "skills/langfuse/SKILL.md",
+  "skills/langfuse/references/ci-cd.md",
+  "skills/langfuse/references/cli.md",
+  "skills/langfuse/references/cost-optimization.md",
+  "skills/langfuse/references/create-dataset.md",
+  "skills/langfuse/references/dashboards.md",
+  "skills/langfuse/references/error-analysis.md",
+  "skills/langfuse/references/instrumentation.md",
+  "skills/langfuse/references/judge-calibration.md",
+  "skills/langfuse/references/prompt-engineering.md",
+  "skills/langfuse/references/prompt-migration.md",
+  "skills/langfuse/references/setting-up-evals.md",
+  "skills/langfuse/references/skill-feedback.md",
+  "skills/langfuse/references/topic-facet-prompts.md",
+  "skills/langfuse/references/topics.md",
+  "skills/langfuse/references/user-feedback.md",
+  "skills/langfuse/references/v4-project-migration.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-langfuse-secret-key",
+   "description": "Environment variable `LANGFUSE_SECRET_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/langfuse/SKILL.md"
+  },
+  {
+   "concept": "env-langfuse-secret-key",
+   "resolved_by": "requirement:env-langfuse-secret-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/langfuse/SKILL.md"
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "source-independence",
+  "version": "1.0.0",
+  "name": "Source independence",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "sources",
+    "corroboration"
+  ],
+  "sources": [
+    {
+      "name": "Exogenous Training (thesis), p. 8",
+      "contributes": "The example “the second source is missing” developed as a Capability"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Independencia de fuentes",
+      "purpose": "Decidir si varias fuentes corroboran una afirmación o repiten un mismo origen."
+    }
+  },
+  "family": {
+    "purpose": "Decides whether several sources corroborate a claim or repeat a single origin. Use it to contrast references, testimonies or studies, to confirm a claim or when a second source is requested (fact check, corroboration).",
+    "inputs": [
+      "A specific claim",
+      "The sources that support it, with access to their references"
+    ],
+    "outputs": [
+      "Sources grouped by origin",
+      "Reasoned verdict: corroborated, single origin or undetermined"
+    ],
+    "exclusions": [
+      "Judging whether the claim is true",
+      "Setting how many sources a specific decision requires",
+      "Resolving who has the authority to decide"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "being-able-to-consult",
+      "description": "Being able to consult the sources and follow their references."
+    },
+    {
+      "id": "a-local-rule-on",
+      "description": "A local rule on what support is enough to act and who decides."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "The origin of a source that would change the verdict cannot be traced",
+      "The local rule on sufficiency is missing and a decision is requested"
+    ],
+    "prohibitions": [
+      "Assuming independence when the origin is unknown"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

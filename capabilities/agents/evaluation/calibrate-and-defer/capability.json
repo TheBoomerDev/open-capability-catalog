@@ -1,0 +1,86 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "calibrate-and-defer",
+  "version": "1.0.0",
+  "name": "Calibrate confidence and know when to defer",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "calibration",
+    "confidence",
+    "decision",
+    "metacognition"
+  ],
+  "related": [
+    "certify-what-is-unknown",
+    "evaluate-agents",
+    "ask-for-a-decision"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Supervision, control and recalibration; measurement of declared confidence and of deferrals"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Calibrar la confianza y saber aplazar",
+      "purpose": "Ajusta cuánto fiarse de un juicio según aciertos anteriores y evidencia, y decide si actuar, pedir datos, replantear o reducir autonomía. Úsala en decisiones automatizadas, agentes que se autoevalúan o estimaciones con confianza (calibration, confidence, postpone, risk, metacognition)."
+    }
+  },
+  "family": {
+    "purpose": "Adjusts how much to trust a judgement by past hits and evidence, and decides whether to act, ask for data, rethink or reduce autonomy. Use it in automated decisions, self-assessing agents or estimates with confidence (calibration, postpone, risk, metacognition).",
+    "inputs": [
+      "Judgement with its confidence and evidence",
+      "History of hits in similar tasks, if any"
+    ],
+    "outputs": [
+      "Recommended action with its reason and a record to check it later"
+    ],
+    "exclusions": [
+      "Cheap, reversible decisions: act and look"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

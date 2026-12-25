@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-test-suite-curation",
+ "version": "1.0.0",
+ "name": "test-suite-curation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/test-suite-curation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit a whole regression suite and prune/restructure it with evidence: per-test coverage fingerprinting, AST near-duplicate clustering, CI-history mining for never-failing and flaky tests, prune decision rules (redundant/obsolete/low-value/keep), smoke/core/extended tiering by risk and defect-detection history, and a defensible \"what we deleted and why\" record. Deletion is destructive — quarantine and human sign-off are mandatory. Use when: \"audit the test suite,\" \"prune redundant tests,\" \"find duplicate tests,\" \"which tests can we delete,\" \"restructure into smoke/core/extended,\" \"is this test pulling its weight,\" \"shrink the regression suite.\" Not for: Judging whether an individual test is WELL-WRITTEN (smells, assertions) — that is ai-qa-review. Healing one flaky test at runtime — that is test-reliability. Bulk selector regeneration after a UI refactor — that is selector-drift-recovery. Related: ai-qa-review, coverage-analysis, test-reliability, risk-based-testing, qa-project-context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/test-suite-curation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/test-suite-curation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/test-suite-curation/SKILL.md",
+  "skills/test-suite-curation/references/audit-record.md",
+  "skills/test-suite-curation/references/ci-history-mining.md",
+  "skills/test-suite-curation/references/clustering.md",
+  "skills/test-suite-curation/references/coverage-fingerprinting.md",
+  "skills/test-suite-curation/references/destructive-safety.md",
+  "skills/test-suite-curation/references/mutation-confirmation.md",
+  "skills/test-suite-curation/references/tiering.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/test-suite-curation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/test-suite-curation/SKILL.md"
+ }
+}

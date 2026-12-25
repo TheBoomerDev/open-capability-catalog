@@ -1,0 +1,103 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "instrument-and-operate",
+  "version": "1.0.0",
+  "name": "Instrument so you can operate",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "observability",
+    "logging",
+    "metrics",
+    "tracing",
+    "alerts"
+  ],
+  "related": [
+    "savia-command-obs-status",
+    "savia-command-incident-postmortem"
+  ],
+  "sources": [
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/observability-and-instrumentation/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/observability-and-instrumentation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Questions first, the right signal and the entry point"
+    },
+    {
+      "name": "google/skills",
+      "url": "https://github.com/google/skills/blob/89b3b354b947a4a19d5f729591f52c4542526eb4/skills/cloud/cloud-monitoring-alert-configuration/SKILL.md",
+      "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+      "path": "skills/cloud/cloud-monitoring-alert-configuration/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Latency, traffic, errors and saturation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Instrumentar para poder operar",
+      "purpose": "Añade registros, métricas, trazas y alertas que respondan a las preguntas de quien atienda un fallo. Úsala al crear funciones para producción, integraciones, trabajos en segundo plano o al revisar alertas (observability, logging, metrics, tracing, alerts, SLO)."
+    }
+  },
+  "family": {
+    "purpose": "Adds logs, metrics, traces and alerts that answer the questions of whoever attends a failure. Use it when creating production features, integrations or background jobs, or when reviewing alerts (observability, OpenTelemetry, logging, monitoring, SLO).",
+    "inputs": [
+      "Feature or service",
+      "Who will attend it when it fails"
+    ],
+    "outputs": [
+      "Useful telemetry, actionable alerts and proof that they work"
+    ],
+    "exclusions": [
+      "A failure happening now: use respond-and-learn-from-incidents or debug-root-cause",
+      "Traces of an AI agent: use trace-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Emits telemetry."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Logging secrets or personal data"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

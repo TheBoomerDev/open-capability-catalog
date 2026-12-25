@@ -1,0 +1,117 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/git-secret-scanner/DOMAIN.md",
+  "operational": ".claude/skills/git-secret-scanner/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Escaneo de secrets en historial git con gitleaks. Clasificación CRITICAL/HIGH/MEDIUM/LOW. Output: JSONL + summary MD en output/security/."
+  ],
+  "purpose": "Scans git history or pending commits with gitleaks before publishing or after a suspected leak."
+ },
+ "id": "savia-skill-git-secret-scanner",
+ "judgment": [
+  ".claude/skills/git-secret-scanner/SKILL.md",
+  ".claude/skills/git-secret-scanner/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send messages or post to external services.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "git-secret-scanner",
+   "purpose": "Escanea el historial git o los commits pendientes con gitleaks. Usar cuando haya que comprobar que no se filtran secretos antes de publicar, o tras sospechar una fuga en un repo."
+  }
+ },
+ "name": "git-secret-scanner",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/git-secret-scanner/SKILL.md"
+  },
+  {
+   "concept": "scripts/git-history-secret-remediate.sh",
+   "resolved_by": "scripts/git-history-secret-remediate.sh"
+  },
+  {
+   "concept": "scripts/git-history-secret-scan.sh",
+   "resolved_by": "scripts/git-history-secret-scan.sh"
+  },
+  {
+   "concept": "scripts/install-prepush-hook.sh",
+   "resolved_by": "scripts/install-prepush-hook.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/git-secret-scanner/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/git-secret-scanner/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Docker (`docker`).",
+   "id": "program-docker"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/git-secret-scanner/DOMAIN.md",
+  ".claude/skills/git-secret-scanner/SKILL.md"
+ ],
+ "tags": [
+  "git-history",
+  "gitleaks",
+  "pre-push",
+  "secret",
+  "security"
+ ],
+ "version": "0.1.0"
+}

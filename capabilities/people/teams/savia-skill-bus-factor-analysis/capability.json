@@ -1,0 +1,136 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/bus-factor-analysis/DOMAIN.md",
+  "operational": ".claude/skills/bus-factor-analysis/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Skill de deteccion de riesgo de conocimiento. Analiza git history para identificar modulos con un unico conocedor y genera planes de mitigacion."
+  ],
+  "purpose": "Detects the bus factor by module in a git repository and warns when only one developer knows a critical module."
+ },
+ "id": "savia-skill-bus-factor-analysis",
+ "judgment": [
+  ".claude/skills/bus-factor-analysis/SKILL.md",
+  ".claude/skills/bus-factor-analysis/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "bus-factor-analysis",
+   "purpose": "Detecta el Bus Factor por modulo en un repositorio git usando el algoritmo CST(change-size-ratio). Genera JSON con BF, owners, riesgo, y avisa cuando un solo dev conoce un modulo critico."
+  }
+ },
+ "name": "bus-factor-analysis",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/bus-factor-analysis/SKILL.md"
+  },
+  {
+   "concept": ".claude/hooks/bus-factor-warn.sh",
+   "resolved_by": ".claude/hooks/bus-factor-warn.sh"
+  },
+  {
+   "concept": ".claude/skills/bus-factor-analysis/DOMAIN.md",
+   "resolved_by": ".claude/skills/bus-factor-analysis/DOMAIN.md"
+  },
+  {
+   "concept": "docs/rules/domain/bus-factor-protocol.md",
+   "resolved_by": "docs/rules/domain/bus-factor-protocol.md"
+  },
+  {
+   "concept": "scripts/bus-factor-distribute.sh",
+   "resolved_by": "scripts/bus-factor-distribute.sh"
+  },
+  {
+   "concept": "scripts/bus-factor-report.sh",
+   "resolved_by": "scripts/bus-factor-report.sh"
+  },
+  {
+   "concept": "scripts/bus-factor-scan.py",
+   "resolved_by": "scripts/bus-factor-scan.py"
+  },
+  {
+   "concept": "scripts/bus-factor-scan.sh",
+   "resolved_by": "scripts/bus-factor-scan.sh"
+  },
+  {
+   "concept": "scripts/context-dome-generate.sh",
+   "resolved_by": "scripts/context-dome-generate.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/bus-factor-analysis/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/bus-factor-analysis/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-guard-bus-factor-warn",
+  "savia-skill-context-dome",
+  "savia-skill-human-code-map"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/bus-factor-analysis/DOMAIN.md",
+  ".claude/skills/bus-factor-analysis/SKILL.md"
+ ],
+ "tags": [
+  "bus-factor",
+  "git-analysis",
+  "knowledge-graph",
+  "resilience",
+  "risk"
+ ],
+ "version": "0.1.0"
+}

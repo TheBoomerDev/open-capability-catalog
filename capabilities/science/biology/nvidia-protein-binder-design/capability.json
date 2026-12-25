@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-protein-binder-design",
+ "version": "1.0.0",
+ "name": "protein-binder-design",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use whenever a user plans or runs an RFdiffusion → ProteinMPNN → Boltz2/OpenFold3 binder workflow, including preparation-only backbone/sequence/refold handoffs, lineage and validation criteria. RFD4 and Proteina-Complexa co-design use their own workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md",
+  "plugins/nvidia-bionemo/skills/protein-binder-design/references/local-nim-setup.md",
+  "plugins/nvidia-bionemo/skills/protein-binder-design/references/manifest.md",
+  "plugins/nvidia-bionemo/skills/protein-binder-design/references/pipeline.md",
+  "plugins/nvidia-bionemo/skills/protein-binder-design/references/validation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-nvidia-api-key",
+   "description": "Environment variable `NVIDIA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "numpy>=1.24; requests>=2.28"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-nvidia-api-key",
+   "resolved_by": "requirement:env-nvidia-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/nvidia-bionemo/skills/protein-binder-design/SKILL.md"
+ }
+}

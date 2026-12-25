@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-income-tax",
+ "version": "1.0.0",
+ "name": "es-foral-income-tax",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-income-tax/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compute 2026 resident personal income tax in Bizkaia, Álava, Gipuzkoa and Navarra for ordinary employees and sole traders. Covers the competent administration, employment and business net income, general and savings baskets, pension reductions, complete tax scales, personal and family credits, home and ordinary charitable relief, joint assessment, foreign-tax credit and annual settlement. Use for IRPF foral, renta Navarra, Hacienda Foral, EPSV, general quota, savings quota, family deductions and the distinction between withholding administration and final residence taxation. The four systems have different bases and relief rules. Check the actual territory, income category, family facts, elections and carryforwards before applying a table.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-income-tax/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-income-tax/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-income-tax/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-income-tax/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-income-tax/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-corporate-tax",
+  "openaccountants-es-foral-income-tax-basque-credits",
+  "openaccountants-es-foral-income-tax-foreign-assignment",
+  "openaccountants-es-foral-income-tax-instalments",
+  "openaccountants-es-foral-income-tax-investment-credits",
+  "openaccountants-es-foral-income-tax-navarra-credits",
+  "openaccountants-es-foral-income-tax-savings"
+ ]
+}

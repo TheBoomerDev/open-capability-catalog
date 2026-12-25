@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-cost-analysis",
+ "version": "1.0.0",
+ "name": "cost-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze actual Azure spend, bill changes, and AKS or AI costs. WHEN: \"Azure cost breakdown\", \"most expensive resources\", \"why did my bill increase\", \"cost spike\", \"unexpected charge\", \"Cosmos DB charges\", \"Foundry model costs\", \"AKS cluster cost\", \"namespace cost\", \"enable AKS cost analysis\", \"idle AKS capacity\". DO NOT USE FOR: forecasts, pricing estimates, rightsizing, commitments, or budgets.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: forecasts, pricing estimates, rightsizing, commitments, or budgets."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/ai-cost-analysis.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/aks-anomaly.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/aks-cost-analysis.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/aks-enablement.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-investigation.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/dimensions-by-scope.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/error-handling.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/examples.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/guardrails.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/request-body-schema.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/cost-query/workflow.md",
+  ".github/plugins/azure-cost/skills/cost-analysis/references/tools-and-safety.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-cost/skills/cost-analysis/SKILL.md"
+ }
+}

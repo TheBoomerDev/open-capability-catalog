@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-concursal-diagnostico",
+ "version": "1.0.0",
+ "name": "concursal-diagnostico",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "concursal/skills/diagnostico/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analiza la situación de un deudor frente al Texto Refundido de la Ley Concursal (TRLC) para determinar si existe insolvencia actual o inminente, evalúa el presupuesto subjetivo y recomienda la vía procedimental más adecuada: comunicación del art. 583 (pre-concurso) o solicitud de concurso directo. Usar cuando el usuario dice \"diagnóstico de insolvencia\", \"¿estoy en situación concursal?\", \"evalúa la situación del deudor\", o aporta datos financieros de una empresa en dificultades.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "concursal/skills/diagnostico/SKILL.md"
+ ],
+ "procedure": [
+  "concursal/skills/diagnostico/SKILL.md"
+ ],
+ "judgment": [
+  "concursal/skills/diagnostico/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "concursal/skills/diagnostico/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "concursal/skills/diagnostico/SKILL.md"
+ }
+}

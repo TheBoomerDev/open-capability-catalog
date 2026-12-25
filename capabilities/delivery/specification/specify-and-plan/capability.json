@@ -1,0 +1,126 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "specify-and-plan",
+  "version": "1.0.0",
+  "name": "Specify and plan",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "spec",
+    "plan",
+    "tasks",
+    "tickets",
+    "sdd"
+  ],
+  "related": [
+    "savia-skill-spec-driven-development",
+    "savia-command-spec-generate",
+    "clarify-before-building",
+    "orchestrate-agents",
+    "review-specifications"
+  ],
+  "sources": [
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/writing-plans/SKILL.md",
+      "license": "MIT",
+      "contributes": "Writing for someone who does not know the code, and task size"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-tickets/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "license": "MIT",
+      "contributes": "Vertical slices, dependencies and expand-contract"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-spec/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "license": "MIT",
+      "contributes": "Decisions without details that expire"
+    },
+    {
+      "name": "OthmanAdi/planning-with-files",
+      "url": "https://github.com/OthmanAdi/planning-with-files/blob/82adfce16fc17cafae3b4c1d6999208fe8645a7c/skills/planning-with-files/SKILL.md",
+      "commit": "82adfce16fc17cafae3b4c1d6999208fe8645a7c",
+      "path": "skills/planning-with-files/SKILL.md",
+      "license": "MIT",
+      "contributes": "Later corrections replace only what they contradict"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/criterio.md",
+      "license": "MIT",
+      "contributes": "Resumption test"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Especificar y planificar",
+      "purpose": "Convierte una intención acordada en una especificación verificable y en tareas que otro agente o persona pueda ejecutar sin la conversación. Úsala en trabajos de varios pasos, para repartir tareas o antes de delegar (spec, plan, tickets, tasks, PRD técnico)."
+    }
+  },
+  "family": {
+    "purpose": "Turns an agreed intention into a verifiable specification and tasks that another agent or person can carry out without the conversation. Use it for multi-step work, to split tasks or before delegating (spec, plan a feature, tickets, tasks, technical PRD).",
+    "inputs": [
+      "Agreed scope",
+      "Knowledge of the current system"
+    ],
+    "outputs": [
+      "Specification and tasks with dependencies and their own check"
+    ],
+    "exclusions": [
+      "Changes that fit in one message",
+      "Deciding which product to build: use discover-product"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

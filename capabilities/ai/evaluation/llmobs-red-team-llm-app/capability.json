@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ContextJet-ai",
+ "id": "llmobs-red-team-llm-app",
+ "version": "1.0.0",
+ "name": "red-team-llm-app",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/ContextJet-ai/awesome-llm-observability",
+  "commit": "dce6e9d0f1309eceb32f4bd3f9ceecc8bc51a38d",
+  "path": "skills/red-team-llm-app/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this to adversarially test an LLM/agent app before attackers do - prompt injection, jailbreaks, data exfiltration, tool misuse, and unsafe output. Trigger on \"red team my LLM\", \"test for prompt injection\", \"is my agent secure\", \"jailbreak testing\", \"security review of my AI app\", especially before shipping anything customer-facing or with tools/data access. Test systematically against the known attack classes, not ad-hoc.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/red-team-llm-app/SKILL.md"
+ ],
+ "procedure": [
+  "skills/red-team-llm-app/SKILL.md"
+ ],
+ "judgment": [
+  "skills/red-team-llm-app/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/red-team-llm-app/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/red-team-llm-app/SKILL.md"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-variant-analysis",
+ "version": "1.0.0",
+ "name": "variant-analysis",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/variant-analysis/skills/variant-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Hunts for the other instances of a bug already found — the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for initial discovery with no bug in hand."
+  ]
+ },
+ "semantics": [
+  "plugins/variant-analysis/skills/variant-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/variant-analysis/skills/variant-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/variant-analysis/skills/variant-analysis/SKILL.md",
+  "plugins/variant-analysis/skills/variant-analysis/references/reporting.md",
+  "plugins/variant-analysis/skills/variant-analysis/references/root-cause.md",
+  "plugins/variant-analysis/skills/variant-analysis/references/searching.md",
+  "plugins/variant-analysis/skills/variant-analysis/references/triage.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/variant-analysis/skills/variant-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/variant-analysis/skills/variant-analysis/SKILL.md"
+ }
+}

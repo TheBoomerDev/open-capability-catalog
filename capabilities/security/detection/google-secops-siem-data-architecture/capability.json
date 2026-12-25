@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-secops-siem-data-architecture",
+ "version": "1.0.0",
+ "name": "secops-siem-data-architecture",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/secops-siem-data-architecture/SKILL.md"
+ },
+ "family": {
+  "purpose": "Designs Google SecOps SIEM data architectures, Bindplane OP (observiq-otel-collector) Dual Replication (365-day hot search + Cloud Storage WORM), chronicle/googlecloud exporters, OTTL filter/transform and logProcessingPipelines processors, multi-tenant MSSP namespaces, storage tiering, Data Export API, BigQuery/BigLake retention, rehydration, Cloud DLP sanitization, and compliance architectures (OMB M-26-14, CISA LRA, NIST SP 800-92r1, DoW OT Zero Trust, CDM HWAM/SWAM, OMB M-25-21, DISA SRG IL4/IL5/IL6, IRS Pub 1075, CJIS, MARS-E, NERC CIP). Use when designing SIEM ingestion pipelines, OTTL processors, Data Export/BigQuery retention, or compliance logging architectures. Don't use for OS-level audit policies (use secops-logging-best-practices), YARA-L 2.0 rules (use secops-detection-engineering), threat hunting (use secops-hunt), or alert triage (use secops-triage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for OS-level audit policies (use secops-logging-best-practices), YARA-L 2.0 rules (use secops-detection-engineering), threat hunting (use secops-hunt), or alert triage (use secops-triage)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/secops-siem-data-architecture/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/secops-siem-data-architecture/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/secops-siem-data-architecture/SKILL.md",
+  "skills/cloud/secops-siem-data-architecture/references/01_cisa_lra_and_omb_m26_14_architecture.md",
+  "skills/cloud/secops-siem-data-architecture/references/02_pipeline_engineering_normalization_and_integrity.md",
+  "skills/cloud/secops-siem-data-architecture/references/03_zero_trust_visibility_cdm_and_ai_governance.md",
+  "skills/cloud/secops-siem-data-architecture/references/04_siem_tco_storage_tiering_and_benchmarking.md",
+  "skills/cloud/secops-siem-data-architecture/references/attribution.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/secops-siem-data-architecture/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/secops-siem-data-architecture/SKILL.md"
+ }
+}

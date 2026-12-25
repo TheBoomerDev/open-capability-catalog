@@ -1,0 +1,106 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-citation-management",
+ "version": "1.0.0",
+ "name": "citation-management",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/citation-management/SKILL.md"
+ },
+ "family": {
+  "purpose": "Comprehensive citation management for academic research. Search OpenAlex, PubMed, and Google Scholar for papers, extract accurate metadata, validate citations, and generate properly formatted BibTeX entries. This skill should be used when you need to find papers, verify citation information, convert DOIs to BibTeX, or ensure reference accuracy in scientific writing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/citation-management/SKILL.md"
+ ],
+ "procedure": [
+  "skills/citation-management/SKILL.md"
+ ],
+ "judgment": [
+  "skills/citation-management/SKILL.md",
+  "skills/citation-management/references/api_contracts.md",
+  "skills/citation-management/references/best_practices.md",
+  "skills/citation-management/references/bibtex_formatting.md",
+  "skills/citation-management/references/citation_validation.md",
+  "skills/citation-management/references/core_workflow.md",
+  "skills/citation-management/references/example_workflows.md",
+  "skills/citation-management/references/google_scholar_search.md",
+  "skills/citation-management/references/metadata_extraction.md",
+  "skills/citation-management/references/pubmed_search.md",
+  "skills/citation-management/references/script_reference.md",
+  "skills/citation-management/references/search_strategies.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ncbi-api-key",
+   "description": "Environment variable `NCBI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openalex-api-key",
+   "description": "Environment variable `OPENALEX_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.9+ with requests. Google Scholar search additionally needs scholarly. Needs network access to api.openalex.org, api.crossref.org, eutils.ncbi.nlm.nih.gov, pmc.ncbi.nlm.nih.gov, doi.org, export.arxiv.org, and api.datacite.org."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/citation-management/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ncbi-api-key",
+   "resolved_by": "requirement:env-ncbi-api-key"
+  },
+  {
+   "concept": "env-openalex-api-key",
+   "resolved_by": "requirement:env-openalex-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/citation-management/SKILL.md"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-isaac-mission-control-showcase",
+ "version": "1.0.0",
+ "name": "isaac-mission-control-showcase",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/isaac-mission-control-showcase/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run and validate an end-to-end Mission Control showcase with a locally installed Isaac Sim launched in its GUI window, driven through the isaac-sim-remote Python server, with Nova Carter SIL. Use for demos, showcase replays, Mission Control driving a simulated robot, or diagnosing the integrated small-warehouse scenario. Detect existing Isaac Sim installations without modifying them, automatically select a usable runtime without prompting whenever compatibility can be confirmed, and delegate requested installation or version changes to isaac-sim-installation. Defaults to a canonical Isaac 6.1 warehouse and deterministic circular route when the user does not specify another scenario.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/isaac-mission-control-showcase/SKILL.md"
+ ],
+ "procedure": [
+  "skills/isaac-mission-control-showcase/SKILL.md"
+ ],
+ "judgment": [
+  "skills/isaac-mission-control-showcase/SKILL.md",
+  "skills/isaac-mission-control-showcase/references/bring-up-cloud-stack/README.md",
+  "skills/isaac-mission-control-showcase/references/change-fleet-composition/README.md",
+  "skills/isaac-mission-control-showcase/references/change-map/README.md",
+  "skills/isaac-mission-control-showcase/references/isaac-sim-installation/README.md",
+  "skills/isaac-mission-control-showcase/references/isaac-sim-remote/README.md",
+  "skills/isaac-mission-control-showcase/references/publishing-layout.md",
+  "skills/isaac-mission-control-showcase/references/troubleshooting.md",
+  "skills/isaac-mission-control-showcase/references/workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/isaac-mission-control-showcase/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/isaac-mission-control-showcase/SKILL.md"
+ }
+}

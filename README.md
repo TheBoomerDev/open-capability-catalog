@@ -1,85 +1,97 @@
 # Capability Catalog
 
-Catálogo abierto de **Capabilities**: representaciones versionadas de una práctica que otro sistema puede incorporar, poner a prueba y retirar sin modificar los parámetros de su modelo.
+An open catalogue of **Capabilities**: versioned representations of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
 
-Es la aplicación práctica de la tesis [*Exogenous Training*](docs/tesis/Exogenous_Training_ES.md) (Mónica González Paz, 2026) y de su perfil de intercambio, OCTP.
+It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogenous_Training_ES.md) (Mónica González Paz, 2026) and of its exchange profile, OCTP.
 
-> **Estado: borrador de investigación.** El esquema `octp/0.2-draft` es una concreción provisional y puede cambiar. Figurar en el catálogo no acredita que una Capability funcione: consulta su evidencia y pruébala en tu entorno.
+> **Status: research draft.** The `octp/0.2-draft` schema is provisional. Being listed does not prove that a Capability works: none has acquisition evidence yet. Read its evidence and try it in your environment.
 
-**[Ver el catálogo](CATALOGO.md)** · [`index.json`](index.json) para consultarlo por programa
+**[Browse the catalogue](CATALOG.md)** · [map for agents](map/INDEX.scm) · [`index.json`](index.json)
 
-| | Capabilities | De dónde salen |
+## What is inside
+
+4,110 Capabilities in 19 domains and 140 subdomains of knowledge:
+
+| Build | Run | Know | Organise | Make |
+|---|---|---|---|---|
+| [Software](catalog/software.md) · [Testing](catalog/testing.md) · [Product and delivery](catalog/delivery.md) · [AI agents](catalog/agents.md) · [AI models](catalog/ai.md) · [Data](catalog/data.md) | [Operations](catalog/operations.md) · [Cloud](catalog/cloud.md) · [Security](catalog/security.md) | [Knowledge and research](catalog/knowledge.md) · [Science](catalog/science.md) · [Education](catalog/education.md) | [Business](catalog/business.md) · [Law and taxes](catalog/law.md) · [People](catalog/people.md) | [Content](catalog/content.md) · [Design, 3D and games](catalog/design.md) · [Engineering](catalog/engineering.md) · [Everyday life](catalog/life.md) |
+
+| Origin | Capabilities | |
 |---|---:|---|
-| **[Maestras](CATALOGO.md#maestras)** | 48 | Síntesis: donde varias fuentes se pisaban, se ha reunido el mejor criterio de cada una |
-| **[Propias](CATALOGO.md#propias)** | 38 | Métodos de Savia Labs, Savia Domains, [Savia Cortex](https://github.com/gonzalezpazmonica/savia-cortex) y [Yema](https://github.com/gonzalezpazmonica/yema) |
-| **[Savia](CATALOGO-SAVIA.md)** | 933 | Conversión de [Savia](https://github.com/gonzalezpazmonica/savia) |
-| **[Adoptadas](CATALOGO-ADOPTADAS.md)** | 2.586 | 68 repositorios: Google, Microsoft, NVIDIA, DeepMind, Anthropic, Trail of Bits, K-Dense, Hugging Face… Sin cambios y con su licencia |
+| This catalogue | 96 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
+| [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
+| 105 external repositories | 3,081 | Unchanged and under their author's licence. Downloaded only when used, and only if you trust the source |
 
-Cubren ingeniería de software y agentes, IA y modelos, nube, seguridad, ciencia y matemáticas, electrónica y robótica, Blender, Audacity, OBS y otros programas, podcasts, presentaciones y diagramas, derecho y contabilidad en España, empresa, personas, educación, primeros auxilios y emergencias.
+> **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
-> **Donde un error hace daño** (salud, emergencias, electricidad, derecho, impuestos, máquinas) sirven de apoyo. No sustituyen a los servicios de emergencia ni a una persona cualificada.
+[How they were chosen and what was left out](docs/selection.md).
 
-[Cómo se han elegido y qué quedó fuera](docs/seleccion.md).
-
-## En cualquier harness
-
-Claude Code, Codex, Copilot, Antigravity, Freehand y otros buscan las Capabilities y las cargan una a una, sin llenar el contexto. De Savia están sus 558 comandos, 157 skills, 83 agentes, 133 guardarraíles y 2 de contexto.
+## Use it from any harness
 
 ```bash
 git clone https://github.com/gonzalezpazmonica/capability-catalog ~/capability-catalog
-cd /ruta/a/tu/proyecto
-python3 ~/capability-catalog/tools/capacidades.py conectar codex   # claude, copilot, antigravity, freehand…
+cd /path/to/your/project
+python3 ~/capability-catalog/tools/capabilities.py connect claude   # codex, copilot, antigravity, freehand…
 ```
 
-Después basta con pedir lo que necesites o escribir un comando de Savia, como `/sprint-status`. La primera vez que uses una habilidad adoptada, tendrás que confirmar su fuente. La guía explica la conexión, las fuentes externas, los guardarraíles y las diferencias con Savia: **[Conectar un harness](docs/conectar.md)**.
+Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**.
 
-Ninguna tiene todavía evidencia de adquisición: falta medir su efecto en cada destino.
+### Without a harness
 
-## La tesis
-
-***Exogenous Training.** Cómo adquirir, conservar y transferir capacidades sin modificar los parámetros del modelo.* Edición pública en español, 24 de diciembre de 2026.
-
-**[Leer en línea](docs/tesis/Exogenous_Training_ES.md)** · **[PDF, 28 páginas](docs/tesis/Exogenous_Training_ES.pdf)**
-
-Plantea que una parte del criterio adquirido durante el trabajo puede conservarse fuera del modelo, viajar a otro sistema y servir ante casos nuevos. Es una hipótesis pendiente de ensayo; la tesis propone también el protocolo para refutarla.
-
-| Para entender | Apartado | Páginas del PDF |
-|---|---|---|
-| Qué significa aprender fuera del modelo | I | 4–6 |
-| Cómo se convierte una corrección en una regla | II | 7–9 |
-| Qué es una Capability y cómo se construye | III | 10–12 |
-| Cómo se incorpora, se corrige y se retira | IV | 13–16 |
-| Cómo se demuestra o se refuta la adquisición | V | 17–21 |
-| Cómo funcionan OCTP y el catálogo | VII | 23–24 |
-
-## Qué contiene una Capability
-
-| | Componente | Pregunta que resuelve |
-|---|---|---|
-| F | Familia | ¿Cuándo viene al caso? |
-| O | Semántica | ¿Qué significan los datos? |
-| P | Procedimiento | ¿Cómo se obtiene el resultado? |
-| J | Juicio | ¿Cómo se reconoce un resultado defendible? |
-| R | Requisitos | ¿Qué debe aportar el destino? |
-| L | Límites | ¿Dónde termina la actuación? |
-| E | Evidencia | ¿Qué se ha comprobado ya? |
-
-El modelo formal está en el apartado III de la tesis; su concreción en este repositorio, en [docs/formato.md](docs/formato.md).
-
-## Mantener el catálogo
+The catalogue carries its own: a [mini harness](capabilities/agents/harness/mini-harness/) of one file, with no dependencies, for any cloud or local model.
 
 ```bash
-pip install -r requirements.txt
-python tools/catalogo.py validar capabilities/independencia-de-fuentes
-python tools/catalogo.py empaquetar capabilities/independencia-de-fuentes
-python tools/catalogo.py verificar dist/independencia-de-fuentes-0.1.0.zip
-python tools/catalogo.py indexar
+python3 tools/capabilities.py mini --url http://localhost:11434/v1 --model YOUR_MODEL "review the uncommitted changes"
 ```
 
-Estas herramientas leen las Capabilities como datos y nunca ejecutan su contenido. En el cliente, la única excepción es `guardia`, que evalúa una acción con los guardarraíles de Savia. La autorización para actuar se decide siempre en el destino.
+It has only been tested against a simulated model. Trying it with real ones is pending.
 
-Para proponer una, lee [CONTRIBUTING.md](CONTRIBUTING.md).
+## How an agent decides what to load
 
-## Licencia
+The agent does not read 4,110 descriptions. It goes down by levels and stops when it knows enough:
 
-[CC BY 4.0](LICENSE), también para la tesis, salvo que una Capability declare otra. Las de Savia y su base compartida son MIT; los componentes de terceros que incluye conservan sus propias licencias. Las adoptadas mantienen la de su autor, indicada en cada una, y su contenido se descarga del repositorio original.
+| Level | Command | Approximate cost |
+|---|---|---:|
+| Search by task | `search --brief "debug intermittent error"` | ~320 tokens |
+| Domains | `map` | ~300 tokens |
+| Entry points of a domain | `map software` | 150–1,000 tokens |
+| Everything in a subdomain | `map software/review` | depends on size |
+| Relations of one Capability | `map review-code` | ~130 tokens |
+| The method | `load --brief review-code` | ~600 tokens |
+
+The map follows the layered `.scm` files of Savia. It is generated from the declarations and from [`map/routes.scm`](map/routes.scm), with no model involved, and CI fails if it is out of date.
+
+**What search can and cannot do.** Right answer among the first three, over [the queries in the repository](tests/data/queries.json):
+
+| Queries | Descriptions only | With the routes |
+|---|---:|---:|
+| Task named as a specialist would (38) | 84 % | 97 % |
+| Everyday words, written after tuning (56) | 21 % | 38 % |
+
+Search compares words; it does not understand symptoms. That is why the bridge tells the agent to name the task before searching, and to use the map when search misses. The catalogue's author wrote both sets of queries, so take the figures as a guide. The path through the map has not been measured with real models.
+
+## The thesis
+
+***Exogenous Training.** How to acquire, keep and transfer abilities without changing the parameters of the model.* Public edition in Spanish, 24 December 2026.
+
+**[Read online](docs/thesis/Exogenous_Training_ES.md)** · **[PDF, 28 pages](docs/thesis/Exogenous_Training_ES.pdf)**
+
+It argues that part of the judgement acquired at work can be kept outside the model, travel to another system and serve in new cases. It is a hypothesis awaiting trial; the thesis also proposes the protocol to refute it.
+
+## What a Capability contains
+
+| | Component | Question it answers |
+|---|---|---|
+| F | Family | When does it apply? |
+| O | Semantics | What do the data mean? |
+| P | Procedure | How is the result obtained? |
+| J | Judgement | How is a defensible result recognised? |
+| R | Requirements | What must the destination provide? |
+| L | Limits | Where does the action end? |
+| E | Evidence | What has already been checked? |
+
+The formal model is in part III of the thesis; how it is written here, in [docs/format.md](docs/format.md). To propose one, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+[MIT](LICENSE) for the code and the Capabilities written here. The thesis is [CC BY 4.0](docs/thesis/LICENSE). Savia is MIT, and the third-party components it includes keep their own licences. External Capabilities keep their author's, shown in each one; some require attribution, sharing alike or publishing changes.

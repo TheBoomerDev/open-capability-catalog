@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-bigtable-basics",
+ "version": "1.0.0",
+ "name": "bigtable-basics",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/bigtable-basics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assists in provisioning instances/tables, designing performant schemas, querying data, and analyzing workload access patterns in Bigtable. Use when designing Bigtable row keys, configuring column families, writing SQL queries or client library code (Java, Go, Python) for Bigtable, diagnosing performance, latency, or hotspotting issues, analyzing Data API access patterns (`query_type` metrics, sparse reads, reverse scans, read efficiency), or qualifying workloads for the in-memory tier or Data Boost. Also use when provisioning Bigtable clusters using gcloud or cbt CLIs. Don't use for generic Cloud SQL administration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for generic Cloud SQL administration."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/bigtable-basics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/bigtable-basics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/bigtable-basics/SKILL.md",
+  "skills/cloud/bigtable-basics/references/access_patterns.md",
+  "skills/cloud/bigtable-basics/references/attribution.md",
+  "skills/cloud/bigtable-basics/references/cli_data_access.md",
+  "skills/cloud/bigtable-basics/references/client_libraries.md",
+  "skills/cloud/bigtable-basics/references/dataplex.md",
+  "skills/cloud/bigtable-basics/references/infrastructure_management.md",
+  "skills/cloud/bigtable-basics/references/schema_design.md",
+  "skills/cloud/bigtable-basics/references/sql_guide.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/bigtable-basics/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/bigtable-basics/SKILL.md"
+ }
+}

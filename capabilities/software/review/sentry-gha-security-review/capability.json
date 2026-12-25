@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "getsentry",
+ "id": "sentry-gha-security-review",
+ "version": "1.0.0",
+ "name": "gha-security-review",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/getsentry/skills",
+  "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+  "path": "skills/gha-security-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "GitHub Actions security review for workflow exploitation vulnerabilities. Use when asked to \"review GitHub Actions\", \"audit workflows\", \"check CI security\", \"GHA security\", \"workflow security review\", or review .github/workflows/ for pwn requests, expression injection, credential theft, and supply chain attacks. Exploitation-focused with concrete PoC scenarios.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/gha-security-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/gha-security-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/gha-security-review/SKILL.md",
+  "skills/gha-security-review/references/ai-prompt-injection-via-ci.md",
+  "skills/gha-security-review/references/comment-triggered-commands.md",
+  "skills/gha-security-review/references/credential-escalation.md",
+  "skills/gha-security-review/references/expression-injection.md",
+  "skills/gha-security-review/references/permissions-and-secrets.md",
+  "skills/gha-security-review/references/pwn-request.md",
+  "skills/gha-security-review/references/real-world-attacks.md",
+  "skills/gha-security-review/references/runner-infrastructure.md",
+  "skills/gha-security-review/references/supply-chain.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/gha-security-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/gha-security-review/SKILL.md"
+ }
+}

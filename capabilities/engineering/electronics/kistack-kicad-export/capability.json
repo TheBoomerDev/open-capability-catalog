@@ -1,0 +1,92 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BackplaneWorks",
+ "id": "kistack-kicad-export",
+ "version": "1.0.0",
+ "name": "kicad-export",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BackplaneWorks/kistack",
+  "commit": "58081a5bdfb6513918524bbd16a42a7d13b6b1ca",
+  "path": "skills/export/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate deterministic KiCad ERC, DRC, fabrication, assembly, documentation, and 3D export outputs with kicad-cli.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/export/SKILL.md"
+ ],
+ "procedure": [
+  "skills/export/SKILL.md"
+ ],
+ "judgment": [
+  "skills/export/SKILL.md",
+  "skills/export/references/kicad_cli_command_fp_export_svg.md",
+  "skills/export/references/kicad_cli_command_fp_upgrade.md",
+  "skills/export/references/kicad_cli_command_introduction.md",
+  "skills/export/references/kicad_cli_command_jobset_run.md",
+  "skills/export/references/kicad_cli_command_pcb_drc.md",
+  "skills/export/references/kicad_cli_command_pcb_export_3dpdf.md",
+  "skills/export/references/kicad_cli_command_pcb_export_brep.md",
+  "skills/export/references/kicad_cli_command_pcb_export_drill.md",
+  "skills/export/references/kicad_cli_command_pcb_export_dxf.md",
+  "skills/export/references/kicad_cli_command_pcb_export_gencad.md",
+  "skills/export/references/kicad_cli_command_pcb_export_gerbers.md",
+  "skills/export/references/kicad_cli_command_pcb_export_glb.md",
+  "skills/export/references/kicad_cli_command_pcb_export_hpgl.md",
+  "skills/export/references/kicad_cli_command_pcb_export_ipc2581.md",
+  "skills/export/references/kicad_cli_command_pcb_export_ipcd356.md",
+  "skills/export/references/kicad_cli_command_pcb_export_odb.md",
+  "skills/export/references/kicad_cli_command_pcb_export_pdf.md",
+  "skills/export/references/kicad_cli_command_pcb_export_ply.md",
+  "skills/export/references/kicad_cli_command_pcb_export_pos.md",
+  "skills/export/references/kicad_cli_command_pcb_export_ps.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns electrical equipment. A mistake can cause electrocution, fire or damage: a qualified person reviews the design before manufacturing or connecting."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/export/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/export/SKILL.md"
+ }
+}

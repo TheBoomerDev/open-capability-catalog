@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-ara-compiler",
+ "version": "1.0.0",
+ "name": "ara-compiler",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "22-agent-native-research-artifact/compiler/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compiles any research input — PDF papers, GitHub repositories, experiment logs, code directories, or raw notes — into a complete Agent-Native Research Artifact (ARA) with cognitive layer (claims, concepts, heuristics), physical layer (configs, code stubs), exploration graph, and grounded evidence. Use when ingesting a paper or codebase into a structured, machine-executable knowledge package, building an ARA from scratch, or converting research outputs into a falsifiable, agent-traversable form.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "22-agent-native-research-artifact/compiler/SKILL.md"
+ ],
+ "procedure": [
+  "22-agent-native-research-artifact/compiler/SKILL.md"
+ ],
+ "judgment": [
+  "22-agent-native-research-artifact/compiler/SKILL.md",
+  "22-agent-native-research-artifact/compiler/references/ara-schema.md",
+  "22-agent-native-research-artifact/compiler/references/exploration-tree-spec.md",
+  "22-agent-native-research-artifact/compiler/references/validation-checklist.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "22-agent-native-research-artifact/compiler/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "22-agent-native-research-artifact/compiler/SKILL.md"
+ }
+}

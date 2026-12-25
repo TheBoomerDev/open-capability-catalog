@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "stripe",
+ "id": "stripe-connect-recommend",
+ "version": "1.0.0",
+ "name": "connect-recommend",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/stripe/ai",
+  "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+  "path": "providers/cursor/plugin/skills/connect-recommend/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user asks about Stripe Connect configuration, charge patterns, Dashboard access, or how to get started with Connect, is building a marketplace, platform, multi-vendor store, gig platform, or subscription platform, needs to pay out sellers, vendors, or providers, mentions split payments, revenue sharing, multi-party payments, or similar payment distribution concepts, provides a company URL or business description for a recommendation, builds SaaS that routes money between parties (for example, POS, booking, invoicing — not operational SaaS without payment routing), asks about onboarding or KYC for merchants, sellers, and vendors, mentions connected account Dashboard or responsibility configurations, or asks about payment flows, white-label payments, or embedded payments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "providers/cursor/plugin/skills/connect-recommend/SKILL.md"
+ ],
+ "procedure": [
+  "providers/cursor/plugin/skills/connect-recommend/SKILL.md"
+ ],
+ "judgment": [
+  "providers/cursor/plugin/skills/connect-recommend/SKILL.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/account-types.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/charge-patterns.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/company-researcher.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/compatibility-matrix.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/decision-matrix.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/discovery-questions.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/recommendation-template.md",
+  "providers/cursor/plugin/skills/connect-recommend/references/terminology-rules.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "providers/cursor/plugin/skills/connect-recommend/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "providers/cursor/plugin/skills/connect-recommend/SKILL.md"
+ }
+}

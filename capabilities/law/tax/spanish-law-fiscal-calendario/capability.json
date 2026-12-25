@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-fiscal-calendario",
+ "version": "1.0.0",
+ "name": "fiscal-calendario",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "fiscal/skills/calendario/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calendario fiscal — genera el calendario de obligaciones tributarias por tipo de entidad y obligaciones configuradas. Modelos: 303 (IVA), 111 (retenciones), 200 (IS), 100 (IRPF), 347, 349, 390 y otros. Muestra modelo, plazo y estado. Usar cuando el usuario diga \"calendario fiscal\", \"¿qué modelo toca?\", \"plazos tributarios\", \"obligaciones fiscales\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "fiscal/skills/calendario/SKILL.md"
+ ],
+ "procedure": [
+  "fiscal/skills/calendario/SKILL.md"
+ ],
+ "judgment": [
+  "fiscal/skills/calendario/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "fiscal/skills/calendario/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "fiscal/skills/calendario/SKILL.md"
+ }
+}

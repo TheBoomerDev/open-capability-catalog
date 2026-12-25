@@ -1,0 +1,117 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "withdraw-a-source",
+  "version": "1.0.0",
+  "name": "Withdraw a source and everything that depended on it",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "provenance",
+    "erasure",
+    "retraction",
+    "memory",
+    "privacy"
+  ],
+  "related": [
+    "decide-with-reviewable-evidence",
+    "memory-with-approval",
+    "savia-command-aepd-compliance"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-007-A1-source-withdrawal-slice.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-007-A1-source-withdrawal-slice.md",
+      "license": "MIT",
+      "contributes": "Propagation and recalculation by dependencies"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-014-withdrawn-content-seen-again.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-014-withdrawn-content-seen-again.md",
+      "license": "MIT",
+      "contributes": "Reappearance of the same text"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/withdrawal-bank.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/withdrawal-bank.md",
+      "license": "MIT",
+      "contributes": "A bench of 250 scenarios with an independent checker"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Selective withdrawal"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Retirar una fuente y todo lo que dependía de ella",
+      "purpose": "Elimina un dato o documento de un sistema de conocimiento sin que reaparezca por índices, resúmenes, copias o restauraciones, y conserva lo que aún tiene respaldo. Úsala con retractaciones, derecho de supresión, datos erróneos o memoria de agentes (right to erasure, retraction, invalidation, provenance, memory)."
+    }
+  },
+  "family": {
+    "purpose": "Removes a datum or document from a knowledge system without it reappearing through indexes, summaries, backups or restores, and keeps what still has support. Use it with retractions, the right to erasure, wrong data or agent memory (forget, invalidation, provenance).",
+    "inputs": [
+      "Source being withdrawn and reason",
+      "Map of derivatives and copies"
+    ],
+    "outputs": [
+      "Propagated withdrawal, recalculated conclusions and proof that it does not reappear"
+    ],
+    "exclusions": [
+      "Legal advice on an erasure request"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Deletes or invalidates data and conclusions."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "It is not clear who can order the withdrawal",
+      "Copies that affect the result are unknown"
+    ],
+    "prohibitions": [
+      "Claiming total deletion without checking the outputs"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

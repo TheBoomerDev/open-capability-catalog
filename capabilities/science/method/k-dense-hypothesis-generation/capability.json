@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-hypothesis-generation",
+ "version": "1.0.0",
+ "name": "hypothesis-generation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/hypothesis-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Formulates evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans. Used when turning observations or preliminary findings into transparent, testable research plans without treating hypotheses as facts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/hypothesis-generation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/hypothesis-generation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/hypothesis-generation/SKILL.md",
+  "skills/hypothesis-generation/references/causal_inference_and_claims.md",
+  "skills/hypothesis-generation/references/concepts_and_workflow.md",
+  "skills/hypothesis-generation/references/ethics_safety_and_ai.md",
+  "skills/hypothesis-generation/references/experimental_design_patterns.md",
+  "skills/hypothesis-generation/references/hypothesis_quality_criteria.md",
+  "skills/hypothesis-generation/references/literature_search_strategies.md",
+  "skills/hypothesis-generation/references/preregistration_and_open_science.md",
+  "skills/hypothesis-generation/references/security_validation.md",
+  "skills/hypothesis-generation/references/source_ledger.md",
+  "skills/hypothesis-generation/references/tool_reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.11+ standard library. Bundled CLIs are deterministic and local-only; they accept bounded JSON, CSV, or Markdown and require no network, credentials, models, image services, or external packages."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/hypothesis-generation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/hypothesis-generation/SKILL.md"
+ }
+}

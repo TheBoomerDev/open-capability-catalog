@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-api-gateway-openapi-spec-authoring",
+ "version": "1.0.0",
+ "name": "api-gateway-openapi-spec-authoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes, migrates, and fixes OpenAPI specs for Google Cloud API Gateway. Use when converting an OpenAPI 2.0 (Swagger) spec to OpenAPI 3.x, writing a new OpenAPI 3.x spec, or fixing a failed \"gcloud api-gateway api-configs create\", such as \"extension is only supported in OpenAPI 2.x\". Also use when quotas set with x-google-quota are never enforced, or when a backend receives path parameters as query parameters. Don't use for adding or debugging MCP tools (use api-gateway-mcp-server), adding or changing API key, JWT, or quota settings in a working spec, or backend lockdown (use api-gateway-backend-security-and-rate-limiting), failing requests or service account and concurrency errors (use api-gateway-troubleshooting), Cloud Endpoints, Apigee, or GKE Gateway API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for adding or debugging MCP tools (use api-gateway-mcp-server), adding or changing API key, JWT, or quota settings in a working spec, or backend lockdown (use api-gateway-backend-security-and-rate-limiting), failing requests or service account and concurrency errors (use api-gateway-troubleshooting), Cloud Endpoints, Apigee, or GKE Gateway API."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md",
+  "skills/cloud/api-gateway-openapi-spec-authoring/references/api-config-errors.md",
+  "skills/cloud/api-gateway-openapi-spec-authoring/references/attribution.md",
+  "skills/cloud/api-gateway-openapi-spec-authoring/references/openapi-2-to-3-migration.md",
+  "skills/cloud/api-gateway-openapi-spec-authoring/references/openapi-3-extensions-and-limits.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md"
+ }
+}

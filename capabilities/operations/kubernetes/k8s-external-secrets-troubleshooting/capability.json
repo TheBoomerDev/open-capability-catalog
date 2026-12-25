@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "k8s-servant",
+ "id": "k8s-external-secrets-troubleshooting",
+ "version": "1.0.0",
+ "name": "k8s-external-secrets-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/k8s-servant/k8s-skills",
+  "commit": "f6eb5f65cf888b3767080c72a76da7d685a83e5a",
+  "path": "skills/k8s-external-secrets-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when External Secrets Operator does not create or update a Kubernetes Secret: an ExternalSecret with SecretSyncedError (\"could not get secret data from provider\"), SecretOwnedByOther (\"target is owned by another ExternalSecret\"), SecretMissing or SecretImmutable, a SecretStore or ClusterSecretStore that is not Ready (InvalidProviderConfig, \"unable to validate store\"), a ClusterSecretStore not allowed from a namespace, a ClusterExternalSecret with failed namespaces, a value that does not refresh, or manifests on the removed v1beta1 API. Investigates with kubectl get, describe, events and controller logs, never reading the Secrets themselves, and proposes fixes. Reads first and asks before changing anything.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/k8s-external-secrets-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/k8s-external-secrets-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/k8s-external-secrets-troubleshooting/SKILL.md",
+  "skills/k8s-external-secrets-troubleshooting/references/stores.md",
+  "skills/k8s-external-secrets-troubleshooting/references/sync-errors.md",
+  "skills/k8s-external-secrets-troubleshooting/references/target-and-refresh.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/k8s-external-secrets-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/k8s-external-secrets-troubleshooting/SKILL.md"
+ }
+}

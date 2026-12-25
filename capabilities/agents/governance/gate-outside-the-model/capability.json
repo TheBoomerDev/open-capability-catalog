@@ -1,0 +1,105 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "gate-outside-the-model",
+  "version": "1.0.0",
+  "name": "A gate outside the model",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "guardrails",
+    "hooks",
+    "policy",
+    "security",
+    "sandbox"
+  ],
+  "related": [
+    "execution-contract",
+    "design-agent-harness",
+    "isolate-third-party-tool",
+    "build-execution-kernel"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/seguridad.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/seguridad.md",
+      "license": "MIT",
+      "contributes": "Threat model, failing closed and limits"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "Reading without a contract, and the text of rejections"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Containment by the operating system for harnesses without governance"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Una puerta fuera del modelo",
+      "purpose": "Diseña o revisa el control que decide cada acción de un agente desde código externo, falla cerrado y deja recibo. Úsala al crear hooks, permisos, políticas o guardarraíles de agentes (guardrails, hooks, policy, permission gate, fail closed)."
+    }
+  },
+  "family": {
+    "purpose": "Designs or reviews the control that decides each action of an agent from external code, fails closed and leaves a receipt. Use it to create hooks, permissions, policies or agent guardrails (permission gate, fail closed).",
+    "inputs": [
+      "Effects the agent can produce",
+      "Who grants authority and how"
+    ],
+    "outputs": [
+      "Gate design with negative tests and declared limits"
+    ],
+    "exclusions": [
+      "Writing the specific permission: use execution-contract",
+      "The whole layer of identity, policy, audit and suspension: use build-execution-kernel"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

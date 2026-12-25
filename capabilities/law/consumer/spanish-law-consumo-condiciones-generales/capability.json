@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "spanish-law-consumo-condiciones-generales",
+ "version": "1.0.0",
+ "name": "consumo-condiciones-generales",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "consumo/skills/condiciones-generales/SKILL.md"
+ },
+ "family": {
+  "purpose": "Revisor de condiciones generales de la contratación — analiza unas CGC para contratos con consumidores, aplica el control de inclusión (LCGC art. 5), el control de contenido (LGDCU arts. 82-91) y marca cláusulas con riesgo de nulidad por abusivas. Usar cuando el usuario diga \"revisa estas condiciones\", \"son abusivas estas cláusulas\", \"T&C\", \"condiciones generales\" o adjunte unas condiciones de contratación.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "consumo/skills/condiciones-generales/SKILL.md"
+ ],
+ "procedure": [
+  "consumo/skills/condiciones-generales/SKILL.md"
+ ],
+ "judgment": [
+  "consumo/skills/condiciones-generales/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns law. Rules and case law change: check the text in force at the official source before using it. It does not replace a lawyer."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "consumo/skills/condiciones-generales/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "consumo/skills/condiciones-generales/SKILL.md"
+ }
+}

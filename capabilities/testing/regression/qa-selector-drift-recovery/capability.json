@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-selector-drift-recovery",
+ "version": "1.0.0",
+ "name": "selector-drift-recovery",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/selector-drift-recovery/SKILL.md"
+ },
+ "family": {
+  "purpose": "Bulk-regenerate broken test selectors after a UI refactor or redesign. Detects drift between old and new DOM with an aria-snapshot diff, maps old locators to new equivalents using role-first + region scoping, validates against the new build, and produces a single PR with grouped per-file selector updates and per-change evidence. Assumes Playwright >= 1.50 (trace viewer DOM-snapshot panel, getByRole filtering, ariaSnapshot). Use when: \"UI refactor broke tests,\" \"redesign broke tests,\" \"bulk update selectors,\" \"regenerate selectors after refactor,\" \"selector drift,\" \"fix N broken tests after redesign.\" Not for: healing one flaky test at runtime — use test-reliability. Not for: writing a new test suite from scratch — use playwright-automation. Not for: re-recording tests after a framework switch (Selenium to Playwright) — use test-migration. Related: test-reliability, playwright-automation, test-migration, ci-cd-integration, visual-testing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: writing a new test suite from scratch — use playwright-automation.",
+   "Not for: re-recording tests after a framework switch (Selenium to Playwright) — use test-migration."
+  ]
+ },
+ "semantics": [
+  "skills/selector-drift-recovery/SKILL.md"
+ ],
+ "procedure": [
+  "skills/selector-drift-recovery/SKILL.md"
+ ],
+ "judgment": [
+  "skills/selector-drift-recovery/SKILL.md",
+  "skills/selector-drift-recovery/references/recovery-scripts.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/selector-drift-recovery/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/selector-drift-recovery/SKILL.md"
+ }
+}

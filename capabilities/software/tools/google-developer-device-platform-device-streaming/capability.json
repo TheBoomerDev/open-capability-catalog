@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-developer-device-platform-device-streaming",
+ "version": "1.0.0",
+ "name": "developer-device-platform-device-streaming",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provides guidance and instructions on managing remote devices on Developer Device Platform (DDP). Use when reserving remote Android devices, establishing connection tunnels, checking session status, or extending/cancelling leases. Don't use for running executables or instrumentation tests on devices (use developer-device-platform-device-run), or for iOS or local device/hardware inquiries.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for running executables or instrumentation tests on devices (use developer-device-platform-device-run), or for iOS or local device/hardware inquiries."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/developer-device-platform-device-streaming/SKILL.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/attribution.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/cancel_session.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/describe_device.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/list_sessions.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/reserve_device.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/session_status.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/start_adb_forwarder.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/update_session_expiration.md",
+  "skills/cloud/developer-device-platform-device-streaming/references/view_device.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/developer-device-platform-device-streaming/SKILL.md"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-compliance-testing",
+ "version": "1.0.0",
+ "name": "compliance-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/compliance-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Test for regulatory compliance: GDPR/CMP consent verification, Google Consent Mode v2, Global Privacy Control (GPC), CCPA/US state opt-out, EU AI Act Article 50 transparency, Better Ads Standards, and cookie-inventory auditing. Covers automated consent-flow testing, policy-based script blocking before consent, and cookie drift detection. Use when: \"GDPR test,\" \"compliance,\" \"CMP test,\" \"cookie consent,\" \"consent mode,\" \"CCPA,\" \"GPC,\" \"AI Act,\" \"Better Ads,\" \"privacy banner.\" Not for: WCAG/axe-core test authoring — use accessibility-testing. Not for: OWASP/vuln scanning — use security-testing. Not for: evaluating your LLM feature's quality or safety — use ai-system-testing. Related: accessibility-testing, security-testing, ai-system-testing, ci-cd-integration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: OWASP/vuln scanning — use security-testing.",
+   "Not for: evaluating your LLM feature's quality or safety — use ai-system-testing."
+  ]
+ },
+ "semantics": [
+  "skills/compliance-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/compliance-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/compliance-testing/SKILL.md",
+  "skills/compliance-testing/references/better-ads-tests.md",
+  "skills/compliance-testing/references/ci-automation.md",
+  "skills/compliance-testing/references/cookie-compliance.md",
+  "skills/compliance-testing/references/eu-ai-act-tests.md",
+  "skills/compliance-testing/references/gdpr-cmp-tests.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/compliance-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/compliance-testing/SKILL.md"
+ }
+}

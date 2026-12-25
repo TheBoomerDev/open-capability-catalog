@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wzyn20051216",
+ "id": "cad-solidworks-engineering-drawing",
+ "version": "1.0.0",
+ "name": "solidworks-engineering-drawing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
+  "commit": "07704974cbff9ce2714df031b9f19054a069ebea",
+  "path": "subskills/solidworks-engineering-drawing/SKILL.md"
+ },
+ "family": {
+  "purpose": "SolidWorks 工程图生成与制造交付审视子技能，支持 GB/T 第一角零件图、装配图、尺寸链、孔表、BOM、PDF/BMP 证据和钣金能力门禁。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "subskills/solidworks-engineering-drawing/SKILL.md"
+ ],
+ "procedure": [
+  "subskills/solidworks-engineering-drawing/SKILL.md"
+ ],
+ "judgment": [
+  "subskills/solidworks-engineering-drawing/SKILL.md",
+  "subskills/solidworks-engineering-drawing/references/api-lookup.md",
+  "subskills/solidworks-engineering-drawing/references/drawing.md",
+  "subskills/solidworks-engineering-drawing/references/drilling-panel-gdt.md",
+  "subskills/solidworks-engineering-drawing/references/gdt-extended-options.md",
+  "subskills/solidworks-engineering-drawing/references/hole-callouts.md",
+  "subskills/solidworks-engineering-drawing/references/native-gdt.md",
+  "subskills/solidworks-engineering-drawing/references/review.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "subskills/solidworks-engineering-drawing/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "subskills/solidworks-engineering-drawing/SKILL.md"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-skypilot-multi-cloud-orchestration",
+ "version": "1.0.0",
+ "name": "skypilot-multi-cloud-orchestration",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "09-infrastructure/skypilot/SKILL.md"
+ },
+ "family": {
+  "purpose": "Multi-cloud orchestration for ML workloads with automatic cost optimization. Use when you need to run training or batch jobs across multiple clouds, leverage spot instances with auto-recovery, or optimize GPU costs across providers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "09-infrastructure/skypilot/SKILL.md"
+ ],
+ "procedure": [
+  "09-infrastructure/skypilot/SKILL.md"
+ ],
+ "judgment": [
+  "09-infrastructure/skypilot/SKILL.md",
+  "09-infrastructure/skypilot/references/advanced-usage.md",
+  "09-infrastructure/skypilot/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-wandb-api-key",
+   "description": "Environment variable `WANDB_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "09-infrastructure/skypilot/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-wandb-api-key",
+   "resolved_by": "requirement:env-wandb-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "09-infrastructure/skypilot/SKILL.md"
+ }
+}

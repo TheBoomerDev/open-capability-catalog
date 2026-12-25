@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-income-tax-basque-credits",
+ "version": "1.0.0",
+ "name": "es-foral-income-tax-basque-credits",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculate the 2026 personal, family, housing, care, pension-related and ordinary spending credits of an ordinary resident of Bizkaia, Álava or Gipuzkoa. Covers descendant, ascendant, age, widowhood and disability credits with territorial amounts, judicial child support, care of under-12s and dependants with professional-caregiver routes, return-to-work deemed-return evidence, main-home rent and purchase credits with income gates, carries and the voluntary-filer rent payment, the Álava certified dependency adaptation credit and the home-energy credit with its claim year and community-of-owners allocation. Use for deducciones familiares, deducción por alquiler de vivienda habitual, deducción por adquisición de vivienda, cuidado de menores, dependencia and eficiencia energética in the Basque territories. Load es-foral-income-tax first for residence, bases and the quota. Split unchanged from es-foral-income-tax on 6 November 2026.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-income-tax-basque-credits/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-income-tax",
+  "openaccountants-es-foral-income-tax-navarra-credits"
+ ]
+}

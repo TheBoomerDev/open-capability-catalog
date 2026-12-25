@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-ai-bug-triage",
+ "version": "1.0.0",
+ "name": "ai-bug-triage",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/ai-bug-triage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Hybrid fingerprint + LLM pipeline for bug classification, deduplication, and ticket generation. Normalizes CI logs, creates stable fingerprints, clusters near-duplicates, then uses LLM for severity classification and ticket writing. Includes bug reporting templates and severity/priority matrix. Use when: \"bug triage,\" \"classify bugs,\" \"failure analysis,\" \"auto-classify,\" \"CI failures,\" \"bug report,\" \"defect template.\" Not for: runtime self-healing of one flaky locator — use test-reliability. Not for: designing new tests from production telemetry — use observability-driven-testing. Related: qa-metrics, qa-dashboard, ci-cd-integration, qa-project-context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: designing new tests from production telemetry — use observability-driven-testing."
+  ]
+ },
+ "semantics": [
+  "skills/ai-bug-triage/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ai-bug-triage/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ai-bug-triage/SKILL.md",
+  "skills/ai-bug-triage/references/ci-failure-analysis.md",
+  "skills/ai-bug-triage/references/classification-taxonomy.md",
+  "skills/ai-bug-triage/references/pipeline-prompts-and-integration.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ai-bug-triage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ai-bug-triage/SKILL.md"
+ }
+}

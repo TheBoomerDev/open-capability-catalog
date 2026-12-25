@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Moonweave-AI",
+ "id": "moonweave-ai-ontotect",
+ "version": "1.0.0",
+ "name": "ontotect",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Moonweave-AI/Ontotect",
+  "commit": "d0b358aeacd6df4e1368f2f222ab4bf1aea66933",
+  "path": "ontotect/SKILL.md"
+ },
+ "family": {
+  "purpose": "Systematic ontology engineering for designing, constructing, reviewing, repairing, optimizing, refactoring, validating, documenting, and governing ontologies, vocabularies, taxonomies, knowledge graphs, semantic models, and mappings. Use for RDF/RDFS, OWL 2, SKOS, SHACL, SPARQL, OBO, Turtle, JSON-LD, RDF/XML, competency questions, ontology requirements, conceptual analysis, axiom design, reasoning, quality audits, semantic diffs, modularization, alignment, versioning, releases, or ontology toolchains such as Protégé, ROBOT, ODK, NeOn, OWLAPI, Jena, RDF4J, pySHACL, Ontop, and Widoco.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "ontotect/SKILL.md"
+ ],
+ "procedure": [
+  "ontotect/SKILL.md"
+ ],
+ "judgment": [
+  "ontotect/SKILL.md",
+  "ontotect/references/agent-compatibility.md",
+  "ontotect/references/anti-patterns.md",
+  "ontotect/references/command-build.md",
+  "ontotect/references/command-contract.md",
+  "ontotect/references/command-govern.md",
+  "ontotect/references/command-help.md",
+  "ontotect/references/command-optimize.md",
+  "ontotect/references/command-refactor.md",
+  "ontotect/references/command-release.md",
+  "ontotect/references/command-repair.md",
+  "ontotect/references/command-review.md",
+  "ontotect/references/command-router.md",
+  "ontotect/references/command-stages.md",
+  "ontotect/references/command-status.md",
+  "ontotect/references/command-validate.md",
+  "ontotect/references/conceptual-modeling.md",
+  "ontotect/references/decision-guide.md",
+  "ontotect/references/formats-and-queries.md",
+  "ontotect/references/governance-and-release.md",
+  "ontotect/references/patterns-and-reuse.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "ontotect/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "ontotect/SKILL.md"
+ }
+}

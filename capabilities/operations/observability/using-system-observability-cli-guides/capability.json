@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "using-system",
+ "id": "using-system-observability-cli-guides",
+ "version": "1.0.0",
+ "name": "observability-cli-guides",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/using-system/oddyssey",
+  "commit": "bad606e2031e644dc72b38d17c8282c5f0b292a0",
+  "path": ".apm/skills/observability-cli-guides/SKILL.md"
+ },
+ "family": {
+  "purpose": "The package's knowledge of every observability stack it supports, one reference file per stack - the terminal query surface (how to authenticate and query metrics, traces, logs, and profiles from the CLI), how the stack's configuration is displayed and proven, and what its stack_config persists - plus the list of built-in stacks. Use when observing a run, local or remote, and when backend-configuration's Check or Switch need anything about a stack - Grafana (gcx), Datadog (Pup CLI), Dynatrace (dtctl and DQL), Azure Monitor (az), AWS CloudWatch and X-Ray (aws), and the local stack.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".apm/skills/observability-cli-guides/SKILL.md"
+ ],
+ "procedure": [
+  ".apm/skills/observability-cli-guides/SKILL.md"
+ ],
+ "judgment": [
+  ".apm/skills/observability-cli-guides/SKILL.md",
+  ".apm/skills/observability-cli-guides/references/CONTRACT.md",
+  ".apm/skills/observability-cli-guides/references/azure-monitor.md",
+  ".apm/skills/observability-cli-guides/references/builtin-stacks.md",
+  ".apm/skills/observability-cli-guides/references/cloudwatch.md",
+  ".apm/skills/observability-cli-guides/references/datadog.md",
+  ".apm/skills/observability-cli-guides/references/dynatrace.md",
+  ".apm/skills/observability-cli-guides/references/grafana.md",
+  ".apm/skills/observability-cli-guides/references/local.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".apm/skills/observability-cli-guides/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".apm/skills/observability-cli-guides/SKILL.md"
+ }
+}

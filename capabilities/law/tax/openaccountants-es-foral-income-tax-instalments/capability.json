@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-foral-income-tax-instalments",
+ "version": "1.0.0",
+ "name": "es-foral-income-tax-instalments",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+ },
+ "family": {
+  "purpose": "File and pay 2026 personal income tax instalments on business and professional income in Bizkaia, Álava, Gipuzkoa and Navarra. Covers who is exempt by the withholding share of receipts, the ordinary 5% of penultimate-year net income less withholding, fallback and start-year routes, primary-sector half-yearly payments, the 2026 territorial exemptions, the Navarra first and second modalities with single-rate bands and annualisation, the deadlines, Modelo 130 filing and authority proposals. Use for pagos fraccionados, Modelo 130 foral, Diputación Foral, Hacienda Foral de Navarra, autónomos instalments and quarterly payments in the foral territories. Load es-foral-income-tax for residence and the annual return. Split unchanged from es-foral-income-tax on 6 November 2026.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Concerns tax or accounting. Rates, deadlines and limits change every year: check them at the official source. It does not replace an adviser."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-foral-income-tax-instalments/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-foral-income-tax"
+ ]
+}

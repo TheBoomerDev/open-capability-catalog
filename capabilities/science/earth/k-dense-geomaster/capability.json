@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-geomaster",
+ "version": "1.0.0",
+ "name": "geomaster",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/geomaster/SKILL.md"
+ },
+ "family": {
+  "purpose": "Supports geospatial research workflows for remote sensing, vector and raster GIS, spatial statistics, terrain and network analysis, and machine learning for Earth observation. Use when processing satellite imagery, aligning coordinate systems and raster grids, accessing STAC catalogs, analyzing geospatial time series, or implementing scientific GIS workflows in Python, R, Julia, JavaScript, C++, Java, Go, or Rust.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/geomaster/SKILL.md"
+ ],
+ "procedure": [
+  "skills/geomaster/SKILL.md"
+ ],
+ "judgment": [
+  "skills/geomaster/SKILL.md",
+  "skills/geomaster/references/advanced-gis.md",
+  "skills/geomaster/references/big-data.md",
+  "skills/geomaster/references/code-examples.md",
+  "skills/geomaster/references/coordinate-systems.md",
+  "skills/geomaster/references/core-libraries.md",
+  "skills/geomaster/references/data-sources.md",
+  "skills/geomaster/references/gis-software.md",
+  "skills/geomaster/references/industry-applications.md",
+  "skills/geomaster/references/machine-learning.md",
+  "skills/geomaster/references/programming-languages.md",
+  "skills/geomaster/references/remote-sensing.md",
+  "skills/geomaster/references/review.md",
+  "skills/geomaster/references/scientific-domains.md",
+  "skills/geomaster/references/specialized-topics.md",
+  "skills/geomaster/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Core examples require Python 3.12+ and GeoPandas, Rasterio, NumPy and PyProj. Optional workflows require their named packages, native GIS applications, GPU runtimes, or service credentials and network access."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/geomaster/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/geomaster/SKILL.md"
+ }
+}

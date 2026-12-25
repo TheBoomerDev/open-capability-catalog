@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "axiomhq",
+ "id": "axiom-ingest",
+ "version": "1.0.0",
+ "name": "axiom-ingest",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/axiomhq/skills",
+  "commit": "5aba6e001b3707a7d381e415acee482479bce17c",
+  "path": "skills/axiom-ingest/SKILL.md"
+ },
+ "family": {
+  "purpose": "Send non-OpenTelemetry logs and events to Axiom. Use when importing event files or configuring ongoing event delivery.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/axiom-ingest/SKILL.md"
+ ],
+ "procedure": [
+  "skills/axiom-ingest/SKILL.md"
+ ],
+ "judgment": [
+  "skills/axiom-ingest/SKILL.md",
+  "skills/axiom-ingest/references/events.md",
+  "skills/axiom-ingest/references/export.md",
+  "skills/axiom-ingest/references/sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Touches live systems. Start read-only; a person authorises any change, alert silencing or deletion."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/axiom-ingest/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/axiom-ingest/SKILL.md"
+ }
+}

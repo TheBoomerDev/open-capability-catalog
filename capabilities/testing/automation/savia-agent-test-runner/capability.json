@@ -1,0 +1,103 @@
+{
+ "entrypoints": {
+  "operational": ".opencode/agents/test-runner.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Runs the full test suite after a commit and checks coverage against the threshold, delegating what is missing."
+ },
+ "id": "savia-agent-test-runner",
+ "judgment": [
+  ".opencode/agents/test-runner.md"
+ ],
+ "kind": "agent",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May create or change local files.",
+   "Permission level declared in Savia: L4."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "test-runner",
+   "purpose": "Ejecución de tests y verificación de cobertura post-commit. Ejecuta suite completa de tests, valida que todos pasan, verifica cobertura contra umbral mínimo (TEST_COVERAGE_MIN_PERCENT). Si tests fallan, delega a dotnet-developer. Si cobertura insuficiente, orquesta architect, business-analyst y dotnet-developer para diseñar e implementar tests necesarios. Usar tras cada cambio de código ya guardado."
+  }
+ },
+ "name": "test-runner",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".opencode/agents/test-runner.md"
+  },
+  {
+   "concept": "docs/rules/domain/coverage-scripts.md",
+   "resolved_by": "docs/rules/domain/coverage-scripts.md"
+  },
+  {
+   "concept": "docs/rules/domain/pm-config.md",
+   "resolved_by": "docs/rules/domain/pm-config.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".opencode/agents/test-runner.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".opencode/agents/test-runner.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-dotnet-developer"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": ".NET SDK (`dotnet`).",
+   "id": "program-dotnet"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".opencode/agents/test-runner.md"
+ ],
+ "tags": [
+  "mid"
+ ],
+ "version": "0.1.0"
+}

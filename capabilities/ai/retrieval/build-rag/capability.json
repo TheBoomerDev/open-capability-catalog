@@ -1,0 +1,104 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "build-rag",
+  "version": "1.0.0",
+  "name": "Build a RAG",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "rag",
+    "embeddings",
+    "vector-database",
+    "retrieval",
+    "search"
+  ],
+  "related": [
+    "evaluate-knowledge-retrieval",
+    "savia-skill-reranker",
+    "withdraw-a-source",
+    "k-dense-open-notebook"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Retrieval evaluation, untrusted documents and permissions"
+    },
+    {
+      "name": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "license": "MIT",
+      "contributes": "Vector and document tools"
+    },
+    {
+      "name": "lfnovo/open-notebook",
+      "url": "https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/README.md",
+      "commit": "f8a0c6765345bfaf3fd29d48c6b357d961f94e15",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "A self-hosted alternative for asking your sources"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Construir un RAG",
+      "purpose": "Monta un sistema que responde con documentos propios: ingesta, troceado, vectores, permisos, citas y abstención, empezando por lo más sencillo. Úsala al crear un chat con documentos, un buscador interno o al añadir embeddings a un producto (RAG, embeddings, vector database, chunking, retrieval)."
+    }
+  },
+  "family": {
+    "purpose": "Sets up a system that answers from your own documents: ingestion, chunking, vectors, permissions, citations and abstention, starting with the simplest. Use it to build a chat over documents, an internal search or to add embeddings to a product (vector database, retrieval).",
+    "inputs": [
+      "Documents, permissions and real questions"
+    ],
+    "outputs": [
+      "A system with verifiable citations, an evaluation and an update plan"
+    ],
+    "exclusions": [
+      "Measuring or tuning an existing one: use evaluate-knowledge-retrieval"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Indexing documents without keeping their permissions"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

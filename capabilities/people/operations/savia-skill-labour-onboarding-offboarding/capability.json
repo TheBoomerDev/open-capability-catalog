@@ -1,0 +1,105 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/DOMAIN.md",
+  "operational": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Produce checklists de entrada/salida de trabajadores con plazos legales exactos, alertas de sanciones TGSS, borradores de documentos (contrato, finiquito, certificado empresa) y timeline en días. SIEMPRE señala que el alta SS debe ser previa al inicio de la actividad laboral. Requiere validación por graduado social."
+  ],
+  "purpose": "Checklists and paperwork for joining and leaving a company in Spain, with hard deadlines."
+ },
+ "id": "savia-skill-labour-onboarding-offboarding",
+ "judgment": [
+  ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md",
+  ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "labour-onboarding-offboarding",
+   "purpose": "Genera checklists y documentación de onboarding/offboarding laboral con plazos duros (alta SS antes de empezar, baja SS 3 días, finiquito). Alertas de caducidad incluidas."
+  }
+ },
+ "name": "labour-onboarding-offboarding",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/DOMAIN.md",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/DOMAIN.md"
+  },
+  {
+   "concept": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/prompt.md",
+   "resolved_by": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/prompt.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-skill-labour-conflict-resolver",
+  "savia-skill-labour-convention-analyzer",
+  "savia-skill-labour-document-drafter"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/DOMAIN.md",
+  ".claude/skills/professional-domain/labour/labour-onboarding-offboarding/SKILL.md"
+ ],
+ "tags": [
+  "alta-ss",
+  "contrato",
+  "es",
+  "finiquito",
+  "offboarding",
+  "onboarding",
+  "professional-domain-labour",
+  "sepe",
+  "tgss"
+ ],
+ "version": "0.1.0"
+}

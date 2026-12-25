@@ -1,0 +1,99 @@
+{
+ "entrypoints": {
+  "operational": ".claude/commands/security-pipeline.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Runs the full adversarial security pipeline: red team, blue team and auditor, with a score and recommendations."
+ },
+ "id": "savia-command-security-pipeline",
+ "judgment": [
+  ".claude/commands/security-pipeline.md"
+ ],
+ "kind": "command",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send traffic to target systems; requires authorisation from their owner.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "security-pipeline",
+   "purpose": "Ejecuta el pipeline completo de seguridad adversarial: Red Team (ataque) → Blue Team (defensa) → Auditor (evaluación). Opcionalmente genera PR Draft con fixes validados (SPEC-029). Informe final con score y recomendaciones."
+  }
+ },
+ "name": "security-pipeline",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/commands/security-pipeline.md"
+  },
+  {
+   "concept": ".claude/commands/security-auto-remediation.md",
+   "resolved_by": ".claude/commands/security-auto-remediation.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/commands/security-pipeline.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/commands/security-pipeline.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-security-attacker",
+  "savia-agent-security-auditor",
+  "savia-agent-security-defender",
+  "savia-command-security-auto-remediation",
+  "savia-skill-nuclei-scanning"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Subagents with isolated context. If the harness has none, each role runs in turns and the lower independence is stated.",
+   "id": "subagents"
+  }
+ ],
+ "semantics": [
+  ".claude/commands/security-pipeline.md"
+ ],
+ "tags": [
+  "extended"
+ ],
+ "version": "0.1.0"
+}

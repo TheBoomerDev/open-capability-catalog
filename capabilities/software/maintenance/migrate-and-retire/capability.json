@@ -1,0 +1,116 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "migrate-and-retire",
+  "version": "1.0.0",
+  "name": "Migrate and retire",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "migration",
+    "deprecation",
+    "legacy",
+    "upgrade"
+  ],
+  "related": [
+    "connect-or-retire",
+    "savia-command-legacy-assess",
+    "savia-command-platform-migrate"
+  ],
+  "sources": [
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/deprecation-and-migration/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/deprecation-and-migration/SKILL.md",
+      "license": "MIT",
+      "contributes": "Deciding, responsibility of whoever retires, and phases"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "license": "MIT",
+      "contributes": "Migrating the callers and deleting afterwards"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-tickets/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "license": "MIT",
+      "contributes": "Expand and contract"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Consumers a text search does not see"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Migrar y retirar",
+      "purpose": "Sustituye o elimina código, APIs, datos o servicios sin dejar a nadie atrás y con vuelta atrás. Úsala al reemplazar una librería, cambiar un esquema, apagar una función o quitar código muerto (migration, deprecation, legacy, sunset, upgrade)."
+    }
+  },
+  "family": {
+    "purpose": "Replaces or removes code, APIs, data or services without leaving anyone behind and with a way back. Use it to replace a library, change a schema, switch off a feature or remove dead code (migration, deprecation, legacy, sunset, upgrade).",
+    "inputs": [
+      "What is being retired and its replacement",
+      "Access to the code and, if any, to usage data"
+    ],
+    "outputs": [
+      "Phased migration with checks, and proven retirement"
+    ],
+    "exclusions": [
+      "Minor updates with no change in behaviour"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Changes or deletes code and data."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "There is no tested way back",
+      "An unknown consumer appears"
+    ],
+    "prohibitions": [
+      "Deleting data without express authorisation and a restored backup"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

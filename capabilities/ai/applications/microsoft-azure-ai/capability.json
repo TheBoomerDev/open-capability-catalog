@@ -1,0 +1,107 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-ai",
+ "version": "1.0.0",
+ "name": "azure-ai",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-ai/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build and troubleshoot Azure AI Search, Speech, Document Intelligence, Content Understanding, Translator, Language, Vision, Face, Content Safety, and OpenAI apps. WHEN: vector/hybrid/semantic search, indexer, Speech SDK logs, session/result ID, transcription, TTS, OCR, CU/DI 401/RBAC, translation, glossary, CLU, LUIS, Image Analysis, API retirement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-ai/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-ai/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-ai/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/api-version-retirement.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/auth-best-practices.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/content-safety/api-preflight-and-diagnostics.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/content-understanding/custom-analyzers.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/content-understanding/diagnostics.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/content-understanding/overview-and-setup.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/document-intelligence/custom-models.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/document-intelligence/preflight-and-diagnostics.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/document-intelligence/without-node.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/access-and-roles.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/data-handling.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/evidence-without-content.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/private-network.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/storage-and-studio.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/foundry-tools/without-node.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/language/clu-cqa-and-luis-migration.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/language/runtime-and-limits.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/sdk/azure-ai-contentsafety-java.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/sdk/azure-ai-contentsafety-py.md",
+  ".github/plugins/azure-skills/skills/azure-ai/references/sdk/azure-ai-contentsafety-ts.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-ai/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-ai/SKILL.md"
+ }
+}

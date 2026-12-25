@@ -1,0 +1,11 @@
+# Provenance: Design an ontology
+
+The text is new. The sources contribute criterion; their wording has not been copied.
+
+| Source | What it contributes | Licence |
+|---|---|---|
+| [Moonweave-AI/Ontotect](https://github.com/Moonweave-AI/Ontotect/blob/d0b358aeacd6df4e1368f2f222ab4bf1aea66933/ontotect/SKILL.md) | Language by need and separate checks | MIT |
+| [01clauding/claude-ontology-skill](https://github.com/01clauding/claude-ontology-skill/blob/83580144b48276d69b71a69a70a77ece0448e939/skills/ontology/SKILL.md) | Seven-step method | MIT |
+| [SuperChason/ontology-driven-ai-data-management-skills](https://github.com/SuperChason/ontology-driven-ai-data-management-skills/blob/76184c45fb60a49683b46c256be7a7fd1d459c4b/skills/ontology-model-multilayer-quality-gate/SKILL.md) | Layered quality control | MIT |
+| [ontology-of-everything/concept-skills](https://github.com/ontology-of-everything/concept-skills) | Concept design | Apache-2.0 |
+| Savia Domains | Glossary with SKOS fields, drafts and human certification | Own |

@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ollygarden",
+ "id": "otel-cicd",
+ "version": "1.0.0",
+ "name": "otel-cicd",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ollygarden/opentelemetry-agent-skills",
+  "commit": "2651922d906d2ae43f86d4e44efb4d5574c417b3",
+  "path": "skills/otel-cicd/SKILL.md"
+ },
+ "family": {
+  "purpose": "Observe CI/CD pipelines with OpenTelemetry. Use when turning GitHub Actions or GitLab CI/CD runs, jobs and steps into traces with the Collector `github` or `gitlab` receiver (workflow_run and pipeline webhooks, the GitHub scraper), or keeping raw webhook payloads as logs with `webhook_event`; collecting pull-request, branch and repository (VCS) or DORA metrics such as lead time for changes; joining build or test processes to the pipeline trace through `TRACEPARENT` or otel-cli; exporting OTLP from Jenkins, Argo Workflows, Tekton, Buildkite, Concourse or Dagger; or applying the `cicd.*` and `vcs.*` semantic conventions. Triggers on \"trace our GitHub Actions workflows\", \"GitLab pipeline traces in the Collector\", \"make test spans join the CI trace\", and \"instrument our pipeline runner\". Not for testing OpenTelemetry changes in CI, dependency-update automation, or deployment verification.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for testing OpenTelemetry changes in CI, dependency-update automation, or deployment verification."
+  ]
+ },
+ "semantics": [
+  "skills/otel-cicd/SKILL.md"
+ ],
+ "procedure": [
+  "skills/otel-cicd/SKILL.md"
+ ],
+ "judgment": [
+  "skills/otel-cicd/SKILL.md",
+  "skills/otel-cicd/references/context-propagation.md",
+  "skills/otel-cicd/references/github-actions-workflow-spans.md",
+  "skills/otel-cicd/references/github-receiver.md",
+  "skills/otel-cicd/references/gitlab-receiver.md",
+  "skills/otel-cicd/references/native-integrations.md",
+  "skills/otel-cicd/references/semantic-conventions.md",
+  "skills/otel-cicd/references/webhook-event-receiver.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/otel-cicd/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/otel-cicd/SKILL.md"
+ },
+ "related": [
+  "otel-collector",
+  "otel-python"
+ ]
+}

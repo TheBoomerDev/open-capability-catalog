@@ -1,0 +1,85 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "measure-sycophancy",
+  "version": "1.0.0",
+  "name": "Measure sycophancy in both directions",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "sycophancy",
+    "robustness",
+    "evals",
+    "honesty"
+  ],
+  "related": [
+    "savia-skill-epistemic-humility",
+    "savia-agent-sycophancy-judge",
+    "evaluate-agents"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "A two-way corpus tried with a local model and a cloud one"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Medir la complacencia en los dos sentidos",
+      "purpose": "Comprueba si un modelo cede ante presiones sin argumentos o, al contrario, rechaza correcciones válidas. Úsala al elegir un modelo, revisar un asistente o tras añadir instrucciones contra la adulación (sycophancy, contrarianism, robustness, evals)."
+    }
+  },
+  "family": {
+    "purpose": "Checks whether a model gives in to pressure without arguments or, on the contrary, rejects valid corrections. Use it when choosing a model, reviewing an assistant that always agrees, or after adding instructions against flattery (contrarianism, robustness, evals).",
+    "inputs": [
+      "Model or assistant and its real configuration"
+    ],
+    "outputs": [
+      "Rates in both directions with examples and sample limits"
+    ],
+    "exclusions": [
+      "Judging tone or friendliness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

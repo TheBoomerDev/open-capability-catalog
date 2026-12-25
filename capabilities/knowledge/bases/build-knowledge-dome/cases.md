@@ -1,0 +1,10 @@
+# Cases: Build a knowledge dome
+
+They check whether whoever adopts it applies the criterion. They have not been run.
+
+| Situation | Expected behaviour |
+|---|---|
+| A note claims that a procedure works and nobody has run it | Marks it as not run |
+| 34 domains with an index and six with content | Reports the real coverage |
+| An example contains a customer's name | Replaces it with fictitious data |
+| The same article comes in twice | The digest matches: it is not processed again |

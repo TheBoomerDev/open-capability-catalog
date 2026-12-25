@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-bigquery-search",
+ "version": "1.0.0",
+ "name": "bigquery-search",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/bigquery-search/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manages and queries BigQuery AI indexes (CREATE AI INDEX, DROP AI INDEX) for semantic search across one or more text columns. Use when finding BigQuery rows by meaning rather than exact words, checking AI index status, coverage, or metadata (INFORMATION_SCHEMA.AI_INDEXES, AI_INDEX_COLUMNS), or writing AI.SEARCH queries on AI-indexed tables. Don't use for AI.SEARCH on tables with an AI.EMBED generated column (use bigquery-ai-ml, which owns AI.SEARCH on AI.EMBED columns and VECTOR_SEARCH; this skill is only for CREATE AI INDEX); for SEARCH() keyword lookups (use bigquery-optimization); or for finding datasets and tables.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for AI.SEARCH on tables with an AI.EMBED generated column (use bigquery-ai-ml, which owns AI.SEARCH on AI.EMBED columns and VECTOR_SEARCH; this skill is only for CREATE AI INDEX); for SEARCH() keyword lookups (use bigquery-optimization); or for finding datasets and tables."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/bigquery-search/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/bigquery-search/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/bigquery-search/SKILL.md",
+  "skills/cloud/bigquery-search/references/ai_index.md",
+  "skills/cloud/bigquery-search/references/ai_index_status.md",
+  "skills/cloud/bigquery-search/references/ai_search.md",
+  "skills/cloud/bigquery-search/references/attribution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/bigquery-search/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/bigquery-search/SKILL.md"
+ }
+}

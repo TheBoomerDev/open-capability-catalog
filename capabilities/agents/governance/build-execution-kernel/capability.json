@@ -1,0 +1,131 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "build-execution-kernel",
+  "version": "1.0.0",
+  "name": "Build the governance kernel of an agent",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "governance",
+    "agentic-kernel",
+    "policy",
+    "audit",
+    "identity"
+  ],
+  "related": [
+    "gate-outside-the-model",
+    "execution-contract",
+    "trace-agents",
+    "control-cloud-identity",
+    "apply-eu-ai-act",
+    "microsoft-agt-policy-authoring",
+    "savia-command-governance-audit"
+  ],
+  "sources": [
+    {
+      "name": "microsoft/agent-governance-toolkit",
+      "url": "https://github.com/microsoft/agent-governance-toolkit/blob/fff735d1c5ca1b9e8d6b954ff909466e76980f53/README.md",
+      "commit": "fff735d1c5ca1b9e8d6b954ff909466e76980f53",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Pipeline of policy, identity and record, with optional layers"
+    },
+    {
+      "name": "Bucha11/axor-core",
+      "url": "https://github.com/Bucha11/axor-core/blob/59499f98b398d572121b7b085011b26a70f96fac/README.md",
+      "commit": "59499f98b398d572121b7b085011b26a70f96fac",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Provenance per value, structure before content and one-way degradation"
+    },
+    {
+      "name": "huka81/decision-intelligence-runtime",
+      "url": "https://github.com/huka81/decision-intelligence-runtime/blob/1ec1bca8c7e628e0f7430ab6dd2626355fd40e2c/README.md",
+      "commit": "1ec1bca8c7e628e0f7430ab6dd2626355fd40e2c",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Reasoning space separated from execution space, state snapshot and drift"
+    },
+    {
+      "name": "MetapriseAI/OrgKernel",
+      "url": "https://github.com/MetapriseAI/OrgKernel/blob/b5a92dc25338a4f888cebab91db66c62c3e1f62d/README.md",
+      "commit": "b5a92dc25338a4f888cebab91db66c62c3e1f62d",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Four questions: who it is, what it may do, what it did and who authorised it"
+    },
+    {
+      "name": "Mindburn-Labs/helm-ai-kernel",
+      "url": "https://github.com/Mindburn-Labs/helm-ai-kernel/blob/ce25f0600a77374dd2f8c764e3d7766bf918870f/README.md",
+      "commit": "ce25f0600a77374dd2f8c764e3d7766bf918870f",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Failing closed, signed receipts and declaring what it does not cover"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Governance as contracts, levels of effect and closing evidence"
+    }
+  ],
+  "family": {
+    "purpose": "Designs the layer that gives agents identity, bounded authority, a deterministic decision on each action, evidence and suspension, whatever the model or framework. Use it for AI agent governance, agent operating systems, control planes, policy engines or multi-agent platforms (agentic kernel, execution kernel, runtime governance, agent identity, audit trail).",
+    "inputs": [
+      "Agents, tools, effects and who answers for each",
+      "Existing identity, policy and logging systems"
+    ],
+    "outputs": [
+      "Design with trust boundaries, decision table, evidence format and attack tests"
+    ],
+    "exclusions": [
+      "One control for one agent: use gate-outside-the-model",
+      "Writing one permission: use execution-contract",
+      "Legal compliance: use apply-eu-ai-act"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Nobody answers for an agent or an effect"
+    ],
+    "prohibitions": [
+      "Declaring that the kernel governs what does not pass through it",
+      "Replacing operating system isolation with text analysis"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

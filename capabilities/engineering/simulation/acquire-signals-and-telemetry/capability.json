@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "acquire-signals-and-telemetry",
+  "version": "1.0.0",
+  "name": "Acquire signals and telemetry",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "sensors",
+    "telemetry",
+    "opc-ua",
+    "iot",
+    "calibration"
+  ],
+  "related": [
+    "design-electronic-circuit",
+    "program-robots",
+    "instrument-and-operate",
+    "measure-energy-savings"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Sample contract, OPC UA states and bench testing"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Adquirir señales y telemetría",
+      "purpose": "Diseña lecturas de sensores y telemetría industrial con unidades, calidad, calibración y tiempo, sin convertir fallos en datos. Úsala con ADC, sensores, OPC UA, MQTT, Modbus, laboratorio o IoT (sensors, telemetry, OPC UA, calibration, time series, IoT)."
+    }
+  },
+  "family": {
+    "purpose": "Designs sensor readings and industrial telemetry with units, quality, calibration and time, without turning failures into data. Use it with ADC, sensors, OPC UA, MQTT, Modbus, laboratory or IoT (time series, plant data, SCADA).",
+    "inputs": [
+      "Magnitude, sensor, frequency and use of the data"
+    ],
+    "outputs": [
+      "Sample contract, tested acquisition and failure handling"
+    ],
+    "exclusions": [
+      "Functional safety or emergency stop"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May read from physical equipment."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The action writes to real equipment with nobody responsible"
+    ],
+    "prohibitions": [
+      "Replacing a failed reading with an invented value"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

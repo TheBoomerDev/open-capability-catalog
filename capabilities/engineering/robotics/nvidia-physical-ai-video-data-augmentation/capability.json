@@ -1,0 +1,135 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-physical-ai-video-data-augmentation",
+ "version": "1.0.0",
+ "name": "physical-ai-video-data-augmentation",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/physical-ai-video-data-augmentation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when running video data augmentation and auto-labeling workflows on OSMO: flow selection, preflight, submit-time interpolation, monitoring, and output retrieval. Trigger keywords: video data augmentation, data enrichment, auto labeling, VDA demo, OSMO workflow, pseudo labeling.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/physical-ai-video-data-augmentation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physical-ai-video-data-augmentation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physical-ai-video-data-augmentation/SKILL.md",
+  "skills/physical-ai-video-data-augmentation/references/container-images.md",
+  "skills/physical-ai-video-data-augmentation/references/flows/augmentation_and_al.md",
+  "skills/physical-ai-video-data-augmentation/references/flows/auto_labeling.md",
+  "skills/physical-ai-video-data-augmentation/references/flows/e2e.md",
+  "skills/physical-ai-video-data-augmentation/references/flows/e2e_super_resolution.md",
+  "skills/physical-ai-video-data-augmentation/references/nim/README.md",
+  "skills/physical-ai-video-data-augmentation/references/setup.md",
+  "skills/physical-ai-video-data-augmentation/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-llm-api-key",
+   "description": "Environment variable `LLM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-nvidia-api-key",
+   "description": "Environment variable `NVIDIA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-vlm-api-key",
+   "description": "Environment variable `VLM_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/physical-ai-video-data-augmentation/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-llm-api-key",
+   "resolved_by": "requirement:env-llm-api-key"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  },
+  {
+   "concept": "env-nvidia-api-key",
+   "resolved_by": "requirement:env-nvidia-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  },
+  {
+   "concept": "env-vlm-api-key",
+   "resolved_by": "requirement:env-vlm-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physical-ai-video-data-augmentation/SKILL.md"
+ }
+}

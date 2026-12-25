@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-model-based-test-graph-author",
+ "version": "1.0.0",
+ "name": "model-based-test-graph-author",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a complex stateful flow (checkout, onboarding, multi-step wizard) needs systematic model-based coverage that ad-hoc tests miss. Builds a state-machine model, checks it is complete, picks a coverage criterion, generates covering paths and turns them into a curated test suite.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md",
+  "plugins/qa-ai-assisted/skills/model-based-test-graph-author/references/model-validation-and-coverage.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-ai-assisted/skills/model-based-test-graph-author/SKILL.md"
+ }
+}

@@ -1,0 +1,96 @@
+import json, shutil, sys, tempfile, unittest, zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import catalog as c
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption, PrivateFormat, PublicFormat
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.tmp = Path(t.name)
+        shutil.copytree(ROOT / "capabilities/knowledge/research/source-independence", self.tmp / "capabilities/knowledge/research/source-independence")
+        (self.tmp / "withdrawals.json").write_text("[]")
+        (self.tmp / "map").mkdir()
+        (self.tmp / "map/routes.scm").write_text("")
+        self.cap = self.tmp / "capabilities/knowledge/research/source-independence"
+
+    def key(self, name):
+        k = Ed25519PrivateKey.generate()
+        priv, pub = self.tmp / f"{name}.pem", self.tmp / f"{name}.pub"
+        priv.write_bytes(k.private_bytes(Encoding.PEM, PrivateFormat.PKCS8, NoEncryption()))
+        pub.write_bytes(k.public_key().public_bytes(Encoding.PEM, PublicFormat.SubjectPublicKeyInfo))
+        return priv, pub
+
+    def rewrite(self, origin, changes=None, extra=()):
+        target = self.tmp / "altered.zip"
+        with zipfile.ZipFile(origin) as a, zipfile.ZipFile(target, "w") as b:
+            for n in a.namelist():
+                b.writestr(n, (changes or {}).get(n, a.read(n)))
+            for n in extra:
+                b.writestr(n, "x")
+        return target
+
+    def edit(self, f):
+        p = self.cap / c.SOURCE
+        d = json.loads(p.read_text("utf-8"))
+        f(d)
+        p.write_text(json.dumps(d), "utf-8")
+
+    def fails(self, text, f, *a):
+        with self.assertRaisesRegex(c.Failure, text):
+            f(*a)
+
+    def test_signature(self):
+        priv, pub = self.key("a")
+        _, other = self.key("b")
+        z = c.pack(self.cap, self.tmp / "d", priv)
+        self.assertTrue(c.verify(z, pub)[1])
+        self.assertFalse(c.verify(z)[1])
+        self.fails("no signature", c.verify, z, other)
+
+    def test_unsigned_fails_with_key(self):
+        _, pub = self.key("a")
+        self.fails("no signature", c.verify, c.pack(self.cap, self.tmp / "d"), pub)
+
+    def test_reproducible(self):
+        a = c.pack(self.cap, self.tmp / "1").read_bytes()
+        self.assertEqual(a, c.pack(self.cap, self.tmp / "2").read_bytes())
+
+    def test_tampering(self):
+        z = c.pack(self.cap, self.tmp / "d")
+        self.fails("digest", c.verify, self.rewrite(z, {"README.md": b"other"}))
+        self.fails("differ", c.verify, self.rewrite(z, extra=["intruder.txt"]))
+        self.fails("path not allowed", c.verify, self.rewrite(z, extra=["../outside"]))
+        self.fails("duplicate", c.verify, self.rewrite(z, extra=["readme.md"]))
+
+    def test_closure(self):
+        self.edit(lambda d: d["needs"].append({"concept": "x", "resolved_by": "requirement:none"}))
+        self.fails("unresolved", c.load_folder, self.cap)
+
+    def test_evidence_needs_resources(self):
+        self.edit(lambda d: d["evidence"].update(status="evaluated"))
+        self.fails("invalid", c.load_folder, self.cap)
+
+    def test_withdrawal(self):
+        d = json.loads((self.cap / c.SOURCE).read_text("utf-8"))
+        r = {k: d[k] for k in ("publisher", "id", "version")}
+        (self.tmp / "withdrawals.json").write_text(json.dumps([{**r, "issuer": "x", "effective": "2026-12-25", "reason": "test"}]))
+        self.assertEqual(json.loads(c.build_index(self.tmp)["index.json"])["capabilities"][0]["status"], "withdrawn")
+        (self.tmp / "withdrawals.json").write_text(json.dumps([r]))
+        self.fails("incomplete", c.build_index, self.tmp)
+
+    def test_savia_packs_self_contained(self):
+        for i in ("savia-command-sprint-status", "savia-agent-court-orchestrator"):
+            z = c.pack(next((ROOT / "capabilities").glob(f"*/*/{i}")), self.tmp / "d")
+            d, _ = c.verify(z)
+            self.assertEqual(d["id"], i)
+            self.assertIn("LICENSE", {r["path"] for r in d["inventory"]})
+
+
+if __name__ == "__main__":
+    unittest.main()

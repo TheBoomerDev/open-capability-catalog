@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-experiment-tracking-swanlab",
+ "version": "1.0.0",
+ "name": "experiment-tracking-swanlab",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "13-mlops/swanlab/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provides guidance for experiment tracking with SwanLab. Use when you need open-source run tracking, local or self-hosted dashboards, and lightweight media logging for ML workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "13-mlops/swanlab/SKILL.md"
+ ],
+ "procedure": [
+  "13-mlops/swanlab/SKILL.md"
+ ],
+ "judgment": [
+  "13-mlops/swanlab/SKILL.md",
+  "13-mlops/swanlab/references/integrations.md",
+  "13-mlops/swanlab/references/visualization.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-swanlab-api-key",
+   "description": "Environment variable `SWANLAB_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "13-mlops/swanlab/SKILL.md"
+  },
+  {
+   "concept": "env-swanlab-api-key",
+   "resolved_by": "requirement:env-swanlab-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "13-mlops/swanlab/SKILL.md"
+ }
+}

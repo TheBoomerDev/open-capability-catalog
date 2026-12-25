@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Graphify-Labs",
+ "id": "graphify-graphify",
+ "version": "1.0.0",
+ "name": "graphify",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/Graphify-Labs/graphify",
+  "commit": "93060102f482ff4c757344187fe51b0192bdc3ad",
+  "path": "skills/graphify/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/graphify/SKILL.md"
+ ],
+ "procedure": [
+  "skills/graphify/SKILL.md"
+ ],
+ "judgment": [
+  "skills/graphify/SKILL.md",
+  "skills/graphify/references/add-watch.md",
+  "skills/graphify/references/exports.md",
+  "skills/graphify/references/extraction-spec.md",
+  "skills/graphify/references/github-and-merge.md",
+  "skills/graphify/references/hooks.md",
+  "skills/graphify/references/query.md",
+  "skills/graphify/references/transcribe.md",
+  "skills/graphify/references/update.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-google-api-key",
+   "description": "Environment variable `GOOGLE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/graphify/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  },
+  {
+   "concept": "env-google-api-key",
+   "resolved_by": "requirement:env-google-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/graphify/SKILL.md"
+ }
+}

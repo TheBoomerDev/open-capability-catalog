@@ -1,0 +1,108 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/voice-inbox/DOMAIN.md",
+  "operational": ".claude/skills/voice-inbox/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Transcripcion de audio y flujo audio-texto-accion. Procesa mensajes de voz, extrae intenciones y propone acciones. Input: fichero audio. Output: transcripcion + action items."
+  ],
+  "purpose": "Transcribes voice messages and turns them into actions."
+ },
+ "id": "savia-skill-voice-inbox",
+ "judgment": [
+  ".claude/skills/voice-inbox/SKILL.md",
+  ".claude/skills/voice-inbox/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May send messages or post to external services."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "voice-inbox",
+   "purpose": "Usar cuando se procesan mensajes de voz para transcribirlos y convertirlos en acciones."
+  }
+ },
+ "name": "voice-inbox",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/voice-inbox/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/pm-workflow.md",
+   "resolved_by": "docs/rules/domain/pm-workflow.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/voice-inbox/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/voice-inbox/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-business-analyst",
+  "savia-command-debt-track",
+  "savia-command-notify-slack",
+  "savia-command-pbi-decompose",
+  "savia-command-project-audit",
+  "savia-command-report-executive",
+  "savia-command-security-alerts",
+  "savia-command-sprint-status"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "FFmpeg (`ffmpeg`).",
+   "id": "program-ffmpeg"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/voice-inbox/DOMAIN.md",
+  ".claude/skills/voice-inbox/SKILL.md"
+ ],
+ "tags": [
+  "audio",
+  "communication",
+  "transcription",
+  "voice",
+  "whatsapp"
+ ],
+ "version": "0.1.0"
+}

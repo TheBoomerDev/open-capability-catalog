@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-secops-logging-best-practices",
+ "version": "1.0.0",
+ "name": "secops-logging-best-practices",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/secops-logging-best-practices/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures and audits practitioner event logging and priority SIEM ingestion baselines for Google SecOps (DoD/NSA/CISA Priority Logs, NSA DoW OT Zero Trust CSI_HARDENING_OT_WITH_ZT, Joint CSI 2024, CSA 250204 Network Appliances, ASD/ACSC WELF, DISA CC/CSP SRG V1R7 IL4/IL5/IL6, CISA BOD 25-01 and SCuBA). Use when configuring or auditing Windows WEF and Sysmon, WELF SACL noise pruning, Linux AuditD, Debian 12 rsyslog/systemd-journald dual emission, Bindplane OP collector sizing and routing, Kubernetes audit-policy.yaml, OT Engineering Workstations (EWS), WireGuard dump key redaction, or non-EDR network appliances and server BMCs. Don't use for SIEM storage tiering or OTTL data pipeline architecture, authoring YARA-L 2.0 detection rules (use secops-detection-engineering), proactive threat hunting (use secops-hunt), or alert triage (use secops-triage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for SIEM storage tiering or OTTL data pipeline architecture, authoring YARA-L 2.0 detection rules (use secops-detection-engineering), proactive threat hunting (use secops-hunt), or alert triage (use secops-triage)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/secops-logging-best-practices/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/secops-logging-best-practices/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/secops-logging-best-practices/SKILL.md",
+  "skills/cloud/secops-logging-best-practices/references/01_priority_siem_ingestion_matrix.md",
+  "skills/cloud/secops-logging-best-practices/references/02_windows_event_logging_wef_and_sysmon.md",
+  "skills/cloud/secops-logging-best-practices/references/03_linux_cloud_and_kubernetes_logging.md",
+  "skills/cloud/secops-logging-best-practices/references/04_network_appliances_csa250204_and_protective_monitoring.md",
+  "skills/cloud/secops-logging-best-practices/references/05_saas_workspace_scuba_and_m365.md",
+  "skills/cloud/secops-logging-best-practices/references/attribution.md",
+  "skills/cloud/secops-logging-best-practices/references/contributing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/secops-logging-best-practices/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/secops-logging-best-practices/SKILL.md"
+ }
+}

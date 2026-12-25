@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-mujoco-studio-sidecar",
+ "version": "1.0.0",
+ "name": "mujoco-studio-sidecar",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+  "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+  "path": "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs the MuJoCo Studio Web sidecar (studiod daemon) to stream a live, hot-reloading MuJoCo simulation into the Antigravity aux pane. Use only when MuJoCo or mujoco_studio is used to launch studiod, scaffold a Studio workspace (messages.py, sim_plugin.py, viewer_plugin.py, scene.xml), check /_studio/status, or read captured SimHistory frames; load with mujoco-studio. Don't use for non-MuJoCo simulations or web viewers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for non-MuJoCo simulations or web viewers."
+  ]
+ },
+ "semantics": [
+  "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-control-token",
+   "description": "Environment variable `CONTROL_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Moves real machines or prepares their control. Requires a person beside them with an emergency stop and permission for each movement."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-control-token",
+   "resolved_by": "requirement:env-control-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/robotics_simulation/skills/mujoco-studio-sidecar/SKILL.md"
+ }
+}

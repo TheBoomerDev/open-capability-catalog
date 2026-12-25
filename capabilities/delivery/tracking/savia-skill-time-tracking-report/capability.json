@@ -1,0 +1,137 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/time-tracking-report/DOMAIN.md",
+  "operational": ".claude/skills/time-tracking-report/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Extrae horas imputadas de Azure DevOps y genera informe. Agrupa por persona, proyecto y tipo de tarea. Output: Excel/Word en output/ con formato corporativo."
+  ],
+  "purpose": "Generates hours reports in Excel or Word."
+ },
+ "id": "savia-skill-time-tracking-report",
+ "judgment": [
+  ".claude/skills/time-tracking-report/SKILL.md",
+  ".claude/skills/time-tracking-report/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May use the network.",
+   "Runs local scripts from the Savia workspace.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "time-tracking-report",
+   "purpose": "Usar cuando se generan informes de imputación de horas en Excel o Word."
+  }
+ },
+ "name": "time-tracking-report",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/time-tracking-report/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/time-tracking-report/references/aggregation-logic.md",
+   "resolved_by": ".claude/skills/time-tracking-report/references/aggregation-logic.md"
+  },
+  {
+   "concept": ".claude/skills/time-tracking-report/references/deviation-formula.md",
+   "resolved_by": ".claude/skills/time-tracking-report/references/deviation-formula.md"
+  },
+  {
+   "concept": ".claude/skills/time-tracking-report/references/excel-structure.md",
+   "resolved_by": ".claude/skills/time-tracking-report/references/excel-structure.md"
+  },
+  {
+   "concept": "scripts/report-generator.js",
+   "resolved_by": "scripts/report-generator.js"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/time-tracking-report/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/time-tracking-report/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-tech-writer",
+  "savia-command-report-hours",
+  "savia-skill-azure-devops-queries"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "Node.js (`node`).",
+   "id": "program-node"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  },
+  {
+   "description": "Environment variable `AZURE_DEVOPS_PAT_FILE`.",
+   "id": "env-azure-devops-pat-file"
+  },
+  {
+   "description": "Environment variable `ORG_URL`.",
+   "id": "env-org-url"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/time-tracking-report/DOMAIN.md",
+  ".claude/skills/time-tracking-report/SKILL.md"
+ ],
+ "tags": [
+  "excel",
+  "hours",
+  "reporting",
+  "time-tracking"
+ ],
+ "version": "0.1.0"
+}

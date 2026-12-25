@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-deck-refresh",
+ "version": "1.0.0",
+ "name": "deck-refresh",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+ },
+ "family": {
+  "purpose": "Updates a presentation with new numbers — quarterly refreshes, earnings updates, comp rolls, rebased market data. Use whenever the user asks to \"update the deck with Q4 numbers\", \"refresh the comps\", \"roll this forward\", \"swap in the new earnings\", \"change all the $485M to $512M\", or any request to swap figures across an existing deck without rebuilding it.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Prepares analysis, not investment advice. A qualified person reviews figures and assumptions."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/agent-plugins/pitch-agent/skills/deck-refresh/SKILL.md"
+ }
+}

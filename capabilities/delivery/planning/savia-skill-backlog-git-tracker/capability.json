@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/backlog-git-tracker/DOMAIN.md",
+  "operational": ".claude/skills/backlog-git-tracker/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Captura snapshots periodicos del backlog (Azure DevOps, Jira, Savia Flow) y los almacena como markdown en SaviaHub. Compara versiones, detecta scope creep y genera informes de desviacion."
+  ],
+  "purpose": "Captures and compares backlog snapshots to detect drift."
+ },
+ "id": "savia-skill-backlog-git-tracker",
+ "judgment": [
+  ".claude/skills/backlog-git-tracker/SKILL.md",
+  ".claude/skills/backlog-git-tracker/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May read or change data in third-party services.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "backlog-git-tracker",
+   "purpose": "Usar cuando se capturan o comparan snapshots del backlog para detectar drift."
+  }
+ },
+ "name": "backlog-git-tracker",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/backlog-git-tracker/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/backlog-git-config.md",
+   "resolved_by": "docs/rules/domain/backlog-git-config.md"
+  },
+  {
+   "concept": "docs/rules/domain/savia-hub-config.md",
+   "resolved_by": "docs/rules/domain/savia-hub-config.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/backlog-git-tracker/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/backlog-git-tracker/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-backlog-git",
+  "savia-command-savia-hub"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/backlog-git-tracker/DOMAIN.md",
+  ".claude/skills/backlog-git-tracker/SKILL.md"
+ ],
+ "tags": [
+  "audit",
+  "backlog",
+  "pm-operations",
+  "snapshot",
+  "tracking"
+ ],
+ "version": "0.1.0"
+}

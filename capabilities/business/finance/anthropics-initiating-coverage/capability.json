@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-initiating-coverage",
+ "version": "1.0.0",
+ "name": "initiating-coverage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create institutional-quality equity research initiation reports through a 5-task workflow. Tasks must be executed individually with verified prerequisites - (1) company research, (2) financial modeling, (3) valuation analysis, (4) chart generation, (5) final report assembly. Each task produces specific deliverables (markdown docs, Excel models, charts, or DOCX reports). Tasks 3-5 have dependencies on earlier tasks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/task1-company-research.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/task2-financial-modeling.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/task3-valuation.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/task4-chart-generation.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/task5-report-assembly.md",
+  "plugins/vertical-plugins/equity-research/skills/initiating-coverage/references/valuation-methodologies.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Prepares analysis, not investment advice. A qualified person reviews figures and assumptions."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/vertical-plugins/equity-research/skills/initiating-coverage/SKILL.md"
+ }
+}

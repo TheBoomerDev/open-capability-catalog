@@ -1,0 +1,104 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/android-autonomous-debugger/DOMAIN.md",
+  "operational": ".claude/skills/android-autonomous-debugger/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Depuracion autonoma de apps Android contra dispositivos fisicos via USB/ADB. Detecta crashes, ANRs, memory leaks. Ejecuta tests instrumentados. Output: informe con screenshots, logs y sugerencias de fix."
+  ],
+  "purpose": "Debugs and tests Android apps on physical devices through USB and ADB."
+ },
+ "id": "savia-skill-android-autonomous-debugger",
+ "judgment": [
+  ".claude/skills/android-autonomous-debugger/SKILL.md",
+  ".claude/skills/android-autonomous-debugger/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "android-autonomous-debugger",
+   "purpose": "Usar cuando se depuran o testean apps Android contra dispositivos físicos via USB/ADB."
+  }
+ },
+ "name": "android-autonomous-debugger",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/android-autonomous-debugger/SKILL.md"
+  },
+  {
+   "concept": "scripts/adb-run.sh",
+   "resolved_by": "scripts/adb-run.sh"
+  },
+  {
+   "concept": "scripts/lib/adb-wrapper.sh",
+   "resolved_by": "scripts/lib/adb-wrapper.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/android-autonomous-debugger/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/android-autonomous-debugger/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "Android adb (`adb`).",
+   "id": "program-adb"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/android-autonomous-debugger/DOMAIN.md",
+  ".claude/skills/android-autonomous-debugger/SKILL.md"
+ ],
+ "tags": [
+  "adb",
+  "android",
+  "debugging",
+  "mobile-testing",
+  "quality"
+ ],
+ "version": "0.1.0"
+}

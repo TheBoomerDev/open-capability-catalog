@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "trace-supply-chain",
+  "version": "1.0.0",
+  "name": "Trace a supply chain",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "epcis",
+    "gs1",
+    "traceability",
+    "supply-chain",
+    "logistics"
+  ],
+  "related": [
+    "design-ontology",
+    "acquire-signals-and-telemetry"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Event semantics, vocabulary and asynchronous capture"
+    },
+    {
+      "name": "GS1, EPCIS and CBV",
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/",
+      "contributes": "Event standard"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Trazar una cadena de suministro",
+      "purpose": "Modela qué pasó, dónde, cuándo y por qué con cada producto mediante eventos EPCIS y vocabulario CBV, sin perder correcciones ni horas. Úsala en logística, alimentación, farmacia, retiradas de producto o pasaporte digital (EPCIS, GS1, traceability, supply chain, recall)."
+    }
+  },
+  "family": {
+    "purpose": "Models what happened, where, when and why to each product with EPCIS events and CBV vocabulary, without losing corrections or times. Use it in logistics, food, pharmacy, product recalls or digital passports (GS1, traceability, lot).",
+    "inputs": [
+      "Products, physical steps and partners"
+    ],
+    "outputs": [
+      "Event model, validation and a recall rehearsal"
+    ],
+    "exclusions": [
+      "Optimising routes or stock"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

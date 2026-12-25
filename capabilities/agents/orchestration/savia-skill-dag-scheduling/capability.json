@@ -1,0 +1,115 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/dag-scheduling/DOMAIN.md",
+  "operational": ".claude/skills/dag-scheduling/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Orquesta agentes SDD en paralelo usando grafos de dependencias. Calcula camino critico, cohortes paralelas y ahorro de tiempo. Input: spec con tasks. Output: plan DAG + ejecucion."
+  ],
+  "purpose": "Orchestrates several spec-driven agents with dependencies between them."
+ },
+ "id": "savia-skill-dag-scheduling",
+ "judgment": [
+  ".claude/skills/dag-scheduling/SKILL.md",
+  ".claude/skills/dag-scheduling/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "dag-scheduling",
+   "purpose": "Usar cuando se orquestan múltiples agentes SDD con dependencias entre ellos."
+  }
+ },
+ "name": "dag-scheduling",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/dag-scheduling/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/spec-driven-development/SKILL.md",
+   "resolved_by": ".claude/skills/spec-driven-development/SKILL.md"
+  },
+  {
+   "concept": "docs/rules/domain/parallel-execution.md",
+   "resolved_by": "docs/rules/domain/parallel-execution.md"
+  },
+  {
+   "concept": "docs/specs/SPEC-WAVE-DAG.spec.md",
+   "resolved_by": "docs/specs/SPEC-WAVE-DAG.spec.md"
+  },
+  {
+   "concept": "scripts/wave-executor.sh",
+   "resolved_by": "scripts/wave-executor.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/dag-scheduling/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/dag-scheduling/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-dag-execute",
+  "savia-command-dag-plan",
+  "savia-skill-spec-driven-development"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/dag-scheduling/DOMAIN.md",
+  ".claude/skills/dag-scheduling/SKILL.md"
+ ],
+ "tags": [
+  "dag",
+  "orchestration",
+  "parallel",
+  "pipeline",
+  "sdd-framework"
+ ],
+ "version": "0.1.0"
+}

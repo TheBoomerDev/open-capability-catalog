@@ -1,0 +1,91 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "isolate-third-party-tool",
+  "version": "1.0.0",
+  "name": "Try a third-party tool without letting it touch yours",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "isolation",
+    "sandbox",
+    "supply-chain",
+    "third-party"
+  ],
+  "related": [
+    "gate-outside-the-model",
+    "delegate-to-another-harness",
+    "adopt-external-skill"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Study of isolating an external harness, and containment measured with probes"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Probar una herramienta ajena sin que toque lo tuyo",
+      "purpose": "Evalúa e instala un harness, plugin o CLI de terceros en un entorno separado, con inventario de lo que escribe y prueba de que no ha tocado nada más. Úsala antes de instalar agentes, extensiones o instaladores que cambian configuración (isolation, third-party, install, sandbox, supply chain)."
+    }
+  },
+  "family": {
+    "purpose": "Evaluates and installs a third-party harness, plugin or CLI in a separate environment, with an inventory of what it writes and proof that it touched nothing else. Use it before installing agents, extensions or installers that change configuration (isolation, sandbox, supply chain).",
+    "inputs": [
+      "Tool, version and what it is wanted for"
+    ],
+    "outputs": [
+      "Inventory of changes, isolated environment and a decision to adopt or discard"
+    ],
+    "exclusions": [
+      "Bringing in only a text skill: use adopt-external-skill"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Installs software in an isolated environment."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Personal credentials are needed",
+      "The tool cannot be separated from the real configuration"
+    ],
+    "prohibitions": [
+      "Installing in the real configuration during the trial"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

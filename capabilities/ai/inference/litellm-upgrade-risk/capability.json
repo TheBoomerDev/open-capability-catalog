@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BerriAI",
+ "id": "litellm-upgrade-risk",
+ "version": "1.0.0",
+ "name": "upgrade-risk",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BerriAI/litellm-skills",
+  "commit": "c1ec8f98ef8595029d9715c6369affb793f039ba",
+  "path": "upgrade-risk/SKILL.md"
+ },
+ "family": {
+  "purpose": "Check what can break on a live LiteLLM proxy before a version upgrade or a config.yaml change. Reads the proxy's version, models, callbacks, guardrails, MCP servers, router and cache settings, database settings, and recent traffic. Uses local config and trace evidence when available, checks the release notes and database migrations in range, and gives a deployment-specific migration plan. After approval, writes a local config copy for supported edits. Use when the user asks \"is it safe to upgrade to X\", \"what breaks if I go to X\", \"what changes if I set Y in my config\", or wants a pre-upgrade checklist.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "upgrade-risk/SKILL.md"
+ ],
+ "procedure": [
+  "upgrade-risk/SKILL.md"
+ ],
+ "judgment": [
+  "upgrade-risk/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-litellm-api-key",
+   "description": "Environment variable `LITELLM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires git and python3. Optional psql reads database settings. Optional PyYAML enables local config edits."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Changes permissions or budgets of a live gateway. A person confirms each creation, change or deletion, and the key is never written in the conversation."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "upgrade-risk/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-litellm-api-key",
+   "resolved_by": "requirement:env-litellm-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "upgrade-risk/SKILL.md"
+ }
+}

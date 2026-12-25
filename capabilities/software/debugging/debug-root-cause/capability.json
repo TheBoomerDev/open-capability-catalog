@@ -1,0 +1,129 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "debug-root-cause",
+  "version": "1.0.0",
+  "name": "Debug to the root cause",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "debug",
+    "bug",
+    "root-cause",
+    "flaky",
+    "error"
+  ],
+  "related": [
+    "finish-with-evidence",
+    "test-first",
+    "triage-and-prevent-regressions"
+  ],
+  "improves": [
+    "savia-command-error-investigate"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "license": "MIT",
+      "contributes": "The runnable signal at the centre, reduction and several hypotheses with predictions"
+    },
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "license": "MIT",
+      "contributes": "Boundaries between components, tracing backwards and a limit of three fixes"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/debugging-and-error-recovery/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/debugging-and-error-recovery/SKILL.md",
+      "license": "MIT",
+      "contributes": "Classifying the intermittent and bisection"
+    },
+    {
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md",
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "path": "skills/ponytail/SKILL.md",
+      "license": "MIT",
+      "contributes": "Finding every caller before fixing"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Separating environment failures from code failures, after its taxonomy of stalls"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Depurar hasta la causa raíz",
+      "purpose": "Encuentra la causa de un fallo antes de tocar el código y demuestra que el arreglo la elimina. Úsala ante un bug, un test roto, un fallo intermitente, un error de compilación o una regresión (debug, root cause, flaky test, error, bug)."
+    }
+  },
+  "family": {
+    "purpose": "Finds the cause of a failure before touching the code and proves that the fix removes it. Use it for a bug, a broken or flaky test, a build error, a regression or something that stopped working (debug, fix, root cause).",
+    "inputs": [
+      "Observed symptom, with the exact message or output",
+      "Access to run the system or part of it"
+    ],
+    "outputs": [
+      "Proven cause, minimal fix and a test that fails without it"
+    ],
+    "exclusions": [
+      "Optimising something slow without a failure: use measure-performance",
+      "Deciding whether a vulnerability is real: use review-security"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Runs the system and changes code."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "Three failed fixes in a row",
+      "No signal reproduces the failure"
+    ],
+    "prohibitions": [
+      "Disabling or relaxing a test so it passes"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

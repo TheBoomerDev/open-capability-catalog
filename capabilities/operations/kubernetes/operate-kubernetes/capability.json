@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "operate-kubernetes",
+  "version": "1.0.0",
+  "name": "Operate Kubernetes",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "kubernetes",
+    "upgrade",
+    "networkpolicy",
+    "cloud"
+  ],
+  "related": [
+    "recover-service",
+    "control-cloud-identity",
+    "instrument-and-operate",
+    "diagnose-network"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Isolation, storage, support and upgrades by provider"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Operar Kubernetes",
+      "purpose": "Revisa cargas, red, almacenamiento y actualizaciones de un clúster en EKS, AKS, GKE o propio, evitando supuestos habituales. Úsala al desplegar, actualizar, aislar o depurar en Kubernetes (Kubernetes, upgrade, NetworkPolicy, probes, PVC, EKS, AKS, GKE)."
+    }
+  },
+  "family": {
+    "purpose": "Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common assumptions. Use it to deploy, upgrade, isolate or debug on Kubernetes (NetworkPolicy, probes, PVC, CrashLoopBackOff).",
+    "inputs": [
+      "Version, provider and workloads"
+    ],
+    "outputs": [
+      "Review with risks, upgrade plan and checks"
+    ],
+    "exclusions": [
+      "Deciding whether Kubernetes is needed for something small: ask first"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "May restart or interrupt workloads."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Deleting volumes or namespaces without express permission"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

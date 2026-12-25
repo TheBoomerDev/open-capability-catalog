@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petrkindlmann",
+ "id": "qa-ai-system-testing",
+ "version": "1.0.0",
+ "name": "ai-system-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petrkindlmann/qa-skills",
+  "commit": "8dc687df5fe2507a76600999e46a823b2198fcc7",
+  "path": "skills/ai-system-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Test AI/LLM features that ship in your product. Covers prompt regression testing, response quality evaluation, tool-call validation, hallucination and RAG grounding checks, nondeterministic-output strategies, red-team/safety scans, eval frameworks, and agent-as-target injection (indirect injection via tool output / RAG / scan reports, self-propagating payloads, data exfiltration via an agent) plus a bundled detector for untrusted content, spend limits, leaked provider keys, and what an agent's config files can start. Use when: \"test our LLM feature,\" \"prompt regression test,\" \"eval framework,\" \"hallucination test,\" \"RAG grounding,\" \"nondeterministic output,\" \"AI feature testing,\" \"red-team our chatbot,\" \"indirect prompt injection,\" \"agent reading untrusted tool output,\" \"production AI quality,\" \"runaway agent cost,\" \"API key in the browser,\" \"agent hooks in a pull request.\" Not for: using AI to generate your own test code — use ai-test-generation. Not for: classifying CI failures with AI — use ai-bug-triage. Not for: EU AI Act / GDPR conformity of an AI feature — use compliance-testing. Not for: canary/flag rollout of an AI feature — use testing-in-production. Related: ai-test-generation, ai-qa-review, api-testing, compliance-testing, security-testing, risk-based-testing, test-data-management.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: classifying CI failures with AI — use ai-bug-triage.",
+   "Not for: EU AI Act / GDPR conformity of an AI feature — use compliance-testing.",
+   "Not for: canary/flag rollout of an AI feature — use testing-in-production."
+  ]
+ },
+ "semantics": [
+  "skills/ai-system-testing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ai-system-testing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ai-system-testing/SKILL.md",
+  "skills/ai-system-testing/references/agent-config.md",
+  "skills/ai-system-testing/references/eval-framework.md",
+  "skills/ai-system-testing/references/injection-detector.md",
+  "skills/ai-system-testing/references/prompt-regression.md",
+  "skills/ai-system-testing/references/spend-and-keys.md",
+  "skills/ai-system-testing/references/test-patterns.md",
+  "skills/ai-system-testing/references/tooling-evals.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ai-system-testing/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ai-system-testing/SKILL.md"
+ }
+}

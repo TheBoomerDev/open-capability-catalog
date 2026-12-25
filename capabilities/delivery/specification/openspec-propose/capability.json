@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Fission-AI",
+ "id": "openspec-propose",
+ "version": "1.0.0",
+ "name": "openspec-propose",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Fission-AI/OpenSpec",
+  "commit": "4f1cfc7be541eb04ecb11f4356d2642bdf6c9d17",
+  "path": "skills/openspec-propose/SKILL.md"
+ },
+ "family": {
+  "purpose": "Propose a new OpenSpec change with all artifacts generated in one step. Use when the user wants to quickly describe what they want to build and get a complete proposal with design, specs, and tasks ready for implementation. Also use when the user says \"openspec propose\" or \"opsx propose\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/openspec-propose/SKILL.md"
+ ],
+ "procedure": [
+  "skills/openspec-propose/SKILL.md"
+ ],
+ "judgment": [
+  "skills/openspec-propose/SKILL.md",
+  "skills/openspec-propose/references/lifecycle-actions.md",
+  "skills/openspec-propose/references/list-workflows.md",
+  "skills/openspec-propose/references/older-cli.md",
+  "skills/openspec-propose/references/project-recovery.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires openspec CLI."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/openspec-propose/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/openspec-propose/SKILL.md"
+ }
+}

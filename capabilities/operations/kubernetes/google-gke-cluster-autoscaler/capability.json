@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gke-cluster-autoscaler",
+ "version": "1.0.0",
+ "name": "gke-cluster-autoscaler",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+ },
+ "family": {
+  "purpose": "Trigger on mention of GKE Cluster Autoscaler, node autoscaling, node pool auto-creation / node auto-provisioning, Cluster Autoscaler visibility logs (`cluster-autoscaler-visibility`, `noScaleUp`, `no.scale.up.in.backoff`, `noScaleDown`), Cloud Monitoring autoscaler metrics (`kubernetes.io/autoscaler/*`, `*_per_ccc`, `k8s_entity`, `metric.labels.reason`), scale-up backoff cooldown timers, `CapacityQuota`, or `CapacityBuffer`. Provides guidance on enabling and optimizing Cluster Autoscaler, best practices, and troubleshooting nodes not scaling up or down, zonal stockouts, backoff durations, and capacity buffers. Do not use for ComputeClass YAML generation or priority ladder authoring (defer to gke-compute-classes skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for ComputeClass YAML generation or priority ladder authoring (defer to gke-compute-classes skill)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gke-cluster-autoscaler/SKILL.md",
+  "skills/cloud/gke-cluster-autoscaler/references/attribution.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-capacity-buffers.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-capacity-quotas.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-code-index.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-consolidation-tuning.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-debug.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-observability.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-optimization.md",
+  "skills/cloud/gke-cluster-autoscaler/references/ca-provisioning.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gke-cluster-autoscaler/SKILL.md"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-assuredworkloads-violation-remediation",
+ "version": "1.0.0",
+ "name": "assuredworkloads-violation-remediation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses and remediates a single Assured Workloads compliance violation, including organization policy violations and resource violations raised by Assured Workloads monitoring or Data Boundary monitoring. Use when a user has a violation ID (such as v-123), a Compliance monitoring link from the Google Cloud console, or a drifted organization policy constraint, and wants to know what is wrong, why it happened, how to fix it, what the fix will affect, and then wants help applying, acknowledging, or verifying the fix. Don't use to list or summarize violations across an organization, to assess overall compliance posture or choose a framework, to create or design Assured Workloads frameworks, or for Security Command Center findings.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use to list or summarize violations across an organization, to assess overall compliance posture or choose a framework, to create or design Assured Workloads frameworks, or for Security Command Center findings."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/assuredworkloads-violation-remediation/SKILL.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/attribution.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/gcloud-commands.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/impact-analysis.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/org-policy.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/reading-violations.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/resource-violations.md",
+  "skills/cloud/assuredworkloads-violation-remediation/references/response-templates.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/assuredworkloads-violation-remediation/SKILL.md"
+ }
+}

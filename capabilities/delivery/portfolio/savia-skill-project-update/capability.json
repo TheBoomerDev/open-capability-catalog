@@ -1,0 +1,143 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/project-update/DOMAIN.md",
+  "operational": ".claude/skills/project-update/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Full update of the active project from every source."
+ },
+ "id": "savia-skill-project-update",
+ "judgment": [
+  ".claude/skills/project-update/SKILL.md",
+  ".claude/skills/project-update/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May send messages or post to external services.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "project-update",
+   "purpose": "Usar cuando se necesita una actualización integral del proyecto activo desde todas las fuentes."
+  }
+ },
+ "name": "project-update",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/project-update/SKILL.md"
+  },
+  {
+   "concept": "scripts/calendar_72h.py",
+   "resolved_by": "scripts/calendar_72h.py"
+  },
+  {
+   "concept": "scripts/ensure-daemons-auth.sh",
+   "resolved_by": "scripts/ensure-daemons-auth.sh"
+  },
+  {
+   "concept": "scripts/extract-teams-transcripts.py",
+   "resolved_by": "scripts/extract-teams-transcripts.py"
+  },
+  {
+   "concept": "scripts/inbox-check.py",
+   "resolved_by": "scripts/inbox-check.py"
+  },
+  {
+   "concept": "scripts/meetings_auto_digest.py",
+   "resolved_by": "scripts/meetings_auto_digest.py"
+  },
+  {
+   "concept": "scripts/project-update-analyze.py",
+   "resolved_by": "scripts/project-update-analyze.py"
+  },
+  {
+   "concept": "scripts/project-update-devops.sh",
+   "resolved_by": "scripts/project-update-devops.sh"
+  },
+  {
+   "concept": "scripts/project-update-sync.py",
+   "resolved_by": "scripts/project-update-sync.py"
+  },
+  {
+   "concept": "scripts/project-update.py",
+   "resolved_by": "scripts/project-update.py"
+  },
+  {
+   "concept": "scripts/savia_paths.py",
+   "resolved_by": "scripts/savia_paths.py"
+  },
+  {
+   "concept": "scripts/sp-recordings.py",
+   "resolved_by": "scripts/sp-recordings.py"
+  },
+  {
+   "concept": "scripts/teams-check.py",
+   "resolved_by": "scripts/teams-check.py"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/project-update/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/project-update/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-meeting-digest"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/project-update/DOMAIN.md",
+  ".claude/skills/project-update/SKILL.md"
+ ],
+ "tags": [
+  "pm-operations"
+ ],
+ "version": "0.1.0"
+}

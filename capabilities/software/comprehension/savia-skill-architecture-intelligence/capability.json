@@ -1,0 +1,148 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/architecture-intelligence/DOMAIN.md",
+  "operational": ".claude/skills/architecture-intelligence/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Detecta patrones de arquitectura en 16 lenguajes. Analiza estructura de carpetas, dependencias y naming. Output: patron detectado + sugerencias de mejora."
+  ],
+  "purpose": "Designs or reviews the architecture of a new or existing project."
+ },
+ "id": "savia-skill-architecture-intelligence",
+ "judgment": [
+  ".claude/skills/architecture-intelligence/SKILL.md",
+  ".claude/skills/architecture-intelligence/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May act on infrastructure.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "architecture-intelligence",
+   "purpose": "Usar cuando se diseña o revisa la arquitectura de un proyecto nuevo o existente."
+  }
+ },
+ "name": "architecture-intelligence",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/architecture-intelligence/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-dotnet.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-dotnet.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-go.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-go.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-java.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-java.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-legacy.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-legacy.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-mobile.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-mobile.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-php.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-php.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-python.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-python.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-ruby.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-ruby.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-rust.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-rust.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-terraform.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-terraform.md"
+  },
+  {
+   "concept": ".claude/skills/architecture-intelligence/references/patterns-typescript.md",
+   "resolved_by": ".claude/skills/architecture-intelligence/references/patterns-typescript.md"
+  },
+  {
+   "concept": "docs/rules/domain/architecture-patterns.md",
+   "resolved_by": "docs/rules/domain/architecture-patterns.md"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/architecture-intelligence/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/architecture-intelligence/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-arch-detect",
+  "savia-command-arch-recommend",
+  "savia-command-arch-suggest"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Terraform (`terraform`).",
+   "id": "program-terraform"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/architecture-intelligence/DOMAIN.md",
+  ".claude/skills/architecture-intelligence/SKILL.md"
+ ],
+ "tags": [
+  "architecture",
+  "detection",
+  "patterns",
+  "quality",
+  "recommendations"
+ ],
+ "version": "0.1.0"
+}

@@ -1,0 +1,131 @@
+{
+ "entrypoints": {
+  "operational": ".claude/hooks/validate-bash-global.sh"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "Harness event as JSON on standard input",
+   "Savia events: PreToolUse (Bash)"
+  ],
+  "outputs": [
+   "Result described in the entry instructions."
+  ],
+  "purpose": "Guardrail “validate-bash-global”: validates terminal commands before they run."
+ },
+ "id": "savia-guard-validate-bash-global",
+ "judgment": [
+  ".claude/hooks/validate-bash-global.sh"
+ ],
+ "kind": "guard",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May block an action or add warnings."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "validate-bash-global",
+   "purpose": "Guardrail “validate-bash-global”: Binarios solo de directorios del sistema no escribibles (barrido-rutas 3): un jq o un python3"
+  }
+ },
+ "name": "validate-bash-global",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/hooks/validate-bash-global.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/hook-input.sh",
+   "resolved_by": ".claude/hooks/lib/hook-input.sh"
+  },
+  {
+   "concept": ".claude/hooks/lib/safe-env.sh",
+   "resolved_by": ".claude/hooks/lib/safe-env.sh"
+  },
+  {
+   "concept": ".opencode/plugins/lib/sandbox.ts",
+   "resolved_by": ".opencode/plugins/lib/sandbox.ts"
+  },
+  {
+   "concept": "scripts/lib/git_op_targets.py",
+   "resolved_by": "scripts/lib/git_op_targets.py"
+  },
+  {
+   "concept": "scripts/lib/merge_path_guard.py",
+   "resolved_by": "scripts/lib/merge_path_guard.py"
+  },
+  {
+   "concept": "scripts/merge-sprint.sh",
+   "resolved_by": "scripts/merge-sprint.sh"
+  },
+  {
+   "concept": "scripts/savia-env.sh",
+   "resolved_by": "scripts/savia-env.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/hooks/validate-bash-global.sh",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/hooks/validate-bash-global.sh"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "GitHub CLI (`gh`).",
+   "id": "program-gh"
+  },
+  {
+   "description": "jq (`jq`).",
+   "id": "program-jq"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  },
+  {
+   "description": "Git (`git`).",
+   "id": "program-git"
+  }
+ ],
+ "semantics": [
+  ".claude/hooks/validate-bash-global.sh"
+ ],
+ "tags": [],
+ "version": "0.1.0"
+}

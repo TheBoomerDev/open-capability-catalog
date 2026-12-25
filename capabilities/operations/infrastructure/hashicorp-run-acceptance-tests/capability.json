@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "hashicorp",
+ "id": "hashicorp-run-acceptance-tests",
+ "version": "1.0.0",
+ "name": "run-acceptance-tests",
+ "kind": "skill",
+ "license": "MPL-2.0",
+ "origin": {
+  "repository": "https://github.com/hashicorp/agent-skills",
+  "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "path": "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide for running acceptance tests for a Terraform provider. Use this when asked to run an acceptance test or to run a test with the prefix `TestAcc`, when a test fails with missing environment variables, or when diagnosing a failing or suspiciously passing acceptance test.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-example-api-key",
+   "description": "Environment variable `EXAMPLE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+  },
+  {
+   "concept": "env-example-api-key",
+   "resolved_by": "requirement:env-example-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+ }
+}

@@ -1,0 +1,131 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "create-podcast",
+  "version": "1.0.0",
+  "name": "Create a podcast from documents",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "podcast",
+    "audio",
+    "tts",
+    "notebooklm"
+  ],
+  "related": [
+    "k-dense-open-notebook",
+    "cli-anything-audacity",
+    "kajisho5-ffmpeg-skill",
+    "research-with-sources",
+    "write-with-voice"
+  ],
+  "sources": [
+    {
+      "name": "souzatharsis/podcastfy",
+      "url": "https://github.com/souzatharsis/podcastfy/blob/053b54a0917e35edb2808049499292361ccaae7b/podcastfy/conversation_config.yaml",
+      "commit": "053b54a0917e35edb2808049499292361ccaae7b",
+      "path": "podcastfy/conversation_config.yaml",
+      "license": "Apache-2.0",
+      "contributes": "Roles, structure and segments"
+    },
+    {
+      "name": "lfnovo/open-notebook",
+      "url": "https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/prompts/podcast/outline.jinja",
+      "commit": "f8a0c6765345bfaf3fd29d48c6b357d961f94e15",
+      "path": "prompts/podcast/outline.jinja",
+      "license": "MIT",
+      "contributes": "Script by segments with defined characters"
+    },
+    {
+      "name": "lfnovo/open-notebook",
+      "url": "https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/docs/3-USER-GUIDE/creating-podcasts.md",
+      "commit": "f8a0c6765345bfaf3fd29d48c6b357d961f94e15",
+      "path": "docs/3-USER-GUIDE/creating-podcasts.md",
+      "license": "MIT",
+      "contributes": "Voice and episode profiles"
+    },
+    {
+      "name": "microsoft/skills",
+      "url": "https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/skills/podcast-generation/SKILL.md",
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "path": ".github/skills/podcast-generation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Real-time voice generation"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Crear un podcast a partir de documentos",
+      "purpose": "Convierte documentos, webs o notas en un episodio de audio conversado, fiel a las fuentes, con guion revisable, voces y montaje, al estilo de NotebookLM pero con herramientas abiertas o locales. Úsala para generar podcasts, audioresúmenes o locuciones (podcast, NotebookLM, open notebook, text to speech, TTS, audio overview)."
+    }
+  },
+  "family": {
+    "purpose": "Turns documents, webs or notes into a conversational audio episode, faithful to the sources, with a reviewable script, voices and editing, in the style of NotebookLM but with open or local tools. Use it to generate podcasts, audio summaries or narration (open notebook, text to speech, TTS, audio overview).",
+    "inputs": [
+      "Sources and the right to use them",
+      "Audience, duration and language"
+    ],
+    "outputs": [
+      "Script with citations, final audio and episode sheet"
+    ],
+    "exclusions": [
+      "Cloning a person's voice without permission",
+      "Editing an existing recording: use an audio skill"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "a-text-to-speech-engine-local",
+      "description": "A text-to-speech engine, local or contracted."
+    },
+    {
+      "id": "program-ffmpeg",
+      "description": "Run `ffmpeg` to join and export the audio."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "May send text to a voice service and spend credit."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given."
+    ],
+    "prohibitions": [
+      "Imitating a real person's voice without consent",
+      "Presenting synthetic voices as real people"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

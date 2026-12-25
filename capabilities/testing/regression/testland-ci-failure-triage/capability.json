@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-ci-failure-triage",
+ "version": "1.0.0",
+ "name": "ci-failure-triage",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Decides what kind of failure a red CI test is before anyone starts fixing it. Extracts seven failure signals from the runner output, stack trace, run history, and environment metadata, then walks an ordered first-match-wins rule set to exactly one verdict per red test: flaky-known, environment-drift, defect, timeout, flaky-pre-incident, or flake-of-unknown-cause, or undetermined when a lone log with no run history cannot support any verdict. Emits the verdict together with the alternatives that were rejected and the specific condition each one failed, so the triage decision is auditable rather than asserted. Use when a test has just gone red and the next action depends on whether the cause is a product defect, a non-deterministic test, or drifted infrastructure.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md",
+  "plugins/qa-bug-repro/skills/ci-failure-triage/references/anti-patterns.md",
+  "plugins/qa-bug-repro/skills/ci-failure-triage/references/worked-example.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-bug-repro/skills/ci-failure-triage/SKILL.md"
+ }
+}

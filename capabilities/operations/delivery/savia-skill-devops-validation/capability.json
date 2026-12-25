@@ -1,0 +1,126 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/devops-validation/DOMAIN.md",
+  "operational": ".claude/skills/devops-validation/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Valida configuracion de Azure DevOps contra requisitos Agile ideales. Comprueba areas, iteraciones, campos custom, politicas de branch. Output: informe de gaps + plan de remediacion."
+  ],
+  "purpose": "Validates the Agile configuration of a new Azure DevOps project."
+ },
+ "id": "savia-skill-devops-validation",
+ "judgment": [
+  ".claude/skills/devops-validation/SKILL.md",
+  ".claude/skills/devops-validation/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "May read or change data in Azure DevOps.",
+   "May use the network.",
+   "May create or change local files."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "devops-validation",
+   "purpose": "Usar cuando se conecta un proyecto nuevo a Azure DevOps para validar su configuración Agile."
+  }
+ },
+ "name": "devops-validation",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/devops-validation/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/SKILL.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/SKILL.md"
+  },
+  {
+   "concept": ".claude/skills/azure-devops-queries/references/wiql-fields.md",
+   "resolved_by": ".claude/skills/azure-devops-queries/references/wiql-fields.md"
+  },
+  {
+   "concept": ".claude/skills/devops-validation/references/ideal-agile-config.md",
+   "resolved_by": ".claude/skills/devops-validation/references/ideal-agile-config.md"
+  },
+  {
+   "concept": "scripts/validate-devops-checks.sh",
+   "resolved_by": "scripts/validate-devops-checks.sh"
+  },
+  {
+   "concept": "scripts/validate-devops.sh",
+   "resolved_by": "scripts/validate-devops.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/devops-validation/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/devops-validation/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-agent-azure-devops-operator",
+  "savia-command-devops-validate",
+  "savia-command-pbi-decompose",
+  "savia-command-sprint-status",
+  "savia-skill-azure-devops-queries"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  },
+  {
+   "description": "curl (`curl`).",
+   "id": "program-curl"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/devops-validation/DOMAIN.md",
+  ".claude/skills/devops-validation/SKILL.md"
+ ],
+ "tags": [
+  "agile",
+  "azure-devops",
+  "configuration",
+  "devops",
+  "validation"
+ ],
+ "version": "0.1.0"
+}

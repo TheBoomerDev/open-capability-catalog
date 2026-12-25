@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-test-runner",
+ "version": "1.0.0",
+ "name": "dotnet-test-runner",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for non-obvious .NET test commands, flags, repository test overlays/entry points, platform detection, or MTP hot reload: MSTest/xUnit/NUnit/TUnit filters, --filter-query, --treenode-filter, TRX, dumps, classic non-SDK, bridged vs native MTP, filter/platform/option mismatches, unexplained zero tests, \"VSTest or MTP?\", explicit MTP console hot reload. ALWAYS USE for .NET coverage/CRAP: Cobertura, coverage plateaus, target arithmetic, CRAP scores. Stay dormant for routine dotnet test runs during bug fixing or verification, even when picking a filter yourself. DO NOT USE for writing/editing tests or repairing established test or test-project wiring defects (test-authoring), read-only reviews (test-review), IDE/Test Explorer auto-rerun, or framework migration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE for writing/editing tests or repairing established test or test-project wiring defects (test-authoring), read-only reviews (test-review), IDE/Test Explorer auto-rerun, or framework migration."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/command-mode.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/coverage-analysis.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/coverage-guidelines.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/coverage-output-format.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/coverage-report-generation.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/coverage-setup-discovery.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/crap-score.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/filter-syntax.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/mtp-hot-reload.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/platform-detection.md",
+  "plugins/dotnet-test/skills/dotnet-test-runner/references/run-tests.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-pwsh",
+   "description": "Run `pwsh` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md"
+  },
+  {
+   "concept": "program-pwsh",
+   "resolved_by": "requirement:program-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md"
+ }
+}

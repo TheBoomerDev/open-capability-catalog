@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-msbuild",
+ "version": "1.0.0",
+ "name": "msbuild",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet/skills/msbuild/SKILL.md"
+ },
+ "family": {
+  "purpose": "MSBuild build-infrastructure troubleshooting and authoring. Use when a build, restore, pack or publish actually fails with MSBuild/SDK/NuGet errors (MSBxxxx, NETSDKxxxx, NUxxxx, or build-infra CS errors such as CS8002), when a binary log (.binlog) is involved or should be captured, for incremental-build or build-performance questions, or to review/repair MSBuild logic in .props/.targets/.proj/.csproj/.fsproj/.vbproj or Directory.Build files (imports, hooks, conditions, custom targets, NuGet build/buildTransitive packaging). Do NOT load to run dotnet build/dotnet test to verify a change, for failing test assertions, ordinary code bugs or C# refactoring, routine .csproj package edits, framework upgrades, migrating non-SDK/packages.config projects to SDK style (including migration plans), SDK installation, runtime profiling, or non-MSBuild builds.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT load to run dotnet build/dotnet test to verify a change, for failing test assertions, ordinary code bugs or C# refactoring, routine .csproj package edits, framework upgrades, migrating non-SDK/packages.config projects to SDK style (including migration plans), SDK installation, runtime profiling, or non-MSBuild builds."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet/skills/msbuild/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet/skills/msbuild/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet/skills/msbuild/SKILL.md",
+  "plugins/dotnet/skills/msbuild/references/antipatterns/additional-antipatterns.md",
+  "plugins/dotnet/skills/msbuild/references/antipatterns/incremental-build-inputs-outputs.md",
+  "plugins/dotnet/skills/msbuild/references/antipatterns/private-assets.md",
+  "plugins/dotnet/skills/msbuild/references/authoring-review.md",
+  "plugins/dotnet/skills/msbuild/references/binlog-failure-analysis.md",
+  "plugins/dotnet/skills/msbuild/references/binlog-generation.md",
+  "plugins/dotnet/skills/msbuild/references/build-perf-baseline.md",
+  "plugins/dotnet/skills/msbuild/references/build-perf-diagnostics.md",
+  "plugins/dotnet/skills/msbuild/references/build-performance.md",
+  "plugins/dotnet/skills/msbuild/references/copy-to-output-directory.md",
+  "plugins/dotnet/skills/msbuild/references/eval-performance.md",
+  "plugins/dotnet/skills/msbuild/references/extension-points.md",
+  "plugins/dotnet/skills/msbuild/references/incremental-build.md",
+  "plugins/dotnet/skills/msbuild/references/incremental-repair.md",
+  "plugins/dotnet/skills/msbuild/references/msbuild-antipatterns.md",
+  "plugins/dotnet/skills/msbuild/references/scratch-copy-verification.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dotnet/skills/msbuild/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet/skills/msbuild/SKILL.md"
+ }
+}

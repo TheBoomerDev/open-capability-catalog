@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "coreyhaines31",
+ "id": "coreyhaines-company-brain",
+ "version": "1.0.0",
+ "name": "company-brain",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/coreyhaines31/makerskills",
+  "commit": "d1ca17e61d017b2c68570e7b5261546efcda88d2",
+  "path": "skills/company-brain/SKILL.md"
+ },
+ "family": {
+  "purpose": "Your team's shared, AI-ready knowledge base — people, companies, meetings, SOPs, and decisions structured so an agent can answer on your team's behalf. Team-scope sibling to second-brain — personal notes go there, not here. Modes — capture, compile (wiki pages + INDEX.md), query (trust-weighted, saved to outputs/), review (verify / deprecate / supersede stale captures), lint, connect, search. Structured raw dirs (people/, companies/, meetings/, sops/, decisions/, customer-language/, sales-objections/). Every capture stamps author, timestamp, and trust status. Optional sync from call transcripts, Slack/email exports, CRM. Vault at ${COMPANY_BRAIN_VAULT:-$HOME/Documents/CompanyBrain}/. Triggers on \"/company-brain,\" \"/cb,\" \"capture this into the team brain,\" \"log this meeting,\" \"save this SOP,\" \"compile the company wiki,\" \"query the team brain,\" \"what does the team know about X,\" \"review the company brain,\" \"lint the company brain,\" \"who's the internal expert on X.\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/company-brain/SKILL.md"
+ ],
+ "procedure": [
+  "skills/company-brain/SKILL.md"
+ ],
+ "judgment": [
+  "skills/company-brain/SKILL.md",
+  "skills/company-brain/references/auto-sync-sources.md",
+  "skills/company-brain/references/rollout.md",
+  "skills/company-brain/references/schema.md",
+  "skills/company-brain/references/vault-config.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/company-brain/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/company-brain/SKILL.md"
+ }
+}

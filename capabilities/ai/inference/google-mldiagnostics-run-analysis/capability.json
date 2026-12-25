@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-mldiagnostics-run-analysis",
+ "version": "1.0.0",
+ "name": "mldiagnostics-run-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/mldiagnostics-run-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Summarizes failures, hangs, performance regressions, and automated XProf analysis reports for Google Cloud ML Diagnostics MachineLearningRuns across GKE, Slurm (Cluster Director), and Compute Engine / Custom workloads. Inspects monitored events and analyzerReports, runs user-triggered ON_DEMAND_ANALYSIS checks using gcloud alpha mldiagnostics, retrieves automated profile /analysis JSON reports, and routes deep trace or cluster triage to specialized tools. Use when diagnosing why an ML run failed, stalled, or slowed down, triggering an on-demand performance or slice-health check, or fetching an automated profile analysis summary. Don't use for discovering unknown run IDs or workload inventory (use mldiagnostics-mlrun-discovery), capturing live XProf traces (use mldiagnostics-profile-capture), importing standalone GCS traces (use mldiagnostics-byo-profile), cluster or daemon setup (use mldiagnostics-infra-setup), or raw trace timeline and HLO analysis in XProf UI.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for discovering unknown run IDs or workload inventory (use mldiagnostics-mlrun-discovery), capturing live XProf traces (use mldiagnostics-profile-capture), importing standalone GCS traces (use mldiagnostics-byo-profile), cluster or daemon setup (use mldiagnostics-infra-setup), or raw trace timeline and HLO analysis in XProf UI."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/mldiagnostics-run-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/mldiagnostics-run-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/mldiagnostics-run-analysis/SKILL.md",
+  "skills/cloud/mldiagnostics-run-analysis/references/attribution.md",
+  "skills/cloud/mldiagnostics-run-analysis/references/on-demand-analysis-and-events.md",
+  "skills/cloud/mldiagnostics-run-analysis/references/profile-analysis-and-routing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/mldiagnostics-run-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/mldiagnostics-run-analysis/SKILL.md"
+ }
+}

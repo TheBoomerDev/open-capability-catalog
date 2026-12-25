@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-evolving-ai-agents",
+ "version": "1.0.0",
+ "name": "evolving-ai-agents",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "14-agents/a-evolve/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provides guidance for automatically evolving and optimizing AI agents across any domain using LLM-driven evolution algorithms. Use when building self-improving agents, optimizing agent prompts and skills against benchmarks, or implementing automated agent evaluation loops.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "14-agents/a-evolve/SKILL.md"
+ ],
+ "procedure": [
+  "14-agents/a-evolve/SKILL.md"
+ ],
+ "judgment": [
+  "14-agents/a-evolve/SKILL.md",
+  "14-agents/a-evolve/references/README.md",
+  "14-agents/a-evolve/references/api.md",
+  "14-agents/a-evolve/references/architecture.md",
+  "14-agents/a-evolve/references/design-patterns.md",
+  "14-agents/a-evolve/references/examples.md",
+  "14-agents/a-evolve/references/issues.md",
+  "14-agents/a-evolve/references/releases.md",
+  "14-agents/a-evolve/references/tutorials.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "14-agents/a-evolve/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "14-agents/a-evolve/SKILL.md"
+ }
+}

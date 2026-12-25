@@ -1,0 +1,125 @@
+{
+ "entrypoints": {
+  "cognitive": ".claude/skills/context-caching/DOMAIN.md",
+  "operational": ".claude/skills/context-caching/SKILL.md"
+ },
+ "evidence": {
+  "resources": [],
+  "scope": "Automatic conversion from Savia. Its effect in other harnesses has not been measured.",
+  "status": "not_evaluated"
+ },
+ "family": {
+  "exclusions": [
+   "Requests outside the declared purpose. The conversion adds no exclusions of its own: see the ones set by the instructions."
+  ],
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Optimiza orden de carga de contexto para prompt caching. 4 niveles: foundation -> project -> task -> dynamic. Mide el efecto con scripts/cache-metrics.sh (ledger local)."
+  ],
+  "purpose": "Orders context loading to maximise cache hits."
+ },
+ "id": "savia-skill-context-caching",
+ "judgment": [
+  ".claude/skills/context-caching/SKILL.md",
+  ".claude/skills/context-caching/DOMAIN.md"
+ ],
+ "kind": "skill",
+ "language": "es",
+ "license": "MIT",
+ "limits": {
+  "effects": [
+   "Runs local scripts from the Savia workspace."
+  ],
+  "prohibitions": [
+   "Approving, merging or deciding on behalf of the person.",
+   "Writing credentials in clear text.",
+   "Presenting as checked something that was not verified."
+  ],
+  "stop_conditions": [
+   "A declared requirement is missing or cannot be checked.",
+   "The action publishes, merges, deploys, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ]
+ },
+ "locales": {
+  "es": {
+   "name": "context-caching",
+   "purpose": "Usar cuando se optimiza el orden de carga de contexto para maximizar cache hits."
+  }
+ },
+ "name": "context-caching",
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/context-caching/SKILL.md"
+  },
+  {
+   "concept": "CLAUDE.md",
+   "resolved_by": "CLAUDE.md"
+  },
+  {
+   "concept": "config/cache-prefix.txt",
+   "resolved_by": "config/cache-prefix.txt"
+  },
+  {
+   "concept": "docs/rules/domain/prompt-caching.md",
+   "resolved_by": "docs/rules/domain/prompt-caching.md"
+  },
+  {
+   "concept": "docs/specs/SE-371-cache-hygiene.spec.md",
+   "resolved_by": "docs/specs/SE-371-cache-hygiene.spec.md"
+  },
+  {
+   "concept": "scripts/cache-hygiene.sh",
+   "resolved_by": "scripts/cache-hygiene.sh"
+  },
+  {
+   "concept": "scripts/cache-metrics.sh",
+   "resolved_by": "scripts/cache-metrics.sh"
+  },
+  {
+   "concept": "secondary documents and state",
+   "resolved_by": "requirement:savia-workspace"
+  }
+ ],
+ "origin": {
+  "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+  "path": ".claude/skills/context-caching/SKILL.md",
+  "repository": "https://github.com/gonzalezpazmonica/savia"
+ },
+ "procedure": [
+  ".claude/skills/context-caching/SKILL.md"
+ ],
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "related": [
+  "savia-command-cache-analytics",
+  "savia-command-cache-invalidate",
+  "savia-command-cache-optimize",
+  "savia-command-cache-strategy",
+  "savia-command-cache-warm"
+ ],
+ "requirements": [
+  {
+   "description": "Savia workspace, prepared by the catalogue client. Keeps state between Capabilities and resolves secondary documents.",
+   "id": "savia-workspace"
+  },
+  {
+   "description": "Bash (on Windows, Git Bash).",
+   "id": "bash"
+  }
+ ],
+ "semantics": [
+  ".claude/skills/context-caching/DOMAIN.md",
+  ".claude/skills/context-caching/SKILL.md"
+ ],
+ "tags": [
+  "caching",
+  "cost-optimization",
+  "performance",
+  "quality",
+  "tokens"
+ ],
+ "version": "0.1.0"
+}

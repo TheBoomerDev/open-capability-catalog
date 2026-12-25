@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "testland",
+ "id": "testland-saga-transaction-tests",
+ "version": "1.0.0",
+ "name": "saga-transaction-tests",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/testland/qa",
+  "commit": "cfa6817f796fccdc1e7e70aecf3233a848ff83e5",
+  "path": "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a business transaction spans two or more services and a mid-sequence failure must be undone, or compensation logic just changed. Tests orchestrated and choreographed sagas: each compensating step, partial failures, idempotent compensations and the outbox for atomic publish.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/qa-saga-cqrs/skills/saga-transaction-tests/SKILL.md"
+ }
+}
