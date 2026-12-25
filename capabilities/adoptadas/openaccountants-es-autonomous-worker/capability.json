@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-autonomous-worker",
+ "version": "1.0.0",
+ "name": "es-autonomous-worker",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-autonomous-worker/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compute the 2026 tax, social contributions and cash position of a Spanish resident sole trader or professional. Covers autónomo registration, actual assessment-method selection, deductible expenses, simplified provisions, professional withholding, cumulative income-tax prepayments, VAT reconciliation and day-based RETA income banding. Distinguishes company controllers, family collaborators, TRADE arrangements and pluriactividad, and identifies the separate conditions for reduced contributions and new-activity relief. Use for cuota de autónomos, alta autónomo, Modelo 130, professional invoices, take-home profit or income-based regularisation questions. Includes an annual Madrid tax-to-cash reconciliation and a part-year contribution example. Common-territory computations are supplied; foral and island/city indirect taxes retain explicit limits.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-autonomous-worker/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-autonomous-worker/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-autonomous-worker/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Trata de impuestos o contabilidad. Tipos, plazos y límites cambian cada año: compruébalos en la fuente oficial. No sustituye a una asesoría."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "agent-skills/es-autonomous-worker/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-autonomous-worker/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-beckham",
+  "openaccountants-es-canary-islands-igic",
+  "openaccountants-es-ceuta-melilla-ipsi",
+  "openaccountants-es-estimated-tax",
+  "openaccountants-es-foral-income-tax",
+  "openaccountants-es-income-tax",
+  "openaccountants-es-irpf-deductions",
+  "openaccountants-es-modelo-111",
+  "openaccountants-es-non-resident-income-tax-irnr-and",
+  "openaccountants-es-social-contributions",
+  "openaccountants-es-vat-return"
+ ]
+}

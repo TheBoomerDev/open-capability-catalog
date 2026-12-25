@@ -10,10 +10,14 @@ Es la aplicación práctica de la tesis [*Exogenous Training*](docs/tesis/Exogen
 
 | | Capabilities | De dónde salen |
 |---|---:|---|
-| **[Maestras](CATALOGO.md#maestras)** | 23 | Síntesis: donde varias fuentes se pisaban, se ha reunido el mejor criterio de cada una |
-| **[Propias](CATALOGO.md#propias)** | 21 | Métodos de Savia Labs, [Savia Cortex](https://github.com/gonzalezpazmonica/savia-cortex) y [Yema](https://github.com/gonzalezpazmonica/yema) |
+| **[Maestras](CATALOGO.md#maestras)** | 48 | Síntesis: donde varias fuentes se pisaban, se ha reunido el mejor criterio de cada una |
+| **[Propias](CATALOGO.md#propias)** | 38 | Métodos de Savia Labs, Savia Domains, [Savia Cortex](https://github.com/gonzalezpazmonica/savia-cortex) y [Yema](https://github.com/gonzalezpazmonica/yema) |
 | **[Savia](CATALOGO-SAVIA.md)** | 933 | Conversión de [Savia](https://github.com/gonzalezpazmonica/savia) |
-| **[Adoptadas](CATALOGO-ADOPTADAS.md)** | 1.191 | 25 repositorios: Google, Microsoft, .NET, Trail of Bits, K-Dense, HashiCorp, Hugging Face, Stripe… Sin cambios y con su licencia |
+| **[Adoptadas](CATALOGO-ADOPTADAS.md)** | 2.586 | 68 repositorios: Google, Microsoft, NVIDIA, DeepMind, Anthropic, Trail of Bits, K-Dense, Hugging Face… Sin cambios y con su licencia |
+
+Cubren ingeniería de software y agentes, IA y modelos, nube, seguridad, ciencia y matemáticas, electrónica y robótica, Blender, Audacity, OBS y otros programas, podcasts, presentaciones y diagramas, derecho y contabilidad en España, empresa, personas, educación, primeros auxilios y emergencias.
+
+> **Donde un error hace daño** (salud, emergencias, electricidad, derecho, impuestos, máquinas) sirven de apoyo. No sustituyen a los servicios de emergencia ni a una persona cualificada.
 
 [Cómo se han elegido y qué quedó fuera](docs/seleccion.md).
 

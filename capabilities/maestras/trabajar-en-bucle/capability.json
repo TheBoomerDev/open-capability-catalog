@@ -1,0 +1,112 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "trabajar-en-bucle",
+  "version": "1.0.0",
+  "name": "Trabajar en bucle",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "loop",
+    "ralph",
+    "autonomous",
+    "iteration"
+  ],
+  "related": [
+    "contrato-de-ejecucion",
+    "cerrar-con-evidencia",
+    "savia-skill-overnight-sprint",
+    "savia-skill-code-improvement-loop",
+    "traspasar-y-reanudar"
+  ],
+  "sources": [
+    {
+      "name": "snarktank/ralph",
+      "url": "https://github.com/snarktank/ralph/blob/6c53cb0b831ebe8739c6a003e22af14902d8b0b5/skills/ralph/SKILL.md",
+      "commit": "6c53cb0b831ebe8739c6a003e22af14902d8b0b5",
+      "path": "skills/ralph/SKILL.md",
+      "license": "MIT",
+      "contributes": "Tareas de una vuelta y estado en archivos"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/self-improvement-loops/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/self-improvement-loops/SKILL.md",
+      "license": "MIT",
+      "contributes": "Cambio mínimo y casos reservados"
+    },
+    {
+      "name": "alchaincyf/darwin-skill",
+      "url": "https://github.com/alchaincyf/darwin-skill/blob/753ad572714a7d31045dd93d02ae888c398075f4/SKILL.md",
+      "commit": "753ad572714a7d31045dd93d02ae888c398075f4",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Conservar o deshacer según una prueba independiente"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Niveles de autonomía y borradores para revisar por la mañana"
+    }
+  ],
+  "family": {
+    "purpose": "Diseña un ciclo en el que un agente repite trabajo por sí mismo con tareas pequeñas, estado en disco, comprobación externa y condiciones de parada. Úsala para trabajo autónomo largo, nocturno o de mejora continua (agent loop, ralph, looping, autonomous, overnight, autoresearch).",
+    "inputs": [
+      "Lista de tareas o medida que mejorar",
+      "Permisos y presupuesto"
+    ],
+    "outputs": [
+      "Bucle acotado con registro de cada vuelta y resultado revisable"
+    ],
+    "exclusions": [
+      "Una tarea que termina en una sesión",
+      "Repartir a la vez entre varios agentes: usa orquestar-agentes"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Ejecuta trabajo repetido sin supervisión continua y consume saldo."
+    ],
+    "stop_conditions": [
+      "No hay comprobación externa",
+      "Tres fallos iguales seguidos o presupuesto agotado"
+    ],
+    "prohibitions": [
+      "Editar la comprobación que decide si la vuelta vale"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

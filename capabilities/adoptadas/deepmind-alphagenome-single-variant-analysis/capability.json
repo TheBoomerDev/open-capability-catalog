@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-alphagenome-single-variant-analysis",
+ "version": "1.0.0",
+ "name": "alphagenome-single-variant-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/science-skills",
+  "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+  "path": "skills/alphagenome_single_variant_analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical significance, disease associations, functional effects, gene expression changes, splicing disruption, or regulatory effects in promoters and enhancers. Also use for resolving biological terms to tissue/cell-type ontologies (UBERON/CL) or analyzing variants in chr:pos:ref>alt format.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/alphagenome_single_variant_analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/alphagenome_single_variant_analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/alphagenome_single_variant_analysis/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-alphagenome-api-key",
+   "description": "Variable de entorno `ALPHAGENOME_API_KEY`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/alphagenome_single_variant_analysis/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "entorno-alphagenome-api-key",
+   "resolved_by": "requirement:entorno-alphagenome-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/alphagenome_single_variant_analysis/SKILL.md"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google-deepmind",
+ "id": "deepmind-alphafold-database-fetch-and-analyze",
+ "version": "1.0.0",
+ "name": "alphafold-database-fetch-and-analyze",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google-deepmind/science-skills",
+  "commit": "370f8f33e5bb27dffe8289ea9bdec436686613ce",
+  "path": "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+ },
+ "family": {
+  "purpose": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first."
+  ]
+ },
+ "semantics": [
+  "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+ ],
+ "procedure": [
+  "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+ ],
+ "judgment": [
+  "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/alphafold_database_fetch_and_analyze/SKILL.md"
+ }
+}

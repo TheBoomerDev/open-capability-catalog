@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-physical-ai-neural-reconstruction",
+ "version": "1.0.0",
+ "name": "physical-ai-neural-reconstruction",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/physical-ai-neural-reconstruction/SKILL.md"
+ },
+ "family": {
+  "purpose": "Router for NVIDIA NuRec/NRE: USDZ rendering, NCore conversion, 3DGS, gRPC sensor sim, carline adaptation, PhysicalAI HF datasets. Do NOT use for SimReady or infra setup.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do NOT use for SimReady or infra setup."
+  ]
+ },
+ "semantics": [
+  "skills/physical-ai-neural-reconstruction/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physical-ai-neural-reconstruction/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physical-ai-neural-reconstruction/SKILL.md",
+  "skills/physical-ai-neural-reconstruction/references/maintenance.md",
+  "skills/physical-ai-neural-reconstruction/references/mix-ups.md",
+  "skills/physical-ai-neural-reconstruction/references/prerequisites.md",
+  "skills/physical-ai-neural-reconstruction/references/secrets-handling.md",
+  "skills/physical-ai-neural-reconstruction/references/teardown.md",
+  "skills/physical-ai-neural-reconstruction/references/troubleshooting.md",
+  "skills/physical-ai-neural-reconstruction/references/upstream-fetch.md",
+  "skills/physical-ai-neural-reconstruction/references/what-is-nurec.md",
+  "skills/physical-ai-neural-reconstruction/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-hf-token",
+   "description": "Variable de entorno `HF_TOKEN`, si se usa esa integración."
+  },
+  {
+   "id": "entorno-ngc-api-key",
+   "description": "Variable de entorno `NGC_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Router skill; downstream sibling skills require Linux x86_64, an NVIDIA GPU (Ampere+, CUDA 12.8, >= 24 GB VRAM), Docker >= 23.0.1, NVIDIA Container Toolkit >= 1.13.5, an NGC API key, a Hugging Face token with the relevant gated licenses accepted, Python 3.10+, and `huggingface_hub`. Optional: CARLA / Isaac Sim 5.1 / AlpaSim for simulator integration over `serve-grpc`."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/physical-ai-neural-reconstruction/SKILL.md"
+  },
+  {
+   "concept": "entorno-hf-token",
+   "resolved_by": "requirement:entorno-hf-token"
+  },
+  {
+   "concept": "entorno-ngc-api-key",
+   "resolved_by": "requirement:entorno-ngc-api-key"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physical-ai-neural-reconstruction/SKILL.md"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-physical-ai-defect-image-generation",
+ "version": "1.0.0",
+ "name": "physical-ai-defect-image-generation",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/physical-ai-defect-image-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user wants to orchestrate defect image generation with NVIDIA Cosmos AnomalyGen (Cosmos-Predict2-derived) on OSMO for PCBA, metal surface, and glass inspection. The Day 0 path handles cold-start with USD-to-ROI, image-edit augmentation, and AnomalyGen to create initial PCBA datasets. The Day 1 path performs inference and labeling on real images. This skill helps with first-time asset setup, creation of finetuning checkpoints, and configuring deployment. Trigger keywords: defect image generation, dig workflow, dig pipeline, defect image detection workflow, aoi pipeline, aoi anomalygen, usd2roi anomalygen, day 0 pcba, day 1 pcba, day 1 real-photo alignment, day 1 manual roi, metal surface anomaly, glass defect, anomalygen finetune, setup_pcb, setup_metal, setup_glass, setup_pretrained, dig setup, dig datasets, dig pretrained checkpoint, dig image-edit endpoint, cosmos defect generation, cosmos-predict2 defect, cosmos-anomalygen, cosmos predict2 finetune.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/physical-ai-defect-image-generation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physical-ai-defect-image-generation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physical-ai-defect-image-generation/SKILL.md",
+  "skills/physical-ai-defect-image-generation/references/container-images.md",
+  "skills/physical-ai-defect-image-generation/references/contents.md",
+  "skills/physical-ai-defect-image-generation/references/disambiguation.md",
+  "skills/physical-ai-defect-image-generation/references/flows/finetune.md",
+  "skills/physical-ai-defect-image-generation/references/flows/good_image_generation.md",
+  "skills/physical-ai-defect-image-generation/references/flows/structural_defect_generation.md",
+  "skills/physical-ai-defect-image-generation/references/flows/texture_defect_generation_day0.md",
+  "skills/physical-ai-defect-image-generation/references/flows/texture_defect_generation_day1_manual_roi.md",
+  "skills/physical-ai-defect-image-generation/references/flows/texture_defect_generation_day1_real_alignment.md",
+  "skills/physical-ai-defect-image-generation/references/gpu_sizing.md",
+  "skills/physical-ai-defect-image-generation/references/knob_mapping.md",
+  "skills/physical-ai-defect-image-generation/references/monitoring.md",
+  "skills/physical-ai-defect-image-generation/references/nim/README.md",
+  "skills/physical-ai-defect-image-generation/references/output_rendering.md",
+  "skills/physical-ai-defect-image-generation/references/output_retrieval.md",
+  "skills/physical-ai-defect-image-generation/references/preconditions.md",
+  "skills/physical-ai-defect-image-generation/references/setup.md",
+  "skills/physical-ai-defect-image-generation/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  },
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-hf-token",
+   "description": "Variable de entorno `HF_TOKEN`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/physical-ai-defect-image-generation/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "entorno-hf-token",
+   "resolved_by": "requirement:entorno-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physical-ai-defect-image-generation/SKILL.md"
+ }
+}

@@ -1,0 +1,84 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "modelar-agua-y-cultivos",
+  "version": "1.0.0",
+  "name": "Modelar agua y cultivos",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "agriculture",
+    "irrigation",
+    "evapotranspiration",
+    "water"
+  ],
+  "related": [
+    "adquirir-senales-y-telemetria",
+    "prerregistrar-experimentos"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Unidades, calidad de series, licencias de AquaCrop y versiones de WaPOR"
+    },
+    {
+      "name": "FAO-56",
+      "url": "https://www.fao.org/4/x0490e/x0490e07.htm",
+      "contributes": "Evapotranspiración de cultivo"
+    }
+  ],
+  "family": {
+    "purpose": "Calcula necesidades de agua y estima cosechas con datos de clima, suelo y satélite, cuidando unidades y supuestos. Úsala en riego, estudios agronómicos o docencia (irrigation, evapotranspiration, FAO-56, AquaCrop, WaPOR, agriculture).",
+    "inputs": [
+      "Cultivo, lugar, fechas, clima y suelo"
+    ],
+    "outputs": [
+      "Balance con supuestos, cobertura de datos y sensibilidad"
+    ],
+    "exclusions": [
+      "Recetar tratamientos o fertilizantes",
+      "Decidir el riego sin contrastar en campo"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

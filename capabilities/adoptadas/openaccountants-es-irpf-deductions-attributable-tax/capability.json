@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-irpf-deductions-attributable-tax",
+ "version": "1.0.0",
+ "name": "es-irpf-deductions-attributable-tax",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+ },
+ "family": {
+  "purpose": "Work out the regional tax attributable to selected income for Spanish resident IRPF regional credits in 2026. Covers the separate state and regional general and savings quotas, minimum spillover, general average rates with excess decimals discarded, the numerator N for social-housing rent, work moves and public aid, the A step for aid in the liquidable base, joint returns, signed losses, and the per-community calculation for Aragón social housing, Castilla-La Mancha, Cantabria and Canarias work moves, Asturias, Extremadura, Galicia, Illes Balears, Cataluña and Comunitat Valenciana aid credits. Use for cuota íntegra autonómica atribuible, tipo medio de gravamen, deducción por cambio de residencia, ayudas ELA, ayudas a afectados por la talidomida and vivienda social. Load es-irpf-deductions for the order of credits and the regional Guide for each credit's entitlement. Split unchanged from es-irpf-deductions on 6 November 2026.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Trata de impuestos o contabilidad. Tipos, plazos y límites cambian cada año: compruébalos en la fuente oficial. No sustituye a una asesoría."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-irpf-deductions-attributable-tax/SKILL.md"
+ },
+ "related": [
+  "openaccountants-es-income-tax",
+  "openaccountants-es-irpf-deductions",
+  "openaccountants-es-irpf-deductions-castilla-la-mancha"
+ ]
+}

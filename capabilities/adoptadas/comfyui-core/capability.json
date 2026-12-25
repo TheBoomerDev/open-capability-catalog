@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "artokun",
+ "id": "comfyui-core",
+ "version": "1.0.0",
+ "name": "comfyui-core",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/artokun/comfyui-mcp",
+  "commit": "8e62e70f05abde399af5986b1848e35d06bbef3e",
+  "path": "plugin/skills/comfyui-core/SKILL.md"
+ },
+ "family": {
+  "purpose": "Core ComfyUI knowledge covering workflow format, node types, pipeline patterns, and MCP tool usage",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/comfyui-core/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/comfyui-core/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/comfyui-core/SKILL.md",
+  "plugin/skills/comfyui-core/references/common-nodes.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-node",
+   "description": "Ejecutar `node` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-civitai-api-token",
+   "description": "Variable de entorno `CIVITAI_API_TOKEN`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugin/skills/comfyui-core/SKILL.md"
+  },
+  {
+   "concept": "programa-node",
+   "resolved_by": "requirement:programa-node"
+  },
+  {
+   "concept": "entorno-civitai-api-token",
+   "resolved_by": "requirement:entorno-civitai-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/comfyui-core/SKILL.md"
+ }
+}

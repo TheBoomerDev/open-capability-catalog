@@ -1,0 +1,118 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "programar-robots",
+  "version": "1.0.0",
+  "name": "Programar robots",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "robotics",
+    "ros2",
+    "simulation",
+    "control",
+    "safety"
+  ],
+  "related": [
+    "robotica-physical-safety-protocol",
+    "dbwls99706-ros2-engineering-skills",
+    "deepmind-motion-planning",
+    "savia-skill-robotica-diseno",
+    "adquirir-senales-y-telemetria"
+  ],
+  "sources": [
+    {
+      "name": "arpitg1304/robotics-agent-skills",
+      "url": "https://github.com/arpitg1304/robotics-agent-skills/blob/86d468d0e157e4adba26fa8dac37436038d41e41/skills/physical-safety-protocol/SKILL.md",
+      "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+      "path": "skills/physical-safety-protocol/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Permiso informado por movimiento"
+    },
+    {
+      "name": "google-deepmind/robotics-antigravity-plugin",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin/blob/d4a1de712f7be21e3838fe1a67ae9b92c97361bb/plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md",
+      "commit": "d4a1de712f7be21e3838fe1a67ae9b92c97361bb",
+      "path": "plugins/robotics_simulation/skills/sim2real-iteration/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Varias semillas y comparación emparejada"
+    },
+    {
+      "name": "dbwls99706/ros2-engineering-skills",
+      "url": "https://github.com/dbwls99706/ros2-engineering-skills",
+      "commit": "94ff52cdb516e682e07c5958ff2247d26469b721",
+      "license": "Apache-2.0",
+      "contributes": "Prácticas de ROS 2"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Contrato de observación y acción, y banco de simulación"
+    },
+    {
+      "name": "NVIDIA/skills",
+      "url": "https://github.com/NVIDIA/skills",
+      "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+      "license": "Apache-2.0",
+      "contributes": "Simulación acelerada"
+    }
+  ],
+  "family": {
+    "purpose": "Desarrolla control, percepción y tareas para robots empezando en simulación y pasando a la máquina con límites y permiso. Úsala con ROS 2, MuJoCo, Isaac, brazos, móviles, visión o aprendizaje (robotics, ROS2, simulation, sim2real, manipulation, control).",
+    "inputs": [
+      "Robot, tarea y entorno",
+      "Quién supervisa la máquina"
+    ],
+    "outputs": [
+      "Tarea validada en simulación, plan de paso a real y registro de pruebas"
+    ],
+    "exclusions": [
+      "Certificar la seguridad de una máquina"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Puede mover máquinas reales."
+    ],
+    "stop_conditions": [
+      "No hay persona supervisando ni parada de emergencia"
+    ],
+    "prohibitions": [
+      "Mover hardware sin un permiso para ese movimiento",
+      "Conectar un modelo de lenguaje al lazo de control rápido"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

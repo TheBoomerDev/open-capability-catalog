@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotica-policy-perception",
+ "version": "1.0.0",
+ "name": "policy-perception",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/policy-perception/SKILL.md"
+ },
+ "family": {
+  "purpose": "How a code policy turns camera data into object positions it can act on: choosing a view, getting segments or detections, deciding which segment is which object, back-projecting depth with calibration into the world frame, estimating a grasp point with a known error, and handling \"not found\" and occlusion. Use this skill whenever a robot program has to find objects from RGB, depth, masks or detections: \"locate the block from the camera\", \"which object is the red one\", \"get the pose from the depth image\", wrong or jittery object positions, grasps that miss by a constant offset, an arm blocking the camera, or wiring Grounding DINO, SAM, depth and pose estimators into a manipulation policy. Covers simulated RGB-D (rah camera rigs) and real perception stacks.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/policy-perception/SKILL.md"
+ ],
+ "procedure": [
+  "skills/policy-perception/SKILL.md"
+ ],
+ "judgment": [
+  "skills/policy-perception/SKILL.md",
+  "skills/policy-perception/references/pipeline-on-rah.md",
+  "skills/policy-perception/references/real-stacks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Mueve máquinas reales o prepara su control. Exige una persona al lado con parada de emergencia y permiso para cada movimiento."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/policy-perception/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/policy-perception/SKILL.md"
+ }
+}

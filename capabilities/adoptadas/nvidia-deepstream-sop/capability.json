@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-deepstream-sop",
+ "version": "1.0.0",
+ "name": "deepstream-sop",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/deepstream-sop/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when building, deploying, evaluating, debugging, or measuring latency for the DeepStream SOP Inference Microservice — a GPU-accelerated FastAPI service that detects whether operators perform assembly-line steps in order via event boundary detection (GEBD) plus VLM classification. Trigger even if the user does not name it: verify operator step sequence, detect missing or out-of-order SOP steps, score factory/work-cell video for procedure compliance, run VLM-based SOP checking on industrial cameras, or call /v1/chat/completions with a file, RTSP, or Basler camera. Also trigger for its internals: SOPVideoProcessor, DeepStream GEBD model (e.g. DDM) via Triton CAPI, nvds_custom_postprocess, Cosmos Reason 1/2 vLLM, SSE streaming, Kafka NvProto/JSON output, Basler/Pylon camera + emulation, Docker compose, chunk-level latency. Do NOT trigger for generic DeepStream pipelines, object detection/tracking, NIM imports, or video summarization.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do NOT trigger for generic DeepStream pipelines, object detection/tracking, NIM imports, or video summarization."
+  ]
+ },
+ "semantics": [
+  "skills/deepstream-sop/SKILL.md"
+ ],
+ "procedure": [
+  "skills/deepstream-sop/SKILL.md"
+ ],
+ "judgment": [
+  "skills/deepstream-sop/SKILL.md",
+  "skills/deepstream-sop/references/README_reference.md",
+  "skills/deepstream-sop/references/eval_sop_prompt.md",
+  "skills/deepstream-sop/references/example_sop_prompt.md",
+  "skills/deepstream-sop/references/skill_01_fastapi_endpoints.md",
+  "skills/deepstream-sop/references/skill_02_pydantic_schemas.md",
+  "skills/deepstream-sop/references/skill_03_deepstream_pipeline.md",
+  "skills/deepstream-sop/references/skill_04_config_templates.md",
+  "skills/deepstream-sop/references/skill_05_triton_ddm_model.md",
+  "skills/deepstream-sop/references/skill_05b_custom_postprocess.md",
+  "skills/deepstream-sop/references/skill_06_sop_process_manager.md",
+  "skills/deepstream-sop/references/skill_06b_sop_checker.md",
+  "skills/deepstream-sop/references/skill_07_sse_streaming.md",
+  "skills/deepstream-sop/references/skill_08_basler_camera.md",
+  "skills/deepstream-sop/references/skill_09_docker_build_deploy.md",
+  "skills/deepstream-sop/references/skill_10_test_suite.md",
+  "skills/deepstream-sop/references/skill_11_env_variables.md",
+  "skills/deepstream-sop/references/skill_12_evaluation_workflow.md",
+  "skills/deepstream-sop/references/skill_13_verification_curl.md",
+  "skills/deepstream-sop/references/skill_14_implementation_checklist.md",
+  "skills/deepstream-sop/references/skill_15_latency_measurement.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/deepstream-sop/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/deepstream-sop/SKILL.md"
+ }
+}

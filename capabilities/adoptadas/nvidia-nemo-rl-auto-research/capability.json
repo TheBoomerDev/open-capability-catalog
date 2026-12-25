@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nemo-rl-auto-research",
+ "version": "1.0.0",
+ "name": "nemo-rl-auto-research",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nemo-rl-auto-research/SKILL.md"
+ },
+ "family": {
+  "purpose": "Autonomous NeMo-RL research agent workflow for directed hypothesis testing and open-ended discovery. Guides agents through the full experiment lifecycle: understanding recipes and environments, wiring RL or NeMo-gym runs, launching reproducible baselines and iterations, analyzing results, preserving human oversight, and using git plus TSV logs as the research ledger. Do NOT use for: bug fixes, code review, documentation, refactoring, dependency updates, or single-file changes.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do NOT use for: bug fixes, code review, documentation, refactoring, dependency updates, or single-file changes."
+  ]
+ },
+ "semantics": [
+  "skills/nemo-rl-auto-research/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nemo-rl-auto-research/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nemo-rl-auto-research/SKILL.md",
+  "skills/nemo-rl-auto-research/references/experiment-log-template.md",
+  "skills/nemo-rl-auto-research/references/exploration-ideas.md",
+  "skills/nemo-rl-auto-research/references/git-workflow.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/nemo-rl-auto-research/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nemo-rl-auto-research/SKILL.md"
+ }
+}

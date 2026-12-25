@@ -1,0 +1,110 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "disenar-circuito-electronico",
+  "version": "1.0.0",
+  "name": "Diseñar un circuito electrónico",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "electronics",
+    "pcb",
+    "kicad",
+    "embedded",
+    "hardware"
+  ],
+  "related": [
+    "kistack-kicad-schematic",
+    "pcba-pcb-layout-review",
+    "hminhphi-pcb-current-check",
+    "ylongw-embedded-review",
+    "adquirir-senales-y-telemetria",
+    "construir-firmware-reproducible"
+  ],
+  "sources": [
+    {
+      "name": "BackplaneWorks/kistack",
+      "url": "https://github.com/BackplaneWorks/kistack/blob/58081a5bdfb6513918524bbd16a42a7d13b6b1ca/skills/schematic/SKILL.md",
+      "commit": "58081a5bdfb6513918524bbd16a42a7d13b6b1ca",
+      "path": "skills/schematic/SKILL.md",
+      "license": "MIT",
+      "contributes": "Esquemas legibles y revisables"
+    },
+    {
+      "name": "Keitark/pcba-design-skills",
+      "url": "https://github.com/Keitark/pcba-design-skills",
+      "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+      "license": "MIT",
+      "contributes": "Revisión de circuito, placa y fabricación"
+    },
+    {
+      "name": "hminhphi/kicad-pcb-workflow",
+      "url": "https://github.com/hminhphi/kicad-pcb-workflow",
+      "commit": "7d457ccd2f8246f9cb9e9ef71db79e9de0bae45d",
+      "license": "MIT",
+      "contributes": "Corriente en pistas y verificación"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Adquisición de señal y contrato de medida"
+    }
+  ],
+  "family": {
+    "purpose": "Lleva una idea a esquema, componentes, placa y prueba, con márgenes calculados, hojas de datos y verificación antes de fabricar. Úsala para electrónica, PCB, KiCad, microcontroladores, sensores o reparación de baja tensión (electronics, PCB, schematic, KiCad, datasheet, embedded).",
+    "inputs": [
+      "Función, alimentación, entorno y cantidad"
+    ],
+    "outputs": [
+      "Esquema, lista de materiales, placa revisada y plan de puesta en marcha"
+    ],
+    "exclusions": [
+      "Trabajar en la red eléctrica: usa disenar-instalacion-electrica",
+      "Equipos médicos o de seguridad sin certificación"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Prepara archivos con los que se fabricará hardware."
+    ],
+    "stop_conditions": [
+      "Hay tensión de red, alta energía o uso médico sin persona cualificada"
+    ],
+    "prohibitions": [
+      "Inventar valores de una hoja de datos"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "comparar-y-validar-modelos",
+  "version": "1.0.0",
+  "name": "Comparar y validar modelos",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "benchmark",
+    "evaluation",
+    "validation",
+    "models",
+    "llm-judge"
+  ],
+  "related": [
+    "evaluar-agentes",
+    "prerregistrar-experimentos",
+    "medir-complacencia",
+    "entrenar-modelos",
+    "savia-command-model-upgrade-audit"
+  ],
+  "sources": [
+    {
+      "name": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "license": "MIT",
+      "contributes": "Bancos y marcos de evaluación"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/advanced-evaluation/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/advanced-evaluation/SKILL.md",
+      "license": "MIT",
+      "contributes": "Sesgos de los modelos como juez"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Contar los fallos del proveedor aparte y resultados adversos"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Fallo crítico y cota con cero fallos"
+    }
+  ],
+  "family": {
+    "purpose": "Evalúa modelos de lenguaje o predictivos con tus casos, controla contaminación, coste, sesgos y robustez, y evita elegir por una clasificación pública. Úsala al escoger modelo, validar uno antes de producción o diseñar un benchmark (benchmark, model evaluation, leaderboard, validation, LLM judge, drift).",
+    "inputs": [
+      "Uso previsto, modelos candidatos y casos"
+    ],
+    "outputs": [
+      "Comparación con incertidumbre, límites y modelo recomendado por uso"
+    ],
+    "exclusions": [
+      "Evaluar un agente con herramientas: usa evaluar-agentes"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

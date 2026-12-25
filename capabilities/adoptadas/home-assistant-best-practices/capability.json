@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "homeassistant-ai",
+ "id": "home-assistant-best-practices",
+ "version": "1.0.0",
+ "name": "home-assistant-best-practices",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/homeassistant-ai/skills",
+  "commit": "e6c7ba3ec0151157783f3bbaeb92070ba26e882f",
+  "path": "skills/home-assistant-best-practices/SKILL.md"
+ },
+ "family": {
+  "purpose": "Home Assistant (HA) best practices. Load first, before answering or exploring, on any HA request. TRIGGER THIS SKILL WHEN: - Creating or editing automations, scripts, scenes, dashboards, blueprints - Choosing template sensors, helpers, or Jinja macros - Restructuring triggers, conditions, or modes; button, remote, or event-entity automations - Renaming entities or migrating device_id to entity_id - Looking up card types or domain docs; writing AppDaemon apps - Deleting or restoring a backup, or upgrading Core or the OS SYMPTOMS: - Jinja2 templates where native options exist - device_id used instead of entity_id - Entity IDs changed without checking consumers - Wrong automation mode chosen - Raw sensor or hard-coded value used where a helper belongs - Direct .storage edits or automation lookups there; generated YAML - User told to edit configuration.yaml for UI integrations - Hardcoded Blueprint entities or skipped selectors - Existing state changed with no recovery path - Jinja copy-pasted between templates",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/home-assistant-best-practices/SKILL.md"
+ ],
+ "procedure": [
+  "skills/home-assistant-best-practices/SKILL.md"
+ ],
+ "judgment": [
+  "skills/home-assistant-best-practices/SKILL.md",
+  "skills/home-assistant-best-practices/references/appdaemon.md",
+  "skills/home-assistant-best-practices/references/automation-actions.md",
+  "skills/home-assistant-best-practices/references/backups.md",
+  "skills/home-assistant-best-practices/references/blueprint-guide.md",
+  "skills/home-assistant-best-practices/references/dashboard-cards.md",
+  "skills/home-assistant-best-practices/references/dashboard-guide.md",
+  "skills/home-assistant-best-practices/references/device-control.md",
+  "skills/home-assistant-best-practices/references/domain-docs.md",
+  "skills/home-assistant-best-practices/references/helper-selection.md",
+  "skills/home-assistant-best-practices/references/matter.md",
+  "skills/home-assistant-best-practices/references/safe-refactoring.md",
+  "skills/home-assistant-best-practices/references/scenes.md",
+  "skills/home-assistant-best-practices/references/template-guidelines.md",
+  "skills/home-assistant-best-practices/references/triggers-and-conditions.md",
+  "skills/home-assistant-best-practices/references/yaml-only-integrations.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/home-assistant-best-practices/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/home-assistant-best-practices/SKILL.md"
+ }
+}

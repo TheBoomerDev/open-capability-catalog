@@ -1,0 +1,125 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "controlar-programas-deterministas",
+  "version": "1.0.0",
+  "name": "Controlar programas de escritorio con precisión",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "blender",
+    "audacity",
+    "obs",
+    "automation",
+    "headless"
+  ],
+  "related": [
+    "cli-anything-audacity",
+    "cli-anything-obs-studio",
+    "blender-core",
+    "cli-anything-gimp",
+    "cli-anything-inkscape",
+    "cli-anything-libreoffice",
+    "kajisho5-ffmpeg-skill",
+    "cli-anything-freecad",
+    "cli-anything-qgis"
+  ],
+  "sources": [
+    {
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything/blob/34f519533bc175d2fe287ab8316b0dd99bb9cc43/cli-anything-plugin/HARNESS.md",
+      "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "path": "cli-anything-plugin/HARNESS.md",
+      "license": "Apache-2.0",
+      "contributes": "Usar el programa real, vías de control y verificación de salida"
+    },
+    {
+      "name": "EL4CTEO/blender-skills",
+      "url": "https://github.com/EL4CTEO/blender-skills/blob/04fbfe6f4e93a9c9df623144e4ba64e43645a58b/skills/blender-core/SKILL.md",
+      "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+      "path": "skills/blender-core/SKILL.md",
+      "license": "MIT",
+      "contributes": "Sesión abierta frente a proceso aparte"
+    },
+    {
+      "name": "ironystock/agentic-obs",
+      "url": "https://github.com/ironystock/agentic-obs",
+      "commit": "81e61bee6bc1220815a49ecb68e4461954dda833",
+      "license": "MIT",
+      "contributes": "Escenas y emisión en OBS"
+    },
+    {
+      "name": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "commit": "c58c2ef535ec674cca61d876171cff5d0ded2851",
+      "license": "MIT",
+      "contributes": "Edición de vídeo con FFmpeg"
+    },
+    {
+      "name": "xDarkzx/Audacity-MCP",
+      "url": "https://github.com/xDarkzx/Audacity-MCP/blob/2835f96c18934fe93b0b0673ba18fc88d884a12b/README.md",
+      "commit": "2835f96c18934fe93b0b0673ba18fc88d884a12b",
+      "path": "README.md",
+      "license": "Apache-2.0",
+      "contributes": "Control de Audacity por su canal de scripts"
+    }
+  ],
+  "family": {
+    "purpose": "Maneja Blender, Audacity, OBS, GIMP, Inkscape, LibreOffice, FreeCAD, QGIS, KiCad, FFmpeg y similares por su API, terminal o formato de archivo, con resultados repetibles y verificados. Úsala cuando un programa existente haga mejor el trabajo que generar el resultado con IA (automation, headless, CLI, blender, audacity, obs studio, deterministic).",
+    "inputs": [
+      "Resultado que se quiere y archivos de origen",
+      "Programa y versión instalados"
+    ],
+    "outputs": [
+      "Archivo final, proyecto editable y orden que lo reproduce"
+    ],
+    "exclusions": [
+      "Crear una interfaz nueva para otro programa: usa disenar-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Ejecuta programas locales y crea o modifica archivos."
+    ],
+    "stop_conditions": [
+      "El programa tiene cambios sin guardar de la persona"
+    ],
+    "prohibitions": [
+      "Emitir, grabar o publicar sin permiso expreso"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

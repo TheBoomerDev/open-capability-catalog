@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openaccountants",
+ "id": "openaccountants-es-ceuta-melilla-ipsi",
+ "version": "1.0.0",
+ "name": "es-ceuta-melilla-ipsi",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/openaccountants/openaccountants",
+  "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+  "path": "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculate ordinary 2026 IPSI in Ceuta and Melilla for producers, importers, service businesses and property transactions under direct assessment. Covers territorial and taxpayer selection, transaction and import bases, city-specific rates, selective input recovery, local forms, payment and refund routes, and dated filing exceptions. Distinguishes goods production from retail resale, service location from invoice address, and recoverable production inputs from service-business equipment. Use for IPSI, Ceuta modelo 001, Melilla 420 or 421, importación, operaciones interiores and property tax points. Determine the actual city, commodity or service classification, establishment, tax point, exemption and assessment regime before calculating. Objective modules and specialist levies require their separately identified evidence.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Trata de impuestos o contabilidad. Tipos, plazos y límites cambian cada año: compruébalos en la fuente oficial. No sustituye a una asesoría."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/es-ceuta-melilla-ipsi/SKILL.md"
+ }
+}

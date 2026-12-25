@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "aplicar-reglamento-ia",
+  "version": "1.0.0",
+  "name": "Aplicar el Reglamento europeo de IA",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "ai-act",
+    "gdpr",
+    "compliance",
+    "governance"
+  ],
+  "related": [
+    "comprobar-legislacion-vigente",
+    "savia-command-ai-model-card",
+    "savia-command-aepd-compliance",
+    "abogados-gobernanza-ia-triaje",
+    "gestionar-personas"
+  ],
+  "sources": [
+    {
+      "name": "Reglamento (UE) 2024/1689 consolidado",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+      "contributes": "Papeles, riesgo y obligaciones"
+    },
+    {
+      "name": "Reglamento (UE) 2026/1744",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "contributes": "Nuevas fechas"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Calendario contrastado, sistemas agénticos y capas jurídicas"
+    },
+    {
+      "name": "betobetico/claude-para-abogados",
+      "url": "https://github.com/betobetico/claude-para-abogados",
+      "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+      "license": "Apache-2.0",
+      "contributes": "Triaje y evaluación de sistemas"
+    }
+  ],
+  "family": {
+    "purpose": "Determina el papel, el riesgo, las obligaciones y las fechas de un sistema de IA en la Unión Europea, junto con protección de datos, y prepara la evidencia. Úsala al construir, comprar o desplegar IA, agentes incluidos (AI Act, GDPR, RGPD, GPAI, high-risk, transparency, conformity).",
+    "inputs": [
+      "Qué hace el sistema, para quién y quién lo ofrece"
+    ],
+    "outputs": [
+      "Clasificación motivada, obligaciones por fecha y expediente de evidencia"
+    ],
+    "exclusions": [
+      "Certificar cumplimiento",
+      "Asesoramiento jurídico"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "La finalidad podría estar prohibida"
+    ],
+    "prohibitions": [
+      "Afirmar que un sistema cumple"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

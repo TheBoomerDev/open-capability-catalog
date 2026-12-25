@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-kb-article",
+ "version": "1.0.0",
+ "name": "kb-article",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+  "path": "customer-support/skills/kb-article/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draft a knowledge base article from a resolved issue or common question. Use when a ticket resolution is worth documenting for self-service, the same question keeps coming up, a workaround needs to be published, or a known issue should be communicated to customers.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "customer-support/skills/kb-article/SKILL.md"
+ ],
+ "procedure": [
+  "customer-support/skills/kb-article/SKILL.md"
+ ],
+ "judgment": [
+  "customer-support/skills/kb-article/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Pensada para Estados Unidos en lo contable y laboral: adapta normas y plazos a tu país."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "customer-support/skills/kb-article/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "customer-support/skills/kb-article/SKILL.md"
+ }
+}

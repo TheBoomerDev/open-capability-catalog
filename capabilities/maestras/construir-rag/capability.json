@@ -1,0 +1,98 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "construir-rag",
+  "version": "1.0.0",
+  "name": "Construir un RAG",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "rag",
+    "embeddings",
+    "vector-database",
+    "retrieval",
+    "search"
+  ],
+  "related": [
+    "evaluar-busqueda-de-conocimiento",
+    "savia-skill-reranker",
+    "retirar-una-fuente",
+    "k-dense-open-notebook"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Evaluación de recuperación, documentos no fiables y permisos"
+    },
+    {
+      "name": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "license": "MIT",
+      "contributes": "Herramientas de vectores y documentos"
+    },
+    {
+      "name": "lfnovo/open-notebook",
+      "url": "https://github.com/lfnovo/open-notebook/blob/f8a0c6765345bfaf3fd29d48c6b357d961f94e15/README.md",
+      "commit": "f8a0c6765345bfaf3fd29d48c6b357d961f94e15",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Alternativa propia para preguntar a tus fuentes"
+    }
+  ],
+  "family": {
+    "purpose": "Monta un sistema que responde con documentos propios: ingesta, troceado, vectores, permisos, citas y abstención, empezando por lo más sencillo. Úsala al crear un chat con documentos, un buscador interno o al añadir embeddings a un producto (RAG, embeddings, vector database, chunking, retrieval).",
+    "inputs": [
+      "Documentos, permisos y preguntas reales"
+    ],
+    "outputs": [
+      "Sistema con citas verificables, evaluación y plan de actualización"
+    ],
+    "exclusions": [
+      "Medir o ajustar uno que ya existe: usa evaluar-busqueda-de-conocimiento"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Indexar documentos sin conservar sus permisos"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "briiirussell",
+ "id": "defensa-cloud-audit",
+ "version": "1.0.0",
+ "name": "cloud-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/briiirussell/cybersecurity-skills",
+  "commit": "b19875422c1388db8c14d91ba7c1f8343e98c48b",
+  "path": "skills/cloud-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit cloud infrastructure (AWS, GCP, Azure) and PaaS deployment platforms (Vercel, Netlify, Heroku, Render, Railway, Fly) for misconfigurations, excessive permissions, stale or manual production deploys, and security gaps. Use when the user mentions 'cloud security,' 'cloud audit,' 'AWS security,' 'GCP security,' 'Azure security,' 'IAM audit,' 'S3 bucket,' 'cloud misconfiguration,' 'cloud hardening,' 'Vercel security,' 'Heroku audit,' 'Render audit,' 'PaaS security,' 'is production built from main,' 'old vercel.app still live,' 'preview deployments exposed,' 'Supabase RLS,' 'Postgres on 0.0.0.0,' 'Redis exposed on a VPS,' 'Tailscale ACL,' 'private overlay ACL,' or needs to review cloud or deployment-platform security.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/cloud-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud-audit/SKILL.md",
+  "skills/cloud-audit/references/findings-format.md",
+  "skills/cloud-audit/references/paas.md",
+  "skills/cloud-audit/references/self-hosted-vps.md",
+  "skills/cloud-audit/references/severity-calibration.md",
+  "skills/cloud-audit/references/verification.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Úsala solo en sistemas propios o con autorización escrita."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud-audit/SKILL.md"
+ }
+}

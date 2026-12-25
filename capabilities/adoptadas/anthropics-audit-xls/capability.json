@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-audit-xls",
+ "version": "1.0.0",
+ "name": "audit-xls",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit a spreadsheet for formula accuracy, errors, and common mistakes. Scopes to a selected range, a single sheet, or the entire model (including financial-model integrity checks like BS balance, cash tie-out, and logic sanity). Triggers on \"audit this sheet\", \"check my formulas\", \"find formula errors\", \"QA this spreadsheet\", \"sanity check this\", \"debug model\", \"model check\", \"model won't balance\", \"something's off in my model\", \"model review\".",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Prepara análisis, no recomendaciones de inversión. Una persona cualificada revisa cifras y supuestos."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/agent-plugins/pitch-agent/skills/audit-xls/SKILL.md"
+ }
+}

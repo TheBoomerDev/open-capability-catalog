@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-3-statement-model",
+ "version": "1.0.0",
+ "name": "3-statement-model",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md"
+ },
+ "family": {
+  "purpose": "Complete, populate and fill out 3-statement financial model templates (Income Statement, Balance Sheet, Cash Flow Statement) . Use when asked to fill out model templates, complete existing model frameworks, populate financial models with data, complete a partially filled IS/BS/CF framework, or link integrated financial statements within an existing template structure. Triggers include requests to fill in, complete, or populate a 3-statement model template",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md",
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/references/formatting.md",
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/references/formulas.md",
+  "plugins/agent-plugins/pitch-agent/skills/3-statement-model/references/sec-filings.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Prepara análisis, no recomendaciones de inversión. Una persona cualificada revisa cifras y supuestos."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/agent-plugins/pitch-agent/skills/3-statement-model/SKILL.md"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "BaratiLab",
+ "id": "mecanica-lpbf-defect-prediction",
+ "version": "1.0.0",
+ "name": "lpbf-defect-prediction",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/BaratiLab/mechanical-engineering-skills",
+  "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+  "path": "skills/lpbf-defect-prediction/SKILL.md"
+ },
+ "family": {
+  "purpose": "Predict laser powder bed fusion (L-PBF) defect regimes — keyholing, lack of fusion, balling, or none — from process parameters (material, laser power, scan speed, beam diameter, hatch spacing, layer thickness), check measured melt-pool dimensions against the standard defect criteria, and draw power–velocity process maps with a recommended window. Based on AdditiveLLM (Barati Farimani Lab) and the MeltpoolNet dataset. Use for metal AM parameter selection, \"will these settings keyhole?\", process windows, or porosity troubleshooting.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/lpbf-defect-prediction/SKILL.md"
+ ],
+ "procedure": [
+  "skills/lpbf-defect-prediction/SKILL.md"
+ ],
+ "judgment": [
+  "skills/lpbf-defect-prediction/SKILL.md",
+  "skills/lpbf-defect-prediction/references/finetune.md",
+  "skills/lpbf-defect-prediction/references/paper-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Los cálculos de ingeniería los revisa una persona cualificada antes de fabricar."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/lpbf-defect-prediction/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/lpbf-defect-prediction/SKILL.md"
+ }
+}

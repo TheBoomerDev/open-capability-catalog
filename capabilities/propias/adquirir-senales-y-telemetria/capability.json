@@ -1,0 +1,85 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "adquirir-senales-y-telemetria",
+  "version": "1.0.0",
+  "name": "Adquirir señales y telemetría",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "sensors",
+    "telemetry",
+    "opc-ua",
+    "iot",
+    "calibration"
+  ],
+  "related": [
+    "disenar-circuito-electronico",
+    "programar-robots",
+    "instrumentar-y-operar",
+    "medir-ahorro-energetico"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "Contrato de muestra, estados de OPC UA y prueba en banco"
+    }
+  ],
+  "family": {
+    "purpose": "Diseña lecturas de sensores y telemetría industrial con unidades, calidad, calibración y tiempo, sin convertir fallos en datos. Úsala con ADC, sensores, OPC UA, MQTT, Modbus, laboratorio o IoT (sensors, telemetry, OPC UA, calibration, time series, IoT).",
+    "inputs": [
+      "Magnitud, sensor, frecuencia y uso del dato"
+    ],
+    "outputs": [
+      "Contrato de muestra, adquisición probada y tratamiento de fallos"
+    ],
+    "exclusions": [
+      "Seguridad funcional o parada de emergencia"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Puede leer de equipos físicos."
+    ],
+    "stop_conditions": [
+      "La acción escribe en un equipo real sin responsable"
+    ],
+    "prohibitions": [
+      "Sustituir una lectura fallida por un valor inventado"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

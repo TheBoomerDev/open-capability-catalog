@@ -16,7 +16,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 SELECCION, SALIDA = RAIZ / "externas/seleccion.json", RAIZ / "capabilities/adoptadas"
 PROVEEDOR = {"Agents365-ai": "agents365", "K-Dense-AI": "k-dense", "Orchestra-Research": "orchestra", "coreyhaines31": "coreyhaines",
              "czlonkowski": "n8n", "getsentry": "sentry", "github": "copilot", "heygen-com": "heygen", "obsidianmd": "obsidian",
-             "vercel-labs": "vercel"}
+             "vercel-labs": "vercel", "HKUDS": "cli-anything", "EL4CTEO": "blender", "Fission-AI": "openspec", "gemini-cli-extensions": "conductor",
+             "GarethManning": "educacion", "betobetico": "abogados", "mukul975": "ciberseguridad", "briiirussell": "defensa", "arpitg1304": "robotica",
+             "google-deepmind": "deepmind", "tuanductran": "rrhh", "BackplaneWorks": "kistack", "Keitark": "pcba", "alexex1993": "mcu",
+             "Esmail-sarhadi": "esp32", "BaratiLab": "mecanica", "gamedev-skills": "gamedev", "Comfy-Org": "comfy", "artokun": "comfyui",
+             "wzyn20051216": "cad", "shawnpang": "startup", "ironystock": "obs", "homeassistant-ai": "home-assistant"}
 MAX_ARCHIVOS, MAX_ARCHIVO, MAX_TOTAL = 400, 10 * 2**20, 20 * 2**20
 # Señales que exigen haber leído el contexto. La lectura se anota con la huella del archivo en `externas/leidos.json`;
 # si el archivo cambia, hay que volver a leerlo. Sin esa anotación, se rechaza.
@@ -31,7 +35,7 @@ ENTORNO = re.compile(r"\b([A-Z][A-Z0-9]*_(?:API_KEY|API_TOKEN|TOKEN|SECRET_KEY|A
 REFERENCIA = re.compile(r"\]\(<?([^)>\s#]+)|`((?:\.\./)+[\w./-]+)`|\$\{?CLAUDE_PLUGIN_ROOT\}?/([\w./-]+)|\s((?:\.\./)+[\w./-]+\.\w+)")
 BINARIO = (".exe", ".dll", ".so", ".dylib", ".pyc", ".jar")
 TEXTO = (".md", ".txt", ".sh", ".py", ".js", ".ts", ".mjs", ".json", ".yaml", ".yml", ".toml", ".ps1")
-SPDX = (("MPL", "MPL-2.0"), ("CC-BY-SA", "CC-BY-SA-4.0"), ("CC-BY", "CC-BY-4.0"), ("APACHE", "Apache-2.0"),
+SPDX = (("AGPL", "AGPL-3.0"), ("MPL", "MPL-2.0"), ("CC-BY-SA", "CC-BY-SA-4.0"), ("CC-BY", "CC-BY-4.0"), ("APACHE", "Apache-2.0"),
         ("BSD-2", "BSD-2-Clause"), ("BSD", "BSD-3-Clause"), ("MIT", "MIT"))
 
 
@@ -154,7 +158,7 @@ def exclusiones(desc):
     return [f.strip() for f in frases if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
 
 
-def declarar(cid, nombre, licencia, origen, ruta, cab, archivos, textos, descarga, faltan):
+def declarar(cid, nombre, licencia, origen, ruta, cab, archivos, textos, descarga, faltan, aviso=None):
     desc = " ".join(str(cab.get("description", "")).split())
     if len(desc) < 40:
         raise Rechazo("sin descripción útil")
@@ -172,6 +176,8 @@ def declarar(cid, nombre, licencia, origen, ruta, cab, archivos, textos, descarg
     efectos = ["Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."]
     if descarga:
         efectos.append("Cita órdenes que descargan un instalador de Internet y lo ejecutan sin comprobarlo.")
+    if aviso:
+        efectos.append(aviso)
     criterio = [p for p in otros_md if p.startswith(base + "/") and "/references/" in p][:20]
     return {"profile": "octp/0.2-draft", "publisher": origen["repository"].split("/")[3], "id": cid, "version": "1.0.0", "name": nombre,
             "kind": "skill", "license": licencia, "origin": {**origen, "path": ruta},
@@ -202,13 +208,17 @@ def main():
         repo = Repositorio(fuentes / nombre_repo.replace("/", "+"), s["commit"])
         lic_repo = next((p for p in sorted(repo.arbol) if "/" not in p and re.match(r"(licen[sc]e|copying)", p, re.I)), None)
         m = {"repository": f"https://github.com/{nombre_repo}", "commit": s["commit"], "files": {}, "skills": {}}
-        ids = {}
+        ids, citadas, por_nombre = {}, {}, {}
         for nombre, ruta in s["skills"].items():
             try:
                 if ruta not in repo.arbol:
                     raise Rechazo("la ruta no existe en el commit fijado")
                 rutas, faltan = reunir(repo, ruta)
                 # `unresolved`: citas sin destino que se han leído y son ejemplos o un enlace secundario.
+                # Las que nombran a una hermana de la selección (`otra.md`) se enlazan más abajo.
+                hermanas = {f for f in faltan if posixpath.basename(f)[:-3] in s["skills"]}
+                citadas[nombre] = {posixpath.basename(f)[:-3] for f in hermanas}
+                faltan -= hermanas
                 if faltan and nombre not in s.get("unresolved", []):
                     raise Rechazo("cita archivos que no existen en su repositorio: " + ", ".join(sorted(faltan)[:4]))
                 base = posixpath.dirname(ruta)
@@ -222,15 +232,17 @@ def main():
                 licencia = next((v for k, v in SPDX if k in declarada), s["license"])
                 sl = slug(nombre)
                 cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-                decls[cid] = declarar(cid, nombre, licencia, {"repository": m["repository"], "commit": s["commit"]}, ruta, cab, archivos, textos, descarga, faltan)
+                decls[cid] = declarar(cid, nombre, licencia, {"repository": m["repository"], "commit": s["commit"]}, ruta, cab, archivos, textos, descarga, faltan, s.get("notice"))
             except Rechazo as e:
                 rechazos.append(f"{nombre_repo} {nombre}: {e}")
                 continue
-            ids[ruta] = cid
+            ids[ruta] = por_nombre[nombre] = cid
             m["files"].update(archivos)
             m["skills"][cid] = {"license": lic, "files": sorted(archivos)}
         for cid, e in m["skills"].items():
-            rel = {ids[p] for p in e["files"] if p in ids} - {cid}
+            propio = decls[cid]["name"]
+            rel = {ids[p] for p in e["files"] if p in ids} | {por_nombre[n] for n in citadas[propio] if n in por_nombre}
+            rel -= {cid}
             if rel:
                 decls[cid]["related"] = sorted(rel)
         manifiestos[nombre_repo] = m
@@ -253,7 +265,7 @@ def main():
             (d / "remoto.json").write_text(json.dumps({"source": f, "skill": cid}) + "\n", "utf-8")
     print(f"{total} adoptadas de {len(manifiestos)} repositorios.", dict(collections.Counter(d["license"] for d in decls.values())))
     print("Con recursos ausentes:", sum(any(r["id"] == "recursos-ausentes" for r in d["requirements"]) for d in decls.values()),
-          "· con descarga e instalación directa:", sum(len(d["limits"]["effects"]) > 1 for d in decls.values()))
+          "· con descarga e instalación directa:", sum(any("descargan un instalador" in x for x in d["limits"]["effects"]) for d in decls.values()))
 
 
 if __name__ == "__main__":

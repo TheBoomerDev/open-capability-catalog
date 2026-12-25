@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nemotron-voice-agent-builder",
+ "version": "1.0.0",
+ "name": "nemotron-voice-agent-builder",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nemotron-voice-agent-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create, refine, or fix NVIDIA voice agents (Cascaded or Omni) with Pipecat or LiveKit. Use when building, scaffolding, or iterating on a real-time voice-agent pipeline, including speech (ASR/TTS) customization and cloud or local deployment. Not for offline/batch speech-to-text, text-only chat or RAG, or generic Docker or CUDA work unrelated to a voice agent.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Not for offline/batch speech-to-text, text-only chat or RAG, or generic Docker or CUDA work unrelated to a voice agent."
+  ]
+ },
+ "semantics": [
+  "skills/nemotron-voice-agent-builder/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nemotron-voice-agent-builder/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nemotron-voice-agent-builder/SKILL.md",
+  "skills/nemotron-voice-agent-builder/references/domain/agent-behavior.md",
+  "skills/nemotron-voice-agent-builder/references/domain/speech-customization.md",
+  "skills/nemotron-voice-agent-builder/references/frameworks/livekit.md",
+  "skills/nemotron-voice-agent-builder/references/frameworks/omni.md",
+  "skills/nemotron-voice-agent-builder/references/frameworks/pipecat.md",
+  "skills/nemotron-voice-agent-builder/references/intake.md",
+  "skills/nemotron-voice-agent-builder/references/models/asr.md",
+  "skills/nemotron-voice-agent-builder/references/models/catalog.md",
+  "skills/nemotron-voice-agent-builder/references/models/language-routing.md",
+  "skills/nemotron-voice-agent-builder/references/models/llm.md",
+  "skills/nemotron-voice-agent-builder/references/models/tts.md",
+  "skills/nemotron-voice-agent-builder/references/networking/remote-webrtc.md",
+  "skills/nemotron-voice-agent-builder/references/operations/iterate.md",
+  "skills/nemotron-voice-agent-builder/references/operations/observability.md",
+  "skills/nemotron-voice-agent-builder/references/operations/run.md",
+  "skills/nemotron-voice-agent-builder/references/operations/troubleshoot.md",
+  "skills/nemotron-voice-agent-builder/references/output-contract.md",
+  "skills/nemotron-voice-agent-builder/references/platforms/deployment.md",
+  "skills/nemotron-voice-agent-builder/references/platforms/dgx-spark.md",
+  "skills/nemotron-voice-agent-builder/references/platforms/jetson-thor.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/nemotron-voice-agent-builder/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nemotron-voice-agent-builder/SKILL.md"
+ }
+}

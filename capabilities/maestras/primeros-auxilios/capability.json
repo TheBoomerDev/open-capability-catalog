@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "primeros-auxilios",
+  "version": "1.0.0",
+  "name": "Primeros auxilios",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "first-aid",
+    "cpr",
+    "emergency",
+    "health"
+  ],
+  "related": [
+    "prepararse-y-sobrevivir",
+    "disenar-instalacion-electrica"
+  ],
+  "sources": [
+    {
+      "name": "Resuscitation Council UK 2025",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "contributes": "Atragantamiento, hemorragia, alergia, ictus, calor y frío"
+    },
+    {
+      "name": "European Resuscitation Council 2025",
+      "url": "https://www.resuscitationjournal.com/article/S0300-9572(25)00264-3/fulltext",
+      "contributes": "Evaluación ordenada y posición lateral"
+    },
+    {
+      "name": "JOIN 2025",
+      "url": "https://www.firstaidjoin.org/wp-content/uploads/2025/05/FirstAidGuidelines_2025.pdf",
+      "contributes": "Enfriar quemaduras veinte minutos"
+    }
+  ],
+  "family": {
+    "purpose": "Guía breve para actuar ante una urgencia hasta que llegue ayuda: parada cardiaca, atragantamiento, hemorragia, quemadura, ictus, alergia grave y más. Úsala en una emergencia real (no respira, se atraganta, sangra, se ha quemado, se desmaya, convulsiona) o para aprender (first aid, CPR, RCP, choking, bleeding, burn, emergency).",
+    "inputs": [
+      "Qué ha pasado, si responde y si respira"
+    ],
+    "outputs": [
+      "Siguiente paso claro, uno cada vez"
+    ],
+    "exclusions": [
+      "Diagnosticar, recetar o sustituir a los servicios de emergencia"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Hay una emergencia y aún no se ha llamado al 112"
+    ],
+    "prohibitions": [
+      "Retrasar la llamada a emergencias para pedir más datos",
+      "Dar dosis de medicamentos"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

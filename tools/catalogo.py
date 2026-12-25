@@ -268,11 +268,15 @@ def construir_indice(raiz=RAIZ):
     celda = lambda s: s.replace("|", "\\|").replace("<", "&lt;").replace("\n", " ")
     corto = lambda s: s if len(s) <= 220 else s[:219].rsplit(" ", 1)[0] + "…"
     fuentes = sorted({e["remote"] for e in entradas if "remote" in e})
-    tablas = {**TABLAS, "CATALOGO-ADOPTADAS.md": [(f.replace("+", "/"), lambda e, f=f: e.get("remote") == f) for f in fuentes]}
+    tablas = {k: v for k, v in TABLAS.items() if v}
+    # GitHub no muestra archivos Markdown de más de 512 KB: una página por fuente.
+    paginas = {f"catalogo/{f}.md": f for f in fuentes}
+    tablas.update({a: [(f.replace("+", "/"), lambda e, f=f: e.get("remote") == f)] for a, f in paginas.items()})
     ancla = lambda t: "".join(c for c in t.lower() if c.isalnum() or c in "-_ ").replace(" ", "-")
     salida, puestas = {"index.json": indice}, 0
     for archivo, grupos in tablas.items():
-        md = ["# " + {"CATALOGO.md": "Catálogo", "CATALOGO-SAVIA.md": "Catálogo: Savia", "CATALOGO-ADOPTADAS.md": "Catálogo: adoptadas"}[archivo], "",
+        subir = "../" if archivo in paginas else ""
+        md = ["# " + {"CATALOGO.md": "Catálogo", "CATALOGO-SAVIA.md": "Catálogo: Savia"}.get(archivo, "Catálogo: adoptadas"), "",
               "Generado por `tools/catalogo.py indexar`. No editar a mano.", ""]
         grupos = [(t, [e for e in entradas if cond(e)]) for t, cond in grupos]
         puestas += sum(len(es) for _, es in grupos)
@@ -283,9 +287,14 @@ def construir_indice(raiz=RAIZ):
         for t, es in grupos:
             if es:
                 md += ["", f"## {t}", "", "| Capability | Propósito | Versión | Licencia | Evidencia | Estado |", "|---|---|---|---|---|---|"]
-                md += [f"| [{celda(e['name'])}]({e['path']}/) | {celda(corto(e['purpose']))} | {e['version']} | {e['license']} | "
+                md += [f"| [{celda(e['name'])}]({subir}{e['path']}/) | {celda(corto(e['purpose']))} | {e['version']} | {e['license']} | "
                        f"{EVIDENCIA[e['evidence']]} | {ESTADO[e['status']]} |" for e in es]
         salida[archivo] = "\n".join(md) + "\n"
+    md = ["# Catálogo: adoptadas", "", "Generado por `tools/catalogo.py indexar`. No editar a mano.", "", "| Fuente | Capabilities | Licencias |", "|---|---:|---|"]
+    for a, f in paginas.items():
+        suyas = [e for e in entradas if e.get("remote") == f]
+        md.append(f"| [{f.replace('+', '/')}]({a.replace('+', '%2B')}) | {len(suyas)} | {', '.join(sorted({e['license'] for e in suyas}))} |")
+    salida["CATALOGO-ADOPTADAS.md"] = "\n".join(md) + "\n"
     exigir(puestas == len(entradas), "alguna Capability no aparece en el catálogo, o aparece dos veces")
     return salida
 
@@ -316,6 +325,7 @@ def main():
                 if o.comprobar:
                     exigir(f.is_file() and f.read_text("utf-8") == texto, f"{nombre} desactualizado: ejecuta indexar")
                 else:
+                    f.parent.mkdir(exist_ok=True)
                     f.write_text(texto, "utf-8")
             print("Catálogo al día")
     except (Fallo, OSError) as e:

@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "ciberseguridad-analyzing-email-headers-for-phishing-investigation",
+ "version": "1.0.0",
+ "name": "analyzing-email-headers-for-phishing-investigation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
+  "path": "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Parse and analyze email headers (Received chain, Return-Path, Message-ID) to trace the true origin of a phishing email and validate SPF, DKIM, and DMARC results to confirm or rule out sender spoofing. Use when triaging a suspicious or reported email, investigating a phishing incident, or verifying whether a message's sender domain was spoofed.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md",
+  "skills/analyzing-email-headers-for-phishing-investigation/references/api-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-your-api-key",
+   "description": "Variable de entorno `YOUR_API_KEY`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Úsala solo en sistemas propios o con autorización escrita."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "entorno-your-api-key",
+   "resolved_by": "requirement:entorno-your-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/analyzing-email-headers-for-phishing-investigation/SKILL.md"
+ }
+}

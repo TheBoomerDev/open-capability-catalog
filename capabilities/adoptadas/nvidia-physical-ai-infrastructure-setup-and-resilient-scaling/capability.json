@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-physical-ai-infrastructure-setup-and-resilient-scaling",
+ "version": "1.0.0",
+ "name": "physical-ai-infrastructure-setup-and-resilient-scaling",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user wants to set up, scale, validate, or harden NVIDIA physical AI infrastructure for synthetic data generation workflows across local MicroK8s or Azure AKS, including Kubernetes clusters, inference endpoint deployment, OSMO deployment, workload submission readiness, and infrastructure failure recovery. Trigger keywords: physical ai infrastructure, resilient scaling, SDG infrastructure, microk8s, azure aks, NVCF deployment, NIM Operator, OSMO deploy, workflow scaling. Don't trigger for: OSMO log summarization or workload-only operations unless infrastructure setup, scaling, validation, or recovery is requested.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't trigger for: OSMO log summarization or workload-only operations unless infrastructure setup, scaling, validation, or recovery is requested."
+  ]
+ },
+ "semantics": [
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md",
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/references/advanced-patterns.md",
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/references/cli-commands.md",
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/references/workflow-patterns.md",
+  "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/references/workflow-spec.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires the selected component prerequisites, usually kubectl plus either MicroK8s or Azure CLI/Terraform, and OSMO or inference credentials for the chosen target."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/SKILL.md"
+ }
+}

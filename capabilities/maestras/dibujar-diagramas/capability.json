@@ -1,0 +1,115 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "dibujar-diagramas",
+  "version": "1.0.0",
+  "name": "Dibujar diagramas",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "diagram",
+    "mermaid",
+    "c4",
+    "excalidraw",
+    "architecture"
+  ],
+  "related": [
+    "savia-skill-diagram-generation",
+    "savia-skill-diagram-design",
+    "agents365-drawio-skill",
+    "yctimlin-excalidraw-skill",
+    "nicobailon-visual-explainer",
+    "crear-graficos-vectoriales"
+  ],
+  "sources": [
+    {
+      "name": "Agents365-ai/drawio-skill",
+      "url": "https://github.com/Agents365-ai/drawio-skill",
+      "commit": "c1f3c6d4cc201e71dbb295b40f06eb2963fe76f0",
+      "license": "MIT",
+      "contributes": "Diagramas editables con draw.io"
+    },
+    {
+      "name": "yctimlin/mcp_excalidraw",
+      "url": "https://github.com/yctimlin/mcp_excalidraw",
+      "commit": "891b02d3425c4bda09b70dcc1232da5eb06b5180",
+      "license": "MIT",
+      "contributes": "Lienzo editable y revisión de la imagen"
+    },
+    {
+      "name": "axtonliu/axton-obsidian-visual-skills",
+      "url": "https://github.com/axtonliu/axton-obsidian-visual-skills/blob/1265976d9746a84858b4b7b42fb86a215aa93de9/mermaid-visualizer/SKILL.md",
+      "commit": "1265976d9746a84858b4b7b42fb86a215aa93de9",
+      "path": "mermaid-visualizer/SKILL.md",
+      "license": "MIT",
+      "contributes": "Errores de sintaxis habituales en Mermaid"
+    },
+    {
+      "name": "nicobailon/visual-explainer",
+      "url": "https://github.com/nicobailon/visual-explainer/blob/916b21212eac7ed002d00ef5dd12695099775521/plugins/visual-explainer/SKILL.md",
+      "commit": "916b21212eac7ed002d00ef5dd12695099775521",
+      "path": "plugins/visual-explainer/SKILL.md",
+      "license": "MIT",
+      "contributes": "Figuras como columna del relato"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Generación, importación y diseño de diagramas"
+    }
+  ],
+  "family": {
+    "purpose": "Elige el tipo de diagrama según la pregunta, lo dibuja en un formato editable y comprueba que se lee y que es cierto. Úsala para arquitectura, flujos, secuencias, datos, organización o explicaciones visuales (diagram, mermaid, C4, excalidraw, drawio, flowchart, sequence, ERD).",
+    "inputs": [
+      "Qué debe entender quien lo mire",
+      "Sistema, código o texto de origen"
+    ],
+    "outputs": [
+      "Diagrama editable, imagen exportada y leyenda"
+    ],
+    "exclusions": [
+      "Gráficos de datos numéricos: usa una habilidad de visualización",
+      "Ilustración libre: usa crear-graficos-vectoriales"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

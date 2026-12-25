@@ -1,0 +1,83 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "diagnosticar-red",
+  "version": "1.0.0",
+  "name": "Diagnosticar problemas de red",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "network",
+    "dns",
+    "tls",
+    "ipv6",
+    "troubleshooting"
+  ],
+  "related": [
+    "depurar-causa-raiz",
+    "controlar-identidad-en-nube",
+    "instrumentar-y-operar"
+  ],
+  "sources": [
+    {
+      "name": "Savia Domains",
+      "contributes": "DNS y DNSSEC, IPv6 y MTU, RPKI, e identidad TLS"
+    }
+  ],
+  "family": {
+    "purpose": "Localiza por capas fallos de DNS, TLS, IPv6, MTU, rutas o cortafuegos con pruebas que distinguen causas. Úsala si algo no conecta, va a ratos, falla solo en un sitio o da error de certificado (networking, DNS, TLS, IPv6, MTU, BGP, firewall, troubleshooting).",
+    "inputs": [
+      "Síntoma, origen, destino y desde cuándo"
+    ],
+    "outputs": [
+      "Causa demostrada, arreglo mínimo y comprobación"
+    ],
+    "exclusions": [
+      "Escanear redes ajenas"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Desactivar la verificación de TLS como arreglo",
+      "Escanear sistemas sin autorización"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

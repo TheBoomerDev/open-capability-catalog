@@ -24,7 +24,7 @@ class Pruebas(unittest.TestCase):
 
     def test_busqueda(self):
         casos = {"estado del sprint": "savia-command-sprint-status", "/spec-generate": "savia-command-spec-generate",
-                 "guardar una decisión en memoria": "savia-command-memory-save", "redactar un contrato": "savia-skill-legal-contract-reviewer",
+                 "guardar una decisión en memoria": "savia-command-memory-save", "redactar un contrato": "savia-skill-legal-document-drafter",
                  "análisis de flujo de caja": "savia-skill-finance-cash-flow-analyst", "programar en C#": "savia-agent-dotnet-developer",
                  "threat model": "savia-command-threat-model"}
         for q, esperado in casos.items():

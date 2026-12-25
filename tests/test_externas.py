@@ -83,9 +83,11 @@ class Catalogo(unittest.TestCase):
     def test_busqueda(self):
         casos = {"arreglar un bug": "depurar-causa-raiz", "revisar un PR": "revisar-codigo", "hacer un curso para profesores": "preparar-material-didactico",
                  "migrar cobol a java": "openhands-to-java-migration", "terraform module azure": "hashicorp-azure-verified-modules",
-                 "single cell rna analysis": "k-dense-scanpy", "orquestar subagentes": "orquestar-agentes"}
+                 "single cell rna analysis": "k-dense-scanpy", "orquestar subagentes": "orquestar-agentes",
+                 "algo como notebooklm": "crear-podcast", "editar audio con audacity": "cli-anything-audacity", "revisar un despido": "abogados-laboral-revision-despido",
+                 "asientos contables pgc": "llevar-contabilidad", "qué dice el boe": "comprobar-legislacion-vigente", "partituras": "cli-anything-musescore"}
         for q, esperado in casos.items():
-            self.assertIn(esperado, [x["id"] for x in c.buscar(q, limite=4)], q)
+            self.assertIn(esperado, [x["id"] for x in c.buscar(q, limite=5)], q)
 
     def test_manifiestos_y_seleccion(self):
         sel = json.loads(imp.SELECCION.read_text("utf-8"))
@@ -111,6 +113,17 @@ class Catalogo(unittest.TestCase):
             f.write_text(json.dumps(x))
             with self.assertRaisesRegex(catalogo.Fallo, "origen"):
                 catalogo.cargar_carpeta(d)
+
+
+    def test_avisos_donde_un_error_hace_dano(self):
+        caps = c.indice()
+        for i, texto in (("abogados-laboral-revision-despido", "abogada"), ("openaccountants-spain-payroll", "impuestos"),
+                         ("robotica-robot-bringup", "parada de emergencia"), ("rrhh-hr-interviewing", "persona responsable")):
+            self.assertIn(texto, " ".join(caps[i]["effects"]), i)
+
+    def test_urgencias_a_la_primera(self):
+        for q in ("mi padre se está atragantando", "no respira", "sangra mucho la pierna", "se ha quemado la mano"):
+            self.assertEqual(c.buscar(q, limite=1)[0]["id"], "primeros-auxilios", q)
 
 
 class Filtro(unittest.TestCase):

@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "nicobailon",
+ "id": "nicobailon-visual-explainer",
+ "version": "1.0.0",
+ "name": "visual-explainer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/nicobailon/visual-explainer",
+  "commit": "916b21212eac7ed002d00ef5dd12695099775521",
+  "path": "plugins/visual-explainer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate self-contained HTML visual explanations for systems, code changes, plans, data, and technical concepts. Use for diagrams, architecture overviews, diff or plan reviews, project recaps, comparison tables, slide decks, animated explainers, narrated MP4 videos, and other visual explanations.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/visual-explainer/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/visual-explainer/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/visual-explainer/SKILL.md",
+  "plugins/visual-explainer/references/diagrams.md",
+  "plugins/visual-explainer/references/extras.md",
+  "plugins/visual-explainer/references/kit.md",
+  "plugins/visual-explainer/references/machines.md",
+  "plugins/visual-explainer/references/motion.md",
+  "plugins/visual-explainer/references/plans.md",
+  "plugins/visual-explainer/references/slides.md",
+  "plugins/visual-explainer/references/style-guide.md",
+  "plugins/visual-explainer/references/themes.md",
+  "plugins/visual-explainer/references/video.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibilidad",
+   "description": "Requires a browser to view generated HTML files. Optional surf-cli for AI image generation."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/visual-explainer/SKILL.md"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/visual-explainer/SKILL.md"
+ }
+}

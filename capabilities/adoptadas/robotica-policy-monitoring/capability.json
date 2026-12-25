@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotica-policy-monitoring",
+ "version": "1.0.0",
+ "name": "policy-monitoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/policy-monitoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "How a code policy watches its own execution and how an agent watches a rollout: a measured check at the end of every step, verifying results by looking again with the camera, bounded recovery (retry from a fresh measurement, never blind), stopping instead of continuing on a false \"done\", and reading a run step by step from its records and live page. Use this skill whenever a robot program should detect and handle its own failures or when reviewing a rollout: \"did the place succeed\", \"retry if the grasp fails\", \"the policy thinks it is done but the block fell\", silent failures, success detection, runtime verifiers, VLM success checks, recovery behaviours, stepping through a run in rah live, or deciding what feedback from a run to read.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/policy-monitoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/policy-monitoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/policy-monitoring/SKILL.md",
+  "skills/policy-monitoring/references/reading-a-run.md",
+  "skills/policy-monitoring/references/recovery-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Mueve máquinas reales o prepara su control. Exige una persona al lado con parada de emergencia y permiso para cada movimiento."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/policy-monitoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/policy-monitoring/SKILL.md"
+ }
+}

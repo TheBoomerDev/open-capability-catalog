@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "betobetico",
+ "id": "abogados-concursal-plan",
+ "version": "1.0.0",
+ "name": "concursal-plan",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/betobetico/claude-para-abogados",
+  "commit": "7f963f86e36d1465e54b3f18bc1e26f780c0ec91",
+  "path": "concursal/skills/plan/SKILL.md"
+ },
+ "family": {
+  "purpose": "Estructura un plan de reestructuración conforme al Libro II del TRLC (arts. 614 y ss.). Genera el esqueleto del plan con sus secciones obligatorias, verifica mayorías necesarias y produce un documento base para revisión letrada. Usar cuando el usuario dice \"plan de reestructuración\", \"necesito reestructurar la deuda\", \"prepara el plan de viabilidad\", o tras un diagnóstico que recomiende pre-concurso.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "concursal/skills/plan/SKILL.md"
+ ],
+ "procedure": [
+  "concursal/skills/plan/SKILL.md"
+ ],
+ "judgment": [
+  "concursal/skills/plan/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Trata de derecho. Las normas y la jurisprudencia cambian: comprueba el texto vigente en la fuente oficial antes de usarlo. No sustituye a una abogada o abogado."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "concursal/skills/plan/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "concursal/skills/plan/SKILL.md"
+ }
+}

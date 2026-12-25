@@ -60,7 +60,12 @@ SINONIMOS = {"revisar": "review", "revision": "review", "revisa": "review", "cod
              "diagrama": "diagram", "contrato": "contract", "caja": "cash", "ventas": "sales", "laboral": "labour", "propuesta": "proposal", "redactar": "drafter",
              "generar": "generate", "crear": "create", "tarea": "task", "tareas": "task", "pull": "pr", "request": "pr", "estado": "status",
              "decision": "decision", "documento": "document", "dependencias": "dependency", "vulnerabilidades": "vulnerability",
-             "coste": "cost", "costes": "cost", "calendario": "calendar", "fusionar": "merge"}
+             "coste": "cost", "costes": "cost", "atraganta": "choking", "ahoga": "choking", "sangra": "bleeding", "sangrado": "bleeding", "quemado": "burn", "forense": "forensic",
+             "musica": "music", "entrevista": "interview", "estadistica": "statistical", "estadisticos": "statistical", "entrenar": "training", "foto": "image",
+             "imagen": "image", "nomina": "payroll", "partitura": "musescore", "domotica": "home", "despido": "dismissal", "clase": "lesson", "robot": "robotics",
+             "placa": "pcb", "firmware": "firmware", "impuesto": "tax", "impuestos": "tax", "contabilidad": "accounting", "ontologia": "ontology", "proteina": "protein",
+             "quimica": "chemistry", "molecula": "molecule", "clima": "weather", "genoma": "genomics", "juego": "game", "videojuego": "game", "voz": "speech",
+             "ciberseguridad": "security", "ataque": "attack", "contratar": "hiring", "ensenar": "teaching", "presupuesto": "budget", "calendario": "calendar", "fusionar": "merge"}
 
 
 def terminos(t):
@@ -72,7 +77,7 @@ def terminos(t):
 def raiz(p):
     if p.endswith("s") and len(p) > 4:
         p = p[:-1]
-    for s in ("acione", "acion", "mente", "ing", "ar", "er", "ir", "a", "o", "e"):
+    for s in ("amiento", "imiento", "iendo", "ando", "acione", "acion", "mente", "ing", "ar", "er", "ir", "a", "o", "e"):
         if len(p) - len(s) >= 4 and p.endswith(s):
             return p[:-len(s)]
     return p
@@ -194,7 +199,7 @@ def confiar(nombres, todas=False, retirar=False):
             suyas = [c for c in caps if c["remote"] == f]
             print(f"\n{f.replace('+', '/')}  ({len(suyas)} Capabilities, {len(m['files'])} archivos)\n  {m['repository']}/tree/{m['commit']}"
                   f"\n  Licencias: {', '.join(sorted({c['license'] for c in suyas}))}")
-            riesgo = [c["id"] for c in suyas if len(c["effects"]) > 1]
+            riesgo = [c["id"] for c in suyas if any("descargan un instalador" in x for x in c["effects"])]
             if riesgo:
                 print("  Citan instaladores que se descargan y ejecutan: " + ", ".join(riesgo))
         clave = pedidas[0].replace("+", "/") if len(pedidas) == 1 else f"confío en {len(pedidas)}"

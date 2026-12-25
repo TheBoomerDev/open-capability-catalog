@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "auditar-con-evidencia",
+  "version": "1.0.0",
+  "name": "Auditar con evidencia",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "audit",
+    "controls",
+    "compliance",
+    "sampling"
+  ],
+  "related": [
+    "anthropics-audit-support",
+    "anthropics-audit-xls",
+    "llevar-contabilidad",
+    "decidir-con-evidencia-revisable",
+    "savia-command-governance-audit"
+  ],
+  "sources": [
+    {
+      "name": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/audit-support/SKILL.md",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "finance/skills/audit-support/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Alcance, muestra y clasificación de deficiencias"
+    },
+    {
+      "name": "anthropics/financial-services",
+      "url": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/vertical-plugins/financial-analysis/skills/audit-xls/SKILL.md",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "path": "plugins/vertical-plugins/financial-analysis/skills/audit-xls/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Revisar hojas de cálculo y modelos"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Auditorías de cumplimiento con trazas"
+    }
+  ],
+  "family": {
+    "purpose": "Planifica y ejecuta una auditoría interna, de cuentas, procesos, sistemas o cumplimiento: criterio, riesgo, muestra, prueba, hallazgo y seguimiento. Úsala para revisar controles, cuentas, ISO, SOX, proveedores o procesos (audit, internal control, sampling, materiality, compliance, findings).",
+    "inputs": [
+      "Alcance, criterio contra el que se compara y periodo",
+      "Acceso a registros"
+    ],
+    "outputs": [
+      "Papeles de trabajo, hallazgos con evidencia y plan de seguimiento"
+    ],
+    "exclusions": [
+      "Emitir una opinión legal de auditoría de cuentas: exige auditor inscrito"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta independencia y no se puede declarar"
+    ],
+    "prohibitions": [
+      "Alterar evidencia",
+      "Emitir una opinión de auditoría de cuentas sin habilitación"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

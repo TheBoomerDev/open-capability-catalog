@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotica-rig-onboarding",
+ "version": "1.0.0",
+ "name": "rig-onboarding",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/rig-onboarding/SKILL.md"
+ },
+ "family": {
+  "purpose": "How a coding agent gets to know a robot setup (a rig: robot plus cameras and other devices) before writing programs for it: take the operator's description, compare it with what is actually connected, look through each camera and say what it sees, make one small approved motion and measure the result, then write a rig record that later work cites. Use this skill whenever a robot, arm, camera setup or rig is new to the session or has changed: \"this is my SO-101\", \"get to know my robot\", \"set up my arm and cameras\", \"I moved the camera\", \"which port is the follower\", \"check the robot works\", or before the first task on unfamiliar hardware. Also use it when a program fails on a rig nobody has checked recently. Pair it with physical-safety-protocol for the motion step.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/rig-onboarding/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rig-onboarding/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rig-onboarding/SKILL.md",
+  "skills/rig-onboarding/references/rig-record.md",
+  "skills/rig-onboarding/references/stacks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Mueve máquinas reales o prepara su control. Exige una persona al lado con parada de emergencia y permiso para cada movimiento."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/rig-onboarding/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rig-onboarding/SKILL.md"
+ }
+}

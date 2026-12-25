@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotica-failure-repair",
+ "version": "1.0.0",
+ "name": "failure-repair",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/failure-repair/SKILL.md"
+ },
+ "family": {
+  "purpose": "How to diagnose and repair a failing robot program from evidence instead of guesses: find the earliest step that went wrong, express geometry in the object's and target's frames, separate perception bugs from motion bugs using belief checks, change one thing per attempt, revert what does not help, fix collisions with collision-aware plans rather than clearance constants and retries, and treat your own account of the last change as unverified. Use this skill whenever a robot run, trial or episode fails, partly succeeds, or behaves differently than expected: \"why did the grasp fail\", \"it keeps dropping the block\", \"placement is off\", \"it worked yesterday\", \"fix the robot program\", a failed rah run, a safety stop, a flaky result, or a report full of failed relations. Use it on simulation and hardware alike.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/failure-repair/SKILL.md"
+ ],
+ "procedure": [
+  "skills/failure-repair/SKILL.md"
+ ],
+ "judgment": [
+  "skills/failure-repair/SKILL.md",
+  "skills/failure-repair/references/report-anatomy.md",
+  "skills/failure-repair/references/symptoms.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Mueve máquinas reales o prepara su control. Exige una persona al lado con parada de emergencia y permiso para cada movimiento."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/failure-repair/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/failure-repair/SKILL.md"
+ }
+}

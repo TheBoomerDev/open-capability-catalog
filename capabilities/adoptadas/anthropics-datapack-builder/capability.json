@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-datapack-builder",
+ "version": "1.0.0",
+ "name": "datapack-builder",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build professional financial services data packs from various sources including CIMs, offering memorandums, SEC filings, web search, or MCP servers. Extract, normalize, and standardize financial data into investment committee-ready Excel workbooks with consistent structure, proper formatting, and documented assumptions. Use for M&A due diligence, private equity analysis, investment committee materials, and standardizing financial reporting across portfolio companies. Do not use for simple financial calculations or working with already-completed data packs.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do not use for simple financial calculations or working with already-completed data packs."
+  ]
+ },
+ "semantics": [
+  "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Prepara análisis, no recomendaciones de inversión. Una persona cualificada revisa cifras y supuestos."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/vertical-plugins/investment-banking/skills/datapack-builder/SKILL.md"
+ }
+}

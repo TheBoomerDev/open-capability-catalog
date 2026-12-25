@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "arpitg1304",
+ "id": "robotica-task-contracts",
+ "version": "1.0.0",
+ "name": "task-contracts",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/arpitg1304/robotics-agent-skills",
+  "commit": "86d468d0e157e4adba26fa8dac37436038d41e41",
+  "path": "skills/task-contracts/SKILL.md"
+ },
+ "family": {
+  "purpose": "How to define what success means for a robot task before writing the program: goal relations, the verifier that judges each trial (and that the program cannot influence), unknown as a legitimate outcome, budgets, resets, and which trials are for development and which are held out. Use this skill whenever a robot task is requested or changes (\"pick up the red block\", \"stack these\", \"sort by colour\", \"make it wave\", \"put the tube in the rack\"), before writing a robot program, when someone asks \"did it work?\" about a robot run, when a run's success was judged by the program itself or by eye, and when designing an evaluation or benchmark for a robot. Pair with trial-evaluation for how many trials and how to report them.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/task-contracts/SKILL.md"
+ ],
+ "procedure": [
+  "skills/task-contracts/SKILL.md"
+ ],
+ "judgment": [
+  "skills/task-contracts/SKILL.md",
+  "skills/task-contracts/references/contract-template.md",
+  "skills/task-contracts/references/verifiers.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Mueve máquinas reales o prepara su control. Exige una persona al lado con parada de emergencia y permiso para cada movimiento."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/task-contracts/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/task-contracts/SKILL.md"
+ }
+}

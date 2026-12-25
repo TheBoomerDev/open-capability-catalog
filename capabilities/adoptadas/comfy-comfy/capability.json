@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Comfy-Org",
+ "id": "comfy-comfy",
+ "version": "1.0.0",
+ "name": "comfy",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Comfy-Org/comfy-skills",
+  "commit": "919ca17db5f3782353118bf2b96ddeb93ca70c0a",
+  "path": "openclaw/comfy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate images, video, audio, and 3D with Comfy Cloud — search hundreds of models and workflow templates, run custom ComfyUI workflows, and manage generation jobs through the hosted Comfy Cloud MCP server. Cloud-only — connects to the hosted service, not a local ComfyUI install. Use for any \"generate/edit an image\", \"make a video\", \"text to 3D\", or ComfyUI workflow task.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "openclaw/comfy/SKILL.md"
+ ],
+ "procedure": [
+  "openclaw/comfy/SKILL.md"
+ ],
+ "judgment": [
+  "openclaw/comfy/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-comfy-api-key",
+   "description": "Variable de entorno `COMFY_API_KEY`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "openclaw/comfy/SKILL.md"
+  },
+  {
+   "concept": "entorno-comfy-api-key",
+   "resolved_by": "requirement:entorno-comfy-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "openclaw/comfy/SKILL.md"
+ }
+}

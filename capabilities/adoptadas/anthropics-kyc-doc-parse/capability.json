@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-kyc-doc-parse",
+ "version": "1.0.0",
+ "name": "kyc-doc-parse",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/financial-services",
+  "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+  "path": "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+ },
+ "family": {
+  "purpose": "Parse an investor or client onboarding packet into structured KYC fields — identity, ownership, control, source of funds, and document inventory. Use as the first step of KYC screening; output feeds the rules engine.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Prepara análisis, no recomendaciones de inversión. Una persona cualificada revisa cifras y supuestos."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse/SKILL.md"
+ }
+}

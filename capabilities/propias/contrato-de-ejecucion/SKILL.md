@@ -1,6 +1,6 @@
 ---
 name: contrato-de-ejecucion
-description: "Redacta un permiso acotado para que un agente trabaje solo: propósito, ámbito, efectos, órdenes, caducidad, presupuesto y pruebas de cierre. Úsala antes de delegar trabajo autónomo o largo, o cuando un encargo vaya a cambiar cosas (execution contract, permissions, autonomy, scope, grant)."
+description: "Acota por escrito lo que puede hacer un agente que trabaja solo: propósito, ámbito, efectos, órdenes, caducidad, presupuesto y pruebas de cierre. Úsala antes de delegar trabajo autónomo o largo, o cuando un encargo vaya a cambiar cosas (execution contract, permissions, autonomy, scope, grant)."
 ---
 
 # Contrato de ejecución

@@ -1,0 +1,103 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "comprobar-legislacion-vigente",
+  "version": "1.0.0",
+  "name": "Comprobar la legislación vigente",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "law",
+    "boe",
+    "eur-lex",
+    "regulation",
+    "legislation"
+  ],
+  "related": [
+    "aplicar-reglamento-ia",
+    "savia-skill-legal-compliance",
+    "abogados-laboral-revision-despido",
+    "certificar-lo-que-no-se-sabe"
+  ],
+  "sources": [
+    {
+      "name": "BOE, API de datos abiertos",
+      "url": "https://www.boe.es/datosabiertos/documentos/APIconsolidada.pdf",
+      "contributes": "Acceso a normas y artículos por versión"
+    },
+    {
+      "name": "BOE, preguntas frecuentes",
+      "url": "https://www.boe.es/datosabiertos/faq/consolidada.php?lang=es",
+      "contributes": "Valor informativo del texto consolidado"
+    },
+    {
+      "name": "ComputingVictor/MCP-BOE",
+      "url": "https://github.com/ComputingVictor/MCP-BOE/blob/6b0bf48e4ca064dd9e84a0a4fe5112cc948be745/README.md",
+      "commit": "6b0bf48e4ca064dd9e84a0a4fe5112cc948be745",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Consulta del BOE desde un agente"
+    },
+    {
+      "name": "Savia Domains",
+      "contributes": "Separar propuesta, texto aprobado y fecha de aplicación"
+    }
+  ],
+  "family": {
+    "purpose": "Localiza la norma aplicable, su texto vigente en la fecha que importa y sus cambios, en BOE, EUR-Lex y diarios autonómicos, y cita el artículo exacto. Úsala antes de responder sobre leyes, plazos, tipos u obligaciones (legislación, BOE, EUR-Lex, normativa, law, regulation).",
+    "inputs": [
+      "Pregunta, territorio y fecha del hecho"
+    ],
+    "outputs": [
+      "Norma, artículo, versión, enlace oficial y dudas de interpretación"
+    ],
+    "exclusions": [
+      "Dar asesoramiento jurídico",
+      "Predecir una sentencia"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Hay un plazo legal en marcha: recomienda ayuda profesional ya"
+    ],
+    "prohibitions": [
+      "Citar una norma sin haberla consultado",
+      "Presentar un proyecto como norma vigente"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

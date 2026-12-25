@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "lgwrightlab",
+ "id": "lgwrightlab-patent-drawing",
+ "version": "1.0.0",
+ "name": "patent-drawing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/lgwrightlab/schematic-figure",
+  "commit": "09d8b6e98d04b91de6e8b6632b3356b9fc237417",
+  "path": ".claude/skills/patent-drawing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draw a patent drawing sheet (FIG. 1 and others) that can be filed under 37 CFR 1.84, from a patent description and claims plus a one-line description of the view: perspective, exploded, section, block diagram, flowchart or circuit, black line art with reference numerals and lead lines. Use when asked for a patent figure or drawing sheet.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  ".claude/skills/patent-drawing/SKILL.md"
+ ],
+ "procedure": [
+  ".claude/skills/patent-drawing/SKILL.md"
+ ],
+ "judgment": [
+  ".claude/skills/patent-drawing/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".claude/skills/patent-drawing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".claude/skills/patent-drawing/SKILL.md"
+ }
+}

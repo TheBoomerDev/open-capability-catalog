@@ -1,0 +1,116 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-omniverse-cad-to-simready",
+ "version": "1.0.0",
+ "name": "omniverse-cad-to-simready",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/omniverse-cad-to-simready/SKILL.md"
+ },
+ "family": {
+  "purpose": "Open this SKILL.md first for CAD-to-SimReady workflows and single-stage requests, including Physics-only requests to add physics to an existing USD while preserving its materials. Route conversion, material assignment, conformance, validation and packaging to the matching reference. Delegate Material, Physics and optional Texture to upstream v0.6 agentic skills. Native Windows supports conversion only. Do not select this skill for viewer-only requests such as building a browser or desktop RTX USD viewer for SimReady assets.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do not select this skill for viewer-only requests such as building a browser or desktop RTX USD viewer for SimReady assets."
+  ]
+ },
+ "semantics": [
+  "skills/omniverse-cad-to-simready/SKILL.md"
+ ],
+ "procedure": [
+  "skills/omniverse-cad-to-simready/SKILL.md"
+ ],
+ "judgment": [
+  "skills/omniverse-cad-to-simready/SKILL.md",
+  "skills/omniverse-cad-to-simready/references/assemble-package-source/README.md",
+  "skills/omniverse-cad-to-simready/references/commands.md",
+  "skills/omniverse-cad-to-simready/references/content-agents/README.md",
+  "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+  "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-material/README.md",
+  "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-physics/README.md",
+  "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-texture/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/mujoco-usd-converter/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/openusd-exchange-sdk-usdex/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/urdf-usd-converter/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/README.md",
+  "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-gsplat/README.md",
+  "skills/omniverse-cad-to-simready/references/identify-asset-context/README.md",
+  "skills/omniverse-cad-to-simready/references/nv-core-package-sample-validation/README.md",
+  "skills/omniverse-cad-to-simready/references/nv-core-package-sample/README.md",
+  "skills/omniverse-cad-to-simready/references/omni-asset-validate-geometry/README.md",
+  "skills/omniverse-cad-to-simready/references/omni-asset-validate-physics/README.md",
+  "skills/omniverse-cad-to-simready/references/omni-asset-validate/README.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  },
+  {
+   "id": "programa-pwsh",
+   "description": "Ejecutar `pwsh` para los scripts incluidos."
+  },
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Documentation-driven orchestrator. Agentic Material/Physics/Texture use Content Agents v0.6.2 on Linux/WSL2 with Python 3.12, uv, an authenticated Codex or Claude runner, Node.js/npm, a material library and the upstream rendering/simulation prerequisites. Final rendering uses upstream usd-cli; no Content Agents service-container deployment is part of this workflow."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Cita órdenes que descargan un instalador de Internet y lo ejecutan sin comprobarlo."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/omniverse-cad-to-simready/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  },
+  {
+   "concept": "programa-pwsh",
+   "resolved_by": "requirement:programa-pwsh"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/omniverse-cad-to-simready/SKILL.md"
+ }
+}

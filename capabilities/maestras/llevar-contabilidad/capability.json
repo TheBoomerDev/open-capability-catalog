@@ -1,0 +1,116 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "llevar-contabilidad",
+  "version": "1.0.0",
+  "name": "Llevar la contabilidad de una empresa en España",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "accounting",
+    "pgc",
+    "bookkeeping",
+    "reconciliation",
+    "iva"
+  ],
+  "related": [
+    "openaccountants-spain-bookkeeping",
+    "openaccountants-es-vat-return",
+    "openaccountants-spain-financial-statements",
+    "auditar-con-evidencia",
+    "comprobar-legislacion-vigente"
+  ],
+  "sources": [
+    {
+      "name": "openaccountants/openaccountants",
+      "url": "https://github.com/openaccountants/openaccountants/blob/9025f85a00f33be12b287e2943eefe661bab77ea/agent-skills/spain-bookkeeping/SKILL.md",
+      "commit": "9025f85a00f33be12b287e2943eefe661bab77ea",
+      "path": "agent-skills/spain-bookkeeping/SKILL.md",
+      "license": "AGPL-3.0",
+      "contributes": "Libros, plan y calendario con fuente oficial"
+    },
+    {
+      "name": "rubenzarroca/pacioli",
+      "url": "https://github.com/rubenzarroca/pacioli/blob/1440ab27ab1741381e80ce36921b303271893165/skills/pgc-espanol/SKILL.md",
+      "commit": "1440ab27ab1741381e80ce36921b303271893165",
+      "path": "skills/pgc-espanol/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Estructura del PGC"
+    },
+    {
+      "name": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/skills/reconciliation/SKILL.md",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "path": "finance/skills/reconciliation/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Conciliación y partidas abiertas"
+    },
+    {
+      "name": "anthropics/financial-services",
+      "url": "https://github.com/anthropics/financial-services/blob/18162e3e891fc005e5e44523e392e73a1a202da8/plugins/vertical-plugins/fund-admin/skills/gl-recon/SKILL.md",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "path": "plugins/vertical-plugins/fund-admin/skills/gl-recon/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Seguir una diferencia hasta su origen"
+    }
+  ],
+  "family": {
+    "purpose": "Registra, concilia y cierra con el Plan General de Contabilidad, separa contabilidad de impuestos y deja cada asiento justificado. Úsala para asientos, cuentas del PGC, conciliaciones, cierre mensual o anual e informes (contabilidad, PGC, asientos, IVA, balance, accounting, bookkeeping).",
+    "inputs": [
+      "Documentos, extractos y periodo",
+      "Tipo de empresa y régimen"
+    ],
+    "outputs": [
+      "Asientos propuestos con justificante, conciliaciones y lista de dudas"
+    ],
+    "exclusions": [
+      "Presentar impuestos o firmar cuentas",
+      "Revisar cuentas de forma independiente: usa auditar-con-evidencia"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta un justificante que cambia el tratamiento",
+      "Hay indicios de fraude: informa a quien corresponda"
+    ],
+    "prohibitions": [
+      "Inventar documentos o ajustar para cuadrar",
+      "Presentar declaraciones en nombre de la empresa"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}
