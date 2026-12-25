@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-statsmodels",
+ "version": "1.0.0",
+ "name": "statsmodels",
+ "kind": "skill",
+ "license": "BSD-3-Clause",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/statsmodels/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fits and diagnoses Python statistical models including OLS, GLM, discrete and mixed models, ARIMA and SARIMAX. Supports coefficient inference, marginal effects, model comparison and time series forecasting with explicit design and uncertainty checks. Used for econometrics and statistical modeling; for guided test selection with APA reporting, see statistical-analysis.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/statsmodels/SKILL.md"
+ ],
+ "procedure": [
+  "skills/statsmodels/SKILL.md"
+ ],
+ "judgment": [
+  "skills/statsmodels/SKILL.md",
+  "skills/statsmodels/references/discrete_choice.md",
+  "skills/statsmodels/references/glm.md",
+  "skills/statsmodels/references/linear_models.md",
+  "skills/statsmodels/references/model_selection.md",
+  "skills/statsmodels/references/modeling_capabilities.md",
+  "skills/statsmodels/references/quick_start_guide.md",
+  "skills/statsmodels/references/review.md",
+  "skills/statsmodels/references/stats_diagnostics.md",
+  "skills/statsmodels/references/time_series.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibilidad",
+   "description": "Requires Python 3.10+ and statsmodels 0.15.0; the tested NumPy 2.5.3/SciPy 1.18.1 stack needs Python 3.12+. Plotting needs matplotlib; predictive metrics need scikit-learn. Network access is needed only for installation or documentation; no credentials."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/statsmodels/SKILL.md"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/statsmodels/SKILL.md"
+ }
+}

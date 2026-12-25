@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "stripe",
+ "id": "stripe-connect-required-verification-information",
+ "version": "1.0.0",
+ "name": "connect-required-verification-information",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/stripe/ai",
+  "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+  "path": "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user asks what information a Stripe Connect connected account must provide for verification, onboarding, KYC, or account requirements; when they need to compare requirements between connected-account setups; or when they ask which verification fields, documents, or business details are required for a particular platform country, account country, business type, dashboard, service agreement, or capability.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+ ],
+ "procedure": [
+  "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+ ],
+ "judgment": [
+  "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "providers/cursor/plugin/skills/connect-required-verification-information/SKILL.md"
+ }
+}

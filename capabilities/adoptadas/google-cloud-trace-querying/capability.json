@@ -1,0 +1,99 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-trace-querying",
+ "version": "1.0.0",
+ "name": "cloud-trace-querying",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/cloud-trace-querying/SKILL.md"
+ },
+ "family": {
+  "purpose": "Query Cloud Trace spans, filter by latency thresholds or error status, correlate distributed traces with Cloud Logging, and diagnose latency bottlenecks across Google Cloud services. Use when investigating slow requests, analyzing trace hierarchies, or resolving latency regressions. Do NOT use for querying non-GCP telemetry or database query optimization outside Cloud Trace.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do NOT use for querying non-GCP telemetry or database query optimization outside Cloud Trace."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/cloud-trace-querying/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/cloud-trace-querying/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/cloud-trace-querying/SKILL.md",
+  "skills/cloud/cloud-trace-querying/references/api-limits.md",
+  "skills/cloud/cloud-trace-querying/references/attribution.md",
+  "skills/cloud/cloud-trace-querying/references/concepts-span.md",
+  "skills/cloud/cloud-trace-querying/references/concepts-trace.md",
+  "skills/cloud/cloud-trace-querying/references/console-deep-links.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-gcp-legacy.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-gcp.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-otel-genai.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-otel-grpc.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-otel-http.md",
+  "skills/cloud/cloud-trace-querying/references/conventions-otel.md",
+  "skills/cloud/cloud-trace-querying/references/conventions.md",
+  "skills/cloud/cloud-trace-querying/references/correlated-logs.md",
+  "skills/cloud/cloud-trace-querying/references/decision-tree.md",
+  "skills/cloud/cloud-trace-querying/references/filter-syntax.md",
+  "skills/cloud/cloud-trace-querying/references/index.md",
+  "skills/cloud/cloud-trace-querying/references/knowledge-overview.md",
+  "skills/cloud/cloud-trace-querying/references/logs-trace-correlation.md",
+  "skills/cloud/cloud-trace-querying/references/observability-scopes.md",
+  "skills/cloud/cloud-trace-querying/references/querying-mcp.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  },
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/cloud-trace-querying/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/cloud-trace-querying/SKILL.md"
+ }
+}

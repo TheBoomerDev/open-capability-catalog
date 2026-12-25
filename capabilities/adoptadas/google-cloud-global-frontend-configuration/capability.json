@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-global-frontend-configuration",
+ "version": "1.0.0",
+ "name": "google-cloud-global-frontend-configuration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides agents through a 6-step discovery process to design and deploy Google Cloud global external Application Load Balancers with Cloud CDN, Cloud Armor, and Service Extensions, mapping workload requirements to best-practice configurations. Use when: - Designing, configuring, or deploying a Google Cloud global external Application Load Balancer, Cloud CDN, Cloud Armor WAF, or Service Extensions. - Discovering existing Google Cloud resources (Cloud Storage, MIGs, GKE, Cloud Run) to use as backends. - Generating production-grade Terraform HCL or gcloud CLI scripts for global external Application Load Balancers. - Actuating deployments via Infrastructure Manager or bash scripts, including IAM pre-checks. - Detecting, analyzing, or reconciling configuration drift on deployed global external Application Load Balancers. Don't use for: - Non-Google Cloud load balancing or security configurations. - Purely regional or internal load balancing setups (unless part of a hybrid/failover global design).",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for: - Non-Google Cloud load balancing or security configurations."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/attribution.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/drift-detection.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/gcloud-generation.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/managed-deployment.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/resource-discovery.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/terraform-generation.md",
+  "skills/cloud/google-cloud-global-frontend-configuration/references/terraform-module.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md"
+ }
+}

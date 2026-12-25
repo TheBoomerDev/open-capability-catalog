@@ -35,7 +35,9 @@ class Pruebas(unittest.TestCase):
         os.environ["SAVIA_ESPACIO"] = str(self.esp)
         import capacidades as c
         c.ESPACIO = self.esp
-        for i in c.indice():
+        for i, cap in c.indice().items():
+            if cap.get("remote"):
+                continue  # se descargan; tests/test_externas.py comprueba ese camino sin red
             texto = c.cargar(i)
             self.assertIn("## Instrucciones", texto, i)
             self.assertGreater(len(texto), 300, i)

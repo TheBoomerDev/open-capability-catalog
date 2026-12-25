@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-testing-handbook-generator",
+ "version": "1.0.0",
+ "name": "testing-handbook-generator",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates Claude Code skills from the Trail of Bits Testing Handbook (appsec.guide), analyzing handbook pages and emitting SKILL.md files with the structure each skill type requires. Use when creating or refreshing a skill from handbook content, or when the user names the testing handbook or appsec.guide. Not for answering security testing questions — the generated skills cover those.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Not for answering security testing questions — the generated skills cover those."
+  ]
+ },
+ "semantics": [
+  "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/testing-handbook-skills/skills/testing-handbook-generator/SKILL.md"
+ },
+ "related": [
+  "trailofbits-libfuzzer"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gke-observability",
+ "version": "1.0.0",
+ "name": "gke-observability",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gke-observability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures GKE observability, including Cloud Logging, Cloud Monitoring, and managed Prometheus. Use when configuring GKE monitoring, setting up GKE logging, or configuring Prometheus metrics collection, to diagnose GKE control plane, API server, admission webhook, etcd storage, node registration or label, and pod eviction, preemption, or scheduling issues using GKE metrics, Kubernetes events, and Cloud Logging, and to troubleshoot Managed Service for Prometheus (GMP) issues such as missing metrics, unhealthy scrape targets, PodMonitoring misconfiguration, rule/alert evaluation failures, and monitoring permission errors. Don't use to configure local application logging frameworks or external APMs outside GKE.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use to configure local application logging frameworks or external APMs outside GKE."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gke-observability/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gke-observability/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gke-observability/SKILL.md",
+  "skills/cloud/gke-observability/references/attribution.md",
+  "skills/cloud/gke-observability/references/cluster-node-pod-health-and-gmp.md",
+  "skills/cloud/gke-observability/references/control-plane-metrics-and-storage.md",
+  "skills/cloud/gke-observability/references/logging-audit-and-apiserver-traces.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/gke-observability/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gke-observability/SKILL.md"
+ }
+}

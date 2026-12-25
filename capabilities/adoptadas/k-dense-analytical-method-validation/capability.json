@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-analytical-method-validation",
+ "version": "1.0.0",
+ "name": "analytical-method-validation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/analytical-method-validation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans, executes, and documents validation, verification, and transfer of analytical procedures under the governing framework - ICH Q2(R2) and Q14, USP <1220>/<1225>/<1226>, ICH M10 bioanalytical, CLSI EP, or ISO/IEC 17025. Use for HPLC, LC-MS/MS, GC, CE, ICP-MS, dissolution, qNMR, qPCR, NIR, and ligand binding or cell-based assays whenever the question is whether a procedure is fit for its intended purpose. Triggers include \"method validation\", \"analytical method validation\", \"AMV\", \"validation protocol\", \"acceptance criteria\", \"linearity\", \"reportable range\", \"accuracy and precision\", \"repeatability\", \"intermediate precision\", \"recovery\", \"LOD\", \"LOQ\", \"detection limit\", \"quantitation limit\", \"specificity\", \"robustness\", \"method transfer\", \"method comparison\", \"Deming\", \"Passing-Bablok\", \"Bland-Altman\", \"equivalence testing\", \"OOS investigation\", \"ICH Q2\", \"Q2(R2)\", \"Q14\", \"USP 1225\", \"ICH M10\", \"incurred sample reanalysis\", \"ISR\", \"CLSI EP\", and any request to show that an assay works.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/analytical-method-validation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/analytical-method-validation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/analytical-method-validation/SKILL.md",
+  "skills/analytical-method-validation/references/compendial-and-clsi.md",
+  "skills/analytical-method-validation/references/framework-selection.md",
+  "skills/analytical-method-validation/references/ich-m10-bioanalytical.md",
+  "skills/analytical-method-validation/references/ich-q2r2.md",
+  "skills/analytical-method-validation/references/source-ledger.md",
+  "skills/analytical-method-validation/references/statistics.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires Python 3.11+. Scripts use only the standard library - no numpy, scipy, or network access. Statistical distributions are computed from first principles so results are reproducible in any conforming interpreter."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/analytical-method-validation/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/analytical-method-validation/SKILL.md"
+ }
+}

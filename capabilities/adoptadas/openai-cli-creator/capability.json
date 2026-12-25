@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openai",
+ "id": "openai-cli-creator",
+ "version": "1.0.0",
+ "name": "cli-creator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "path": "skills/.curated/cli-creator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build a composable CLI for Codex from API docs, an OpenAPI spec, existing curl examples, an SDK, a web app, an admin tool, or a local script. Use when the user wants Codex to create a command-line tool that can run from any repo, expose composable read/write commands, return stable JSON, manage auth, and pair with a companion skill.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/.curated/cli-creator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/.curated/cli-creator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/.curated/cli-creator/SKILL.md",
+  "skills/.curated/cli-creator/references/agent-cli-patterns.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-github-token",
+   "description": "Variable de entorno `GITHUB_TOKEN`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/.curated/cli-creator/SKILL.md"
+  },
+  {
+   "concept": "entorno-github-token",
+   "resolved_by": "requirement:entorno-github-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/.curated/cli-creator/SKILL.md"
+ }
+}

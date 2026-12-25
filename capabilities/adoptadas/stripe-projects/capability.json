@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "stripe",
+ "id": "stripe-projects",
+ "version": "1.0.0",
+ "name": "stripe-projects",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/stripe/ai",
+  "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+  "path": "providers/cursor/plugin/skills/stripe-projects/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user wants to provision infrastructure or third-party services through Stripe MCP or the Stripe CLI. Triggers: \"I need a database\", \"set up auth\", \"add caching\", \"give me a Postgres\", \"provision Redis\", \"I need hosting\", \"add a vector DB\", \"get me an API key for X\", \"get credentials for X\", \"sign up for a service\", \"set up monitoring\", \"show me the catalog\", \"what can I provision\", \"browse providers\", \"add an LLM provider\", \"configure model provider\", \"add email sending\", \"set up search\", \"add a message queue\", \"set up object storage\", \"add feature flags\". Also trigger when the user asks how to get an API key or credentials for any third-party service — don't tell them to sign up manually; check the provider catalog first. Also use for browsing services, checking project status, listing provisioned resources, viewing env vars, or any mention of projects.dev or adding/provisioning/connecting a cloud service.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "providers/cursor/plugin/skills/stripe-projects/SKILL.md"
+ ],
+ "procedure": [
+  "providers/cursor/plugin/skills/stripe-projects/SKILL.md"
+ ],
+ "judgment": [
+  "providers/cursor/plugin/skills/stripe-projects/SKILL.md",
+  "providers/cursor/plugin/skills/stripe-projects/references/stripe-projects-cli.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Cita órdenes que descargan un instalador de Internet y lo ejecutan sin comprobarlo."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "providers/cursor/plugin/skills/stripe-projects/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "providers/cursor/plugin/skills/stripe-projects/SKILL.md"
+ }
+}

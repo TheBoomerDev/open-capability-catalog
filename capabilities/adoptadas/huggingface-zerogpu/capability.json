@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "huggingface",
+ "id": "huggingface-zerogpu",
+ "version": "1.0.0",
+ "name": "huggingface-zerogpu",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/huggingface-zerogpu/SKILL.md"
+ },
+ "family": {
+  "purpose": "AI demos and GPU compute with Gradio Spaces and Hugging Face Spaces ZeroGPU. Use when writing or reviewing code that uses `@spaces.GPU`, configuring `python_version` or `requirements.txt` for a ZeroGPU Space, or handling ZeroGPU-specific code constraints — pickle-based process isolation, `gr.State` semantics across the worker boundary, no `torch.compile` (use AoTI instead), CUDA wheel-only builds (no `nvcc` at build or runtime), large vs xlarge sizing, and dynamic duration callables. Make sure to use this skill whenever the user mentions ZeroGPU, `@spaces.GPU`, or the `spaces` Python package, or hits ZeroGPU-specific code errors like `PicklingError` across the worker boundary, `illegal duration`, or `flash-attn` wheel-build failures — even when the user does not explicitly ask for ZeroGPU coding guidance. Trigger on `import spaces` or `@spaces.GPU` in code.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/huggingface-zerogpu/SKILL.md"
+ ],
+ "procedure": [
+  "skills/huggingface-zerogpu/SKILL.md"
+ ],
+ "judgment": [
+  "skills/huggingface-zerogpu/SKILL.md",
+  "skills/huggingface-zerogpu/references/concurrency.md",
+  "skills/huggingface-zerogpu/references/cuda-and-deps.md",
+  "skills/huggingface-zerogpu/references/how-quota-works.md",
+  "skills/huggingface-zerogpu/references/how-zerogpu-works.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/huggingface-zerogpu/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/huggingface-zerogpu/SKILL.md"
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "prerregistrar-experimentos",
+  "version": "1.0.0",
+  "name": "Prerregistrar experimentos y leerlos con honestidad",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "experiment",
+    "hypothesis",
+    "statistics",
+    "research"
+  ],
+  "related": [
+    "savia-skill-savia-labs",
+    "evaluar-agentes"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Incluida la revisión que rebajó un resultado propio a exploratorio"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/h1-preregistration.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/h1-preregistration.md",
+      "license": "MIT",
+      "contributes": "Condiciones, invariantes y resultados posibles"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Protocolo experimental y refutación"
+    }
+  ],
+  "family": {
+    "purpose": "Fija hipótesis, medida, umbral y análisis antes de ver datos, y evita declarar confirmado lo que el diseño ya garantizaba. Úsala al probar una idea, comparar opciones o revisar un resultado que suena demasiado bien (experiment, hypothesis, preregistration, statistics, validity).",
+    "inputs": [
+      "Pregunta y decisión que depende de ella"
+    ],
+    "outputs": [
+      "Prerregistro, resultado con incertidumbre y veredicto prudente"
+    ],
+    "exclusions": [
+      "Comparar agentes en concreto: complétala con evaluar-agentes"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Cambiar el criterio tras ver el resultado sin declararlo"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

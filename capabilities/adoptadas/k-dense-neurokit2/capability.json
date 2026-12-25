@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-neurokit2",
+ "version": "1.0.0",
+ "name": "neurokit2",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/neurokit2/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds and audits reproducible NeuroKit2 research workflows for physiological time-series preprocessing, event/interval analysis, multimodal alignment, variability, and complexity. Use when code imports neurokit2 or needs its current APIs, schemas, and method-aware validation—not for diagnosis or device validation.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/neurokit2/SKILL.md"
+ ],
+ "procedure": [
+  "skills/neurokit2/SKILL.md"
+ ],
+ "judgment": [
+  "skills/neurokit2/SKILL.md",
+  "skills/neurokit2/references/bio_module.md",
+  "skills/neurokit2/references/complexity.md",
+  "skills/neurokit2/references/ecg_cardiac.md",
+  "skills/neurokit2/references/eda.md",
+  "skills/neurokit2/references/eeg.md",
+  "skills/neurokit2/references/emg.md",
+  "skills/neurokit2/references/eog.md",
+  "skills/neurokit2/references/epochs_events.md",
+  "skills/neurokit2/references/hrv.md",
+  "skills/neurokit2/references/ppg.md",
+  "skills/neurokit2/references/rsp.md",
+  "skills/neurokit2/references/signal_processing.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Python 3.10+ and uv; pinned workflows use NeuroKit2 0.2.13. Core processing needs NumPy, SciPy, pandas<3, scikit-learn, matplotlib, PyWavelets, requests, and setuptools; selected EEG, cvxEDA, plotting, file-format, and RQA features need separately locked optional packages."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/neurokit2/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/neurokit2/SKILL.md"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "huggingface",
+ "id": "huggingface-transformers-js",
+ "version": "1.0.0",
+ "name": "transformers-js",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/huggingface/skills",
+  "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+  "path": "skills/transformers-js/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use Transformers.js to run state-of-the-art machine learning models directly in JavaScript/TypeScript. Supports NLP (text classification, translation, summarization), computer vision (image classification, object detection), audio (speech recognition, audio classification), and multimodal tasks. Works in browsers and server-side runtimes (Node.js, Bun, Deno) with WebGPU/WASM using pre-trained models from Hugging Face Hub.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/transformers-js/SKILL.md"
+ ],
+ "procedure": [
+  "skills/transformers-js/SKILL.md"
+ ],
+ "judgment": [
+  "skills/transformers-js/SKILL.md",
+  "skills/transformers-js/references/CACHE.md",
+  "skills/transformers-js/references/CONFIGURATION.md",
+  "skills/transformers-js/references/EXAMPLES.md",
+  "skills/transformers-js/references/MODEL_ARCHITECTURES.md",
+  "skills/transformers-js/references/MODEL_REGISTRY.md",
+  "skills/transformers-js/references/PIPELINE_OPTIONS.md",
+  "skills/transformers-js/references/TEXT_GENERATION.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-hf-token",
+   "description": "Variable de entorno `HF_TOKEN`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires Node.js 18+ (or compatible Bun/Deno runtime) or modern browser with ES modules support. WebGPU requires runtime and hardware support; WASM is the broad fallback. Internet access is needed for downloading models from Hugging Face Hub (optional if using local models)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/transformers-js/SKILL.md"
+  },
+  {
+   "concept": "entorno-hf-token",
+   "resolved_by": "requirement:entorno-hf-token"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/transformers-js/SKILL.md"
+ }
+}

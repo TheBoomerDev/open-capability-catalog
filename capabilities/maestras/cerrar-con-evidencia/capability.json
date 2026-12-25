@@ -1,0 +1,105 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "cerrar-con-evidencia",
+  "version": "1.0.0",
+  "name": "Cerrar con evidencia",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "verification",
+    "done",
+    "quality",
+    "evidence"
+  ],
+  "related": [
+    "revisar-codigo",
+    "contrato-de-ejecucion"
+  ],
+  "sources": [
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "license": "MIT",
+      "contributes": "Afirmación, orden que la prueba y lectura completa"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-prove-it-works/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-prove-it-works/SKILL.md",
+      "license": "MIT",
+      "contributes": "Demostrar el resultado sobre el artefacto real"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/criterio.md",
+      "license": "MIT",
+      "contributes": "Escribir no es terminar; las postcondiciones llevan orden"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Medición de jueces frente a verificadores deterministas"
+    }
+  ],
+  "family": {
+    "purpose": "Comprueba que un trabajo está hecho antes de afirmarlo, con órdenes recién ejecutadas y requisito por requisito. Úsala antes de decir «listo», hacer commit, abrir una PR o dar por bueno lo que entrega otro agente (verification, done, definition of done, evidence).",
+    "inputs": [
+      "Lo que se pidió, con las palabras de la persona",
+      "El resultado que se quiere dar por terminado"
+    ],
+    "outputs": [
+      "Estado real por requisito: hecho, parcial o sin comprobar, con su prueba"
+    ],
+    "exclusions": [
+      "Decidir si el resultado merece publicarse: eso corresponde a la persona"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Una comprobación necesaria no se puede ejecutar"
+    ],
+    "prohibitions": [
+      "Dar por hecho lo que no se ha ejecutado"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-transformers",
+ "version": "1.0.0",
+ "name": "transformers",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/transformers/SKILL.md"
+ },
+ "family": {
+  "purpose": "Hugging Face Transformers for loading Hub models, running pipeline inference, text generation, and Trainer fine-tuning on NLP, vision, audio, and multimodal tasks. Applies when working with AutoModel, pipelines, tokenizers, generation configs, or TrainingArguments within Transformers.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/transformers/SKILL.md"
+ ],
+ "procedure": [
+  "skills/transformers/SKILL.md"
+ ],
+ "judgment": [
+  "skills/transformers/SKILL.md",
+  "skills/transformers/references/generation.md",
+  "skills/transformers/references/models.md",
+  "skills/transformers/references/pipelines.md",
+  "skills/transformers/references/review.md",
+  "skills/transformers/references/tokenizers.md",
+  "skills/transformers/references/training.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-hf-token",
+   "description": "Variable de entorno `HF_TOKEN`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires Python 3.10+, PyTorch 2.5+, and transformers 5.18.0; optional librosa 1.0 requires Python 3.12+. Network access for Hub downloads. Gated or private Hub models need an HF token (`hf auth login` or `HF_TOKEN`)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/transformers/SKILL.md"
+  },
+  {
+   "concept": "entorno-hf-token",
+   "resolved_by": "requirement:entorno-hf-token"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/transformers/SKILL.md"
+ }
+}

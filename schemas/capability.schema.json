@@ -111,6 +111,48 @@
         "$ref": "#/$defs/slug"
       }
     },
+    "improves": {
+      "description": "Capabilities cuyo criterio reúne y mejora; el buscador la ofrece en su lugar (0.2)",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "sources": {
+      "description": "De dónde sale cada criterio de una síntesis (0.2)",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "contributes"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "path": {
+            "$ref": "#/$defs/text"
+          },
+          "license": {
+            "$ref": "#/$defs/text"
+          },
+          "contributes": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
     "family": {
       "description": "F: cuándo viene al caso",
       "type": "object",

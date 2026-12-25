@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cloud-networking-observability",
+ "version": "1.0.0",
+ "name": "google-cloud-networking-observability",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cloud-networking-observability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigates Google Cloud networking issues using Google Cloud logs, metrics, and control-plane diagnostics. Use when troubleshooting Cloud Load Balancing, Cloud CDN (caching, Signed URLs, backend buckets), Certificate Manager and SSL certificates, Cloud DNS (zones, policies, routing, DNSSEC, query logs), Google Cloud Armor, Cloud NGFW policies, Secure Web Proxy and TLS inspection, VPC Flow Logs, Private Service Connect (PSC endpoints, service attachments, NAT subnets, global access), VPC routing, Policy-Based Routes, Private Google Access, VPC Network Peering, Shared VPC, Cloud NAT, Network Connectivity Center (NCC), VPC firewall rules and logging, Cloud IDS and threat logs, Cloud VPN, Cloud Router BGP, Path MTU blackholes, guest OS connectivity bisection, latency/RTT, or Connectivity Tests. Don't use for standalone VM or guest OS administration unrelated to Google Cloud connectivity, or non-networking tasks.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for standalone VM or guest OS administration unrelated to Google Cloud connectivity, or non-networking tasks."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cloud-networking-observability/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cloud-networking-observability/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cloud-networking-observability/SKILL.md",
+  "skills/cloud/google-cloud-networking-observability/references/attribution.md",
+  "skills/cloud/google-cloud-networking-observability/references/cloud-armor-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/cloud-cdn-and-certificates-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/cloud-dns-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/cloud-nat-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/connectivity-tests.md",
+  "skills/cloud/google-cloud-networking-observability/references/firewall-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/load-balancing-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/mcp-usage.md",
+  "skills/cloud/google-cloud-networking-observability/references/metrics-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/ncc-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/ngfw-policy-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/psc-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/secure-web-proxy-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/threat-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/vpc-flow-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/vpc-flow-logs-cost-estimation.md",
+  "skills/cloud/google-cloud-networking-observability/references/vpc-routing-and-peering-analysis.md",
+  "skills/cloud/google-cloud-networking-observability/references/vpn-and-router-analysis.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/google-cloud-networking-observability/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cloud-networking-observability/SKILL.md"
+ }
+}

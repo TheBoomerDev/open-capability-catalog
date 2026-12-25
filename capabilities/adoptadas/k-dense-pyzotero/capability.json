@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-pyzotero",
+ "version": "1.0.0",
+ "name": "pyzotero",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/pyzotero/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manages Zotero reference libraries using the pyzotero Python client: retrieves, creates, updates, and deletes items, collections, tags, and attachments via the Zotero Web API v3 or local API. Applies when working with Zotero libraries programmatically, managing bibliographic references, exporting citations, searching library contents, uploading PDF attachments, or building research automation workflows that integrate with Zotero.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/pyzotero/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pyzotero/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pyzotero/SKILL.md",
+  "skills/pyzotero/references/authentication.md",
+  "skills/pyzotero/references/cli.md",
+  "skills/pyzotero/references/collections.md",
+  "skills/pyzotero/references/error-handling.md",
+  "skills/pyzotero/references/exports.md",
+  "skills/pyzotero/references/files-attachments.md",
+  "skills/pyzotero/references/full-text.md",
+  "skills/pyzotero/references/mcp.md",
+  "skills/pyzotero/references/pagination.md",
+  "skills/pyzotero/references/read-api.md",
+  "skills/pyzotero/references/saved-searches.md",
+  "skills/pyzotero/references/search-params.md",
+  "skills/pyzotero/references/tags.md",
+  "skills/pyzotero/references/write-api.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-zotero-api-key",
+   "description": "Variable de entorno `ZOTERO_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires Python 3.10+ and pyzotero 1.15.2. Remote access needs network access; private reads and writes need a Zotero API key. Local reads require Zotero 7+ with local API enabled; local writes require Zotero 10+ and separate local authorization."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/pyzotero/SKILL.md"
+  },
+  {
+   "concept": "entorno-zotero-api-key",
+   "resolved_by": "requirement:entorno-zotero-api-key"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pyzotero/SKILL.md"
+ }
+}

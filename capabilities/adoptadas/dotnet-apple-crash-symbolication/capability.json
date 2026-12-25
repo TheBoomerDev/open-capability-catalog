@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-apple-crash-symbolication",
+ "version": "1.0.0",
+ "name": "apple-crash-symbolication",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md"
+ },
+ "family": {
+  "purpose": "Symbolicate .NET runtime frames in Apple platform .ips crash logs (iOS, tvOS, Mac Catalyst, macOS). Extracts UUIDs and addresses from the native backtrace, locates dSYM debug symbols, and runs atos to produce function names with source file and line numbers. Automatically downloads .dwarf symbols from the Microsoft symbol server using Mach-O UUIDs. USE FOR triaging a .NET MAUI or Mono app crash from an .ips file on any Apple platform, resolving native backtrace frames in libcoreclr or libmonosgen-2.0 to .NET runtime source code, retrieving .ips crash logs from a connected iOS device or iPhone, or investigating EXC_CRASH, EXC_BAD_ACCESS, SIGABRT, or SIGSEGV originating from the .NET runtime. DO NOT USE FOR pure Swift/Objective-C crashes with no .NET components, or Android tombstone files. INVOKES Symbolicate-Crash.ps1 script, atos, dwarfdump, idevicecrashreport.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR pure Swift/Objective-C crashes with no .NET components, or Android tombstone files."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md",
+  "plugins/dotnet-diag/skills/apple-crash-symbolication/references/ips-crash-format.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-pwsh",
+   "description": "Ejecutar `pwsh` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md"
+  },
+  {
+   "concept": "programa-pwsh",
+   "resolved_by": "requirement:programa-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-diag/skills/apple-crash-symbolication/SKILL.md"
+ }
+}

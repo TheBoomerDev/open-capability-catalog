@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-compute-mig-healthcheck-troubleshooting",
+ "version": "1.0.0",
+ "name": "compute-mig-healthcheck-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses and resolves Google Compute Engine Managed Instance Group (MIG) health check failures, autohealing recreate loops, probe timeouts, slow-boot initial delay terminations, and unhealthy instance states (UNHEALTHY, TIMEOUT, UNKNOWN). Use ONLY when Compute Engine MIG VMs are repeatedly recreated by autohealing, report failing detailedHealthState values, fail HTTP/HTTPS/HTTP2/TCP/SSL/gRPC health checks shared with or separate from Load Balancer Backend Services, or drop Google health check probe CIDR ranges at VPC firewall rules. DO NOT read or use for Google Kubernetes Engine (GKE) Pod liveness/readiness/startup probes, MIG autoscaler replica, quota, or zonal capacity limits without health check failures (use compute-mig-autoscaling-troubleshooting or compute-resource-availability-troubleshooting), or standalone single-VM host maintenance reboots (use compute-host-events-troubleshooting).",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT read or use for Google Kubernetes Engine (GKE) Pod liveness/readiness/startup probes, MIG autoscaler replica, quota, or zonal capacity limits without health check failures (use compute-mig-autoscaling-troubleshooting or compute-resource-availability-troubleshooting), or standalone single-VM host maintenance reboots (use compute-host-events-troubleshooting)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md",
+  "skills/cloud/compute-mig-healthcheck-troubleshooting/references/attribution.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/compute-mig-healthcheck-troubleshooting/SKILL.md"
+ }
+}

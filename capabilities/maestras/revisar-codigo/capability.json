@@ -1,0 +1,125 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "revisar-codigo",
+  "version": "1.0.0",
+  "name": "Revisar código",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "review",
+    "pr",
+    "diff",
+    "quality"
+  ],
+  "related": [
+    "savia-command-court-review",
+    "savia-command-pr-review",
+    "revisar-seguridad",
+    "cerrar-con-evidencia"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/code-review/SKILL.md",
+      "license": "MIT",
+      "contributes": "Dos vías separadas y punto de comparación fijo"
+    },
+    {
+      "name": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/find-bugs/SKILL.md",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/find-bugs/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Lectura completa y verificación antes de informar"
+    },
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/receiving-code-review/SKILL.md",
+      "license": "MIT",
+      "contributes": "Respuesta técnica a los comentarios"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/blast-radius/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/blast-radius/SKILL.md",
+      "license": "MIT",
+      "contributes": "El hecho del que depende la seguridad del cambio"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Comparación prerregistrada de paneles de revisión"
+    }
+  ],
+  "family": {
+    "purpose": "Revisa un cambio por dos vías separadas, lo que se pidió y cómo está hecho, y verifica cada hallazgo antes de contarlo. Úsala para revisar una rama, una PR o un diff, y también para responder a una revisión recibida (code review, pull request, PR, diff).",
+    "inputs": [
+      "Punto de comparación: rama base, commit o PR",
+      "Especificación o encargo original, si existe"
+    ],
+    "outputs": [
+      "Hallazgos verificados por gravedad, con archivo, línea, escenario de fallo y arreglo"
+    ],
+    "exclusions": [
+      "Aprobar o fusionar: decide la persona",
+      "Auditoría de seguridad de todo un sistema: usa revisar-seguridad"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [
+    {
+      "id": "subagentes",
+      "description": "Recomendados para separar las dos vías; sin ellos, dos pasadas."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Aprobar o fusionar"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    },
+    {
+      "concept": "subagentes",
+      "resolved_by": "requirement:subagentes"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

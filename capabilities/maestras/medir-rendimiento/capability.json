@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "medir-rendimiento",
+  "version": "1.0.0",
+  "name": "Medir y mejorar el rendimiento",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "performance",
+    "latency",
+    "profiling",
+    "slow"
+  ],
+  "related": [
+    "savia-command-perf-audit",
+    "savia-command-perf-fix"
+  ],
+  "improves": [
+    "savia-skill-performance-audit"
+  ],
+  "sources": [
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/performance-optimization/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/performance-optimization/SKILL.md",
+      "license": "MIT",
+      "contributes": "Medir, identificar, arreglar, verificar y vigilar"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/benchmark-checklist/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/benchmark-checklist/SKILL.md",
+      "license": "MIT",
+      "contributes": "Condiciones de una comparación"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "El orden de ejecución y la caché cambiaron la ventaja del −44 % al −12 %"
+    }
+  ],
+  "family": {
+    "purpose": "Mejora la velocidad o el consumo a partir de mediciones, no de intuiciones, y evita que empeore después. Úsala ante lentitud, consumo de memoria, consultas pesadas o presupuestos de rendimiento (performance, slow, latency, profiling, N+1, Core Web Vitals).",
+    "inputs": [
+      "Qué va lento, para quién y con qué datos"
+    ],
+    "outputs": [
+      "Causa medida, mejora con antes y después, y control de regresión"
+    ],
+    "exclusions": [
+      "Optimizar sin síntoma ni objetivo"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

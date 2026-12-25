@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-bigquery-optimization",
+ "version": "1.0.0",
+ "name": "bigquery-optimization",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/bigquery-optimization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provides workflows to optimize BigQuery environments (capacity planning, editions), storage assets (partitioning, clustering, storage lifecycles, billing models), and SQL queries. Use when optimizing cost, modeling Edition migrations, rightsizing reservations, evaluating logical vs. physical storage, designing table partitioning/clustering, generating table DDL, migrating unpartitioned tables, managing partition expiration, optimizing individual SQL queries, including MERGE statements, or evaluating acceleration structures (search indexes, materialized views, BigQuery BI Engine). Do not use for raw usage reporting (use bigquery-observability), query execution plan analysis, error troubleshooting, or diagnosing why a specific job was slow (use bigquery-troubleshooting).",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Do not use for raw usage reporting (use bigquery-observability), query execution plan analysis, error troubleshooting, or diagnosing why a specific job was slow (use bigquery-troubleshooting)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/bigquery-optimization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/bigquery-optimization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/bigquery-optimization/SKILL.md",
+  "skills/cloud/bigquery-optimization/references/attribution.md",
+  "skills/cloud/bigquery-optimization/references/bi_engine.md",
+  "skills/cloud/bigquery-optimization/references/capacity_planning_editions.md",
+  "skills/cloud/bigquery-optimization/references/materialized_views.md",
+  "skills/cloud/bigquery-optimization/references/search_indexes.md",
+  "skills/cloud/bigquery-optimization/references/sql_optimization.md",
+  "skills/cloud/bigquery-optimization/references/storage_billing_models.md",
+  "skills/cloud/bigquery-optimization/references/storage_lifecycle_management.md",
+  "skills/cloud/bigquery-optimization/references/table_partitioning_clustering.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/bigquery-optimization/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/bigquery-optimization/SKILL.md"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-migrate-nullable-references",
+ "version": "1.0.0",
+ "name": "migrate-nullable-references",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md"
+ },
+ "family": {
+  "purpose": "Enable nullable reference types in a C# project and systematically resolve all warnings. USE FOR: adopting NRTs in existing codebases, file-by-file or project-wide migration, fixing CS8602/CS8618/CS86xx warnings, annotating APIs for nullability, cleaning up null-forgiving operators, upgrading dependencies with new nullable annotations. DO NOT USE FOR: projects already fully migrated with zero warnings (unless auditing suppressions), fixing a handful of nullable warnings in code that already has NRTs enabled, suppressing warnings without fixing them, C# 7.3 or earlier projects. INVOKES: Get-NullableReadiness.ps1 scanner script.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: projects already fully migrated with zero warnings (unless auditing suppressions), fixing a handful of nullable warnings in code that already has NRTs enabled, suppressing warnings without fixing them, C# 7.3 or earlier projects."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md",
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/references/aspnet-core.md",
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/references/breaking-changes.md",
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/references/ef-core.md",
+  "plugins/dotnet-upgrade/skills/migrate-nullable-references/references/nullable-attributes.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-pwsh",
+   "description": "Ejecutar `pwsh` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md"
+  },
+  {
+   "concept": "programa-pwsh",
+   "resolved_by": "requirement:programa-pwsh"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md"
+ }
+}

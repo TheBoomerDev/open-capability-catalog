@@ -8,7 +8,7 @@ Cada Capability vive en `capabilities/<id>/`, con `README.md`, `LICENSE` y `capa
 
 `capability.json` sigue [este esquema](../schemas/capability.schema.json) †.
 
-La versión `0.2` añade campos opcionales: `kind` (skill, comando, agente, guardarraíl o contexto), `origin`, `tags` y `related`. Las declaraciones `0.1` siguen siendo válidas.
+La versión `0.2` añade campos opcionales: `kind` (skill, comando, agente, guardarraíl o contexto), `origin`, `tags`, `related`, `improves` (Capabilities cuyo criterio reúne) y `sources` (de dónde sale cada criterio de una síntesis). Las declaraciones `0.1` siguen siendo válidas.
 
 ## Base compartida †
 
@@ -27,6 +27,10 @@ python tools/catalogo.py indexar
 Antes de publicar, sube `VERSION` en el importador. La conversión lee el clon sin ejecutarlo, se detiene si detecta posibles secretos y deja en `compartido/savia-informe.json` las referencias que no se pueden resolver. Ahora hay 117 Capabilities con alguna; la mayoría apunta a archivos que tampoco existen en Savia o que se crean al usarla.
 
 Las declaraciones se deducen del texto original. Requisitos y efectos proceden de patrones, así que pueden omitir o añadir alguno.
+
+## Contenido remoto †
+
+Las adoptadas solo llevan `capability.json` y `remoto.json`, que apunta a un manifiesto de `externas/` con el repositorio, el commit y la huella de cada archivo. El contenido se descarga al cargarla o empaquetarla, y se comprueba antes de usarlo. Las rutas conservan la disposición del repositorio original para que sus enlaces funcionen.
 
 ## Paquete
 
@@ -55,4 +59,4 @@ Guarda `editor.pem` fuera del repositorio. Quien recibe el paquete debe obtener 
 - Los supuestos que nadie escribió. Se detectan probando la Capability en otro entorno.
 - La calidad o la seguridad del contenido.
 - La vigencia: una firma antigua puede ser válida tras una retirada. Consulta `retiradas.json`.
-- La indexación directa de repositorios externos. Savia entra por conversión.
+- Los cambios que publique después un repositorio externo. Cada fuente está fijada a un commit.

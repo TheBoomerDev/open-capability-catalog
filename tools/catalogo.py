@@ -14,7 +14,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 ESQUEMA = json.loads((RAIZ / "schemas/capability.schema.json").read_text("utf-8"))
 VALIDADOR = Draft202012Validator(ESQUEMA)
 TIPOS = {f"application/vnd.octp.capability+json;version={v}": f"octp/{v}" for v in ("0.1-draft", "0.2-draft")}
-FUENTE, SOBRE, COMPARTIDO = "capability.json", "capability.ocp", "compartido.json"
+FUENTE, SOBRE, COMPARTIDO, REMOTO = "capability.json", "capability.ocp", "compartido.json", "remoto.json"
 MAX_ARCHIVOS, MAX_ARCHIVO, MAX_TOTAL = 1000, 10 * 2**20, 50 * 2**20
 
 
@@ -70,9 +70,39 @@ def fondo(nombre):
     return f
 
 
-def cargar_carpeta(carpeta):
+@functools.lru_cache(None)
+def externa(nombre):
+    exigir("/" not in nombre and ".." not in nombre, f"origen no admitido: {nombre}")
+    m = leer_json((RAIZ / "externas" / f"{nombre}.json").read_bytes(), nombre)
+    malas = [r for r in m["files"] if not ruta_segura(r)]
+    exigir(not malas, f"rutas no admitidas en {nombre}: {malas[:5]}")
+    return m
+
+
+def cargar_adoptada(carpeta, traer):
+    """El contenido vive en su repositorio. Aquí se comprueba la declaración contra el manifiesto de huellas."""
+    exigir({p.name for p in carpeta.iterdir()} == {FUENTE, REMOTO}, f"{carpeta}: una adoptada solo lleva {FUENTE} y {REMOTO}")
+    decl, r = (leer_json((carpeta / f).read_bytes(), f) for f in (FUENTE, REMOTO))
+    m = externa(r["source"])
+    exigir(r["skill"] in m["skills"], f"{carpeta}: ausente del manifiesto {r['source']}")
+    ficha = m["skills"][r["skill"]]
+    sin = [f for f in ficha["files"] if f not in m["files"]]
+    exigir(not sin and ficha["license"] in ficha["files"], f"{carpeta}: manifiesto incompleto {sin[:5]}")
+    comprobar(decl, set(ficha["files"]))
+    o = decl.get("origin", {})
+    exigir((o.get("repository"), o.get("commit")) == (m["repository"], m["commit"]), f"{carpeta}: el origen no coincide con el manifiesto")
+    if not traer:
+        return decl, {}
+    import capacidades
+    base = capacidades.traer(r["source"], r["skill"])
+    return decl, {f: (base / f).read_bytes() for f in ficha["files"]}
+
+
+def cargar_carpeta(carpeta, traer=False):
     carpeta = Path(carpeta)
     exigir((carpeta / FUENTE).is_file(), f"{carpeta}: falta {FUENTE}")
+    if (carpeta / REMOTO).is_file():
+        return cargar_adoptada(carpeta, traer)
     recursos = {}
     for p in sorted(carpeta.rglob("*")):
         rel = p.relative_to(carpeta).as_posix()
@@ -104,7 +134,7 @@ def pae(tipo, cuerpo):
 
 
 def empaquetar(carpeta, salida, clave=None):
-    decl, recursos = cargar_carpeta(carpeta)
+    decl, recursos = cargar_carpeta(carpeta, traer=True)
     decl["inventory"] = [{"path": r, "size": len(d), "sha256": hashlib.sha256(d).hexdigest()}
                          for r, d in sorted(recursos.items())]
     cuerpo = json.dumps(decl, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
@@ -186,7 +216,16 @@ ESTADO = {"active": "vigente", "withdrawn": "retirada"}
 EVIDENCIA = {"not_evaluated": "sin evaluar", "partial": "parcial", "evaluated": "evaluada"}
 
 
-GRUPOS = {"context": "Contexto", "skill": "Skills", "command": "Comandos", "agent": "Agentes", "guard": "Guardarraíles"}
+# Archivo -> [(título, condición)]. Se reparte en tres para que GitHub pueda mostrarlos.
+def en(carpeta, tipo=None):
+    return lambda e: e["path"].startswith(f"capabilities/{carpeta}") and tipo in (None, e["kind"])
+
+
+TABLAS = {
+    "CATALOGO.md": [("Maestras", en("maestras/")), ("Propias", lambda e: e["path"].split("/")[1] not in ("maestras", "adoptadas", "savia"))],
+    "CATALOGO-SAVIA.md": [("Contexto", en("savia/", "context")), ("Skills", en("savia/", "skill")), ("Comandos", en("savia/", "command")),
+                          ("Agentes", en("savia/", "agent")), ("Guardarraíles", en("savia/", "guard"))],
+    "CATALOGO-ADOPTADAS.md": None}  # una sección por repositorio
 
 
 def construir_indice(raiz=RAIZ):
@@ -202,7 +241,7 @@ def construir_indice(raiz=RAIZ):
         exigir(clave not in vistas, f"edición repetida: {clave}")
         exigir(f.parent.name == d["id"], f"la carpeta {f.parent.name} debe llamarse {d['id']}")
         vistas.add(clave)
-        compartido = f.parent / COMPARTIDO
+        compartido, remoto = f.parent / COMPARTIDO, f.parent / REMOTO
         propias = sorted(p.relative_to(f.parent).as_posix() for p in f.parent.rglob("*") if p.is_file() and p.name not in (FUENTE, COMPARTIDO))
         salida = d["family"]["outputs"][0]
         entradas.append({
@@ -212,28 +251,43 @@ def construir_indice(raiz=RAIZ):
             "exclusions": d["family"]["exclusions"], "requirements": d["requirements"], "effects": d["limits"]["effects"],
             "tags": d.get("tags", []), "related": d.get("related", []), "evidence": d["evidence"]["status"],
             "routes": sorted(d["entrypoints"]), "entry": d["entrypoints"].get("operational") or d["entrypoints"]["cognitive"],
-            "entries": leer_json(compartido.read_bytes(), COMPARTIDO)["entries"] if compartido.is_file() else propias,
+            **({"improves": d["improves"]} if d.get("improves") else {}),
+            **({"remote": leer_json(remoto.read_bytes(), REMOTO)["source"]} if remoto.is_file() else
+               {"entries": leer_json(compartido.read_bytes(), COMPARTIDO)["entries"] if compartido.is_file() else propias}),
             **({"origin": d["origin"]} if "origin" in d else {}),
             "status": "withdrawn" if clave in retiradas else "active",
             "withdrawal": retiradas.get(clave), "path": f.parent.relative_to(raiz).as_posix()})
     ids = {e["id"] for e in entradas}
     exigir(len(ids) == len(entradas), "hay identificadores repetidos")
-    sueltas = {(e["id"], r) for e in entradas for r in e["related"] if r not in ids}
+    sueltas = {(e["id"], r) for e in entradas for r in [*e["related"], *e.get("improves", [])] if r not in ids}
     exigir(not sueltas, f"relaciones con Capabilities inexistentes: {sorted(sueltas)[:5]}")
     huerfanas = set(retiradas) - vistas
     exigir(not huerfanas, f"retiradas sin edición: {sorted(huerfanas)}")
     filas = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entradas)
     indice = '{"profile":"octp/0.2-draft","capabilities":[\n' + filas + "\n]}\n"
     celda = lambda s: s.replace("|", "\\|").replace("<", "&lt;").replace("\n", " ")
-    md = ["# Catálogo", "", "Generado por `tools/catalogo.py indexar`. No editar a mano.", ""]
-    grupos = [(t, [e for e in entradas if e["kind"] == k]) for k, t in GRUPOS.items()]
-    md += [f"- [{t}](#{t.lower()}): {len(es)}" for t, es in grupos if es] + [""]
-    for t, es in grupos:
-        if es:
-            md += [f"## {t}", "", "| Capability | Propósito | Versión | Evidencia | Estado |", "|---|---|---|---|---|"]
-            md += [f"| [{celda(e['name'])}]({e['path']}/) | {celda(e['purpose'])} | {e['version']} | "
-                   f"{EVIDENCIA[e['evidence']]} | {ESTADO[e['status']]} |" for e in es] + [""]
-    return {"index.json": indice, "CATALOGO.md": "\n".join(md)}
+    corto = lambda s: s if len(s) <= 220 else s[:219].rsplit(" ", 1)[0] + "…"
+    fuentes = sorted({e["remote"] for e in entradas if "remote" in e})
+    tablas = {**TABLAS, "CATALOGO-ADOPTADAS.md": [(f.replace("+", "/"), lambda e, f=f: e.get("remote") == f) for f in fuentes]}
+    ancla = lambda t: "".join(c for c in t.lower() if c.isalnum() or c in "-_ ").replace(" ", "-")
+    salida, puestas = {"index.json": indice}, 0
+    for archivo, grupos in tablas.items():
+        md = ["# " + {"CATALOGO.md": "Catálogo", "CATALOGO-SAVIA.md": "Catálogo: Savia", "CATALOGO-ADOPTADAS.md": "Catálogo: adoptadas"}[archivo], "",
+              "Generado por `tools/catalogo.py indexar`. No editar a mano.", ""]
+        grupos = [(t, [e for e in entradas if cond(e)]) for t, cond in grupos]
+        puestas += sum(len(es) for _, es in grupos)
+        md += [f"- [{t}](#{ancla(t)}): {len(es)}" for t, es in grupos if es]
+        if archivo == "CATALOGO.md":
+            md += [f"- [Savia](CATALOGO-SAVIA.md): {sum(e['path'].startswith('capabilities/savia/') for e in entradas)}",
+                   f"- [Adoptadas de otros repositorios](CATALOGO-ADOPTADAS.md): {sum('remote' in e for e in entradas)}"]
+        for t, es in grupos:
+            if es:
+                md += ["", f"## {t}", "", "| Capability | Propósito | Versión | Licencia | Evidencia | Estado |", "|---|---|---|---|---|---|"]
+                md += [f"| [{celda(e['name'])}]({e['path']}/) | {celda(corto(e['purpose']))} | {e['version']} | {e['license']} | "
+                       f"{EVIDENCIA[e['evidence']]} | {ESTADO[e['status']]} |" for e in es]
+        salida[archivo] = "\n".join(md) + "\n"
+    exigir(puestas == len(entradas), "alguna Capability no aparece en el catálogo, o aparece dos veces")
+    return salida
 
 
 def main():

@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "adoptar-habilidad-externa",
+  "version": "1.0.0",
+  "name": "Adoptar una habilidad externa",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "supply-chain",
+    "license",
+    "security",
+    "curation",
+    "skills"
+  ],
+  "related": [
+    "escribir-capabilities",
+    "aislar-herramienta-ajena"
+  ],
+  "sources": [
+    {
+      "name": "Savia",
+      "contributes": "SE-535: condiciones de entrada de skills externas"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Commit inmutable y verificación por bytes"
+    },
+    {
+      "name": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/skill-scanner/SKILL.md",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/skill-scanner/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Señales de riesgo en skills"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Cierre, procedencia y conflicto entre ediciones"
+    }
+  ],
+  "family": {
+    "purpose": "Incorpora una skill o Capability de terceros con origen fijo, licencia, revisión de seguridad, comparación con lo que ya existe y decisión humana. Úsala antes de instalar skills de GitHub o de un catálogo, y al ampliar este catálogo (skill security, supply chain, license, dedupe, curation).",
+    "inputs": [
+      "Habilidad candidata y necesidad que cubriría"
+    ],
+    "outputs": [
+      "Adoptada, fusionada, enlazada o rechazada, con su motivo"
+    ],
+    "exclusions": [
+      "Instalar un programa completo: usa aislar-herramienta-ajena"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Añade instrucciones que otros agentes seguirán."
+    ],
+    "stop_conditions": [
+      "Falta licencia, origen o veredicto del escáner"
+    ],
+    "prohibitions": [
+      "Confirmar una fuente en nombre de la persona"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

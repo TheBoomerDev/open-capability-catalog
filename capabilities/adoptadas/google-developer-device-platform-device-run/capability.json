@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-developer-device-platform-device-run",
+ "version": "1.0.0",
+ "name": "developer-device-platform-device-run",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/developer-device-platform-device-run/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs automated, non-interactive jobs on remote Android devices with Developer Device Platform (DDP) Device Run using `gcloud beta device-run sessions`: native Android executables or shell scripts (for example CLI tools, custom runners, test harnesses or benchmarks) and Android instrumentation tests, on one or many devices, then waits for completion and collects per-device outputs and logs. Use when running a binary or test suite on remote devices without an interactive connection. Don't use it for interactive device reservations, adb tunnels or screen streaming (use developer-device-platform-device-streaming), or for local devices.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use it for interactive device reservations, adb tunnels or screen streaming (use developer-device-platform-device-streaming), or for local devices."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/developer-device-platform-device-run/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/developer-device-platform-device-run/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/developer-device-platform-device-run/SKILL.md",
+  "skills/cloud/developer-device-platform-device-run/references/android_executable.md",
+  "skills/cloud/developer-device-platform-device-run/references/attribution.md",
+  "skills/cloud/developer-device-platform-device-run/references/device_selection.md",
+  "skills/cloud/developer-device-platform-device-run/references/instrumentation.md",
+  "skills/cloud/developer-device-platform-device-run/references/multi_config_runs.md",
+  "skills/cloud/developer-device-platform-device-run/references/results.md",
+  "skills/cloud/developer-device-platform-device-run/references/session_lifecycle.md",
+  "skills/cloud/developer-device-platform-device-run/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/developer-device-platform-device-run/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/developer-device-platform-device-run/SKILL.md"
+ }
+}

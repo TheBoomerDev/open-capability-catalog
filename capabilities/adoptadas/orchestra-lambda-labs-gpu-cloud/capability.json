@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-lambda-labs-gpu-cloud",
+ "version": "1.0.0",
+ "name": "lambda-labs-gpu-cloud",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "09-infrastructure/lambda-labs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reserved and on-demand GPU cloud instances for ML training and inference. Use when you need dedicated GPU instances with simple SSH access, persistent filesystems, or high-performance multi-node clusters for large-scale training.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "09-infrastructure/lambda-labs/SKILL.md"
+ ],
+ "procedure": [
+  "09-infrastructure/lambda-labs/SKILL.md"
+ ],
+ "judgment": [
+  "09-infrastructure/lambda-labs/SKILL.md",
+  "09-infrastructure/lambda-labs/references/advanced-usage.md",
+  "09-infrastructure/lambda-labs/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-lambda-api-key",
+   "description": "Variable de entorno `LAMBDA_API_KEY`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness.",
+   "Cita órdenes que descargan un instalador de Internet y lo ejecutan sin comprobarlo."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "09-infrastructure/lambda-labs/SKILL.md"
+  },
+  {
+   "concept": "entorno-lambda-api-key",
+   "resolved_by": "requirement:entorno-lambda-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "09-infrastructure/lambda-labs/SKILL.md"
+ }
+}

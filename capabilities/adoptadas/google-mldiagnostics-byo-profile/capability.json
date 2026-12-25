@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-mldiagnostics-byo-profile",
+ "version": "1.0.0",
+ "name": "mldiagnostics-byo-profile",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+ },
+ "family": {
+  "purpose": "Opens and imports existing standalone XProf .xplane.pb trace files from Cloud Storage (GCS) or local disk into managed Cloud XProf as Bring-Your-Own-Profile (BYO) runs using gcloud alpha mldiagnostics. Use when viewing offline TPU or GPU .xplane.pb traces in managed XProf without a live workload, staging local or bucket-root traces into a scanned GCS prefix, fixing empty scanned session lists, 30-second timeouts, or P4SA GCS permission errors, or cleaning up imported BYO runs. Don't use for live profiling on active training runs (use mldiagnostics-profile-capture), failure, hang, or automated profile analysis (use mldiagnostics-run-analysis), deep HLO/roofline analysis, discovering existing training runs (use mldiagnostics-mlrun-discovery), or cluster and daemon setup (use mldiagnostics-infra-setup).",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for live profiling on active training runs (use mldiagnostics-profile-capture), failure, hang, or automated profile analysis (use mldiagnostics-run-analysis), deep HLO/roofline analysis, discovering existing training runs (use mldiagnostics-mlrun-discovery), or cluster and daemon setup (use mldiagnostics-infra-setup)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/mldiagnostics-byo-profile/SKILL.md",
+  "skills/cloud/mldiagnostics-byo-profile/references/attribution.md",
+  "skills/cloud/mldiagnostics-byo-profile/references/gcs-scanned-layout.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/mldiagnostics-byo-profile/SKILL.md"
+ }
+}

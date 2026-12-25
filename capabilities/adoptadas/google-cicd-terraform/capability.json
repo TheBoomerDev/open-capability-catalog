@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-cicd-terraform",
+ "version": "1.0.0",
+ "name": "google-cicd-terraform",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/google-cicd-terraform/SKILL.md"
+ },
+ "family": {
+  "purpose": "Architect, provision, and troubleshoot infrastructure on Google Cloud using Terraform. This skill ensures best practices like GCS backend usage and least-privilege IAM are followed. Enforces Google's Cloud Foundation Fabric patterns and rigorous validation protocols to ensure secure, idempotent, and scalable deployments across environments. Activate when the user requests infrastructure changes, pipeline design involving Terraform, or debugging Terraform issues. DO NOT use when deploying application code or container images directly via `gcloud` or `kubectl` without Terraform (use `google-cicd-deploy`), designing high-level CI/CD architecture before choosing an IaC tool (use `google-cicd-pipeline-design`), or managing Cloud Deploy releases and rollouts via `clouddeploy.yaml` (use `google-cicd-release-orchestration`).",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT use when deploying application code or container images directly via `gcloud` or `kubectl` without Terraform (use `google-cicd-deploy`), designing high-level CI/CD architecture before choosing an IaC tool (use `google-cicd-pipeline-design`), or managing Cloud Deploy releases and rollouts via `clouddeploy.yaml` (use `google-cicd-release-orchestration`)."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/google-cicd-terraform/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/google-cicd-terraform/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/google-cicd-terraform/SKILL.md",
+  "skills/cloud/google-cicd-terraform/references/attribution.md",
+  "skills/cloud/google-cicd-terraform/references/gcp-networking-patterns.md",
+  "skills/cloud/google-cicd-terraform/references/iam-and-security.md",
+  "skills/cloud/google-cicd-terraform/references/naming-conventions.md",
+  "skills/cloud/google-cicd-terraform/references/style-and-structure.md",
+  "skills/cloud/google-cicd-terraform/references/testing-and-mocking.md",
+  "skills/cloud/google-cicd-terraform/references/troubleshooting-gcp.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/google-cicd-terraform/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/google-cicd-terraform/SKILL.md"
+ }
+}

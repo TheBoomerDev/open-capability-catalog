@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-rwkv-architecture",
+ "version": "1.0.0",
+ "name": "rwkv-architecture",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "01-model-architecture/rwkv/SKILL.md"
+ },
+ "family": {
+  "purpose": "RNN+Transformer hybrid with O(n) inference. Linear time, infinite context, no KV cache. Train like GPT (parallel), infer like RNN (sequential). Linux Foundation AI project. Production at Windows, Office, NeMo. RWKV-7 (March 2025). Models up to 14B parameters.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "01-model-architecture/rwkv/SKILL.md"
+ ],
+ "procedure": [
+  "01-model-architecture/rwkv/SKILL.md"
+ ],
+ "judgment": [
+  "01-model-architecture/rwkv/SKILL.md",
+  "01-model-architecture/rwkv/references/architecture-details.md",
+  "01-model-architecture/rwkv/references/rwkv7.md",
+  "01-model-architecture/rwkv/references/state-management.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "01-model-architecture/rwkv/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "01-model-architecture/rwkv/SKILL.md"
+ }
+}

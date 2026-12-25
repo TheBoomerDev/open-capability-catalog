@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-gemini-live-api",
+ "version": "1.0.0",
+ "name": "gemini-live-api",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/gemini-live-api/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds, integrates, and troubleshoots Gemini Enterprise Agent Platform Live API (BidiGenerateContent) WebSocket clients and sessions. Use when scaffolding a LiveAPI client or demo UI/backend (GA v1 WebSockets, isolated Python venv, ADC bearer token refresh, transparent session resumption, ClientMessage and ServerMessage JSON protos, tool responses, context_update, interrupt and transcription handling) or debugging Live API issues such as silent or empty turns, audio amplitude collapse, tonal humming, voice gender or accent drift, premature turn completion, barge-in failures, output_transcription leaks, malformed or looping tool calls, WebSocket 1008/1011/goAway drops, or latency spikes. Don't use for non-live, non-bidirectional Gemini API calls such as unary generateContent, embeddings, image/video generation, or fine-tuning — use the gemini-api skill for those.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for non-live, non-bidirectional Gemini API calls such as unary generateContent, embeddings, image/video generation, or fine-tuning — use the gemini-api skill for those."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/gemini-live-api/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/gemini-live-api/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/gemini-live-api/SKILL.md",
+  "skills/cloud/gemini-live-api/references/attribution.md",
+  "skills/cloud/gemini-live-api/references/client_server_messages.md",
+  "skills/cloud/gemini-live-api/references/session_manager.md",
+  "skills/cloud/gemini-live-api/references/troubleshooting_audio_voice.md",
+  "skills/cloud/gemini-live-api/references/troubleshooting_tools_lifecycle.md",
+  "skills/cloud/gemini-live-api/references/troubleshooting_turns_vad.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/gemini-live-api/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/gemini-live-api/SKILL.md"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-testability",
+ "version": "1.0.0",
+ "name": "dotnet-testability",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-test/skills/dotnet-testability/SKILL.md"
+ },
+ "family": {
+  "purpose": "ALWAYS USE for C#/.NET (.cs/.csproj/.sln) testability audits or production seams: locating or replacing DateTime.Now/UtcNow, DateTimeOffset, Task.Delay, File.*, Environment.*, Guid, Random, HttpClient, Console, or Process calls; adopting TimeProvider, IFileSystem, IHttpClientFactory, minimal wrappers, or AsyncLocal seams that preserve static APIs and nested/parallel scopes; migrating static calls with constructor injection, DI wiring, DateTimeKind preservation, and replacing temp-file/real-I/O tests with fakes; unblocking a deterministic test with the smallest production seam. Production edits require explicit opt-in. DO NOT USE for calls already using an injected dependency (IFileSystem, TimeProvider, IHttpClientFactory), even if asked to \"generate a wrapper\" (use test-authoring for tests); non-C#/.NET code; runs (dotnet-test-runner); reviews (test-review); framework migration.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT USE for calls already using an injected dependency (IFileSystem, TimeProvider, IHttpClientFactory), even if asked to \"generate a wrapper\" (use test-authoring for tests); non-C#/.NET code; runs (dotnet-test-runner); reviews (test-review); framework migration."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-test/skills/dotnet-testability/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-test/skills/dotnet-testability/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-test/skills/dotnet-testability/SKILL.md",
+  "plugins/dotnet-test/skills/dotnet-testability/references/detect-static-dependencies.md",
+  "plugins/dotnet-test/skills/dotnet-testability/references/generate-testability-wrappers.md",
+  "plugins/dotnet-test/skills/dotnet-testability/references/migrate-static-to-wrapper.md",
+  "plugins/dotnet-test/skills/dotnet-testability/references/testability-obstacle.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/dotnet-test/skills/dotnet-testability/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-test/skills/dotnet-testability/SKILL.md"
+ }
+}

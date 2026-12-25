@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "conectar-o-retirar",
+  "version": "1.0.0",
+  "name": "Conectar o retirar",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "dead-code",
+    "unused",
+    "debt",
+    "cleanup"
+  ],
+  "related": [
+    "migrar-y-retirar",
+    "simplificar-codigo",
+    "savia-command-debt-analyze"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Auditoría de siete piezas terminadas sin consumidor"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/adr/ADR-002-vaults-reuse.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/adr/ADR-002-vaults-reuse.md",
+      "license": "MIT",
+      "contributes": "Reutilizar antes de construir"
+    }
+  ],
+  "family": {
+    "purpose": "Encuentra piezas terminadas que nadie usa y decide, una a una, si conectarlas o quitarlas. Úsala en auditorías de código muerto, proyectos con muchas funciones a medias o antes de construir algo nuevo (dead code, unused, wiring, tech debt, cleanup).",
+    "inputs": [
+      "Repositorio o sistema"
+    ],
+    "outputs": [
+      "Tabla de piezas con consumidor real, decisión, coste y prueba"
+    ],
+    "exclusions": [
+      "Migrar a quienes usan algo que se retira: usa migrar-y-retirar"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

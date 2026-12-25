@@ -1,0 +1,98 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-scientific-slides",
+ "version": "1.0.0",
+ "name": "scientific-slides",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/scientific-slides/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds slide decks and presentations for research talks. Used for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific talk. Provides slide structure, design templates, timing guidance, and visual validation. Works with PowerPoint and LaTeX Beamer.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/scientific-slides/SKILL.md"
+ ],
+ "procedure": [
+  "skills/scientific-slides/SKILL.md"
+ ],
+ "judgment": [
+  "skills/scientific-slides/SKILL.md",
+  "skills/scientific-slides/references/beamer_guide.md",
+  "skills/scientific-slides/references/common_pitfalls.md",
+  "skills/scientific-slides/references/data_visualization_slides.md",
+  "skills/scientific-slides/references/presentation_structure.md",
+  "skills/scientific-slides/references/presentation_workflow.md",
+  "skills/scientific-slides/references/prompt_writing.md",
+  "skills/scientific-slides/references/script_reference.md",
+  "skills/scientific-slides/references/slide_capabilities.md",
+  "skills/scientific-slides/references/slide_design_principles.md",
+  "skills/scientific-slides/references/talk_types_guide.md",
+  "skills/scientific-slides/references/visual_review_workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-openrouter-api-key",
+   "description": "Variable de entorno `OPENROUTER_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Python 3.12+; requests for OpenRouter generation, Pillow for image PDFs, PyMuPDF for rendering, pypdf and python-pptx for validation and template editing. Generation needs network and OPENROUTER_API_KEY. Beamer needs TeX Live/MiKTeX; programmatic PPTX needs Node.js and PptxGenJS; rendering PPTX for review needs LibreOffice."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/scientific-slides/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "entorno-openrouter-api-key",
+   "resolved_by": "requirement:entorno-openrouter-api-key"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/scientific-slides/SKILL.md"
+ }
+}

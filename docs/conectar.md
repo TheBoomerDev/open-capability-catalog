@@ -43,9 +43,28 @@ Para trabajar sobre un proyecto real donde Savia espera `projects/<nombre>`:
 python3 ~/capability-catalog/tools/capacidades.py vincular alpha /ruta/a/alpha
 ```
 
+## Habilidades de otros repositorios
+
+Las adoptadas aparecen en las búsquedas como «externa sin confirmar». Su texto lo ha escrito un tercero y tu agente lo seguirá, así que la primera vez decides tú si confías en cada fuente:
+
+```bash
+python3 ~/capability-catalog/tools/capacidades.py confiar                      # lista las fuentes
+python3 ~/capability-catalog/tools/capacidades.py confiar trailofbits/skills   # muestra qué es y pide confirmación
+python3 ~/capability-catalog/tools/capacidades.py confiar --todas
+python3 ~/capability-catalog/tools/capacidades.py confiar trailofbits/skills --retirar
+```
+
+- La confirmación se escribe en un terminal; por MCP no se puede dar. Vale para un commit: si el catálogo lo cambia, se vuelve a pedir.
+- Los archivos se descargan de GitHub al cargar la Capability, se comparan con las huellas del catálogo y se guardan en `~/.capability-catalog/externas`. Si uno no coincide, no se carga nada.
+- Las maestras, las propias y las de Savia vienen en el catálogo y no necesitan confirmación ni red.
+
+**Límite:** un agente con acceso a tu terminal y tu usuario podría simular la confirmación. Para impedirlo, veta `capacidades.py confiar` en los permisos de tu harness.
+
+Cómo se eligieron: [selección y procedencia](seleccion.md).
+
 ## Dónde quedan los datos
 
-El espacio de trabajo es `~/.capability-catalog/savia`. Reúne scripts, plantillas, memoria, perfiles e informes, y lo comparten todos los harnesses: lo que guarda uno lo encuentra otro. Nada sale de tu máquina por usar el cliente. Para cambiar la ubicación, define `SAVIA_ESPACIO` antes de conectar.
+El espacio de trabajo es `~/.capability-catalog/savia`. Reúne scripts, plantillas, memoria, perfiles e informes, y lo comparten todos los harnesses: lo que guarda uno lo encuentra otro. El cliente solo usa la red para actualizarse y para descargar habilidades externas confirmadas. Para cambiar la ubicación, define `SAVIA_ESPACIO` antes de conectar; `CAPABILITY_DATOS` cambia la de las externas.
 
 ## Actualizar
 

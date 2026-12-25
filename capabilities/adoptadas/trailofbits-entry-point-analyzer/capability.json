@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-entry-point-analyzer",
+ "version": "1.0.0",
+ "name": "entry-point-analyzer",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyzes smart contract codebases to identify state-changing entry points for security auditing. Detects externally callable functions that modify state, categorizes them by access level (public, admin, role-restricted, contract-only), and generates structured audit reports. Excludes view/pure/read-only functions. Use when auditing smart contracts (Solidity, Vyper, Solana/Rust, Move, TON, CosmWasm) or when asked to find entry points, audit flows, external functions, access control patterns, or privileged operations.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/cosmwasm.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/move-aptos.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/move-sui.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/solana.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/solidity.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/ton.md",
+  "plugins/entry-point-analyzer/skills/entry-point-analyzer/references/vyper.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/entry-point-analyzer/skills/entry-point-analyzer/SKILL.md"
+ }
+}

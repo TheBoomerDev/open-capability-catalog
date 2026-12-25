@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-dimensional-analysis",
+ "version": "1.0.0",
+ "name": "dimensional-analysis",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits code for unit and decimal-scaling bugs and annotates it with dimensional comments recording the units of each value. Use when someone asks to audit or review code for unit confusion, decimals or scaling mismatches, WAD/RAY scale errors, or the wrong token's decimals; to annotate units in a codebase; or to perform a dimensional analysis of a DeFi protocol, offchain code, or other arithmetic-heavy codebase. Catches formulas that combine values carrying different units or scales.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/annotate.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/bug-patterns.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/common-dimensions.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/dimension-algebra.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/step1.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/step2.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/step3.md",
+  "plugins/dimensional-analysis/skills/dimensional-analysis/references/step4.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dimensional-analysis/skills/dimensional-analysis/SKILL.md"
+ }
+}

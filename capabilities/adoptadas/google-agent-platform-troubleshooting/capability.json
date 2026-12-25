@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-agent-platform-troubleshooting",
+ "version": "1.0.0",
+ "name": "agent-platform-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Troubleshoots Google Cloud Gemini Enterprise Agent Platform issues across Agent Gateway, Agent Connectivity Templates (ACT), Agent Registry, Agent Identity, Identity-Aware Proxy (IAP), Unified Access Policies (UAP), Model Armor, Semantic Governance Policies (SGP), Cloud DNS peering, Private CA TrustConfig, Next-Hop Secure Web Proxy (SWP), Explicit HTTPS Proxy (L4 AuthzPolicy), and Cloud Trace. Use when agent requests fail with 401/403/404/498/500/503 or Code 13, Egress request is not authorized, HTTP CONNECT fails with 404, Agent Runtime crashes on startup, or gateway/ACT/IAP/Model Armor/SGP configs fail validation. Don't use for general Google Cloud Identity and Access Management (IAM) debugging or networking issues unrelated to the Agent Platform stack.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for general Google Cloud Identity and Access Management (IAM) debugging or networking issues unrelated to the Agent Platform stack."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/agent-platform-troubleshooting/SKILL.md",
+  "skills/cloud/agent-platform-troubleshooting/references/agent-gateway.md",
+  "skills/cloud/agent-platform-troubleshooting/references/agent-identity.md",
+  "skills/cloud/agent-platform-troubleshooting/references/agent-registry.md",
+  "skills/cloud/agent-platform-troubleshooting/references/attribution.md",
+  "skills/cloud/agent-platform-troubleshooting/references/field-manual.md",
+  "skills/cloud/agent-platform-troubleshooting/references/known-issues.md",
+  "skills/cloud/agent-platform-troubleshooting/references/policies.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/agent-platform-troubleshooting/SKILL.md"
+ }
+}

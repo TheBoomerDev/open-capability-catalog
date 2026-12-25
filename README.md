@@ -8,9 +8,18 @@ Es la aplicación práctica de la tesis [*Exogenous Training*](docs/tesis/Exogen
 
 **[Ver el catálogo](CATALOGO.md)** · [`index.json`](index.json) para consultarlo por programa
 
-## Savia en cualquier harness
+| | Capabilities | De dónde salen |
+|---|---:|---|
+| **[Maestras](CATALOGO.md#maestras)** | 23 | Síntesis: donde varias fuentes se pisaban, se ha reunido el mejor criterio de cada una |
+| **[Propias](CATALOGO.md#propias)** | 21 | Métodos de Savia Labs, [Savia Cortex](https://github.com/gonzalezpazmonica/savia-cortex) y [Yema](https://github.com/gonzalezpazmonica/yema) |
+| **[Savia](CATALOGO-SAVIA.md)** | 933 | Conversión de [Savia](https://github.com/gonzalezpazmonica/savia) |
+| **[Adoptadas](CATALOGO-ADOPTADAS.md)** | 1.191 | 25 repositorios: Google, Microsoft, .NET, Trail of Bits, K-Dense, HashiCorp, Hugging Face, Stripe… Sin cambios y con su licencia |
 
-El catálogo incluye **933 Capabilities convertidas desde [Savia](https://github.com/gonzalezpazmonica/savia)**: 558 comandos, 157 skills, 83 agentes, 133 guardarraíles y 2 de contexto. Claude Code, Codex, Copilot, Antigravity, Freehand y otros las buscan y cargan una a una, sin llenar el contexto.
+[Cómo se han elegido y qué quedó fuera](docs/seleccion.md).
+
+## En cualquier harness
+
+Claude Code, Codex, Copilot, Antigravity, Freehand y otros buscan las Capabilities y las cargan una a una, sin llenar el contexto. De Savia están sus 558 comandos, 157 skills, 83 agentes, 133 guardarraíles y 2 de contexto.
 
 ```bash
 git clone https://github.com/gonzalezpazmonica/capability-catalog ~/capability-catalog
@@ -18,9 +27,9 @@ cd /ruta/a/tu/proyecto
 python3 ~/capability-catalog/tools/capacidades.py conectar codex   # claude, copilot, antigravity, freehand…
 ```
 
-Después basta con pedir lo que necesites o escribir un comando de Savia, como `/sprint-status`. La guía explica la conexión, los guardarraíles y las diferencias con Savia: **[Conectar un harness](docs/conectar.md)**.
+Después basta con pedir lo que necesites o escribir un comando de Savia, como `/sprint-status`. La primera vez que uses una habilidad adoptada, tendrás que confirmar su fuente. La guía explica la conexión, las fuentes externas, los guardarraíles y las diferencias con Savia: **[Conectar un harness](docs/conectar.md)**.
 
-Ninguna tiene todavía evidencia de adquisición: la conversión conserva las instrucciones y los scripts, y falta medir su efecto en cada destino.
+Ninguna tiene todavía evidencia de adquisición: falta medir su efecto en cada destino.
 
 ## La tesis
 
@@ -69,4 +78,4 @@ Para proponer una, lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
-[CC BY 4.0](LICENSE), también para la tesis, salvo que una Capability declare otra. Las de Savia y su base compartida son MIT; los componentes de terceros que incluye conservan sus propias licencias.
+[CC BY 4.0](LICENSE), también para la tesis, salvo que una Capability declare otra. Las de Savia y su base compartida son MIT; los componentes de terceros que incluye conservan sus propias licencias. Las adoptadas mantienen la de su autor, indicada en cada una, y su contenido se descarga del repositorio original.

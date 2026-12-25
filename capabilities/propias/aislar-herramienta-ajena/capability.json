@@ -1,0 +1,84 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "aislar-herramienta-ajena",
+  "version": "1.0.0",
+  "name": "Probar una herramienta ajena sin que toque lo tuyo",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "isolation",
+    "sandbox",
+    "supply-chain",
+    "third-party"
+  ],
+  "related": [
+    "puerta-fuera-del-modelo",
+    "delegar-en-otro-harness",
+    "adoptar-habilidad-externa"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Estudio de aislamiento de un harness externo y contención medida con sondas"
+    }
+  ],
+  "family": {
+    "purpose": "Evalúa e instala un harness, plugin o CLI de terceros en un entorno separado, con inventario de lo que escribe y prueba de que no ha tocado nada más. Úsala antes de instalar agentes, extensiones o instaladores que cambian configuración (isolation, third-party, install, sandbox, supply chain).",
+    "inputs": [
+      "Herramienta, versión y para qué se quiere"
+    ],
+    "outputs": [
+      "Inventario de cambios, entorno aislado y decisión de adoptar o descartar"
+    ],
+    "exclusions": [
+      "Incorporar solo una skill de texto: usa adoptar-habilidad-externa"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Instala software en un entorno aislado."
+    ],
+    "stop_conditions": [
+      "Hace falta usar credenciales personales",
+      "La herramienta no puede separarse de la configuración real"
+    ],
+    "prohibitions": [
+      "Instalar en la configuración real durante la prueba"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

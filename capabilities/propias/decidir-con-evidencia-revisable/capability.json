@@ -1,0 +1,96 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "decidir-con-evidencia-revisable",
+  "version": "1.0.0",
+  "name": "Decidir con evidencia que se pueda revisar",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "decision",
+    "adr",
+    "evidence",
+    "provenance"
+  ],
+  "related": [
+    "savia-command-adr-create",
+    "independencia-de-fuentes",
+    "retirar-una-fuente",
+    "pedir-una-decision"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/README.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Decisiones revisables, disenso y abstención"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-007-revisable-decisions.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-007-revisable-decisions.md",
+      "license": "MIT",
+      "contributes": "Registros, transiciones y separación de papeles"
+    },
+    {
+      "name": "Savia",
+      "contributes": "Registros de decisión de arquitectura"
+    }
+  ],
+  "family": {
+    "purpose": "Registra una decisión con sus pruebas a favor y en contra, su vigencia y lo que la haría cambiar. Úsala en decisiones de arquitectura, producto, riesgo o publicación que alguien tendrá que explicar o corregir (decision record, ADR, evidence, provenance, audit).",
+    "inputs": [
+      "Decisión pendiente y evidencia disponible"
+    ],
+    "outputs": [
+      "Decisión con citas, disenso, vigencia y condición de revisión"
+    ],
+    "exclusions": [
+      "Decisiones pequeñas y reversibles"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

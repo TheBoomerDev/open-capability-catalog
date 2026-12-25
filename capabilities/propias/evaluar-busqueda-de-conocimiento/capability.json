@@ -1,0 +1,96 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "evaluar-busqueda-de-conocimiento",
+  "version": "1.0.0",
+  "name": "Evaluar una búsqueda de conocimiento (RAG)",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "rag",
+    "retrieval",
+    "search",
+    "embeddings",
+    "evaluation"
+  ],
+  "related": [
+    "savia-skill-reranker",
+    "savia-skill-knowledge-graph",
+    "retirar-una-fuente"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Comparación de transportes, modos, tamaños y fusión entre colecciones"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-011-cited-context.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-011-cited-context.md",
+      "license": "MIT",
+      "contributes": "Fragmentos citados con conflicto y corte"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-015-approved-synonyms-and-silence.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-015-approved-synonyms-and-silence.md",
+      "license": "MIT",
+      "contributes": "Resultado negativo de los sinónimos precargados"
+    }
+  ],
+  "family": {
+    "purpose": "Mide y ajusta un sistema que recupera documentos para un modelo: calidad, latencia, contexto y abstención. Úsala al montar o revisar un RAG, un buscador interno o una memoria (RAG, retrieval, embeddings, recall, MRR, hybrid search, reranker).",
+    "inputs": [
+      "Corpus, preguntas reales y sistema de búsqueda"
+    ],
+    "outputs": [
+      "Tabla comparada de configuraciones, elección y fallos con causa"
+    ],
+    "exclusions": [
+      "Escribir el contenido de la base de conocimiento"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

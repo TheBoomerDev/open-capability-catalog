@@ -1,0 +1,112 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "disenar-modulos-y-apis",
+  "version": "1.0.0",
+  "name": "Diseñar módulos y APIs",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "api",
+    "architecture",
+    "interface",
+    "module",
+    "contract"
+  ],
+  "related": [
+    "savia-agent-architect",
+    "savia-command-adr-create",
+    "migrar-y-retirar"
+  ],
+  "improves": [
+    "savia-skill-design-an-interface"
+  ],
+  "sources": [
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/codebase-design/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "license": "MIT",
+      "contributes": "Módulos profundos, prueba de borrado y dos adaptadores"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "license": "MIT",
+      "contributes": "Empezar por lo que más cambia"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/api-and-interface-design/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/api-and-interface-design/SKILL.md",
+      "license": "MIT",
+      "contributes": "Dependencias sobre lo observable, errores y paginación"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-make-operations-idempotent/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-make-operations-idempotent/SKILL.md",
+      "license": "MIT",
+      "contributes": "Operaciones repetibles"
+    }
+  ],
+  "family": {
+    "purpose": "Diseña o mejora las fronteras entre partes del software para que hagan mucho con poco que aprender y cueste usarlas mal. Úsala al crear una API, un módulo, un esquema o al revisar una arquitectura que cuesta cambiar (API design, interface, architecture, module, contract).",
+    "inputs": [
+      "Quién llamará y qué necesita",
+      "Código y decisiones existentes"
+    ],
+    "outputs": [
+      "Contrato con errores, invariantes y evolución, y alternativas descartadas"
+    ],
+    "exclusions": [
+      "Ajustes internos que no cambian ninguna frontera"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

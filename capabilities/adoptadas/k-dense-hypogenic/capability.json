@@ -1,0 +1,104 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-hypogenic",
+ "version": "1.0.0",
+ "name": "hypogenic",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/hypogenic/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans and audits use of ChicagoHAI HypoGeniC/HypoRefine for LLM-assisted hypothesis generation from labeled text datasets. Use for the `hypogenic` package, its task configs, hypothesis banks, or HypoBench datasets—not for manual hypothesis formulation or scientific validation.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/hypogenic/SKILL.md"
+ ],
+ "procedure": [
+  "skills/hypogenic/SKILL.md"
+ ],
+ "judgment": [
+  "skills/hypogenic/SKILL.md",
+  "skills/hypogenic/references/configuration.md",
+  "skills/hypogenic/references/datasets.md",
+  "skills/hypogenic/references/evaluation.md",
+  "skills/hypogenic/references/security.md",
+  "skills/hypogenic/references/sources.md",
+  "skills/hypogenic/references/upstream.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  },
+  {
+   "id": "entorno-anthropic-api-key",
+   "description": "Variable de entorno `ANTHROPIC_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "entorno-openai-api-key",
+   "description": "Variable de entorno `OPENAI_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires Python 3.10+ and uv for the pinned upstream package. Bundled local audit tools use only the Python standard library for JSON; YAML input requires exactly PyYAML 6.0.3. Actual HypoGeniC runs may require a separately approved LLM provider, credentials, Redis, local model resources, and network access."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/hypogenic/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  },
+  {
+   "concept": "entorno-anthropic-api-key",
+   "resolved_by": "requirement:entorno-anthropic-api-key"
+  },
+  {
+   "concept": "entorno-openai-api-key",
+   "resolved_by": "requirement:entorno-openai-api-key"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/hypogenic/SKILL.md"
+ },
+ "related": [
+  "k-dense-hypothesis-generation"
+ ]
+}

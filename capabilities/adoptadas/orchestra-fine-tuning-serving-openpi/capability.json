@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Orchestra-Research",
+ "id": "orchestra-fine-tuning-serving-openpi",
+ "version": "1.0.0",
+ "name": "fine-tuning-serving-openpi",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "path": "18-multimodal/openpi/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fine-tune and serve Physical Intelligence OpenPI models (pi0, pi0-fast, pi0.5) using JAX or PyTorch backends for robot policy inference across ALOHA, DROID, and LIBERO environments. Use when adapting pi0 models to custom datasets, converting JAX checkpoints to PyTorch, running policy inference servers, or debugging norm stats and GPU memory issues.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "18-multimodal/openpi/SKILL.md"
+ ],
+ "procedure": [
+  "18-multimodal/openpi/SKILL.md"
+ ],
+ "judgment": [
+  "18-multimodal/openpi/SKILL.md",
+  "18-multimodal/openpi/references/checkpoints-and-env-map.md",
+  "18-multimodal/openpi/references/config-recipes.md",
+  "18-multimodal/openpi/references/pytorch-gotchas.md",
+  "18-multimodal/openpi/references/remote-client-pattern.md",
+  "18-multimodal/openpi/references/training-debugging.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "18-multimodal/openpi/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "18-multimodal/openpi/SKILL.md"
+ }
+}

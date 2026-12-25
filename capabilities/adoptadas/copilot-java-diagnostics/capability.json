@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "github",
+ "id": "copilot-java-diagnostics",
+ "version": "1.0.0",
+ "name": "java-diagnostics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "path": "skills/java-diagnostics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Symptom-first runtime diagnostics for JVM applications using JDK tools: jcmd, jstack, jmap, jstat, JFR, GC logs, async-profiler, Native Memory Tracking, and Eclipse MAT. Use when a Java app has high CPU, memory leaks or OutOfMemoryError, slow startup, deadlocks or thread starvation, long GC pauses, native memory growth, or slow requests. Includes permission tiers for safe use.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/java-diagnostics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/java-diagnostics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/java-diagnostics/SKILL.md",
+  "skills/java-diagnostics/references/async-profiler.md",
+  "skills/java-diagnostics/references/containers.md",
+  "skills/java-diagnostics/references/gc.md",
+  "skills/java-diagnostics/references/heap.md",
+  "skills/java-diagnostics/references/jcmd-basics.md",
+  "skills/java-diagnostics/references/jfr.md",
+  "skills/java-diagnostics/references/native-memory.md",
+  "skills/java-diagnostics/references/thread-dumps.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/java-diagnostics/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/java-diagnostics/SKILL.md"
+ }
+}

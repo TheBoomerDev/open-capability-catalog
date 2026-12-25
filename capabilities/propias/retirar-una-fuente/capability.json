@@ -1,0 +1,110 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "retirar-una-fuente",
+  "version": "1.0.0",
+  "name": "Retirar una fuente y todo lo que dependía de ella",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "provenance",
+    "erasure",
+    "retraction",
+    "memory",
+    "privacy"
+  ],
+  "related": [
+    "decidir-con-evidencia-revisable",
+    "memoria-con-aprobacion",
+    "savia-command-aepd-compliance"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-007-A1-source-withdrawal-slice.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-007-A1-source-withdrawal-slice.md",
+      "license": "MIT",
+      "contributes": "Propagación y recálculo por dependencias"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/specs/SC-014-withdrawn-content-seen-again.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/specs/SC-014-withdrawn-content-seen-again.md",
+      "license": "MIT",
+      "contributes": "Reaparición del mismo texto"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/withdrawal-bank.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/withdrawal-bank.md",
+      "license": "MIT",
+      "contributes": "Banco de 250 escenarios con comprobador independiente"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Retirada selectiva"
+    }
+  ],
+  "family": {
+    "purpose": "Elimina un dato o documento de un sistema de conocimiento sin que reaparezca por índices, resúmenes, copias o restauraciones, y conserva lo que aún tiene respaldo. Úsala con retractaciones, derecho de supresión, datos erróneos o memoria de agentes (right to erasure, retraction, invalidation, provenance, memory).",
+    "inputs": [
+      "Fuente que se retira y motivo",
+      "Mapa de derivados y copias"
+    ],
+    "outputs": [
+      "Retirada propagada, conclusiones recalculadas y prueba de no reaparición"
+    ],
+    "exclusions": [
+      "Asesoría legal sobre una solicitud de supresión"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Borra o invalida datos y conclusiones."
+    ],
+    "stop_conditions": [
+      "No consta quién puede ordenar la retirada",
+      "Se desconocen copias que afectan al resultado"
+    ],
+    "prohibitions": [
+      "Afirmar un borrado total sin comprobar las salidas"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

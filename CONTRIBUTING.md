@@ -9,6 +9,10 @@
 
 La revisión comprueba si alguien ajeno a la práctica puede aplicarla, o al menos decir con precisión qué le falta.
 
+## Antes de añadir una
+
+Busca primero: `python tools/capacidades.py buscar "lo que hace"`. Si ya hay una con ese propósito, mejórala con tu criterio y añade la fuente en `sources` y `procedencia.md`. Una Capability nueva cubre un hueco. Si el texto es de otro autor, sigue [este proceso](docs/seleccion.md#actualizar-o-añadir-una-fuente).
+
 ## Nuevas versiones y retiradas
 
 Una edición publicada no se modifica: cualquier cambio de contenido sube `version`. El catálogo muestra la última; las anteriores quedan en el historial y en los ZIP publicados.
@@ -17,4 +21,4 @@ Para retirar una edición, añade a `retiradas.json` un objeto con `publisher`, 
 
 ## Capabilities de Savia
 
-No edites a mano `capabilities/savia/` ni `compartido/`: se regeneran. Corrige el original en Savia y [vuelve a convertirlo](docs/formato.md#convertir-una-versión-nueva-de-savia).
+No edites a mano `capabilities/savia/`, `compartido/`, `capabilities/adoptadas/` ni los manifiestos de `externas/`: se regeneran. Corrige el original en Savia y [vuelve a convertirlo](docs/formato.md#convertir-una-versión-nueva-de-savia).

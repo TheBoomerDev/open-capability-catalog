@@ -1,0 +1,97 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "auditar-con-mutantes",
+  "version": "1.0.0",
+  "name": "Auditar pruebas con mutantes",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "mutation",
+    "testing",
+    "coverage",
+    "quality"
+  ],
+  "related": [
+    "pruebas-primero"
+  ],
+  "improves": [
+    "savia-skill-mutation-audit"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/research/store-mutation-audit.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/research/store-mutation-audit.md",
+      "license": "MIT",
+      "contributes": "Método manual: de 57 a 65 detectados sobre 65 no equivalentes"
+    },
+    {
+      "name": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills/blob/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "path": "plugins/mutation-testing/skills/mutation-testing/SKILL.md",
+      "license": "CC-BY-SA-4.0",
+      "contributes": "Campañas de mutación y análisis de resultados"
+    }
+  ],
+  "family": {
+    "purpose": "Comprueba si las pruebas detectan errores introduciendo fallos pequeños a propósito, y refuerza las que no se enteran. Úsala con código crítico, cobertura alta sospechosa o pruebas generadas por IA (mutation testing, test quality, coverage, zombie tests).",
+    "inputs": [
+      "Módulo y su orden de pruebas, que pasa"
+    ],
+    "outputs": [
+      "Mutantes detectados y supervivientes, y pruebas nuevas que los cazan"
+    ],
+    "exclusions": [
+      "Módulos sin pruebas: escríbelas antes",
+      "Cada PR de un proyecto grande: el coste no compensa"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Modifica código en una copia y ejecuta pruebas."
+    ],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Dejar un mutante en el código"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

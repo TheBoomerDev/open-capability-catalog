@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-research-grants",
+ "version": "1.0.0",
+ "name": "research-grants",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/research-grants/SKILL.md"
+ },
+ "family": {
+  "purpose": "Supports research proposal preparation and review for NSF, NIH, DOE, DARPA, and Taiwan NSTC, including opportunity-specific requirements, aims, review criteria, budgets, broader impacts, forms, and resubmissions. Use for investigator-authored grant development, compliance matrices, and proposal critiques.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/research-grants/SKILL.md"
+ ],
+ "procedure": [
+  "skills/research-grants/SKILL.md"
+ ],
+ "judgment": [
+  "skills/research-grants/SKILL.md",
+  "skills/research-grants/references/README.md",
+  "skills/research-grants/references/broader_impacts.md",
+  "skills/research-grants/references/core_components.md",
+  "skills/research-grants/references/darpa_guidelines.md",
+  "skills/research-grants/references/doe_guidelines.md",
+  "skills/research-grants/references/nih_guidelines.md",
+  "skills/research-grants/references/nsf_guidelines.md",
+  "skills/research-grants/references/nstc_guidelines.md",
+  "skills/research-grants/references/proposal_types_and_resubmission.md",
+  "skills/research-grants/references/review_criteria.md",
+  "skills/research-grants/references/specific_aims_guide.md",
+  "skills/research-grants/references/writing_principles.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-openrouter-api-key",
+   "description": "Variable de entorno `OPENROUTER_API_KEY`, si se usa esa integración."
+  },
+  {
+   "id": "compatibilidad",
+   "description": "Requires network access to verify current opportunities and agency instructions, or supplied dated official documents for a bounded review. Optional figures via scientific-schematics require OPENROUTER_API_KEY and outbound API access."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/research-grants/SKILL.md"
+  },
+  {
+   "concept": "entorno-openrouter-api-key",
+   "resolved_by": "requirement:entorno-openrouter-api-key"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/research-grants/SKILL.md"
+ }
+}

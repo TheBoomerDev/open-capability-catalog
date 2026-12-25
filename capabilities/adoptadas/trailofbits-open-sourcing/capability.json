@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-open-sourcing",
+ "version": "1.0.0",
+ "name": "open-sourcing",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/open-sourcing/skills/open-sourcing/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill should be used when the user asks to \"open source this project\", \"prepare this repository for public release\", \"make this repo public\", \"check open-source readiness\", \"choose a license for this project\", or \"set up release automation\" ahead of a public launch. Provides a release-readiness workflow covering secrets hygiene, licensing, documentation, CI, and language-specific packaging.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/open-sourcing/skills/open-sourcing/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/open-sourcing/skills/open-sourcing/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/open-sourcing/skills/open-sourcing/SKILL.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/c-cpp.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/go.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/javascript.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/licensing.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/python.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/ruby.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/rust.md",
+  "plugins/open-sourcing/skills/open-sourcing/references/trailofbits.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/open-sourcing/skills/open-sourcing/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/open-sourcing/skills/open-sourcing/SKILL.md"
+ }
+}

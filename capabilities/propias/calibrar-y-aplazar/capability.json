@@ -1,0 +1,80 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "calibrar-y-aplazar",
+  "version": "1.0.0",
+  "name": "Calibrar la confianza y saber aplazar",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "calibration",
+    "confidence",
+    "decision",
+    "metacognition"
+  ],
+  "related": [
+    "certificar-lo-que-no-se-sabe",
+    "evaluar-agentes",
+    "pedir-una-decision"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Supervisión, control y recalibración; medición de confianza declarada y de aplazamientos"
+    }
+  ],
+  "family": {
+    "purpose": "Ajusta cuánto fiarse de un juicio según aciertos anteriores y evidencia, y decide si actuar, pedir datos, replantear o reducir autonomía. Úsala en decisiones automatizadas, agentes que se autoevalúan o estimaciones con confianza (calibration, confidence, postpone, risk, metacognition).",
+    "inputs": [
+      "Juicio con su confianza y evidencia",
+      "Historial de aciertos en tareas parecidas, si existe"
+    ],
+    "outputs": [
+      "Acción recomendada con su motivo y registro para comprobarla después"
+    ],
+    "exclusions": [
+      "Decisiones reversibles y baratas: actúa y mira"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

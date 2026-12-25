@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "openai",
+ "id": "openai-chatgpt-apps",
+ "version": "1.0.0",
+ "name": "chatgpt-apps",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "path": "skills/.curated/chatgpt-apps/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to design tools, register UI resources, wire the MCP Apps bridge or ChatGPT compatibility APIs, apply Apps SDK metadata or CSP or domain settings, or produce a docs-aligned project scaffold. Prefer a docs-first workflow by invoking the openai-docs skill or OpenAI developer docs MCP tools before generating code.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/.curated/chatgpt-apps/SKILL.md"
+ ],
+ "procedure": [
+  "skills/.curated/chatgpt-apps/SKILL.md"
+ ],
+ "judgment": [
+  "skills/.curated/chatgpt-apps/SKILL.md",
+  "skills/.curated/chatgpt-apps/references/app-archetypes.md",
+  "skills/.curated/chatgpt-apps/references/apps-sdk-docs-workflow.md",
+  "skills/.curated/chatgpt-apps/references/interactive-state-sync-patterns.md",
+  "skills/.curated/chatgpt-apps/references/repo-contract-and-validation.md",
+  "skills/.curated/chatgpt-apps/references/search-fetch-standard.md",
+  "skills/.curated/chatgpt-apps/references/upstream-example-workflow.md",
+  "skills/.curated/chatgpt-apps/references/window-openai-patterns.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-node",
+   "description": "Ejecutar `node` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/.curated/chatgpt-apps/SKILL.md"
+  },
+  {
+   "concept": "programa-node",
+   "resolved_by": "requirement:programa-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/.curated/chatgpt-apps/SKILL.md"
+ }
+}

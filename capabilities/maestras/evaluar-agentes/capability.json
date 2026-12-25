@@ -1,0 +1,105 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "evaluar-agentes",
+  "version": "1.0.0",
+  "name": "Evaluar agentes",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "evals",
+    "benchmark",
+    "judge",
+    "baseline"
+  ],
+  "related": [
+    "prerregistrar-experimentos",
+    "savia-command-eval-run",
+    "medir-complacencia"
+  ],
+  "improves": [
+    "savia-skill-evaluations-framework"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/evaluacion.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "docs/evaluacion.md",
+      "license": "MIT",
+      "contributes": "Igualdad de herramientas, orden, pruebas ocultas y juicio ciego"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Banco comprobado antes y después; medición de jueces"
+    },
+    {
+      "name": "alchaincyf/darwin-skill",
+      "url": "https://github.com/alchaincyf/darwin-skill/blob/753ad572714a7d31045dd93d02ae888c398075f4/SKILL.md",
+      "commit": "753ad572714a7d31045dd93d02ae888c398075f4",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "contributes": "Casos reservados y juez que no sabe cuál es la versión nueva"
+    },
+    {
+      "name": "Exogenous Training",
+      "contributes": "Abstención, media frente a fallo crítico y cota con cero fallos"
+    }
+  ],
+  "family": {
+    "purpose": "Compara agentes, modelos, prompts o skills con tareas reales, pruebas ocultas y juicio a ciegas, y lee el resultado con honestidad. Úsala antes de adoptar un modelo, un harness o una skill, o al afirmar que algo mejora (evals, benchmark, LLM judge, A/B, baseline).",
+    "inputs": [
+      "Qué decisión depende del resultado",
+      "Las variantes que se comparan"
+    ],
+    "outputs": [
+      "Resultado con incertidumbre, coste, fallos críticos y limitaciones"
+    ],
+    "exclusions": [
+      "Probar una función concreta: usa pruebas-primero"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Consume modelos y tiempo de ejecución."
+    ],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": []
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

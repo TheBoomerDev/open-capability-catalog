@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "atencion-declarada",
+  "version": "1.0.0",
+  "name": "Respetar la atención que la persona declara",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "attention",
+    "notifications",
+    "wellbeing",
+    "autonomy"
+  ],
+  "related": [
+    "savia-skill-wellbeing-guardian",
+    "pedir-una-decision"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Atención declarada y protocolo de una sola persona; clasificado para publicación"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/.claude/skills/cuidado/SKILL.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": ".claude/skills/cuidado/SKILL.md",
+      "license": "MIT",
+      "contributes": "Agrupar decisiones y respetar el descanso"
+    }
+  ],
+  "family": {
+    "purpose": "Decide cuándo y cómo interrumpir según lo que la persona ha declarado, agrupa decisiones y comprueba si la ayuda le devuelve tiempo. Úsala al diseñar avisos, asistentes proactivos o trabajo autónomo nocturno (notifications, interruptions, attention, wellbeing, digital disconnection).",
+    "inputs": [
+      "Ventanas, descansos y emergencias declarados por la persona"
+    ],
+    "outputs": [
+      "Política de avisos, bandeja de decisiones y revisión de su efecto"
+    ],
+    "exclusions": [
+      "Vigilar rendimiento o estado de ánimo",
+      "Consejo médico o psicológico"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Inferir o registrar el estado de la persona",
+      "Interpretar el silencio como permiso"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

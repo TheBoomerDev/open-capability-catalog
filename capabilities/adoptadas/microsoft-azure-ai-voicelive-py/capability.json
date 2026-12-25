@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-ai-voicelive-py",
+ "version": "1.0.0",
+ "name": "azure-ai-voicelive-py",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build real-time voice AI applications using Azure AI Voice Live SDK (azure-ai-voicelive). Use this skill when creating Python applications that need real-time bidirectional audio communication with Azure AI, including voice assistants, voice-enabled chatbots, real-time speech-to-speech translation, voice-driven avatars, or any WebSocket-based audio streaming with AI models. Supports Server VAD (Voice Activity Detection), turn-based conversation, function calling, MCP tools, avatar integration, and transcription.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md",
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/references/api-reference.md",
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/references/examples.md",
+  ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/references/models.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-sdk-python/skills/azure-ai-voicelive-py/SKILL.md"
+ }
+}

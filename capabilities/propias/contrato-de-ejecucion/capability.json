@@ -1,0 +1,103 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "contrato-de-ejecucion",
+  "version": "1.0.0",
+  "name": "Contrato de ejecución",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "contract",
+    "autonomy",
+    "permissions",
+    "governance"
+  ],
+  "related": [
+    "puerta-fuera-del-modelo",
+    "cerrar-con-evidencia",
+    "pedir-una-decision"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/.claude/skills/contrato/SKILL.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": ".claude/skills/contrato/SKILL.md",
+      "license": "MIT",
+      "contributes": "Estructura, enmiendas y repaso"
+    },
+    {
+      "name": "gonzalezpazmonica/yema",
+      "url": "https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/README.md",
+      "commit": "ba51a175641266933d0598df24db0c1c72631d6a",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Niveles E0–E4 y huella"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/contracts/execution-contract.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/contracts/execution-contract.md",
+      "license": "MIT",
+      "contributes": "Condiciones de parada"
+    }
+  ],
+  "family": {
+    "purpose": "Redacta un permiso acotado para que un agente trabaje solo: propósito, ámbito, efectos, órdenes, caducidad, presupuesto y pruebas de cierre. Úsala antes de delegar trabajo autónomo o largo, o cuando un encargo vaya a cambiar cosas (execution contract, permissions, autonomy, scope, grant).",
+    "inputs": [
+      "Lo que pide la persona, en sus palabras",
+      "Quién puede aprobarlo"
+    ],
+    "outputs": [
+      "Contrato en lenguaje llano, listo para aprobar o rechazar"
+    ],
+    "exclusions": [
+      "Leer, pensar o investigar sin efectos: no necesita contrato"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "No está claro quién puede aprobar"
+    ],
+    "prohibitions": [
+      "Aprobar su propio contrato",
+      "Ampliar un contrato vigente sin nueva aprobación"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

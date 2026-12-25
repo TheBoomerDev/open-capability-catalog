@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "k-dense-markdown-mermaid-writing",
+ "version": "1.0.0",
+ "name": "markdown-mermaid-writing",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+  "path": "skills/markdown-mermaid-writing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes scientific Markdown documentation and Mermaid diagrams for workflows, relationships, timelines, and schemas. Provides syntax references, document templates, accessibility guidance, and version-aware rendering checks. Use when a user requests Markdown, Mermaid, or a text-based structural diagram; quantitative scientific figures require suitable plotting tools.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "skills/markdown-mermaid-writing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/markdown-mermaid-writing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/markdown-mermaid-writing/SKILL.md",
+  "skills/markdown-mermaid-writing/references/current-rendering.md",
+  "skills/markdown-mermaid-writing/references/diagrams/architecture.md",
+  "skills/markdown-mermaid-writing/references/diagrams/block.md",
+  "skills/markdown-mermaid-writing/references/diagrams/c4.md",
+  "skills/markdown-mermaid-writing/references/diagrams/class.md",
+  "skills/markdown-mermaid-writing/references/diagrams/complex_examples.md",
+  "skills/markdown-mermaid-writing/references/diagrams/er.md",
+  "skills/markdown-mermaid-writing/references/diagrams/flowchart.md",
+  "skills/markdown-mermaid-writing/references/diagrams/gantt.md",
+  "skills/markdown-mermaid-writing/references/diagrams/git_graph.md",
+  "skills/markdown-mermaid-writing/references/diagrams/kanban.md",
+  "skills/markdown-mermaid-writing/references/diagrams/mindmap.md",
+  "skills/markdown-mermaid-writing/references/diagrams/packet.md",
+  "skills/markdown-mermaid-writing/references/diagrams/pie.md",
+  "skills/markdown-mermaid-writing/references/diagrams/quadrant.md",
+  "skills/markdown-mermaid-writing/references/diagrams/radar.md",
+  "skills/markdown-mermaid-writing/references/diagrams/requirement.md",
+  "skills/markdown-mermaid-writing/references/diagrams/sankey.md",
+  "skills/markdown-mermaid-writing/references/diagrams/sequence.md",
+  "skills/markdown-mermaid-writing/references/diagrams/state.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibilidad",
+   "description": "Markdown authoring needs no runtime. Local rendering targets Mermaid and Mermaid CLI 12.0.0, Node.js 22.13+ and a supported Chromium browser. Package or CDN installation needs network access; no credentials required."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/markdown-mermaid-writing/SKILL.md"
+  },
+  {
+   "concept": "compatibilidad",
+   "resolved_by": "requirement:compatibilidad"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/markdown-mermaid-writing/SKILL.md"
+ }
+}

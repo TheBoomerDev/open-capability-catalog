@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-fp-check",
+ "version": "1.0.0",
+ "name": "fp-check",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/fp-check/skills/fp-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Systematically verifies suspected security bugs to eliminate false positives, producing a TRUE POSITIVE or FALSE POSITIVE verdict with documented evidence for each. Use when asked whether a specific finding is real, exploitable, or a false positive, or to verify or validate a suspected vulnerability — not for hunting or discovering new bugs.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/fp-check/skills/fp-check/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/fp-check/skills/fp-check/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/fp-check/skills/fp-check/SKILL.md",
+  "plugins/fp-check/skills/fp-check/references/bug-class-verification.md",
+  "plugins/fp-check/skills/fp-check/references/deep-verification.md",
+  "plugins/fp-check/skills/fp-check/references/evidence-templates.md",
+  "plugins/fp-check/skills/fp-check/references/false-positive-patterns.md",
+  "plugins/fp-check/skills/fp-check/references/gate-reviews.md",
+  "plugins/fp-check/skills/fp-check/references/standard-verification.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/fp-check/skills/fp-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/fp-check/skills/fp-check/SKILL.md"
+ }
+}

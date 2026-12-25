@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-codeql",
+ "version": "1.0.0",
+ "name": "codeql",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/static-analysis/skills/codeql/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scans a codebase for security vulnerabilities using CodeQL's interprocedural data flow and taint tracking analysis. Triggers on \"run codeql\", \"codeql scan\", \"build codeql database\", \"SAST scan\", \"taint analysis\", \"dataflow analysis\", or \"find vulnerabilities in this repo\". Covers Python, JavaScript/TypeScript, Go, Java/Kotlin, C/C++, C#, Ruby, and Swift. Supports \"run all\" (security-and-quality + security-experimental) and \"important only\" (high-precision) scan modes, and creates data extension models for project-specific sources and sinks. For fast single-file pattern matching, or when no build is available for a compiled language, use the semgrep skill; to parse SARIF that already exists rather than produce it, use the sarif-parsing skill.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/static-analysis/skills/codeql/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/static-analysis/skills/codeql/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/static-analysis/skills/codeql/SKILL.md",
+  "plugins/static-analysis/skills/codeql/references/build-fixes.md",
+  "plugins/static-analysis/skills/codeql/references/diagnostic-query-templates.md",
+  "plugins/static-analysis/skills/codeql/references/extension-yaml-format.md",
+  "plugins/static-analysis/skills/codeql/references/important-only-suite.md",
+  "plugins/static-analysis/skills/codeql/references/language-details.md",
+  "plugins/static-analysis/skills/codeql/references/macos-arm64e-workaround.md",
+  "plugins/static-analysis/skills/codeql/references/performance-tuning.md",
+  "plugins/static-analysis/skills/codeql/references/quality-assessment.md",
+  "plugins/static-analysis/skills/codeql/references/ruleset-catalog.md",
+  "plugins/static-analysis/skills/codeql/references/run-all-suite.md",
+  "plugins/static-analysis/skills/codeql/references/sarif-processing.md",
+  "plugins/static-analysis/skills/codeql/references/threat-models.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-bash",
+   "description": "Ejecutar `bash` para los scripts incluidos."
+  },
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/static-analysis/skills/codeql/SKILL.md"
+  },
+  {
+   "concept": "programa-bash",
+   "resolved_by": "requirement:programa-bash"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/static-analysis/skills/codeql/SKILL.md"
+ }
+}

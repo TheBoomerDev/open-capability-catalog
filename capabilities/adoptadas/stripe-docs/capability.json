@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "stripe",
+ "id": "stripe-docs",
+ "version": "1.0.0",
+ "name": "stripe-docs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/stripe/ai",
+  "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+  "path": "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user or agent needs to read, search, or look up Stripe documentation or API reference. Prefer this over curl or WebFetch for any docs.stripe.com content. Use to fetch gated documentation.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+ ],
+ "procedure": [
+  "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+ ],
+ "judgment": [
+  "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "providers/cursor/plugin/skills/stripe-docs/SKILL.md"
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "revisar-seguridad",
+  "version": "1.0.0",
+  "name": "Revisar la seguridad",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "security",
+    "owasp",
+    "vulnerability",
+    "audit"
+  ],
+  "related": [
+    "savia-command-security-review",
+    "savia-skill-adversarial-security",
+    "savia-command-threat-model",
+    "cloudflare-security-audit",
+    "trailofbits-fp-check"
+  ],
+  "sources": [
+    {
+      "name": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/security-review/SKILL.md",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "path": "skills/security-review/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Certeza, valores que controla el servidor y qué no señalar"
+    },
+    {
+      "name": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill/blob/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/SKILL.md",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "path": "skills/security-audit/SKILL.md",
+      "license": "MIT",
+      "contributes": "Ciclo de vida, rutas hermanas y lecturas distintas de una entrada"
+    },
+    {
+      "name": "gonzalezpazmonica/savia-cortex",
+      "url": "https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/contracts/threat-model-v0.md",
+      "commit": "745db9eadbbe2218c49775869588b14169758c96",
+      "path": "docs/contracts/threat-model-v0.md",
+      "license": "MIT",
+      "contributes": "Amenazas propias de la memoria de un asistente"
+    }
+  ],
+  "family": {
+    "purpose": "Busca vulnerabilidades explotables siguiendo los datos desde quien puede atacarlos y descarta falsos positivos. Úsala para revisar código, una PR o un hallazgo de un escáner desde el punto de vista de la seguridad (security review, vulnerability, OWASP, audit, false positive).",
+    "inputs": [
+      "Código o cambio a revisar, con autorización para analizarlo",
+      "Contexto de despliegue, si se conoce"
+    ],
+    "outputs": [
+      "Hallazgos con camino de ataque demostrado, y lista de lo descartado y lo no verificado"
+    ],
+    "exclusions": [
+      "Atacar sistemas en marcha",
+      "Certificar que un sistema es seguro"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "No consta autorización para analizar el sistema"
+    ],
+    "prohibitions": [
+      "Ejecutar pruebas contra sistemas ajenos o en producción sin permiso"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

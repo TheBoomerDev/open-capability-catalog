@@ -1,0 +1,81 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "detectar-criterio-ausente",
+  "version": "1.0.0",
+  "name": "Detectar dónde falta criterio",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "disagreement",
+    "policy",
+    "consensus",
+    "guidelines"
+  ],
+  "related": [
+    "savia-skill-consensus-validation",
+    "savia-agent-reconciler",
+    "pedir-una-decision"
+  ],
+  "sources": [
+    {
+      "name": "Savia Labs",
+      "contributes": "Divergencia entre instancias, con datos sintéticos; taxonomía de parones y segunda lectura a ciegas"
+    }
+  ],
+  "family": {
+    "purpose": "Usa los desacuerdos entre revisores, agentes o equipos para localizar reglas ambiguas o ausentes y proponer una decisión. Úsala cuando dos personas o agentes resuelven igual caso de forma distinta o las etiquetas no coinciden (disagreement, inter-rater, policy gap, guidelines, consensus).",
+    "inputs": [
+      "Los mismos casos resueltos por dos o más partes, sin verse"
+    ],
+    "outputs": [
+      "Casos en desacuerdo, causa y propuesta de criterio para quien decide"
+    ],
+    "exclusions": [
+      "Elegir por votación quién tiene razón"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "Falta información que cambiaría el resultado y no se puede obtener con los permisos dados."
+    ],
+    "prohibitions": [
+      "Activar por su cuenta el criterio propuesto"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

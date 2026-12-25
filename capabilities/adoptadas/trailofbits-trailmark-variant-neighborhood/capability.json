@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "trailofbits",
+ "id": "trailofbits-trailmark-variant-neighborhood",
+ "version": "1.0.0",
+ "name": "trailmark-variant-neighborhood",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/trailofbits/skills",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "path": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expands one confirmed or suspected vulnerability into a Trailmark graph neighborhood of variant candidates by finding sibling functions, shared callers and callees, common sensitive sinks, common entrypoint paths, interface implementations, override relationships, type/reference neighbors, and structurally similar nodes. Use after one issue is found to seed variant-analysis, semgrep-rule-creator, static-analysis, or manual review with graph-derived candidate locations.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md",
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/references/neighborhood-patterns.md",
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/references/output-format.md",
+  "plugins/trailmark/skills/trailmark-variant-neighborhood/references/ranking.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/trailmark/skills/trailmark-variant-neighborhood/SKILL.md"
+ }
+}

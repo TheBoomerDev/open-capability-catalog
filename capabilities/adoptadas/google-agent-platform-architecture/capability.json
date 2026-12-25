@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-agent-platform-architecture",
+ "version": "1.0.0",
+ "name": "agent-platform-architecture",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/agent-platform-architecture/SKILL.md"
+ },
+ "family": {
+  "purpose": "Designs, engineers, and validates enterprise Gemini platform architectures. Use when designing multi-project hierarchies (Host, Central Governance Hub, Runtime Spoke, Tool/MCP Spoke), configuring Agent Gateway, authoring Agent Connectivity Templates (ALL_TRAFFIC vs PRIVATE_RANGES_ONLY), deploying Secure Web Proxy (SWP) with Policy-Based Routing (PBR) or Cross-Cloud mTLS Egress Hubs, configuring Private CA TrustConfig with Internal ALB + Serverless NEG, implementing Unified Access Policies (UAP Policy V2 CEL) and Semantic Governance (SGP), configuring 3P IdP Token Exchange (EntraID/Ping/Okta via ext_proc + STS) or Agent Identity Auth Manager (SPIFFE), enforcing Model Armor Floor Settings and Fail-Closed guardrails, deploying Cross-Project Registry sync, binding ADK agents on Agent Runtime, or executing Day-2 lifecycle operations. Don't use for read-only live log triage or incident diagnosis, or generic Google Cloud Identity and Access Management (IAM) debugging.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for read-only live log triage or incident diagnosis, or generic Google Cloud Identity and Access Management (IAM) debugging."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/agent-platform-architecture/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/agent-platform-architecture/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/agent-platform-architecture/SKILL.md",
+  "skills/cloud/agent-platform-architecture/references/agent_gateway_and_act.md",
+  "skills/cloud/agent-platform-architecture/references/agent_runtime_and_identity.md",
+  "skills/cloud/agent-platform-architecture/references/attribution.md",
+  "skills/cloud/agent-platform-architecture/references/egress_routing_and_swp.md",
+  "skills/cloud/agent-platform-architecture/references/governance_security_policies.md",
+  "skills/cloud/agent-platform-architecture/references/ingress_patterns_and_rewrites.md",
+  "skills/cloud/agent-platform-architecture/references/registry_and_federation.md",
+  "skills/cloud/agent-platform-architecture/references/topologies_and_project_layouts.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/agent-platform-architecture/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/agent-platform-architecture/SKILL.md"
+ }
+}

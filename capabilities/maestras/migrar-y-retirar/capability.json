@@ -1,0 +1,109 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "migrar-y-retirar",
+  "version": "1.0.0",
+  "name": "Migrar y retirar",
+  "kind": "skill",
+  "license": "CC-BY-4.0",
+  "tags": [
+    "migration",
+    "deprecation",
+    "legacy",
+    "upgrade"
+  ],
+  "related": [
+    "conectar-o-retirar",
+    "savia-command-legacy-assess",
+    "savia-command-platform-migrate"
+  ],
+  "sources": [
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/deprecation-and-migration/SKILL.md",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "path": "skills/deprecation-and-migration/SKILL.md",
+      "license": "MIT",
+      "contributes": "Decidir, responsabilidad de quien retira y fases"
+    },
+    {
+      "name": "backnotprop/pstack",
+      "url": "https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "commit": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+      "path": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "license": "MIT",
+      "contributes": "Migrar a quienes llaman y borrar después"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/to-tickets/SKILL.md",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "license": "MIT",
+      "contributes": "Ampliar y contraer"
+    },
+    {
+      "name": "Savia Labs",
+      "contributes": "Consumidores que la búsqueda textual no ve"
+    }
+  ],
+  "family": {
+    "purpose": "Sustituye o elimina código, APIs, datos o servicios sin dejar a nadie atrás y con vuelta atrás. Úsala al reemplazar una librería, cambiar un esquema, apagar una función o quitar código muerto (migration, deprecation, legacy, sunset, upgrade).",
+    "inputs": [
+      "Lo que se retira y su sustituto",
+      "Acceso al código y, si existen, a los datos de uso"
+    ],
+    "outputs": [
+      "Migración por fases con comprobación, y retirada demostrada"
+    ],
+    "exclusions": [
+      "Actualizaciones menores sin cambio de comportamiento"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "casos.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Modifica o elimina código y datos."
+    ],
+    "stop_conditions": [
+      "No hay vuelta atrás comprobada",
+      "Aparece un consumidor desconocido"
+    ],
+    "prohibitions": [
+      "Borrar datos sin autorización expresa y copia restaurada"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Síntesis de criterios leídos en las fuentes citadas. No se ha medido su efecto en ningún harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedimiento y criterio",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "casos para comprobarla",
+      "resolved_by": "casos.md"
+    },
+    {
+      "concept": "procedencia de cada criterio",
+      "resolved_by": "procedencia.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

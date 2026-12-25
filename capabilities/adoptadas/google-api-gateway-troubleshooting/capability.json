@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-api-gateway-troubleshooting",
+ "version": "1.0.0",
+ "name": "api-gateway-troubleshooting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses failing requests and deployment errors on Google Cloud API Gateway. Use when calls through a gateway return 4xx or 5xx errors, including 429 and other quota errors, time out, or fail a CORS preflight; when `api-configs create` fails with a service account, concurrency, or limit error, or `gateways create` or `gateways update` fails; when a custom domain, load balancer, or TLS finding involves a gateway; or when the user asks if Google is at fault. Don't use for Apigee, Cloud Endpoints, or GKE Gateway API. For OpenAPI errors from `api-configs create`, use api-gateway-openapi-spec-authoring; for setting up or changing API keys, JWTs, or quotas, use api-gateway-backend-security-and-rate-limiting; for MCP `/mcp` errors, use api-gateway-mcp-server.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for Apigee, Cloud Endpoints, or GKE Gateway API."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/api-gateway-troubleshooting/SKILL.md",
+  "skills/cloud/api-gateway-troubleshooting/references/attribution.md",
+  "skills/cloud/api-gateway-troubleshooting/references/auth-errors.md",
+  "skills/cloud/api-gateway-troubleshooting/references/backend-routing-and-timeouts.md",
+  "skills/cloud/api-gateway-troubleshooting/references/config-deployment-errors.md",
+  "skills/cloud/api-gateway-troubleshooting/references/limits-and-escalation.md",
+  "skills/cloud/api-gateway-troubleshooting/references/networking-domains-tls.md",
+  "skills/cloud/api-gateway-troubleshooting/references/triage-and-logs.md"
+ ],
+ "requirements": [
+  {
+   "id": "programa-python3",
+   "description": "Ejecutar `python3` para los scripts incluidos."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+  },
+  {
+   "concept": "programa-python3",
+   "resolved_by": "requirement:programa-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/api-gateway-troubleshooting/SKILL.md"
+ }
+}

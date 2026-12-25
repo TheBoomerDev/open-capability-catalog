@@ -1,0 +1,9 @@
+# Procedencia: Contrato de ejecución
+
+El texto es nuevo. Las fuentes aportan criterio; no se ha copiado su redacción.
+
+| Fuente | Qué aporta | Licencia |
+|---|---|---|
+| [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/.claude/skills/contrato/SKILL.md) | Estructura, enmiendas y repaso | MIT |
+| [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/README.md) | Niveles E0–E4 y huella | MIT |
+| [gonzalezpazmonica/savia-cortex](https://github.com/gonzalezpazmonica/savia-cortex/blob/745db9eadbbe2218c49775869588b14169758c96/docs/contracts/execution-contract.md) | Condiciones de parada | MIT |

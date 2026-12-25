@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dotnet",
+ "id": "dotnet-nuget-trusted-publishing",
+ "version": "1.0.0",
+ "name": "nuget-trusted-publishing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dotnet/skills",
+  "commit": "33c0c744b09ba5c8c0f73b0ec12cbedbc8806412",
+  "path": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up NuGet trusted publishing (OIDC) on a GitHub Actions repo — replaces long-lived API keys with short-lived tokens. USE FOR: trusted publishing, NuGet OIDC, keyless NuGet publish, migrate from NuGet API key, NuGet/login, secure NuGet publishing. DO NOT USE FOR: publishing to private feeds or Azure Artifacts (OIDC is nuget.org only). INVOKES: shell (powershell or bash), edit, create, ask_user for guided repo setup.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "DO NOT USE FOR: publishing to private feeds or Azure Artifacts (OIDC is nuget.org only)."
+  ]
+ },
+ "semantics": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md",
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/references/package-types.md",
+  "plugins/dotnet-advanced/skills/nuget-trusted-publishing/references/publish-workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "entorno-nuget-api-key",
+   "description": "Variable de entorno `NUGET_API_KEY`, si se usa esa integración."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+  },
+  {
+   "concept": "entorno-nuget-api-key",
+   "resolved_by": "requirement:entorno-nuget-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dotnet-advanced/skills/nuget-trusted-publishing/SKILL.md"
+ }
+}

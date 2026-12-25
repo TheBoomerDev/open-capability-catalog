@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-azure-app-onboard-prereq",
+ "version": "1.0.0",
+ "name": "azure-app-onboard-prereq",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "path": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess whether source code is ready to deploy to Azure — the check BEFORE infrastructure work. Evaluates build health, app completeness, dependencies and local services, stack compatibility, and deployment feasibility. Answers questions about what your app needs before it can be deployed — frameworks, dependencies, and configuration. Checks whether dependencies are compatible and identifies deployment blockers and unsupported frameworks. WHEN: \"evaluate my repo\", \"is my app ready to deploy\", \"what does my app need to deploy\", \"what do I need before deploying\", \"does my app need\", \"can I ship this to Azure\", \"scan my repo for issues\", \"is this app deployable\", \"check if my app is ready for Azure\", \"do I need a Dockerfile\", \"what's blocking my deployment\", \"are there any blockers\", \"are my dependencies compatible\", \"does Azure support my framework\", \"what needs to change before deploying\", \"check my app configuration\".",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Encargos ajenos al propósito declarado. El original no fija exclusiones en su descripción."
+  ]
+ },
+ "semantics": [
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md"
+ ],
+ "procedure": [
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md"
+ ],
+ "judgment": [
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/build-check.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/cloud-sdk-migration.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/completeness-check.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/component-mapping.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/deployability-check.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/prereq-artifacts.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/readiness-gate.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/remediation-protocol.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/session-protocol.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/subagent-starter-scaffold.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/subscription-resolution.md",
+  ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/references/zero-code-path.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq/SKILL.md"
+ }
+}

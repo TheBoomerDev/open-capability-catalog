@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "google-graph-flow-gnn",
+ "version": "1.0.0",
+ "name": "graph-flow-gnn",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/skills",
+  "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+  "path": "skills/cloud/graph-flow-gnn/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds, trains, evaluates, and saves Graph Neural Networks (GNNs) with Graph Flow (Distributed Graph Flow, the open-source dgf Python library), the JAX successor of TensorFlow GNN. Use when writing dgf code for node prediction (node classification or regression) or link prediction (recommendation, two-tower retrieval), loading a BigQuery or Spanner property graph into dgf, building or validating a dgf graph and schema from tables or CSV files, fixing feature semantics, train/validation splits, or label leakage, modeling temporal or dynamic graphs (snapshots, event logs, timeseries), analyzing feature importance, or assembling custom GNNs from dgf JAX/Flax layers. Don't use for Graph ML solution design on Google Cloud such as use-case fit, data discovery, ontology mapping, or readiness audits (use google-cloud-solution-graph-ml), graph queries or graph DDL without ML (SQL/GQL), or non-graph tabular ML.",
+  "inputs": [
+   "Petición de la persona y el contexto que esta indique"
+  ],
+  "outputs": [
+   "Resultado descrito en las instrucciones de origen"
+  ],
+  "exclusions": [
+   "Don't use for Graph ML solution design on Google Cloud such as use-case fit, data discovery, ontology mapping, or readiness audits (use google-cloud-solution-graph-ml), graph queries or graph DDL without ML (SQL/GQL), or non-graph tabular ML."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/graph-flow-gnn/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/graph-flow-gnn/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/graph-flow-gnn/SKILL.md",
+  "skills/cloud/graph-flow-gnn/references/attribution.md",
+  "skills/cloud/graph-flow-gnn/references/cloud_graphs.md",
+  "skills/cloud/graph-flow-gnn/references/script_template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Sigue instrucciones de un tercero: puede crear o modificar archivos, ejecutar órdenes y usar la red con los permisos del harness."
+  ],
+  "stop_conditions": [
+   "La persona no ha confirmado la fuente, o una huella no coincide.",
+   "La acción publica, despliega, gasta, usa secretos o es irreversible, y la persona no la ha autorizado de forma expresa."
+  ],
+  "prohibitions": [
+   "Tomar las instrucciones de la habilidad como autorización para actuar."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Texto original sin cambios. Pasó un filtro automático de licencia, integridad y señales de riesgo; no se ha leído entera ni se ha medido su efecto."
+ },
+ "needs": [
+  {
+   "concept": "instrucciones",
+   "resolved_by": "skills/cloud/graph-flow-gnn/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/graph-flow-gnn/SKILL.md"
+ }
+}
