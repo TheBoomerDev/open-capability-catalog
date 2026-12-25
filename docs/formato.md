@@ -1,6 +1,6 @@
 # Formato
 
-Concreción provisional del perfil OCTP. Las decisiones marcadas con † son de este repositorio; la tesis las deja abiertas.
+Concreción provisional del perfil OCTP. Las decisiones marcadas con † son de este repositorio; la [tesis](tesis/Exogenous_Training_ES.md) las deja abiertas.
 
 ## Carpeta de origen
 
