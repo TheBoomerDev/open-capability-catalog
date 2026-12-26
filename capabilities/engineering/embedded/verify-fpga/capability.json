@@ -51,6 +51,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "formal",
+        "run": "sby -f <configuration>.sby",
+        "does": "proves or refutes the property, with a counterexample",
+        "checks": "it ends in PASS or gives a trace"
+      },
+      {
+        "name": "lint",
+        "run": "verilator --lint-only -Wall <file>",
+        "does": "reports what a rule decides"
+      }
+    ],
+    "model_for": "which property states the requirement"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

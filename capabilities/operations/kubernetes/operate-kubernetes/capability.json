@@ -52,6 +52,28 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "events",
+        "run": "kubectl get events --sort-by=.lastTimestamp -A",
+        "does": "puts the cluster's own account in order of time",
+        "instead_of": "asking the cluster question by question"
+      },
+      {
+        "name": "the object",
+        "run": "kubectl describe <kind>/<name>",
+        "does": "gives its state and its last conditions"
+      },
+      {
+        "name": "difference",
+        "run": "kubectl diff -f <manifest>",
+        "does": "says what applying would change",
+        "checks": "exit code 1 means there are differences"
+      }
+    ],
+    "model_for": "whether the change is safe now, and what it would leave broken"
+  },
   "requirements": [],
   "limits": {
     "effects": [

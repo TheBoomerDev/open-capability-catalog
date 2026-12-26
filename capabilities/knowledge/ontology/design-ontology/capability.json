@@ -85,6 +85,27 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "syntax",
+        "run": "riot --validate <file>",
+        "does": "says whether the graph parses",
+        "checks": "no output means it is valid"
+      },
+      {
+        "name": "shapes",
+        "run": "shacl validate --shapes <shapes> --data <data>",
+        "does": "checks the data against the declared shapes"
+      },
+      {
+        "name": "report",
+        "run": "robot report --input <file>",
+        "does": "reports the quality problems a rule already knows"
+      }
+    ],
+    "model_for": "the distinctions the domain needs, which no validator supplies"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

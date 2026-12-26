@@ -82,6 +82,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "size",
+        "run": "wc -c <file>",
+        "does": "says what a file would cost before loading it",
+        "instead_of": "loading it to find out"
+      },
+      {
+        "name": "tokens",
+        "run": "python3 -c \"import tiktoken,sys; print(len(tiktoken.get_encoding('cl100k_base').encode(open(sys.argv[1]).read())))\" <file>",
+        "does": "counts the tokens exactly"
+      }
+    ],
+    "model_for": "deciding what deserves to be in the context"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

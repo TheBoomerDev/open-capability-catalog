@@ -84,6 +84,23 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "hledger",
+        "run": "hledger -f <file> balance --tree",
+        "does": "adds up the entries without a single arithmetic error",
+        "instead_of": "adding amounts in the answer",
+        "checks": "assets minus liabilities equals equity"
+      },
+      {
+        "name": "check",
+        "run": "hledger -f <file> check accounts ordereddates balanced",
+        "does": "says whether the books hold"
+      }
+    ],
+    "model_for": "which account each entry belongs to, and what the figure means"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

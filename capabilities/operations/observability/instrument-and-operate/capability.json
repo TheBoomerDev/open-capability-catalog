@@ -65,6 +65,21 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "collector",
+        "run": "otelcol validate --config <file>",
+        "does": "checks the pipeline before deploying it"
+      },
+      {
+        "name": "query",
+        "run": "promtool query range <url> '<expression>' --start=<t0> --end=<t1>",
+        "does": "brings the numbers of the window"
+      }
+    ],
+    "model_for": "what to instrument, and what each series is worth"
+  },
   "requirements": [],
   "limits": {
     "effects": [

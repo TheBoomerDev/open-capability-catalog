@@ -78,6 +78,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "ngspice",
+        "run": "ngspice -b <netlist>",
+        "does": "simulates the circuit and gives the operating point",
+        "instead_of": "reasoning about the voltages"
+      },
+      {
+        "name": "rules",
+        "run": "kicad-cli pcb drc <board>",
+        "does": "checks the design rules"
+      }
+    ],
+    "model_for": "the topology, the margins and what the simulation leaves out"
+  },
   "requirements": [],
   "limits": {
     "effects": [

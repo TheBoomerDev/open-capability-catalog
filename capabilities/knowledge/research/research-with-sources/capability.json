@@ -80,6 +80,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "metadata",
+        "run": "curl -sS 'https://api.crossref.org/works/<doi>'",
+        "does": "brings the exact reference from its registry",
+        "instead_of": "citing from memory and getting the year wrong"
+      },
+      {
+        "name": "retraction",
+        "run": "curl -sS 'https://api.labs.crossref.org/data/retractionwatch?doi=<doi>'",
+        "does": "says whether it was retracted"
+      }
+    ],
+    "model_for": "what the source supports, and what it does not"
+  },
   "requirements": [],
   "limits": {
     "effects": [

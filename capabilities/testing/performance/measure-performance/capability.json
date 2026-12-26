@@ -73,6 +73,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "hyperfine",
+        "run": "hyperfine --warmup 3 '<command>'",
+        "does": "measures the time with its variance",
+        "instead_of": "estimating the cost from the code"
+      },
+      {
+        "name": "profile",
+        "run": "py-spy record -o profile.svg -- <command>",
+        "does": "says where the time goes"
+      }
+    ],
+    "model_for": "which measurement answers the question, and what to change"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

@@ -90,6 +90,29 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "git ls-files",
+        "run": "git ls-files '*.py' '*.cs' '*.ts'",
+        "does": "lists what the repository actually holds",
+        "instead_of": "guessing the layout from a few files"
+      },
+      {
+        "name": "ripgrep",
+        "run": "rg -n --no-heading '<symbol>'",
+        "does": "finds every use of a symbol, with its line",
+        "instead_of": "reading whole files into the context",
+        "checks": "exit code 1 means the symbol is not there"
+      },
+      {
+        "name": "ctags",
+        "run": "ctags -R --output-format=json .",
+        "does": "writes the index of definitions once, to be queried many times"
+      }
+    ],
+    "model_for": "deciding which symbols carry the design, and what the layout implies"
+  },
   "requirements": [],
   "limits": {
     "effects": [

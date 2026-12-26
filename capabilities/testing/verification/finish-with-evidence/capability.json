@@ -75,6 +75,23 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "clean tree",
+        "run": "git status --porcelain",
+        "does": "says what is uncommitted, with no prose",
+        "checks": "no output means nothing is left behind"
+      },
+      {
+        "name": "the suite",
+        "run": "<the project's test command>",
+        "does": "gives the exit code that the delivery claims",
+        "instead_of": "stating that it works"
+      }
+    ],
+    "model_for": "whether that evidence is the one the delivery needed"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

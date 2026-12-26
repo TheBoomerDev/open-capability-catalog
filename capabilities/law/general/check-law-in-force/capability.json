@@ -72,6 +72,18 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "consolidated text",
+        "run": "curl -sS 'https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/<id>/texto'  # for the EU: EUR-Lex",
+        "does": "brings the text as it stands today, with its changes",
+        "instead_of": "quoting an article from memory",
+        "checks": "its date of consolidation is later than the last amendment"
+      }
+    ],
+    "model_for": "which rule applies to the case, and how it is read"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

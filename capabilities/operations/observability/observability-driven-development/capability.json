@@ -70,6 +70,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "rules",
+        "run": "promtool check rules <file>",
+        "does": "validates the alerts before they reach production",
+        "checks": "it says SUCCESS"
+      },
+      {
+        "name": "query",
+        "run": "promtool query instant <url> '<expression>'",
+        "does": "answers with the series, not with an opinion"
+      }
+    ],
+    "model_for": "which signal says that the service is serving"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

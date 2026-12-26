@@ -76,6 +76,26 @@ python3 tools/capabilities.py profession "soy fontanero"
 
 216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
+## Burning tokens is the last resort
+
+A model that counts rows, adds amounts, resolves an equation or looks up a tariff is doing by inference what a program
+does by construction. So a Capability can declare the tool that resolves the mechanical part of its purpose, and what
+is left for judgement:
+
+```
+$ python3 tools/capabilities.py load --brief debug-root-cause
+[debug-root-cause]
+Deterministic route first, before the method:
+    `git bisect start <bad> <good> && git bisect run <test command>` — finds the commit that broke it, by halving.
+    Instead of reading the history and reasoning about which change is to blame. Worked if it ends naming one commit
+    Left for judgement: the hypothesis of why that change breaks it, and what else it breaks
+```
+
+The route is printed before the method, search marks those results `[tool]`, and the ranking prefers them when two
+Capabilities serve the same job. The catalogue describes the route and never runs it: the command is a description the
+host executes under its own permissions. A Capability whose whole purpose is judgement says so instead, with the
+reason. **[How it works](docs/determinism.md)**
+
 ## It adapts to what you want
 
 Say what you want and the harness moves from the state it is in to the one that needs, without filling the context or touching your work:

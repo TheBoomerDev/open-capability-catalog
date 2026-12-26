@@ -52,6 +52,32 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "path",
+        "run": "mtr -rwc 100 <host>",
+        "does": "measures loss and latency per hop",
+        "instead_of": "guessing where it breaks"
+      },
+      {
+        "name": "names",
+        "run": "dig +trace <name>",
+        "does": "follows the resolution from the root"
+      },
+      {
+        "name": "sockets",
+        "run": "ss -tulpn",
+        "does": "says who is listening"
+      },
+      {
+        "name": "request",
+        "run": "curl -sS -o /dev/null -w '%{http_code} %{time_total}\\n' <url>",
+        "does": "separates the slow step from the failing one"
+      }
+    ],
+    "model_for": "which measurement to take next, and what the pattern means"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

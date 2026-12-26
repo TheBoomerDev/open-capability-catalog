@@ -39,6 +39,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
 | hands | Bringing the linked harness never overwrites what is there | `test_harness.test_never_overwrites` |
+| hands | Where a tool resolves the mechanical part, the method does not come first | `test_determinism.test_the_route_comes_before_the_method` |
 | will | It leaves the project as it was, byte by byte | `test_evolve.test_never_touches_the_project` |
 | will | Every change can be undone | `test_evolve.test_undo` |
 | will | Experience can lower a Capability, never grant it anything | `test_evolve.test_only_verified_failures_lower` |

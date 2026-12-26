@@ -19,6 +19,9 @@ DATA, MAP = ROOT / "map/professions.json", ROOT / "map/professions.scm"
 TOP = 12
 # Weights of the three parts of the score. They add up to 1 and are stated in docs/professions.md.
 VALUE, DEMAND, FRESHNESS = 0.60, 0.25, 0.15
+TOOLED = 0.05  # burning tokens is the last resort: of two Capabilities that serve the same job, the one that names
+# the tool that resolves it deterministically goes first. A preference, not a requirement: most trades have method
+# where no tool exists, and a route nobody wrote down is not a worse method.
 FLOOR = 0.30  # below this likeness to every job of the trade, it is not its Capability
 WIDE = 40  # jobs across all trades above which it is a general method, not one of this trade
 
@@ -125,6 +128,8 @@ def rank(caps=None, profs=None, encoder=None):
             general = max(0.0, math.log1p(max(0, served.get(c["id"], 0) - WIDE)) / 10)
             value = 0.7 * max(0.0, min(1.0, fit)) + 0.3 * good[i]
             score = VALUE * value + DEMAND * demand + FRESHNESS * fresh[i] - general
+            if (c.get("determinism") or {}).get("tools"):
+                score += TOOLED
             rowsp.append((round(score, 3), c["id"], round(fit, 3), round(demand, 3), fresh[i]))
         rowsp.sort(key=lambda r: (-r[0], r[1]))
         keep = [r for r in rowsp if r[2] >= FLOOR] or rowsp

@@ -245,6 +245,7 @@ def build_index(root=ROOT):
             "tags": d.get("tags", []), "related": d.get("related", []), "evidence": d["evidence"]["status"],
             "routes": sorted(d["entrypoints"]), "entry": d["entrypoints"].get("operational") or d["entrypoints"]["cognitive"],
             **({"improves": d["improves"]} if d.get("improves") else {}),
+            **({"determinism": d["determinism"]} if d.get("determinism") else {}),
             **({"remote": read_json(remote.read_bytes(), REMOTE)["source"]} if remote.is_file() else
                {"entries": read_json(shared.read_bytes(), SHARED)["entries"] if shared.is_file() else own}),
             **({"origin": d["origin"]} if "origin" in d else {}),
