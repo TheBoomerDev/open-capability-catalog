@@ -1,7 +1,7 @@
 # Capability map
-> 775e6f354d48 | 6649 Capabilities | next: map/<domain>.scm
+> 5ae7eaeaf4a5 | 6650 Capabilities | next: map/<domain>.scm
 
-software (293) — Write, change, review or understand code
+software (294) — Write, change, review or understand code
 testing (242) — Decide what to test, write tests or judge a test suite
 delivery (313) — Define what to build, plan it and follow it up
 agents (476) — Design, direct, limit or evaluate agents
