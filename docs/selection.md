@@ -24,6 +24,12 @@ The result is 106 adopted sources, plus the judgement of others in the syntheses
 
 4. **Harnesses that evolve**: nine more on self-improving agents. Only [archify](https://github.com/tt-a1i/archify), which draws systems, was adopted. The judgement of the rest is in `evolve-harness`.
 
+## Who else is doing this
+
+A survey of the other catalogues and registries — skills.sh, NVIDIA, Google, Microsoft, OpenAI's Agent Plugins,
+Alibaba, the MCP Registry — and of where this one could federate with them, is in
+[docs/landscape.md](landscape.md).
+
 ## How it is decided
 
 1. **Go to the original.** Aggregators copy other people's skills; they are discarded and the author is sought.
