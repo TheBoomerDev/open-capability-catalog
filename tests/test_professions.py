@@ -38,6 +38,7 @@ class Data(unittest.TestCase):
                     self.assertLessEqual(v, 1.5)
             self.assertEqual([r[1] for r in rows], sorted((r[1] for r in rows), reverse=True), name)
 
+    @unittest.skipUnless(professions.can_rank(), "the ranking needs numpy")
     def test_a_catalogue_without_capabilities_does_not_break_the_build(self):
         order, caps = professions.rank([], self.profs)
         self.assertEqual(caps, {})

@@ -336,6 +336,11 @@ def render_professions(entries):
             names[n.lower()] = p["id"]
         require(p["jobs"], f"{p['id']} has no jobs")
         require(all(re.fullmatch(r"\d{4}", c) for c in p["isco"]), f"{p['id']}: ISCO-08 codes have four digits")
+    if not professions.can_rank():
+        # The ranking needs numpy, which only the maintainer installs. Without it the generated files are kept as they
+        # are, so a build without numpy validates the data and reports no false drift.
+        kept = {f: (ROOT / f).read_text("utf-8") for f in ("map/professions.scm", "catalog/professions.md") if (ROOT / f).exists()}
+        return kept
     order, caps = professions.rank(entries, profs)
     missing = [i for v in order.values() for _, i, *_ in v if i not in caps]
     require(not missing, f"ranking points at Capabilities that do not exist: {missing[:5]}")
