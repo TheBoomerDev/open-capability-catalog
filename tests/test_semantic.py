@@ -24,6 +24,11 @@ class Meaning(unittest.TestCase):
         c.search("\U0001f600 " * 500)
         c.search("x" * 100_000)
 
+    def test_few_texts_wait_for_their_vector(self):
+        # Each one costs every search about 0.15 s, because the small encoder reads it again and again.
+        import build_vectors
+        self.assertLessEqual(len(build_vectors.missing()), 20, "run tools/build_vectors.py --model FOLDER")
+
     def test_a_text_without_vector_still_works(self):
         """Adding a Capability does not require the full model."""
         text = "Waters the vegetable garden when the soil is dry"

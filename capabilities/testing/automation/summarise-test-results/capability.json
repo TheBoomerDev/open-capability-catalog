@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "summarise-test-results",
+  "version": "1.0.0",
+  "name": "Summarise test results",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "junit",
+    "trx",
+    "failures",
+    "results"
+  ],
+  "tool": {
+    "usage": "FILE_OR_FOLDER [--limit N]",
+    "sample": [
+      "results"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Resumir resultados de pruebas",
+      "purpose": "Lee resultados de pruebas en JUnit XML o TRX de .NET y muestra los totales, cada fallo con su mensaje y las pruebas más lentas. Después de ejecutar una batería, en vez de leer su salida."
+    }
+  },
+  "family": {
+    "purpose": "Reads JUnit XML or .NET TRX result files and prints the totals, each failure with its message and the slowest tests. Use it after running a test suite instead of reading its output (failed tests, junit, trx, pytest, dotnet test, surefire).",
+    "inputs": [
+      "JUnit XML or TRX files, or a folder with them"
+    ],
+    "outputs": [
+      "Totals, failures with their message, slowest tests"
+    ],
+    "exclusions": [
+      "Running the tests or explaining why they fail"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

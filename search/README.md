@@ -12,7 +12,7 @@
 2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
 3. `score = 0.5 × purpose + best(need, purpose) + 0.25 / position by words`. A low best score returns nothing; a middling one adds a notice.
 
-A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision.
+A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision and at about 0.15 s per text and search. The tests allow 20.
 
 ## How it was built
 

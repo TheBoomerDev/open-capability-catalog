@@ -27,6 +27,8 @@ connect-or-retire: dead code, unused code, nobody uses it, half finished feature
 
 # software/comprehension
 map-code: code map, understand the repository, what breaks if I change, who calls this function, dependencies between files, avoid re-reading code, codegraph, graphify, acm, hcm, I just joined and need to find my way around the code, where is this handled, what depends on this, give me a tour of the project, how does this part work; mapa del código, entender el repositorio, qué se rompe si cambio, quién llama a esta función, dependencias entre archivos, no releer el código, por dónde empiezo en este proyecto, codegraph, graphify, acm, hcm, acabo de llegar y necesito orientarme en el código, dónde se hace esto, qué depende de esto, enséñame cómo está montado el proyecto, cómo funciona esta parte
+repo-overview: how many lines of code, what languages does this repository use, how big is this project, largest files; cuántas líneas de código, qué lenguajes usa este repositorio, cómo de grande es este proyecto, ficheros más grandes
+code-outline: list the functions of this file, classes and methods with line numbers, where is this function defined, structure of a large source file; lista las funciones de este fichero, clases y métodos con su línea, dónde se define esta función, estructura de un fichero de código grande
 
 # software/databases
 copilot-postgresql-optimization: slow postgres query, postgres index, explain analyze; consulta lenta postgres, índice postgres, explain analyze
@@ -70,6 +72,7 @@ savia-command-sprint-review: sprint demo, sprint review; demo del sprint, sprint
 savia-command-sprint-retro: retrospective, team retro, what went well and what did not, team look back; retrospectiva, retro del equipo, qué ha ido bien y qué no, repaso del equipo
 savia-skill-pbi-decomposition: break down a story, split pbi into tasks, estimate tasks, split this big job so several people can start; descomponer historia, dividir pbi en tareas, estimar tareas, divide este trabajo grande para que varias personas empiecen
 savia-skill-azure-devops-queries: query azure devops, wiql, work items; consultar azure devops, wiql, work items
+count-working-days: working days between two dates, what date is ten business days from now; días laborables entre dos fechas, qué día es dentro de diez días laborables
 
 # delivery/tracking
 savia-command-kpi-dashboard: a screen with the important numbers, dashboard of indicators; una pantalla con los números importantes, cuadro de mando
@@ -150,6 +153,9 @@ microsoft-foundry: azure foundry, agent on azure; azure foundry, agente en azure
 savia-skill-tabular-intelligence: predict from a table, tabular data, classify rows; predecir con una tabla, datos tabulares, clasificar filas
 k-dense-exploratory-data-analysis: explore a csv, analyse data, what is in this data, a spreadsheet with thousands of rows and I want to see what is going on, find patterns in my sales; explorar un csv, analizar datos, qué hay en estos datos, una hoja con miles de filas y quiero ver qué pasa, encontrar patrones en mis ventas
 k-dense-statistical-analysis: which statistical test, significance, regression, statistics; qué test estadístico, significancia, regresión, estadística
+query-table: total by month from a csv, join two csv files, sql over a spreadsheet export, average per group; total por mes de un csv, unir dos csv, sql sobre una exportación, media por grupo
+profile-table: what is in this csv, empty cells and duplicates in a dataset, column types; qué hay en este csv, celdas vacías y duplicados, tipos de las columnas
+compare-json: differences between two json files, what changed in this configuration; diferencias entre dos json, qué ha cambiado en esta configuración
 
 # operations/kubernetes
 operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, aks, gke, networkpolicy, the container restarts all the time; pod no arranca, crashloopbackoff, actualizar clúster, eks, aks, gke, networkpolicy, el contenedor se reinicia continuamente
@@ -163,6 +169,7 @@ savia-command-pipeline-create: every change should go to production by itself, a
 # operations/observability
 observability-driven-development: odd, observe before changing, traces in development, measure whether it helped; odd, observar antes de cambiar, trazas en desarrollo, medir si sirvió
 instrument-and-operate: alerts, metrics, monitor, logs, slo, on call, production dashboard, opentelemetry, find out about failures before users do, warn me when the disk is full; alertas, métricas, monitorizar, logs, slo, guardia, dashboard de producción, enterarme de los fallos antes que los usuarios, avísame cuando se llene el disco
+group-log-lines: what errors are in this log, most repeated messages in a log file, summarise a huge log; qué errores hay en este log, mensajes más repetidos de un registro, resumir un log enorme
 
 # operations/reliability
 recover-service: backups, restore backup, disaster, database deleted, continuity plan, I deleted something important, is there a copy, the server died; copias de seguridad, restaurar backup, desastre, se borró la base de datos, plan de continuidad, he borrado algo importante, hay alguna copia, se ha muerto el servidor
@@ -184,6 +191,7 @@ review-security: is it secure, vulnerability, sql injection, xss, security revie
 defense-threat-modeling: threat model, stride, how would they attack us; modelar amenazas, stride, cómo nos atacarían
 cybersecurity-analyzing-email-headers-for-phishing-investigation: suspicious email, phishing, email headers, is it a scam, a strange message asks me to change an account number, is this message from my bank real; correo sospechoso, phishing, cabeceras del correo, es una estafa, un mensaje raro me pide cambiar un número de cuenta, es de verdad este mensaje de mi banco
 sentry-skill-scanner: scan a skill, malicious skill; escanear una skill, skill maliciosa
+scan-secrets: did I leave a password in the code, find leaked api keys, check for credentials before publishing; me he dejado una contraseña en el código, buscar claves filtradas, mirar si hay credenciales antes de publicar
 
 # security/identity
 control-cloud-identity: who has access, aws permissions, iam, rotate keys, employee leaves with access, oidc, someone left the company and may still get in, who can see this; quién tiene acceso, permisos en aws, iam, rotar claves, se va un empleado con accesos, oidc, alguien dejó la empresa y quizá aún puede entrar, quién puede ver esto
@@ -405,3 +413,9 @@ prepare-and-survive: emergency bag, 72 hour kit, blackout, flood, earthquake, fi
 
 # life/home
 home-assistant-best-practices: home automation, home lights, home assistant, smart home; domótica, luces de casa, home assistant, casa inteligente
+
+# software/documentation
+check-markdown-links: broken links in the docs, dead links in markdown, does any link in the readme fail; enlaces rotos en la documentación, enlaces muertos en markdown, falla algún enlace del readme
+
+# testing/automation
+summarise-test-results: which tests failed, read a junit or trx file, summary of the test run; qué pruebas han fallado, leer un junit o trx, resumen de la ejecución de pruebas

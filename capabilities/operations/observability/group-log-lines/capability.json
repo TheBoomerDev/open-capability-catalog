@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "group-log-lines",
+  "version": "1.0.0",
+  "name": "Group log lines",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "log",
+    "errors",
+    "patterns",
+    "frequency"
+  ],
+  "tool": {
+    "usage": "FILE [--only errors] [--rare] [--limit N]",
+    "sample": [
+      "app.log"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Agrupar líneas de registro",
+      "purpose": "Agrupa las líneas de un registro por su patrón, sin fechas, números ni identificadores, y cuenta cada uno con su primera y última línea. Para saber qué se repite, qué es raro o qué errores hay antes de leerlo."
+    }
+  },
+  "family": {
+    "purpose": "Groups the lines of a log by their pattern, ignoring dates, numbers and identifiers, and counts each one with its first and last line. Use it to find what repeats, what is rare or which errors a large log has before reading it (log analysis, templates, frequency, errors).",
+    "inputs": [
+      "A text log"
+    ],
+    "outputs": [
+      "Patterns with their count, first and last line and one example"
+    ],
+    "exclusions": [
+      "Finding the cause of a failure"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

@@ -1,10 +1,11 @@
 # Testing and quality
-> 74446e045186 | 216 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
+> 4322aa355e99 | 217 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
 
 ## testing/strategy (40) — Strategy, risk and metrics
 ## testing/design (19) — Test design and cases
 test-first — Develops behaviour in short cycles: a failing test, the minimal code and clean-up. Use it to add a feature,…
-## testing/automation (73) — Automated tests and tools
+## testing/automation (74) — Automated tests and tools
+summarise-test-results — Reads JUnit XML or .NET TRX result files and prints the totals, each failure with its message and the…
 ## testing/performance (20) — Performance and load
 measure-performance — Improves speed or consumption from measurements, not hunches, and stops it getting worse later. Use it for…
 ## testing/regression (26) — Regression, flakiness and triage

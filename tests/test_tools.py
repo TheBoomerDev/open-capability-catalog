@@ -1,0 +1,126 @@
+"""The tools of the catalogue keep their word. This is the only place where they run."""
+import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import capabilities, catalog
+
+TOOLS = {c["id"]: c for c in json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"] if c["kind"] == "tool"}
+
+
+def snapshot(folder):
+    return {p.relative_to(folder).as_posix(): (p.read_bytes() if p.is_file() else None, p.stat().st_mtime_ns) for p in folder.rglob("*")}
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.tmp = Path(t.name)
+
+    def run_tool(self, name, *args, cwd=None):
+        c = TOOLS[name]
+        env = {"PATH": os.environ["PATH"], "HOME": str(self.tmp), "LC_ALL": "C.UTF-8", "TZ": "UTC"}
+        cmd = [sys.executable if c["tool"]["file"].endswith(".py") else "sh", str(ROOT / c["path"] / c["tool"]["file"]), *args]
+        done = subprocess.run(cmd, cwd=cwd or self.tmp, env=env, capture_output=True, timeout=60)
+        self.assertNotIn(b"Traceback", done.stderr)
+        return done.returncode, (done.stdout + done.stderr).decode()
+
+    def write(self, **files):
+        for name, body in files.items():
+            (self.tmp / name.replace("__", ".")).write_text(body, "utf-8")
+
+    def test_each_tool_keeps_its_word(self):
+        self.assertGreaterEqual(len(TOOLS), 10)
+        for name, c in TOOLS.items():
+            with self.subTest(name):
+                box = self.tmp / name
+                source = ROOT / c["path"]
+                shutil.copytree(source / "sample", box) if (source / "sample").is_dir() else box.mkdir()
+                before = snapshot(box)
+                first, again = (self.run_tool(name, *c["tool"]["sample"], cwd=box) for _ in range(2))
+                self.assertEqual(first, (0, (source / "expected.txt").read_text("utf-8")))
+                self.assertEqual(first, again)
+                self.assertEqual(snapshot(box), before)
+                self.assertEqual(hashlib.sha256((source / c["tool"]["file"]).read_bytes()).hexdigest(), c["tool"]["sha256"])
+                self.assertLess(len(first[1]), 1600)
+                self.assertEqual(self.run_tool(name, "--help")[0], 0)
+
+    def test_what_is_not_a_tool_is_refused(self):
+        def broken(change):
+            box = self.tmp / "count-working-days"
+            shutil.rmtree(box, ignore_errors=True)
+            shutil.copytree(ROOT / TOOLS["count-working-days"]["path"], box)
+            decl = json.loads((box / "capability.json").read_text("utf-8"))
+            change(box, decl)
+            (box / "capability.json").write_text(json.dumps(decl), "utf-8")
+            with self.assertRaises(catalog.Failure):
+                catalog.load_folder(box)
+
+        broken(lambda b, d: d.pop("tool"))
+        broken(lambda b, d: d.update(kind="skill"))
+        broken(lambda b, d: d["limits"].update(effects=["It writes files."]))
+        broken(lambda b, d: (b / "tool.sh").write_text("#!/bin/sh\n"))
+        broken(lambda b, d: (b / "tool.py").write_text("print(1)\n"))
+        broken(lambda b, d: (b / "tool.py").write_text("#!/usr/bin/env python3\n" + "#" * 40000))
+        broken(lambda b, d: (b / "expected.txt").unlink())
+
+    def test_found_and_explained_without_its_code(self):
+        for query, name in {"total by month from a csv": "query-table", "enlaces rotos en la documentación": "check-markdown-links",
+                            "which tests failed": "summarise-test-results", "días laborables entre dos fechas": "count-working-days"}.items():
+            self.assertEqual(capabilities.search(query, "tool")[0]["id"], name)
+            self.assertIn(name, [c["id"] for c in capabilities.search(query)[:3]])
+        text = capabilities.instructions("query-table", brief=True)
+        self.assertIn("query-table/tool.py", text)
+        self.assertNotIn("import sqlite3", text)
+        self.assertIn("(tool)", capabilities.listing([TOOLS["query-table"]], brief=True))
+
+    def test_a_query_only_reads(self):
+        self.write(t__csv="a;b\n1;007\n2;x\n")
+        self.assertIn("007", self.run_tool("query-table", "SELECT b FROM t WHERE a=1", "t.csv")[1])
+        for sql in ("ATTACH 'z.db' AS z", "DROP TABLE t", "INSERT INTO t VALUES (1,2)", "PRAGMA database_list", "SELECT load_extension('x')"):
+            code, text = self.run_tool("query-table", sql, "t.csv")
+            self.assertEqual((code, "error" in text), (1, True))
+        self.assertFalse((self.tmp / "z.db").exists())
+
+    def test_failures_are_not_hidden(self):
+        self.write(r__xml='<testsuite><testcase name="ok"/><testcase name="ko"><failure message="1 is not 2"/></testcase></testsuite>',
+                   n__trx='<TestRun xmlns="http://x"><Results><UnitTestResult testName="Pay" outcome="Failed" duration="00:00:01.5"><Output><ErrorInfo>'
+                          '<Message>Boom</Message></ErrorInfo></Output></UnitTestResult></Results></TestRun>', cut__xml="<testsuite><testc")
+        code, text = self.run_tool("summarise-test-results", ".")
+        self.assertEqual(code, 1)
+        for part in ("2 failed", "FAILED ko: 1 is not 2", "FAILED Pay: Boom", "not read: cut.xml"):
+            self.assertIn(part, text)
+        (self.tmp / "r.xml").unlink(), (self.tmp / "n.trx").unlink()
+        self.write(ok__xml='<testsuite><testcase name="ok"/></testsuite>')
+        self.assertEqual(self.run_tool("summarise-test-results", ".")[0], 1)
+
+    def test_a_secret_is_found_and_not_repeated(self):
+        value = "k8Jq2vN9" + "xL0pZr"
+        self.write(a__py=f'password = "{value}"\nurl = "postgres://app:{value}@db"\nother = os.environ["PASSWORD"]\n')
+        code, text = self.run_tool("scan-secrets", ".")
+        self.assertEqual((code, "2 possible secrets" in text, value in text), (1, True, False))
+
+    def test_broken_links_are_named(self):
+        self.write(a__md="# Café & té\n[x](gone.md) [y](#café--té) [z](#nope) `[w](no.md)`\n```\n[v](no.md)\n```\n")
+        code, text = self.run_tool("check-markdown-links", ".")
+        self.assertEqual(code, 1)
+        self.assertIn("3 relative links in 1 files, 2 broken", text)
+
+    def test_odd_files_do_not_break_them(self):
+        self.write(null__json="null", deep__json="[" * 100000, empty__csv="", odd__cs="a(" * 5000, odd__md="[" * 60000, big__py="x = (" * 500)
+        (self.tmp / "bytes.csv").write_bytes(b"\xff\xfea,b\n\x001")
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(self.tmp / "pipe.md")
+        for name in ("repo-overview", "code-outline", "check-markdown-links", "scan-secrets"):
+            self.assertEqual(self.run_tool(name, ".")[0], 0, name)
+        for f in ("null.json", "deep.json", "empty.csv", "bytes.csv"):
+            self.run_tool("profile-table", f), self.run_tool("query-table", "SELECT 1", f), self.run_tool("compare-json", f, f)
+        for args in (["2026-02-30", "3"], ["2026-01-02", "2026-01-01"], ["9999-12-30", "9"]):
+            self.assertEqual(self.run_tool("count-working-days", *args)[0], 1)
+        self.assertIn("2025-12-31", self.run_tool("count-working-days", "2026-01-01", "-1")[1])
+
+
+if __name__ == "__main__":
+    unittest.main()
