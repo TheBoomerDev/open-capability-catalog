@@ -16,6 +16,7 @@ savia-agent-terraform-developer: write terraform, create a terraform module; esc
 
 # software/review
 review-code: review pr, pull request, review my branch, before merging, code review, feedback on this code, look at what my colleague changed, is this change good enough, second pair of eyes on my code, check it before we accept it; revisar pr, pull request, revisar rama, antes de fusionar, merge, qué opinas de este código, code review, mira lo que ha cambiado mi compañero, está bien este cambio, otro par de ojos para mi código, comprueba esto antes de aceptarlo
+classify-change-risk: how risky is this change, does this pull request need a human review, risk level of a branch before merging; cómo de arriesgado es este cambio, necesita revisión humana este pull request, nivel de riesgo de una rama antes de fusionar
 
 # software/debugging
 debug-root-cause: bug, broken, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky, it closes by itself, it used to work and now it does not, only fails on some computers, it gives an error and I do not know why, the numbers come out wrong, find out why this fails; bug, falla, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar, se cierra solo, antes iba y ahora no, solo falla en algunos ordenadores, da error y no sé por qué, los números salen mal, averigua por qué falla esto

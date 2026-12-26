@@ -68,7 +68,8 @@ class Tests(unittest.TestCase):
 
     def test_found_and_explained_without_its_code(self):
         for query, name in {"total by month from a csv": "query-table", "enlaces rotos en la documentación": "check-markdown-links",
-                            "which tests failed": "summarise-test-results", "días laborables entre dos fechas": "count-working-days"}.items():
+                            "which tests failed": "summarise-test-results", "días laborables entre dos fechas": "count-working-days",
+                            "how risky is this change": "classify-change-risk"}.items():
             self.assertEqual(capabilities.search(query, "tool")[0]["id"], name)
             self.assertIn(name, [c["id"] for c in capabilities.search(query)[:3]])
         text = capabilities.instructions("query-table", brief=True)
@@ -107,6 +108,35 @@ class Tests(unittest.TestCase):
         code, text = self.run_tool("check-markdown-links", ".")
         self.assertEqual(code, 1)
         self.assertIn("3 relative links in 1 files, 2 broken", text)
+
+    def test_the_risk_of_a_change(self):
+        def risk(*paths):
+            return self.run_tool("classify-change-risk", *paths)[1].split()[1].rstrip(".")
+        for level, paths in {
+            "low": ["docs/a.md", "tests/test_a.py", "src/cart.spec.ts"],
+            "medium": ["src/author.py", "src/keyboard.ts", "package.json", "src/tokenizer.go"],
+            "high": ["src/AuthService.cs", "db/migrations/1.py", ".env.local", "api/openapi.yaml", "odd.xyz"],
+            "critical": [".github/workflows/ci.yml", "infra/main.tf", "AGENTS.md", ".claude/settings.json", "config/prod.json"],
+        }.items():
+            for path in paths:
+                self.assertEqual(risk(path), level, path)
+        self.assertEqual(risk("docs/a.md", "src/a.py", "infra/main.tf"), "critical")
+        self.assertEqual(self.run_tool("classify-change-risk")[0], 1)
+
+    def test_the_risk_of_a_branch_sees_both_names_and_what_is_not_committed(self):
+        def git(*args):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=self.tmp, check=True, capture_output=True)
+        git("init", "-q", "-b", "main")
+        (self.tmp / "auth").mkdir()
+        (self.tmp / "auth/a.py").write_text("x = 1\n" * 30)
+        git("add", "."), git("commit", "-qm", "a"), git("checkout", "-qb", "work"), git("mv", "auth/a.py", "plain.py"), git("commit", "-qam", "b")
+        (self.tmp / "with space.md").write_text("x")
+        text = self.run_tool("classify-change-risk", "--since", "main")[1]
+        for part in ("risk: high", "auth/a.py (access", "plain.py (code)", "with space.md"):
+            self.assertIn(part, text)
+        for ref in ("nope", "--output=x"):
+            self.assertNotEqual(self.run_tool("classify-change-risk", f"--since={ref}")[0], 0)
+        self.assertFalse((self.tmp / "x").exists())
 
     def test_odd_files_do_not_break_them(self):
         self.write(null__json="null", deep__json="[" * 100000, empty__csv="", odd__cs="a(" * 5000, odd__md="[" * 60000, big__py="x = (" * 500)
