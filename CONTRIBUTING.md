@@ -12,8 +12,9 @@ Search first: `python tools/capabilities.py search "what it does"`. If one alrea
 4. Declare in `needs` every concept or resource a decision depends on, and where it is resolved.
 5. Use `not_evaluated` until there are results. With `partial` or `evaluated`, attach the evidence and state its scope.
 6. If it is an entry point, add a line to [`map/routes.scm`](map/routes.scm) with the words people use to ask for it.
-7. Run `python tools/catalog.py index` and `python -m unittest discover -s tests`.
-8. Open a pull request.
+7. Nothing else is needed for search to find it. `python tools/build_vectors.py --model FOLDER` makes it more precise, and the maintainer can run it later.
+8. Run `python tools/catalog.py index` and `python -m unittest discover -s tests`.
+9. Open a pull request.
 
 Review checks whether someone outside the practice can apply it, or at least say precisely what is missing.
 

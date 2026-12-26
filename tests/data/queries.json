@@ -1,5 +1,5 @@
 {
-"note": "Queries and the Capabilities that answer them. An entry matches an identifier or its prefix; an empty list means the search should return nothing. `tuning` was used to adjust the search; `known` was not, but the route signals were written with it in sight, so its result is optimistic; `colloquial` was written afterwards and nothing was adjusted with it; `technical` rephrases the first of those as an agent should.",
+"note": "Queries and what answers them: an identifier or its prefix, or, as a third element, a domain/subdomain. An empty list means the search should return nothing. Search was tuned with `tuning`, `colloquial` and half of `intents`. The needs in map/routes.scm were written with `known` and `symptoms` in sight, so those results are optimistic. `technical` names tasks as an agent should. `intents` comes from the intent tables of Savia. `requests` are requests written by the authors of 105 repositories; `held_out` is a second sample of them, kept apart from training and tuning and measured once.",
 "tuning": [
 [
 "arregla este bug que sale a veces",
@@ -1510,6 +1510,3439 @@
 "manage-people",
 "hr-conflict-resolution"
 ]
+]
+],
+"symptoms": [
+[
+"la aplicación se cierra sola cuando subo una foto grande",
+[
+"debug-root-cause"
+]
+],
+[
+"mi compañero ha tocado cien archivos y me pide que lo mire",
+[
+"review-code",
+"savia-command-pr-",
+"savia-agent-code-reviewer"
+]
+],
+[
+"hay tres copias del mismo trozo por todo el proyecto",
+[
+"simplify-code"
+]
+],
+[
+"no me atrevo a tocar esto porque no sé qué depende de ello",
+[
+"map-code",
+"graphify-",
+"codegraphcontext-",
+"savia-skill-code",
+"savia-skill-agent-code-map"
+]
+],
+[
+"dejar de dar soporte a la versión vieja sin fastidiar a los clientes",
+[
+"migrate-and-retire"
+]
+],
+[
+"cada pantalla tarda una eternidad en abrirse",
+[
+"measure-performance",
+"copilot-web-performance"
+]
+],
+[
+"la batería de comprobaciones a veces sale verde y a veces roja sin cambiar nada",
+[
+"triage-and-prevent-regressions",
+"debug-root-cause",
+"testland-flaky",
+"qa-flaky"
+]
+],
+[
+"cómo sé que lo que me entregan está bien acabado",
+[
+"finish-with-evidence"
+]
+],
+[
+"los usuarios con lector de pantalla no pueden comprar",
+[
+"savia-command-a11y",
+"copilot-accessib",
+"testland-a",
+"qa-accessib"
+]
+],
+[
+"quiero ponerme de acuerdo con mi equipo sobre qué hay que entregar exactamente",
+[
+"specify-and-plan",
+"review-specifications",
+"clarify-before-building"
+]
+],
+[
+"tenemos demasiadas cosas pendientes y no sé por dónde empezar",
+[
+"savia-command-backlog",
+"savia-command-my-focus",
+"savia-command-criticality",
+"savia-command-debt-prioritize",
+"phuryn-prioriti"
+]
+],
+[
+"va a venir la directora y quiere saber cómo vamos",
+[
+"savia-skill-executive-reporting",
+"savia-command-ceo-report",
+"savia-command-report-executive",
+"savia-command-stakeholder",
+"savia-command-project",
+"savia-skill-weekly"
+]
+],
+[
+"hay que elegir entre dos proveedores y nadie se moja",
+[
+"decide-with-reviewable-evidence",
+"ask-for-a-decision"
+]
+],
+[
+"el asistente me da la razón en todo aunque diga tonterías",
+[
+"measure-sycophancy",
+"savia-skill-epistemic"
+]
+],
+[
+"mañana sigo y no quiero volver a explicarlo todo",
+[
+"hand-off-and-resume",
+"savia-command-session-save"
+]
+],
+[
+"quiero dejarlo trabajando mientras duermo",
+[
+"work-in-loop",
+"savia-skill-overnight-sprint"
+]
+],
+[
+"un robot de chat para que los empleados pregunten por las normas de la casa",
+[
+"build-rag"
+]
+],
+[
+"qué inteligencia artificial me conviene para clasificar facturas",
+[
+"compare-and-validate-models"
+]
+],
+[
+"el buscador interno trae documentos que no tienen nada que ver",
+[
+"evaluate-knowledge-retrieval",
+"build-rag"
+]
+],
+[
+"tengo una hoja con miles de ventas y quiero ver qué pasa ahí",
+[
+"k-dense-exploratory-data-analysis",
+"savia-skill-tabular-intelligence",
+"k-dense-statistical"
+]
+],
+[
+"una pantalla con los números importantes del negocio",
+[
+"savia-command-kpi",
+"grafana-",
+"anthropics-"
+]
+],
+[
+"la web no carga y los clientes están llamando",
+[
+"respond-and-learn-from-incidents",
+"savia-command-incident",
+"savia-command-error",
+"sre-",
+"incidents-"
+]
+],
+[
+"nos hemos quedado sin servidor y no sé si hay copia",
+[
+"recover-service"
+]
+],
+[
+"desde la oficina entro y desde casa no",
+[
+"diagnose-network"
+]
+],
+[
+"quiero enterarme de los fallos antes que los usuarios",
+[
+"instrument-and-operate"
+]
+],
+[
+"que cada cambio se suba solo a producción",
+[
+"savia-skill-azure-pipelines",
+"savia-command-pipeline",
+"copilot-",
+"microsoft-",
+"google-",
+"hashicorp-"
+]
+],
+[
+"la factura de la nube se ha disparado",
+[
+"savia-",
+"copilot-",
+"microsoft-",
+"google-",
+"datadog-",
+"aws"
+]
+],
+[
+"se ha ido el informático y no sé a qué tenía acceso",
+[
+"control-cloud-identity",
+"defense-iam-audit"
+]
+],
+[
+"un desconocido me pide por mensaje que cambie el número de cuenta de un proveedor",
+[
+"cybersecurity-",
+"defense-"
+]
+],
+[
+"han cifrado todos los ordenadores y piden dinero",
+[
+"cybersecurity-",
+"defense-incident-triage"
+]
+],
+[
+"he subido sin querer una contraseña a internet",
+[
+"defense-secrets-audit",
+"savia-command-credential-scan",
+"savia-skill-git-secret-scanner",
+"review-security"
+]
+],
+[
+"quiero saber por dónde podría colarse alguien en mi web",
+[
+"review-security",
+"defense-",
+"savia-command-threat-model",
+"savia-skill-pentesting",
+"cybersecurity-"
+]
+],
+[
+"me han contado una cosa y quiero comprobar si es cierta",
+[
+"source-independence",
+"research-with-sources"
+]
+],
+[
+"tengo mil apuntes sueltos y nunca encuentro nada",
+[
+"build-knowledge-dome",
+"cog-",
+"digital-brain-",
+"obsidian-",
+"coreyhaines-second-brain"
+]
+],
+[
+"tenemos fotos antiguas del pueblo y queremos enseñarlas",
+[
+"publish-digital-heritage"
+]
+],
+[
+"cada departamento llama a lo mismo de una forma distinta",
+[
+"design-ontology",
+"savia-skill-ubiquitous-language"
+]
+],
+[
+"el correo me ha quedado muy frío y acartonado",
+[
+"write-with-voice"
+]
+],
+[
+"tengo diez minutos para convencer al comité",
+[
+"make-presentations",
+"startup-pitch-deck"
+]
+],
+[
+"explícalo con un dibujo de cajas y flechas",
+[
+"draw-diagrams",
+"savia-skill-diagram",
+"agents365-drawio",
+"excalidraw"
+]
+],
+[
+"se oye un zumbido de fondo en la grabación",
+[
+"cli-anything-audacity"
+]
+],
+[
+"quiero escuchar este informe mientras conduzco",
+[
+"create-podcast"
+]
+],
+[
+"la gente se pierde al rellenar el formulario",
+[
+"design-interface"
+]
+],
+[
+"quiero que una bola rebote de forma realista en un vídeo",
+[
+"blender-",
+"cli-anything-blender"
+]
+],
+[
+"no sé si el negocio aguanta tres meses más",
+[
+"run-a-business",
+"savia-skill-finance-cash-flow-analyst"
+]
+],
+[
+"nadie abre los correos que mando a mis clientes",
+[
+"coreyhaines-emails"
+]
+],
+[
+"cuánto cobro por mis servicios",
+[
+"coreyhaines-pricing"
+]
+],
+[
+"el banco y mis cuentas no cuadran",
+[
+"keep-accounts",
+"anthropics-reconciliation"
+]
+],
+[
+"han salido mal unos yogures y hay que saber a qué tiendas fueron",
+[
+"trace-supply-chain"
+]
+],
+[
+"el dueño del piso quiere echarme",
+[
+"spanish-law-inmobiliario"
+]
+],
+[
+"mi pareja y yo nos separamos y tenemos un niño",
+[
+"spanish-law-familia"
+]
+],
+[
+"compré un móvil defectuoso y no me devuelven el dinero",
+[
+"spanish-law-consumo"
+]
+],
+[
+"me piden trabajar los domingos sin pagarme más",
+[
+"spanish-law-laboral",
+"savia-skill-labour"
+]
+],
+[
+"alguien usa el nombre de mi tienda",
+[
+"spanish-law-propiedad-intelectual"
+]
+],
+[
+"se han filtrado los datos de nuestros pacientes",
+[
+"spanish-law-proteccion-datos",
+"spanish-law-privacidad",
+"cybersecurity-",
+"defense-"
+]
+],
+[
+"una persona del equipo está quemada y quiere irse",
+[
+"manage-people",
+"hr-",
+"savia-command-burnout",
+"savia-skill-wellbeing"
+]
+],
+[
+"no consigo ponerme a estudiar",
+[
+"apply-evidence-based-psychology"
+]
+],
+[
+"el móvil no me deja concentrarme ni cinco minutos",
+[
+"declared-attention",
+"apply-evidence-based-psychology"
+]
+],
+[
+"que mis alumnos no olviden lo que vimos el mes pasado",
+[
+"education-retrieval-practice",
+"education-spac",
+"prepare-teaching-material"
+]
+],
+[
+"cómo pongo nota a un trabajo en grupo de forma justa",
+[
+"education-criterion-referenced",
+"education-"
+]
+],
+[
+"el resultado del ensayo puede ser casualidad",
+[
+"preregister-experiments",
+"k-dense-statistical"
+]
+],
+[
+"mis tomates se están secando",
+[
+"model-water-and-crops"
+]
+],
+[
+"al enchufar el horno se va la luz",
+[
+"design-electrical-installation"
+]
+],
+[
+"quiero una lucecita que avise cuando se abra la puerta",
+[
+"design-electronic-circuit",
+"esp32-",
+"mcu-",
+"home-assistant-"
+]
+],
+[
+"quiero pagar menos de luz aprovechando el sol",
+[
+"simulate-grid-and-solar",
+"measure-energy-savings"
+]
+],
+[
+"mi abuelo tiene la cara torcida y no habla bien",
+[
+"first-aid"
+]
+],
+[
+"el bebé se ha tragado una moneda y tose",
+[
+"first-aid"
+]
+],
+[
+"anuncian riada y vivo junto al río",
+[
+"prepare-and-survive"
+]
+],
+[
+"the app freezes whenever two people save at once",
+[
+"debug-root-cause"
+]
+],
+[
+"nobody remembers why this module exists",
+[
+"map-code",
+"savia-skill-context-dome",
+"savia-skill-human-code-map",
+"connect-or-retire"
+]
+],
+[
+"our unit tests are green yet customers keep finding bugs",
+[
+"audit-tests-with-mutants",
+"test-first",
+"find-failures-by-diversity",
+"exploratory-",
+"qa-",
+"testland-"
+]
+],
+[
+"what should happen when the customer types nonsense in the form",
+[
+"find-failures-by-diversity",
+"exploratory-",
+"testland-",
+"qa-"
+]
+],
+[
+"I need the boss to sign this off",
+[
+"ask-for-a-decision"
+]
+],
+[
+"split this big piece of work so four of us can start",
+[
+"savia-skill-pbi-decomposition",
+"savia-command-pbi-decompose",
+"specify-and-plan"
+]
+],
+[
+"my instructions file is so long the assistant ignores half of it",
+[
+"prune-instructions"
+]
+],
+[
+"have a few helpers work on this at the same time",
+[
+"orchestrate-agents",
+"savia-skill-parallel-dispatch",
+"savia-skill-dag"
+]
+],
+[
+"I want a colleague's process to become something the assistant can repeat",
+[
+"write-capabilities",
+"savia-skill-write-a-skill",
+"savia-command-skill-propose"
+]
+],
+[
+"which bot answered the customer and what did it look up",
+[
+"trace-agents",
+"savia-command-agent-trace",
+"langfuse-"
+]
+],
+[
+"make the assistant sound like our brand without a long prompt",
+[
+"train-models"
+]
+],
+[
+"the pages are up but nobody can log in since last night",
+[
+"respond-and-learn-from-incidents",
+"savia-command-incident",
+"debug-root-cause",
+"sre-"
+]
+],
+[
+"is anything still broken by yesterday's release",
+[
+"triage-and-prevent-regressions",
+"savia-command-qa-regression"
+]
+],
+[
+"the script wants to destroy twelve machines, is that right",
+[
+"review-infrastructure-change"
+]
+],
+[
+"someone in accounting clicked a dodgy link",
+[
+"cybersecurity-",
+"defense-incident-triage"
+]
+],
+[
+"can people read each other's orders by changing the number in the address",
+[
+"review-security",
+"defense-",
+"trailofbits-",
+"cybersecurity-"
+]
+],
+[
+"two reports disagree about the same number",
+[
+"source-independence",
+"research-with-sources"
+]
+],
+[
+"a picture that shows the steps from order to delivery",
+[
+"draw-diagrams",
+"savia-skill-diagram"
+]
+],
+[
+"make this sound less stiff",
+[
+"write-with-voice"
+]
+],
+[
+"join these clips and add captions",
+[
+"kajisho5-ffmpeg-skill",
+"cli-anything-"
+]
+],
+[
+"I need a bracket to hold a shelf, to print at home",
+[
+"cli-anything-freecad",
+"mechanical-",
+"copilot-freecad",
+"build123d"
+]
+],
+[
+"people leave the site before paying",
+[
+"coreyhaines-",
+"design-interface"
+]
+],
+[
+"would this company be a good buy at that price",
+[
+"anthropics-dcf-model",
+"savia-skill-finance-investment-analyst",
+"anthropics-"
+]
+],
+[
+"an inspector is coming to check how we work",
+[
+"audit-with-evidence",
+"savia-skill-grc",
+"savia-agent-grc"
+]
+],
+[
+"do we have to tell people they are talking to a machine",
+[
+"apply-eu-ai-act"
+]
+],
+[
+"the best candidate went cold after the interview",
+[
+"hr-",
+"manage-people"
+]
+],
+[
+"I freeze when I have to speak to a crowd",
+[
+"apply-evidence-based-psychology"
+]
+],
+[
+"a game for kids to learn the planets",
+[
+"prepare-teaching-material",
+"education-",
+"gamedev-prototype-fast"
+]
+],
+[
+"what medicine papers say about sleep and memory",
+[
+"deepmind-pubmed-database",
+"k-dense-",
+"deepmind-literature"
+]
+],
+[
+"the arm of the machine overshoots and shakes",
+[
+"program-robots",
+"robotics-"
+]
+],
+[
+"she fell off the ladder and is not answering",
+[
+"first-aid"
+]
+],
+[
+"no water or power for days after the storm",
+[
+"prepare-and-survive"
+]
+],
+[
+"qué tal has dormido",
+[]
+],
+[
+"pon música",
+[]
+],
+[
+"te quiero mucho",
+[]
+],
+[
+"cuéntame algo divertido",
+[]
+],
+[
+"quién pintó las meninas",
+[]
+],
+[
+"how old are you",
+[]
+],
+[
+"good morning",
+[]
+],
+[
+"who won the match last night",
+[]
+],
+[
+"what does serendipity mean",
+[]
+],
+[
+"cuánto es siete por ocho",
+[]
+],
+[
+"la aplicación hace cosas raras desde el martes",
+[
+"debug-root-cause",
+"triage-and-prevent-regressions"
+]
+],
+[
+"échame una mano con lo que ha escrito el becario antes de darlo por bueno",
+[
+"review-code"
+]
+],
+[
+"este archivo tiene tres mil líneas y da miedo",
+[
+"simplify-code"
+]
+],
+[
+"acabo de heredar un proyecto y no entiendo nada",
+[
+"map-code",
+"savia-skill",
+"savia-command-onboard",
+"graphify-"
+]
+],
+[
+"los clientes se quejan de que hay que esperar mucho",
+[
+"measure-performance"
+]
+],
+[
+"necesito comprobar lo que pasa si meten letras donde va el precio",
+[
+"find-failures-by-diversity",
+"test-first",
+"exploratory-",
+"testland-",
+"qa-"
+]
+],
+[
+"mi madre no puede leer la letra de esta web",
+[
+"savia-command-a11y",
+"copilot-",
+"testland-a",
+"design-interface"
+]
+],
+[
+"mis socios y yo no nos ponemos de acuerdo en qué hace la app",
+[
+"clarify-before-building",
+"specify-and-plan",
+"discover-product"
+]
+],
+[
+"no sé si alguien pagaría por esto",
+[
+"discover-product",
+"startup-",
+"phuryn-"
+]
+],
+[
+"cuánta gente necesito para acabar en marzo",
+[
+"savia-skill-capacity",
+"savia-command-capacity",
+"savia-command-sprint"
+]
+],
+[
+"qué puede salir mal en este proyecto",
+[
+"savia-command-risk",
+"savia-skill-risk",
+"phuryn-pre"
+]
+],
+[
+"que quede escrito por qué cogimos esta base de datos",
+[
+"savia-command-adr-create",
+"decide-with-reviewable-evidence"
+]
+],
+[
+"reparte la faena entre varios ayudantes",
+[
+"orchestrate-agents",
+"savia-skill-parallel",
+"savia-skill-dag"
+]
+],
+[
+"se le olvida lo que hablamos ayer",
+[
+"build-agent-memory",
+"memory-with-approval",
+"hand-off-and-resume",
+"manage-context"
+]
+],
+[
+"cómo sé si mi asistente ha mejorado o ha empeorado",
+[
+"evaluate-agents"
+]
+],
+[
+"quiero que la máquina escriba como escribimos aquí",
+[
+"train-models",
+"write-with-voice"
+]
+],
+[
+"tener el modelo en casa sin mandar nada fuera",
+[
+"serve-models",
+"mini-harness",
+"savia-skill-savia-dual"
+]
+],
+[
+"que conteste con lo que pone en nuestros manuales",
+[
+"build-rag"
+]
+],
+[
+"no puedo entrar en la página del trabajo desde el hotel",
+[
+"diagnose-network"
+]
+],
+[
+"ayer se cayó todo y el jefe quiere un informe",
+[
+"respond-and-learn-from-incidents",
+"savia-command-incident",
+"incidents-",
+"prepostmortem-"
+]
+],
+[
+"me avisas si el servidor se queda sin espacio",
+[
+"instrument-and-operate"
+]
+],
+[
+"borré una carpeta importante hace una semana",
+[
+"recover-service"
+]
+],
+[
+"me ha llegado un aviso del banco que huele mal",
+[
+"cybersecurity-analyzing-email",
+"cybersecurity-"
+]
+],
+[
+"creo que alguien ha entrado en mi cuenta",
+[
+"defense-incident-triage",
+"cybersecurity-"
+]
+],
+[
+"la clave está escrita en el código",
+[
+"defense-secrets-audit",
+"savia-command-credential",
+"savia-skill-git-secret",
+"review-security"
+]
+],
+[
+"todos los periódicos copian el mismo dato",
+[
+"source-independence"
+]
+],
+[
+"quiero juntar todo lo que sé de cocina en un sitio donde encontrarlo",
+[
+"build-knowledge-dome",
+"obsidian-",
+"cog-",
+"digital-brain-",
+"coreyhaines-second"
+]
+],
+[
+"se nota que lo ha escrito una máquina",
+[
+"write-with-voice"
+]
+],
+[
+"un esquema de quién habla con quién en el sistema",
+[
+"draw-diagrams",
+"savia-skill-diagram"
+]
+],
+[
+"corta el principio del vídeo y ponle letras",
+[
+"kajisho5-ffmpeg-skill",
+"cli-anything-"
+]
+],
+[
+"hazme un dibujo sencillo para la app que no se pixele",
+[
+"create-vector-graphics"
+]
+],
+[
+"la pantalla está cargada y no se ve lo importante",
+[
+"design-interface"
+]
+],
+[
+"quiero imprimir una pieza de repuesto para la lavadora",
+[
+"cli-anything-freecad",
+"mechanical-",
+"copilot-freecad"
+]
+],
+[
+"vendo mucho y no me queda dinero",
+[
+"run-a-business",
+"savia-skill-finance-cash-flow"
+]
+],
+[
+"tengo que apuntar una factura de un proveedor",
+[
+"keep-accounts"
+]
+],
+[
+"vienen a revisarnos los papeles y los procesos",
+[
+"audit-with-evidence"
+]
+],
+[
+"no aparezco cuando me buscan",
+[
+"coreyhaines-seo",
+"coreyhaines-ai-seo"
+]
+],
+[
+"necesito el dinero de unos inversores",
+[
+"startup-"
+]
+],
+[
+"me echaron ayer del trabajo",
+[
+"spanish-law-laboral"
+]
+],
+[
+"quiero comprar un piso y me piden una señal",
+[
+"spanish-law-inmobiliario"
+]
+],
+[
+"hasta cuándo puedo recurrir",
+[
+"check-law-in-force",
+"spanish-law-procesal",
+"spanish-law-"
+]
+],
+[
+"cuánto me toca pagar a hacienda",
+[
+"openaccountants-es"
+]
+],
+[
+"hemos mandado la lista de clientes a quien no era",
+[
+"spanish-law-proteccion-datos",
+"spanish-law-privacidad"
+]
+],
+[
+"busco a alguien para la recepción",
+[
+"hr-",
+"manage-people"
+]
+],
+[
+"dos del equipo no se hablan",
+[
+"savia-skill-labour-conflict-resolver",
+"hr-conflict",
+"manage-people"
+]
+],
+[
+"lo dejo todo para el último día",
+[
+"apply-evidence-based-psychology"
+]
+],
+[
+"mañana doy clase y no tengo nada preparado",
+[
+"prepare-teaching-material"
+]
+],
+[
+"quiero que se examinen solos en casa",
+[
+"education-retrieval",
+"integrate-digital-learning",
+"education-"
+]
+],
+[
+"cuántos pacientes necesito para que el estudio valga",
+[
+"preregister-experiments",
+"k-dense-"
+]
+],
+[
+"cuánto tengo que regar el huerto en agosto",
+[
+"model-water-and-crops"
+]
+],
+[
+"los enchufes de la cocina no van",
+[
+"design-electrical-installation"
+]
+],
+[
+"el brazo mecánico no llega a donde le digo",
+[
+"program-robots",
+"robotics-"
+]
+],
+[
+"quiero saber la temperatura del invernadero desde el móvil",
+[
+"acquire-signals-and-telemetry",
+"esp32-",
+"home-assistant-",
+"design-electronic-circuit"
+]
+],
+[
+"se ha quedado inconsciente en el suelo",
+[
+"first-aid"
+]
+],
+[
+"mi hijo se ha quemado con la plancha",
+[
+"first-aid"
+]
+],
+[
+"qué tengo en casa si nos quedamos sin agua unos días",
+[
+"prepare-and-survive"
+]
+]
+],
+"intents": [
+[
+"orquestar agentes",
+[
+"savia-skill-harness-architecture",
+"design-agent-harness"
+]
+],
+[
+"bucle de agentes",
+[
+"savia-skill-harness-architecture",
+"design-agent-harness"
+]
+],
+[
+"lanzar en paralelo",
+[
+"savia-skill-parallel-dispatch",
+"orchestrate-agents"
+]
+],
+[
+"repartir trabajo entre agentes",
+[
+"savia-skill-parallel-dispatch",
+"orchestrate-agents"
+]
+],
+[
+"plan con dependencias",
+[
+"savia-skill-dag-scheduling"
+]
+],
+[
+"DAG de agentes",
+[
+"savia-skill-dag-scheduling"
+]
+],
+[
+"estado del run",
+[
+"savia-skill-agent-runs-board"
+]
+],
+[
+"board de runs",
+[
+"savia-skill-agent-runs-board"
+]
+],
+[
+"segunda opinión",
+[
+"savia-skill-consensus-validation"
+]
+],
+[
+"validar por panel",
+[
+"savia-skill-consensus-validation"
+]
+],
+[
+"revisión por tribunal",
+[
+"savia-agent-court-orchestrator"
+]
+],
+[
+"Code Review Court",
+[
+"savia-agent-court-orchestrator"
+]
+],
+[
+"noche autónoma",
+[
+"savia-skill-overnight-sprint"
+]
+],
+[
+"tareas mientras duermo",
+[
+"savia-skill-overnight-sprint"
+]
+],
+[
+"Anthropic caído",
+[
+"savia-skill-emergency-mode"
+]
+],
+[
+"failover local",
+[
+"savia-skill-emergency-mode"
+]
+],
+[
+"buscar comando",
+[
+"savia-skill-smart-routing"
+]
+],
+[
+"qué comando uso",
+[
+"savia-skill-smart-routing"
+]
+],
+[
+"investigación técnica",
+[
+"savia-skill-tech-research-agent"
+]
+],
+[
+"evaluar herramienta nueva",
+[
+"savia-skill-tech-research-agent"
+]
+],
+[
+"buscar en la web",
+[
+"savia-skill-web-research",
+"research-with-sources"
+]
+],
+[
+"estado del arte",
+[
+"savia-skill-web-research",
+"research-with-sources"
+]
+],
+[
+"conocimiento gobernado",
+[
+"savia-skill-savia-vaults"
+]
+],
+[
+"diseñar cúpula",
+[
+"savia-agent-context-dome-manager"
+]
+],
+[
+"auditar cúpula",
+[
+"savia-agent-context-dome-manager"
+]
+],
+[
+"memoria de Savia",
+[
+"savia-skill-savia-memory"
+]
+],
+[
+"consolidar memoria",
+[
+"savia-skill-savia-memory"
+]
+],
+[
+"grafo de conocimiento",
+[
+"savia-skill-knowledge-graph"
+]
+],
+[
+"impacto entre specs",
+[
+"savia-skill-knowledge-graph"
+]
+],
+[
+"reunión Teams",
+[
+"savia-skill-meeting-transcript-extract"
+]
+],
+[
+"diseñar arquitectura",
+[
+"savia-agent-architect"
+]
+],
+[
+"decisión técnica",
+[
+"savia-agent-architect"
+]
+],
+[
+"implementar en C#",
+[
+"savia-agent-dotnet-developer"
+]
+],
+[
+"EF Core",
+[
+"savia-agent-dotnet-developer"
+]
+],
+[
+"implementar en Python",
+[
+"savia-agent-python-developer"
+]
+],
+[
+"revisar código",
+[
+"savia-agent-code-reviewer"
+]
+],
+[
+"code review",
+[
+"savia-agent-code-reviewer"
+]
+],
+[
+"quality gate",
+[
+"savia-agent-code-reviewer"
+]
+],
+[
+"tests faltantes",
+[
+"savia-agent-test-runner"
+]
+],
+[
+"test runner",
+[
+"savia-agent-test-runner"
+]
+],
+[
+"antes de commit",
+[
+"savia-agent-commit-guardian"
+]
+],
+[
+"auditar seguridad",
+[
+"savia-skill-adversarial-security"
+]
+],
+[
+"red team / blue team",
+[
+"savia-skill-adversarial-security"
+]
+],
+[
+"estado del sprint",
+[
+"savia-skill-sprint-management"
+]
+],
+[
+"sprint status",
+[
+"savia-skill-sprint-management"
+]
+],
+[
+"cómo va el sprint",
+[
+"savia-skill-sprint-management"
+]
+],
+[
+"informe semanal",
+[
+"savia-skill-weekly-report"
+]
+],
+[
+"weekly report",
+[
+"savia-skill-weekly-report"
+]
+],
+[
+"tabla de horas",
+[
+"savia-skill-time-tracking-report"
+]
+],
+[
+"Excel imputación",
+[
+"savia-skill-time-tracking-report"
+]
+],
+[
+"descomponer PBI",
+[
+"savia-skill-pbi-decomposition"
+]
+],
+[
+"split PBI",
+[
+"savia-skill-pbi-decomposition"
+]
+],
+[
+"tareas de un PBI",
+[
+"savia-skill-pbi-decomposition"
+]
+],
+[
+"¿cómo va el sprint?",
+[
+"savia-command-sprint-status"
+]
+],
+[
+"¿llegaremos a tiempo?",
+[
+"savia-command-risk-predict"
+]
+],
+[
+"will we make it?",
+[
+"savia-command-risk-predict"
+]
+],
+[
+"planificar siguiente sprint",
+[
+"savia-command-sprint-autoplan"
+]
+],
+[
+"plan next sprint",
+[
+"savia-command-sprint-autoplan"
+]
+],
+[
+"previsión entrega",
+[
+"savia-command-sprint-forecast"
+]
+],
+[
+"delivery forecast",
+[
+"savia-command-sprint-forecast"
+]
+],
+[
+"priorizar backlog",
+[
+"savia-command-backlog-prioritize"
+]
+],
+[
+"refinar backlog",
+[
+"savia-command-backlog-groom"
+]
+],
+[
+"patrones del backlog",
+[
+"savia-command-backlog-patterns"
+]
+],
+[
+"backlog patterns",
+[
+"savia-command-backlog-patterns"
+]
+],
+[
+"descomponer historia",
+[
+"savia-command-pbi-decompose"
+]
+],
+[
+"decompose story",
+[
+"savia-command-pbi-decompose"
+]
+],
+[
+"revisar spec",
+[
+"savia-command-spec-review"
+]
+],
+[
+"spec review",
+[
+"savia-command-spec-review"
+]
+],
+[
+"estado specs",
+[
+"savia-command-spec-status"
+]
+],
+[
+"spec status",
+[
+"savia-command-spec-status"
+]
+],
+[
+"architecture decision",
+[
+"savia-command-arch-detect"
+]
+],
+[
+"revisar PR",
+[
+"savia-command-pr-review"
+]
+],
+[
+"review pull request",
+[
+"savia-command-pr-review"
+]
+],
+[
+"PRs pendientes",
+[
+"savia-command-pr-pending"
+]
+],
+[
+"pending PRs",
+[
+"savia-command-pr-pending"
+]
+],
+[
+"carga equipo",
+[
+"savia-command-team-workload"
+]
+],
+[
+"team workload",
+[
+"savia-command-team-workload"
+]
+],
+[
+"fatiga equipo",
+[
+"savia-command-burnout-radar"
+]
+],
+[
+"team burnout",
+[
+"savia-command-burnout-radar"
+]
+],
+[
+"guardar en memoria",
+[
+"savia-command-memory-save"
+]
+],
+[
+"save memory",
+[
+"savia-command-memory-save"
+]
+],
+[
+"buscar en memoria",
+[
+"savia-command-memory-search"
+]
+],
+[
+"search memory",
+[
+"savia-command-memory-search"
+]
+],
+[
+"contexto proyecto",
+[
+"savia-command-memory-context"
+]
+],
+[
+"project context",
+[
+"savia-command-memory-context"
+]
+],
+[
+"consolidar sesión",
+[
+"savia-command-memory-consolidate"
+]
+],
+[
+"consolidate session",
+[
+"savia-command-memory-consolidate"
+]
+],
+[
+"estadísticas memoria",
+[
+"savia-command-memory-stats"
+]
+],
+[
+"memory stats",
+[
+"savia-command-memory-stats"
+]
+],
+[
+"grafo memoria",
+[
+"savia-command-memory-graph"
+]
+],
+[
+"memory graph",
+[
+"savia-command-memory-graph"
+]
+],
+[
+"bandeja entrada",
+[
+"savia-command-savia-inbox"
+]
+],
+[
+"enviar mensaje",
+[
+"savia-command-savia-send"
+]
+],
+[
+"send message",
+[
+"savia-command-savia-send"
+]
+],
+[
+"anuncio empresa",
+[
+"savia-command-savia-announce"
+]
+],
+[
+"company announce",
+[
+"savia-command-savia-announce"
+]
+],
+[
+"company directory",
+[
+"savia-command-savia-directory"
+]
+],
+[
+"kanban board",
+[
+"savia-command-savia-board"
+]
+],
+[
+"estado deploy",
+[
+"savia-command-pipeline-status"
+]
+],
+[
+"deploy status",
+[
+"savia-command-pipeline-status"
+]
+],
+[
+"generar diagrama",
+[
+"savia-command-diagram-generate"
+]
+],
+[
+"draw diagram",
+[
+"savia-command-diagram-generate"
+]
+],
+[
+"governance audit",
+[
+"savia-command-governance-audit"
+]
+],
+[
+"cumplimiento AEPD",
+[
+"savia-command-aepd-compliance"
+]
+],
+[
+"AEPD compliance",
+[
+"savia-command-aepd-compliance"
+]
+],
+[
+"¿qué puedes hacer?",
+[
+"savia-command-help"
+]
+],
+[
+"cargar contexto",
+[
+"savia-command-context-load"
+]
+],
+[
+"load context",
+[
+"savia-command-context-load"
+]
+],
+[
+"informe excel",
+[
+"savia-command-excel-report"
+]
+],
+[
+"excel report",
+[
+"savia-command-excel-report"
+]
+],
+[
+"¿hay problemas?",
+[
+"savia-command-risk-predict"
+]
+],
+[
+"any issues?",
+[
+"savia-command-risk-predict"
+]
+],
+[
+"próximo qué hacer",
+[
+"savia-command-sprint-autoplan"
+]
+],
+[
+"what's next",
+[
+"savia-command-sprint-autoplan"
+]
+]
+],
+"requests": [
+[
+"run review-and-fix on my changes",
+[
+"review-code",
+"simplify-code",
+"savia-command-pr-"
+],
+[
+"software/review"
+]
+],
+[
+"unity 6 tile palette: painting ground tiles, my rule tile picks the wrong corner sprite on inner corners",
+[
+"gamedev-unity"
+],
+[
+"design/games"
+]
+],
+[
+"Review users.js before I merge it. Be concrete",
+[
+"review-code"
+],
+[
+"software/review"
+]
+],
+[
+"Facilitate a structured sprint retrospective — what went well, what didn",
+[
+"savia-command-sprint-retro",
+"savia-command-retro"
+],
+[
+"delivery/tracking"
+]
+],
+[
+"Design dual-disease transcriptomic study for AD + PD with full immune infiltration and single-gene GSEA",
+[
+"k-dense-"
+],
+[
+"science/method",
+"science/biology"
+]
+],
+[
+"I have 300 open-ended survey responses. Pull out the main themes and the exact words customers use",
+[
+"discover-product",
+"k-dense-",
+"phuryn-"
+],
+[
+"delivery/discovery",
+"data/analysis"
+]
+],
+[
+"thread context through my code",
+[
+"savia-"
+],
+[
+"software/languages",
+"operations/observability"
+]
+],
+[
+"why did the workflow fail",
+[
+"debug-root-cause",
+"copilot-"
+],
+[
+"operations/delivery",
+"software/debugging"
+]
+],
+[
+"My ROS 2 image subscriber receives no data; diagnose the live QoS endpoints",
+[
+"program-robots",
+"dbwls99706-ros2",
+"robotics-"
+],
+[
+"engineering/robotics"
+]
+],
+[
+"assess Azure or AWS or GCP security",
+[
+"savia-",
+"defense-"
+],
+[
+"security/infrastructure",
+"cloud/other"
+]
+],
+[
+"check our MCP server config for tool poisoning before we install more",
+[
+"adopt-external-skill",
+"isolate-third-party-tool",
+"sentry-skill-scanner"
+],
+[
+"security/ai",
+"security/supply-chain",
+"agents/skills"
+]
+],
+[
+"how does a request travel from sendRequest to the socket",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"pressure-test my startup idea for a dog-walking marketplace before I commit to it",
+[
+"clarify-before-building",
+"discover-product",
+"startup-"
+],
+[
+"delivery/discovery",
+"business/startups"
+]
+],
+[
+"build a deck for my grant proposal",
+[
+"make-presentations"
+],
+[
+"content/presentations"
+]
+],
+[
+"I fixed one validation error but now I'm getting a different one. How do I systematically fix all validation errors?",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"my save works in the Editor but not in the build",
+[
+"gamedev-unity"
+],
+[
+"design/games"
+]
+],
+[
+"make slides for my project",
+[
+"make-presentations"
+],
+[
+"content/presentations"
+]
+],
+[
+"Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it",
+[
+"map-code",
+"review-code",
+"triage-and-prevent-regressions"
+],
+[
+"software/comprehension",
+"testing/regression",
+"software/review"
+]
+],
+[
+"build this screen in Swift",
+[
+"copilot-"
+],
+[
+"software/mobile",
+"design/interface"
+]
+],
+[
+"@@:open a.ts @@:find remove(); @@:rep @@:open b.ts @@:find old(); @@:rep new()",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"why isn't it working right",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"when was it written",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"how much water should I store",
+[
+"prepare-and-survive"
+],
+[
+"life/emergencies"
+]
+],
+[
+"Electronic Funds Transfer: Wire Transfer",
+[
+"cybersecurity-"
+],
+[
+"security/intelligence"
+]
+],
+[
+"getting a hitch every few seconds, unity 6 profiler shows GC.Collect spikes. lots of string concat in Update and some LINQ. help",
+[
+"gamedev-unity"
+],
+[
+"design/games",
+"testing/performance"
+]
+],
+[
+"Set up Stryker mutation testing for a JavaScript project and interpret the score",
+[
+"audit-tests-with-mutants"
+],
+[
+"testing/verification"
+]
+],
+[
+"Give me a quick vibe check tour of this codebase — I just cloned it and want to understand the shape before diving in",
+[
+"map-code",
+"savia-skill-human-code-map"
+],
+[
+"software/comprehension"
+]
+],
+[
+"missing tests for XX scenario",
+[
+"test-first"
+],
+[
+"testing/strategy",
+"testing/design",
+"testing/automation"
+]
+],
+[
+"Restate without changing meaning: Clients may send at most 100 requests per minute, but no more than 10 in any one second",
+[
+"write-with-voice",
+"review-specifications"
+],
+[
+"content/writing",
+"delivery/specification"
+]
+],
+[
+"Cadmium + CKD, 2-week limit, no wet-lab access",
+[
+"k-dense-"
+],
+[
+"science/method",
+"science/biology",
+"science/medicine"
+]
+],
+[
+"review this AI agreement",
+[
+"spanish-law-",
+"apply-eu-ai-act",
+"savia-skill-legal"
+],
+[
+"law/ai",
+"law/contracts"
+]
+],
+[
+"Walk me through completing the square for x squared plus 6x plus 2 equals zero",
+[
+"solve-mathematics"
+],
+[
+"science/mathematics"
+]
+],
+[
+"Build supplier performance scorecards with KPIs, quality metrics, delivery performance, cost management, and improvement plans",
+[
+"trace-supply-chain",
+"anthropics-"
+],
+[
+"business/supply-chain"
+]
+],
+[
+"The export returns an empty file. This started with 2.2",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"Fix CSS alignment on a login page",
+[
+"design-interface"
+],
+[
+"design/interface",
+"software/frontend"
+]
+],
+[
+"perform web vulnerability scanning",
+[
+"review-security",
+"defense-"
+],
+[
+"security/application"
+]
+],
+[
+"read this SAFE and tell me what's unusual about it",
+[
+"savia-skill-legal",
+"spanish-law-"
+],
+[
+"law/contracts",
+"law/general",
+"business/startups"
+]
+],
+[
+"create a presentation for my dissertation defense",
+[
+"make-presentations"
+],
+[
+"content/presentations"
+]
+],
+[
+"add tests to pipeline",
+[
+"test-first"
+],
+[
+"operations/delivery",
+"testing/automation"
+]
+],
+[
+"caso práctico de notarías",
+[
+"spanish-law-"
+],
+[
+"law/property",
+"law/general",
+"law/contracts"
+]
+],
+[
+"respond to this RFP",
+[
+"savia-skill-sales-proposal-writer"
+],
+[
+"business/sales"
+]
+],
+[
+"rate this landing page",
+[
+"design-interface",
+"coreyhaines-"
+],
+[
+"business/marketing",
+"design/interface"
+]
+],
+[
+"rewrite in my voice",
+[
+"write-with-voice"
+],
+[
+"content/writing"
+]
+],
+[
+"Scripts have compiler errors",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"What does registerOrderRoutes do?",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"build a landing page in Figma",
+[
+"design-interface"
+],
+[
+"design/interface"
+]
+],
+[
+"Add a loading spinner to the submit button",
+[
+"design-interface"
+],
+[
+"design/interface",
+"software/frontend"
+]
+],
+[
+"search was fast but now it's slow",
+[
+"measure-performance",
+"debug-root-cause",
+"triage-and-prevent-regressions"
+],
+[
+"testing/performance",
+"testing/regression",
+"software/debugging"
+]
+],
+[
+"create an emergency kit",
+[
+"prepare-and-survive"
+],
+[
+"life/emergencies"
+]
+],
+[
+"terraform for the github datasource",
+[
+"hashicorp-",
+"savia-agent-terraform"
+],
+[
+"operations/infrastructure"
+]
+],
+[
+"Prove this olympiad inequality: for positive reals a,b,c with a+b+c=1",
+[
+"solve-mathematics"
+],
+[
+"science/mathematics"
+]
+],
+[
+"Remind me what we decided about strict typescript mode",
+[
+"memory-with-approval",
+"build-agent-memory"
+],
+[
+"agents/memory"
+]
+],
+[
+"how do i gate progression so players dont skip the critical path but still feel free to explore? open zone in my action game",
+[
+"gamedev-"
+],
+[
+"design/games"
+]
+],
+[
+"keep this running until X",
+[
+"work-in-loop"
+],
+[
+"agents/orchestration"
+]
+],
+[
+"Use Vitest to set up in-source tests for a utility function using import.meta.vitest",
+[
+"test-first"
+],
+[
+"testing/automation",
+"testing/design"
+]
+],
+[
+"Summarize Playwright results. Use whenever the user asks how tests went, for a test report or status",
+[
+"testland-",
+"qa-"
+],
+[
+"testing/strategy",
+"testing/automation",
+"testing/verification"
+]
+],
+[
+"how do I build a diagnostic model for disease Y",
+[
+"k-dense-"
+],
+[
+"science/medicine",
+"science/biology",
+"science/method",
+"ai/applications"
+]
+],
+[
+"Write the upgrade modal that appears when a free user clicks a Pro-only feature",
+[
+"coreyhaines-",
+"design-interface"
+],
+[
+"business/marketing",
+"design/interface"
+]
+],
+[
+"migrate existing app to OTel",
+[
+"instrument-and-operate",
+"otel-"
+],
+[
+"operations/observability"
+]
+],
+[
+"test for session fixation",
+[
+"defense-",
+"cybersecurity-"
+],
+[
+"security/application",
+"security/identity"
+]
+],
+[
+"how does payroll cycle create and calculate payslips?",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"Diagnosis loop for bugs and failing behavior. Use when asked to debug or fix failing or slow behavior",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"voice of customer research",
+[
+"discover-product",
+"coreyhaines-"
+],
+[
+"delivery/discovery",
+"business/marketing"
+]
+],
+[
+"Use when a Unity 6.3 game targets Android or iOS: phone frame budget, overheating after 20 minutes",
+[
+"gamedev-unity"
+],
+[
+"design/games"
+]
+],
+[
+"make me some slides about our Q3 results for the leadership team",
+[
+"make-presentations"
+],
+[
+"content/presentations"
+]
+],
+[
+"What happens if I change listUsers?",
+[
+"map-code"
+],
+[
+"software/comprehension"
+]
+],
+[
+"build an accessible dialog",
+[
+"design-interface"
+],
+[
+"design/interface",
+"testing/accessibility",
+"software/frontend"
+]
+],
+[
+"re missing, build a skills intelligence dashboard, forecast future skill demand, or benchmark our skills against the market",
+[
+"hr-"
+],
+[
+"people/"
+]
+],
+[
+"review the whole repo",
+[
+"review-code"
+],
+[
+"software/review"
+]
+],
+[
+"Document our decision to use PostgreSQL instead of MongoDB for our new service",
+[
+"savia-command-adr-create",
+"decide-with-reviewable-evidence"
+],
+[
+"delivery/decisions"
+]
+],
+[
+"create a skill from what we just did",
+[
+"write-capabilities"
+],
+[
+"agents/skills"
+]
+],
+[
+"Grill me on the requirements, the ask is fuzzy",
+[
+"clarify-before-building"
+],
+[
+"delivery/discovery"
+]
+],
+[
+"give my agent Grafana access",
+[
+"trace-agents",
+"grafana-"
+],
+[
+"operations/observability",
+"agents/observability"
+]
+],
+[
+"Analyze this codebase and summarize the architecture",
+[
+"map-code"
+],
+[
+"software/comprehension",
+"software/design"
+]
+],
+[
+"what are our top risks and how bad are they",
+[
+"savia-command-risk"
+],
+[
+"delivery/tracking",
+"delivery/planning"
+]
+],
+[
+"Convert my transformers.Trainer training script to an NVFLARE job. The Trainer owns optimization and evaluation",
+[
+"nvidia-",
+"train-models"
+],
+[
+"ai/training",
+"ai/research"
+]
+],
+[
+"Set up a Playwright Page Object for a dashboard page with sidebar navigation",
+[
+"testland-",
+"qa-"
+],
+[
+"testing/automation"
+]
+],
+[
+"is this okay from a privacy perspective",
+[
+"savia-",
+"spanish-law-privacidad"
+],
+[
+"law/privacy",
+"law/compliance"
+]
+],
+[
+"We want to start a Discord community for our users. How do we launch it and keep it active?",
+[
+"coreyhaines-"
+],
+[
+"business/marketing"
+]
+],
+[
+"stop animations making people sick and honor their motion preference",
+[
+"design-interface"
+],
+[
+"design/interface",
+"testing/accessibility"
+]
+],
+[
+"Our ROS 2 control loop misses its real-time deadline under memory pressure. Review allocations and scheduling evidence",
+[
+"program-robots",
+"dbwls99706-ros2",
+"robotics-"
+],
+[
+"engineering/robotics"
+]
+],
+[
+"review my vue composables for best practices",
+[
+"review-code"
+],
+[
+"software/frontend",
+"software/review"
+]
+],
+[
+"set up osv-scanner in CI with SARIF output to code scanning",
+[
+"copilot-"
+],
+[
+"security/supply-chain",
+"operations/delivery"
+]
+],
+[
+"Implement a piece of work based on a spec or set of tickets",
+[
+"specify-and-plan",
+"savia-command-spec-implement"
+],
+[
+"delivery/specification",
+"delivery/planning"
+]
+],
+[
+"write the BRD for the vendor who is building our portal",
+[
+"specify-and-plan",
+"savia-command-pbi-prd"
+],
+[
+"delivery/specification",
+"delivery/discovery"
+]
+]
+],
+"held_out": [
+[
+"Generate drug-like molecules using GenMol with scaffold decoration",
+[
+"nvidia-"
+],
+[
+"science/chemistry"
+]
+],
+[
+"Explain how to measure postmortem improvement using two metrics together. What happens if one is high and the other is low?",
+[
+"respond-and-learn-from-incidents",
+"incidents-",
+"prepostmortem-"
+],
+[
+"operations/incidents"
+]
+],
+[
+"I need to build a workflow that receives webhook data and sends it to Slack. What's the best way to structure this?",
+[
+"n8n-"
+],
+[
+"operations/automation"
+]
+],
+[
+"Batch search and report generation from arXiv preprint repository",
+[
+"deepmind-literature-search-arxiv",
+"k-dense-"
+],
+[
+"science/literature"
+]
+],
+[
+"Visualize networks, graphs, citation maps, and relational data",
+[
+"k-dense-"
+],
+[
+"data/visualization",
+"data/analysis"
+]
+],
+[
+"bevy game drops to 20 fps with 10k entities, i think my queries are bad",
+[
+"gamedev-bevy"
+],
+[
+"design/games"
+]
+],
+[
+"exploit database query vulnerabilities",
+[
+"cybersecurity-",
+"defense-"
+],
+[
+"security/application"
+]
+],
+[
+"model our B2B SaaS pricing tiers, CAC payback, and 18-month cash runway",
+[
+"startup-",
+"coreyhaines-pricing",
+"anthropics-"
+],
+[
+"business/finance",
+"business/startups"
+]
+],
+[
+"Deploy my DynamoGraphDeployment YAML to Kubernetes namespace prod and run an OpenAI smoke test",
+[
+"nvidia-"
+],
+[
+"ai/inference",
+"operations/kubernetes"
+]
+],
+[
+"Trials start but few reach a first optimized route. Where do they stall?",
+[
+"coreyhaines-",
+"phuryn-"
+],
+[
+"business/marketing",
+"delivery/discovery"
+]
+],
+[
+"Why is this function so slow on large inputs?",
+[
+"measure-performance"
+],
+[
+"testing/performance"
+]
+],
+[
+"Use Bruno for smoke coverage on auth-related APIs",
+[
+"test-first"
+],
+[
+"testing/automation"
+]
+],
+[
+"Set forecast_length = 4 in my Kumo model plan so the model forecasts four periods ahead",
+[
+"nvidia-"
+],
+[
+"ai/",
+"data/"
+]
+],
+[
+"Getting a complete read on your SaaS business health across all dimensions",
+[
+"anthropics-",
+"phuryn-",
+"startup-"
+],
+[
+"business/finance",
+"business/management"
+]
+],
+[
+"trigger OpenHands from Slack",
+[
+"openhands-"
+],
+[
+"agents/",
+"operations/automation"
+]
+],
+[
+"Turn meeting notes into cited decisions, owners, tickets",
+[
+"savia-command-meeting",
+"savia-agent-meeting",
+"savia-skill-meeting",
+"phuryn-"
+],
+[
+"delivery/collaboration"
+]
+],
+[
+"build a quick single-flow UX spec and clickable HTML prototype for our internal invoice tool",
+[
+"design-interface"
+],
+[
+"design/interface",
+"delivery/specification"
+]
+],
+[
+"Expert guide for Odoo Sales and CRM: pipeline stages, quotation templates, pricelists, sales teams, lead scoring, and forecasting",
+[
+"savia-skill-sales"
+],
+[
+"business/sales"
+]
+],
+[
+"what are users saying about Linear on reddit?",
+[
+"coreyhaines-",
+"discover-product"
+],
+[
+"business/marketing",
+"delivery/discovery"
+]
+],
+[
+"Add structured logging to the checkout service",
+[
+"instrument-and-operate"
+],
+[
+"operations/observability"
+]
+],
+[
+"Suggest an idea for a small game I can finish in a weekend. No implementation yet",
+[
+"gamedev-"
+],
+[
+"design/games"
+]
+],
+[
+"301 Redirect Generator. Use when working with source-to-destination mapping and deployment platform",
+[
+"coreyhaines-"
+],
+[
+"business/marketing"
+]
+],
+[
+"Rework the profile page into reusable components with proper state management",
+[
+"savia-agent-frontend"
+],
+[
+"software/frontend"
+]
+],
+[
+"Create an Architectural Decision Record (ADR) document for AI-optimized decision documentation",
+[
+"savia-command-adr-create",
+"decide-with-reviewable-evidence"
+],
+[
+"delivery/decisions"
+]
+],
+[
+"Set up a monthly rebalancing strategy with portfolio-optimization and backtest it with transaction costs",
+[
+"k-dense-",
+"anthropics-"
+],
+[
+"business/finance"
+]
+],
+[
+"babylon.js scene setup with an ArcRotateCamera",
+[
+"gamedev-"
+],
+[
+"design/games",
+"design/3d"
+]
+],
+[
+"I want to rank docking poses by confidence using DiffDock",
+[
+"k-dense-diffdock",
+"nvidia-"
+],
+[
+"science/chemistry"
+]
+],
+[
+"Set up Git LFS for baseline snapshots to prevent repository bloat from large PNG files",
+[
+"copilot-"
+],
+[
+"software/tools"
+]
+],
+[
+"Write a chaos experiment hypothesis for a database failover scenario in your e-commerce platform",
+[
+"respond-and-learn-from-incidents"
+],
+[
+"operations/reliability",
+"testing/strategy",
+"operations/incidents"
+]
+],
+[
+"Conduct rigorous thematic analysis (TA) of qualitative data following Braun and Clarke",
+[
+"discover-product",
+"k-dense-"
+],
+[
+"science/method",
+"delivery/discovery",
+"data/analysis"
+]
+],
+[
+"Predict protein structure from sequence using a structure prediction NIM",
+[
+"deepmind-",
+"k-dense-",
+"nvidia-"
+],
+[
+"science/biology"
+]
+],
+[
+"Use the OpenAI Whisper API to transcribe meeting_audio.mp3 and return a short summary",
+[
+"openai-",
+"k-dense-"
+],
+[
+"content/audio"
+]
+],
+[
+"switch my three.js game to WebGPURenderer with setAnimationLoop",
+[
+"gamedev-threejs"
+],
+[
+"design/games",
+"design/3d"
+]
+],
+[
+"Converting requirements into development-ready stories",
+[
+"specify-and-plan",
+"savia-command-pbi",
+"savia-skill-pbi"
+],
+[
+"delivery/planning",
+"delivery/specification"
+]
+],
+[
+"my roblox shop gui disappears every time the character respawns",
+[
+"gamedev-roblox"
+],
+[
+"design/games"
+]
+],
+[
+"Defining what launch success means before a launch, not after",
+[
+"coreyhaines-launch"
+],
+[
+"business/marketing",
+"delivery/discovery"
+]
+],
+[
+"we just cut the crafting system, update the docs and record the decision",
+[
+"savia-command-adr-create",
+"decide-with-reviewable-evidence",
+"gamedev-"
+],
+[
+"delivery/decisions"
+]
+],
+[
+"Comprehensive guidance for mastering TypeScript",
+[
+"savia-agent-typescript"
+],
+[
+"software/languages"
+]
+],
+[
+"Breaking a story that's too big to estimate or finish in a sprint",
+[
+"savia-skill-pbi-decomposition",
+"savia-command-pbi"
+],
+[
+"delivery/planning"
+]
+],
+[
+"Clinical trial registry database search API",
+[
+"deepmind-",
+"k-dense-"
+],
+[
+"science/medicine"
+]
+],
+[
+"tailor the facilitator pitch deck template so every slide ends with an explicit risk callout",
+[
+"make-presentations",
+"startup-pitch-deck"
+],
+[
+"content/presentations"
+]
+],
+[
+"propensity score matching and covariate balance",
+[
+"k-dense-"
+],
+[
+"data/analysis",
+"science/method"
+]
+],
+[
+"We're sponsoring a booth at SaaStr. How do we make sure it actually produces pipeline?",
+[
+"coreyhaines-"
+],
+[
+"business/marketing",
+"business/sales"
+]
+],
+[
+"check our npm lockfile for known CVEs",
+[
+"defense-dependency-audit",
+"savia-command-dependencies-audit",
+"savia-skill-dependency-scanner"
+],
+[
+"security/supply-chain"
+]
+],
+[
+"is my marketing working",
+[
+"coreyhaines-"
+],
+[
+"business/marketing"
+]
+],
+[
+"exploit path traversal vulnerabilities",
+[
+"cybersecurity-",
+"defense-"
+],
+[
+"security/application"
+]
+],
+[
+"Finding pain points across a user's journey",
+[
+"discover-product"
+],
+[
+"delivery/discovery"
+]
+],
+[
+"handle a GDPR deletion request across our backups",
+[
+"savia-",
+"spanish-law-"
+],
+[
+"law/privacy"
+]
+],
+[
+"Our test has been running for 3 days and Variant B is winning with 95% confidence. Should we call it?",
+[
+"phuryn-ab-test",
+"coreyhaines-ab"
+],
+[
+"data/analysis",
+"business/marketing",
+"science/method"
+]
+],
+[
+"Search papers and analyze citation graphs via OpenAlex and CrossRef APIs",
+[
+"deepmind-",
+"k-dense-"
+],
+[
+"science/literature"
+]
+],
+[
+"Our screen reader users are stuck on the signup form — check the a11y on it",
+[
+"savia-command-a11y",
+"copilot-",
+"testland-a"
+],
+[
+"testing/accessibility"
+]
+],
+[
+"design the narrative flow, sitemap, and responsive hero mockups for our SaaS marketing website",
+[
+"design-interface",
+"coreyhaines-"
+],
+[
+"design/interface",
+"business/marketing"
+]
+],
+[
+"Run ProteinMPNN to redesign sequences for my protein backbone",
+[
+"nvidia-",
+"k-dense-",
+"orchestra-"
+],
+[
+"science/biology"
+]
+],
+[
+"Simplify this clever one-liner into readable code",
+[
+"simplify-code"
+],
+[
+"software/maintenance"
+]
+],
+[
+"Expose the parser's error positions in the API Today a parse error only says \"invalid input\". Return the line and column too",
+[
+"design-modules-and-apis"
+],
+[
+"software/design"
+]
+],
+[
+"make it sound natural",
+[
+"write-with-voice"
+],
+[
+"content/writing"
+]
+],
+[
+"Search for protein sequence homologs in UniRef30 database",
+[
+"deepmind-",
+"k-dense-",
+"nvidia-"
+],
+[
+"science/biology"
+]
+],
+[
+"My simulation run failed when I ran python job.py. Diagnose this local log",
+[
+"debug-root-cause"
+],
+[
+"software/debugging"
+]
+],
+[
+"How do I install the NVIDIA Augmented Reality SDK and download the models for my RTX GPU?",
+[
+"nvidia-"
+],
+[
+"ai/",
+"design/",
+"content/video"
+]
+],
+[
+"My game's alley looks dry even in the rain. Can the signs leave little streaks of color in the puddles as I walk?",
+[
+"gamedev-"
+],
+[
+"design/games",
+"design/3d"
+]
+],
+[
+"party mode: get the architect and PM to debate this trade-off",
+[
+"savia-skill-consensus",
+"delegate-to-another-harness"
+],
+[
+"agents/orchestration",
+"delivery/decisions"
+]
+],
+[
+"Help me run a Lean UX Canvas workshop for onboarding drop-off",
+[
+"discover-product",
+"phuryn-"
+],
+[
+"delivery/discovery"
+]
+],
+[
+"Write a consumer CI pipeline that publishes pacts to Pact Broker and runs can-i-deploy",
+[
+"testland-"
+],
+[
+"testing/automation"
+]
+],
+[
+"I need a labeling rubric for our trust & safety team to label 5k examples for fine-tuning NCS-Reasoning-4B on consumer chat data",
+[
+"train-models",
+"evaluate-agents"
+],
+[
+"ai/training",
+"ai/evaluation",
+"agents/evaluation"
+]
+],
+[
+"Manage authorized VPS hosts and server-side agents through cautious SSH and operations workflows",
+[
+"itil-"
+],
+[
+"operations/infrastructure",
+"operations/automation"
+]
+],
+[
+"works on my machine",
+[
+"debug-root-cause"
+],
+[
+"software/debugging",
+"operations/infrastructure"
+]
+],
+[
+"write my grant aims",
+[
+"k-dense-research-grants",
+"savia-command-grant"
+],
+[
+"science/literature",
+"science/method"
+]
+],
+[
+"I want to do ICP research but I don't have any customer interviews yet",
+[
+"discover-product",
+"coreyhaines-"
+],
+[
+"delivery/discovery",
+"business/marketing"
+]
+],
+[
+"Will Franz Wagner be named to any 2027 All-NBA Team?",
+[]
+],
+[
+"Will Victor Wembanyama win the 2026-27 NBA Clutch Player of the Year?",
+[]
+],
+[
+"Will Sergio Perez win the 2026 F1 Las Vegas Grand Prix?",
+[]
+],
+[
+"Will ByteDance have the highest IPO Market Cap 2026?",
+[]
+],
+[
+"Will Emmanuel Macron visit Ukraine by December 31, 2026?",
+[]
+],
+[
+"Will Las Vegas Raiders finish the 2026-27 NFL regular season with the most rushing yards?",
+[]
+],
+[
+"How long have I been working before I started my current job at NovaTech?",
+[]
+],
+[
+"Will Tesla be the largest company in the world by market cap on December 31?",
+[]
 ]
 ]
 }

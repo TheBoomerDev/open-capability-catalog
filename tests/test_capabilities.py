@@ -40,13 +40,18 @@ class Tests(unittest.TestCase):
         self.assertNotEqual(self.cli("map", "nowhere-at-all").returncode, 0)
 
     def test_search_quality(self):
-        """Floors, not goals. The `colloquial` group shows what search cannot do alone; it only has to stay measured."""
+        """Floors, not goals: they catch a change that makes search worse."""
         sys.path.insert(0, str(ROOT / "tools"))
         import capabilities as c
         groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
-        for group, floor in (("tuning", .95), ("known", .95), ("technical", .92), ("colloquial", .35)):
-            asked = [(q, e) for q, e in groups[group] if e]
-            hits = sum(any(x["id"].startswith(tuple(e)) for x in c.search(q, limit=3)) for q, e in asked)
+        floors = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8}
+        for group, floor in floors.items():
+            asked = [x for x in groups[group] if x[1]]
+            hits = 0
+            for query, expected, *places in asked:
+                places = tuple(places[0]) if places else ()
+                hits += any(x["id"].startswith(tuple(expected)) or (places and f"{x['domain']}/{x['subdomain']}".startswith(places))
+                            for x in c.search(query, limit=3))
             self.assertGreaterEqual(hits / len(asked), floor, group)
 
     def test_all_load(self):

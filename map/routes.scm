@@ -3,7 +3,7 @@
 # English first; after `;`, Spanish. The rest of `map/*.scm` is generated from here and from the declarations.
 
 # software/design
-design-modules-and-apis: design an api, interface between services, split into modules, coupling, new endpoint; diseñar api, interfaz entre servicios, separar en módulos, acoplamiento, contrato entre equipos, endpoint nuevo
+design-modules-and-apis: design an api, interface between services, split into modules, coupling, new endpoint, how should these two programs talk to each other, where do I draw the line between modules; diseñar api, interfaz entre servicios, separar en módulos, acoplamiento, contrato entre equipos, endpoint nuevo, cómo deberían hablar estos dos programas, dónde separo las partes
 
 # software/languages
 savia-agent-dotnet-developer: program in c#, develop in dotnet; programar en c#, desarrollar en dotnet
@@ -15,154 +15,162 @@ savia-agent-frontend-developer: react, angular, web component; react, angular, c
 savia-agent-terraform-developer: write terraform, create a terraform module; escribir terraform, crear módulo terraform
 
 # software/review
-review-code: review pr, pull request, review my branch, before merging, code review, feedback on this code; revisar pr, pull request, revisar rama, antes de fusionar, merge, qué opinas de este código, code review
+review-code: review pr, pull request, review my branch, before merging, code review, feedback on this code, look at what my colleague changed, is this change good enough, second pair of eyes on my code, check it before we accept it; revisar pr, pull request, revisar rama, antes de fusionar, merge, qué opinas de este código, code review, mira lo que ha cambiado mi compañero, está bien este cambio, otro par de ojos para mi código, comprueba esto antes de aceptarlo
 
 # software/debugging
-debug-root-cause: bug, broken, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky; bug, falla, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar
+debug-root-cause: bug, broken, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky, it closes by itself, it used to work and now it does not, only fails on some computers, it gives an error and I do not know why, the numbers come out wrong, find out why this fails; bug, falla, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar, se cierra solo, antes iba y ahora no, solo falla en algunos ordenadores, da error y no sé por qué, los números salen mal, averigua por qué falla esto
 
 # software/maintenance
-simplify-code: messy code, hard to read, refactor, duplicated code, clean up code, too complicated; código complicado, enrevesado, difícil de leer, refactorizar, duplicado, limpiar código
-migrate-and-retire: retire an endpoint, deprecate, remove old version, migrate version, upgrade framework; retirar endpoint, deprecar, quitar versión antigua, migrar versión, actualizar framework, pasar de una versión a otra
-connect-or-retire: dead code, unused code, nobody uses it, half finished features; código muerto, nadie lo usa, sin usar, funciones a medias, qué sobra
+simplify-code: messy code, hard to read, refactor, duplicated code, clean up code, too complicated, the same code is repeated in many places, a huge file nobody wants to touch, make this easier to understand, tidy this up without changing what it does; código complicado, enrevesado, difícil de leer, refactorizar, duplicado, limpiar código, el mismo código repetido en muchos sitios, un archivo enorme que nadie quiere tocar, haz esto más fácil de entender, ordena esto sin cambiar lo que hace
+migrate-and-retire: retire an endpoint, deprecate, remove old version, migrate version, upgrade framework, stop supporting the old version without breaking customers, move to the new library, switch off an old feature; retirar endpoint, deprecar, quitar versión antigua, migrar versión, actualizar framework, pasar de una versión a otra, dejar de mantener la versión antigua sin romper a nadie, pasar a la nueva librería, apagar una función vieja
+connect-or-retire: dead code, unused code, nobody uses it, half finished features, is this still being used by anyone, can I delete this file; código muerto, nadie lo usa, sin usar, funciones a medias, qué sobra, esto lo usa alguien todavía, puedo borrar este archivo
 
 # software/comprehension
-map-code: code map, understand the repository, what breaks if I change, who calls this function, dependencies between files, avoid re-reading code, codegraph, graphify, acm, hcm; mapa del código, entender el repositorio, qué se rompe si cambio, quién llama a esta función, dependencias entre archivos, no releer el código, por dónde empiezo en este proyecto, codegraph, graphify, acm, hcm
+map-code: code map, understand the repository, what breaks if I change, who calls this function, dependencies between files, avoid re-reading code, codegraph, graphify, acm, hcm, I just joined and need to find my way around the code, where is this handled, what depends on this, give me a tour of the project, how does this part work; mapa del código, entender el repositorio, qué se rompe si cambio, quién llama a esta función, dependencias entre archivos, no releer el código, por dónde empiezo en este proyecto, codegraph, graphify, acm, hcm, acabo de llegar y necesito orientarme en el código, dónde se hace esto, qué depende de esto, enséñame cómo está montado el proyecto, cómo funciona esta parte
 
 # software/databases
 copilot-postgresql-optimization: slow postgres query, postgres index, explain analyze; consulta lenta postgres, índice postgres, explain analyze
 
 # testing/design
-test-first: tdd, write tests, tests before code, cover with tests, unit test; tdd, escribir tests, pruebas antes del código, cubrir con tests, test unitario
+test-first: tdd, write tests, tests before code, cover with tests, unit test, add tests for this, missing tests, make sure this keeps working when I change it; tdd, escribir tests, pruebas antes del código, cubrir con tests, test unitario, añade pruebas para esto, faltan pruebas, que esto siga funcionando cuando lo cambie
 
 # testing/performance
-measure-performance: slow, takes too long, optimise, latency, high memory use, high cpu, speed up; va lento, tarda mucho, lentísima, optimizar, latencia, consume mucha memoria, cpu alta, mejorar el rendimiento
+measure-performance: slow, takes too long, optimise, latency, high memory use, high cpu, speed up, people complain that they have to wait, screens take ages to open, it was fast and now it is slow; va lento, tarda mucho, lentísima, optimizar, latencia, consume mucha memoria, cpu alta, mejorar el rendimiento, la gente se queja de la espera, las pantallas tardan en abrirse, antes iba rápido y ahora va lento
 
 # testing/regression
-triage-and-prevent-regressions: it broke again, regression, which commit broke it, regression suite, bug triage, flaky suite; ha vuelto a fallar, regresión, qué commit lo rompió, plan de regresión, clasificar bugs
+triage-and-prevent-regressions: it broke again, regression, which commit broke it, regression suite, bug triage, flaky suite, the same bug came back, sometimes passes and sometimes fails without changes, too many bug reports to sort, did the last release break anything; ha vuelto a fallar, regresión, qué commit lo rompió, plan de regresión, clasificar bugs, ha vuelto el mismo error, unas veces pasa y otras falla sin cambiar nada, demasiados avisos de errores que ordenar, rompió algo la última versión
 
 # testing/exploratory
-find-failures-by-diversity: odd cases, edge cases, try combinations; casos raros, pruebas exploratorias, edge cases, probar combinaciones
+find-failures-by-diversity: odd cases, edge cases, try combinations, what if the user types something absurd, try strange inputs, break it on purpose; casos raros, pruebas exploratorias, edge cases, probar combinaciones, y si el usuario escribe algo absurdo, probar entradas raras, intenta romperlo
 exploratory-explore-software: exploratory testing, test charter, explore the app; pruebas exploratorias, carta de exploración
 
+# testing/accessibility
+savia-command-a11y-audit: screen reader users cannot use it, colour contrast, blind users, keyboard only, accessibility audit; quien usa lector de pantalla no puede usarla, contraste de colores, personas ciegas, solo con teclado, auditoría de accesibilidad
+
 # testing/verification
-audit-tests-with-mutants: tests do not catch bugs, test quality, misleading coverage, mutation testing; los tests no detectan errores, calidad de las pruebas, cobertura engañosa, mutation testing
-finish-with-evidence: is it done, check it works, prove it works, validate before delivery; está terminado, comprobar que funciona, dar por hecho, demuestra que va, validar antes de entregar
+audit-tests-with-mutants: tests do not catch bugs, test quality, misleading coverage, mutation testing, tests are green but bugs still get through, are my tests any good; los tests no detectan errores, calidad de las pruebas, cobertura engañosa, mutation testing, las pruebas salen en verde pero se cuelan errores, sirven de algo mis pruebas
+finish-with-evidence: is it done, check it works, prove it works, validate before delivery, how do I know it is really finished, prove that what you delivered works, did you actually check it; está terminado, comprobar que funciona, dar por hecho, demuestra que va, validar antes de entregar, cómo sé que está terminado de verdad, demuéstrame que lo entregado funciona, lo has comprobado de verdad
 
 # delivery/discovery
-clarify-before-building: not sure what I want, help me think the idea through, ask me questions, unclear requirements; no tengo claro, no sé qué quiero, ayúdame a pensar la idea, hazme preguntas, requisitos confusos
-discover-product: talk to users, validate an idea, what customers need, user research, product opportunity; hablar con usuarios, validar una idea, qué necesita el cliente, investigación de usuarios, oportunidad de producto
+clarify-before-building: not sure what I want, help me think the idea through, ask me questions, unclear requirements, my partners and I imagine different things, grill me on the requirements, help me make this idea concrete; no tengo claro, no sé qué quiero, ayúdame a pensar la idea, hazme preguntas, requisitos confusos, mis socios y yo imaginamos cosas distintas, pregúntame hasta que quede claro, ayúdame a concretar esta idea
+discover-product: talk to users, validate an idea, what customers need, user research, product opportunity, would anybody pay for this, what do my customers complain about, themes in survey answers; hablar con usuarios, validar una idea, qué necesita el cliente, investigación de usuarios, oportunidad de producto, pagaría alguien por esto, de qué se quejan mis clientes, temas en las respuestas de una encuesta
 savia-skill-product-discovery: jobs to be done, prd; jobs to be done, prd
 
 # delivery/specification
-specify-and-plan: plan for a feature, specification, write a spec, plan development, split into steps, acceptance criteria; plan para una funcionalidad, especificación, spec, planificar el desarrollo, dividir en pasos, criterios de aceptación
-review-specifications: review a spec, spec has gaps, ambiguous requirements, is this spec ready, refinement; revisar especificación, la spec tiene huecos, requisitos ambiguos, está lista la spec, refinamiento
+specify-and-plan: plan for a feature, specification, write a spec, plan development, split into steps, acceptance criteria, agree on exactly what must be delivered, turn this into a list of steps, write down the requirements for the supplier; plan para una funcionalidad, especificación, spec, planificar el desarrollo, dividir en pasos, criterios de aceptación, acordar qué hay que entregar exactamente, convierte esto en una lista de pasos, escribe los requisitos para el proveedor
+review-specifications: review a spec, spec has gaps, ambiguous requirements, is this spec ready, refinement, two people read this document and understand different things, does this requirement leave anything out; revisar especificación, la spec tiene huecos, requisitos ambiguos, está lista la spec, refinamiento, dos personas leen este documento y entienden cosas distintas, falta algo en este requisito
 choose-specification-standard: which spec method, sdd, spec kit or openspec, bmad, specification standard; qué método de specs, sdd, spec kit o openspec, bmad, estándar de especificación
 run-software-lifecycle: sdlc, life cycle, team development process, project phases, tdlc; sdlc, ciclo de vida, proceso de desarrollo del equipo, fases del proyecto, tdlc
 
 # delivery/planning
+savia-command-backlog-prioritize: too much to do and no idea where to start, which task goes first, order the pending work by value; demasiado que hacer y no sé por dónde empezar, qué tarea va primero, ordenar lo pendiente por valor
 savia-command-sprint-status: how is the sprint going, sprint status, burndown; cómo va el sprint, estado del sprint, burndown
 savia-command-sprint-plan: plan the sprint, sprint planning; planificar el sprint, sprint planning
 savia-command-sprint-review: sprint demo, sprint review; demo del sprint, sprint review
-savia-command-sprint-retro: retrospective, team retro; retrospectiva, retro del equipo
-savia-skill-pbi-decomposition: break down a story, split pbi into tasks, estimate tasks; descomponer historia, dividir pbi en tareas, estimar tareas
+savia-command-sprint-retro: retrospective, team retro, what went well and what did not, team look back; retrospectiva, retro del equipo, qué ha ido bien y qué no, repaso del equipo
+savia-skill-pbi-decomposition: break down a story, split pbi into tasks, estimate tasks, split this big job so several people can start; descomponer historia, dividir pbi en tareas, estimar tareas, divide este trabajo grande para que varias personas empiecen
 savia-skill-azure-devops-queries: query azure devops, wiql, work items; consultar azure devops, wiql, work items
 
 # delivery/tracking
+savia-command-kpi-dashboard: a screen with the important numbers, dashboard of indicators; una pantalla con los números importantes, cuadro de mando
 savia-skill-weekly-report: weekly report, week summary; informe semanal, resumen de la semana
-savia-skill-executive-reporting: report for management, executive report; informe para dirección, informe ejecutivo
+savia-skill-executive-reporting: report for management, executive report, the director wants to know how we are doing, summary for the board; informe para dirección, informe ejecutivo, la dirección quiere saber cómo vamos, resumen para el consejo
 
 # delivery/portfolio
-savia-skill-capacity-planning: team capacity, available hours, team holidays; capacidad del equipo, horas disponibles, vacaciones del equipo
-savia-command-risk-log: risk register, project risks; registro de riesgos, riesgos del proyecto
+savia-skill-capacity-planning: team capacity, available hours, team holidays, how many people do we need to finish on time, will we make the date; capacidad del equipo, horas disponibles, vacaciones del equipo, cuánta gente hace falta para acabar a tiempo, llegamos a la fecha
+savia-command-risk-log: risk register, project risks, what could go wrong with this project, how bad are our risks; registro de riesgos, riesgos del proyecto, qué puede salir mal en este proyecto, cómo de graves son nuestros riesgos
 
 # delivery/decisions
-ask-for-a-decision: I need my boss to decide, ask for approval, present options to management; necesito que decida el jefe, pedir aprobación, plantear opciones a dirección
-savia-command-adr-create: record an architecture decision, adr; registrar decisión de arquitectura, adr
-decide-with-reviewable-evidence: hard decision, document why we decided, compare alternatives; decisión difícil, documentar por qué decidimos, comparar alternativas
+ask-for-a-decision: I need my boss to decide, ask for approval, present options to management, the boss has to approve this, get a yes or a no from the committee; necesito que decida el jefe, pedir aprobación, plantear opciones a dirección, el jefe tiene que aprobar esto, conseguir un sí o un no del comité
+savia-command-adr-create: record an architecture decision, adr, leave in writing why we chose this technology; registrar decisión de arquitectura, adr, dejar por escrito por qué elegimos esta tecnología
+decide-with-reviewable-evidence: hard decision, document why we decided, compare alternatives, nobody dares to choose between two options, pros and cons of each supplier; decisión difícil, documentar por qué decidimos, comparar alternativas, nadie se atreve a elegir entre dos opciones, ventajas e inconvenientes de cada proveedor
 
 # agents/harness
 design-agent-harness: build a harness, agent loop, agent architecture; construir un harness, bucle de agente, arquitectura de un agente
 mini-harness: agent with ollama, light harness, local model as an agent, spend fewer tokens, provider agnostic agent; agente con ollama, harness ligero, modelo local como agente, gastar menos tokens, agente sin depender de proveedor
 
 # agents/skills
-write-capabilities: create a skill, write a capability, turn a process into a skill; crear una skill, escribir una capability, convertir un proceso en skill
-adopt-external-skill: install a skill from the internet, can I trust this skill, third party skill; instalar una skill de internet, me fío de esta skill, skill de terceros
+write-capabilities: create a skill, write a capability, turn a process into a skill, make a skill from what we just did, let the assistant repeat this procedure by itself; crear una skill, escribir una capability, convertir un proceso en skill, haz una skill con lo que acabamos de hacer, que el asistente repita este procedimiento solo
+adopt-external-skill: install a skill from the internet, can I trust this skill, third party skill, is it safe to use this skill someone published, check a server before installing it; instalar una skill de internet, me fío de esta skill, skill de terceros, es seguro usar esta skill que alguien publicó, revisa un servidor antes de instalarlo
 isolate-third-party-tool: try a plugin safely, install someone else's agent, sandbox for a tool; probar un plugin sin riesgo, instalar un agente ajeno, sandbox para una herramienta
 route-capabilities: which skill to use, what should I load, choose the right skill, route skills, skill index; qué skill uso, qué debo cargar, elegir la habilidad adecuada, enrutar skills, índice de capacidades
 
 # agents/context
-manage-context: window fills up, context is full, forgets what I said, compact, uses too many tokens; se llena la ventana, contexto lleno, olvida lo que le dije, compactar, gasta muchos tokens
-hand-off-and-resume: continue tomorrow, continue in another session, handoff, resume work, where did we leave off; seguir mañana, continuar en otra sesión, traspaso, retomar el trabajo, dónde lo dejamos
-prune-instructions: huge claude.md, too many rules, very long prompt, ignores instructions; claude.md enorme, demasiadas reglas, prompt muy largo, ignora las instrucciones
+manage-context: window fills up, context is full, forgets what I said, compact, uses too many tokens, after a while the assistant gets confused, it loses the thread; se llena la ventana, contexto lleno, olvida lo que le dije, compactar, gasta muchos tokens, al cabo de un rato el asistente se lía, pierde el hilo
+hand-off-and-resume: continue tomorrow, continue in another session, handoff, resume work, where did we leave off, I will continue tomorrow and do not want to explain everything again, pass this on to a colleague; seguir mañana, continuar en otra sesión, traspaso, retomar el trabajo, dónde lo dejamos, mañana sigo y no quiero explicarlo todo otra vez, pásale esto a un compañero
+prune-instructions: huge claude.md, too many rules, very long prompt, ignores instructions, my instructions are so long that it skips some; claude.md enorme, demasiadas reglas, prompt muy largo, ignora las instrucciones, mis instrucciones son tan largas que se salta algunas
 detect-missing-criterion: everyone does it differently, reviewers disagree, a rule is missing; cada uno lo hace distinto, revisores no coinciden, falta una norma
 
 # agents/memory
-learn-from-work: repeats the same mistake, lessons learned, do not let it happen again, continuous learning; repite el mismo error, lecciones aprendidas, que no vuelva a pasar, conservar lo aprendido
-build-agent-memory: memory for my agent, engram, persistent memory architecture, memory recall, memory store; memoria para mi agente, arquitectura de memoria, recuperación de memoria, montar una memoria
+learn-from-work: repeats the same mistake, lessons learned, do not let it happen again, continuous learning, it makes the same mistake again and again; repite el mismo error, lecciones aprendidas, que no vuelva a pasar, conservar lo aprendido, comete el mismo fallo una y otra vez
+build-agent-memory: memory for my agent, engram, persistent memory architecture, memory recall, memory store, it forgets what we talked about yesterday, remember what we decided; memoria para mi agente, arquitectura de memoria, recuperación de memoria, montar una memoria, se le olvida lo que hablamos ayer, recuerda lo que decidimos
 memory-with-approval: remember between sessions, do not forget this, save a memory; recordar entre sesiones, memoria persistente, engram, que no se olvide, guardar un recuerdo
 savia-command-memory-save: save a decision in savia memory; guardar decisión en memoria de savia
 
 # agents/orchestration
-orchestrate-agents: split work between agents, subagents, parallelise, several agents at once; repartir trabajo entre agentes, subagentes, paralelizar, varios agentes a la vez
-work-in-loop: work on its own, all night, iterate until it passes, ralph, autonomous loop, unattended; que trabaje solo, toda la noche, iterar hasta que pase, ralph, bucle autónomo, sin supervisión
+orchestrate-agents: split work between agents, subagents, parallelise, several agents at once, have several helpers working on this together, share the job between assistants; repartir trabajo entre agentes, subagentes, paralelizar, varios agentes a la vez, que varios ayudantes trabajen en esto a la vez, repartir la tarea entre asistentes
+work-in-loop: work on its own, all night, iterate until it passes, ralph, autonomous loop, unattended, leave it working while I sleep, keep going until it is done, do not stop until it passes; que trabaje solo, toda la noche, iterar hasta que pase, ralph, bucle autónomo, sin supervisión, déjalo trabajando mientras duermo, sigue hasta que esté hecho, no pares hasta que funcione
 delegate-to-another-harness: second opinion, use codex from claude, split between providers, ask another model; segunda opinión, usar codex desde claude, repartir entre proveedores, preguntar a otro modelo
 
 # agents/governance
-execution-contract: which permissions for the agent, limit what it can do, authorise autonomous work; qué permisos doy al agente, limitar lo que puede hacer, autorizar trabajo autónomo
-gate-outside-the-model: stop the agent from deleting, guardrails, security hooks, block dangerous actions; impedir que el agente borre, guardarraíles, hooks de seguridad, bloquear acciones peligrosas
+execution-contract: which permissions for the agent, limit what it can do, authorise autonomous work, how far can I let it act on its own; qué permisos doy al agente, limitar lo que puede hacer, autorizar trabajo autónomo, hasta dónde le dejo actuar solo
+gate-outside-the-model: stop the agent from deleting, guardrails, security hooks, block dangerous actions, make sure it can never delete anything, forbid some commands; impedir que el agente borre, guardarraíles, hooks de seguridad, bloquear acciones peligrosas, que no pueda borrar nada nunca, prohibir algunos comandos
 build-execution-kernel: agent kernel, agent operating system, aeos, aek, control plane for agents, agent governance; kernel agéntico, sistema operativo de agentes, plano de control de agentes, gobernanza de agentes, núcleo de ejecución
 
 # agents/evaluation
-evaluate-agents: measure whether the agent improves, evals, test a prompt, compare two versions of a skill; medir si el agente mejora, evals, probar un prompt, comparar dos versiones de una skill
-measure-sycophancy: always agrees with me, flattering, yes man, sycophancy; me da siempre la razón, adulador, pelota, sycophancy
+evaluate-agents: measure whether the agent improves, evals, test a prompt, compare two versions of a skill, has my assistant got better or worse, compare two prompts; medir si el agente mejora, evals, probar un prompt, comparar dos versiones de una skill, ha mejorado o empeorado mi asistente, comparar dos prompts
+measure-sycophancy: always agrees with me, flattering, yes man, sycophancy, it says my idea is great whatever I say; me da siempre la razón, adulador, pelota, sycophancy, dice que mi idea es genial diga lo que diga
 calibrate-and-defer: how much should I trust it, is it sure, when not to decide yet; cuánto fiarme, está seguro, cuándo no decidir todavía
 
 # agents/observability
-trace-agents: agent telemetry, trace an agent, opentelemetry genai, which tool did it call, cost per run, agent audit trail; telemetría de agentes, trazar un agente, trazabilidad del agente, qué herramienta llamó, coste por ejecución, open telemetry
+trace-agents: agent telemetry, trace an agent, opentelemetry genai, which tool did it call, cost per run, agent audit trail, what did the bot do and what did it look up, why did the assistant answer that, how much did each answer cost; telemetría de agentes, trazar un agente, trazabilidad del agente, qué herramienta llamó, coste por ejecución, open telemetry, qué hizo el bot y qué consultó, por qué contestó eso el asistente, cuánto costó cada respuesta
 
 # agents/savia
 savia-skill-savia-school: classroom, school project; aula, proyecto escolar
 savia-context-core: work as savia, savia; trabajar como savia, savia
 
 # ai/training
-train-models: fine tuning, fine-tune a model, lora, prepare a dataset, train on my data, distil; fine tuning, ajustar un modelo, lora, preparar dataset, entrenar con mis datos, destilar
+train-models: fine tuning, fine-tune a model, lora, prepare a dataset, train on my data, distil, make the model write like us, teach it with our examples; fine tuning, ajustar un modelo, lora, preparar dataset, entrenar con mis datos, destilar, que el modelo escriba como nosotros, enséñale con nuestros ejemplos
 
 # ai/inference
-serve-models: inference gateway, serve a model, vllm, litellm, self-hosted llm, model proxy, model fallback; gateway de inferencia, servir un modelo, pasarela de modelos, modelo en mi servidor, desplegar un llm
+serve-models: inference gateway, serve a model, vllm, litellm, self-hosted llm, model proxy, model fallback, have the model at home without sending anything outside, run it on our own machine; gateway de inferencia, servir un modelo, pasarela de modelos, modelo en mi servidor, desplegar un llm, tener el modelo en casa sin enviar nada fuera, ejecutarlo en nuestra propia máquina
 
 # ai/retrieval
-build-rag: chat with my documents, ask my pdfs, ai search over documents, embeddings, vector database; chat con mis documentos, preguntar a mis pdfs, buscador con ia, embeddings, base vectorial
-evaluate-knowledge-retrieval: rag gives bad results, returns irrelevant things, does not find the document, improve retrieval; rag da malos resultados, devuelve cosas irrelevantes, no encuentra el documento, mejorar la recuperación
+build-rag: chat with my documents, ask my pdfs, ai search over documents, embeddings, vector database, a chat that answers with our manuals, let employees ask about company rules; chat con mis documentos, preguntar a mis pdfs, buscador con ia, embeddings, base vectorial, un chat que conteste con nuestros manuales, que la plantilla pregunte por las normas de la empresa
+evaluate-knowledge-retrieval: rag gives bad results, returns irrelevant things, does not find the document, improve retrieval, the internal search returns documents that have nothing to do with it; rag da malos resultados, devuelve cosas irrelevantes, no encuentra el documento, mejorar la recuperación, el buscador interno devuelve documentos que no vienen a cuento
 
 # ai/evaluation
-compare-and-validate-models: which model is better, compare models, benchmark, choose an llm, validate a model; qué modelo es mejor, comparar modelos, benchmark, elegir llm, validar modelo
+compare-and-validate-models: which model is better, compare models, benchmark, choose an llm, validate a model, which artificial intelligence suits this task, cheapest model that is good enough; qué modelo es mejor, comparar modelos, benchmark, elegir llm, validar modelo, qué inteligencia artificial conviene para esta tarea, el modelo más barato que sirva
 
 # ai/applications
 microsoft-foundry: azure foundry, agent on azure; azure foundry, agente en azure
 
 # data/analysis
 savia-skill-tabular-intelligence: predict from a table, tabular data, classify rows; predecir con una tabla, datos tabulares, clasificar filas
-k-dense-exploratory-data-analysis: explore a csv, analyse data, what is in this data; explorar un csv, analizar datos, qué hay en estos datos
+k-dense-exploratory-data-analysis: explore a csv, analyse data, what is in this data, a spreadsheet with thousands of rows and I want to see what is going on, find patterns in my sales; explorar un csv, analizar datos, qué hay en estos datos, una hoja con miles de filas y quiero ver qué pasa, encontrar patrones en mis ventas
 k-dense-statistical-analysis: which statistical test, significance, regression, statistics; qué test estadístico, significancia, regresión, estadística
 
 # operations/kubernetes
-operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, aks, gke, networkpolicy; pod no arranca, crashloopbackoff, actualizar clúster, eks, aks, gke, networkpolicy
+operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, aks, gke, networkpolicy, the container restarts all the time; pod no arranca, crashloopbackoff, actualizar clúster, eks, aks, gke, networkpolicy, el contenedor se reinicia continuamente
 
 # operations/infrastructure
-review-infrastructure-change: terraform plan, terraform wants to delete, infrastructure change, drift, bicep; terraform plan, terraform va a borrar, cambio de infraestructura, deriva, bicep
+review-infrastructure-change: terraform plan, terraform wants to delete, infrastructure change, drift, bicep, the script is going to destroy servers, is it right to apply this; terraform plan, terraform va a borrar, cambio de infraestructura, deriva, bicep, el script va a destruir servidores, está bien aplicar esto
+
+# operations/delivery
+savia-command-pipeline-create: every change should go to production by itself, automatic deployment, continuous integration pipeline; que cada cambio llegue solo a producción, despliegue automático, integración continua
 
 # operations/observability
 observability-driven-development: odd, observe before changing, traces in development, measure whether it helped; odd, observar antes de cambiar, trazas en desarrollo, medir si sirvió
-instrument-and-operate: alerts, metrics, monitor, logs, slo, on call, production dashboard, opentelemetry; alertas, métricas, monitorizar, logs, slo, guardia, dashboard de producción
+instrument-and-operate: alerts, metrics, monitor, logs, slo, on call, production dashboard, opentelemetry, find out about failures before users do, warn me when the disk is full; alertas, métricas, monitorizar, logs, slo, guardia, dashboard de producción, enterarme de los fallos antes que los usuarios, avísame cuando se llene el disco
 
 # operations/reliability
-recover-service: backups, restore backup, disaster, database deleted, continuity plan; copias de seguridad, restaurar backup, desastre, se borró la base de datos, plan de continuidad
+recover-service: backups, restore backup, disaster, database deleted, continuity plan, I deleted something important, is there a copy, the server died; copias de seguridad, restaurar backup, desastre, se borró la base de datos, plan de continuidad, he borrado algo importante, hay alguna copia, se ha muerto el servidor
 
 # operations/incidents
-respond-and-learn-from-incidents: production is down, outage, incident, postmortem, root cause of the outage, incident timeline; se ha caído producción, caída del servicio, gestionar una incidencia, postmortem, informe del incidente
+respond-and-learn-from-incidents: production is down, outage, incident, postmortem, root cause of the outage, incident timeline, the site is down and customers are calling, nobody can log in, write a report on yesterday's outage; se ha caído producción, caída del servicio, gestionar una incidencia, postmortem, informe del incidente, la web está caída y llaman los clientes, nadie puede entrar, informe de la caída de ayer
 
 # operations/networking
-diagnose-network: does not connect, dns, expired certificate, vpn, connection timeout, name does not resolve, ipv6; no conecta, dns, certificado caducado, vpn, timeout de conexión, no resuelve el nombre, ipv6
+diagnose-network: does not connect, dns, expired certificate, vpn, connection timeout, name does not resolve, ipv6, it works from the office but not from home, I cannot reach the page; no conecta, dns, certificado caducado, vpn, timeout de conexión, no resuelve el nombre, ipv6, funciona desde la oficina pero no desde casa, no llego a la página
 
 # operations/automation
 n8n-workflow-patterns: n8n flow, n8n automation; flujo en n8n, automatización n8n
@@ -171,68 +179,68 @@ n8n-workflow-patterns: n8n flow, n8n automation; flujo en n8n, automatización n
 google-cloud-run-basics: deploy to cloud run, container on google cloud; desplegar en cloud run, contenedor en google cloud
 
 # security/application
-review-security: is it secure, vulnerability, sql injection, xss, security review of the api, security audit; es seguro, vulnerabilidad, inyección sql, xss, revisar seguridad de la api, auditoría de seguridad
+review-security: is it secure, vulnerability, sql injection, xss, security review of the api, security audit, how could somebody get into my website, can one user see the data of another; es seguro, vulnerabilidad, inyección sql, xss, revisar seguridad de la api, auditoría de seguridad, por dónde podrían colarse en mi web, puede un usuario ver los datos de otro
 defense-threat-modeling: threat model, stride, how would they attack us; modelar amenazas, stride, cómo nos atacarían
-cybersecurity-analyzing-email-headers-for-phishing-investigation: suspicious email, phishing, email headers, is it a scam; correo sospechoso, phishing, cabeceras del correo, es una estafa
+cybersecurity-analyzing-email-headers-for-phishing-investigation: suspicious email, phishing, email headers, is it a scam, a strange message asks me to change an account number, is this message from my bank real; correo sospechoso, phishing, cabeceras del correo, es una estafa, un mensaje raro me pide cambiar un número de cuenta, es de verdad este mensaje de mi banco
 sentry-skill-scanner: scan a skill, malicious skill; escanear una skill, skill maliciosa
 
 # security/identity
-control-cloud-identity: who has access, aws permissions, iam, rotate keys, employee leaves with access, oidc; quién tiene acceso, permisos en aws, iam, rotar claves, se va un empleado con accesos, oidc
+control-cloud-identity: who has access, aws permissions, iam, rotate keys, employee leaves with access, oidc, someone left the company and may still get in, who can see this; quién tiene acceso, permisos en aws, iam, rotar claves, se va un empleado con accesos, oidc, alguien dejó la empresa y quizá aún puede entrar, quién puede ver esto
 
 # security/detection
-defense-incident-triage: we have been hacked, security incident, compromised account, suspicious activity; nos han hackeado, incidente de seguridad, cuenta comprometida, actividad sospechosa
+defense-incident-triage: we have been hacked, security incident, compromised account, suspicious activity, somebody has got into my account, our files are encrypted and they ask for money, an employee clicked on a bad link; nos han hackeado, incidente de seguridad, cuenta comprometida, actividad sospechosa, alguien ha entrado en mi cuenta, nos han cifrado los archivos y piden dinero, un empleado pinchó en un enlace malo
 
 # security/supply-chain
 defense-dependency-audit: vulnerable dependencies, library with a cve, npm audit; dependencias vulnerables, librería con cve, npm audit
 
 # security/cryptography
-defense-secrets-audit: key pushed to the repo, leaked secret, token in git; clave subida al repo, secreto filtrado, token en git
+defense-secrets-audit: key pushed to the repo, leaked secret, token in git, I published a password by mistake, the key is written in the code; clave subida al repo, secreto filtrado, token en git, he publicado una contraseña por error, la clave está escrita en el código
 
 # knowledge/research
-research-with-sources: research a topic, find reliable information, report with sources, state of the art; investigar un tema, buscar información fiable, informe con fuentes, estado del arte
-source-independence: several sources say the same, is this news true, confirm a claim; varias fuentes dicen lo mismo, es verdad esta noticia, confirmar una afirmación
+research-with-sources: research a topic, find reliable information, report with sources, state of the art, I was told something and want to check it, what is known about this; investigar un tema, buscar información fiable, informe con fuentes, estado del arte, me han contado algo y quiero comprobarlo, qué se sabe de esto
+source-independence: several sources say the same, is this news true, confirm a claim, two reports give different figures, everybody copies the same number; varias fuentes dicen lo mismo, es verdad esta noticia, confirmar una afirmación, dos informes dan cifras distintas, todos copian el mismo dato
 certify-what-is-unknown: not enough data, I do not know, what is still unknown; no hay datos suficientes, no lo sé, qué falta por saber
 
 # knowledge/bases
-build-knowledge-dome: organise notes, second brain, knowledge base, digital brain, personal wiki, obsidian, document what we know; organizar notas, segundo cerebro, base de conocimiento, digital brain, wiki personal, obsidian, documentar lo que sabemos
+build-knowledge-dome: organise notes, second brain, knowledge base, digital brain, personal wiki, obsidian, document what we know, I have notes everywhere and never find anything, put all I know in one place; organizar notas, segundo cerebro, base de conocimiento, digital brain, wiki personal, obsidian, documentar lo que sabemos, tengo apuntes por todas partes y nunca encuentro nada, juntar lo que sé en un solo sitio
 withdraw-a-source: delete a document from the knowledge base, right to be forgotten, retracted document; borrar un documento de la base, derecho al olvido, documento retractado
 obsidian-markdown: obsidian note; nota de obsidian
 
 # knowledge/ontology
-design-ontology: shared vocabulary, taxonomy, model concepts, knowledge graph, domain glossary; vocabulario común, taxonomía, modelar conceptos, grafo de conocimiento, glosario del dominio
+design-ontology: shared vocabulary, taxonomy, model concepts, knowledge graph, domain glossary, every department uses a different word for the same thing; vocabulario común, taxonomía, modelar conceptos, grafo de conocimiento, glosario del dominio, cada departamento usa una palabra distinta para lo mismo
 
 # knowledge/heritage
-publish-digital-heritage: digitise an archive, manuscripts, museum, historical collection; digitalizar archivo, manuscritos, museo, colección histórica
+publish-digital-heritage: digitise an archive, manuscripts, museum, historical collection, old photographs of the village to show online; digitalizar archivo, manuscritos, museo, colección histórica, fotos antiguas del pueblo para enseñarlas en internet
 
 # content/writing
-write-with-voice: sounds like ai, in my style, rewrite text, blog post, article, improve writing, letter; suena a ia, con mi estilo, reescribir texto, post, artículo, mejorar redacción, carta
+write-with-voice: sounds like ai, in my style, rewrite text, blog post, article, improve writing, letter, this message sounds cold, less stiff, it looks written by a machine, rewrite it as I would say it; suena a ia, con mi estilo, reescribir texto, post, artículo, mejorar redacción, carta, este mensaje suena frío, menos acartonado, se nota que lo escribió una máquina, reescríbelo como lo diría yo
 
 # content/presentations
-make-presentations: slides, powerpoint, pptx, deck, present to the board, talk; diapositivas, powerpoint, pptx, slides, exponer ante la junta, ponencia
+make-presentations: slides, powerpoint, pptx, deck, present to the board, talk, ten minutes to convince the committee, slides for my thesis defence; diapositivas, powerpoint, pptx, slides, exponer ante la junta, ponencia, diez minutos para convencer al comité, transparencias para defender mi tesis
 
 # content/diagrams
-draw-diagrams: diagram, draw the architecture, flowchart, sequence, mermaid, system sketch; diagrama, dibujar arquitectura, flujo, secuencia, mermaid, esquema del sistema
+draw-diagrams: diagram, draw the architecture, flowchart, sequence, mermaid, system sketch, explain it with boxes and arrows, a picture of the steps, who talks to whom; diagrama, dibujar arquitectura, flujo, secuencia, mermaid, esquema del sistema, explícalo con cajas y flechas, un dibujo de los pasos, quién habla con quién
 
 # content/images
-create-vector-graphics: icon, svg, vector, logo, vector illustration; icono, svg, vectorial, logotipo, ilustración vectorial
+create-vector-graphics: icon, svg, vector, logo, vector illustration, a simple drawing that does not get blurry when enlarged; icono, svg, vectorial, logotipo, ilustración vectorial, un dibujo sencillo que no se vea borroso al ampliarlo
 cli-anything-gimp: retouch a photo, crop image, edit image; retocar foto, recortar imagen, editar imagen
 comfyui-core: generate images locally, comfyui, stable diffusion; generar imágenes en local, comfyui, stable diffusion
 
 # content/audio
-create-podcast: podcast, notebooklm, audio of this document, voice over, audio summary; podcast, notebooklm, audio de este documento, locución, resumen en audio
-cli-anything-audacity: remove noise, edit audio, cut audio, normalise volume, recording with echo; quitar ruido, editar audio, cortar audio, normalizar volumen, grabación con eco
+create-podcast: podcast, notebooklm, audio of this document, voice over, audio summary, listen to this report while I drive, turn this text into a conversation; podcast, notebooklm, audio de este documento, locución, resumen en audio, escuchar este informe mientras conduzco, convierte este texto en una conversación
+cli-anything-audacity: remove noise, edit audio, cut audio, normalise volume, recording with echo, there is a hum in the recording, the voice is too low; quitar ruido, editar audio, cortar audio, normalizar volumen, grabación con eco, hay un zumbido en la grabación, la voz se oye muy baja
 cli-anything-musescore: sheet music, music notation; partitura, notación musical
 owoevan-dev-music-production: compose music, melody, soundtrack; componer música, melodía, banda sonora
 
 # content/video
-kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio
+kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio, join clips and add captions, remove the beginning of the video; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio, junta clips y pon rótulos, quita el principio del vídeo
 cli-anything-obs-studio: obs scenes, set up streaming, record screen with obs; escenas de obs, configurar directo, grabar pantalla con obs
 
 # design/interface
-design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar
+design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout, people get lost filling in the form, the page looks crowded, what is wrong with this screen; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar, la gente se pierde rellenando el formulario, la página está recargada, qué falla en esta pantalla
 
 # design/3d
-blender-core: blender, 3d scene, render, 3d modelling, 3d animation; blender, escena 3d, renderizar, modelar en 3d, animación 3d
+blender-core: blender, 3d scene, render, 3d modelling, 3d animation, make a ball bounce realistically, animate an object; blender, escena 3d, renderizar, modelar en 3d, animación 3d, que una pelota rebote de forma realista, animar un objeto
 
 # design/games
 gamedev-unity-csharp-scripting: unity game, unity script; juego en unity, script de unity
@@ -247,107 +255,108 @@ cli-anything-libreoffice: convert document to pdf, odt document, ods sheet; conv
 cli-anything-qgis: map, geographic layers, gis, coordinates; mapa, capas geográficas, sig, coordenadas
 
 # business/management
-run-a-business: running out of money, business plan, strategy, company goals, cash, profitability, partners; no llegamos a fin de mes, plan de negocio, estrategia, objetivos de la empresa, caja, rentabilidad, socios
+run-a-business: running out of money, business plan, strategy, company goals, cash, profitability, partners, I sell a lot but there is no money left, will the company last three months; no llegamos a fin de mes, plan de negocio, estrategia, objetivos de la empresa, caja, rentabilidad, socios, vendo mucho pero no queda dinero, aguantará la empresa tres meses
 
 # business/finance
 savia-skill-finance-cash-flow-analyst: cash flow, treasury, forecast collections; flujo de caja, tesorería, previsión de cobros
-anthropics-dcf-model: value a company, discounted cash flow, dcf; valorar una empresa, descuento de flujos, dcf
+anthropics-dcf-model: value a company, discounted cash flow, dcf, is this company worth what they ask; valorar una empresa, descuento de flujos, dcf, vale esta empresa lo que piden
 
 # business/accounting
-keep-accounts: journal entry, close the month, chart of accounts, reconcile bank, balance sheet, invoice received; asiento contable, cerrar el mes, pgc, conciliar banco, balance, factura recibida
+keep-accounts: journal entry, close the month, chart of accounts, reconcile bank, balance sheet, invoice received, the bank and my books do not match, where do I record this invoice; asiento contable, cerrar el mes, pgc, conciliar banco, balance, factura recibida, el banco y mis cuentas no coinciden, dónde apunto esta factura
 anthropics-audit-xls: check formulas, excel with errors, financial model in excel; revisar fórmulas, excel con errores, modelo financiero en excel
 anthropics-variance-analysis: budget variance, why did we spend more; desviación de presupuesto, por qué gastamos más
 
 # business/audit
-audit-with-evidence: audit, internal controls, sampling, finding, iso, audit a supplier; auditoría, controles internos, muestreo, hallazgo, iso, auditar un proveedor
+audit-with-evidence: audit, internal controls, sampling, finding, iso, audit a supplier, an inspector is coming, they will check our paperwork; auditoría, controles internos, muestreo, hallazgo, iso, auditar un proveedor, viene un inspector, van a revisar nuestros papeles
 
 # business/sales
-savia-skill-sales-proposal-writer: sales proposal, offer for a client; propuesta comercial, oferta para un cliente
+savia-skill-sales-proposal-writer: sales proposal, offer for a client, answer a request for proposal; propuesta comercial, oferta para un cliente, responder a un pliego
 savia-skill-sales-pipeline-analyst: sales funnel, sales opportunities; embudo de ventas, oportunidades comerciales
 
 # business/marketing
+coreyhaines-cro: visitors leave before buying, more people should sign up; las visitas se van sin comprar, que se apunte más gente
 coreyhaines-video: corporate video script, promo video; guion de vídeo corporativo, vídeo promocional
-coreyhaines-pricing: what price should I set, fees, pricing plans; qué precio pongo, tarifas, planes de precios
-coreyhaines-seo-audit: rank on google, seo, not showing in search engines; posicionamiento en google, seo, no aparezco en buscadores
-coreyhaines-emails: email campaign, newsletter, email sequence; campaña de correo, newsletter, secuencia de emails
+coreyhaines-pricing: what price should I set, fees, pricing plans, how much do I charge for my services; qué precio pongo, tarifas, planes de precios, cuánto cobro por mis servicios
+coreyhaines-seo-audit: rank on google, seo, not showing in search engines, people cannot find me when they search; posicionamiento en google, seo, no aparezco en buscadores, no me encuentran cuando buscan
+coreyhaines-emails: email campaign, newsletter, email sequence, nobody opens the emails I send to customers; campaña de correo, newsletter, secuencia de emails, nadie abre los correos que envío a los clientes
 coreyhaines-social: social media posts, instagram, linkedin; publicaciones en redes, instagram, linkedin
 coreyhaines-ads: ads, paid campaign, google ads; anuncios, campaña de pago, google ads
 
 # business/startups
-startup-pitch-deck: investor pitch, raise funding; pitch para inversores, buscar inversión
+startup-pitch-deck: investor pitch, raise funding, I need money from investors; pitch para inversores, buscar inversión, necesito dinero de inversores
 
 # business/supply-chain
-trace-supply-chain: traceability, recall a batch, where does the product come from, logistics; trazabilidad, retirar un lote, de dónde viene el producto, logística
+trace-supply-chain: traceability, recall a batch, where does the product come from, logistics, a bad batch went out and we must know which shops got it; trazabilidad, retirar un lote, de dónde viene el producto, logística, salió un lote malo y hay que saber a qué tiendas llegó
 
 # business/payments
 stripe-best-practices: charge by card, stripe, payment gateway; cobrar con tarjeta, stripe, pasarela de pago
 
 # law/general
-check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal
+check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline, how long do I have to appeal, am I allowed to do this; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal, cuánto tiempo tengo para recurrir, puedo hacer esto legalmente
 
 # law/contracts
 spanish-law-mercantil-revision: review a supplier contract, clauses, commercial contract; revisar contrato con proveedor, cláusulas, contrato mercantil
 savia-skill-legal-document-drafter: draft a contract, contract template; redactar contrato, modelo de contrato, burofax
 
 # law/labour
-spanish-law-laboral-revision-despido: I was fired in Spain, dismissal letter, severance, unfair dismissal; me han despedido, carta de despido, finiquito, despido improcedente
-savia-skill-labour-conflict-resolver: conflict between colleagues, argument in the team, mediation; conflicto entre compañeros, discusión en el equipo, mediación
+spanish-law-laboral-revision-despido: I was fired in Spain, dismissal letter, severance, unfair dismissal, I was kicked out of my job, they make me work Sundays without pay; me han despedido, carta de despido, finiquito, despido improcedente, me han echado del trabajo, me hacen trabajar domingos sin cobrar
+savia-skill-labour-conflict-resolver: conflict between colleagues, argument in the team, mediation, two people on the team are not speaking; conflicto entre compañeros, discusión en el equipo, mediación, dos personas del equipo no se hablan
 savia-skill-labour-convention-analyzer: collective agreement, overtime, holidays by agreement; convenio colectivo, horas extra, vacaciones según convenio
 
 # law/privacy
-spanish-law-proteccion-datos-brecha: data leak, personal data breach, notify the data protection authority; fuga de datos, brecha de datos personales, avisar a la aepd
-spanish-law-privacidad-eipd: impact assessment, data protection, gdpr; evaluación de impacto, protección de datos, rgpd
+spanish-law-proteccion-datos-brecha: data leak, personal data breach, notify the data protection authority, we sent the customer list to the wrong person, patient data got out; fuga de datos, brecha de datos personales, avisar a la aepd, hemos enviado la lista de clientes a quien no era, se han filtrado datos de pacientes
+spanish-law-privacidad-eipd: impact assessment, data protection, gdpr, is this all right for people's privacy; evaluación de impacto, protección de datos, rgpd, esto respeta la privacidad de la gente
 
 # law/ai
-apply-eu-ai-act: ai act, ai regulation, high-risk system, is my chatbot legal; ai act, reglamento de ia, sistema de alto riesgo, es legal mi chatbot
+apply-eu-ai-act: ai act, ai regulation, high-risk system, is my chatbot legal, must we tell people they are talking to a machine; ai act, reglamento de ia, sistema de alto riesgo, es legal mi chatbot, hay que avisar de que hablan con una máquina
 
 # law/property
-spanish-law-inmobiliario-arrendamiento: rental contract in Spain, landlord, tenant, deposit, eviction; alquiler, casero, inquilino, fianza, desahucio
-spanish-law-inmobiliario-compraventa: buy a house in Spain, deposit contract, mortgage, notary; comprar una casa, arras, hipoteca, notaría
+spanish-law-inmobiliario-arrendamiento: rental contract in Spain, landlord, tenant, deposit, eviction, the owner wants me out of the flat, they do not return my deposit; alquiler, casero, inquilino, fianza, desahucio, el dueño quiere echarme del piso, no me devuelven la fianza
+spanish-law-inmobiliario-compraventa: buy a house in Spain, deposit contract, mortgage, notary, I want to buy a flat and they ask for a down payment; comprar una casa, arras, hipoteca, notaría, quiero comprar un piso y me piden una señal
 
 # law/family
-spanish-law-familia-convenio: divorce, custody, custody agreement; divorcio, custodia, convenio regulador
+spanish-law-familia-convenio: divorce, custody, custody agreement, we are separating and have a child; divorcio, custodia, convenio regulador, nos separamos y tenemos un hijo
 
 # law/consumer
-spanish-law-consumo-condiciones-generales: claim against a company, refund, unfair clause; reclamar a una empresa, devolución, cláusula abusiva
+spanish-law-consumo-condiciones-generales: claim against a company, refund, unfair clause, the product is faulty and they will not refund me; reclamar a una empresa, devolución, cláusula abusiva, el producto está defectuoso y no me devuelven el dinero
 
 # law/intellectual
-spanish-law-propiedad-intelectual-busqueda-marca: register a trademark, registered name, patent; registrar marca, nombre registrado, patente
+spanish-law-propiedad-intelectual-busqueda-marca: register a trademark, registered name, patent, somebody uses the name of my shop; registrar marca, nombre registrado, patente, alguien usa el nombre de mi negocio
 
 # law/tax
-openaccountants-es-income-tax: spanish income tax return, irpf; declaración de la renta, irpf
+openaccountants-es-income-tax: spanish income tax return, irpf, how much do I owe the tax office; declaración de la renta, irpf, cuánto le debo a hacienda
 openaccountants-es-vat-return: spanish vat, quarterly vat, modelo 303; iva, modelo 303, iva trimestral
 openaccountants-es-autonomous-worker: self-employed in Spain, register as self-employed; soy autónomo, cuota de autónomos, darme de alta
 openaccountants-spain-payroll: spanish payroll, social security, net salary; nómina, seguridad social, sueldo neto
 
 # people/hiring
-hr-job-description: job offer, job description; oferta de empleo, descripción de puesto
+hr-job-description: job offer, job description, I need someone for the front desk; oferta de empleo, descripción de puesto, necesito a alguien para la recepción
 
 # people/management
-manage-people: interview, hire, performance review, give feedback, onboarding, demotivated team; entrevista, contratar, evaluación de desempeño, dar feedback, incorporación, equipo desmotivado
+manage-people: interview, hire, performance review, give feedback, onboarding, demotivated team, someone on my team is burnt out and wants to leave, how do I tell him he is doing badly; entrevista, contratar, evaluación de desempeño, dar feedback, incorporación, equipo desmotivado, alguien de mi equipo está quemado y quiere irse, cómo le digo que lo hace mal
 
 # people/operations
 hr-compensation-benefits: salaries, salary band, benefits; sueldos, banda salarial, beneficios
 
 # people/psychology
-apply-evidence-based-psychology: procrastination, habit, motivation, hard to focus, study better, public speaking, bias; procrastinar, hábito, motivación, me cuesta concentrarme, estudiar mejor, hablar en público, sesgo
-declared-attention: too many notifications, interruptions, disconnect; demasiadas notificaciones, interrupciones, desconexión
+apply-evidence-based-psychology: procrastination, habit, motivation, hard to focus, study better, public speaking, bias, I leave everything to the last minute, I cannot start studying, I go blank in front of an audience; procrastinar, hábito, motivación, me cuesta concentrarme, estudiar mejor, hablar en público, sesgo, lo dejo todo para el final, no arranco a estudiar, me quedo en blanco delante del público
+declared-attention: too many notifications, interruptions, disconnect, my phone does not let me concentrate; demasiadas notificaciones, interrupciones, desconexión, el móvil no me deja concentrarme
 
 # education/design
-prepare-teaching-material: lesson plan, prepare a class, course, exercises for students, workshop, explain to children; unidad didáctica, preparar clase, curso, ejercicios para alumnos, taller, explicar a niños
+prepare-teaching-material: lesson plan, prepare a class, course, exercises for students, workshop, explain to children, I teach tomorrow and have nothing ready, a game so children learn; unidad didáctica, preparar clase, curso, ejercicios para alumnos, taller, explicar a niños, mañana doy clase y no tengo nada, un juego para que aprendan los niños
 
 # education/assessment
-education-retrieval-practice-generator: review questions, prepare an exam, self-assessment, flashcards; preguntas de repaso, preparar examen, autoevaluación, flashcards
-education-criterion-referenced-rubric-generator: rubric, grading criteria, grade assignments; rúbrica, criterios de evaluación, corregir trabajos
+education-retrieval-practice-generator: review questions, prepare an exam, self-assessment, flashcards, so that students do not forget what we saw; preguntas de repaso, preparar examen, autoevaluación, flashcards, que el alumnado no olvide lo que vimos
+education-criterion-referenced-rubric-generator: rubric, grading criteria, grade assignments, mark a group project fairly; rúbrica, criterios de evaluación, corregir trabajos, poner nota a un trabajo en grupo con justicia
 
 # education/platforms
-integrate-digital-learning: moodle, scorm, course platform, lti, h5p, accessible course; moodle, scorm, plataforma de cursos, lti, h5p, curso accesible
+integrate-digital-learning: moodle, scorm, course platform, lti, h5p, accessible course, students take the test at home online; moodle, scorm, plataforma de cursos, lti, h5p, curso accesible, que hagan el examen desde casa por internet
 
 # science/mathematics
-solve-mathematics: equation, prove, theorem, integral, maths problem, optimisation, probability; ecuación, demostrar, teorema, integral, problema de matemáticas, optimización, probabilidad
+solve-mathematics: equation, prove, theorem, integral, maths problem, optimisation, probability, walk me through this exercise step by step, prove this inequality; ecuación, demostrar, teorema, integral, problema de matemáticas, optimización, probabilidad, explícame este ejercicio paso a paso, demuestra esta desigualdad
 
 # science/method
-preregister-experiments: design an experiment, hypothesis, sample size, is it significant; diseñar un experimento, hipótesis, tamaño de muestra, es significativo
+preregister-experiments: design an experiment, hypothesis, sample size, is it significant, could this result be chance, how many patients does the study need; diseñar un experimento, hipótesis, tamaño de muestra, es significativo, puede ser casualidad este resultado, cuántos pacientes necesita el estudio
 
 # science/literature
 deepmind-pubmed-database: medical papers, pubmed, studies on a disease; artículos médicos, pubmed, estudios sobre una enfermedad
@@ -362,10 +371,10 @@ deepmind-alphafold-database-fetch-and-analyze: protein structure, folding, alpha
 deepmind-pubchem-database: chemical compound, molecule, chemical properties; compuesto químico, molécula, propiedades químicas
 
 # science/earth
-model-water-and-crops: water my garden, vegetable garden, irrigation, crop, drought, evapotranspiration; regar, huerta, riego, cultivo, sequía, evapotranspiración
+model-water-and-crops: water my garden, vegetable garden, irrigation, crop, drought, evapotranspiration, my tomatoes are drying out, how often do I water in summer; regar, huerta, riego, cultivo, sequía, evapotranspiración, se me secan los tomates, cada cuánto riego en verano
 
 # engineering/electronics
-design-electronic-circuit: circuit, schematic, pcb, sensor, resistor, board, arduino; circuito, esquema electrónico, pcb, sensor, resistencia, placa, arduino
+design-electronic-circuit: circuit, schematic, pcb, sensor, resistor, board, arduino, a little light that turns on when the door opens; circuito, esquema electrónico, pcb, sensor, resistencia, placa, arduino, una lucecita que se encienda al abrir la puerta
 kistack-kicad-schematic: kicad; kicad
 
 # engineering/embedded
@@ -374,24 +383,24 @@ verify-fpga: fpga, verilog, vhdl; fpga, verilog, vhdl
 esp32-build-and-sdkconfig: esp32, esp-idf; esp32, esp-idf
 
 # engineering/electrical
-design-electrical-installation: breaker trips, electrical panel, socket, spark, rewiring, car charger; salta el diferencial, cuadro eléctrico, enchufe, chispazo, automático, reforma eléctrica, cargador del coche
+design-electrical-installation: breaker trips, electrical panel, socket, spark, rewiring, car charger, the lights go out when I plug in the oven, the kitchen sockets do not work; salta el diferencial, cuadro eléctrico, enchufe, chispazo, automático, reforma eléctrica, cargador del coche, se va la luz al enchufar el horno, no funcionan los enchufes de la cocina
 
 # engineering/energy
-simulate-grid-and-solar: solar panels, roof, self-consumption, how much would it produce, battery, load flow; placas solares, tejado, autoconsumo, cuánto produciría, batería, flujo de cargas
+simulate-grid-and-solar: solar panels, roof, self-consumption, how much would it produce, battery, load flow, pay less for electricity using the sun; placas solares, tejado, autoconsumo, cuánto produciría, batería, flujo de cargas, pagar menos electricidad con el sol
 measure-energy-savings: energy savings, electricity bill, carbon footprint, emissions, efficiency; ahorro de energía, factura de la luz, huella de carbono, emisiones, eficiencia
 
 # engineering/mechanical
-cli-anything-freecad: part to print, 3d printing, cad, drawing of a part; pieza para imprimir, impresión 3d, cad, plano de una pieza
+cli-anything-freecad: part to print, 3d printing, cad, drawing of a part, a bracket for a shelf, replacement part for an appliance; pieza para imprimir, impresión 3d, cad, plano de una pieza, un soporte para una balda, pieza de recambio para un electrodoméstico
 
 # engineering/robotics
-program-robots: robot, ros2, robotic arm, node does not receive messages, mujoco simulation, drone; robot, ros2, brazo robótico, no recibe los mensajes, simulación mujoco, dron
+program-robots: robot, ros2, robotic arm, node does not receive messages, mujoco simulation, drone, the arm overshoots and shakes, the robot does not reach the point; robot, ros2, brazo robótico, no recibe los mensajes, simulación mujoco, dron, el brazo se pasa y tiembla, el robot no llega al punto
 
 # engineering/simulation
-acquire-signals-and-telemetry: read sensors, opc ua, modbus, plant data, telemetry, mqtt; leer sensores, opc ua, modbus, datos de planta, telemetría, mqtt
+acquire-signals-and-telemetry: read sensors, opc ua, modbus, plant data, telemetry, mqtt, see the greenhouse temperature from my phone; leer sensores, opc ua, modbus, datos de planta, telemetría, mqtt, ver la temperatura del invernadero desde el teléfono
 
 # life/emergencies
-first-aid: fainted, unconscious, not waking up, not breathing, choking, heavy bleeding, wound, burn, heart attack, stroke, seizure, poisoning, hit on the head, severe allergy, drowned, electrocuted; desmayo, desmayado, no despierta, no respira, atragantamiento, sangra mucho, herida, quemadura, infarto, ictus, convulsión, intoxicación, golpe en la cabeza, alergia grave, veneno, ahogado, electrocutado
-prepare-and-survive: emergency bag, 72 hour kit, blackout, flood, earthquake, fire, lost in the mountains, drinking water, evacuate, storm; mochila de emergencia, kit de 72 horas, apagón, inundación, terremoto, incendio, perdido en el monte, agua potable, evacuar, tormenta
+first-aid: fainted, unconscious, not waking up, not breathing, choking, heavy bleeding, wound, burn, heart attack, stroke, seizure, poisoning, hit on the head, severe allergy, drowned, electrocuted, his face droops and he speaks oddly, the baby swallowed something, she fell and does not answer, burnt with an iron; desmayo, desmayado, no despierta, no respira, atragantamiento, sangra mucho, herida, quemadura, infarto, ictus, convulsión, intoxicación, golpe en la cabeza, alergia grave, veneno, ahogado, electrocutado, tiene la cara caída y habla raro, el bebé se ha tragado algo, se ha caído y no contesta, se ha quemado con la plancha
+prepare-and-survive: emergency bag, 72 hour kit, blackout, flood, earthquake, fire, lost in the mountains, drinking water, evacuate, storm, days without water or power, the river is about to overflow; mochila de emergencia, kit de 72 horas, apagón, inundación, terremoto, incendio, perdido en el monte, agua potable, evacuar, tormenta, días sin agua ni luz, el río se va a desbordar
 
 # life/home
 home-assistant-best-practices: home automation, home lights, home assistant, smart home; domótica, luces de casa, home assistant, casa inteligente

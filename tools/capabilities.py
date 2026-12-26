@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import taxonomy
+import graph, semantic, taxonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 POOL, MANIFEST = ROOT / "shared/savia", ROOT / "shared/savia.json"
@@ -117,7 +117,8 @@ def prepare(caps, routes):
     return docs, {t: math.log(1 + (len(docs) - n + .5) / (n + .5)) for t, n in df.items()}, average
 
 
-def search(query, kind=None, limit=8):
+def by_words(query, kind=None):
+    """Identifiers in order, those asked for by name, and how much of the query the first one covers."""
     caps = index()
     docs, idf, average = _cache["bm"]
     q = {t: 1.0 for t in terms(query)}
@@ -145,28 +146,68 @@ def search(query, kind=None, limit=8):
             best[i] = max(best.get(i, 0), SIGNAL + sum(idf.get(t, 0) for t in s))
     for i, v in best.items():
         scores[i] = scores.get(i, 0) + v
-    # A synthesis takes the place of the ones it gathers, unless one is asked for by name.
-    for i, c in caps.items():
-        gathered = [x for x in c.get("improves", []) if x in scores and x not in by_name]
-        if gathered and kind in (None, c["kind"]):
-            scores[i] = max(scores.get(i, 0), *(scores[x] for x in gathered))
-            for x in gathered:
-                del scores[x]
     ranking = sorted(scores, key=lambda i: (-scores[i], i))
-    _cache["confidence"] = 0
+    cover = 0
     if ranking:
         first, unknown = ranking[0], max(idf.values())
         words = next(d for i, d, _ in docs if i == first)
         known = sum(idf.get(t, unknown) for t in asked if t in words or SYN.get(t) in words)
-        sure = first in by_name or first in best
-        _cache["confidence"] = 1 if sure else known / (sum(idf.get(t, unknown) for t in asked) or 1)
-        if _cache["confidence"] < .3 and not asked & set(terms(first)):
-            return []  # better silent than off target
+        cover = 1 if first in best else known / (sum(idf.get(t, unknown) for t in asked) or 1)
+    return ranking, by_name, cover
+
+
+# How much each part weighs. Tuned with the groups `tuning`, `colloquial` and `intents` of tests/data/queries.json.
+PURPOSE, WORDS, SILENT, WEAK = .5, .25, .4, .62
+
+
+def by_meaning(query, kind=None):
+    """{identifier: likeness}. A Capability is compared by its purpose and by its closest need, and its own purpose counts
+    as one more need: otherwise the few entry points with needs written down would cover the rest."""
+    caps = index()
+    if "vectors" not in _cache:
+        _cache["vectors"] = semantic.Vectors(semantic.Encoder())
+    if _cache.get("compared") is not caps:
+        of, routes = _cache["vectors"].of, _cache["routes"]
+        _cache.update(compared=caps, meanings={i: ([of(semantic.purpose_text(c)), *map(of, semantic.local_texts(c))],
+                                                   [of(s) for s in routes.get(i, [])]) for i, c in caps.items()})
+    q = _cache["vectors"].encoder.encode(query)
+    if q is None:
+        return {}
+    out = {}
+    for i, (purposes, needs) in _cache["meanings"].items():
+        if caps[i]["status"] == "active" and kind in (None, caps[i]["kind"]):
+            purpose = max(semantic.similarity(q, v) for v in purposes)
+            guard = caps[i]["kind"] == "guard" and kind != "guard"  # triggered through `guard`; they rarely answer a request
+            out[i] = PURPOSE * purpose + max([purpose, *(semantic.similarity(q, v) for v in needs)]) - (.5 if guard else 0)
+    return out
+
+
+def search(query, kind=None, limit=8):
+    """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers."""
+    caps = index()
+    words, by_name, cover = by_words(query, kind)
+    scores = by_meaning(query, kind)
+    for n, i in enumerate(words[:50]):
+        scores[i] = scores.get(i, 0) + WORDS / (n + 1) * (1 if cover >= .3 or i in by_name else .5)
+    top = max(scores.values(), default=0)
+    for i in by_name:
+        scores[i] = scores.get(i, 0) + 10
+    _cache["confidence"] = 1 if by_name else top
+    if not by_name and top < SILENT:
+        return []  # better silent than off target
+    # A synthesis takes the place of the ones it gathers, unless one is asked for by name.
+    for i, c in caps.items():
+        gathered = [x for x in c.get("improves", []) if x in scores and x not in by_name]
+        if gathered and i in scores:
+            scores[i] = max(scores[i], *(scores[x] for x in gathered))
+            for x in gathered:
+                del scores[x]
+    ranking = sorted(scores, key=lambda i: (-scores[i], i))
     return [caps[i] for i in ranking[:max(1, min(int(limit), 50))]]
 
 
-def show_map(where=""):
-    """The map by levels. The first three come from the `.scm` files or the index; nothing is written by a model."""
+def show_map(where="", depth=1):
+    """The map by levels: domains, a domain, a subdomain, or how one Capability relates to the rest."""
     where = where.strip().strip("/")
     caps = index()
     if where in ("", *taxonomy.DOMAINS):
@@ -178,16 +219,26 @@ def show_map(where=""):
         mine.sort(key=lambda c: (c["id"] not in doors, "remote" in c, c["id"]))
         return "\n".join(f"{c['id']} — {taxonomy.brief(c['purpose'], 80)}" for c in mine)
     c = caps[resolve_id(where)]
-    edges = [("gathers", c.get("improves", [])), ("gathered by", [x["id"] for x in caps.values() if c["id"] in x.get("improves", [])]),
-             ("related", c["related"]), ("needs", [r["description"] for r in c["requirements"]]), ("effects", c["effects"]),
-             ("not for", c["exclusions"])]
-    head = f"{c['id']} — {taxonomy.brief(c['purpose'], 200)}\nin: {c['domain']}/{c['subdomain']}"
-    return "\n".join([head] + [f"{k}: {('; ' if k in ('needs', 'effects', 'not for') else ', ').join(v[:20])}" for k, v in edges if v])
+    near = graph.neighbours(caps, _cache["routes"])
+    order = [r for r, x in graph.RELATIONS.items() if x["from"] == x["to"] == "capability"]
+    order += [graph.RELATIONS[r]["inverse"] for r in order]
+    lines = [f"{c['id']} — {taxonomy.brief(c['purpose'], 200)}", f"in: {c['domain']}/{c['subdomain']}"]
+    grouped = {}
+    for level, a, r, b in graph.walk(near, c["id"], max(1, min(int(depth), 4)), order):
+        grouped.setdefault((level, a, r), []).append(b)
+    for (level, a, r), found in sorted(grouped.items(), key=lambda x: (x[0][0], x[0][1], order.index(x[0][2]))):
+        lines.append("  " * (level - 1) + (f"{a} " if level > 1 else "") + f"{r}: {', '.join(found[:12])}"
+                     + (f" and {len(found) - 12} more" if len(found) > 12 else ""))
+    for k, v in (("answers", _cache["routes"].get(c["id"], [])), ("needs", [x["description"] for x in c["requirements"]]),
+                 ("effects", c["effects"]), ("not for", c["exclusions"])):
+        if v:
+            lines.append(f"{k}: {'; '.join(v[:12])}")
+    return "\n".join(lines)
 
 
 def find(query, kind=None, limit=8, brief=False):
     text = listing(search(query, kind, limit), brief)
-    if .3 <= _cache["confidence"] < .6:
+    if SILENT <= _cache["confidence"] < WEAK:
         text += "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
     return text
 
@@ -799,7 +850,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["path"], "properties": {
          "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
     {"name": "capability_map", "description": "What the catalogue holds, by levels. Without arguments, the domains; with `software`, the entry points of each subdomain; with `software/review`, everything in it; with an identifier, how it relates to others.",
-     "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}}}, "annotations": READ_ONLY},
+     "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "With an identifier, how many relations away"}}}, "annotations": READ_ONLY},
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
 ]
@@ -817,7 +868,7 @@ class Server:
         if name == "read_resource":
             return read(a["path"], int(a.get("start", 0)))
         if name == "capability_map":
-            return show_map(a.get("where", ""))
+            return show_map(a.get("where", ""), a.get("depth", 1))
         if name == "savia_status":
             return summary()
         return load(a["id"], a.get("arguments", ""))
@@ -884,6 +935,7 @@ def main():
     a = s.add_parser("read", help="read a resource of the Savia workspace"); a.add_argument("path"); a.add_argument("--start", type=int, default=0)
     s.add_parser("status", help="version and paths")
     a = s.add_parser("map", help="what there is: domains, a domain, a subdomain or one Capability"); a.add_argument("where", nargs="?", default="")
+    a.add_argument("--depth", type=int, default=1, help="with an identifier, how many relations away (up to 4)")
     a = s.add_parser("connect", help="set up a harness in a project")
     a.add_argument("harness", choices=("claude", "codex", "antigravity", "copilot", "freehand", "cursor", "opencode", "other"))
     a.add_argument("--project", default="."); a.add_argument("--guards", action="store_true", help="also install the guardrails (claude and codex)")
@@ -911,7 +963,7 @@ def main():
         elif o.cmd == "status":
             print(summary())
         elif o.cmd == "map":
-            print(show_map(o.where))
+            print(show_map(o.where, o.depth))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
         elif o.cmd == "link":

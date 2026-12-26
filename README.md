@@ -66,19 +66,30 @@ The agent does not read 4,110 descriptions. It goes down by levels and stops whe
 | Domains | `map` | ~300 tokens |
 | Entry points of a domain | `map software` | 150–1,000 tokens |
 | Everything in a subdomain | `map software/review` | depends on size |
-| Relations of one Capability | `map review-code` | ~130 tokens |
+| Relations of one Capability | `map review-code` | ~224 tokens |
 | The method | `load --brief review-code` | ~600 tokens |
 
-The map follows the layered `.scm` files of Savia. It is generated from the declarations and from [`map/routes.scm`](map/routes.scm), with no model involved, and CI fails if it is out of date.
+The map follows the layered `.scm` files of Savia. It is generated from the declarations and from [`map/routes.scm`](map/routes.scm), and CI fails if it is out of date.
 
-**What search can and cannot do.** Right answer among the first three, over [the queries in the repository](tests/data/queries.json):
+### How search works
 
-| Queries | Descriptions only | With the routes |
+Modelled on the retrieval of Savia Vaults, without a server or anything to install:
+
+- **Words**: BM25 over names, purposes and needs, in English and Spanish.
+- **Meaning**: a 4 MB encoder, distilled from an open multilingual model, compares the query with what each Capability is for and with [what people say when they need it](map/routes.scm). It runs in plain Python, on your machine, in about a third of a second.
+- **Graph**: [typed relations](map/ontology.json) checked on every build. They explain and navigate (`map review-code --depth 2`). Only one changes the ranking: a synthesis stands for the ones it gathers. The others were tried and made it worse, as had already been measured in Savia Vaults.
+
+Right answer among the first three, before and after adding meaning, over [the queries in the repository](tests/data/queries.json):
+
+| Queries | Words | Words and meaning |
 |---|---:|---:|
-| Task named as a specialist would (38) | 84 % | 97 % |
-| Everyday words, written after tuning (56) | 21 % | 38 % |
+| Requests by other authors, kept apart until the end (68) | 79 % | 85 % |
+| Requests by other authors, first sample (85) | 60 % | 73 % |
+| Intents from Savia, mostly in Spanish (114) | 60 % | 64 % |
+| Everyday words, English and Spanish (56) | 38 % | 80 % |
+| Task named as a specialist would (38) | 97 % | 100 % |
 
-Search compares words; it does not understand symptoms. That is why the bridge tells the agent to name the task before searching, and to use the map when search misses. The catalogue's author wrote both sets of queries, so take the figures as a guide. The path through the map has not been measured with real models.
+The first row is the fairest, and with 68 queries its difference is not conclusive. The everyday ones were used for tuning, so their figure is optimistic: with symptoms described in ways nobody had foreseen, the first version only reached 32 %, and writing down more needs is what helps most. Naming the task before searching is still the safest route. Search may also suggest something when nothing is needed. [Method and limits](search/README.md).
 
 ## The thesis
 
