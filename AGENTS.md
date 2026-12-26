@@ -13,6 +13,8 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `capabilities/<domain>/<subdomain>/<id>/` | One Capability per folder |
 | `map/taxonomy.json` | Domains, subdomains and the rules that place each identifier |
 | `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
+| `map/ontology.json` | Node types and allowed relations of the graph |
+| `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |
 | `sources/selection.json` | External repositories, commit and chosen skills |
 | `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
 | `shared/savia/` | Verbatim copy of Savia. Partly in Spanish |

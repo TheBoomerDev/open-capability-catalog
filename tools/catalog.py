@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key, l
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import taxonomy
+import graph, taxonomy
 from closure import Pool
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -309,6 +309,8 @@ def render_map(root, entries):
     by_id = {e["id"]: e for e in entries}
     unknown = [i for i in routes if i not in by_id]
     require(not unknown, f"routes to Capabilities that do not exist: {unknown[:5]}")
+    wrong = graph.problems(by_id, routes)
+    require(not wrong, "; ".join(wrong[:5]))
     live = [e for e in entries if e["status"] == "active"]
     output, lines = {}, []
     for d, info in taxonomy.DOMAINS.items():
@@ -342,6 +344,7 @@ def main():
     a.add_argument("--public-key-file", help="publisher's Ed25519 key, obtained through another channel")
     a = s.add_parser("index", help="rebuild the catalogue")
     a.add_argument("--check", action="store_true", help="fail if it is out of date")
+    s.add_parser("graph", help="typed graph as JSON lines: from, relation, to, basis")
     o = p.parse_args()
     try:
         if o.cmd == "validate":
@@ -352,6 +355,10 @@ def main():
         elif o.cmd == "verify":
             d, signed = verify(o.zip, o.public_key_file)
             print(f"Intact: {d['id']} {d['version']}. Signature:", "verified" if signed else "NOT checked")
+        elif o.cmd == "graph":
+            caps = {c["id"]: c for c in json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"]}
+            for a, r, b in graph.edges(caps, taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))):
+                print(json.dumps({"from": a, "relation": r, "to": b, "basis": graph.RELATIONS[r]["basis"]}, ensure_ascii=False))
         else:
             for name, text in build_index().items():
                 f = ROOT / name

@@ -1,0 +1,33 @@
+# Search by meaning
+
+| File | What |
+|---|---|
+| `encoder.bin`, `pieces.tsv`, `encoder.json` | Small encoder: 32,616 word pieces, one attention layer, 192 dimensions inside and 384 outside |
+| `vectors.bin` | One vector per text of the catalogue, found by the digest of the text |
+| `background.json` | A thousand unrelated sentences, used to discount texts that resemble everything |
+
+## How it works
+
+1. The query goes through the small encoder. `tools/semantic.py` does it with the standard library alone.
+2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
+3. `score = 0.5 × purpose + best(need, purpose) + 0.25 / position by words`. A low best score returns nothing; a middling one adds a notice.
+
+A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision.
+
+## How it was built
+
+The full model is [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT), in its 8-bit ONNX version. It is not in this repository: it weighs 118 MB and needs libraries. Its digest is in `tools/build_vectors.py`; the copy used came from the npm registry, where two unrelated packages publish the same bytes. It has not been compared with the file its authors publish.
+
+The small encoder learned to give 312,458 texts the vector the full model gives them: sentences from the repositories examined and from Savia, requests written by skill authors, WordNet, Europarl, the Spanish and English parts of STS benchmark, and common words of both languages from `wordfreq`. None of those texts is distributed here, except the sample in `background.json` (WordNet and Europarl). On texts it had not seen, the cosine with the full model is 0.755.
+
+## What was measured
+
+- **Expanding results through the graph made them worse** or left them the same, so relations only serve to navigate.
+- **Needs alone did harm.** With a bonus only for the entry points that have needs written down, hits on Savia's intents fell from 58 % to 29 %. Counting each purpose as one more need fixed it.
+- **It loses little to the full model**: 86 % against 91 % on the everyday queries.
+
+## Limits
+
+- Trained for English and Spanish. Other languages may work worse; they were not measured.
+- One person labelled the queries. A search that offers a valid Capability nobody had foreseen counts as a miss.
+- It does not always keep quiet: in the final test, 4 of 8 questions that needed nothing got a suggestion, against 2 of 8 before.

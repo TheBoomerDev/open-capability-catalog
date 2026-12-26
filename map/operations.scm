@@ -1,11 +1,12 @@
 # Operations
-> 98a4dfb87a97 | 336 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
+> 9d52df4e3227 | 336 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
 
 ## operations/kubernetes (73) — Kubernetes
 operate-kubernetes — Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common…
 ## operations/infrastructure (24) — Infrastructure as code
 review-infrastructure-change — Reads a Terraform, OpenTofu, Bicep, CloudFormation or Ansible plan and says what is destroyed, what is…
 ## operations/delivery (17) — CI/CD and deployment
+savia-command-pipeline-create — Creates a new pipeline in Azure Pipelines from a YAML template, with preview and confirmation.
 ## operations/observability (134) — Telemetry and observability
 observability-driven-development — Uses traces, metrics and logs as part of development: define what must be seen, instrument, watch a real run…
 instrument-and-operate — Adds logs, metrics, traces and alerts that answer the questions of whoever attends a failure. Use it when…

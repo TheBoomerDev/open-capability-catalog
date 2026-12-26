@@ -28,7 +28,11 @@ The folder says what a Capability is about. Where it comes from is metadata, not
 - `map/routes.scm`: entry points and signals, in the words of whoever asks. Edited by hand.
 - `map/INDEX.scm` and `map/<domain>.scm`: generated. Each carries the digest of its content.
 
-`map <id>` shows the typed relations of a Capability: *gathers*, *gathered by*, *related*, *needs*, *effects* and *not for*. They come from its declaration.
+- `map/ontology.json`: types of node and the relations allowed between them, whether an author declared each one or a program derived it, and whether search uses it. The build stops if a relation breaks it.
+
+`python tools/capabilities.py map <id> --depth 2` walks the relations between Capabilities. `python tools/catalog.py graph` writes the whole graph as JSON lines, to load it in another tool. Nothing is stored twice: it is computed from the index and the routes.
+
+How search uses all this is in [`search/README.md`](../search/README.md).
 
 The idea comes from Savia's maps: `.scm` (which capability serves an intent), `.acm` (code for agents) and `.hcm` (code for people). For the last two, see `savia-skill-agent-code-map`, `savia-skill-human-code-map` and `map-code`.
 

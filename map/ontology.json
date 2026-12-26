@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "note": "Types and relations of the catalogue graph. Every edge is checked against this file when the index is built. `basis`: `declared` was written by an author; `derived` was deduced by a program and only suggests. `ranking`: whether search uses it to order results; the rest serve to navigate and explain, because expanding results through them did not improve hits when measured.",
+ "types": {
+  "domain": "Broad field of knowledge",
+  "subdomain": "Part of a domain; holds Capabilities",
+  "capability": "A practice that can be loaded",
+  "need": "Something a person says or wants, in their own words",
+  "requirement": "What the destination must provide",
+  "source": "Repository or work a criterion or text comes from"
+ },
+ "relations": {
+  "part-of": {"from": "subdomain", "to": "domain", "inverse": "has", "basis": "declared", "ranking": false},
+  "in": {"from": "capability", "to": "subdomain", "inverse": "holds", "basis": "declared", "ranking": false},
+  "answers": {"from": "capability", "to": "need", "inverse": "answered-by", "basis": "declared", "ranking": true},
+  "gathers": {"from": "capability", "to": "capability", "inverse": "gathered-by", "basis": "declared", "ranking": true, "acyclic": true},
+  "instead": {"from": "capability", "to": "capability", "inverse": "alternative-to", "basis": "derived", "ranking": false},
+  "related": {"from": "capability", "to": "capability", "inverse": "related-by", "basis": "declared", "ranking": false},
+  "needs": {"from": "capability", "to": "requirement", "inverse": "needed-by", "basis": "declared", "ranking": false},
+  "from": {"from": "capability", "to": "source", "inverse": "origin-of", "basis": "declared", "ranking": false}
+ }
+}
