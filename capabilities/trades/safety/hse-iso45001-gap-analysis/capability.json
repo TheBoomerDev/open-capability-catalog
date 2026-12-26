@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-iso45001-gap-analysis",
+ "version": "1.0.0",
+ "name": "iso45001-gap-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/iso45001-gap-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a clause-by-clause ISO 45001 gap analysis and certification-readiness assessment for a named organisation or site. Use this skill whenever a user asks to assess ISO 45001 readiness, run a gap analysis against ISO 45001, check management-system conformance, prepare for a certification or surveillance audit, or score maturity against the standard's clauses. It scores each clause's conformance from evidence on a 5-level maturity scale, prioritises gaps by risk and certification-blocking severity, and produces a costed remediation roadmap with named owners and dates — emitted as a branded report. Equally adaptable to ISO 14001 / ISO 45003 via the standard selector. Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/iso45001-gap-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/iso45001-gap-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/iso45001-gap-analysis/SKILL.md",
+  "skills/iso45001-gap-analysis/references/METHODOLOGY.md",
+  "skills/iso45001-gap-analysis/references/QUALITY_CHECKLIST.md",
+  "skills/iso45001-gap-analysis/references/_skill-kb.md",
+  "skills/iso45001-gap-analysis/references/deid-checklist.md",
+  "skills/iso45001-gap-analysis/references/intake.md",
+  "skills/iso45001-gap-analysis/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/iso45001-gap-analysis/branding/, skills/iso45001-gap-analysis/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/iso45001-gap-analysis/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/iso45001-gap-analysis/SKILL.md"
+ }
+}

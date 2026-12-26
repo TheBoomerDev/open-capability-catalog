@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-lopa-worksheet",
+ "version": "1.0.0",
+ "name": "lopa-worksheet",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/lopa-worksheet/SKILL.md"
+ },
+ "family": {
+  "purpose": "Structures a single-scenario Layer of Protection Analysis (IEC 61511): initiating event, independent protection layers with independence tests, residual-risk gap, and the SIL link. PFD values and IPL credits are engineer-supplied and engineer-verified — the skill structures and records them and never computes a PFD or allocates a SIL, recording [GAP] for any unsupplied value. Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/lopa-worksheet/SKILL.md"
+ ],
+ "procedure": [
+  "skills/lopa-worksheet/SKILL.md"
+ ],
+ "judgment": [
+  "skills/lopa-worksheet/SKILL.md",
+  "skills/lopa-worksheet/references/METHODOLOGY.md",
+  "skills/lopa-worksheet/references/QUALITY_CHECKLIST.md",
+  "skills/lopa-worksheet/references/_skill-kb.md",
+  "skills/lopa-worksheet/references/deid-checklist.md",
+  "skills/lopa-worksheet/references/intake.md",
+  "skills/lopa-worksheet/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/lopa-worksheet/branding/, skills/lopa-worksheet/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/lopa-worksheet/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/lopa-worksheet/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-late-invoice-chaser",
+ "version": "1.0.0",
+ "name": "late-invoice-chaser",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/late-invoice-chaser/SKILL.md"
+ },
+ "family": {
+  "purpose": "Chase an overdue invoice and actually get paid — a firm-but-friendly escalation ladder that protects the client relationship until it's clear the relationship is the problem. Use when asked to chase an unpaid invoice, my client hasn't paid, write a payment reminder, or how do I get a late-paying client to pay. Produces a staged sequence of messages (gentle nudge → firm reminder → final notice → next steps) timed to the overdue days, with late-fee and work-pause options and a note on what to keep for the record.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/late-invoice-chaser/SKILL.md"
+ ],
+ "procedure": [
+  "skills/late-invoice-chaser/SKILL.md"
+ ],
+ "judgment": [
+  "skills/late-invoice-chaser/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/late-invoice-chaser/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/late-invoice-chaser/SKILL.md"
+ }
+}

@@ -52,6 +52,21 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "go back",
+        "run": "kubectl rollout undo deployment/<name>  # or the platform's equivalent",
+        "does": "returns to the previous version, which is known"
+      },
+      {
+        "name": "state",
+        "run": "systemctl status <unit> --no-pager -l",
+        "does": "says whether it is running and why it stopped"
+      }
+    ],
+    "model_for": "whether recovering now loses evidence that the cause needs"
+  },
   "requirements": [],
   "limits": {
     "effects": [

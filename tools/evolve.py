@@ -190,6 +190,12 @@ def choose(job, taken, avoid, seen):
         return None, [], "all the candidates were left out"
     if sure < c.WEAK:
         return None, options[:3], "weak match"
+    # Burning tokens is the last resort: between candidates this close, the one that names the tool which resolves
+    # the job costs the host a command instead of a page of method.
+    tooled = [x for x in options[:3] if (x.get("determinism") or {}).get("tools")
+              and abs(scores.get(options[0]["id"], 0) - scores.get(x["id"], 0)) < CLOSE]
+    if tooled:
+        options = [tooled[0], *[x for x in options if x is not tooled[0]]]
     best = options[0]
     if best["id"] in taken:
         return best, [], "already serves another job"

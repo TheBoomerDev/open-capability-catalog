@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-swift-csp",
+ "version": "1.0.0",
+ "name": "swift-csp",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/swift-csp/skills/swift-csp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert SWIFT Customer Security Programme (CSP) advisor covering the Customer Security Controls Framework (CSCF v2026). Use this skill whenever a user asks about SWIFT CSP, CSCF controls, SWIFT security attestation, KYC-SA portal, SWIFT architecture types (A1/A2/A3/A4/B), mandatory vs advisory controls, independent assessment, SWIFT secure zone, secure flow zone, MFA for operators, SWIFT messaging security, payment fraud prevention on SWIFT, gap analysis for CSCF, or compliance with SWIFT's 32 controls (26 mandatory, 6 advisory in v2026) across the three objectives: Secure Your Environment, Know and Limit Access, Detect and Respond. Control 2.4 (Back-Office Data Flow Security) is now mandatory in v2026. v2026 attestation window is July 1– December 31, 2026. Trigger for any SWIFT CSP or CSCF compliance question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/swift-csp/skills/swift-csp/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/swift-csp/skills/swift-csp/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/swift-csp/skills/swift-csp/SKILL.md",
+  "plugins/swift-csp/skills/swift-csp/references/swift-assessment.md",
+  "plugins/swift-csp/skills/swift-csp/references/swift-controls.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/swift-csp/skills/swift-csp/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/swift-csp/skills/swift-csp/SKILL.md"
+ }
+}

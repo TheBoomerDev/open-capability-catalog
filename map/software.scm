@@ -1,5 +1,5 @@
 # Software engineering
-> 5be21db1ce24 | 281 Capabilities | entry points only; `map software/<subdomain>` lists the rest
+> 9d6d4d9c0984 | 293 Capabilities | entry points only; `map software/<subdomain>` lists the rest
 
 ## software/design (8) — Architecture, modules and APIs
 design-modules-and-apis — Designs or improves the boundaries between parts of software so that they do a lot with little to learn and…
@@ -29,4 +29,4 @@ code-outline — Prints the classes, functions and methods of source files with 
 copilot-postgresql-optimization — PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and…
 ## software/documentation (14) — Technical documentation
 check-markdown-links — Finds broken relative links, missing images and anchors that lead nowhere in Markdown files, without…
-## software/tools (5) — Developer tools and servers
+## software/tools (17) — Developer tools and servers

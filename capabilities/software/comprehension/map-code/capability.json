@@ -90,6 +90,41 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "repo-overview",
+        "run": "repo-overview FOLDER",
+        "does": "says what the repository holds, by language and size — a tool of this catalogue, `load repo-overview` for its usage",
+        "instead_of": "sweeping it to see what is in it"
+      },
+      {
+        "name": "code-outline",
+        "run": "code-outline PATH --find <name>",
+        "does": "gives the outline of a file and where each definition is — a tool of this catalogue, `load code-outline` for its usage",
+        "instead_of": "reading the file to find one function"
+      },
+      {
+        "name": "git ls-files",
+        "run": "git ls-files '*.py' '*.cs' '*.ts'",
+        "does": "lists what the repository actually holds",
+        "instead_of": "guessing the layout from a few files"
+      },
+      {
+        "name": "ripgrep",
+        "run": "rg -n --no-heading '<symbol>'",
+        "does": "finds every use of a symbol, with its line",
+        "instead_of": "reading whole files into the context",
+        "checks": "exit code 1 means the symbol is not there"
+      },
+      {
+        "name": "ctags",
+        "run": "ctags -R --output-format=json .",
+        "does": "writes the index of definitions once, to be queried many times"
+      }
+    ],
+    "model_for": "deciding which symbols carry the design, and what the layout implies"
+  },
   "requirements": [],
   "limits": {
     "effects": [

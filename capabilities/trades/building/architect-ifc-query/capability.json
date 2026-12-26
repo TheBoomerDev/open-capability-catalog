@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-ifc-query",
+ "version": "1.0.0",
+ "name": "ifc-query",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/ifc-query/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reads IFC (openBIM) models read-only with IfcOpenShell, or the official IfcOpenShell MCP server run with --no-execute, to answer model questions with counts taken from the model. Produces summaries, door, window, space and wall schedules, property-set completeness checks, and quantity totals by storey, always reporting the schema, the exact query and how many elements lacked a value, never estimates. Use when the architect wants to \"check the IFC\", \"door schedule from the model\", \"how many windows\", \"which walls have no fire rating\", \"model QA before issue\", \"quantities from the IFC\", \"property set audit\", \"BIM coordination check\", or to understand a consultant's model. Hands to area-check for space areas against the brief, carbon-estimate for quantities into embodied carbon, and revit-mcp or the authoring tool to fix what it finds.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ifc-query/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ifc-query/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ifc-query/SKILL.md",
+  "skills/ifc-query/references/tool-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ifc-query/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ifc-query/SKILL.md"
+ }
+}

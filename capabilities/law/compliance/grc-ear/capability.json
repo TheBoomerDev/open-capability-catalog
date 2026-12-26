@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-ear",
+ "version": "1.0.0",
+ "name": "ear",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/ear/skills/ear/SKILL.md"
+ },
+ "family": {
+  "purpose": "Export Administration Regulations (EAR, 15 CFR Parts 730-774) compliance advisor - ECCN classification across all 10 CCL categories and 5 product groups (A-E), EAR99 determination, jurisdiction analysis (EAR vs ITAR order of review), license requirement analysis via Country Chart, all license exceptions (LVS, GBS, SPP, TMP, RPL, GOV, TSU, ENC, TSR, APP, BAG, AVS, APR, STA), end-user/end-use controls (Entity List, Denied Persons List, Unverified List, MEU List), deemed export rules, Foreign Direct Product Rule (FDPR), de minimis thresholds, 10 General Prohibitions, SNAP-R license applications, voluntary self-disclosure, civil/criminal penalties, Export Compliance Program (ECP) design, and EAR vs ITAR jurisdiction determination. Use for any dual-use export control, CCL classification, or BIS compliance question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ear/skills/ear/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ear/skills/ear/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ear/skills/ear/SKILL.md",
+  "plugins/ear/skills/ear/references/ccl-eccn-guide.md",
+  "plugins/ear/skills/ear/references/compliance-program.md",
+  "plugins/ear/skills/ear/references/license-exceptions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ear/skills/ear/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ear/skills/ear/SKILL.md"
+ }
+}

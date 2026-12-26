@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chrisamz",
+ "id": "trades-circuit-sizing",
+ "version": "1.0.0",
+ "name": "circuit-sizing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chrisamz/trades-skills",
+  "commit": "b5629de5feff7eaa56d719bbfa8c6dc57be65932",
+  "path": "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Electrical circuit sizing with code-cited worksheets - wire size, breaker size, equipment ground, voltage drop, conduit fill and box fill, from NEC ampacity tables with temperature and bundling corrections. Use this whenever someone asks what size wire or breaker a load needs (\"what gauge for a 50 amp circuit\", \"wire size for a subpanel 150 feet away\", \"can I put a 30 amp breaker on 12 gauge\"), asks about voltage drop on a long run, how many wires fit in a conduit, what size conduit to pull, whether a box is big enough for its wires and devices, or what circuit an air conditioner, heat pump or mini split needs from its nameplate MCA and MOCP. Use it for electricians, apprentices and homeowners, and even when they only describe the job (an EV charger, a shed, a hot tub, a range, a condenser) without naming the calculation. Not for whole-house service load calculations (use residential-load-calc), motors sized from horsepower, or anything over 600 A.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for whole-house service load calculations (use residential-load-calc), motors sized from horsepower, or anything over 600 A."
+  ]
+ },
+ "semantics": [
+  "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md",
+  "plugins/circuit-sizing/skills/circuit-sizing/references/method-notes.md",
+  "plugins/circuit-sizing/skills/circuit-sizing/references/outbuildings.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/circuit-sizing/skills/circuit-sizing/SKILL.md"
+ }
+}

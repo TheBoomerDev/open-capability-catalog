@@ -81,6 +81,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "complexity",
+        "run": "radon cc -s -n C <path>",
+        "does": "orders the functions by branching",
+        "instead_of": "looking for the complicated parts by reading"
+      },
+      {
+        "name": "duplication",
+        "run": "jscpd <path>",
+        "does": "finds repeated blocks"
+      }
+    ],
+    "model_for": "whether the complexity is essential, and what simplifying would cost"
+  },
   "requirements": [],
   "limits": {
     "effects": [

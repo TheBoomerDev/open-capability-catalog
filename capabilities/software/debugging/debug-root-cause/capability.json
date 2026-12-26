@@ -89,6 +89,23 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "git bisect",
+        "run": "git bisect start <bad> <good> && git bisect run <test command>",
+        "does": "finds the commit that broke it, by halving",
+        "instead_of": "reading the history and reasoning about which change is to blame",
+        "checks": "it ends naming one commit"
+      },
+      {
+        "name": "git log -S",
+        "run": "git log -S'<string>' --oneline",
+        "does": "shows every commit that added or removed that text"
+      }
+    ],
+    "model_for": "the hypothesis of why that change breaks it, and what else it breaks"
+  },
   "requirements": [],
   "limits": {
     "effects": [

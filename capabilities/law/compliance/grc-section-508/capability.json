@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-section-508",
+ "version": "1.0.0",
+ "name": "section-508",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/section-508/skills/section-508/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert Section 508 compliance advisor for US federal ICT accessibility. Use this skill whenever a user asks about Section 508, WCAG 2.0/2.1 AA for federal systems, VPAT or Accessibility Conformance Reports (ACR), accessibility audits, remediation planning, PDF accessibility, web or software accessibility, mobile accessibility, federal procurement accessibility requirements, contractor obligations, undue burden exceptions, assistive technology compatibility, or Section 508 testing. Covers the Revised Section 508 Standards (2017 final rule, 82 FR 5790; compliance required January 18, 2018), all WCAG 2.0 Level AA success criteria, the four POUR principles, testing methodologies, and agency compliance workflows. Trigger even if the user doesn't say \"skill\" - any Section 508 or ICT accessibility question for federal systems should use this skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/section-508/skills/section-508/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/section-508/skills/section-508/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/section-508/skills/section-508/SKILL.md",
+  "plugins/section-508/skills/section-508/references/wcag-mapping.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/section-508/skills/section-508/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/section-508/skills/section-508/SKILL.md"
+ }
+}

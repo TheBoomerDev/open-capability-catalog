@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-plot-grid",
+ "version": "1.0.0",
+ "name": "claw-plot-grid",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-plot-grid/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build plot polygons (GeoPackage) for a field trial from the four field corners, or one corner plus a bearing, and the layout - ranges x columns (rows), plot length, plot width (rows x row spacing), alleys - with serpentine or row-wise plot numbering from any start corner. Converts lon/lat to the local UTM zone so plots, buffers and areas are in meters, trims plot ends and sides, joins a claw-trial-design field book, and draws a numbered plot map. Use when the user asks for a plot grid, plot boundaries, plot shapefile or polygons, a field map, or needs plots to extract drone/UAV or satellite data per plot or to match plot numbers to an orthomosaic.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-plot-grid/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-plot-grid/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-plot-grid/SKILL.md",
+  "skills/claw-plot-grid/references/layout-conventions.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with sf (GDAL, GEOS, PROJ); the tests also use terra. No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-plot-grid/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-plot-grid/SKILL.md"
+ }
+}

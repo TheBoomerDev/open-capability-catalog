@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-define-variables",
+ "version": "1.0.0",
+ "name": "define-variables",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/define-variables/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when exposure, outcome, covariate or eligibility definitions and cutoffs need a citable basis before the protocol. Reads the data dictionary first, then maps each variable to a guideline or published definition and the database columns in a citation-backed table.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/define-variables/SKILL.md"
+ ],
+ "procedure": [
+  "skills/define-variables/SKILL.md"
+ ],
+ "judgment": [
+  "skills/define-variables/SKILL.md",
+  "skills/define-variables/references/common_definitions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/define-variables/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/define-variables/SKILL.md"
+ }
+}

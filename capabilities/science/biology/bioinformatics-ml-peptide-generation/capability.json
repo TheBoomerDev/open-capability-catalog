@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ssinder",
+ "id": "bioinformatics-ml-peptide-generation",
+ "version": "1.0.0",
+ "name": "ml-peptide-generation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ssinder/bioinformatics-agent-skills",
+  "commit": "37d65650def8ad799ac1e98cdf2acc85c06b4507",
+  "path": "skills/ml-peptide-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when designing peptides or protein fragments that should bind a target, generating a ranked candidate pool for a target sequence, or comparing how peptide length and top-k sampling affect candidate quality. Generates candidates with the PepMLM-650M masked language model, excluding illegal residues (X, B, Z); reports pseudo-perplexity per candidate, supports reproducible seeds, and needs no GPU. 用于多肽生成与候选排序。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ml-peptide-generation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ml-peptide-generation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ml-peptide-generation/SKILL.md",
+  "skills/ml-peptide-generation/references/methodology.md",
+  "skills/ml-peptide-generation/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.9+; generation needs torch + transformers; analysis needs only the standard library"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ml-peptide-generation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ml-peptide-generation/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-render-prompt",
+ "version": "1.0.0",
+ "name": "render-prompt",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/render-prompt/SKILL.md"
+ },
+ "family": {
+  "purpose": "Craft a structured, optimised prompt for AI architectural image tools — subject, style, materials, lighting, camera, atmosphere, plus a targeted negative prompt and cross-view consistency notes. Use when an architect wants a \"render prompt\", to visualise a concept, or to translate loose design intent into precise image-model instructions. Recommends Midjourney (concept mood) and Google Nano Banana (editing a specific design), teaches cross-tool prompting. Feeds from material-palette and space-feel.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/render-prompt/SKILL.md"
+ ],
+ "procedure": [
+  "skills/render-prompt/SKILL.md"
+ ],
+ "judgment": [
+  "skills/render-prompt/SKILL.md",
+  "skills/render-prompt/references/model-notes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/render-prompt/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/render-prompt/SKILL.md"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "danepps",
+ "id": "legal-scholar-cite-check",
+ "version": "1.0.0",
+ "name": "cite-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/danepps/legal-research-skills",
+  "commit": "2201136a17401c06b53cd52b3dedb760fadda396",
+  "path": "claude-code/skills/cite-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Verify every citation and quotation in an article draft against the real sources — cases via CourtListener + official reporters, scholarship via the user's source folder, Zotero library, then the open web — and return a graded, footnote-by-footnote report with a \"needs your attention\" section first, an advisory subsequent-history and treatment section (Bluebook R. 10.7 history the draft omits; cases a later decision overruled or limited), a \"since the last report\" diff on re-runs, plus a citation-form section (short cites per Bluebook R. 10.9/4.2 and italics/small caps per R. 2.1(a)) decided from the draft alone, and an OPT-IN proposition-support pass that reads each unquoted cite at its pincite and says whether it supports the sentence it hangs on (overstatement is reported as a confirm item, never an error). Trigger when the user wants a draft cite-checked (\"cite-check this\", \"check the citations/quotes in this draft\", \"run cite-check on <file>\"). Input: a .docx with real Word footnotes (markdown/plain-text fallback). Not a full Bluebook linter — signal order, citation order and cite composition stay out.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "claude-code/skills/cite-check/SKILL.md"
+ ],
+ "procedure": [
+  "claude-code/skills/cite-check/SKILL.md"
+ ],
+ "judgment": [
+  "claude-code/skills/cite-check/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-courtlistener-api-token",
+   "description": "Environment variable `COURTLISTENER_API_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-courtlistener-token",
+   "description": "Environment variable `COURTLISTENER_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "claude-code/skills/cite-check/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-courtlistener-api-token",
+   "resolved_by": "requirement:env-courtlistener-api-token"
+  },
+  {
+   "concept": "env-courtlistener-token",
+   "resolved_by": "requirement:env-courtlistener-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "claude-code/skills/cite-check/SKILL.md"
+ }
+}

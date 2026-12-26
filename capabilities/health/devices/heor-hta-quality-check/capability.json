@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "AliakseiT",
+ "id": "heor-hta-quality-check",
+ "version": "1.0.0",
+ "name": "hta-quality-check",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/AliakseiT/heor-skills",
+  "commit": "281b3330053f3552a413342ad57f9333ecd7d435",
+  "path": "plugins/heor/skills/hta-quality-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Score and consistency-check a drafted HTA application or report before submission. Use when the user asks to review, score, evaluate, quality-check, or check the consistency of a MiGeL application, Analysenliste form, Antrag neue Leistung, Meldung neue Leistung, Umstrittenheitsabklärung, or an EurHTA/EUnetHTA report (German triggers: Qualitätsprüfung, Bewertung, Konsistenzprüfung, Vollständigkeitsprüfung, einreichungsbereit?; English: quality check, readiness review, submission readiness, scoring, cross-chapter consistency). Applies the BAG/ELGK scoring rubrics and cross-section consistency checks manually — module scores, WZW assessment, critical issues, readiness level — and writes a structured review report next to the reviewed document.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/heor/skills/hta-quality-check/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/heor/skills/hta-quality-check/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/heor/skills/hta-quality-check/SKILL.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/ch-analysenliste.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/ch-antrag-neue-leistung.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/ch-meldung-neue-leistung.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/ch-migel.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/ch-umstrittenheit.md",
+  "plugins/heor/skills/hta-quality-check/references/rubrics/consistency.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/heor/skills/hta-quality-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/heor/skills/hta-quality-check/SKILL.md"
+ }
+}

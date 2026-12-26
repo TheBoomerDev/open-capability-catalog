@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "expert-molecular-pathologist",
+ "version": "1.0.0",
+ "name": "molecular-pathologist",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/scientific-agents",
+  "commit": "98c7fae46648724e1a43a1f2b207b0c82fcc462e",
+  "path": "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+ },
+ "family": {
+  "purpose": "Think and work like an expert Molecular Pathologist. Use when a task calls for Molecular Pathologist judgment. Reasons from tumor cellularity, assay-specific LOD, and AMP/ASCO/CAP Tier I–IV classification; validates IHC (CAP ≥90% concordance), FISH (HER2/ALK break-apart), and NGS oncology panels under CAP/CLIA MM09 while treating FFPE deamination, HER2-low/ultralow scoring, PD-L1 TPS vs CPS, and ctDNA CHIP as first-class failure modes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+ ],
+ "procedure": [
+  "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+ ],
+ "judgment": [
+  "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written as the outlook of a profession. It gives no licence or authority: in health, safety, law or structures, the qualified person decides."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "scientific-agents/molecular-pathologist/skills/molecular-pathologist/SKILL.md"
+ }
+}

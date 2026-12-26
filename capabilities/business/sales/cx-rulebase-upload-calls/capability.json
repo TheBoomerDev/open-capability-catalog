@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rulebase-co",
+ "id": "cx-rulebase-upload-calls",
+ "version": "1.0.0",
+ "name": "rulebase-upload-calls",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rulebase-co/rulebase-skills",
+  "commit": "08f3c77975b66b211b06fce54ed9a6971c3b7a07",
+  "path": "skills/rulebase/rulebase-upload-calls/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to push call recordings into Rulebase over the REST API when the phone system has no native connection, in reviewed batches with a dry-run plan, resume and audit log. Trigger for \"upload calls to Rulebase\", \"import call recordings\", \"backfill our call history into Rulebase\", \"get XCally calls into Rulebase\", \"Rulebase isn't seeing our calls\", or bulk-ingesting audio for QA evaluation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rulebase/rulebase-upload-calls/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rulebase/rulebase-upload-calls/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rulebase/rulebase-upload-calls/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "env-rulebase-api-key",
+   "description": "Environment variable `RULEBASE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rulebase/rulebase-upload-calls/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "env-rulebase-api-key",
+   "resolved_by": "requirement:env-rulebase-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rulebase/rulebase-upload-calls/SKILL.md"
+ }
+}

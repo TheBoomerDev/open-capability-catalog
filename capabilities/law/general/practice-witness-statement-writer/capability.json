@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-witness-statement-writer",
+ "version": "1.0.0",
+ "name": "witness-statement-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/witness-statement-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write a clear, factual witness statement or account of an incident — for an insurance claim, small claims, a workplace matter, or the police — that sticks to what you saw and holds up. Use when asked to write a witness statement, an account of what happened, a statement for [insurance/court/HR], or document an incident I witnessed. Produces a structured, chronological statement of facts (who, what, when, where), a clean separation of observation from opinion, the details that matter, and formatting/sign-off basics — flagging that for legal proceedings you should follow the required format. Not legal advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/witness-statement-writer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/witness-statement-writer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/witness-statement-writer/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/witness-statement-writer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/witness-statement-writer/SKILL.md"
+ }
+}

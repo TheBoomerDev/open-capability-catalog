@@ -1,0 +1,131 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-model-scaffold",
+ "version": "1.0.0",
+ "name": "model-scaffold",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/model-scaffold/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when you need a runnable PyTorch training repo for a medical-imaging task (segmentation, classification, detection, synthesis, self-supervised, or fine-tuning a pretrained backbone). Emits a patient-level seed-locked split, train/evaluate scripts, config and a Methods stub.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/model-scaffold/SKILL.md"
+ ],
+ "procedure": [
+  "skills/model-scaffold/SKILL.md"
+ ],
+ "judgment": [
+  "skills/model-scaffold/SKILL.md",
+  "skills/model-scaffold/references/finetuning_guide.md",
+  "skills/model-scaffold/references/mlops_guide.md",
+  "skills/model-scaffold/references/training_guide.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/model-scaffold/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/model-scaffold/SKILL.md"
+ },
+ "related": [
+  "medsci-academic-aio",
+  "medsci-add-journal",
+  "medsci-analyze-stats",
+  "medsci-author-strategy",
+  "medsci-batch-cohort",
+  "medsci-calc-sample-size",
+  "medsci-check-reporting",
+  "medsci-clean-data",
+  "medsci-contribute",
+  "medsci-cross-national",
+  "medsci-define-variables",
+  "medsci-deidentify",
+  "medsci-design-ai-benchmarking",
+  "medsci-design-study",
+  "medsci-fill-icmje-coi",
+  "medsci-fill-protocol",
+  "medsci-find-cohort-gap",
+  "medsci-find-journal",
+  "medsci-fulltext-retrieval",
+  "medsci-generate-codebook",
+  "medsci-grant-builder",
+  "medsci-imaging-data",
+  "medsci-intake-project",
+  "medsci-lit-sync",
+  "medsci-ma-scout",
+  "medsci-make-figures",
+  "medsci-manage-project",
+  "medsci-manage-refs",
+  "medsci-meta-analysis",
+  "medsci-mllm-eval",
+  "medsci-model-assessment",
+  "medsci-model-card",
+  "medsci-model-selection",
+  "medsci-polish-language",
+  "medsci-present-paper",
+  "medsci-publish-skill",
+  "medsci-radiomics-ml",
+  "medsci-render-pdf-doc",
+  "medsci-replicate-study",
+  "medsci-review-paper",
+  "medsci-revise",
+  "medsci-search-lit",
+  "medsci-self-review",
+  "medsci-sync-submission",
+  "medsci-write-paper"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "advise-on-money",
+ "version": "1.0.0",
+ "name": "Personal financial advice",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "financial-planning",
+  "investment",
+  "retirement",
+  "risk"
+ ],
+ "related": [
+  "anthropics-3-statement-model"
+ ],
+ "sources": [
+  {
+   "name": "General professional practice in financial planning; the regulation of your country decides who may advise",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "family": {
+  "purpose": "Prepares a conversation about personal finances: goals, situation, risk, tax wrapper and review, without recommending a product. Use it for financial adviser, client financial plan, portfolio rebalancing, explain investment risk or retirement planning.",
+  "inputs": [
+   "The case, with what the person already knows about it",
+   "The local rule, protocol or regulation that applies"
+  ],
+  "outputs": [
+   "Goals, situation, risk, tax wrapper and review, without recommending a product"
+  ],
+  "exclusions": [
+   "Recommending a product, a fund or an allocation",
+   "Promising returns or minimising risk"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [
+  {
+   "id": "local-rule",
+   "description": "The protocol, regulation or policy in force where the work is done; it prevails over this text."
+  },
+  {
+   "id": "qualified-person",
+   "description": "A qualified person to decide and sign where the trade requires it."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Produces drafts, records and plans that a person reviews before they are used."
+  ],
+  "stop_conditions": [
+   "There are signs that need urgent attention, or action by somebody with the authority or the qualification",
+   "The data that would change the answer is missing and cannot be obtained"
+  ],
+  "prohibitions": [
+   "Recommending a product, a fund or an allocation",
+   "Promising returns or minimising risk"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Written for this catalogue from the practice of the trade and the sources cited. It has not been measured in any harness, and no professional body has reviewed it.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

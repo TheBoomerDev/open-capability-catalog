@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "opengeos",
+ "id": "geoai-read-memories",
+ "version": "1.0.0",
+ "name": "read-memories",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/opengeos/geoai-skills",
+  "commit": "1f0727c6d3448484bcbab7153084320d4068a9ed",
+  "path": "skills/read-memories/SKILL.md"
+ },
+ "family": {
+  "purpose": "Search past Claude Code session logs to recover context from previous conversations. Finds past decisions, data paths, CRS info, model configurations, and unresolved work. Works across all projects or scoped to the current one.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/read-memories/SKILL.md"
+ ],
+ "procedure": [
+  "skills/read-memories/SKILL.md"
+ ],
+ "judgment": [
+  "skills/read-memories/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/read-memories/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/read-memories/SKILL.md"
+ }
+}

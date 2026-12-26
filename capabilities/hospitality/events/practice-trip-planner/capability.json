@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-trip-planner",
+ "version": "1.0.0",
+ "name": "trip-planner",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/trip-planner/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a destination, some dates, and your vibe into a realistic day-by-day trip itinerary — paced for real humans, with a packing list and a rough budget. Use when asked to plan a trip, build a travel itinerary, what should I do in [place], or help me plan my holiday. Produces a day-by-day plan grouped by area (so you're not criss-crossing the city), must-book-ahead flags, a packing list tuned to the trip, a rough budget range, and honest notes on pace and gaps to fill with local info.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/trip-planner/SKILL.md"
+ ],
+ "procedure": [
+  "skills/trip-planner/SKILL.md"
+ ],
+ "judgment": [
+  "skills/trip-planner/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/trip-planner/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/trip-planner/SKILL.md"
+ }
+}

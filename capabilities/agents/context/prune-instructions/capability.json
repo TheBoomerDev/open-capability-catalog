@@ -71,6 +71,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "length",
+        "run": "wc -w <file>",
+        "does": "measures the instruction before and after",
+        "checks": "the second number is smaller"
+      },
+      {
+        "name": "difference",
+        "run": "git diff --word-diff <file>",
+        "does": "shows exactly what was cut"
+      }
+    ],
+    "model_for": "what can be cut without losing a criterion"
+  },
   "requirements": [],
   "limits": {
     "effects": [

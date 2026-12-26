@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-sharps-needlestick-management",
+ "version": "1.0.0",
+ "name": "sharps-needlestick-management",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/sharps-needlestick-management/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade sharps-injury prevention package and exposure-control plan for a named healthcare service, driven by the engineering-control-first hierarchy. Use this skill whenever a user asks to prevent needlestick or sharps injuries, write or review a bloodborne-pathogen exposure control plan, build a sharps injury log, evaluate safer devices, set a no-recapping rule, or plan post-exposure follow-up for a clinic, ward, lab, dental practice, or ambulance. It forces the engineering-control-first hierarchy (eliminate unnecessary sharps -> safety-engineered devices -> no-recapping / safe-disposal -> PPE last), records the de-identified OSHA Sharps Injury Log, and builds a confidential source-testing / PEP pathway (source patient and worker by role only). It refuses a behaviour-led \"be careful\" treatment where a sharp could be eliminated or engineered out. Grounded in OSHA 1910.1030 + the Needlestick Act and EU Directive 2010/32/EU. Decision-support only; a competent person must review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/sharps-needlestick-management/SKILL.md"
+ ],
+ "procedure": [
+  "skills/sharps-needlestick-management/SKILL.md"
+ ],
+ "judgment": [
+  "skills/sharps-needlestick-management/SKILL.md",
+  "skills/sharps-needlestick-management/references/METHODOLOGY.md",
+  "skills/sharps-needlestick-management/references/QUALITY_CHECKLIST.md",
+  "skills/sharps-needlestick-management/references/_skill-kb.md",
+  "skills/sharps-needlestick-management/references/deid-checklist.md",
+  "skills/sharps-needlestick-management/references/intake.md",
+  "skills/sharps-needlestick-management/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/sharps-needlestick-management/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/sharps-needlestick-management/SKILL.md"
+ }
+}

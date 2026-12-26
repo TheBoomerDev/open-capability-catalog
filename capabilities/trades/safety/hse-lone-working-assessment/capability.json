@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-lone-working-assessment",
+ "version": "1.0.0",
+ "name": "lone-working-assessment",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/lone-working-assessment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produce a consultant-grade lone-working risk assessment for a named role/site and the specific solitary activity, grounded in HSE INDG73 (rev 4) and BS 8484:2022. Use this skill to assess lone or solo working, build a lone-working risk assessment, set up scheduled check-ins and a missed-check-in escalation path, specify a coverage-checked communication plan, or evaluate a lone-worker device/app for renewables and field work. It leads with ELIMINATING the solitary exposure first (pair up, re-schedule, remote monitoring), then a reliable scheduled check-in with a defined missed-check-in escalation path; a BS 8484 device SUPPLEMENTS but never replaces the procedure, and 'no mobile signal' is a control failure, not an accepted risk. It routes lone work at height to wind-turbine-work-at-height-rescue (REN-01) and lone electrical work to the cross-listed utilities skills, and de-identifies lone-worker contact / shift / location to role labels. Decision-support only; competent-person review required.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/lone-working-assessment/SKILL.md"
+ ],
+ "procedure": [
+  "skills/lone-working-assessment/SKILL.md"
+ ],
+ "judgment": [
+  "skills/lone-working-assessment/SKILL.md",
+  "skills/lone-working-assessment/references/METHODOLOGY.md",
+  "skills/lone-working-assessment/references/QUALITY_CHECKLIST.md",
+  "skills/lone-working-assessment/references/_skill-kb.md",
+  "skills/lone-working-assessment/references/deid-checklist.md",
+  "skills/lone-working-assessment/references/intake.md",
+  "skills/lone-working-assessment/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/lone-working-assessment/branding/, skills/lone-working-assessment/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/lone-working-assessment/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/lone-working-assessment/SKILL.md"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Vocaler-AI",
+ "id": "vocaler-lyrics-writer",
+ "version": "1.0.0",
+ "name": "lyrics-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Vocaler-AI/music-skills",
+  "commit": "fd7f2ee0611f185178556ea31479ae18be75b48b",
+  "path": "skills/lyrics-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts, continues or revises song lyrics in the requested language and genre. Use when the user asks for full lyrics, wants to finish a section, or asks for a lyric rewrite. A chorus by itself, a single hook, and a rhyme or meter diagnosis have more specific skills.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/lyrics-writer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/lyrics-writer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/lyrics-writer/SKILL.md",
+  "skills/lyrics-writer/references/models.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Model-aware: Suno v6, Udio, Google Flow Music (Lyria 3.5), ACE Music and ACE-Step, Mureka, ElevenLabs Eleven Music, MiniMax Music 3 and YuE2. Details per model in references/models.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/lyrics-writer/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/lyrics-writer/SKILL.md"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-regulatory-returns",
+ "version": "1.0.0",
+ "name": "regulatory-returns",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/regulatory-returns/SKILL.md"
+ },
+ "family": {
+  "purpose": "Determines and prepares mandatory HSE regulatory returns for a named organisation across jurisdictions — OSHA recordkeeping (Forms 300/300A/301) and electronic submission, UK RIDDOR reports, and EU equivalents. Use this skill whenever a user asks which incidents are recordable or reportable, how to complete OSHA 300/300A/301, whether something is RIDDOR-reportable, what the reporting deadlines are, or to prepare a periodic statutory return. It applies the jurisdiction's recordability/reportability tests, identifies the correct form and deadline, and prepares a de-identified return with the evidence trail. For India, it defers entirely to the hse-india skills (state forms, accident notices) and never hard-codes national form numbers; state detection is mandatory. Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/regulatory-returns/SKILL.md"
+ ],
+ "procedure": [
+  "skills/regulatory-returns/SKILL.md"
+ ],
+ "judgment": [
+  "skills/regulatory-returns/SKILL.md",
+  "skills/regulatory-returns/references/METHODOLOGY.md",
+  "skills/regulatory-returns/references/QUALITY_CHECKLIST.md",
+  "skills/regulatory-returns/references/_skill-kb.md",
+  "skills/regulatory-returns/references/deid-checklist.md",
+  "skills/regulatory-returns/references/intake.md",
+  "skills/regulatory-returns/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/regulatory-returns/branding/, skills/regulatory-returns/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/regulatory-returns/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/regulatory-returns/SKILL.md"
+ }
+}

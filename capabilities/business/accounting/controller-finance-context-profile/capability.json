@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-finance-context-profile",
+ "version": "1.0.0",
+ "name": "finance-context-profile",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/finance-context-profile/SKILL.md"
+ },
+ "family": {
+  "purpose": "Creates and maintains a one-time Finance Context Profile (finance-context-profile.md) that every other finance skill reads instead of asking the same questions again: entities, accounting framework, currencies, ERP and systems, chart of accounts mappings, materiality and thresholds, approval matrix, close calendar, owners and key policies. Use whenever the user wants to set up, configure, onboard or update their company context, says 'set up my finance profile', 'company settings', 'our thresholds', 'our approval matrix', 'chart of accounts', or starts using the skill library for the first time.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/finance-context-profile/SKILL.md"
+ ],
+ "procedure": [
+  "skills/finance-context-profile/SKILL.md"
+ ],
+ "judgment": [
+  "skills/finance-context-profile/SKILL.md",
+  "skills/finance-context-profile/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/finance-context-profile/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/finance-context-profile/SKILL.md"
+ }
+}

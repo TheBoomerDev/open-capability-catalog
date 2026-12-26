@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Restore-Technology",
+ "id": "restoration-loss-intake-summarizer",
+ "version": "1.0.0",
+ "name": "loss-intake-summarizer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Restore-Technology/restoration-ai-skills",
+  "commit": "63d3261def315568355cdd5731df1ff92b9df4fa",
+  "path": "skills/loss-intake-summarizer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns raw first-notice-of-loss material (call notes, texts, voicemail transcripts, emails) for a property restoration job into a structured loss summary with a missing-information checklist. Use when a user shares intake notes for a water, fire, mold, or storm loss and wants them organized.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/loss-intake-summarizer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/loss-intake-summarizer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/loss-intake-summarizer/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/loss-intake-summarizer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/loss-intake-summarizer/SKILL.md"
+ }
+}

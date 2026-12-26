@@ -83,6 +83,23 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "collect",
+        "run": "pytest --collect-only -q",
+        "does": "says which cases exist and under which name",
+        "instead_of": "listing the suite from memory"
+      },
+      {
+        "name": "one case",
+        "run": "pytest -x -q <path>::<case>",
+        "does": "runs the case that must fail first",
+        "checks": "it fails for the stated reason, not for an import error"
+      }
+    ],
+    "model_for": "which case states the behaviour, and when the case passing is enough"
+  },
   "requirements": [],
   "limits": {
     "effects": [

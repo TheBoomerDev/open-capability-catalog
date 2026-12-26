@@ -1,0 +1,111 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "plan-a-sea-passage",
+  "version": "1.0.0",
+  "name": "Sea passage and port call",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "maritime",
+    "navigation",
+    "passage-plan",
+    "ship"
+  ],
+  "related": [
+    "handover-prehospital-patient",
+    "clear-goods-through-customs"
+  ],
+  "sources": [
+    {
+      "name": "IMO Resolution A.893(21), Guidelines for voyage planning (1999), with four stages: appraisal, planning, execution and monitoring; SOLAS Chapter V",
+      "contributes": "Criterion of the trade, written here"
+    }
+  ],
+  "family": {
+    "purpose": "Prepares a voyage berth to berth: appraisal, plan, execution and monitoring, squat and tide margins, bridge handover and port call. Use it for passage plan, voyage planning, ship's officer, bridge watch or port call brief.",
+    "inputs": [
+      "The case, with what the person already knows about it",
+      "The local rule, protocol or regulation that applies"
+    ],
+    "outputs": [
+      "Appraisal, plan, execution and monitoring, squat and tide margins, bridge handover and port call"
+    ],
+    "exclusions": [
+      "Replacing official charts and notices, or the master's judgement",
+      "Giving under-keel clearance figures as if they were calculated for a specific ship"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "tides",
+        "run": "curl -sS '<the hydrographic service's API for the port and the day>'",
+        "does": "gives the heights and times, which are computed",
+        "instead_of": "estimating the tide"
+      },
+      {
+        "name": "distance",
+        "run": "python3 -c \"from geographiclib.geodesic import Geodesic; ...\"",
+        "does": "computes the course and the distance over the ellipsoid"
+      }
+    ],
+    "model_for": "the plan, the margins and when not to sail"
+  },
+  "requirements": [
+    {
+      "id": "local-rule",
+      "description": "The protocol, regulation or policy in force where the work is done; it prevails over this text."
+    },
+    {
+      "id": "qualified-person",
+      "description": "A qualified person to decide and sign where the trade requires it."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Produces drafts, records and plans that a person reviews before they are used."
+    ],
+    "stop_conditions": [
+      "There are signs that need urgent attention, or action by somebody with the authority or the qualification",
+      "The data that would change the answer is missing and cannot be obtained"
+    ],
+    "prohibitions": [
+      "Replacing official charts and notices, or the master's judgement",
+      "Giving under-keel clearance figures as if they were calculated for a specific ship"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Written for this catalogue from the practice of the trade and the sources cited. It has not been measured in any harness, and no professional body has reviewed it.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

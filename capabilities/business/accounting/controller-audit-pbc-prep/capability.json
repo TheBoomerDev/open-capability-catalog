@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-audit-pbc-prep",
+ "version": "1.0.0",
+ "name": "audit-pbc-prep",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/audit-pbc-prep/SKILL.md"
+ },
+ "family": {
+  "purpose": "Organizes audit prepared-by-client (PBC) requests, maps them to owners and evidence, drafts lead schedules and responses to auditor questions, and pre-tests for likely findings. Use whenever the user mentions audit, auditors, PBC list, request list, lead schedule, sample selection, walkthrough, SOX, internal controls testing or audit findings.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/audit-pbc-prep/SKILL.md"
+ ],
+ "procedure": [
+  "skills/audit-pbc-prep/SKILL.md"
+ ],
+ "judgment": [
+  "skills/audit-pbc-prep/SKILL.md",
+  "skills/audit-pbc-prep/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/audit-pbc-prep/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/audit-pbc-prep/SKILL.md"
+ }
+}

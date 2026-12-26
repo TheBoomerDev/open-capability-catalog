@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-weather",
+ "version": "1.0.0",
+ "name": "claw-weather",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-weather/SKILL.md"
+ },
+ "family": {
+  "purpose": "Summarize growing-season weather for a field location or station - daily and monthly temperature, rainfall/precipitation, reference evapotranspiration (ET0), a simple climatic water balance (P - ET0), frost and hard-freeze days, heat days, heavy rain, and dry spells - from free Open-Meteo historical data (ERA5 reanalysis grid) or the user's weather-station CSV. Missing days are counted and reported, never treated as zero, and in-season requests stop at the last complete day. Use when the user asks what the weather was like at a trial site, how much it rained, how many hot or frost days there were, how long the longest dry spell was, or wants weather context for a field season or a site comparison.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-weather/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-weather/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-weather/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python >= 3.9 with matplotlib; standard library otherwise. Internet access to open-meteo.com for --lat/--lon runs; --demo and --input run offline."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-weather/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-weather/SKILL.md"
+ }
+}

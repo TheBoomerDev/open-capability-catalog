@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-pci-compliance",
+ "version": "1.0.0",
+ "name": "pci-compliance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/pci-compliance/skills/pci-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert PCI DSS compliance advisor covering PCI DSS v4.0.1 (current) and v4.0. Use this skill whenever a user asks about PCI DSS, payment card security, cardholder data protection, CDE scoping, SAQ types (A, A-EP, B, B-IP, C, C-VT, P2PE, D), ROC, AOC, QSA assessments, ASV scans, merchant levels, service provider levels, network segmentation, penetration testing, tokenisation, encryption of PAN data, or any of the 12 PCI DSS requirements. Also trigger for questions like \"are we PCI compliant?\", \"how do I scope my CDE?\", \"which SAQ applies to us?\", \"what changed in PCI DSS v4.0?\", \"how do I prepare for a QSA audit?\", or any request involving payment data security, cardholder data environment, or PCI certification readiness.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/pci-compliance/skills/pci-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/pci-compliance/skills/pci-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/pci-compliance/skills/pci-compliance/SKILL.md",
+  "plugins/pci-compliance/skills/pci-compliance/references/pci-dss-requirements.md",
+  "plugins/pci-compliance/skills/pci-compliance/references/pci-dss-saq-guide.md",
+  "plugins/pci-compliance/skills/pci-compliance/references/pci-dss-v4-changes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/pci-compliance/skills/pci-compliance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/pci-compliance/skills/pci-compliance/SKILL.md"
+ }
+}

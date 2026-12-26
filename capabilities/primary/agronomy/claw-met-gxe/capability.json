@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-met-gxe",
+ "version": "1.0.0",
+ "name": "claw-met-gxe",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-met-gxe/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze multi-environment trials (MET) from per-environment genotype BLUEs with statgenGxE - genotype-by-environment (GxE) variance components and heritability across environments, MET genotype BLUPs (weighted by stage-1 standard errors when given), AMMI and GGE biplots (which-won-where), Finlay-Wilkinson regression, stability (Shukla stability variance, Wricke ecovalence, Lin-Binns superiority, static stability) and mega-environments. Use when the user has the same genotypes in several trials, locations or years and asks about GxE, adaptation, yield stability, the best genotype across or within environments, AMMI or GGE biplots, mega-environments, or heritability over environments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-met-gxe/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-met-gxe/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-met-gxe/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with statgenGxE, statgenSTA, lme4, emmeans and nlme (agricolae only for the tests; openssl optional). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-met-gxe/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-met-gxe/SKILL.md"
+ }
+}

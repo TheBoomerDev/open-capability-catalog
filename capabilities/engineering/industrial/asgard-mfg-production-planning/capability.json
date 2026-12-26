@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "asgard-ai-platform",
+ "id": "asgard-mfg-production-planning",
+ "version": "1.0.0",
+ "name": "mfg-production-planning",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/asgard-ai-platform/skills",
+  "commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "path": "mfg-production-planning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design production plans using MPS (Master Production Schedule), MRP (Material Requirements Planning), and capacity planning. Use this skill when the user needs to schedule production, plan material procurement, balance capacity with demand, or optimize production sequencing — even if they say 'we can't keep up with orders', 'when should we order materials', 'production scheduling', or 'how do we plan for next quarter's demand'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "mfg-production-planning/SKILL.md"
+ ],
+ "procedure": [
+  "mfg-production-planning/SKILL.md"
+ ],
+ "judgment": [
+  "mfg-production-planning/SKILL.md",
+  "mfg-production-planning/references/demand-forecasting.md",
+  "mfg-production-planning/references/sop-process.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "mfg-production-planning/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "mfg-production-planning/SKILL.md"
+ }
+}

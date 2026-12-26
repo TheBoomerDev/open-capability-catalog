@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mukul975",
+ "id": "privacy-criminal-data-handling",
+ "version": "1.0.0",
+ "name": "criminal-data-handling",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mukul975/Privacy-Data-Protection-Skills",
+  "commit": "9b2ef9eae161c00a17241d42a388571321b33e9f",
+  "path": "skills/privacy/criminal-data-handling/SKILL.md"
+ },
+ "family": {
+  "purpose": "Handles GDPR Art. 10 criminal conviction and offence data classification including official authority requirements, national law derogations, and comprehensive register restrictions. Covers controller obligations for criminal background checks and offence records. Keywords: criminal data, Art 10, conviction data, offence records, criminal background, DBS check.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/privacy/criminal-data-handling/SKILL.md"
+ ],
+ "procedure": [
+  "skills/privacy/criminal-data-handling/SKILL.md"
+ ],
+ "judgment": [
+  "skills/privacy/criminal-data-handling/SKILL.md",
+  "skills/privacy/criminal-data-handling/references/standards.md",
+  "skills/privacy/criminal-data-handling/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Legal support, not legal advice. Laws change: check the text in force in your country."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/privacy/criminal-data-handling/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/privacy/criminal-data-handling/SKILL.md"
+ }
+}

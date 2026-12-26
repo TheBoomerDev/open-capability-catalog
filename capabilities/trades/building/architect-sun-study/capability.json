@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-sun-study",
+ "version": "1.0.0",
+ "name": "sun-study",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/sun-study/SKILL.md"
+ },
+ "family": {
+  "purpose": "Computes the sun's path for a site (altitude and azimuth through the solstices, equinoxes or any date, sunrise, solar noon and sunset in local clock time), draws a sun-path diagram, gives shadow lengths for a stated height, and summarises a weather file (EPW) for temperature, irradiation, degree days and prevailing wind, stating the station and its distance from the site. Always labelled as not a compliance calculation. Use when the architect wants a \"sun path\", \"sun study\", \"where will the sun be\", \"shadow length\", \"winter sun angle\", \"solar orientation\", \"climate summary\", \"what does the EPW say\", or inputs for passive design. Feeds site-context, concept-parti and massing-study; daylight or overshadowing compliance goes to a qualified assessor.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/sun-study/SKILL.md"
+ ],
+ "procedure": [
+  "skills/sun-study/SKILL.md"
+ ],
+ "judgment": [
+  "skills/sun-study/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/sun-study/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/sun-study/SKILL.md"
+ }
+}

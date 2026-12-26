@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ComplementAI",
+ "id": "manufacturing-rfq-intake-and-quote-prep",
+ "version": "1.0.0",
+ "name": "rfq-intake-and-quote-prep",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ComplementAI/manufacturing-skills",
+  "commit": "2fb383aeee1d3f198f52305ec526ebf780018b45",
+  "path": "skills/rfq-intake-and-quote-prep/SKILL.md"
+ },
+ "family": {
+  "purpose": "Extract structured estimating requirements from a customer RFQ package—pasted emails, PDF drawings or prints, Excel BOMs, and vendor quotes—and prepare an estimator checklist plus a clarification email. Use when the user drops in an RFQ, drawing, BOM, or customer quote request and asks to \"review this RFQ\", \"prep a quote\", \"pull specs from this print\", \"check what's missing before quoting\", or \"summarize this bid package\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rfq-intake-and-quote-prep/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rfq-intake-and-quote-prep/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rfq-intake-and-quote-prep/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rfq-intake-and-quote-prep/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rfq-intake-and-quote-prep/SKILL.md"
+ }
+}

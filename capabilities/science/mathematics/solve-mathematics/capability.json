@@ -71,6 +71,23 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "sympy",
+        "run": "python3 -c \"import sympy as s; print(s.solve(s.sympify('<equation>')))\"",
+        "does": "solves, simplifies or integrates exactly",
+        "instead_of": "doing the algebra in tokens, where a sign is lost",
+        "checks": "substitute the result back in and it holds"
+      },
+      {
+        "name": "units",
+        "run": "units '<from>' '<to>'",
+        "does": "converts without confusing the factor"
+      }
+    ],
+    "model_for": "stating the problem, choosing the method and reading the result"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

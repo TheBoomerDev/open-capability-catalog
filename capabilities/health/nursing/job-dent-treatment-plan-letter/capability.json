@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "StudiOnzz",
+ "id": "job-dent-treatment-plan-letter",
+ "version": "1.0.0",
+ "name": "dent-treatment-plan-letter",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/StudiOnzz/claude-skills",
+  "commit": "ca1ef957231b4b0cc7f39eac53206f997cd1c21d",
+  "path": "skills/dent-treatment-plan-letter/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns a dentist's treatment plan into a clear patient letter - findings in plain language, recommended treatment phases, alternatives including no treatment, benefits and risks, number of visits, fees from the practice's price list, payment options and consent next steps. Use when a dentist or treatment coordinator needs to explain a proposed plan so the patient understands and can decide.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dent-treatment-plan-letter/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dent-treatment-plan-letter/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dent-treatment-plan-letter/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Short template by trade. Check figures, rules and safety with a qualified person."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dent-treatment-plan-letter/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dent-treatment-plan-letter/SKILL.md"
+ }
+}

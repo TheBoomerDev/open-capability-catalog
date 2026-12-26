@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-jikeyan-systematic-review-screening",
+ "version": "1.0.0",
+ "name": "jikeyan-systematic-review-screening",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/jikeyan-systematic-review-screening/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run the systematic-review evidence pipeline from raw database exports to a publication-grade synthesis — browser-local multi-database de-duplication and independent Title/Abstract screening in the screening workbench, PRISMA 2020 four-rule count conservation and a vector flow diagram, Cochrane RoB 2 domain judgements as a traffic-light and weighted summary, then meta-analysis with a forest plot, heterogeneity, funnel plot, Egger regression and Hartung-Knapp-Sidik-Jonkman robust intervals. Use when a review must show auditable screening decisions and a synthesis a statistician can reproduce. Triggers include 系统综述筛选, 文献去重, 标题摘要筛选, PRISMA 2020, RoB 2, 偏倚风险, 森林图, 漏斗图, Egger, HKSJ and meta 分析. Reporting and synthesis methodology only, not medical advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/jikeyan-systematic-review-screening/SKILL.md"
+ ],
+ "procedure": [
+  "skills/jikeyan-systematic-review-screening/SKILL.md"
+ ],
+ "judgment": [
+  "skills/jikeyan-systematic-review-screening/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/jikeyan-systematic-review-screening/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/jikeyan-systematic-review-screening/SKILL.md"
+ }
+}

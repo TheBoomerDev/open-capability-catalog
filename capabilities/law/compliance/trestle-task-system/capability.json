@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oscal-compass-lab",
+ "id": "trestle-task-system",
+ "version": "1.0.0",
+ "name": "trestle-task-system",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/oscal-compass-lab/compliance-trestle-skills",
+  "commit": "dee66a4feef00eb9bfddcf9ec6c557ff19903f86",
+  "path": "skills/trestle-task-system/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill for the Compliance Trestle task system for data conversion and transformation. Use it for CSV import, XLSX import, XCCDF results, Tanium results, and CIS benchmarks. Use it for config.ini task configuration, trestle tasks, or conversion of scan results to assessment results.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/trestle-task-system/SKILL.md"
+ ],
+ "procedure": [
+  "skills/trestle-task-system/SKILL.md"
+ ],
+ "judgment": [
+  "skills/trestle-task-system/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/trestle-task-system/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/trestle-task-system/SKILL.md"
+ }
+}

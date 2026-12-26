@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ssinder",
+ "id": "bioinformatics-molecular-dynamics",
+ "version": "1.0.0",
+ "name": "molecular-dynamics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ssinder/bioinformatics-agent-skills",
+  "commit": "37d65650def8ad799ac1e98cdf2acc85c06b4507",
+  "path": "skills/molecular-dynamics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when trajectory RMSD or RMSF, PCA, conformational clustering, hydrogen-bond occupancy, Ramachandran plots or solvent-accessible surface analysis is requested. Analyses trajectories with a self-contained pure-numpy DCD and PDB parser plus built-in Kabsch-Sander alignment, SVD-PCA, hierarchical clustering, geometric hydrogen-bond detection, radius of gyration, inter-chain contacts and Shrake-Rupley SASA. 用于轨迹 RMSD/RMSF/PCA 与构象分析。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/molecular-dynamics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/molecular-dynamics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/molecular-dynamics/SKILL.md",
+  "skills/molecular-dynamics/references/methodology.md",
+  "skills/molecular-dynamics/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.9+; requires numpy; optional scipy, MDAnalysis, OpenMM"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/molecular-dynamics/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/molecular-dynamics/SKILL.md"
+ }
+}

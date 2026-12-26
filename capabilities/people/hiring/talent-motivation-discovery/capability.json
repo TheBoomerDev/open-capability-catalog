@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-motivation-discovery",
+ "version": "1.0.0",
+ "name": "motivation-discovery",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds a screening call guide that uses sales discovery questions to surface what would really make a candidate move, woven together with role-specific questions from the job spec, delivered as a Word guide to keep open during the call. After the call, turns the recruiter's notes into a motivation summary: readiness, reasons to move and stay, counter-offer risk, and whether the role gives them what they need. Use whenever a recruiter wants screening questions, a screen guide or call script, wants to understand candidate motivation, avoid ghosting, late withdrawals or counter-offers, or wants to write up a screening call. Also use for \"what should I ask this candidate\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "The Word guide needs shell access with Node.js (Claude desktop app, Claude Code, or equivalent). No web research."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/motivation-discovery/SKILL.md"
+ }
+}

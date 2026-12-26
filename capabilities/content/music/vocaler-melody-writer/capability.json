@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Vocaler-AI",
+ "id": "vocaler-melody-writer",
+ "version": "1.0.0",
+ "name": "melody-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Vocaler-AI/music-skills",
+  "commit": "fd7f2ee0611f185178556ea31479ae18be75b48b",
+  "path": "skills/melody-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes vocal melodies and toplines as notes you can play: from lyrics, a chord progression, an existing instrumental, or just a feeling. Gives note names, scale degrees and rhythm per syllable, plus a file you can turn into MIDI. Use when the user asks for a melody, a topline, a tune for their lyrics, or how a line should be sung.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/melody-writer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/melody-writer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/melody-writer/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/melody-writer/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/melody-writer/SKILL.md"
+ }
+}

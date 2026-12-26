@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-selection-index",
+ "version": "1.0.0",
+ "name": "claw-selection-index",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-selection-index/SKILL.md"
+ },
+ "family": {
+  "purpose": "Predict response to selection and build multi-trait selection indices for plant breeding. Computes selection intensity from the proportion selected (with an exact small-population correction), the breeder's equation R = i h2 sigma_P and genetic gain per year i r sigma_A / L, the Smith-Hazel optimum index from phenotypic (P) and genetic (G) covariance matrices and economic weights, the Pesek-Baker desired-gains index, and the Kempthorne-Nordskog restricted index, with expected gain per trait and index accuracy r_IH. Checks that G is positive semi-definite and offers bending. Use when the user asks about selection intensity, expected genetic gain, response to selection, genetic gain per year or cycle, the breeder's equation, a selection index, economic weights, index coefficients, desired gains, restricting a trait (for example holding plant height or maturity constant), or comparing breeding strategies.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-selection-index/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-selection-index/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-selection-index/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2, base R only (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-selection-index/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-selection-index/SKILL.md"
+ }
+}

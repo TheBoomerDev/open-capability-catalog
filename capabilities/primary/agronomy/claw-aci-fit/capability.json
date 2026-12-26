@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-aci-fit",
+ "version": "1.0.0",
+ "name": "claw-aci-fit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-aci-fit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fit C3 and C4 CO2-response (A-Ci) curves from LI-COR LI-6800 gas exchange with PhotoGEA to estimate Vcmax, J, Jmax, TPU and RL (respiration in the light) at 25 C and at leaf temperature with confidence intervals, and Vcmax, Vpmax and RL for C4 crops such as maize and sorghum (von Caemmerer model). Flags curves with too few low- or high-Ci points, limitations supported by too few points, a drop in A when CO2 returns to the reference level (incomplete induction or non-steady state, which can masquerade as down-regulation), stomatal closure at high CO2, negative respiration and poor fits. Use when the user has A-Ci or CO2-response curves and asks for Vcmax, Jmax, photosynthetic capacity, Farquhar / FvCB parameters, biochemical limitation or acclimation to elevated CO2.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-aci-fit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-aci-fit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-aci-fit/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with PhotoGEA (tested with 1.4.0; it installs DEoptim and dfoptim). Base R parallel for --cores. No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-aci-fit/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-aci-fit/SKILL.md"
+ }
+}

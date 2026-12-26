@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-dxf-drawing",
+ "version": "1.0.0",
+ "name": "dxf-drawing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/dxf-drawing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces real, layered, dimensioned DXF drawings with ezdxf (plan diagrams, room layouts, site boundaries, simple sections) that open in AutoCAD, Rhino, Vectorworks, Archicad, BricsCAD or QCAD, with units set in the header, closed polylines, area checks, and a PNG/SVG preview the agent inspects before handing over. Use when the architect wants \"a DXF\", \"a CAD file\", \"draw this plan\", \"dimensioned plan diagram\", \"turn this sketch/area schedule into a drawing\", \"site boundary in CAD\", or a quick line drawing to trace over. Hands to area-check to measure an existing DXF, diagram for non-scaled adjacency or zoning diagrams, site-map for an OSM context base, and massing-study for 3D.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dxf-drawing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dxf-drawing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dxf-drawing/SKILL.md",
+  "skills/dxf-drawing/references/tool-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dxf-drawing/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dxf-drawing/SKILL.md"
+ }
+}

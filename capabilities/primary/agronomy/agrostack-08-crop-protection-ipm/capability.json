@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "agronomist",
+ "id": "agrostack-08-crop-protection-ipm",
+ "version": "1.0.0",
+ "name": "08-crop-protection-ipm",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/agronomist/agrostack",
+  "commit": "a0d5cf9d71ca37c2a6321e8fe63a7dc570e886c7",
+  "path": ".agent/skills/08-crop-protection-ipm/SKILL.md"
+ },
+ "family": {
+  "purpose": "Biotic stress diagnosis and Integrated Pest Management (IPM) skill for agrostack. Couples weeds, insects, nematodes, and plant pathogens to crop physiology by damage mechanism, computes product-agnostic Economic Injury Levels (EIL), AUDPC, and hyperbolic weed yield loss, manages biotic-abiotic feedbacks (weeds/Striga before N, excess N x disease, residue x inoculum) and HRAC/FRAC/IRAC resistance stewardship while strictly enforcing SAFE-6 (no pesticide products, doses, mixes, or intervals from memory).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agent/skills/08-crop-protection-ipm/SKILL.md"
+ ],
+ "procedure": [
+  ".agent/skills/08-crop-protection-ipm/SKILL.md"
+ ],
+ "judgment": [
+  ".agent/skills/08-crop-protection-ipm/SKILL.md",
+  ".agent/skills/08-crop-protection-ipm/references/ipm_damage_and_scouting_guide.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agent/skills/08-crop-protection-ipm/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agent/skills/08-crop-protection-ipm/SKILL.md"
+ },
+ "related": [
+  "agrostack-01-crop-physiology-ecophys",
+  "agrostack-02-soil-biogeochem-nutrition"
+ ]
+}

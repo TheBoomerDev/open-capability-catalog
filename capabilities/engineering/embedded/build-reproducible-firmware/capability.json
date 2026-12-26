@@ -57,6 +57,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "digest",
+        "run": "sha256sum <artefact>",
+        "does": "says whether two builds are the same build",
+        "checks": "the two digests match"
+      },
+      {
+        "name": "difference",
+        "run": "diffoscope <a> <b>",
+        "does": "says what differs when they do not match"
+      }
+    ],
+    "model_for": "which difference breaks reproducibility and which is noise"
+  },
   "requirements": [],
   "limits": {
     "effects": [

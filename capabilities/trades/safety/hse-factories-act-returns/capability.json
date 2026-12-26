@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-factories-act-returns",
+ "version": "1.0.0",
+ "name": "factories-act-returns",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/factories-act-returns/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assemble an India Factories Act state statutory return or register for a DETECTED state — the annual / half-yearly return + statutory registers (TN Form 22 / KA Form 20 / DL Form 21; MH and GJ [GAP] until verified) — legacy-first, with the OSH-Code transition note appended. Use it to produce the filled state return for a named establishment in a given state, with the prescribed form id, citing rule, due date and filing portal. State detection is MANDATORY; an unseeded state yields [GAP] and a refusal to invent a national form number; form values absent from the KB are [GAP]-flagged, never fabricated. Decision-support only; a competent person must review the output before filing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/factories-act-returns/SKILL.md"
+ ],
+ "procedure": [
+  "skills/factories-act-returns/SKILL.md"
+ ],
+ "judgment": [
+  "skills/factories-act-returns/SKILL.md",
+  "skills/factories-act-returns/references/METHODOLOGY.md",
+  "skills/factories-act-returns/references/QUALITY_CHECKLIST.md",
+  "skills/factories-act-returns/references/_skill-kb.md",
+  "skills/factories-act-returns/references/deid-checklist.md",
+  "skills/factories-act-returns/references/intake.md",
+  "skills/factories-act-returns/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/factories-act-returns/branding/, skills/factories-act-returns/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/factories-act-returns/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/factories-act-returns/SKILL.md"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "jaskaranhundal",
+ "id": "usap-security-debt-tracker",
+ "version": "1.0.0",
+ "name": "security-debt-tracker",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/jaskaranhundal/usap-skills",
+  "commit": "1e0c636ac5c20334bfdb2cb648fe764afb2f7fdb",
+  "path": "governance/security-debt-tracker/SKILL.md"
+ },
+ "family": {
+  "purpose": "USAP agent skill for Security Debt Tracking. Use for analyzing aging security findings, computing SLA breach counts, and classifying debt accumulation rate.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "governance/security-debt-tracker/SKILL.md"
+ ],
+ "procedure": [
+  "governance/security-debt-tracker/SKILL.md"
+ ],
+ "judgment": [
+  "governance/security-debt-tracker/SKILL.md",
+  "governance/security-debt-tracker/references/workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Only on systems you own or are authorised to test."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "governance/security-debt-tracker/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "governance/security-debt-tracker/SKILL.md"
+ }
+}

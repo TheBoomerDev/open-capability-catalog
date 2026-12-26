@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rulebase-co",
+ "id": "cx-metric-movement-decomposition",
+ "version": "1.0.0",
+ "name": "cx-metric-movement-decomposition",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rulebase-co/rulebase-skills",
+  "commit": "08f3c77975b66b211b06fce54ed9a6971c3b7a07",
+  "path": "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to explain why a CX metric moved between two periods — QA score, CSAT, SLA attainment, containment, AHT — separating a genuine change in performance from a change in what got measured. Trigger for \"why did our QA score drop\", \"what's driving the increase\", \"our score fell from the 90s to the low 80s, why\", \"key drivers behind this trend\", \"why has the critical error rate fallen this week\", or any period-over-period comparison that needs a cause.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md",
+  "skills/cx-operations/cx-metric-movement-decomposition/references/input-format.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cx-operations/cx-metric-movement-decomposition/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Vocaler-AI",
+ "id": "vocaler-hook-writer",
+ "version": "1.0.0",
+ "name": "hook-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Vocaler-AI/music-skills",
+  "commit": "fd7f2ee0611f185178556ea31479ae18be75b48b",
+  "path": "skills/hook-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes, selects or tightens a song's central hook, including a title phrase, chant or short melodic motif. Use when the user wants a memorable phrase for a song or short clip, wants to pick the strongest line in a section, or needs a hook that fits an existing groove.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/hook-writer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/hook-writer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/hook-writer/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/hook-writer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/hook-writer/SKILL.md"
+ }
+}

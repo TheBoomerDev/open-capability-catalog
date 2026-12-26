@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-electrical-permit-switching-program",
+ "version": "1.0.0",
+ "name": "electrical-permit-switching-program",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/electrical-permit-switching-program/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade HV/LV switching program (a switching schedule + safety-document plan) for named electrical apparatus, driven by the de-energize-first hierarchy and the isolation → prove-dead → earthing → sanction-to-test discipline. Use this skill whenever a user asks to build a switching program or switching schedule, plan an isolation, write a permit-to-work or sanction-to-test, take HV/LV equipment to a safe working condition and back, or sequence the points of isolation, prove-dead, and protective earthing. It refuses to author a program for \"the substation\" without the named apparatus, voltage, and points of isolation/earthing; it records the ordered switching sequence with per-step authorisation, gates work behind prove-dead AND protective earthing where required (un-proven or un-earthed work is flagged), and keeps the sanction-to-test distinct from a work permit. Grounded in NFPA 70E Article 120, OSHA 1910.269/.333/.147, and EAWR 1989. Decision-support only; a competent person must review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/electrical-permit-switching-program/SKILL.md"
+ ],
+ "procedure": [
+  "skills/electrical-permit-switching-program/SKILL.md"
+ ],
+ "judgment": [
+  "skills/electrical-permit-switching-program/SKILL.md",
+  "skills/electrical-permit-switching-program/references/METHODOLOGY.md",
+  "skills/electrical-permit-switching-program/references/QUALITY_CHECKLIST.md",
+  "skills/electrical-permit-switching-program/references/_skill-kb.md",
+  "skills/electrical-permit-switching-program/references/deid-checklist.md",
+  "skills/electrical-permit-switching-program/references/intake.md",
+  "skills/electrical-permit-switching-program/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/electrical-permit-switching-program/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/electrical-permit-switching-program/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/electrical-permit-switching-program/SKILL.md"
+ }
+}

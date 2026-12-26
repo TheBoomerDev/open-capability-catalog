@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-workplace-violence-prevention",
+ "version": "1.0.0",
+ "name": "workplace-violence-prevention",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/workplace-violence-prevention/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade workplace-violence-prevention (WPV) program for a named healthcare service — the worksite hazard analysis, the type-1-4 violence taxonomy, environmental and administrative controls, and the confidential incident log. Use this skill whenever a user asks to prevent workplace violence or aggression in healthcare, build a WPV program or plan, assess violence risk in an ED / mental-health / care setting, design de-escalation or security controls, or set up violence incident reporting. It leads with environmental and administrative design (controlled access, sightlines, alarms / duress, staffing, lone-working) before reactive measures, classifies violence by source (type 1 criminal -> type 4 personal), and records a de-identified worksite analysis with small-cell suppression. It refuses a program headlined by \"personal alarms / self-defence training\" alone. Grounded in OSHA 3148 + §5(a)(1) and Cal/OSHA 8 CCR 3342. Decision-support only; review by a competent person.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/workplace-violence-prevention/SKILL.md"
+ ],
+ "procedure": [
+  "skills/workplace-violence-prevention/SKILL.md"
+ ],
+ "judgment": [
+  "skills/workplace-violence-prevention/SKILL.md",
+  "skills/workplace-violence-prevention/references/METHODOLOGY.md",
+  "skills/workplace-violence-prevention/references/QUALITY_CHECKLIST.md",
+  "skills/workplace-violence-prevention/references/_skill-kb.md",
+  "skills/workplace-violence-prevention/references/deid-checklist.md",
+  "skills/workplace-violence-prevention/references/intake.md",
+  "skills/workplace-violence-prevention/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/workplace-violence-prevention/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/workplace-violence-prevention/SKILL.md"
+ }
+}

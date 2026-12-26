@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "danepps",
+ "id": "legal-scholar-build-library",
+ "version": "1.0.0",
+ "name": "build-library",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/danepps/legal-research-skills",
+  "commit": "2201136a17401c06b53cd52b3dedb760fadda396",
+  "path": "claude-code/skills/build-library/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build or extend a Zotero collection of verified sources for a project — find the sources (web, catalogs, HeinOnline via an institutional library proxy), add them with full metadata via the Zotero Web API, then run a deterministic anti-hallucination check that every added item must pass. Trigger when the user wants sources gathered into Zotero (\"build a library for X\", \"add the books/articles on X to my Zotero\", \"populate <collection> with …\").",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "claude-code/skills/build-library/SKILL.md"
+ ],
+ "procedure": [
+  "claude-code/skills/build-library/SKILL.md"
+ ],
+ "judgment": [
+  "claude-code/skills/build-library/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-zotero-api-key",
+   "description": "Environment variable `ZOTERO_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "claude-code/skills/build-library/SKILL.md"
+  },
+  {
+   "concept": "env-zotero-api-key",
+   "resolved_by": "requirement:env-zotero-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "claude-code/skills/build-library/SKILL.md"
+ }
+}

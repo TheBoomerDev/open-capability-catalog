@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Maxbase91",
+ "id": "procurement-redline-sentry",
+ "version": "1.0.0",
+ "name": "redline-sentry",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Maxbase91/procurement-skills",
+  "commit": "041855d031482d077af0d10bc9bcce79187345bf",
+  "path": "redline-sentry/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review NDAs, MSAs, DPAs, SaaS agreements, and other procurement contracts against a configurable risk playbook. Use whenever the user drops a contract file (PDF, DOCX) and asks to redline, review, summarise risk, check clauses, or \"what would procurement say\". Trigger on phrases like \"review this NDA\", \"redline this MSA\", \"is this contract risky\", \"what should I push back on\", \"clause check\", \"DPA review\", or any time a contract document is shared with intent to negotiate or sign. Produces a structured risk summary, clause-by-clause issues, suggested redlines, and a negotiation cheat sheet — never legal advice, always reviewer-ready.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "redline-sentry/SKILL.md"
+ ],
+ "procedure": [
+  "redline-sentry/SKILL.md"
+ ],
+ "judgment": [
+  "redline-sentry/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "redline-sentry/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "redline-sentry/SKILL.md"
+ }
+}

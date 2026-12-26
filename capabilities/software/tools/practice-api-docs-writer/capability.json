@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-api-docs-writer",
+ "version": "1.0.0",
+ "name": "api-docs-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/api-docs-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write clear, developer-facing API documentation. Use when asked to document an API endpoint, write API reference docs, create a developer guide, or turn a raw spec/Postman collection into documentation. Produces endpoint documentation with descriptions, parameters, request/response examples, and error codes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/api-docs-writer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/api-docs-writer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/api-docs-writer/SKILL.md",
+  "skills/api-docs-writer/references/example-first-docs.md",
+  "skills/api-docs-writer/references/worked-example.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-insert-token",
+   "description": "Environment variable `INSERT_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-your-token",
+   "description": "Environment variable `YOUR_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/api-docs-writer/SKILL.md"
+  },
+  {
+   "concept": "env-insert-token",
+   "resolved_by": "requirement:env-insert-token"
+  },
+  {
+   "concept": "env-your-token",
+   "resolved_by": "requirement:env-your-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/api-docs-writer/SKILL.md"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-patient-handling-assessment",
+ "version": "1.0.0",
+ "name": "patient-handling-assessment",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/patient-handling-assessment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade moving-and-handling-of-people (patient handling) risk assessment for a named care task — a TILE/SPHM assessment with a mobility-and-equipment matrix and a move-toward-zero-manual-lift control plan. Use this skill whenever a user asks to assess patient handling, manual handling of people, moving and handling, or a hoist / transfer / repositioning / bariatric handling risk assessment on a ward, in a care home, in community care, or in an ambulance. It avoids hazardous manual handling first (substitute a hoist for a lift), assesses the residual with the MHOR Schedule 1 TILE filter (Task, Individual, Load, Environment), ranks controls up the hierarchy (eliminate the manual lift -> mechanical aids -> safe systems -> technique/PPE last), and refuses a manual lift where a mechanical aid is available. The patient is de-identified to mobility / dependency / weight band. Grounded in ANA SPHM (2021), NIOSH, ISO/TR 12296, and UK MHOR 1992. Decision-support only; a competent person must review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/patient-handling-assessment/SKILL.md"
+ ],
+ "procedure": [
+  "skills/patient-handling-assessment/SKILL.md"
+ ],
+ "judgment": [
+  "skills/patient-handling-assessment/SKILL.md",
+  "skills/patient-handling-assessment/references/METHODOLOGY.md",
+  "skills/patient-handling-assessment/references/QUALITY_CHECKLIST.md",
+  "skills/patient-handling-assessment/references/_skill-kb.md",
+  "skills/patient-handling-assessment/references/deid-checklist.md",
+  "skills/patient-handling-assessment/references/intake.md",
+  "skills/patient-handling-assessment/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/patient-handling-assessment/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/patient-handling-assessment/SKILL.md"
+ }
+}

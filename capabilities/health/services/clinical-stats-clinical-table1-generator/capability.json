@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-clinical-table1-generator",
+ "version": "1.0.0",
+ "name": "clinical-table1-generator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/clinical-table1-generator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate a publication-ready clinical Table 1 (baseline characteristics) from tidy participant-level observations, with Mean ± SD and Welch t or one-way ANOVA for normal continuous variables, Median [Q1, Q3] with R type-7 quantiles and tie-corrected Mann-Whitney U or Kruskal-Wallis H for skewed variables, n (%) with Pearson chi-square or automatic two-sided Fisher exact for small 2×2 tables, missing-value counts, standardized mean differences, and Markdown or LaTeX booktabs output. Use when a manuscript needs \"Table 1\", baseline characteristics, a demographics table, a balance table before propensity matching, or a reviewer asks for SMD, IQR or exact-test columns. Triggers include Table 1, 基线表, 基线特征, 人口学表, mean ± SD, median IQR, SMD, Fisher exact, and booktabs. Research-methodology statistical typesetting only, not medical diagnosis or a place to store real patient PHI.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/clinical-table1-generator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/clinical-table1-generator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/clinical-table1-generator/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/clinical-table1-generator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/clinical-table1-generator/SKILL.md"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-outreach-intelligence",
+ "version": "1.0.0",
+ "name": "outreach-intelligence",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns candidate outreach responses into market intelligence, the way sales teams run win/loss analysis: codes every decline by reason (pay, flexibility, scope, company, message, timing, not looking, already committed), separates what you can fix from what you can't, and pulls out the pay figures, competitor moves and re-engage dates hidden in the replies. Gives teams a branded Excel tracker to start logging responses, and turns an uploaded CSV of responses into a Word report of tables for the hiring manager plus a tagged spreadsheet. Use whenever a recruiter or TA leader asks why candidates are saying no, wants to track or analyse outreach rejections, closed-lost or decline reasons, reply rates, or market feedback from sourcing, or asks for an outreach or rejection tracker.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Needs shell access with Python (pandas, openpyxl) and Node.js for the outputs (Claude desktop app, Claude Code, or equivalent). No web research."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/outreach-intelligence/SKILL.md"
+ }
+}

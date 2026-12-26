@@ -65,6 +65,27 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "group-log-lines",
+        "run": "group-log-lines FILE --only errors",
+        "does": "groups the log by shape and counts each one — a tool of this catalogue, `load group-log-lines` for its usage",
+        "instead_of": "reading the log line by line"
+      },
+      {
+        "name": "collector",
+        "run": "otelcol validate --config <file>",
+        "does": "checks the pipeline before deploying it"
+      },
+      {
+        "name": "query",
+        "run": "promtool query range <url> '<expression>' --start=<t0> --end=<t1>",
+        "does": "brings the numbers of the window"
+      }
+    ],
+    "model_for": "what to instrument, and what each series is worth"
+  },
   "requirements": [],
   "limits": {
     "effects": [

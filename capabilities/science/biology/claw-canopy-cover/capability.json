@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-canopy-cover",
+ "version": "1.0.0",
+ "name": "claw-canopy-cover",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-canopy-cover/SKILL.md"
+ },
+ "family": {
+  "purpose": "Estimate per-plot green canopy cover (fractional vegetation cover, percent ground cover) from RGB drone/UAV orthomosaics with the excess-green index (ExG) and one Otsu threshold per flight, or ExG minus ExR with a zero threshold. Counts and excludes saturated (glare), dark (shadow) and no-data pixels, cross-checks the two methods, and writes a vegetation mask plus QC images. Use when the user asks for canopy cover, ground cover, green cover percentage, vegetation fraction, canopy closure or early vigor per plot from RGB or drone images.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-canopy-cover/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-canopy-cover/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-canopy-cover/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with terra, sf and exactextractr (GDAL, GEOS, PROJ). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-canopy-cover/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-canopy-cover/SKILL.md"
+ }
+}

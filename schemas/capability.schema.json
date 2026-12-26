@@ -212,6 +212,55 @@
       "description": "J: paths with criteria and exceptions",
       "$ref": "#/$defs/someTexts"
     },
+    "determinism": {
+      "description": "D: the deterministic route. What a tool resolves without a model, and what is left for judgement. Describing it is this catalogue's job; running it is the host's.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "run",
+              "does"
+            ],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "run": {
+                "description": "The command as it is typed, with <placeholders> for what the host fills in",
+                "$ref": "#/$defs/text"
+              },
+              "does": {
+                "$ref": "#/$defs/text"
+              },
+              "instead_of": {
+                "description": "The work in tokens it saves",
+                "$ref": "#/$defs/text"
+              },
+              "checks": {
+                "description": "How to tell from its output that it worked",
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "model_for": {
+          "description": "What genuinely needs judgement once the tools have run",
+          "$ref": "#/$defs/text"
+        },
+        "none": {
+          "description": "Why there is no deterministic route for this purpose",
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
     "requirements": {
       "description": "R: what the destination must provide",
       "type": "array",

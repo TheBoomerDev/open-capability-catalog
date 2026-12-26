@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saizul",
+ "id": "restaurant-guest-review-replies",
+ "version": "1.0.0",
+ "name": "guest-review-replies",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saizul/restaurant-ops-skills",
+  "commit": "df5621bb48cfde9a7c1176eeb0ebd7c69257693b",
+  "path": "skills/guest-review-replies/SKILL.md"
+ },
+ "family": {
+  "purpose": "Replies to restaurant guest reviews and complaints in English and Bangla for Google, Facebook, food delivery apps and direct messages, covering thanks for good reviews, apologies with a concrete fix for bad ones, food safety or illness claims that go to the manager first, fake or abusive reviews, and private follow-up. Templates and rules only, no script. Use when the user asks how to answer a review or complaint, wants reply templates, or needs to handle an angry guest online.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/guest-review-replies/SKILL.md"
+ ],
+ "procedure": [
+  "skills/guest-review-replies/SKILL.md"
+ ],
+ "judgment": [
+  "skills/guest-review-replies/SKILL.md",
+  "skills/guest-review-replies/references/reply-rules.md",
+  "skills/guest-review-replies/references/reply-templates.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "No scripts. Templates in English and Bangla; the restaurant posts replies from its own accounts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/guest-review-replies/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/guest-review-replies/SKILL.md"
+ }
+}

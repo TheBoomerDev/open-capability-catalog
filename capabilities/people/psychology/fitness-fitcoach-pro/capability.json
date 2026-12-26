@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "danilogj",
+ "id": "fitness-fitcoach-pro",
+ "version": "1.0.0",
+ "name": "fitcoach-pro",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/danilogj/fitcoach-pro",
+  "commit": "c2619387af739a79a0f1b2b4e16939467a499aa7",
+  "path": "claude/fitcoach-pro/SKILL.md"
+ },
+ "family": {
+  "purpose": "Technical assistant for personal trainers — strength training and nutrition prescription, with deterministic calculations. Use when intaking a new client, screening for red flags, building a training block, choosing a split or weekly volume, analyzing a training log, running a weekly check-in, setting calories and macros, computing TDEE or 1RM, checking training load, substituting an exercise for pain or missing equipment, reading body composition data, deciding on a deload, or generating a workout sheet or progress report. Triggers on: client, intake, workout sheet, program, prescription, sets, load, RIR, weekly volume, MEV, MRV, deload, plateau, hypertrophy, fat loss, check-in, body composition, bioimpedance, macros, TDEE, calories, cardio, zone 2, ACWR, exercise substitution.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "claude/fitcoach-pro/SKILL.md"
+ ],
+ "procedure": [
+  "claude/fitcoach-pro/SKILL.md"
+ ],
+ "judgment": [
+  "claude/fitcoach-pro/SKILL.md",
+  "claude/fitcoach-pro/references/01-principles.md",
+  "claude/fitcoach-pro/references/02-intake-screening.md",
+  "claude/fitcoach-pro/references/03-program-design.md",
+  "claude/fitcoach-pro/references/04-progression-adjustment.md",
+  "claude/fitcoach-pro/references/05-nutrition.md",
+  "claude/fitcoach-pro/references/06-body-assessment.md",
+  "claude/fitcoach-pro/references/07-cardio.md",
+  "claude/fitcoach-pro/references/08-deliverables.md",
+  "claude/fitcoach-pro/references/09-scientific-evidence.md",
+  "claude/fitcoach-pro/references/10-high-performance-athletes.md",
+  "claude/fitcoach-pro/references/11-enhanced-and-harm-reduction.md",
+  "claude/fitcoach-pro/references/INDEX.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "claude/fitcoach-pro/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "claude/fitcoach-pro/SKILL.md"
+ }
+}

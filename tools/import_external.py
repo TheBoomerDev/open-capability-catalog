@@ -182,7 +182,7 @@ def declare(cid, name, license_, origin, path, head, files, texts, downloads, mi
     if missing:
         req.append({"id": "missing-resources", "description": "The instructions cite paths that are not in their repository (examples or secondary links): " + ", ".join(sorted(missing)[:8]) + "."})
     if out:
-        req.append({"id": "missing-resources", "description": "Left out for their size, so what depends on them does not work here: " + ", ".join(out) + ". Install the original to have them."})
+        req.append({"id": "missing-resources", "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: " + ", ".join(out) + ". Install the original to have them."})
     effects = ["Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."]
     if downloads:
         effects.append("Mentions commands that download an installer from the Internet and run it unchecked.")
@@ -214,7 +214,7 @@ def main():
     reviewed = {x["sha256"] for x in json.loads((ROOT / "sources/reviewed.json").read_text("utf-8"))}
     decls, manifests = {}, {}
     for repo_name, s in sorted(sel.items()):
-        prov = PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
+        prov = s.get("prefix") or PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
         repo = Repository(sources / repo_name.replace("/", "+"), s["commit"])
         repo_license = next((p for p in sorted(repo.tree) if "/" not in p and re.match(r"(licen[sc]e|copying)", p, re.I)), None)
         m = {"repository": f"https://github.com/{repo_name}", "commit": s["commit"], "files": {}, "skills": {}}
@@ -224,7 +224,7 @@ def main():
                 if path not in repo.tree:
                     raise Rejection("the path does not exist in the pinned commit")
                 paths, missing = gather(repo, path)
-                # `leave_out`: optional parts of the skill, too heavy to download file by file. It is said in the requirements.
+                # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is said in the requirements.
                 out = tuple(s.get("leave_out", {}).get(name, ()))
                 paths = {p for p in paths if not out or not p.startswith(out)}
                 # `unresolved`: dead citations that have been read and are examples or a secondary link.

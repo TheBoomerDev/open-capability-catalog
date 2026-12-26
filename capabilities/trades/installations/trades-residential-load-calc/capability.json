@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chrisamz",
+ "id": "trades-residential-load-calc",
+ "version": "1.0.0",
+ "name": "residential-load-calc",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chrisamz/trades-skills",
+  "commit": "b5629de5feff7eaa56d719bbfa8c6dc57be65932",
+  "path": "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Residential electrical load calculation and panel capacity check using the NEC optional method (220.82), the existing-dwelling method (220.83) and recorded demand (220.87), including the 2026 NEC Article 120 renumbering. Use this whenever someone asks whether a house service or panel can handle an added load such as an EV charger, heat pump, mini split, electric range, hot tub, tankless water heater, ADU or generator; asks \"do I need a service upgrade\", \"is 100 amp / 200 amp enough\", \"how many amps is my house using\"; needs a load calc for a permit; or gives square footage and appliance nameplates and wants service size. Use it even if they never say \"load calculation\", and use it for homeowners as well as electricians. Not for commercial or multifamily service sizing, branch-circuit wire sizing or voltage drop.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for commercial or multifamily service sizing, branch-circuit wire sizing or voltage drop."
+  ]
+ },
+ "semantics": [
+  "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md",
+  "plugins/residential-load-calc/skills/residential-load-calc/references/method-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/residential-load-calc/skills/residential-load-calc/SKILL.md"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-dora",
+ "version": "1.0.0",
+ "name": "dora",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/dora/skills/dora/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert DORA (Regulation (EU) 2022/2554 - Digital Operational Resilience Act) compliance advisor for EU financial entities. Use this skill whenever a user asks about DORA compliance, ICT risk management frameworks, ICT incident classification or reporting, threat-led penetration testing (TLPT), ICT third-party risk management, Register of Information, contractual provisions with ICT providers, ICT concentration risk, oversight of critical ICT third-party service providers (CTPPs), or any DORA RTS/ITS obligation. Also trigger for: \"DORA gap analysis\", \"DORA readiness\", \"Art. 6 ICT risk framework\", \"Art. 17 incident reporting\", \"Art. 26 TLPT\", \"Art. 28 third-party policy\", \"Art. 30 contractual provisions\", \"Register of Information CIR 2024/2956\", \"critical TPSP designation\", \"DORA vs NIS2\", \"DORA simplified framework\", or EBA/ESMA/EIOPA digital resilience guidance.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/dora/skills/dora/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dora/skills/dora/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dora/skills/dora/SKILL.md",
+  "plugins/dora/skills/dora/references/article-reference.md",
+  "plugins/dora/skills/dora/references/incident-classification.md",
+  "plugins/dora/skills/dora/references/rts-its-guide.md",
+  "plugins/dora/skills/dora/references/third-party-risk.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dora/skills/dora/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dora/skills/dora/SKILL.md"
+ }
+}

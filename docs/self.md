@@ -10,17 +10,23 @@ flowchart LR
   will["will<br/><small>intention to state</small>"]
   skeleton["skeleton<br/><small>index and packages</small>"]
   growth["growth<br/><small>importers and training</small>"]
+  trades["trades<br/><small>professions and their jobs</small>"]
   hands --> senses
   hands --> map
+  hands --> trades
   hands --> will
   will --> hands
   will --> map
   skeleton --> map
   skeleton --> will
   skeleton --> hands
+  skeleton --> trades
   growth --> map
   growth --> senses
   growth --> skeleton
+  growth --> trades
+  trades --> senses
+  trades --> map
 ```
 
 An arrow means “uses”. It was read from the imports of the code: if one is missing here, the build fails.
@@ -34,9 +40,13 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
 | hands | Bringing the linked harness never overwrites what is there | `test_harness.test_never_overwrites` |
 | hands | Every tool gives its expected output, twice, and leaves its folder as it was | `test_tools.test_each_tool_keeps_its_word` |
+| hands | Where a tool resolves the mechanical part, the method does not come first | `test_determinism.test_the_route_comes_before_the_method` |
 | will | It leaves the project as it was, byte by byte | `test_evolve.test_never_touches_the_project` |
 | will | Every change can be undone | `test_evolve.test_undo` |
 | will | Experience can lower a Capability, never grant it anything | `test_evolve.test_only_verified_failures_lower` |
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
+| trades | The ranking only points at Capabilities that exist and are active | `test_professions.test_ranking_points_at_live_capabilities` |
+| trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
+| trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |

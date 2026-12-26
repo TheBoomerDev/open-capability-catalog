@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-journal-entry-review",
+ "version": "1.0.0",
+ "name": "journal-entry-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/journal-entry-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Tests the population of journal entries for a period, especially manual and top-side entries, using risk criteria such as timing, user, amount pattern, account combination and description, and samples high-risk entries for support. Use whenever the user mentions journal entry testing, JE testing, manual journal review, management override, ISA 240 / AS 2401 journal testing, Buchungsjournal-Prüfung or reviewing entries before close.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/journal-entry-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/journal-entry-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/journal-entry-review/SKILL.md",
+  "skills/journal-entry-review/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/journal-entry-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/journal-entry-review/SKILL.md"
+ }
+}

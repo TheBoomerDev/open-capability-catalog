@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rulebase-co",
+ "id": "cx-subject-access-request",
+ "version": "1.0.0",
+ "name": "cx-subject-access-request",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rulebase-co/rulebase-skills",
+  "commit": "08f3c77975b66b211b06fce54ed9a6971c3b7a07",
+  "path": "skills/compliance/cx-subject-access-request/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to fulfil a subject access request from support data — finding everything about the person, and deciding what must be redacted before disclosure. Trigger for \"handle this SAR\", \"subject access request\", \"customer wants all their data\", DSAR fulfilment from support systems, \"a customer asked for their call recordings\", or an employee requesting their own QA records.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/compliance/cx-subject-access-request/SKILL.md"
+ ],
+ "procedure": [
+  "skills/compliance/cx-subject-access-request/SKILL.md"
+ ],
+ "judgment": [
+  "skills/compliance/cx-subject-access-request/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/compliance/cx-subject-access-request/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/compliance/cx-subject-access-request/SKILL.md"
+ }
+}

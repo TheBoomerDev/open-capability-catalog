@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-ergonomics-assessment",
+ "version": "1.0.0",
+ "name": "ergonomics-assessment",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/ergonomics-assessment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a quantified ergonomics / manual-handling assessment for named tasks or workstations — posture scoring with RULA/REBA, manual-lifting evaluation with the NIOSH lifting equation, and a hierarchy-ranked control plan. Use this skill whenever a user asks to assess ergonomics, manual handling, posture, repetitive strain, lifting risk, a workstation/MSD risk, or to run a RULA, REBA, or NIOSH lifting-index assessment for a specific task or role. It scores each task with the recognised deterministic method, compares the result against the method's action bands, prioritises engineering and task-redesign controls above PPE/training, and emits a branded report with an owned/dated action plan. Grounded in the NIOSH Lifting Equation, RULA/REBA, and ISO 11228. Decision-support only; a competent person (ergonomist / occupational-health professional) must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ergonomics-assessment/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ergonomics-assessment/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ergonomics-assessment/SKILL.md",
+  "skills/ergonomics-assessment/references/METHODOLOGY.md",
+  "skills/ergonomics-assessment/references/QUALITY_CHECKLIST.md",
+  "skills/ergonomics-assessment/references/_skill-kb.md",
+  "skills/ergonomics-assessment/references/deid-checklist.md",
+  "skills/ergonomics-assessment/references/intake.md",
+  "skills/ergonomics-assessment/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/ergonomics-assessment/branding/, skills/ergonomics-assessment/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ergonomics-assessment/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ergonomics-assessment/SKILL.md"
+ }
+}

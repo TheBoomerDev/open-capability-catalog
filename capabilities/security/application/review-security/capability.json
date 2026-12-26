@@ -75,6 +75,34 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "scan-secrets",
+        "run": "scan-secrets PATH",
+        "does": "looks for credentials in the files, with their line — a tool of this catalogue, `load scan-secrets` for its usage",
+        "instead_of": "reading page by page"
+      },
+      {
+        "name": "dependencies",
+        "run": "pip-audit  # or: npm audit --json, dotnet list package --vulnerable",
+        "does": "reports known vulnerabilities by version",
+        "instead_of": "checking each dependency by hand"
+      },
+      {
+        "name": "patterns",
+        "run": "semgrep --config auto --json",
+        "does": "finds the patterns a rule already describes"
+      },
+      {
+        "name": "secrets",
+        "run": "gitleaks detect --no-banner",
+        "does": "looks for credentials in the history",
+        "checks": "exit code 1 means it found something"
+      }
+    ],
+    "model_for": "the threat model, the trust boundaries and what each finding is worth here"
+  },
   "requirements": [],
   "limits": {
     "effects": [],

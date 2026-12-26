@@ -108,6 +108,21 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "when it broke",
+        "run": "git bisect run <test command>",
+        "does": "names the commit"
+      },
+      {
+        "name": "what touched it",
+        "run": "git log --follow -p -- <path>",
+        "does": "shows the history of that file alone"
+      }
+    ],
+    "model_for": "the case that keeps it from coming back"
+  },
   "requirements": [],
   "limits": {
     "effects": [

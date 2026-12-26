@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-licor-6800",
+ "version": "1.0.0",
+ "name": "claw-licor-6800",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-licor-6800/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read, combine and quality-check LI-COR LI-6800 photosynthesis (gas exchange) log files, plaintext or Excel .xlsx, with PhotoGEA, and write one tidy CSV for A-Ci, light-response and stomatal-model fitting. Stops on Excel logs whose formulas were never calculated (A, gsw, Ci read as 0 or blank), records file and instrument serial numbers, flags Ci < 0, Ci > Ca, negative gsw, implausible leaf temperature, unstable points and tiny CO2 differentials, and warns when genotypes or treatments were measured on different instruments (machine confounding). Use when the user has Licor 6800 / LI6800 files or gas-exchange data from several machines and wants to load, merge, clean or QC them, or before fitting Vcmax, light curves or Ball-Berry/Medlyn models.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-licor-6800/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-licor-6800/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-licor-6800/SKILL.md",
+  "skills/claw-licor-6800/references/tidy_columns.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with PhotoGEA (tested with 1.4.0; it installs openxlsx). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-licor-6800/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-licor-6800/SKILL.md"
+ }
+}

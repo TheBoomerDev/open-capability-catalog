@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-market-mapper",
+ "version": "1.0.0",
+ "name": "talent-market-mapper",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md"
+ },
+ "family": {
+  "purpose": "Maps the talent market for a role before the intake meeting: sizes the candidate pool in three scenarios (tight, base, broad), profiles the employers competing for the same people (direct rivals, cross-sector poachers, local employers in each hub), and turns it into where you win and lose, priority talent pools, and talking points for the hiring manager, delivered as a Word report. Use this skill whenever a TA leader or recruiter asks how big the talent pool is for a role, who they are competing with for talent, wants a talent map, market map or competitor talent analysis, is preparing for an intake or hiring manager conversation about a hard-to-fill role, asks \"how many X are there in Y\", wants to sanity-check a LinkedIn Recruiter search, or wants to know where to source. Also use it for quick pool-sizing questions answered in chat.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md",
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/references/calibration.md",
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/references/competitor-research.md",
+  "plugins/ta-hiring-stack/skills/talent-market-mapper/references/role-families.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Uses web search for research. The Word report needs shell access with Node.js (Claude desktop app, Claude Code, or equivalent)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/talent-market-mapper/SKILL.md"
+ }
+}

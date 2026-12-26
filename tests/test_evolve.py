@@ -98,7 +98,9 @@ class Evolve(unittest.TestCase):
         self.assertIn("zxqv wkjh", e.gaps())
 
     def test_close_calls_show_the_alternatives(self):
-        self.assertRegex(self.go(jobs=["write regression tests"]), r"or: .*test-first")
+        """The chosen one is named, and so is what it was close to, so the person can pick another."""
+        text = self.go(jobs=["write regression tests"])
+        self.assertRegex(text, r"\+ test-first .* or: \S")
 
     def test_the_right_one_is_in_sight(self):
         """Over goals with several jobs. A floor, not a goal."""

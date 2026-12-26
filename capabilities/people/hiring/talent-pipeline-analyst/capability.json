@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-pipeline-analyst",
+ "version": "1.0.0",
+ "name": "pipeline-analyst",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+ },
+ "family": {
+  "purpose": "Cleans and analyses an ATS export: triages who needs action now (stale candidates, feedback owed by hiring managers, open offers), then maps the hiring funnel stage by stage to show where candidates drop off and why, by source, by role and over time. Delivers a Word report of tables for hiring managers and leadership, plus a cleaned workbook with the recruiter's named action list. Use whenever a recruiter or TA leader uploads an ATS export or pipeline CSV (Greenhouse, Lever, Ashby, Workable, Teamtailor, SmartRecruiters and others), asks where candidates are dropping off, wants funnel conversion, time-in-stage or source-of-hire analysis, wants to clean up or prioritise their pipeline, or needs a pipeline review for leadership.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Needs shell access with Python (pandas, openpyxl) and Node.js for the outputs (Claude desktop app, Claude Code, or equivalent). No web research."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/pipeline-analyst/SKILL.md"
+ }
+}

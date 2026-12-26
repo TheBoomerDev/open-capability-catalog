@@ -86,6 +86,22 @@
     "SKILL.md",
     "cases.md"
   ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "diff",
+        "run": "git diff --stat <base>...HEAD",
+        "does": "bounds the review to what changed",
+        "instead_of": "reading the project to find the change"
+      },
+      {
+        "name": "linter",
+        "run": "<the project's linter, as its configuration declares it>",
+        "does": "reports what a rule already decides"
+      }
+    ],
+    "model_for": "the design, the limits and the effects, which no rule decides"
+  },
   "requirements": [
     {
       "id": "recommended-to-separate-the",

@@ -20,6 +20,8 @@ In late December 2026, more than 200 repositories were cloned, in three rounds:
 
 The result is 106 adopted sources, plus the judgement of others in the syntheses.
 
+5. **By profession**: in late December 2026 the catalogue was measured against 216 trades and the 1,070 jobs they ask for ([docs/professions.md](professions.md)). Where no job of a trade had anything close, about 350 more repositories were examined by trade, and 61 were adopted: health, teaching, construction and installations, agriculture and livestock, transport and customs, hospitality, public service, journalism, music and the crafts. What nobody had published — midwifery, prehospital handover, speech therapy, optometry, occupational therapy, daily care, early years, language teaching, student wellbeing, notarial acts, mediation, reasoned decisions, customs, sea passages, counter service, the trades, craft work, machine maintenance, machining and welding, kitchen production, cleaning, police procedure, administrative procedure, training the body, animal care, office administration, markets, know your customer, personal finance, ceremonies, worldbuilding, visual identity, investigation, game design and music production — was written here, with its sources and its limits.
+
 4. **Harnesses that evolve**: nine more on self-improving agents. Only [archify](https://github.com/tt-a1i/archify), which draws systems, was adopted. The judgement of the rest is in `evolve-harness`.
 
 ## How it is decided

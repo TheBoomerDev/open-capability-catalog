@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-candidate-outreach-writer",
+ "version": "1.0.0",
+ "name": "candidate-outreach-writer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md"
+ },
+ "family": {
+  "purpose": "The Talent Persuasion Framework: turns a hiring manager intake transcript into a complete candidate outreach campaign — a four-touch email sequence plus a LinkedIn DM — delivered as a branded Word document. Use this skill whenever the user wants candidate outreach, sourcing messages, InMails, DMs, or email sequences written for a role: including \"write outreach for this role\", \"draft a sourcing sequence\", \"message for passive candidates\", \"our reply rates are terrible\", \"turn this intake call into outreach\", or when the user pastes an intake meeting transcript, role brief, or job spec and wants messages that get replies from passive talent. Also use it to adapt or iterate an existing outreach campaign.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md",
+  "plugins/ta-hiring-stack/skills/candidate-outreach-writer/references/anti-ai-writing.md",
+  "plugins/ta-hiring-stack/skills/candidate-outreach-writer/references/methodology.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires shell access with Node.js for the branded .docx output (Claude Cowork, Claude Code, or equivalent)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/candidate-outreach-writer/SKILL.md"
+ }
+}

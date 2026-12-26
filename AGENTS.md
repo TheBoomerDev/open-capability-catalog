@@ -4,7 +4,7 @@ A catalogue of Capabilities (portable skills with their limits and evidence) and
 
 ## Use it
 
-Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<job>"`.
+Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<job>"`. When you know what the person does for a living, `profession "<trade or their own words>"`.
 
 ## Where things are
 
@@ -14,6 +14,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `capabilities/…/tool.py` | Programs that answer without a model. `search --kind tool`; prefer them to reading and reasoning |
 | `map/taxonomy.json` | Domains, subdomains and the rules that place each identifier |
 | `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
+| `map/professions.json` | Trades, their names in English and Spanish and the jobs they ask for. Edited by hand; the ranking is generated |
 | `map/ontology.json` | Node types and allowed relations of the graph |
 | `map/self.json` | Portrait of the catalogue: organs, uses and promises, each with its test. The build fails if it no longer matches the code |
 | `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |
@@ -24,6 +25,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 
 ## Rules
 
+- Burning tokens is the last resort: prefer the deterministic route a Capability declares, and declare one when the purpose has it. See [`docs/determinism.md`](docs/determinism.md).
 - Write in English. Search also works in Spanish through `locales` and `map/routes.scm`.
 - A new module, command or promise goes in `map/self.json`.
 - Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.

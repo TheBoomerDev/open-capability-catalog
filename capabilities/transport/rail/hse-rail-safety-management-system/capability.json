@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-rail-safety-management-system",
+ "version": "1.0.0",
+ "name": "rail-safety-management-system",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/rail-safety-management-system/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build a ROGS goal-based rail Safety Management System (SMS) to the ROGS/ORR element set (policy, accountabilities, risk-control arrangements, CSM-RA change interface, competence/Sentinel, asset/ECM maintenance, emergency, monitoring/audit, continuous improvement) for a named transport operator or infrastructure manager. Use this skill to build or review a rail SMS or structure a ROGS safety-certificate / safety-authorisation submission. Grounds elements in KB-REG-ROGS and the change interface in KB-REG-CSM-RA, resolves the route first (mainline operator -> safety certificate; infrastructure manager -> safety authorisation; non-mainline -> Part 3 verification), names the accountable duty-holder and safety-critical roles, ranks every mitigation through the hierarchy of controls, and de-identifies role-holder names / COSS / Sentinel numbers to role labels. The SMS is for-acceptance: it never claims it is 'accepted by ORR'. Decision-support only; a competent rail-SMS / ORR-aware person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rail-safety-management-system/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rail-safety-management-system/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rail-safety-management-system/SKILL.md",
+  "skills/rail-safety-management-system/references/METHODOLOGY.md",
+  "skills/rail-safety-management-system/references/QUALITY_CHECKLIST.md",
+  "skills/rail-safety-management-system/references/_skill-kb.md",
+  "skills/rail-safety-management-system/references/deid-checklist.md",
+  "skills/rail-safety-management-system/references/intake.md",
+  "skills/rail-safety-management-system/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/rail-safety-management-system/branding/, skills/rail-safety-management-system/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rail-safety-management-system/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rail-safety-management-system/SKILL.md"
+ }
+}

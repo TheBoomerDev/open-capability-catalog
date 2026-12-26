@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "AliakseiT",
+ "id": "heor-jev-screen",
+ "version": "1.0.0",
+ "name": "jev-screen",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/AliakseiT/heor-skills",
+  "commit": "281b3330053f3552a413342ad57f9333ecd7d435",
+  "path": "plugins/heor/skills/jev-screen/SKILL.md"
+ },
+ "family": {
+  "purpose": "Screen PRISMA title/abstract records with Jev, TypeSafe AI's decision model: one atomic yes/no judgment per PICO dimension (P, I, C, O, optional T/S), composed in code to include/exclude/maybe with calibrated uncertainty routed to a human reviewer. Deterministic engine for prisma-review step 4; reads prisma/pico.yaml and prisma/search-results.json, writes prisma/screening.json plus a probabilities sidecar. Use for: abstract screening, PICO screening, study selection, Jev screening, decision-model screening, title-abstract screen.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/heor/skills/jev-screen/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/heor/skills/jev-screen/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/heor/skills/jev-screen/SKILL.md",
+  "plugins/heor/skills/jev-screen/references/jev-questions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "env-typesafe-api-key",
+   "description": "Environment variable `TYPESAFE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/heor/skills/jev-screen/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "env-typesafe-api-key",
+   "resolved_by": "requirement:env-typesafe-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/heor/skills/jev-screen/SKILL.md"
+ }
+}

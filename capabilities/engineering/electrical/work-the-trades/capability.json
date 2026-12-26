@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "work-the-trades",
+ "version": "1.0.0",
+ "name": "Trade fault finding and quotes",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "electrician",
+  "plumbing",
+  "hvac",
+  "repair",
+  "quote"
+ ],
+ "related": [
+  "debug-root-cause",
+  "decide-with-reviewable-evidence"
+ ],
+ "sources": [
+  {
+   "name": "General professional practice in the trades; the regulations of your country and the manufacturer's manual prevail",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "family": {
+  "purpose": "Approaches a repair or installation job in the trades: safety before touching, orderly fault finding, what the job needs and a quote with assumptions. Use it for electrician, plumber, heating or air conditioning technician, appliance repair, trade quote or a call-out that keeps coming back.",
+  "inputs": [
+   "The case, with what the person already knows about it",
+   "The local rule, protocol or regulation that applies"
+  ],
+  "outputs": [
+   "Safety before touching, orderly fault finding, what the job needs and a quote with assumptions"
+  ],
+  "exclusions": [
+   "Giving steps for live work, gas or refrigerant handling, or anything needing a licence",
+   "Giving sizing, settings or torque figures as if they came from the applicable standard"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [
+  {
+   "id": "local-rule",
+   "description": "The protocol, regulation or policy in force where the work is done; it prevails over this text."
+  },
+  {
+   "id": "qualified-person",
+   "description": "A qualified person to decide and sign where the trade requires it."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Produces drafts, records and plans that a person reviews before they are used."
+  ],
+  "stop_conditions": [
+   "There are signs that need urgent attention, or action by somebody with the authority or the qualification",
+   "The data that would change the answer is missing and cannot be obtained"
+  ],
+  "prohibitions": [
+   "Giving steps for live work, gas or refrigerant handling, or anything needing a licence",
+   "Giving sizing, settings or torque figures as if they came from the applicable standard"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Written for this catalogue from the practice of the trade and the sources cited. It has not been measured in any harness, and no professional body has reviewed it.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-citation-check",
+ "version": "1.0.0",
+ "name": "citation-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/citation-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Verify every reference in a document — planning appeal decisions, planning policies, code clauses, standards, research papers, precedents, product and performance claims, statistics — by checking that each one exists, says what it is cited for, and is current, then return a verified / not found / misquoted / outdated / unverifiable table with sources. Use when the architect wants to \"check the references\", \"verify these citations\", \"is this appeal decision real\", \"fact-check this report\", \"check an AI-written draft\", or to test an incoming objection letter or consultant report. Used by objection-response and any skill whose output cites sources.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/citation-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/citation-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/citation-check/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/citation-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/citation-check/SKILL.md"
+ }
+}

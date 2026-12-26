@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Open-Medica",
+ "id": "openmedica-fda-510k-documentation",
+ "version": "1.0.0",
+ "name": "fda-510k-documentation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Open-Medica/open-medical-skills",
+  "commit": "0275541192e5875baa17085483586dd76b26c84e",
+  "path": "skills/fda-510k-documentation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Automates FDA-required documentation for Software as a Medical Device (SaMD) including 510(k) submissions. Generates traceability matrices linking code to regulatory requirements.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/fda-510k-documentation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/fda-510k-documentation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/fda-510k-documentation/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/fda-510k-documentation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/fda-510k-documentation/SKILL.md"
+ }
+}

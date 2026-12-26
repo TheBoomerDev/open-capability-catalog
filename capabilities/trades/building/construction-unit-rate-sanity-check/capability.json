@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "constructelligence-lab",
+ "id": "construction-unit-rate-sanity-check",
+ "version": "1.0.0",
+ "name": "unit-rate-sanity-check",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/constructelligence-lab/construction-agent-skills",
+  "commit": "9ff758c05599dc83d8710924e33877be1e3ba0f3",
+  "path": "skills/unit-rate-sanity-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review an estimate or bill of quantities for internal consistency — quantity and rate mismatches, arithmetic errors, unit mix-ups, duplicated or missing items, outlier rates against similar lines — and say which figures to check before submission. Use when someone asks to sanity-check, review, audit or second-check an estimate, a priced BOQ, a cost plan or bid line items, or asks \"does this estimate look right?\". Does not provide market prices.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/unit-rate-sanity-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/unit-rate-sanity-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/unit-rate-sanity-check/SKILL.md",
+  "skills/unit-rate-sanity-check/references/common-omissions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/unit-rate-sanity-check/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/unit-rate-sanity-check/SKILL.md"
+ }
+}
