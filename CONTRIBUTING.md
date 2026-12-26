@@ -12,11 +12,15 @@ Search first: `python tools/capabilities.py search "what it does"`. If one alrea
 4. Declare in `needs` every concept or resource a decision depends on, and where it is resolved.
 5. Use `not_evaluated` until there are results. With `partial` or `evaluated`, attach the evidence and state its scope.
 6. If it is an entry point, add a line to [`map/routes.scm`](map/routes.scm) with the words people use to ask for it.
-7. Nothing else is needed for search to find it. `python tools/build_vectors.py --model FOLDER` makes it more precise, and the maintainer can run it later.
+7. Nothing else is needed for search to find it. `python tools/build_vectors.py --model FOLDER` makes it more precise and keeps it fast: each text without a vector adds about 0.15 s to every search. The maintainer can run it later, but the tests stop at 20 pending texts.
 8. Run `python tools/catalog.py index` and `python -m unittest discover -s tests`.
 9. Open a pull request.
 
 Review checks whether someone outside the practice can apply it, or at least say precisely what is missing.
+
+## Proposing a tool
+
+If the answer can be computed, propose a [tool](docs/format.md#tools-) instead of a method. Copy `capabilities/delivery/planning/count-working-days`, keep it to one file that only reads, and prefer short answers: whoever reads them pays for every line. Exit with 0 when all is well, and with 1 when there is an error or it finds what it was looking for. `tests/test_tools.py` runs its sample.
 
 ## New versions and withdrawals
 

@@ -1,0 +1,89 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "profile-table",
+  "version": "1.0.0",
+  "name": "Profile a table",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "csv",
+    "columns",
+    "quality",
+    "duplicates",
+    "nulls",
+    "statistics"
+  ],
+  "tool": {
+    "usage": "FILE",
+    "sample": [
+      "sales.csv"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Perfil de una tabla",
+      "purpose": "Describe las columnas de un fichero CSV, TSV, JSON o JSON lines: tipo, celdas vacías, valores distintos, rango, media, valores más frecuentes y filas repetidas. Primer vistazo a unos datos o control de su calidad."
+    }
+  },
+  "family": {
+    "purpose": "Describes the columns of a CSV, TSV, JSON or JSON lines file: type, empty cells, distinct values, range, mean, most frequent values and repeated rows. Use it as the first look at an unknown dataset or to check data quality (nulls, duplicates, outliers, schema).",
+    "inputs": [
+      "A data file"
+    ],
+    "outputs": [
+      "One line per column, plus rows and repeated rows"
+    ],
+    "exclusions": [
+      "Deciding whether the data are right for a purpose"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

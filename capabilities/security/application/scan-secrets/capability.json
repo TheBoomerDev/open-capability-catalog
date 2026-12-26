@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "scan-secrets",
+  "version": "1.0.0",
+  "name": "Scan for secrets",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "secrets",
+    "credentials",
+    "tokens",
+    "leak"
+  ],
+  "tool": {
+    "usage": "PATH",
+    "sample": [
+      "clean"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Buscar secretos",
+      "purpose": "Busca claves, tokens, claves privadas y contraseñas escritas en ficheros, y dice dónde están con el valor tapado. Antes de un commit, de publicar un repositorio o de compartir una carpeta."
+    }
+  },
+  "family": {
+    "purpose": "Looks for keys, tokens, private keys and passwords written in files, and prints where they are with the value masked. Use it before a commit, before publishing a repository or before sharing a folder (leaked credentials, api key, hardcoded password, gitleaks).",
+    "inputs": [
+      "A file or a folder"
+    ],
+    "outputs": [
+      "File, line and type of each possible secret, masked"
+    ],
+    "exclusions": [
+      "Looking in the Git history, or proving that there are none"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

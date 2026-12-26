@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,112 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,122 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -20,7 +20,7 @@ Classified by 19 domains and 140 subdomains of knowledge:
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 97 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
+| This catalogue | 107 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
 | 106 external repositories | 3,082 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
@@ -67,9 +67,30 @@ python3 tools/capabilities.py evolve "fix the payments bug and leave it covered"
 
 It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
 
+## Tools: answers without a model
+
+**Burning tokens is the last resort.** Counting, searching, comparing and checking are done better by a program. The catalogue carries tools for what agents usually read and reason through:
+
+| Instead of… | Use |
+|---|---|
+| Sweeping a repository to see what is in it | [`repo-overview`](capabilities/software/comprehension/repo-overview/) |
+| Reading a whole file to find a function | [`code-outline`](capabilities/software/comprehension/code-outline/) |
+| Loading a table into the conversation | [`query-table`](capabilities/data/analysis/query-table/), [`profile-table`](capabilities/data/analysis/profile-table/) |
+| Reading a log | [`group-log-lines`](capabilities/operations/observability/group-log-lines/) |
+| Reading the output of a test suite | [`summarise-test-results`](capabilities/testing/automation/summarise-test-results/) |
+| Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
+| Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
+| Counting days on a calendar | [`count-working-days`](capabilities/delivery/planning/count-working-days/) |
+
+```bash
+python3 tools/capabilities.py search --kind tool --brief "total by month from a csv"
+```
+
+Each one is a single file with no dependencies that only reads. It carries a sample and the exact output it must give, and every build runs it twice to check it. The catalogue does not run them for you: your harness does, with your permissions. [What makes a tool](docs/format.md#tools-).
+
 ## How an agent decides what to load
 
-The agent does not read 4,112 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 4,122 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

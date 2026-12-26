@@ -1,0 +1,87 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "repo-overview",
+  "version": "1.0.0",
+  "name": "Repository overview",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "repository",
+    "lines",
+    "language",
+    "inventory"
+  ],
+  "tool": {
+    "usage": "FOLDER [--top N]",
+    "sample": [
+      "project"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Panorama de un repositorio",
+      "purpose": "Dice de qué está hecho un repositorio sin leerlo: lenguajes, ficheros y líneas, manifiestos, ficheros y carpetas más grandes. Para contar líneas de código por lenguaje u orientarse en un código desconocido."
+    }
+  },
+  "family": {
+    "purpose": "Lists what a repository is made of without reading it: languages, files and lines, project manifests, largest files and folders. Use it to count lines of code per language or to get your bearings in an unknown codebase (loc, cloc, tokei, inventory).",
+    "inputs": [
+      "A folder"
+    ],
+    "outputs": [
+      "Languages with files and lines, manifests, largest files and folders"
+    ],
+    "exclusions": [
+      "Understanding what the code does"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}
