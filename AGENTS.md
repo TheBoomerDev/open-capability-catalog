@@ -1,4 +1,4 @@
-# Capability Catalog
+# Open Capability Catalog
 
 A catalogue of Capabilities (portable skills with their limits and evidence) and the client that serves them to any harness.
 

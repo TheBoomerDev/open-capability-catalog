@@ -3,9 +3,9 @@
 You need Git, Python 3.9 or later and Bash (on Windows, Git Bash). The client installs nothing else.
 
 ```bash
-git clone https://github.com/gonzalezpazmonica/capability-catalog ~/capability-catalog
+git clone https://github.com/gonzalezpazmonica/open-capability-catalog ~/open-capability-catalog
 cd /path/to/your/project
-python3 ~/capability-catalog/tools/capabilities.py connect claude
+python3 ~/open-capability-catalog/tools/capabilities.py connect claude
 ```
 
 Replace `claude` with your harness. The command adds the connection, leaves the rest of your configuration alone, and installs a bridge skill that tells the model how to search, load and follow Capabilities.
@@ -30,7 +30,7 @@ The skill goes to `.claude/skills/capability-catalog/` for Claude and `.agents/s
 **Freehand** stores MCP servers per person. The terminal is enough, but if you want MCP:
 
 ```bash
-freehand mcp add capability-catalog -- python3 ~/capability-catalog/tools/capabilities.py mcp
+freehand mcp add capability-catalog -- python3 ~/open-capability-catalog/tools/capabilities.py mcp
 ```
 
 ## Working inside this repository
@@ -44,7 +44,7 @@ Speak normally (“review this branch with the code court”) or type a Savia co
 To work on a real project where Savia expects `projects/<name>`:
 
 ```bash
-python3 ~/capability-catalog/tools/capabilities.py link alpha /path/to/alpha
+python3 ~/open-capability-catalog/tools/capabilities.py link alpha /path/to/alpha
 ```
 
 ## Mini harness
@@ -52,7 +52,7 @@ python3 ~/capability-catalog/tools/capabilities.py link alpha /path/to/alpha
 For a machine without a harness, a local model, a script or CI. One file, standard library only.
 
 ```bash
-C=~/capability-catalog/tools/capabilities.py
+C=~/open-capability-catalog/tools/capabilities.py
 python3 $C mini --url http://localhost:11434/v1 --model YOUR_MODEL "summarise the open TODOs"     # Ollama, vLLM, LM Studio…
 ANTHROPIC_API_KEY=… python3 $C mini --api anthropic --model YOUR_MODEL --key-env ANTHROPIC_API_KEY
 python3 $C mini --api text --url … --model …                                                      # models without tool calling
