@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 6,639 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 6,650 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -20,7 +20,7 @@ Classified by 25 domains and 177 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 134 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 145 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
 | 167 external repositories | 5,572 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
@@ -101,6 +101,7 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Reading the output of a test suite | [`summarise-test-results`](capabilities/testing/automation/summarise-test-results/) |
 | Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
 | Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
+| Judging by eye how much review a change deserves | [`classify-change-risk`](capabilities/software/review/classify-change-risk/) |
 | Counting days on a calendar | [`count-working-days`](capabilities/delivery/planning/count-working-days/) |
 
 ```bash
@@ -127,7 +128,7 @@ permissions. A Capability whose whole purpose is judgement says so instead, with
 
 ## How an agent decides what to load
 
-The agent does not read 6,639 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 6,650 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

@@ -1,5 +1,5 @@
 # Software engineering
-> 9d6d4d9c0984 | 293 Capabilities | entry points only; `map software/<subdomain>` lists the rest
+> 81c15a775dbb | 294 Capabilities | entry points only; `map software/<subdomain>` lists the rest
 
 ## software/design (8) — Architecture, modules and APIs
 design-modules-and-apis — Designs or improves the boundaries between parts of software so that they do a lot with little to learn and…
@@ -13,8 +13,9 @@ savia-agent-frontend-developer — Implements frontend (Angular and React) code 
 savia-agent-terraform-developer — Implements Terraform from approved specs: generates plans, validates syntax and proposes changes. Never…
 ## software/frontend (5) — Web interfaces
 ## software/mobile (18) — Mobile and desktop apps
-## software/review (30) — Code review
+## software/review (31) — Code review
 review-code — Reviews a change along two separate lines, what was asked and how it is done, and verifies each finding…
+classify-change-risk — Says how risky a change is from the files it touches: low, medium, high or critical, with the reason for…
 ## software/debugging (9) — Debugging and fixing
 debug-root-cause — Finds the cause of a failure before touching the code and proves that the fix removes it. Use it for a bug,…
 ## software/maintenance (23) — Refactoring, migration and debt

@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "classify-change-risk",
+  "version": "1.0.0",
+  "name": "Classify the risk of a change",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "risk",
+    "review",
+    "pull-request",
+    "merge"
+  ],
+  "tool": {
+    "usage": "--since REF [--repo FOLDER] | PATH [PATH…]",
+    "sample": [
+      "src/cart.ts",
+      "db/migrations/0042_prices.sql",
+      "docs/guide.md",
+      ".github/workflows/ci.yml",
+      "src/author.py",
+      "assets/blob.xyz"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Clasificar el riesgo de un cambio",
+      "purpose": "Dice cuánto riesgo tiene un cambio según los ficheros que toca: bajo, medio, alto o crítico, con el motivo de cada uno. Para decidir cuánta revisión humana merece una rama o un pull request antes de fusionar."
+    }
+  },
+  "family": {
+    "purpose": "Says how risky a change is from the files it touches: low, medium, high or critical, with the reason for each one. Use it to decide how much human review a branch or a pull request deserves before merging (risk tier, blast radius, merge gate).",
+    "inputs": [
+      "A Git revision to compare with, or a list of paths"
+    ],
+    "outputs": [
+      "The highest risk with what it asks for, and each file with its reason"
+    ],
+    "exclusions": [
+      "Finding errors in the change, or approving it"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}
