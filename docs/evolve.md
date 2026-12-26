@@ -32,7 +32,7 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **Experience lowers and never grants.** Three verified failures, without successes that offset them, put another candidate first. Successes give no permission and no preference. The word of the agent about its own work does not count. The idea comes from Savia: learning proposes, a person decides.
 
-**The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives in close calls does help: the right one is in sight in 45 of 55.
+**The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives when it is not sure does help: alone it chooses right in 35 of 55, and with the alternatives the right one is in sight in 45.
 
 ## Your work is safe
 
