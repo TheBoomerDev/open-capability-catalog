@@ -202,6 +202,7 @@ def search(query, kind=None, limit=8):
             scores[i] = max(scores[i], *(scores[x] for x in gathered))
             for x in gathered:
                 del scores[x]
+    _cache["scores"] = scores
     ranking = sorted(scores, key=lambda i: (-scores[i], i))
     return [caps[i] for i in ranking[:max(1, min(int(limit), 50))]]
 
@@ -575,6 +576,19 @@ def load_brief(cap, arguments):
 
 
 def load(name, arguments="", brief=False):
+    text = instructions(name, arguments, brief)
+    evolution().loaded(resolve_id(name))
+    return text
+
+
+def evolution():
+    """The module that keeps the state. It needs this one, so it is brought in on use."""
+    sys.modules.setdefault("capabilities", sys.modules[__name__])
+    import evolve
+    return evolve
+
+
+def instructions(name, arguments="", brief=False):
     cap = index()[resolve_id(name)]
     if cap["status"] != "active":
         raise Failure(f"{cap['id']} is withdrawn: {cap['withdrawal']['reason']}")
@@ -682,6 +696,16 @@ description: Gives access to a catalogue of thousands of skills, by domain of kn
 
 Skills live in a catalogue and are loaded one at a time, only when needed.
 
+**A task with several steps, or a change of goal:** evolve. Say what the person wants, the one to four jobs it takes, named as a specialist would, and how you will know it is done:
+
+```
+{cli} evolve "fix the payments bug and leave it covered" --job "debug intermittent error" --job "write regression tests" --done-when "the case that failed passes and the suite too"
+```
+
+It answers what to load now, what to stop following, what is missing and what needs permission. It writes nothing in the project, and `evolve --undo` goes back. Before saying you have finished, run `evolve --check` and show the evidence it asks for. Never write the outcome as seen by a person or a test if it was not.
+
+**A single thing:** search and load.
+
 1. **Search** for the Capability that fits. Do not paste the person's words: name the task the way a specialist would, preferably in English (“the page dies on Mondays” → “debug intermittent error”). If they type `/something`, load it directly by that name.
 2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability.
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
@@ -692,6 +716,8 @@ Those marked “external, unconfirmed” are by another author. When loaded, the
 
 | Action | MCP tool | Terminal |
 |---|---|---|
+| Evolve | `evolve` | `{cli} evolve "…" --job "…"` |
+| Know where you are | `evolve` with `action: self` | `{cli} self` |
 | Search | `search_capabilities` | `{cli} search --brief "review a PR"` |
 | Map | `capability_map` | `{cli} map`, then `{cli} map software` |
 | Load | `load_capability` | `{cli} load --brief /sprint-status --arguments "alpha"` |
@@ -851,10 +877,20 @@ TOOLS = [
          "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
     {"name": "capability_map", "description": "What the catalogue holds, by levels. Without arguments, the domains; with `software`, the entry points of each subdomain; with `software/review`, everything in it; with an identifier, how it relates to others.",
      "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "With an identifier, how many relations away"}}}, "annotations": READ_ONLY},
+    {"name": "evolve", "description": "Call it when a task of several steps starts and whenever the goal changes. Computes which Capabilities the intention needs, compares them with the active ones and moves to the new state: what to load, what to stop following, what is missing. Changes nothing in the project and can be undone. Also: `check` before finishing, `self` to know where you are.",
+     "inputSchema": {"type": "object", "properties": {
+         "action": {**TEXT, "enum": ["evolve", "plan", "check", "undo", "self"], "default": "evolve", "description": "`plan` shows it without moving"},
+         "intention": {**TEXT, "description": "What the person wants, in one sentence"},
+         "jobs": {"type": "array", "items": TEXT, "maxItems": 4, "description": "The jobs it takes, named as a specialist would, in English"},
+         "done_when": {**TEXT, "description": "Observable finish line"},
+         "add": {"type": "boolean", "description": "Keep what is active and add to it"},
+         "pick": {"type": "array", "items": TEXT, "description": "Identifiers to include"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
+         "project": {**TEXT, "description": "Folder of the project, if it is not the current one"}}},
+     "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}},
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
 ]
-INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. Search with search_capabilities, load the chosen one with load_capability and follow its "
+INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
                 "nothing: scripts are started from your terminal, with your permissions.")
 NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
@@ -869,6 +905,16 @@ class Server:
             return read(a["path"], int(a.get("start", 0)))
         if name == "capability_map":
             return show_map(a.get("where", ""), a.get("depth", 1))
+        if name == "evolve":
+            e, action, project = evolution(), a.get("action", "evolve"), a.get("project")
+            if action == "check":
+                return e.check(project)
+            if action == "undo":
+                return e.undo(project)
+            if action == "self":
+                return e.myself(project=project)
+            return e.evolve(a.get("intention", ""), a.get("jobs", ()), a.get("done_when", ""), add=a.get("add", False), pick=a.get("pick", ()),
+                            avoid=a.get("without", ()), dry=action == "plan", project=project)
         if name == "savia_status":
             return summary()
         return load(a["id"], a.get("arguments", ""))
@@ -878,7 +924,7 @@ class Server:
         if method == "initialize":
             v = p.get("protocolVersion")
             return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}, "prompts": {}},
-                    "serverInfo": {"name": "capability-catalog", "version": "0.3.0"}, "instructions": INSTRUCTIONS}
+                    "serverInfo": {"name": "capability-catalog", "version": "0.4.0"}, "instructions": INSTRUCTIONS}
         if method == "ping":
             return {}
         if method == "tools/list":
@@ -944,6 +990,17 @@ def main():
     a.add_argument("--every", action="store_true", help="all PreToolUse guardrails, not only the essential ones")
     a = s.add_parser("trust", help="confirm external sources; without arguments, lists them")
     a.add_argument("source", nargs="*", help="owner/repository"); a.add_argument("--all", action="store_true"); a.add_argument("--remove", action="store_true")
+    a = s.add_parser("evolve", help="move to the state an intention needs; writes nothing in the project")
+    a.add_argument("intention", nargs="*"); a.add_argument("--job", action="append", default=[], help="a job it takes, named as a specialist would; up to four")
+    a.add_argument("--done-when", default="", help="observable finish line"); a.add_argument("--budget", type=int, help="tokens of method that fit")
+    a.add_argument("--add", action="store_true", help="keep what is active"); a.add_argument("--pick", action="append", default=[], help="include this Capability")
+    a.add_argument("--without", action="append", default=[], help="leave this one out"); a.add_argument("--project")
+    g = a.add_mutually_exclusive_group()
+    g.add_argument("--plan", action="store_true", help="show it without moving"); g.add_argument("--check", action="store_true", help="what must hold before finishing")
+    g.add_argument("--undo", action="store_true", help="back to the previous state"); g.add_argument("--outcome", choices=("ok", "fail"), help="note how it went")
+    g.add_argument("--gaps", action="store_true", help="jobs that nobody served"); g.add_argument("--forget", choices=("project", "experience", "gaps", "all"))
+    a.add_argument("--witness", choices=("person", "test", "agent"), default="agent", help="who saw the outcome")
+    a = s.add_parser("self", help="what it is, where it is and what is active"); a.add_argument("organ", nargs="?"); a.add_argument("--project")
     s.add_parser("update", help="download the latest edition of the catalogue")
     s.add_parser("mcp", help="MCP server over standard input and output")
     s.add_parser("mini", help="mini harness for any model; `mini --help` shows its options", add_help=False)
@@ -964,6 +1021,13 @@ def main():
             print(summary())
         elif o.cmd == "map":
             print(show_map(o.where, o.depth))
+        elif o.cmd == "self":
+            print(evolution().myself(o.organ, o.project))
+        elif o.cmd == "evolve":
+            e = evolution()
+            print(e.check(o.project) if o.check else e.undo(o.project) if o.undo else e.gaps() if o.gaps else e.forget(o.forget, o.project) if o.forget
+                  else e.outcome(o.outcome, o.witness, o.project) if o.outcome
+                  else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget or e.BUDGET, o.add, o.pick, o.without, o.plan, o.project))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
         elif o.cmd == "link":

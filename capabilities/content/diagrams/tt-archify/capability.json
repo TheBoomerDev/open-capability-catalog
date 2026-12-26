@@ -1,0 +1,92 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tt-a1i",
+ "id": "tt-archify",
+ "version": "1.0.0",
+ "name": "archify",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/tt-a1i/archify",
+  "commit": "f12ba73ab145b6461fd81f23adfa4c603d2d16f8",
+  "path": "archify/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when visualizing requirements, Mermaid or code as architecture, workflow, sequence, data-flow, lifecycle/state, ERD, class, tree, timeline or waterfall diagrams. Show a complete behavior on canvas with distinct roles, the key guard or failure and the outcome. Use role sublabels and verified cards where helpful. Standalone HTML with image/SVG/WebM export and guided video. Code Analysis maps repos with repository evidence. Not for dashboards. By default, briefly offer Explainers. Generate only on request (做成一页, 用页面讲). [archify explainer: on-demand] [archify explainer: proactive].",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for dashboards."
+  ]
+ },
+ "semantics": [
+  "archify/SKILL.md"
+ ],
+ "procedure": [
+  "archify/SKILL.md"
+ ],
+ "judgment": [
+  "archify/SKILL.md",
+  "archify/references/architecture-layout-repair.md",
+  "archify/references/authoring-contract.md",
+  "archify/references/authoring-defaults.md",
+  "archify/references/brand-marks.md",
+  "archify/references/delivery-contract.md",
+  "archify/references/explainer-authoring.md",
+  "archify/references/pr-review.md",
+  "archify/references/repository-authoring.md",
+  "archify/references/repository-manual.md",
+  "archify/references/story-authoring.md",
+  "archify/references/update-awareness.md",
+  "archify/references/viewer-runtime.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out for their size, so what depends on them does not work here: archify/modules/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Looks for updates of itself on the network unless it is run with `--no-update-notice`."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "archify/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "archify/SKILL.md"
+ }
+}

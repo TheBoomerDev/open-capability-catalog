@@ -86,6 +86,7 @@ savia-command-adr-create: record an architecture decision, adr, leave in writing
 decide-with-reviewable-evidence: hard decision, document why we decided, compare alternatives, nobody dares to choose between two options, pros and cons of each supplier; decisión difícil, documentar por qué decidimos, comparar alternativas, nadie se atreve a elegir entre dos opciones, ventajas e inconvenientes de cada proveedor
 
 # agents/harness
+evolve-harness: adapt the harness to a new goal, self-improving agent, evolve the harness, the goal has changed, reconfigure the agent, make the assistant improve itself, too many skills active; adaptar el harness a un objetivo nuevo, agente que se mejora solo, evolucionar el harness, ha cambiado el objetivo, reconfigurar el agente, que el asistente mejore solo, demasiadas skills activas
 design-agent-harness: build a harness, agent loop, agent architecture; construir un harness, bucle de agente, arquitectura de un agente
 mini-harness: agent with ollama, light harness, local model as an agent, spend fewer tokens, provider agnostic agent; agente con ollama, harness ligero, modelo local como agente, gastar menos tokens, agente sin depender de proveedor
 

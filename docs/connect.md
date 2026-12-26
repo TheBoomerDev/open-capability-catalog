@@ -47,6 +47,8 @@ To work on a real project where Savia expects `projects/<name>`:
 python3 ~/open-capability-catalog/tools/capabilities.py link alpha /path/to/alpha
 ```
 
+For a task with several steps, the agent calls `evolve` first: it says the goal, the jobs and the finish line, and gets what to load and what to drop. See [how it evolves](evolve.md).
+
 ## Mini harness
 
 For a machine without a harness, a local model, a script or CI. One file, standard library only.
@@ -83,7 +85,7 @@ python3 $C trust trailofbits/skills --remove   # only undoes your own confirmati
 
 ## Where the data stay
 
-The workspace is `~/.capability-catalog/savia`. It holds scripts, templates, memory, profiles and reports, and every harness shares it: what one saves, another finds. The client only uses the network to update itself and to download confirmed external skills. To change the location, set `SAVIA_WORKSPACE` before connecting; `CAPABILITY_DATA` changes that of the external ones.
+The workspace is `~/.capability-catalog/savia`. It holds scripts, templates, memory, profiles and reports, and every harness shares it: what one saves, another finds. The client only uses the network to update itself and to download confirmed external skills. To change the location, set `SAVIA_WORKSPACE` before connecting; `CAPABILITY_DATA` changes that of the external ones and of `evolution/`, where `evolve` keeps one state per project.
 
 ## Update
 

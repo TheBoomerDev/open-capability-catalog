@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,110 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,112 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -20,9 +20,9 @@ Classified by 19 domains and 140 subdomains of knowledge:
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 96 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
+| This catalogue | 97 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 105 external repositories | 3,081 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 106 external repositories | 3,082 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved the 105 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
+The maintainer has approved 105 of the 106 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -56,12 +56,24 @@ python3 tools/capabilities.py mini --url http://localhost:11434/v1 --model YOUR_
 
 It has only been tested against a simulated model. Trying it with real ones is pending.
 
+## It adapts to what you want
+
+Say what you want and the harness moves from the state it is in to the one that needs, without filling the context or touching your work:
+
+```bash
+python3 tools/capabilities.py evolve "fix the payments bug and leave it covered" \
+  --job "debug intermittent error" --job "write regression tests" --done-when "the failing case passes"
+```
+
+It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
+
 ## How an agent decides what to load
 
-The agent does not read 4,110 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 4,112 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
+| Change state | `evolve "…" --job "…"` | ~150 tokens |
 | Search by task | `search --brief "debug intermittent error"` | ~320 tokens |
 | Domains | `map` | ~300 tokens |
 | Entry points of a domain | `map software` | 150–1,000 tokens |

@@ -1,0 +1,141 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "evolve-harness",
+  "version": "1.0.0",
+  "name": "Evolve the harness",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "evolve",
+    "harness",
+    "intent",
+    "context-budget",
+    "self-knowledge"
+  ],
+  "related": [
+    "design-agent-harness",
+    "evaluate-agents",
+    "learn-from-work",
+    "manage-context",
+    "orchestrate-agents"
+  ],
+  "sources": [
+    {
+      "name": "gonzalezpazmonica/savia",
+      "url": "https://github.com/gonzalezpazmonica/savia/blob/8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd/docs/specs/SE-401-intent-to-effect-execution-architecture.spec.md",
+      "commit": "8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd",
+      "path": "docs/specs/SE-401-intent-to-effect-execution-architecture.spec.md",
+      "license": "MIT",
+      "contributes": "Intention, decision, authority, execution and verification kept apart; learning that proposes and never grants; a model of itself that tells what is declared from what is found"
+    },
+    {
+      "name": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify/blob/f12ba73ab145b6461fd81f23adfa4c603d2d16f8/.agents/skills/archify-tuning/SKILL.md",
+      "commit": "f12ba73ab145b6461fd81f23adfa4c603d2d16f8",
+      "path": ".agents/skills/archify-tuning/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Removing one rule before adding another, and writing only to files whose ownership is known"
+    },
+    {
+      "name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/self-improvement-loops/SKILL.md",
+      "commit": "0129d834c3f03effb7567ab54560ab67c5aa4048",
+      "path": "skills/self-improvement-loops/SKILL.md",
+      "license": "MIT",
+      "contributes": "The smallest edit that changes the decision, and keeping the parent when the result is unclear"
+    },
+    {
+      "name": "DenisSergeevitch/agents-best-practices",
+      "url": "https://github.com/DenisSergeevitch/agents-best-practices/blob/da245f8cbfc4c358e8c3cde61dbb703bd40292bc/references/self-refining-recursive-harnesses.md",
+      "commit": "da245f8cbfc4c358e8c3cde61dbb703bd40292bc",
+      "path": "references/self-refining-recursive-harnesses.md",
+      "license": "MIT",
+      "contributes": "An authority boundary the harness cannot edit"
+    },
+    {
+      "name": "Harness Updating Is Not Harness Benefit (arXiv 2605.30621)",
+      "url": "https://arxiv.org/abs/2605.30621",
+      "contributes": "Which model proposes the change matters little; loading the method and still following it at the end matters a lot"
+    },
+    {
+      "name": "Agentic Harness Engineering (arXiv 2604.25850)",
+      "url": "https://arxiv.org/abs/2604.25850",
+      "contributes": "A prediction with each change, checked afterwards; most regressions are not foreseen"
+    },
+    {
+      "name": "Bayesian-Agent (arXiv 2606.08348)",
+      "url": "https://arxiv.org/abs/2606.08348",
+      "contributes": "Only verified results count as evidence, and the figures stay out of the context"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Evolucionar el harness",
+      "purpose": "Lleva el harness de un agente de su estado actual al que pide un objetivo nuevo, con el mínimo contexto, sin tocar el trabajo de la persona y con vuelta atrás. Úsala cuando cambia el objetivo, cuando el contexto se llena de métodos que ya no hacen falta, o para mejorar un harness a partir de lo que falló."
+    }
+  },
+  "family": {
+    "purpose": "Moves an agent's harness from its current state to the one a new goal needs, with the least context, without touching the person's work and with a way back. Use it when the goal changes, when the context fills with methods no longer needed, or to improve a harness from what failed (evolve, adapt, self-improving, reconfigure).",
+    "inputs": [
+      "What the person wants now, in their words",
+      "What is active: methods, tools, limits"
+    ],
+    "outputs": [
+      "New state of the harness, what entered and left and why, and how to go back"
+    ],
+    "exclusions": [
+      "Designing an agent from scratch: use design-agent-harness",
+      "Splitting work among several agents: use orchestrate-agents",
+      "Comparing two versions with tasks: use evaluate-agents"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [],
+  "limits": {
+    "effects": [
+      "Changes which methods the agent follows. With the catalogue, it writes only in its own data folder."
+    ],
+    "stop_conditions": [
+      "Information is missing that would change the result and cannot be obtained with the permissions given.",
+      "The change needs more permissions than the harness has",
+      "Nobody can say how to tell that the goal is met"
+    ],
+    "prohibitions": [
+      "Widening its own permissions, or editing the controls or the tests that judge it",
+      "Writing down as verified a result nobody verified"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

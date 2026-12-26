@@ -18,7 +18,9 @@ In late December 2026, more than 200 repositories were cloned, in three rounds:
 2. **By trade**: 80 more on audio, ontologies, presentations, context, specifications, models, desktop programs, law, accounting, business, education, electronics, robotics and science.
 3. **Running and governing agents**: digital brains, agent memory, code graphs, governance and agent kernels, inference gateways, telemetry, exploratory testing, regressions, incidents and postmortems.
 
-The result is 105 adopted sources, plus the judgement of others in the syntheses.
+The result is 106 adopted sources, plus the judgement of others in the syntheses.
+
+4. **Harnesses that evolve**: nine more on self-improving agents. Only [archify](https://github.com/tt-a1i/archify), which draws systems, was adopted. The judgement of the rest is in `evolve-harness`.
 
 ## How it is decided
 

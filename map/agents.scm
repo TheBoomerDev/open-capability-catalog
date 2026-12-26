@@ -1,7 +1,8 @@
 # AI agents
-> f030611e4494 | 470 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
+> 3e674bc8f9f8 | 471 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
 
-## agents/harness (23) — Harnesses and frameworks
+## agents/harness (24) — Harnesses and frameworks
+evolve-harness — Moves an agent's harness from its current state to the one a new goal needs, with the least context, without…
 design-agent-harness — Decides how much structure an agent job needs and designs its loop, tools, context, permissions, memory and…
 mini-harness — Runs a small agent with any model or provider, cloud or local (Ollama, vLLM, OpenAI, Anthropic…), which…
 ## agents/skills (26) — Writing and adopting skills
