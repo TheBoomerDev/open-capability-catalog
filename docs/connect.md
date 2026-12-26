@@ -66,7 +66,7 @@ It reads freely inside the project and asks before editing or running anything; 
 
 A third party wrote their text and your agent will follow it, so each source has to be trusted for a specific commit. There are two ways.
 
-**Approved for everyone.** The maintainer approves a source in [`sources/approved.json`](../sources/approved.json) by merging the change. Whoever clones the catalogue accepts that list, which also serves cloud sessions, where there is no terminal to confirm at. Today it holds the 105 sources. To leave one out, delete its line in your copy; `update` may then ask you to resolve the difference.
+**Approved for everyone.** The maintainer approves a source in [`sources/approved.json`](../sources/approved.json) by merging the change. Whoever clones the catalogue accepts that list, which also serves cloud sessions, where there is no terminal to confirm at. Today it holds the 106 sources. To leave one out, delete its line in your copy; `update` may then ask you to resolve the difference.
 
 **Confirmed by you.** The rest appear in results as “unconfirmed source” until you confirm them:
 
