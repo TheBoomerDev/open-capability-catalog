@@ -1,16 +1,18 @@
 # Capability Catalog
 
-An open catalogue of **Capabilities**: versioned representations of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,110 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+
+[Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
+
+A **Capability** is a versioned representation of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
 
 It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogenous_Training_ES.md) (Mónica González Paz, 2026) and of its exchange profile, OCTP.
 
 > **Status: research draft.** The `octp/0.2-draft` schema is provisional. Being listed does not prove that a Capability works: none has acquisition evidence yet. Read its evidence and try it in your environment.
 
-**[Browse the catalogue](CATALOG.md)** · [map for agents](map/INDEX.scm) · [`index.json`](index.json)
-
 ## What is inside
 
-4,110 Capabilities in 19 domains and 140 subdomains of knowledge:
+Classified by 19 domains and 140 subdomains of knowledge:
 
 | Build | Run | Know | Organise | Make |
 |---|---|---|---|---|
@@ -20,7 +22,7 @@ It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogen
 |---|---:|---|
 | This catalogue | 96 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 105 external repositories | 3,081 | Unchanged and under their author's licence. Downloaded only when used, and only if you trust the source |
+| 105 external repositories | 3,081 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -34,7 +36,15 @@ cd /path/to/your/project
 python3 ~/capability-catalog/tools/capabilities.py connect claude   # codex, copilot, antigravity, freehand…
 ```
 
-Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**.
+You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**.
+
+### Third-party text: read this before connecting
+
+The maintainer has approved the 105 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
+
+Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
+
+A Capability never grants permissions. Keep your harness asking before it publishes, spends, deletes or uses secrets.
 
 ### Without a harness
 

@@ -62,22 +62,24 @@ It reads freely inside the project and asks before editing or running anything; 
 
 ## Skills from other repositories
 
-External ones appear in results as “unconfirmed source”. A third party wrote the text and your agent will follow it, so the first time you decide whether to trust each source:
+A third party wrote their text and your agent will follow it, so each source has to be trusted for a specific commit. There are two ways.
+
+**Approved for everyone.** The maintainer approves a source in [`sources/approved.json`](../sources/approved.json) by merging the change. Whoever clones the catalogue accepts that list, which also serves cloud sessions, where there is no terminal to confirm at. Today it holds the 105 sources. To leave one out, delete its line in your copy; `update` may then ask you to resolve the difference.
+
+**Confirmed by you.** The rest appear in results as “unconfirmed source” until you confirm them:
 
 ```bash
 python3 $C trust                         # list the sources
 python3 $C trust trailofbits/skills      # show what it is and ask for confirmation
 python3 $C trust --all
-python3 $C trust trailofbits/skills --remove
+python3 $C trust trailofbits/skills --remove   # only undoes your own confirmation
 ```
 
 - Confirmation is typed at a terminal; it cannot be given over MCP. It holds for one commit: if the catalogue changes it, you are asked again.
-- Files are downloaded from GitHub when the Capability is loaded, compared with the digests in the catalogue and kept in `~/.capability-catalog/external`. If one does not match, nothing is loaded.
+- Files are downloaded from GitHub when the Capability is loaded, compared with the digests in the catalogue and kept in `~/.capability-catalog/sources`. If one does not match, nothing is loaded.
 - Those written here and Savia's come with the catalogue and need neither confirmation nor network.
 
-**Sources approved for everyone.** A session in the cloud has no terminal to confirm at. The maintainer can approve a source in [`sources/approved.json`](../sources/approved.json), tied to its commit, by merging the change. Whoever clones the catalogue accepts that list. It is empty by default.
-
-**Limit:** an agent with your terminal and your user could simulate the confirmation, and one with write access to `main` could approve a source. Deny `capabilities.py trust` in your harness permissions and protect `main`.
+**Limit:** an agent with your terminal and your user could simulate the confirmation, and one with write access to `main` could approve a source. Deny `capabilities.py trust` in your harness permissions; in a copy of your own, protect `main`.
 
 ## Where the data stay
 
