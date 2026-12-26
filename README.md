@@ -76,26 +76,6 @@ python3 tools/capabilities.py profession "soy fontanero"
 
 216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
-## Burning tokens is the last resort
-
-A model that counts rows, adds amounts, resolves an equation or looks up a tariff is doing by inference what a program
-does by construction. So a Capability can declare the tool that resolves the mechanical part of its purpose, and what
-is left for judgement:
-
-```
-$ python3 tools/capabilities.py load --brief debug-root-cause
-[debug-root-cause]
-Deterministic route first, before the method:
-    `git bisect start <bad> <good> && git bisect run <test command>` — finds the commit that broke it, by halving.
-    Instead of reading the history and reasoning about which change is to blame. Worked if it ends naming one commit
-    Left for judgement: the hypothesis of why that change breaks it, and what else it breaks
-```
-
-The route is printed before the method, search marks those results `[tool]`, and the ranking prefers them when two
-Capabilities serve the same job. The catalogue describes the route and never runs it: the command is a description the
-host executes under its own permissions. A Capability whose whole purpose is judgement says so instead, with the
-reason. **[How it works](docs/determinism.md)**
-
 ## It adapts to what you want
 
 Say what you want and the harness moves from the state it is in to the one that needs, without filling the context or touching your work:
@@ -106,6 +86,44 @@ python3 tools/capabilities.py evolve "fix the payments bug and leave it covered"
 ```
 
 It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
+
+## Burning tokens is the last resort
+
+A model that counts rows, adds amounts, resolves an equation or looks up a tariff is doing by inference what a program
+does by construction. It costs more, it cannot be repeated and nobody can check it afterwards. So the catalogue carries tools for what agents usually read and reason through:
+
+| Instead of… | Use |
+|---|---|
+| Sweeping a repository to see what is in it | [`repo-overview`](capabilities/software/comprehension/repo-overview/) |
+| Reading a whole file to find a function | [`code-outline`](capabilities/software/comprehension/code-outline/) |
+| Loading a table into the conversation | [`query-table`](capabilities/data/analysis/query-table/), [`profile-table`](capabilities/data/analysis/profile-table/) |
+| Reading a log | [`group-log-lines`](capabilities/operations/observability/group-log-lines/) |
+| Reading the output of a test suite | [`summarise-test-results`](capabilities/testing/automation/summarise-test-results/) |
+| Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
+| Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
+| Counting days on a calendar | [`count-working-days`](capabilities/delivery/planning/count-working-days/) |
+
+```bash
+python3 tools/capabilities.py search --kind tool --brief "total by month from a csv"
+```
+
+Each one is a single file with no dependencies that only reads. It carries a sample and the exact output it must give, and every build runs it twice to check it. The catalogue does not run them for you: your harness does, with your permissions. [What makes a tool](docs/format.md#tools-).
+
+Where the tool is not in the catalogue but exists on the machine, the method names it. A Capability declares its
+deterministic route — the command, what it saves and how to tell it worked — and what is left for judgement:
+
+```
+$ python3 tools/capabilities.py load --brief debug-root-cause
+[debug-root-cause]
+Deterministic route first, before the method:
+    `git bisect start <bad> <good> && git bisect run <test command>` — finds the commit that broke it, by halving.
+    Instead of reading the history and reasoning about which change is to blame. Worked if it ends naming one commit
+    Left for judgement: the hypothesis of why that change breaks it, and what else it breaks
+```
+
+Search marks those results `[route]`, and the ranking prefers them when two Capabilities serve the same job. Here too
+the catalogue only describes: the command is read as text, and the harness decides whether to run it, under its own
+permissions. A Capability whose whole purpose is judgement says so instead, with the reason. **[How it works](docs/determinism.md)**
 
 ## How an agent decides what to load
 

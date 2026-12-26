@@ -70,8 +70,30 @@
         "command",
         "agent",
         "guard",
-        "context"
+        "context",
+        "tool"
       ]
+    },
+    "tool": {
+      "description": "Only for kind `tool`: how to call `tool.py` or `tool.sh`, and the arguments that give `expected.txt` when it runs inside `sample/` (0.2)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "usage",
+        "sample"
+      ],
+      "properties": {
+        "usage": {
+          "$ref": "#/$defs/text"
+        },
+        "sample": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
     },
     "license": {
       "$ref": "#/$defs/text"

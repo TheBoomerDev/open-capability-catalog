@@ -58,6 +58,30 @@ def check(decl, paths):
     require(not missing, "unresolved references: " + "; ".join(missing))
 
 
+TOOL, MAX_TOOL = ("tool.py", "tool.sh"), 32768
+
+
+def check_tool(decl, resources):
+    """A tool is one file that explains itself: a harness can take it, rehearse it and keep it. It is read here, never run."""
+    if decl.get("kind") != "tool":
+        require("tool" not in decl, "only the kind `tool` declares how to call a program")
+        return
+    require("tool" in decl, "a tool declares its usage and its sample")
+    program = [f for f in TOOL if f in resources]
+    require(len(program) == 1, f"a tool has one program: {' or '.join(TOOL)}")
+    code = resources[program[0]]
+    require(len(code) <= MAX_TOOL, "a tool fits in 32 KB")
+    require(code.startswith((b"#!/usr/bin/env python3\n", b"#!/bin/sh\n")), "the first line names python3 or sh")
+    require("expected.txt" in resources, "a tool carries the expected output of its sample")
+    require(not decl["limits"]["effects"], "a tool of the catalogue only reads")
+
+
+def tool_card(folder, decl):
+    file = next(f for f in TOOL if (folder / f).is_file())
+    sha = lambda f: hashlib.sha256((folder / f).read_bytes()).hexdigest()
+    return {**decl["tool"], "file": file, "sha256": sha(file), "expected": sha("expected.txt")}
+
+
 @functools.lru_cache(None)
 def pool(name):
     require(name.isidentifier(), f"pool not allowed: {name}")
@@ -125,6 +149,7 @@ def load_folder(folder, fetch=False):
     decl = read_json((folder / SOURCE).read_bytes(), SOURCE)
     require("inventory" not in decl, "inventory is generated when packing")
     check(decl, resources)
+    check_tool(decl, resources)
     return decl, resources
 
 
@@ -201,6 +226,7 @@ def verify(zip_path, public_key_file=None):
 
     decl = read_json(body, "declaration")
     check(decl, data)
+    check_tool(decl, data)
     require(decl["profile"] == KINDS[kind], "the profile does not match the signed type")
     require("inventory" in decl, "missing inventory")
     inventory = {r["path"]: r for r in decl["inventory"]}
@@ -246,6 +272,7 @@ def build_index(root=ROOT):
             "routes": sorted(d["entrypoints"]), "entry": d["entrypoints"].get("operational") or d["entrypoints"]["cognitive"],
             **({"improves": d["improves"]} if d.get("improves") else {}),
             **({"determinism": d["determinism"]} if d.get("determinism") else {}),
+            **({"tool": tool_card(f.parent, d)} if d.get("kind") == "tool" else {}),
             **({"remote": read_json(remote.read_bytes(), REMOTE)["source"]} if remote.is_file() else
                {"entries": read_json(shared.read_bytes(), SHARED)["entries"] if shared.is_file() else own}),
             **({"origin": d["origin"]} if "origin" in d else {}),

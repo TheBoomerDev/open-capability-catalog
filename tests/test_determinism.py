@@ -40,8 +40,11 @@ class Declarations(unittest.TestCase):
         self.assertNotIn("Deterministic route", c.instructions(i, brief=True))
 
     def test_search_marks_it(self):
-        i = next(iter(k for k, d in declared().items() if d.get("tools")))
-        self.assertIn("[tool]", c.listing([c.index()[i]], brief=True))
+        """A method with a route is marked [route]; a Capability that is itself a tool, (tool). Never both."""
+        i = next(iter(k for k, d in declared().items() if d.get("tools") and c.index()[k]["kind"] != "tool"))
+        self.assertIn("[route]", c.listing([c.index()[i]], brief=True))
+        t = next(k for k, v in c.index().items() if v["kind"] == "tool")
+        self.assertIn("(tool)", c.listing([c.index()[t]], brief=True))
 
     def test_the_declared_command_is_never_run(self):
         """The client describes; the host decides. Nothing here reaches a shell."""

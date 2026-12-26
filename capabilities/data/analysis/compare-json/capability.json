@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "compare-json",
+  "version": "1.0.0",
+  "name": "Compare JSON files",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "json",
+    "diff",
+    "compare",
+    "configuration"
+  ],
+  "tool": {
+    "usage": "BEFORE AFTER [--key ID] [--limit N]",
+    "sample": [
+      "before.json",
+      "after.json",
+      "--key",
+      "id"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comparar ficheros JSON",
+      "purpose": "Compara dos ficheros JSON por su estructura y dice qué se ha añadido, quitado o cambiado con su ruta, sea cual sea el orden de las claves. Para configuración, respuestas de API, contratos o datos exportados."
+    }
+  },
+  "family": {
+    "purpose": "Compares two JSON files by structure and prints what was added, removed or changed with its path, whatever the order of the keys. Use it for configuration, API answers, contracts or exported data (json diff, drift, breaking change).",
+    "inputs": [
+      "Two JSON files"
+    ],
+    "outputs": [
+      "One line per difference with its path"
+    ],
+    "exclusions": [
+      "Deciding whether a difference matters"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

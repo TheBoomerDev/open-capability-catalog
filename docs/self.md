@@ -11,16 +11,16 @@ flowchart LR
   skeleton["skeleton<br/><small>index and packages</small>"]
   growth["growth<br/><small>importers and training</small>"]
   trades["trades<br/><small>professions and their jobs</small>"]
-  hands --> map
   hands --> senses
+  hands --> map
   hands --> trades
   hands --> will
   will --> hands
   will --> map
-  skeleton --> hands
   skeleton --> map
-  skeleton --> trades
   skeleton --> will
+  skeleton --> hands
+  skeleton --> trades
   growth --> map
   growth --> senses
   growth --> skeleton
@@ -38,6 +38,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | map | Every relation follows the ontology | `test_semantic.test_catalogue_follows_the_ontology` |
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
+| hands | Every tool gives its expected output, twice, and leaves its folder as it was | `test_tools.test_each_tool_keeps_its_word` |
 | hands | Bringing the linked harness never overwrites what is there | `test_harness.test_never_overwrites` |
 | hands | Where a tool resolves the mechanical part, the method does not come first | `test_determinism.test_the_route_comes_before_the_method` |
 | will | It leaves the project as it was, byte by byte | `test_evolve.test_never_touches_the_project` |
