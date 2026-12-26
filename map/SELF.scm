@@ -1,5 +1,5 @@
 # What this catalogue is made of
-> 3de216fb8242 | `self <organ>` expands one
+> 85d1990b2377 | `self <organ>` expands one
 
 senses — Finds which Capability answers a request, by words and by meaning. Uses: nothing else. Writes: nothing
 map — Says what there is and how it relates, by levels. Uses: nothing else. Writes: nothing
@@ -7,5 +7,5 @@ hands — Delivers methods and resources to the host, and connects to it. Uses: 
 will — Takes the harness from its current state to the one an intention needs, within a budget, and remembers how it went. Uses: hands, map. Writes: Its state, its past and its experience, in the `evolution` folder of the data folder. Never in a project
 skeleton — Checks every Capability, builds the index and the maps, and packs and verifies editions. Uses: map, will, hands, trades, exchange. Writes: The generated files of this repository
 growth — Brings in what others wrote and trains the senses. Only the maintainer uses it. Uses: map, senses, skeleton, trades, exchange. Writes: `capabilities/`, `sources/`, `shared/` and `search/` of this repository
-exchange — Publishes the discovery index any client installs from, and reads another publisher's. Uses: map. Writes: The discovery index of this repository
+exchange — Publishes the discovery index any client installs from, and reads another publisher's. Uses: map, senses, growth. Writes: The discovery index of this repository, the plugins it is asked to write, and the proposals read from another site
 trades — Says which Capabilities serve each trade, ranked, and which trade a person's words point to. Uses: senses, map. Writes: The generated map of professions and its page of the catalogue

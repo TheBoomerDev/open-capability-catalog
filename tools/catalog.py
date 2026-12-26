@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key, l
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import discovery, evolve, graph, professions, taxonomy
+import discovery, evolve, graph, plugins, professions, taxonomy
 from closure import Pool
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -430,6 +430,10 @@ def main():
     a = s.add_parser("index", help="rebuild the catalogue")
     a.add_argument("--check", action="store_true", help="fail if it is out of date")
     s.add_parser("graph", help="typed graph as JSON lines: from, relation, to, basis")
+    a = s.add_parser("plugin", help="write an Agent Plugin with the Capabilities written here")
+    a.add_argument("where", nargs="?", help="a domain or domain/subdomain; everything of our own when left out")
+    a.add_argument("--output", default="dist/plugins"); a.add_argument("--version", default="0.1.0")
+    a.add_argument("--no-mcp", action="store_true", help="leave out mcp.json, which connects the whole catalogue")
     o = p.parse_args()
     try:
         if o.cmd == "validate":
@@ -440,6 +444,11 @@ def main():
         elif o.cmd == "verify":
             d, signed = verify(o.zip, o.public_key_file)
             print(f"Intact: {d['id']} {d['version']}. Signature:", "verified" if signed else "NOT checked")
+        elif o.cmd == "plugin":
+            caps = json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"]
+            command = None if o.no_mcp else ("python3", str((ROOT / "tools/capabilities.py").resolve()), "mcp")
+            folder, n = plugins.write(caps, ROOT, Path(o.output), o.where, o.version, command)
+            print(f"{n} skills in {folder}")
         elif o.cmd == "graph":
             caps = {c["id"]: c for c in json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"]}
             for a, r, b in graph.edges(caps, taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))):

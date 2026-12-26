@@ -126,6 +126,15 @@ Search marks those results `[route]`, and the ranking prefers them when two Capa
 the catalogue only describes: the command is read as text, and the harness decides whether to run it, under its own
 permissions. A Capability whose whole purpose is judgement says so instead, with the reason. **[How it works](docs/determinism.md)**
 
+## It federates
+
+The catalogue publishes what it wrote itself at `/.well-known/agent-skills/index.json` (schema 0.2.0), so any client
+that reads the Agent Skills discovery convention can install from here, and it reads another publisher's index with
+the same contract — the digest in place of a commit. Where a publisher signs its skills, the signature is checked
+against its root before anything is adopted: the chain, the envelope and every file taken. And
+`tools/catalog.py plugin <domain>` writes an Agent Plugin 1.1.0, with an `mcp.json` that points back at the whole
+catalogue. **[How it federates](docs/federation.md)** · [Who else is doing this](docs/landscape.md)
+
 ## How an agent decides what to load
 
 The agent does not read 6,650 descriptions. It goes down by levels and stops when it knows enough:

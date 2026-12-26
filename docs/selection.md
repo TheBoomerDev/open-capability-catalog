@@ -24,6 +24,16 @@ The result is 106 adopted sources, plus the judgement of others in the syntheses
 
 4. **Harnesses that evolve**: nine more on self-improving agents. Only [archify](https://github.com/tt-a1i/archify), which draws systems, was adopted. The judgement of the rest is in `evolve-harness`.
 
+## Examined and not adopted
+
+Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
+
+| Repository | What it is | Why nothing was taken |
+|---|---|---|
+| [HeyPuter/everything](https://github.com/HeyPuter/everything) | 51 open-source web applications — spreadsheet, documents, presentation, whiteboard, CAD, CRM, point of sale | Applications, not method: it holds no `SKILL.md`. Its licensing is also mixed — MIT at the root, AGPL-3.0-only in 15 of the applications and nothing declared in 30 |
+| [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | A browser in a single 26 MB file, written from scratch for scraping and automation, MIT | A program, not method. It belongs in the deterministic route of a Capability that reads pages, not in a Capability of its own |
+| [future-agi/future-agi](https://github.com/future-agi/future-agi) | Infrastructure for self-improving agents: traces, evaluations and simulations, Apache-2.0 | Its eleven `SKILL.md` files are starter templates for its own skills hub, with `{{name}}` and `{{description}}` where the frontmatter should be, or are tied to its own repository. Two of them — writing an evaluation from a requirement and debugging an agent from trace evidence — are worth reading, and their criterion belongs in `evaluate-agents` and `trace-agents` rather than in a copy with no description for search to read |
+
 ## Who else is doing this
 
 A survey of the other catalogues and registries — skills.sh, NVIDIA, Google, Microsoft, OpenAI's Agent Plugins,

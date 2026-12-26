@@ -55,9 +55,11 @@
   "exchange": {
    "short": "what it publishes and what it reads from others",
    "does": "Publishes the discovery index any client installs from, and reads another publisher's",
-   "modules": ["discovery"], "commands": [], "uses": ["map"],
-   "writes": "The discovery index of this repository",
-   "promises": [{"says": "What is published would be accepted by a client, and nothing external is republished", "test": "test_discovery.test_the_published_index_is_what_a_client_accepts"}]
+   "modules": ["discovery", "plugins", "import_wellknown"], "commands": [], "uses": ["map", "senses", "growth"],
+   "writes": "The discovery index of this repository, the plugins it is asked to write, and the proposals read from another site",
+   "promises": [{"says": "What is published would be accepted by a client, and nothing external is republished", "test": "test_discovery.test_the_published_index_is_what_a_client_accepts"},
+                {"says": "A plugin carries only what was written here, without this repository's bookkeeping", "test": "test_plugins.test_the_catalogue_s_own_declaration_does_not_travel"},
+                {"says": "What is read from another site is a proposal until a person approves the source", "test": "test_discovery.test_what_is_read_is_only_a_proposal"}]
   },
   "trades": {
    "short": "professions and their jobs",

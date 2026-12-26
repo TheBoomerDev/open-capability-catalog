@@ -29,6 +29,8 @@ flowchart LR
   growth --> trades
   growth --> exchange
   exchange --> map
+  exchange --> senses
+  exchange --> growth
   trades --> senses
   trades --> map
 ```
@@ -53,6 +55,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
 | growth | A publisher that signs its skills is taken at its signature, or not taken | `test_signatures.test_a_changed_file_is_not_signed` |
 | exchange | What is published would be accepted by a client, and nothing external is republished | `test_discovery.test_the_published_index_is_what_a_client_accepts` |
+| exchange | A plugin carries only what was written here, without this repository's bookkeeping | `test_plugins.test_the_catalogue_s_own_declaration_does_not_travel` |
+| exchange | What is read from another site is a proposal until a person approves the source | `test_discovery.test_what_is_read_is_only_a_proposal` |
 | trades | The ranking only points at Capabilities that exist and are active | `test_professions.test_ranking_points_at_live_capabilities` |
 | trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
 | trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |

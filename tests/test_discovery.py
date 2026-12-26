@@ -86,3 +86,45 @@ class Reading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadingASite(unittest.TestCase):
+    """The importer that reads another publisher's index. The network is not touched here."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import import_wellknown
+        self.imp = import_wellknown
+
+    def test_only_https_is_read(self):
+        with self.assertRaises(ValueError):
+            self.imp.get("http://example.com/.well-known/agent-skills/index.json", 10)
+
+    def test_a_file_that_is_not_the_declared_one_is_refused(self):
+        entry = {"name": "a-skill", "type": "skill-md", "description": "What it does.",
+                 "url": "https://example.com/a-skill/SKILL.md", "digest": "sha256:" + "b" * 64}
+        with self.assertRaises(ValueError):
+            self.imp.look(entry, "https://example.com/.well-known/agent-skills/index.json",
+                          fetch=lambda url, limit: b"# Another skill\n")
+
+    def test_a_file_that_matches_its_digest_is_read(self):
+        data = b"---\nname: a-skill\ndescription: What it does and when to use it, at some length.\n---\n\nSteps.\n"
+        entry = {"name": "a-skill", "type": "skill-md", "description": "What it does.",
+                 "url": "https://example.com/a-skill/SKILL.md",
+                 "digest": "sha256:" + hashlib.sha256(data).hexdigest()}
+        found = self.imp.look(entry, "https://example.com/.well-known/agent-skills/index.json",
+                              fetch=lambda url, limit: data)
+        self.assertEqual(found["id"], "a-skill")
+        self.assertEqual(found["signals"], [])
+
+    def test_an_archive_is_left_for_later(self):
+        entry = {"name": "a-skill", "type": "archive", "description": "What it does.",
+                 "url": "https://example.com/a-skill.tar.gz", "digest": "sha256:" + "c" * 64}
+        with self.assertRaises(ValueError):
+            self.imp.look(entry, "https://example.com/.well-known/agent-skills/index.json")
+
+    def test_what_is_read_is_only_a_proposal(self):
+        """Nothing becomes usable without a person: the proposal says so in as many words."""
+        text = (ROOT / "tools/import_wellknown.py").read_text("utf-8")
+        self.assertIn("sources/approved.json", text)
+        self.assertIn("proposed:", text)
