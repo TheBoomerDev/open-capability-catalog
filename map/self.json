@@ -17,12 +17,13 @@
    "promises": [{"says": "Every relation follows the ontology", "test": "test_semantic.test_catalogue_follows_the_ontology"}]
   },
   "hands": {
-   "short": "load, connect, MCP, mini",
+   "short": "load, connect, MCP, harnesses",
    "does": "Delivers methods and resources to the host, and connects to it",
-   "modules": ["capabilities"], "commands": ["load", "read", "status", "connect", "link", "update", "mcp", "mini", "trust", "guard"], "uses": ["senses", "map", "will"],
-   "writes": "The Savia workspace and the confirmed sources, in the data folder. In a project, only its connection, when `connect` asks for it",
+   "modules": ["capabilities", "harness"], "commands": ["load", "read", "status", "connect", "link", "update", "mcp", "mini", "harness", "trust", "guard"], "uses": ["senses", "map", "will"],
+   "writes": "The Savia workspace and the confirmed sources, in the data folder. In a project, only its connection, when `connect` asks for it. The linked harness, in its own folder, when `harness` asks for it",
    "promises": [{"says": "No external text is loaded without a confirmed source and a matching digest", "test": "test_external.test_altered_remote"},
-                {"says": "Connecting respects the configuration already there", "test": "test_capabilities.test_connect_keeps_existing_config"}]
+                {"says": "Connecting respects the configuration already there", "test": "test_capabilities.test_connect_keeps_existing_config"},
+                {"says": "Bringing the linked harness never overwrites what is there", "test": "test_harness.test_never_overwrites"}]
   },
   "will": {
    "short": "intention to state",
