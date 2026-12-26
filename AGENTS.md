@@ -11,6 +11,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | Path | What |
 |---|---|
 | `capabilities/<domain>/<subdomain>/<id>/` | One Capability per folder |
+| `capabilities/…/tool.py` | Programs that answer without a model. `search --kind tool`; prefer them to reading and reasoning |
 | `map/taxonomy.json` | Domains, subdomains and the rules that place each identifier |
 | `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
 | `map/ontology.json` | Node types and allowed relations of the graph |

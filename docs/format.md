@@ -10,7 +10,8 @@ Each Capability lives in `capabilities/<domain>/<subdomain>/<id>/` †, with `ca
 
 | Field | Meaning |
 |---|---|
-| `kind` | Skill, command, agent, guard or context |
+| `kind` | Skill, command, agent, guard, context or [tool](#tools-) |
+| `tool` | Only for tools: usage and arguments of the sample |
 | `origin` | Repository, commit and path it was converted from |
 | `improves` | Capabilities whose judgement it gathers. Search offers it in their place |
 | `sources` | Where each criterion of a synthesis comes from |
@@ -19,6 +20,21 @@ Each Capability lives in `capabilities/<domain>/<subdomain>/<id>/` †, with `ca
 | `locales` | Name and purpose in other languages, for search |
 
 `0.1` declarations are still valid.
+
+## Tools †
+
+A Capability of kind `tool` is a program that answers without a model. Any harness can take it, rehearse it and keep it, because its folder says how:
+
+| File | What |
+|---|---|
+| `tool.py` or `tool.sh` | One file of up to 32 KB, with no dependencies. Its first line names `python3` or `sh` |
+| `sample/` | Files for the rehearsal, if it needs any |
+| `expected.txt` | What it must print, byte by byte, when it runs inside `sample/` with the arguments in `tool.sample` |
+| `README.md` | What it gives, what it is not for and what to keep in mind |
+
+The build refuses a tool that breaks this or declares effects: it reads its arguments, prints and nothing else. `index.json` carries its usage and the digests of the program and of the expected output. `tests/test_tools.py` runs every tool twice and checks that it changes nothing.
+
+To rehearse one, copy `sample/` to a temporary folder and run the program there with `LC_ALL=C.UTF-8` and `TZ=UTC`. A tool that only reads is a promise checked with one sample, not a cage: whoever runs it decides with which permissions.
 
 ## Classification and map †
 
