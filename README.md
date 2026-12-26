@@ -1,4 +1,4 @@
-# Capability Catalog
+# Open Capability Catalog
 
 **Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,110 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
@@ -31,9 +31,9 @@ Classified by 19 domains and 140 subdomains of knowledge:
 ## Use it from any harness
 
 ```bash
-git clone https://github.com/gonzalezpazmonica/capability-catalog ~/capability-catalog
+git clone https://github.com/gonzalezpazmonica/open-capability-catalog ~/open-capability-catalog
 cd /path/to/your/project
-python3 ~/capability-catalog/tools/capabilities.py connect claude   # codex, copilot, antigravity, freehand…
+python3 ~/open-capability-catalog/tools/capabilities.py connect claude   # codex, copilot, antigravity, freehand…
 ```
 
 You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**.
