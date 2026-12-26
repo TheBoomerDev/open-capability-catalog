@@ -29,7 +29,7 @@ PREFIX = {"Agents365-ai": "agents365", "K-Dense-AI": "k-dense", "Orchestra-Resea
              "akaion-ai": "annona", "Gentleman-Programming": "engram", "Graphify-Labs": "graphify", "Astro-Han": "karpathy", "serradura": "okf",
              "joshuaswarren": "remnic", "eliransu": "digital-brain", "huytieu": "cog", "datadog-labs": "datadog", "axiomhq": "axiom",
              "alchaincyf": "huashu", "honeycombio": "honeycomb", "ollygarden": "otel", "sybil-solutions": "sybil", "tt-a1i": "tt"}
-MAX_FILES, MAX_FILE, MAX_TOTAL = 400, 10 * 2**20, 20 * 2**20
+MAX_FILES, MAX_FILE, MAX_TOTAL = 450, 10 * 2**20, 20 * 2**20
 # Signals that require having read the context. The reading is recorded with the file digest in `sources/reviewed.json`;
 # if the file changes, it must be read again. Without that record, it is rejected.
 SIGNALS = {
@@ -166,7 +166,7 @@ def exclusions(desc):
     return [f.strip() for f in sentences if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
 
 
-def declare(cid, name, license_, origin, path, head, files, texts, downloads, missing, notice=None):
+def declare(cid, name, license_, origin, path, head, files, texts, downloads, missing, notice=None, out=()):
     desc = " ".join(str(head.get("description", "")).split())
     if len(desc) < 40:
         raise Rejection("no useful description")
@@ -181,6 +181,8 @@ def declare(cid, name, license_, origin, path, head, files, texts, downloads, mi
         req.append({"id": "compatibility", "description": " ".join(str(head["compatibility"]).split())[:600]})
     if missing:
         req.append({"id": "missing-resources", "description": "The instructions cite paths that are not in their repository (examples or secondary links): " + ", ".join(sorted(missing)[:8]) + "."})
+    if out:
+        req.append({"id": "missing-resources", "description": "Left out for their size, so what depends on them does not work here: " + ", ".join(out) + ". Install the original to have them."})
     effects = ["Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."]
     if downloads:
         effects.append("Mentions commands that download an installer from the Internet and run it unchecked.")
@@ -222,6 +224,9 @@ def main():
                 if path not in repo.tree:
                     raise Rejection("the path does not exist in the pinned commit")
                 paths, missing = gather(repo, path)
+                # `leave_out`: optional parts of the skill, too heavy to download file by file. It is said in the requirements.
+                out = tuple(s.get("leave_out", {}).get(name, ()))
+                paths = {p for p in paths if not out or not p.startswith(out)}
                 # `unresolved`: dead citations that have been read and are examples or a secondary link.
                 # Those naming a sibling in the selection (`other.md`) are linked further down.
                 siblings = {f for f in missing if posixpath.basename(f)[:-3] in s["skills"]}
@@ -240,7 +245,7 @@ def main():
                 license_ = next((v for k, v in SPDX if k in declared), s["license"])
                 sl = slug(name)
                 cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, s.get("notice"))
+                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, s.get("notice"), out)
             except Rejection as e:
                 rejections.append(f"{repo_name} {name}: {e}")
                 continue

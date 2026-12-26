@@ -1,12 +1,12 @@
 # Content
-> 1acca2bf084c | 72 Capabilities | entry points only; `map content/<subdomain>` lists the rest
+> 1124b9abb972 | 73 Capabilities | entry points only; `map content/<subdomain>` lists the rest
 
 ## content/writing (2) — Writing
 write-with-voice — Writes or edits texts so that they sound like whoever signs them, without the tics of automatic text and…
 ## content/presentations (3) — Presentations
 make-presentations — Builds a presentation with a clear argument, editable slides and visual review, in PPTX, ODP or HTML. Use it…
 ## content/documents (4) — Office documents
-## content/diagrams (12) — Diagrams
+## content/diagrams (13) — Diagrams
 draw-diagrams — Chooses the type of diagram by the question, draws it in an editable format and checks that it is readable…
 ## content/images (29) — Images and vector graphics
 create-vector-graphics — Draws or cleans SVG: icons, illustrations, technical figures and original logos, with simple geometry,…
