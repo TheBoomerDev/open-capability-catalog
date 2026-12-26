@@ -48,7 +48,16 @@ A Capability never grants permissions. Keep your harness asking before it publis
 
 ### Without a harness
 
-The catalogue carries its own: a [mini harness](capabilities/agents/harness/mini-harness/) of one file, with no dependencies, for any cloud or local model.
+**You have a CLI** (Claude Code, Codex or another that reads `AGENTS.md`) and nothing else. Bring [Savia2](https://github.com/gonzalezpazmonica/Savia2), a basic harness that keeps memory between sessions and works with this catalogue:
+
+```bash
+git clone https://github.com/gonzalezpazmonica/open-capability-catalog ~/open-capability-catalog
+python3 ~/open-capability-catalog/tools/capabilities.py harness     # leaves it in ~/savia2 and says how to start it
+```
+
+It comes from its own repository, at the commit [linked here](capabilities/agents/harness/savia2/), and changes neither your projects nor your global configuration. It needs Python 3.10 on Linux, macOS or WSL.
+
+**You only have a model.** The catalogue carries a [mini harness](capabilities/agents/harness/mini-harness/) of one file, with no dependencies, for any cloud or local model.
 
 ```bash
 python3 tools/capabilities.py mini --url http://localhost:11434/v1 --model YOUR_MODEL "review the uncommitted changes"

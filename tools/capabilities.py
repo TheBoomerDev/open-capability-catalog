@@ -866,7 +866,8 @@ def update():
     if r.returncode:
         raise Failure("the catalogue could not be updated: " + r.stderr.strip())
     st = prepare_workspace()
-    return f"Catalogue up to date. Savia: commit {st['commit'][:12]}; {len(st['conflicts'])} files with local changes kept."
+    import harness
+    return f"Catalogue up to date. Savia: commit {st['commit'][:12]}; {len(st['conflicts'])} files with local changes kept." + harness.refresh()
 
 
 # --- MCP server ------------------------------------------------------------------------------------
@@ -1013,6 +1014,7 @@ def main():
     a.add_argument("--witness", choices=("person", "test", "agent"), default="agent", help="who saw the outcome")
     a = s.add_parser("self", help="what it is, where it is and what is active"); a.add_argument("organ", nargs="?"); a.add_argument("--project")
     s.add_parser("update", help="download the latest edition of the catalogue")
+    a = s.add_parser("harness", help="bring the linked harness, Savia2, for a CLI that has none"); a.add_argument("--dir", help="where; ~/savia2 if not given")
     s.add_parser("mcp", help="MCP server over standard input and output")
     s.add_parser("mini", help="mini harness for any model; `mini --help` shows its options", add_help=False)
     if sys.argv[1:2] == ["mini"]:
@@ -1041,6 +1043,12 @@ def main():
                   else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget or e.BUDGET, o.add, o.pick, o.without, o.plan, o.project))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
+        elif o.cmd == "harness":
+            import harness
+            try:
+                print(harness.install(o.dir))
+            except (harness.Problem, subprocess.TimeoutExpired) as e:
+                raise Failure(str(e))
         elif o.cmd == "link":
             print(link_project(o.name, o.path))
         elif o.cmd == "trust":

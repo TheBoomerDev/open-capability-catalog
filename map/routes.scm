@@ -92,6 +92,7 @@ decide-with-reviewable-evidence: hard decision, document why we decided, compare
 evolve-harness: adapt the harness to a new goal, self-improving agent, evolve the harness, the goal has changed, reconfigure the agent, make the assistant improve itself, too many skills active; adaptar el harness a un objetivo nuevo, agente que se mejora solo, evolucionar el harness, ha cambiado el objetivo, reconfigurar el agente, que el asistente mejore solo, demasiadas skills activas
 design-agent-harness: build a harness, agent loop, agent architecture; construir un harness, bucle de agente, arquitectura de un agente
 mini-harness: agent with ollama, light harness, local model as an agent, spend fewer tokens, provider agnostic agent; agente con ollama, harness ligero, modelo local como agente, gastar menos tokens, agente sin depender de proveedor
+savia2: basic harness for claude code, install a harness, download a harness, my cli has no harness, ready-made harness for codex, bare cli, remember between sessions in the terminal; harness básico, instalar un harness, bajar un harness, mi cli no tiene harness, harness listo para codex, cli sin harness, que recuerde entre sesiones en la terminal
 
 # agents/skills
 write-capabilities: create a skill, write a capability, turn a process into a skill, make a skill from what we just did, let the assistant repeat this procedure by itself; crear una skill, escribir una capability, convertir un proceso en skill, haz una skill con lo que acabamos de hacer, que el asistente repita este procedimiento solo

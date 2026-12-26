@@ -1,0 +1,110 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "savia2",
+  "version": "1.0.0",
+  "name": "Savia2, a basic harness for any CLI",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "harness",
+    "agent",
+    "memory",
+    "claude-code",
+    "codex"
+  ],
+  "related": [
+    "mini-harness",
+    "evolve-harness",
+    "design-agent-harness",
+    "build-agent-memory"
+  ],
+  "sources": [
+    {
+      "name": "Savia2",
+      "url": "https://github.com/gonzalezpazmonica/Savia2",
+      "contributes": "The harness itself, linked by commit and not copied"
+    }
+  ],
+  "family": {
+    "purpose": "Gives a bare command-line agent (Claude Code, Codex or another that reads AGENTS.md) a small ready-made harness, Savia2: it keeps memory between sessions, looks for methods in this catalogue, delegates and reviews. Use it to download or install a basic harness for a CLI that has none.",
+    "inputs": [
+      "A command-line agent already installed",
+      "Folder for the harness, if not ~/savia2"
+    ],
+    "outputs": [
+      "The harness in its own folder, using this catalogue, and the command to start it"
+    ],
+    "exclusions": [
+      "Running a model without any CLI: use mini-harness",
+      "Adding only the catalogue to a harness you already like: use `connect`",
+      "Designing a harness of your own: use design-agent-harness"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md",
+    "link.json"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-git",
+      "description": "Run `git`."
+    },
+    {
+      "id": "program-python3",
+      "description": "Run `python3` (3.10 or later, no packages)."
+    },
+    {
+      "id": "linux-or-macos",
+      "description": "Linux, macOS or WSL. Its author only declares Linux."
+    },
+    {
+      "id": "node-22-optional",
+      "description": "Node.js 22.16 or later only if the memory lives in Cortex; a folder of Markdown does not need it."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Downloads code from GitHub, at one commit, and runs it with your user.",
+      "Creates its folder and a private profile in `~/.local/state/savia2`."
+    ],
+    "stop_conditions": [
+      "The folder already holds something else or changes of the person",
+      "The person has not agreed to install it"
+    ],
+    "prohibitions": [
+      "Answering its setup questions for the person",
+      "Overwriting the harness configuration of a project"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Installation, start-up, memory and search tested on Linux, also inside the Codex sandbox; no real model has been measured with it.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

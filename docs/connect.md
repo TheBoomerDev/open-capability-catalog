@@ -49,6 +49,22 @@ python3 ~/open-capability-catalog/tools/capabilities.py link alpha /path/to/alph
 
 For a task with several steps, the agent calls `evolve` first: it says the goal, the jobs and the finish line, and gets what to load and what to drop. See [how it evolves](evolve.md).
 
+## A basic harness for a bare CLI
+
+`connect` adds the catalogue to the harness you have. If your CLI has none, bring Savia2, which adds memory between sessions, delegation and review:
+
+```bash
+python3 ~/open-capability-catalog/tools/capabilities.py harness     # --dir PATH for another folder
+```
+
+| CLI | Start | Checked |
+|---|---|---|
+| Claude Code | `cd ~/savia2 && ./savia`, then `./savia open` | Setup, memory and search from a terminal, without a model |
+| Codex | `codex -C ~/savia2 --add-dir ~/.local/state/savia2 --add-dir PROJECT` | Memory and search inside its sandbox (0.180.0), without a model |
+| Another | Open it in `~/savia2`; it reads `AGENTS.md` | No |
+
+Choose one of the two for the same work: Savia2 already searches this catalogue. Details in [its Capability](../capabilities/agents/harness/savia2/SKILL.md).
+
 ## Mini harness
 
 For a machine without a harness, a local model, a script or CI. One file, standard library only.
