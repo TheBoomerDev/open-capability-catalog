@@ -117,6 +117,15 @@ class Recorded(unittest.TestCase):
             cert = x509.load_pem_x509_certificate(pem.read_bytes())
             self.assertGreater(cert.not_valid_after_utc, datetime.datetime.now(datetime.timezone.utc), pem.name)
 
+    def test_nothing_in_there_is_a_private_key(self):
+        """`.gitignore` lets this folder through, so the folder itself refuses anything but certificates."""
+        for f in sorted(KEYS.iterdir()):
+            if f.name == "README.md":
+                continue
+            text = f.read_text("utf-8", "replace")
+            self.assertNotIn("PRIVATE KEY", text, f.name)
+            self.assertIn("BEGIN CERTIFICATE", text, f.name)
+
 
 if __name__ == "__main__":
     unittest.main()

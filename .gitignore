@@ -1,4 +1,7 @@
 dist/
 __pycache__/
 *.pem
+# A publisher's root certificate is public and has to travel; a private key never gets this far,
+# and tests/test_signatures.py refuses anything in there that is not a certificate.
+!sources/keys/*.pem
 *.key
