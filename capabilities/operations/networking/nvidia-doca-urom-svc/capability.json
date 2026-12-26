@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-doca-urom-svc",
+ "version": "1.0.0",
+ "name": "doca-urom-svc",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/doca-urom-svc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Operate the DOCA UROM Service container on BlueField Arm for remote memory operations (puts, gets, atomics, collectives) enqueued by a paired host using `doca-urom`: pull the NGC image, choose the UCX component, size queues, configure Comch pairing, and align host and service versions. SECURITY: the service has no standalone access control; Comch pairing and RDMA permissions are the boundary. Pair only intended hosts, expose least-privilege memory regions, and verify both views before start. Trigger for slow UCX collectives, unexpected NOT_PERMITTED, or missing completions. Do not use for host application code, MPI/UCX integration design, or DOCA install.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for host application code, MPI/UCX integration design, or DOCA install."
+  ]
+ },
+ "semantics": [
+  "skills/doca-urom-svc/SKILL.md"
+ ],
+ "procedure": [
+  "skills/doca-urom-svc/SKILL.md"
+ ],
+ "judgment": [
+  "skills/doca-urom-svc/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "BlueField-Arm-only DOCA service container; pulled from NVIDIA NGC and started under the BlueField OS container runtime. Host-side install is irrelevant — the host's relationship to this service is via the paired `doca-urom` library over a `doca-rdma` substrate. The validation steps require a live DOCA install."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/doca-urom-svc/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/doca-urom-svc/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/doca-urom-svc/SKILL.md"
+ }
+}

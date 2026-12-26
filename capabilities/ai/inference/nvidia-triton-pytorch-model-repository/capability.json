@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-triton-pytorch-model-repository",
+ "version": "1.0.0",
+ "name": "triton-pytorch-model-repository",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/triton-pytorch-model-repository/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploy a user's PyTorch model as a working Triton Inference Server endpoint, end to end. Use when the user has a TorchScript .pt file or a PT2 archive (.pt2 from torch.export + AOT Inductor) and wants it served, wants a config.pbtxt written from scratch, or wants to debug a Triton load or inference failure on a PyTorch model. Use triton-onnx-model-repository for .onnx files and triton-tensorrt-model-repository for .plan engines.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/triton-pytorch-model-repository/SKILL.md"
+ ],
+ "procedure": [
+  "skills/triton-pytorch-model-repository/SKILL.md"
+ ],
+ "judgment": [
+  "skills/triton-pytorch-model-repository/SKILL.md",
+  "skills/triton-pytorch-model-repository/references/config-pbtxt.md",
+  "skills/triton-pytorch-model-repository/references/datatypes.md",
+  "skills/triton-pytorch-model-repository/references/errors.md",
+  "skills/triton-pytorch-model-repository/references/naming.md",
+  "skills/triton-pytorch-model-repository/references/parameters.md",
+  "skills/triton-pytorch-model-repository/references/sequence-batching.md",
+  "skills/triton-pytorch-model-repository/references/torch-aoti.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../../docs/user_guide/metrics.md, ../../docs/user_guide/model_configuration.md, ../../docs/user_guide/model_repository.md."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/triton-pytorch-model-repository/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/triton-pytorch-model-repository/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/triton-pytorch-model-repository/SKILL.md"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-tilegym-monkey-patch-kernels-to-transformers",
+ "version": "1.0.0",
+ "name": "tilegym-monkey-patch-kernels-to-transformers",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md"
+ },
+ "family": {
+  "purpose": "Integrate TileGym kernels into Hugging Face `transformers` models by replacing the library's submodule(s) and certain class(es)' implementations, and patching certain class(es)' init/forward/load weight methods prior to instantiating models. Used when the user requires integrating TileGym kernels into `transformers` models.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md"
+ ],
+ "procedure": [
+  "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md"
+ ],
+ "judgment": [
+  "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md",
+  "skills/tilegym-monkey-patch-kernels-to-transformers/references/auto-kernelize.md",
+  "skills/tilegym-monkey-patch-kernels-to-transformers/references/environment-setup.md",
+  "skills/tilegym-monkey-patch-kernels-to-transformers/references/kernel-integration.md",
+  "skills/tilegym-monkey-patch-kernels-to-transformers/references/kernel-inventory-schema.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Verified on Claude Code with Opus-4.6 and onward, CodeX with GPT-5.5 and onward, and Cursor (Agent mode) with GPT-5.3-CodeX and stronger models."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/tilegym-monkey-patch-kernels-to-transformers/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/tilegym-monkey-patch-kernels-to-transformers/SKILL.md"
+ }
+}

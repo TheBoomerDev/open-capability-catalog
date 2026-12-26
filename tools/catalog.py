@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key, l
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import evolve, graph, professions, taxonomy
+import discovery, evolve, graph, professions, taxonomy
 from closure import Pool
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -321,7 +321,18 @@ def render_catalogue(entries):
     top += [f"| {k} | {v} |" for k, v in sorted(by.items(), key=lambda x: (x[0] != "This catalogue", x[0] != "Savia", x[0].lower()))]
     output["CATALOG.md"] = "\n".join(top) + "\n"
     output.update(render_professions(entries))
+    output[".well-known/agent-skills/index.json"] = render_discovery(entries)
     return output
+
+
+def render_discovery(entries):
+    """The index any client reads to install from here. What is published is what was written here, nothing external."""
+    index = discovery.build(entries, lambda path: (ROOT / path).read_bytes())
+    bad = discovery.problems(index)
+    require(not bad, "the discovery index would be refused by a client: " + "; ".join(bad[:5]))
+    require(len(discovery.text(index).encode()) <= discovery.MAX_INDEX_BYTES,
+            "the discovery index is over the size a client reads; publish archives per domain instead")
+    return discovery.text(index)
 
 
 def render_professions(entries):
@@ -439,7 +450,7 @@ def main():
                 if o.check:
                     require(f.is_file() and f.read_text("utf-8") == text, f"{name} is out of date: run index")
                 else:
-                    f.parent.mkdir(exist_ok=True)
+                    f.parent.mkdir(parents=True, exist_ok=True)
                     f.write_text(text, "utf-8")
             print("Catalogue up to date")
     except (Failure, OSError) as e:

@@ -1,0 +1,111 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-bionemo-msa-search-nim",
+ "version": "1.0.0",
+ "name": "bionemo-msa-search-nim",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/bionemo-msa-search-nim/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate multiple sequence alignments (MSAs) for protein sequences using the ColabFold MSA-Search NIM. Use for homolog search, UniRef30/ColabFold env searches, A3M or FASTA alignments, paired MSA search for complexes, PDB70 structural templates, hosted NVIDIA API calls, or local Docker deployment. For local deployment, download the databases in parallel with aria2c and launch via NIM_MODEL_NAME (the recommended default fast path, ~14 min vs over 80 min for the built-in downloader); a plain docker run uses the slow built-in downloader.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bionemo-msa-search-nim/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bionemo-msa-search-nim/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bionemo-msa-search-nim/SKILL.md",
+  "skills/bionemo-msa-search-nim/references/api.md",
+  "skills/bionemo-msa-search-nim/references/examples.md",
+  "skills/bionemo-msa-search-nim/references/parameters.md",
+  "skills/bionemo-msa-search-nim/references/science.md",
+  "skills/bionemo-msa-search-nim/references/validation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-nvidia-api-key",
+   "description": "Environment variable `NVIDIA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "requests>=2.28"
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/config.yml, evals/evals.json, evals/trigger_evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/bionemo-msa-search-nim/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bionemo-msa-search-nim/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  },
+  {
+   "concept": "env-nvidia-api-key",
+   "resolved_by": "requirement:env-nvidia-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bionemo-msa-search-nim/SKILL.md"
+ }
+}

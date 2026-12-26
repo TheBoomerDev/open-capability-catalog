@@ -48,11 +48,16 @@
   {
    "id": "compatibility",
    "description": "numpy>=1.24; requests>=2.28"
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json, evals/trigger_evals.json. Install the original to have them."
   }
  ],
  "limits": {
   "effects": [
-   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
   ],
   "stop_conditions": [
    "The person has not confirmed the source, or a digest does not match.",
@@ -83,6 +88,10 @@
   {
    "concept": "compatibility",
    "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
   }
  ],
  "entrypoints": {

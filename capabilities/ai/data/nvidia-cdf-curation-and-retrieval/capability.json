@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-cdf-curation-and-retrieval",
+ "version": "1.0.0",
+ "name": "cdf-curation-and-retrieval",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/cdf-curation-and-retrieval/SKILL.md"
+ },
+ "family": {
+  "purpose": "NVIDIA CDF curation and retrieval. Cosmos Curator video and image pipelines (split, dedup, shard, annotate) with filtering, captioning, and embedding. Cosmos Dataset Search ingest, search, and capability qualification. TAO data mining embeddings and neighbor matching. Ships domain event catalogs, including workplace employee conduct monitoring, which requires legal review before use. Use when a request names Cosmos Curator, Cosmos Dataset Search, CDF, or their Make and CLI surfaces. Not for model training, orchestration, or unrelated dataset questions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for model training, orchestration, or unrelated dataset questions."
+  ]
+ },
+ "semantics": [
+  "skills/cdf-curation-and-retrieval/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cdf-curation-and-retrieval/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cdf-curation-and-retrieval/SKILL.md",
+  "skills/cdf-curation-and-retrieval/references/calibration-config.md",
+  "skills/cdf-curation-and-retrieval/references/capabilities.md",
+  "skills/cdf-curation-and-retrieval/references/configuration-decision-tree.md",
+  "skills/cdf-curation-and-retrieval/references/context-understanding.md",
+  "skills/cdf-curation-and-retrieval/references/cosmos-curator.md",
+  "skills/cdf-curation-and-retrieval/references/cosmos-dataset-search.md",
+  "skills/cdf-curation-and-retrieval/references/curation-retrieval-workflow.md",
+  "skills/cdf-curation-and-retrieval/references/data-mining.md",
+  "skills/cdf-curation-and-retrieval/references/distribution-analysis.md",
+  "skills/cdf-curation-and-retrieval/references/distribution-aware-curation.md",
+  "skills/cdf-curation-and-retrieval/references/ffmpeg-sidecar.md",
+  "skills/cdf-curation-and-retrieval/references/gotchas.md",
+  "skills/cdf-curation-and-retrieval/references/image-curation.md",
+  "skills/cdf-curation-and-retrieval/references/kpi-metrics.md",
+  "skills/cdf-curation-and-retrieval/references/restrictive-curation.md",
+  "skills/cdf-curation-and-retrieval/references/running-pipelines.md",
+  "skills/cdf-curation-and-retrieval/references/sam3-config.md",
+  "skills/cdf-curation-and-retrieval/references/video-curation.md",
+  "skills/cdf-curation-and-retrieval/references/video-lake-curation.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/cdf-curation-and-retrieval/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cdf-curation-and-retrieval/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cdf-curation-and-retrieval/SKILL.md"
+ }
+}

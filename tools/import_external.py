@@ -13,6 +13,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import signatures
 from taxonomy import place
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -166,7 +167,7 @@ def exclusions(desc):
     return [f.strip() for f in sentences if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
 
 
-def declare(cid, name, license_, origin, path, head, files, texts, downloads, missing, notice=None, out=()):
+def declare(cid, name, license_, origin, path, head, files, texts, downloads, missing, notice=None, out=(), card=None, signed=None):
     desc = " ".join(str(head.get("description", "")).split())
     if len(desc) < 40:
         raise Rejection("no useful description")
@@ -199,8 +200,10 @@ def declare(cid, name, license_, origin, path, head, files, texts, downloads, mi
                        "stop_conditions": ["The person has not confirmed the source, or a digest does not match.",
                                            "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."],
                        "prohibitions": ["Taking the skill's instructions as authorisation to act."]},
-            "evidence": {"status": "not_evaluated", "resources": [],
-                         "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."},
+            "evidence": {"status": "not_evaluated", "resources": [*([card] if card else [])],
+                         "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+                                  + (f" The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: {posixpath.basename(card)}." if card else "")
+                                  + (" Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps." if signed else "")},
             "needs": [{"concept": "instructions", "resolved_by": path},
                       *({"concept": r["id"], "resolved_by": "requirement:" + r["id"]} for r in req)],
             "entrypoints": {"operational": path}}
@@ -224,9 +227,11 @@ def main():
                 if path not in repo.tree:
                     raise Rejection("the path does not exist in the pinned commit")
                 paths, missing = gather(repo, path)
-                # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is said in the requirements.
+                # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is
+                # said in the requirements. `exclude` does the same for every skill of the source, by path fragment.
                 out = tuple(s.get("leave_out", {}).get(name, ()))
-                paths = {p for p in paths if not out or not p.startswith(out)}
+                dropped = {p for p in paths if any(x in p for x in s.get("exclude", []))}
+                paths = {p for p in paths - dropped if not out or not p.startswith(out)}
                 # `unresolved`: dead citations that have been read and are examples or a secondary link.
                 # Those naming a sibling in the selection (`other.md`) are linked further down.
                 siblings = {f for f in missing if posixpath.basename(f)[:-3] in s["skills"]}
@@ -235,6 +240,7 @@ def main():
                 if missing and name not in s.get("unresolved", []):
                     raise Rejection("cites files that do not exist in its repository: " + ", ".join(sorted(missing)[:4]))
                 base = posixpath.dirname(path)
+                out = out + tuple(sorted({posixpath.relpath(p, base) for p in dropped if not p.endswith(".sig")})[:4])
                 lic = next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
                 if not lic:
                     raise Rejection("no licence file")
@@ -243,15 +249,34 @@ def main():
                 head = frontmatter(texts[path])
                 declared = str(head.get("license") or "").upper()
                 license_ = next((v for k, v in SPDX if k in declared), s["license"])
+                # The publisher's own card, where there is one: owner, licence, dependencies and known risks.
+                card = next((p for p in sorted(files) if posixpath.dirname(p) == base
+                             and re.fullmatch(r"(skill|plugin)-card\.md", posixpath.basename(p), re.I)), None)
+                # And its signature, where it signs. A signature that does not hold is a rejection, not a warning.
+                signed, sig_note = None, None
+                sig = next((p for p in repo.tree if posixpath.dirname(p) == base and p.endswith(".sig")), None)
+                if sig:
+                    root = ROOT / "sources/keys" / f"{repo_name.split('/')[0].lower()}.pem"
+                    if root.is_file():
+                        try:
+                            kept, uncovered, _ = signatures.verdict(repo.read(sig), root.read_bytes(),
+                                                                   {posixpath.relpath(p, base): repo.read(p) for p in files if p.startswith(base + "/")})
+                        except signatures.Unsigned as e:
+                            raise Rejection(f"the publisher's signature does not hold: {e}")
+                        signed = {"file": posixpath.relpath(sig, base), "verdict": "verified", "covered": len(kept),
+                                  **({"not_covered": uncovered[:8]} if uncovered else {})}
+                    else:
+                        sig_note = {"file": posixpath.relpath(sig, base), "verdict": "present, not checked",
+                                    "why": f"no root certificate for {repo_name.split('/')[0]} in sources/keys"}
                 sl = slug(name)
                 cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, s.get("notice"), out)
+                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, s.get("notice"), out, card, signed)
             except Rejection as e:
                 rejections.append(f"{repo_name} {name}: {e}")
                 continue
             ids[path] = by_name[name] = cid
             m["files"].update(files)
-            m["skills"][cid] = {"license": lic, "files": sorted(files)}
+            m["skills"][cid] = {"license": lic, "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
         for cid, e in m["skills"].items():
             own_name = decls[cid]["name"]
             rel = {ids[p] for p in e["files"] if p in ids} | {by_name[n] for n in cited[own_name] if n in by_name}

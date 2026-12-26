@@ -10,6 +10,7 @@ flowchart LR
   will["will<br/><small>intention to state</small>"]
   skeleton["skeleton<br/><small>index and packages</small>"]
   growth["growth<br/><small>importers and training</small>"]
+  exchange["exchange<br/><small>what it publishes and what it reads from others</small>"]
   trades["trades<br/><small>professions and their jobs</small>"]
   hands --> senses
   hands --> map
@@ -21,10 +22,13 @@ flowchart LR
   skeleton --> will
   skeleton --> hands
   skeleton --> trades
+  skeleton --> exchange
   growth --> map
   growth --> senses
   growth --> skeleton
   growth --> trades
+  growth --> exchange
+  exchange --> map
   trades --> senses
   trades --> map
 ```
@@ -47,6 +51,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
+| growth | A publisher that signs its skills is taken at its signature, or not taken | `test_signatures.test_a_changed_file_is_not_signed` |
+| exchange | What is published would be accepted by a client, and nothing external is republished | `test_discovery.test_the_published_index_is_what_a_client_accepts` |
 | trades | The ranking only points at Capabilities that exist and are active | `test_professions.test_ranking_points_at_live_capabilities` |
 | trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
 | trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |
