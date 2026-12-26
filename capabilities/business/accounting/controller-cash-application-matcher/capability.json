@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-cash-application-matcher",
+ "version": "1.0.0",
+ "name": "cash-application-matcher",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/cash-application-matcher/SKILL.md"
+ },
+ "family": {
+  "purpose": "Matches bank receipts and remittance advices to open AR invoices, handles partial payments, short pays, overpayments and multi-invoice payments, and reduces unapplied cash. Use whenever the user mentions cash application, cash apps, remittance, unapplied cash, payment matching, lockbox, or uploads a bank file plus an open AR list.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cash-application-matcher/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cash-application-matcher/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cash-application-matcher/SKILL.md",
+  "skills/cash-application-matcher/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cash-application-matcher/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cash-application-matcher/SKILL.md"
+ }
+}

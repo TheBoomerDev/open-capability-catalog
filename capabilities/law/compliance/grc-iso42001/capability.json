@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-iso42001",
+ "version": "1.0.0",
+ "name": "iso42001",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/iso42001/skills/iso42001/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert ISO 42001 AI Management System (AIMS) compliance advisor. Use this skill whenever a user asks about ISO/IEC 42001:2023, AI governance, AI management systems, AI risk assessment, AI system impact assessment, Annex A controls for AI, Statement of Applicability for AI systems, AI policy, responsible AI, AI lifecycle management, AI incident management, AI transparency, AI bias, AI certification readiness, or any topic related to implementing or auditing an AI Management System. Also trigger for questions like \"how do I become ISO 42001 certified?\", \"what controls does ISO 42001 require?\", \"how do I assess AI risk under 42001?\", \"what is an AIMS?\", or any request involving organisational governance of AI systems, responsible AI frameworks, or AI regulatory compliance aligned to an ISO standard.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/iso42001/skills/iso42001/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/iso42001/skills/iso42001/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/iso42001/skills/iso42001/SKILL.md",
+  "plugins/iso42001/skills/iso42001/references/iso42001-ai-risk-assessment.md",
+  "plugins/iso42001/skills/iso42001/references/iso42001-clauses-requirements.md",
+  "plugins/iso42001/skills/iso42001/references/iso42001-controls-annex-a.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/iso42001/skills/iso42001/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/iso42001/skills/iso42001/SKILL.md"
+ }
+}

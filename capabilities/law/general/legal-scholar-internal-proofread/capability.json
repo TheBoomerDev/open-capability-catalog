@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "danepps",
+ "id": "legal-scholar-internal-proofread",
+ "version": "1.0.0",
+ "name": "internal-proofread",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/danepps/legal-research-skills",
+  "commit": "2201136a17401c06b53cd52b3dedb760fadda396",
+  "path": "codex/internal-proofread/SKILL.md"
+ },
+ "family": {
+  "purpose": "Proofread long legal, scholarly, academic, policy, or professional drafts for internal textual defects using deterministic whole-document checks, bounded subagent review, independent verification, and machine-enforced completion gates. Use when Codex is asked to proofread, copyedit for errors, conduct an internal pre-circulation review, catch typos or missing and duplicated words, audit internal cross-references, check headings/footnotes/numbering/defined terms, or return a verified proofreading report or marked DOCX from a .docx, Markdown, or text draft. Do not use this workflow as a substitute for substantive legal editing, source verification, or comprehensive Bluebook checking.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use this workflow as a substitute for substantive legal editing, source verification, or comprehensive Bluebook checking."
+  ]
+ },
+ "semantics": [
+  "codex/internal-proofread/SKILL.md"
+ ],
+ "procedure": [
+  "codex/internal-proofread/SKILL.md"
+ ],
+ "judgment": [
+  "codex/internal-proofread/SKILL.md",
+  "codex/internal-proofread/references/docx-output.md",
+  "codex/internal-proofread/references/finding-schema.md",
+  "codex/internal-proofread/references/orchestration.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "codex/internal-proofread/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "codex/internal-proofread/SKILL.md"
+ }
+}

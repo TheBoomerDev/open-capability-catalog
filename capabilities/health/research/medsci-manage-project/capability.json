@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-manage-project",
+ "version": "1.0.0",
+ "name": "manage-project",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/manage-project/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when managing a manuscript project over time. Scaffolds the project structure, tracks writing progress across phases, maintains project memory files, and generates submission checklists and backwards timelines (commands init, status, sync-memory, checklist, timeline).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/manage-project/SKILL.md"
+ ],
+ "procedure": [
+  "skills/manage-project/SKILL.md"
+ ],
+ "judgment": [
+  "skills/manage-project/SKILL.md",
+  "skills/manage-project/references/init_scaffold.md",
+  "skills/manage-project/references/pre_submission_checklist.md",
+  "skills/manage-project/references/scaffold_templates.md",
+  "skills/manage-project/references/status_output_format.md",
+  "skills/manage-project/references/timeline_example.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-zotero-api-key",
+   "description": "Environment variable `ZOTERO_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/manage-project/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-zotero-api-key",
+   "resolved_by": "requirement:env-zotero-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/manage-project/SKILL.md"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "quodsoler",
+ "id": "unreal-ue-ai-navigation",
+ "version": "1.0.0",
+ "name": "ue-ai-navigation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/quodsoler/unreal-engine-skills",
+  "commit": "f3742d7b688690810df369802b90430324e380b9",
+  "path": "skills/ue-ai-navigation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when writing Unreal Engine C++ AI — AI controllers, behavior tree nodes, blackboards, AI perception, navmesh pathfinding, EQS queries or Smart Objects. Also use when the user mentions 'AAIController', 'UBTTaskNode', 'ExecuteTask', 'FinishLatentTask', 'UBlackboardComponent', 'FBlackboardKeySelector', 'UAIPerceptionComponent', 'FAIStimulus', 'UAISenseConfig_Sight', 'MoveTo', 'UNavigationSystemV1', 'ProjectPointToNavigation', 'UNavArea', 'ANavLinkProxy', 'UEnvQueryManager', 'FEnvQueryRequest', 'EQS', 'navmesh', 'USmartObjectSubsystem' or 'ZoneGraph'. For State Tree authoring, see ue-state-trees; for Mass crowds, see ue-mass-entity; for the movement component that executes paths, see ue-character-movement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ue-ai-navigation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ue-ai-navigation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ue-ai-navigation/SKILL.md",
+  "skills/ue-ai-navigation/references/behavior-tree-patterns.md",
+  "skills/ue-ai-navigation/references/eqs-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ue-ai-navigation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ue-ai-navigation/SKILL.md"
+ }
+}

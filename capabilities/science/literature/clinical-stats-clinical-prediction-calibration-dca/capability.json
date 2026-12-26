@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-clinical-prediction-calibration-dca",
+ "version": "1.0.0",
+ "name": "clinical-prediction-calibration-dca",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/clinical-prediction-calibration-dca/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluate and recalibrate a binary clinical prediction model with calibration-in-the-large, Cox calibration slope, observed/expected ratio, Brier and scaled Brier (IPA), ICI/E50/E90/Emax, Spiegelhalter z, Hosmer-Lemeshow, DeLong AUC, Vickers decision-curve net benefit, and Pencina continuous or categorical NRI with IDI and delta AUC. Use when a TRIPOD validation needs calibration, discrimination, reclassification or a DCA figure. Triggers include 预测模型校准, 校准曲线, 决策曲线, NRI, IDI, net benefit, Brier score, O:E ratio and DeLong AUC. Research-methodology statistics only, not a medical device.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/clinical-prediction-calibration-dca/SKILL.md"
+ ],
+ "procedure": [
+  "skills/clinical-prediction-calibration-dca/SKILL.md"
+ ],
+ "judgment": [
+  "skills/clinical-prediction-calibration-dca/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/clinical-prediction-calibration-dca/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/clinical-prediction-calibration-dca/SKILL.md"
+ }
+}

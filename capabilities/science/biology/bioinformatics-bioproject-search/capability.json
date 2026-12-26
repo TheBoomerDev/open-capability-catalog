@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ssinder",
+ "id": "bioinformatics-bioproject-search",
+ "version": "1.0.0",
+ "name": "bioproject-search",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ssinder/bioinformatics-agent-skills",
+  "commit": "37d65650def8ad799ac1e98cdf2acc85c06b4507",
+  "path": "skills/bioproject-search/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when looking up what a BioProject or PRJNA/PRD accession contains, retrieving sequencing project descriptions, or collecting BioProject metadata in bulk. Retrieves title, description, organism, submitter and release dates from the official NCBI E-utilities API rather than scraping web pages; supports keyword filtering with CSV/JSON export. 用于 BioProject 元数据检索与批量导出。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bioproject-search/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bioproject-search/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bioproject-search/SKILL.md",
+  "skills/bioproject-search/references/methodology.md",
+  "skills/bioproject-search/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ncbi-api-key",
+   "description": "Environment variable `NCBI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.9+; needs requests for network access; standard library only otherwise"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bioproject-search/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ncbi-api-key",
+   "resolved_by": "requirement:env-ncbi-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bioproject-search/SKILL.md"
+ }
+}

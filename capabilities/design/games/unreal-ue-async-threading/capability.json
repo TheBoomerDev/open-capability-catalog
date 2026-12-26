@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "quodsoler",
+ "id": "unreal-ue-async-threading",
+ "version": "1.0.0",
+ "name": "ue-async-threading",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/quodsoler/unreal-engine-skills",
+  "commit": "f3742d7b688690810df369802b90430324e380b9",
+  "path": "skills/ue-async-threading/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when offloading work off the game thread, dispatching results back to it, running data-parallel loops, or scheduling timers and tickers in UE C++. Also use when the user mentions 'UE::Tasks::Launch', 'FPipe', 'FTaskEvent', 'AsyncTask', 'Async()', 'TFuture', 'TPromise', 'ParallelFor', 'FRunnable', 'FAsyncTask', 'FCriticalSection', 'FRWLock', 'UE::FMutex', 'TMpscQueue', 'IsInGameThread', 'FTSTicker', 'SetTimer', 'thread safety'. For async asset loading, see ue-data-assets-tables; for smart pointers and GC lifetime, see ue-cpp-foundations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ue-async-threading/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ue-async-threading/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ue-async-threading/SKILL.md",
+  "skills/ue-async-threading/references/thread-safety-guide.md",
+  "skills/ue-async-threading/references/threading-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ue-async-threading/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ue-async-threading/SKILL.md"
+ }
+}

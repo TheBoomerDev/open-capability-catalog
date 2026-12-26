@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "drug-discovery-oligonucleotides",
+ "version": "1.0.0",
+ "name": "oligonucleotides",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+  "commit": "bad5374b43ee2f76692fcb01f182f4440218909a",
+  "path": "skills/oligonucleotides/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design small interfering RNA and antisense oligonucleotide sequences against a transcript, and screen them for the failure modes specific to nucleic-acid drugs. Use this skill to tile a target transcript, apply positional and thermodynamic selection rules including duplex asymmetry and nearest-neighbour melting temperature, scan candidates for seed-region complementarity to off-target transcripts, and lay out a chemical modification pattern — gapmer architecture, 2'-O-methyl and 2'-MOE wings, locked nucleic acid, and phosphorothioate placement. Also trigger on siRNA, antisense oligonucleotide, ASO, gapmer, RNase H, seed region, duplex asymmetry, 2'-MOE, locked nucleic acid, phosphorothioate, or GalNAc conjugate.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/oligonucleotides/SKILL.md"
+ ],
+ "procedure": [
+  "skills/oligonucleotides/SKILL.md"
+ ],
+ "judgment": [
+  "skills/oligonucleotides/SKILL.md",
+  "skills/oligonucleotides/references/chemical-modifications.md",
+  "skills/oligonucleotides/references/delivery-and-safety.md",
+  "skills/oligonucleotides/references/sirna-and-aso-design.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.10+ only. Sequence tiling, nearest-neighbour thermodynamics, and seed-match scanning are implemented in the standard library, so there is no install and no network access. Transcriptome-wide off-target scanning needs a local FASTA file that you supply; no reference sequence is bundled."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/oligonucleotides/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/oligonucleotides/SKILL.md"
+ }
+}

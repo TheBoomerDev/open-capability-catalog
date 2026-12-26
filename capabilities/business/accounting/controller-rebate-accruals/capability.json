@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-rebate-accruals",
+ "version": "1.0.0",
+ "name": "rebate-accruals",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/rebate-accruals/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculates tiered and volume-based customer rebate accruals and tracks supplier rebates receivable, including tier forecasting, true-ups and unclaimed rebates. Use whenever the user mentions rebates, volume rebates, tiered rebates, growth incentives, rebate accrual, supplier rebates, vendor rebates receivable, retro discounts, Jahresboni or year-end bonus agreements with customers or suppliers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rebate-accruals/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rebate-accruals/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rebate-accruals/SKILL.md",
+  "skills/rebate-accruals/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rebate-accruals/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rebate-accruals/SKILL.md"
+ }
+}

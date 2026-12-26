@@ -146,7 +146,9 @@
     "diagrams": "Diagrams",
     "images": "Images and vector graphics",
     "audio": "Audio and music",
-    "video": "Video and live"
+    "video": "Video and live",
+    "journalism": "Journalism and verification",
+    "music": "Music and sound"
    }
   },
   "design": {
@@ -173,7 +175,9 @@
     "startups": "Startups",
     "supply-chain": "Supply chain",
     "industries": "Banking, telecom, insurance and other sectors",
-    "payments": "Payments"
+    "payments": "Payments",
+    "procurement": "Procurement and sourcing",
+    "real-estate": "Real estate and property"
    }
   },
   "law": {
@@ -191,7 +195,8 @@
     "consumer": "Consumers",
     "intellectual": "Intellectual property",
     "compliance": "Regulatory compliance",
-    "tax": "Taxes"
+    "tax": "Taxes",
+    "notarial": "Deeds, registers and inheritance"
    }
   },
   "people": {
@@ -213,7 +218,9 @@
     "assessment": "Assessment and feedback",
     "learning": "Learning science",
     "wellbeing": "Inclusion and wellbeing",
-    "platforms": "Learning platforms and school management"
+    "platforms": "Learning platforms and school management",
+    "early": "Early childhood",
+    "languages": "Language teaching"
    }
   },
   "science": {
@@ -230,7 +237,8 @@
     "quantum": "Quantum computing",
     "earth": "Earth, climate and water",
     "computing": "Scientific computing",
-    "laboratory": "Laboratory"
+    "laboratory": "Laboratory",
+    "pharmacology": "Pharmacology and drug discovery"
    }
   },
   "engineering": {
@@ -243,7 +251,10 @@
     "energy": "Energy",
     "mechanical": "Mechanical and CAD",
     "robotics": "Robotics",
-    "simulation": "Industrial simulation and signals"
+    "simulation": "Industrial simulation and signals",
+    "civil": "Civil and structural",
+    "industrial": "Manufacturing and quality",
+    "materials": "Materials and metallurgy"
    }
   },
   "life": {
@@ -253,9 +264,709 @@
     "emergencies": "First aid and preparedness",
     "home": "Home and travel"
    }
+  },
+  "health": {
+   "title": "Health and care",
+   "when": "Attend, record or organise the care of people and animals",
+   "subdomains": {
+    "clinical": "Diagnosis, imaging and clinical practice",
+    "nursing": "Nursing, midwifery and daily care",
+    "pharmacy": "Medicines and pharmacovigilance",
+    "therapy": "Rehabilitation, speech and occupational therapy",
+    "mental": "Mental health and counselling",
+    "research": "Trials, epidemiology and evidence",
+    "services": "Management, coding and health systems",
+    "veterinary": "Animal health",
+    "devices": "Medical devices and regulatory affairs"
+   }
+  },
+  "trades": {
+   "title": "Trades and field work",
+   "when": "Build, install, repair or maintain on site",
+   "subdomains": {
+    "building": "Construction, design and site",
+    "installations": "Electricity, plumbing, heating and cooling",
+    "crafts": "Carpentry, metal, textile and craft",
+    "maintenance": "Machines, vehicles and buildings",
+    "safety": "Occupational safety and emergencies"
+   }
+  },
+  "primary": {
+   "title": "Land and sea",
+   "when": "Produce food, fibre or timber, and manage land and water",
+   "subdomains": {
+    "agronomy": "Crops, soil and precision agriculture",
+    "livestock": "Animals, dairy and beekeeping",
+    "forestry": "Forests and wildfire",
+    "fishing": "Fishing and aquaculture",
+    "food": "Food technology and safety"
+   }
+  },
+  "transport": {
+   "title": "Transport and logistics",
+   "when": "Move goods or people, and clear them across borders",
+   "subdomains": {
+    "road": "Driving, fleet and road safety",
+    "air": "Aviation and drones",
+    "sea": "Shipping and ports",
+    "rail": "Rail",
+    "trade": "Customs, freight and foreign trade"
+   }
+  },
+  "hospitality": {
+   "title": "Hospitality and services to people",
+   "when": "Feed, host, groom or accompany people",
+   "subdomains": {
+    "kitchen": "Kitchen, bar and bakery",
+    "lodging": "Hotels, rentals and travel",
+    "events": "Events and ceremonies",
+    "personal": "Salon, cleaning, fitness and pets"
+   }
+  },
+  "public": {
+   "title": "Public service and safety",
+   "when": "Serve, govern, protect or help a community",
+   "subdomains": {
+    "administration": "Public administration and procedure",
+    "safety": "Police, fire and emergency management",
+    "social": "Social work and third sector",
+    "defence": "Defence and field operations"
+   }
   }
  },
  "rules": [
+  [
+   "^quality-risk-management-iso-14971$",
+   "health/devices"
+  ],
+  [
+   "^(detect\\-missing\\-criterion|hand\\-off\\-and\\-resume|manage\\-context|prune\\-instructions)$",
+   "agents/context"
+  ],
+  [
+   "^(calibrate\\-and\\-defer|evaluate\\-agents|measure\\-sycophancy)$",
+   "agents/evaluation"
+  ],
+  [
+   "^(build\\-execution\\-kernel|execution\\-contract|gate\\-outside\\-the\\-model)$",
+   "agents/governance"
+  ],
+  [
+   "^(design\\-agent\\-harness|evolve\\-harness|mini\\-harness|savia2)$",
+   "agents/harness"
+  ],
+  [
+   "^(build\\-agent\\-memory|learn\\-from\\-work|memory\\-with\\-approval)$",
+   "agents/memory"
+  ],
+  [
+   "^(trace\\-agents)$",
+   "agents/observability"
+  ],
+  [
+   "^(delegate\\-to\\-another\\-harness|orchestrate\\-agents|work\\-in\\-loop)$",
+   "agents/orchestration"
+  ],
+  [
+   "^(adopt\\-external\\-skill|isolate\\-third\\-party\\-tool|route\\-capabilities|write\\-capabilities)$",
+   "agents/skills"
+  ],
+  [
+   "^(compare\\-and\\-validate\\-models)$",
+   "ai/evaluation"
+  ],
+  [
+   "^(serve\\-models)$",
+   "ai/inference"
+  ],
+  [
+   "^(build\\-rag|evaluate\\-knowledge\\-retrieval)$",
+   "ai/retrieval"
+  ],
+  [
+   "^(train\\-models)$",
+   "ai/training"
+  ],
+  [
+   "^(keep\\-accounts)$",
+   "business/accounting"
+  ],
+  [
+   "^(audit\\-with\\-evidence)$",
+   "business/audit"
+  ],
+  [
+   "^(advise\\-on\\-money|run\\-a\\-financial\\-institution\\-check|work\\-in\\-markets)$",
+   "business/finance"
+  ],
+  [
+   "^(run\\-a\\-kitchen\\-shift)$",
+   "business/industries"
+  ],
+  [
+   "^(run\\-a\\-business|run\\-a\\-public\\-procedure)$",
+   "business/management"
+  ],
+  [
+   "^(sell\\-and\\-serve\\-at\\-the\\-counter|serve\\-customers\\-at\\-a\\-counter)$",
+   "business/sales"
+  ],
+  [
+   "^(clear\\-goods\\-through\\-customs|trace\\-supply\\-chain)$",
+   "business/supply-chain"
+  ],
+  [
+   "^(create\\-podcast|make\\-and\\-produce\\-music)$",
+   "content/audio"
+  ],
+  [
+   "^(draw\\-diagrams)$",
+   "content/diagrams"
+  ],
+  [
+   "^(create\\-vector\\-graphics|design\\-a\\-visual\\-identity)$",
+   "content/images"
+  ],
+  [
+   "^(make\\-presentations)$",
+   "content/presentations"
+  ],
+  [
+   "^(run\\-a\\-newsroom\\-investigation|write\\-fiction\\-worlds|write\\-with\\-voice)$",
+   "content/writing"
+  ],
+  [
+   "^(organise\\-an\\-office)$",
+   "delivery/collaboration"
+  ],
+  [
+   "^(ask\\-for\\-a\\-decision|decide\\-with\\-reviewable\\-evidence)$",
+   "delivery/decisions"
+  ],
+  [
+   "^(clarify\\-before\\-building|discover\\-product)$",
+   "delivery/discovery"
+  ],
+  [
+   "^(choose\\-specification\\-standard|review\\-specifications|run\\-software\\-lifecycle|specify\\-and\\-plan)$",
+   "delivery/specification"
+  ],
+  [
+   "^(craft\\-and\\-make\\-by\\-hand|drive\\-desktop\\-programs)$",
+   "design/desktop"
+  ],
+  [
+   "^(plan\\-a\\-game)$",
+   "design/games"
+  ],
+  [
+   "^(design\\-interface)$",
+   "design/interface"
+  ],
+  [
+   "^(plan\\-early\\-childhood|prepare\\-teaching\\-material|teach\\-languages)$",
+   "education/design"
+  ],
+  [
+   "^(integrate\\-digital\\-learning)$",
+   "education/platforms"
+  ],
+  [
+   "^(protect\\-student\\-wellbeing)$",
+   "education/wellbeing"
+  ],
+  [
+   "^(design\\-electrical\\-installation|work\\-the\\-trades)$",
+   "engineering/electrical"
+  ],
+  [
+   "^(design\\-electronic\\-circuit)$",
+   "engineering/electronics"
+  ],
+  [
+   "^(build\\-reproducible\\-firmware|verify\\-fpga)$",
+   "engineering/embedded"
+  ],
+  [
+   "^(measure\\-energy\\-savings|simulate\\-grid\\-and\\-solar)$",
+   "engineering/energy"
+  ],
+  [
+   "^(keep\\-machines\\-running|machine\\-and\\-fabricate\\-metal)$",
+   "engineering/mechanical"
+  ],
+  [
+   "^(program\\-robots)$",
+   "engineering/robotics"
+  ],
+  [
+   "^(acquire\\-signals\\-and\\-telemetry)$",
+   "engineering/simulation"
+  ],
+  [
+   "^(handover\\-prehospital\\-patient|support\\-eye\\-care)$",
+   "health/clinical"
+  ],
+  [
+   "^(care\\-for\\-a\\-dependent\\-person|support\\-midwifery\\-care)$",
+   "health/nursing"
+  ],
+  [
+   "^(adapt\\-daily\\-activities|support\\-speech\\-therapy)$",
+   "health/therapy"
+  ],
+  [
+   "^(build\\-knowledge\\-dome|withdraw\\-a\\-source)$",
+   "knowledge/bases"
+  ],
+  [
+   "^(publish\\-digital\\-heritage)$",
+   "knowledge/heritage"
+  ],
+  [
+   "^(design\\-ontology)$",
+   "knowledge/ontology"
+  ],
+  [
+   "^(certify\\-what\\-is\\-unknown|research\\-with\\-sources|source\\-independence)$",
+   "knowledge/research"
+  ],
+  [
+   "^(apply\\-eu\\-ai\\-act)$",
+   "law/ai"
+  ],
+  [
+   "^(check\\-law\\-in\\-force|draft\\-reasoned\\-decision|mediate\\-a\\-dispute|prepare\\-a\\-notarial\\-act)$",
+   "law/general"
+  ],
+  [
+   "^(run\\-a\\-police\\-procedure)$",
+   "law/litigation"
+  ],
+  [
+   "^(first\\-aid|prepare\\-and\\-survive)$",
+   "life/emergencies"
+  ],
+  [
+   "^(care\\-for\\-animals|keep\\-the\\-place\\-clean|prepare\\-a\\-ceremony)$",
+   "life/home"
+  ],
+  [
+   "^(plan\\-a\\-sea\\-passage)$",
+   "operations/delivery"
+  ],
+  [
+   "^(respond\\-and\\-learn\\-from\\-incidents)$",
+   "operations/incidents"
+  ],
+  [
+   "^(review\\-infrastructure\\-change)$",
+   "operations/infrastructure"
+  ],
+  [
+   "^(operate\\-kubernetes)$",
+   "operations/kubernetes"
+  ],
+  [
+   "^(diagnose\\-network)$",
+   "operations/networking"
+  ],
+  [
+   "^(instrument\\-and\\-operate|observability\\-driven\\-development)$",
+   "operations/observability"
+  ],
+  [
+   "^(recover\\-service)$",
+   "operations/reliability"
+  ],
+  [
+   "^(manage\\-people)$",
+   "people/management"
+  ],
+  [
+   "^(apply\\-evidence\\-based\\-psychology|declared\\-attention|train\\-the\\-body)$",
+   "people/psychology"
+  ],
+  [
+   "^(model\\-water\\-and\\-crops)$",
+   "science/earth"
+  ],
+  [
+   "^(solve\\-mathematics)$",
+   "science/mathematics"
+  ],
+  [
+   "^(preregister\\-experiments)$",
+   "science/method"
+  ],
+  [
+   "^(review\\-security)$",
+   "security/application"
+  ],
+  [
+   "^(control\\-cloud\\-identity)$",
+   "security/identity"
+  ],
+  [
+   "^(map\\-code)$",
+   "software/comprehension"
+  ],
+  [
+   "^(debug\\-root\\-cause)$",
+   "software/debugging"
+  ],
+  [
+   "^(design\\-modules\\-and\\-apis)$",
+   "software/design"
+  ],
+  [
+   "^(connect\\-or\\-retire|migrate\\-and\\-retire|simplify\\-code)$",
+   "software/maintenance"
+  ],
+  [
+   "^(review\\-code)$",
+   "software/review"
+  ],
+  [
+   "^(test\\-first)$",
+   "testing/design"
+  ],
+  [
+   "^(find\\-failures\\-by\\-diversity)$",
+   "testing/exploratory"
+  ],
+  [
+   "^(measure\\-performance)$",
+   "testing/performance"
+  ],
+  [
+   "^(triage\\-and\\-prevent\\-regressions)$",
+   "testing/regression"
+  ],
+  [
+   "^(audit\\-tests\\-with\\-mutants|finish\\-with\\-evidence)$",
+   "testing/verification"
+  ],
+  [
+   "^(cx\\-agentic\\-action\\-safety|cx\\-bot\\-knowledge\\-grounding|cx\\-bot\\-safety\\-audit|cx\\-model\\-cost\\-management)$",
+   "agents/orchestration"
+  ],
+  [
+   "^(medsci\\-analyze\\-stats|medsci\\-design\\-ai\\-benchmarking|medsci\\-design\\-study|medsci\\-imaging\\-data|medsci\\-model\\-assessment|medsci\\-model\\-card|medsci\\-model\\-scaffold|medsci\\-polish\\-language|medsci\\-radiomics\\-ml)$",
+   "ai/evaluation"
+  ],
+  [
+   "^(expert\\-ai\\-researcher|expert\\-algorithms\\-researcher|expert\\-bioinformatics\\-engineer|expert\\-computational\\-linguist|expert\\-computational\\-social\\-scientist|expert\\-computer\\-graphics\\-researcher|expert\\-computer\\-scientist|expert\\-computer\\-security\\-researcher|expert\\-data\\-engineer|expert\\-data\\-scientist|expert\\-database\\-systems\\-researcher|expert\\-deep\\-learning\\-scientist|expert\\-distributed\\-systems\\-researcher|expert\\-information\\-retrieval\\-scientist|expert\\-knowledge\\-representation\\-researcher|expert\\-mlops\\-engineer|expert\\-programming\\-languages\\-researcher|expert\\-reinforcement\\-learning\\-researcher|expert\\-research\\-software\\-engineer|expert\\-theoretical\\-computer\\-scientist)$",
+   "ai/research"
+  ],
+  [
+   "^(controller\\-ar\\-collections\\-assistant|controller\\-audit\\-pbc\\-prep|controller\\-cash\\-application\\-matcher|controller\\-duplicate\\-payment\\-detector|controller\\-finance\\-context\\-profile|controller\\-financial\\-statements|controller\\-fixed\\-assets\\-capex|controller\\-gross\\-margin\\-bridge|controller\\-intercompany\\-reconciliation|controller\\-journal\\-entry\\-review|controller\\-management\\-reporting\\-pack|controller\\-rebate\\-accruals|controller\\-revenue\\-leakage\\-audit|controller\\-sales\\-order\\-validation|controller\\-sop\\-process\\-documenter|controller\\-trade\\-promotion\\-accrual|controller\\-vendor\\-statement\\-reconciliation)$",
+   "business/accounting"
+  ],
+  [
+   "^(actuary\\-loss\\-reserve\\-analysis|expert\\-actuarial\\-scientist|expert\\-environmental\\-policy\\-analyst|nonprofit\\-budgeting|nonprofit\\-cdfi\\-finance|nonprofit\\-community\\-facilities\\-finance|nonprofit\\-cost\\-allocation|nonprofit\\-disaster\\-recovery\\-finance|nonprofit\\-faith\\-finance\\-clergy\\-comp|nonprofit\\-financial\\-controls|nonprofit\\-financial\\-statements|nonprofit\\-housing\\-development\\-finance|nonprofit\\-reserves\\-cash\\-flow|practice\\-account\\-plan|practice\\-audit\\-finding\\-response|practice\\-budget\\-builder|practice\\-coverage\\-gap\\-analysis|practice\\-daily\\-cash\\-book|practice\\-data\\-quality\\-audit|practice\\-financial\\-due\\-diligence|practice\\-financial\\-model\\-narrative|practice\\-giving\\-feedback|practice\\-insurance\\-policy\\-decoder|practice\\-late\\-invoice\\-chaser|practice\\-loan\\-covenant\\-review|practice\\-micro\\-retirement\\-planner|practice\\-payroll\\-eve\\-check|practice\\-pricing\\-strategy|practice\\-pricing\\-your\\-services|practice\\-property\\-investment\\-analysis|practice\\-quarterly\\-tax\\-rhythm|practice\\-technical\\-debt\\-register|practice\\-underwriting\\-narrative)$",
+   "business/finance"
+  ],
+  [
+   "^(asgard\\-algo\\-risk\\-credit|hse\\-annual\\-esg\\-report|hse\\-anz\\-officer\\-governance\\-advisor|hse\\-anz\\-plain\\-language\\-reviewer|hse\\-anz\\-prosecution\\-analyst|hse\\-anz\\-worksafe\\-nz\\-specialist|hse\\-board\\-safety\\-report|hse\\-comah\\-safety\\-report\\-assistant|hse\\-leading\\-lagging\\-kpi\\-framework|hse\\-legal\\-compliance\\-register|hse\\-process\\-safety\\-kpi|hse\\-regulatory\\-returns|hse\\-safety\\-audit|hse\\-safety\\-culture\\-assessment|nonprofit\\-board\\-governance|nonprofit\\-board\\-recruitment|nonprofit\\-bylaws\\-policy|nonprofit\\-ceo\\-board\\-partnership|nonprofit\\-charitable\\-registration|nonprofit\\-executive\\-dashboard|nonprofit\\-faith\\-church\\-governance|nonprofit\\-faith\\-religious\\-liberty\\-compliance|nonprofit\\-housing\\-lihtc\\-hud\\-compliance|nonprofit\\-policy\\-analysis|nonprofit\\-risk\\-management|strategy\\-3c\\-snapshot|strategy\\-advantage\\-auditor|strategy\\-daily\\-casing\\-drill|strategy\\-five\\-forces\\-pressure\\-test|strategy\\-growth\\-move\\-selector|strategy\\-hypothesis\\-first\\-coach|strategy\\-issue\\-tree\\-builder|strategy\\-market\\-entry\\-analyzer|strategy\\-news\\-article\\-caser|strategy\\-one\\-page\\-recommendation\\-writer|strategy\\-positioning\\-jtbd\\-builder|strategy\\-problem\\-framer|strategy\\-profit\\-leak\\-diagnoser|strategy\\-so\\-what\\-generator)$",
+   "business/management"
+  ],
+  [
+   "^(asgard\\-ecom\\-rfm\\-analysis|asgard\\-grad\\-ethnography|asgard\\-grad\\-mechanism\\-design|asgard\\-pr\\-social\\-copywriting|nonprofit\\-brand\\-messaging|nonprofit\\-email\\-newsletter|nonprofit\\-executive\\-communications|nonprofit\\-faith\\-communications\\-pastoral|nonprofit\\-storytelling)$",
+   "business/marketing"
+  ],
+  [
+   "^(procurement\\-bid\\-compass|procurement\\-procure\\-voice|procurement\\-redline\\-sentry|procurement\\-spend\\-prism|procurement\\-supplier\\-truthcheck)$",
+   "business/procurement"
+  ],
+  [
+   "^(cre\\-asset\\-management|cre\\-brokerage|cre\\-capital\\-markets|cre\\-closing|cre\\-deal\\-sourcing|cre\\-development|cre\\-document\\-ingestion|cre\\-hospitality|cre\\-investor\\-reporting|cre\\-leasing|cre\\-legal|cre\\-market\\-data|cre\\-underwriting)$",
+   "business/real-estate"
+  ],
+  [
+   "^(cx\\-abandonment\\-analysis|cx\\-accessibility\\-review|cx\\-after\\-hours\\-coverage|cx\\-alert\\-monitor\\-spec|cx\\-arrival\\-pattern\\-analysis|cx\\-auto\\-fail\\-governance|cx\\-backlog\\-triage|cx\\-benchmark\\-methodology|cx\\-call\\-recording\\-governance|cx\\-career\\-pathing|cx\\-case\\-timeline|cx\\-change\\-evidence|cx\\-channel\\-strategy|cx\\-churn\\-signal|cx\\-collections\\-conduct|cx\\-complaint\\-classification|cx\\-complaint\\-root\\-cause|cx\\-complaints\\-sla|cx\\-conduct\\-risk\\-monitoring|cx\\-consumer\\-outcome\\-evidence|cx\\-contact\\-spike\\-detection|cx\\-control\\-testing|cx\\-cost\\-to\\-serve|cx\\-criterion\\-library|cx\\-cross\\-system\\-joins|cx\\-customer\\-health\\-score|cx\\-customer\\-identity\\-resolution|cx\\-deflection\\-analysis|cx\\-demand\\-driver\\-attribution|cx\\-duplicate\\-detection|cx\\-effort\\-score|cx\\-emerging\\-harm\\-scan|cx\\-erasure\\-plan|cx\\-expansion\\-signal|cx\\-export\\-reconciliation|cx\\-first\\-contact\\-resolution|cx\\-flow\\-efficiency|cx\\-fraud\\-and\\-scam\\-signal|cx\\-gold\\-set\\-management|cx\\-handle\\-time\\-analysis|cx\\-helpdesk\\-migration|cx\\-human\\-in\\-the\\-loop\\-design|cx\\-incentive\\-design|cx\\-intraday\\-management|cx\\-journey\\-mapping|cx\\-nrr\\-attribution|cx\\-outcome\\-validation|cx\\-peer\\-review\\-design|cx\\-policy\\-practice\\-divergence|cx\\-pricing\\-objection\\-analysis|cx\\-proactive\\-support|cx\\-prompt\\-change\\-management|cx\\-queue\\-design|cx\\-redress\\-consistency|cx\\-refund\\-and\\-goodwill\\-policy|cx\\-renewal\\-risk\\-review|cx\\-revenue\\-at\\-risk|cx\\-reverse\\-etl|cx\\-reviewer\\-workload|cx\\-rulebase\\-setup|cx\\-rulebase\\-upload\\-calls|cx\\-rulebase\\-work\\-items|cx\\-rulebase\\-workspace\\-sql|cx\\-satisfaction\\-export|cx\\-service\\-tiering|cx\\-shrinkage\\-and\\-adherence|cx\\-skills\\-matrix|cx\\-sla\\-threshold\\-simulation|cx\\-streaming\\-ingest|cx\\-subject\\-access\\-request|cx\\-support\\-led\\-growth|cx\\-support\\-to\\-revenue\\-handoff|cx\\-survey\\-design|cx\\-synthetic\\-conversation\\-generation|cx\\-third\\-party\\-risk|cx\\-transfer\\-protocol|cx\\-translation\\-workflow|cx\\-voice\\-qa|cx\\-vulnerability\\-detection|cx\\-win\\-loss\\-from\\-support|cx\\-wip\\-limits|job\\-itsup\\-ticket\\-reply|practice\\-app\\-store\\-submission\\-guard|practice\\-client\\-progress\\-review|practice\\-client\\-red\\-flags|practice\\-conflict\\-deescalation|practice\\-consulting\\-proposal|practice\\-help\\-center\\-article|practice\\-inventory\\-policy|practice\\-pt\\-client\\-intake\\-summary|practice\\-retail\\-shift\\-handover|practice\\-service\\-complaint\\-recovery|practice\\-supplier\\-scorecard|practice\\-vendor\\-security\\-review)$",
+   "business/sales"
+  ],
+  [
+   "^(journalism\\-accessibility\\-compliance|journalism\\-chat\\-mention\\-triage|journalism\\-create\\-capture\\-tutorial|journalism\\-data\\-journalism|journalism\\-document\\-delivery|journalism\\-electron\\-dev|journalism\\-interview\\-transcription|journalism\\-newsletter\\-publishing|journalism\\-page\\-monitoring|journalism\\-pdf\\-design|journalism\\-photo\\-metadata|journalism\\-surface\\-completeness|journalism\\-video\\-dashboard|journalism\\-video\\-frames|journalism\\-video\\-transcribe|journalism\\-web\\-archiving|journalism\\-web\\-design\\-picker|journalism\\-web\\-ui\\-best\\-practices|media\\-collaboration\\-proposal\\-writer|media\\-elevator\\-pitch\\-writer|media\\-grant\\-proposal\\-writer|media\\-licensing\\-brief\\-writer|media\\-paid\\-tier\\-pitch\\-writer|media\\-pitch\\-treatment\\-writer|media\\-production\\-budget\\-estimator|media\\-sponsorship\\-rate\\-card|nonprofit\\-arts\\-ad\\-ed\\-partnership|nonprofit\\-arts\\-box\\-office\\-subscriptions|nonprofit\\-arts\\-commissioning\\-new\\-work|nonprofit\\-arts\\-education\\-programs|nonprofit\\-arts\\-performance\\-licensing|nonprofit\\-arts\\-season\\-planning|nonprofit\\-arts\\-union\\-agreements\\-visas|nonprofit\\-arts\\-venue\\-rental\\-earned\\-income)$",
+   "content/documents"
+  ],
+  [
+   "^(art\\-history\\-researcher|media\\-chart\\-annotation\\-writer|media\\-chart\\-type\\-advisor|media\\-color\\-palette\\-brief|media\\-cover\\-image\\-pipeline|media\\-image\\-rights\\-checker|media\\-infographic\\-brief|media\\-layout\\-placement\\-advisor|media\\-mood\\-board\\-brief|media\\-social\\-media\\-visual\\-batch|media\\-thumbnail\\-concept\\-brief|media\\-thumbnail\\-text\\-writer|media\\-visual\\-identity\\-prompt|medsci\\-find\\-journal|medsci\\-make\\-figures|medsci\\-present\\-paper)$",
+   "content/images"
+  ],
+  [
+   "^(journalism\\-academic\\-writing|journalism\\-ai\\-writing\\-detox|journalism\\-api\\-hardening|journalism\\-brazil\\-records\\-requests|journalism\\-content\\-access|journalism\\-context\\-engineering\\-fundamentals|journalism\\-crisis\\-communications|journalism\\-deadline\\-and\\-reply\\-tracking|journalism\\-digital\\-archive|journalism\\-director|journalism\\-editorial\\-workflow|journalism\\-email\\-request\\-intake|journalism\\-fact\\-check\\-workflow|journalism\\-foia\\-requests|journalism\\-free\\-apis\\-catalog|journalism\\-goal\\-progress\\-bar|journalism\\-interview\\-prep|journalism\\-issue\\-pool\\-progression|journalism\\-newsroom\\-style|journalism\\-one\\-way\\-door|journalism\\-project\\-memory|journalism\\-project\\-retrospective|journalism\\-python\\-pipeline|journalism\\-record\\-reconciliation|journalism\\-scheduled\\-briefing|journalism\\-secure\\-auth|journalism\\-story\\-pitch|journalism\\-supply\\-chain\\-hardening|journalism\\-using\\-git\\-worktrees|journalism\\-using\\-superjawn|journalism\\-writing\\-skills|media\\-archive\\-institution\\-finder|media\\-breaking\\-news\\-brief|media\\-claim\\-origin\\-tracer|media\\-copy\\-editor|media\\-copy\\-editor\\-assistant|media\\-data\\-corrections\\-writer|media\\-editors\\-note\\-writer|media\\-embargo\\-management|media\\-ethics\\-review\\-checklist|media\\-fact\\-check\\-prompt|media\\-fact\\-sheet\\-compiler|media\\-foi\\-data\\-request|media\\-funding\\-source\\-investigator|media\\-headline\\-generator|media\\-headline\\-writer|media\\-interview\\-cue\\-sheet\\-writer|media\\-interview\\-location\\-researcher|media\\-interview\\-question\\-builder|media\\-interview\\-question\\-generator|media\\-news\\-article\\-writer|media\\-newsletter\\-audience\\-segmenter|media\\-newsroom\\-ai\\-policy|media\\-press\\-office\\-finder|media\\-reportage\\-structure|media\\-sidebar\\-fact\\-box\\-writer|media\\-source\\-bibliography\\-compiler|media\\-source\\-bibliography\\-writer|media\\-source\\-credentials\\-checker|media\\-source\\-credibility\\-brief|media\\-source\\-cross\\-referencer|media\\-source\\-followup\\-email\\-writer|media\\-source\\-protection|media\\-source\\-verification|media\\-statistics\\-fact\\-checker|media\\-subheadline\\-writer|media\\-title\\-verification\\-brief|media\\-unattributed\\-claims\\-checker)$",
+   "content/journalism"
+  ],
+  [
+   "^(vocaler\\-ad\\-jingle|vocaler\\-ai\\-song\\-formatter|vocaler\\-arrangement\\-advisor|vocaler\\-artist\\-branding|vocaler\\-bpm\\-finder|vocaler\\-chord\\-progression\\-builder|vocaler\\-chorus\\-builder|vocaler\\-cover\\-art\\-director|vocaler\\-game\\-soundtrack|vocaler\\-genre\\-expert|vocaler\\-genre\\-translator|vocaler\\-hook\\-writer|vocaler\\-instrument\\-expert|vocaler\\-instrument\\-selector|vocaler\\-lyric\\-translator|vocaler\\-lyrics\\-writer|vocaler\\-melody\\-writer|vocaler\\-mixing\\-feedback|vocaler\\-mood\\-to\\-music|vocaler\\-music\\-metadata|vocaler\\-music\\-prompt\\-engineer|vocaler\\-music\\-theory\\-tutor|vocaler\\-music\\-video\\-concept|vocaler\\-playlist\\-video\\-planner|vocaler\\-podcast\\-intro|vocaler\\-prosody\\-checker|vocaler\\-release\\-checklist|vocaler\\-rhyme\\-checker|vocaler\\-song\\-structure|vocaler\\-song\\-title\\-generator|vocaler\\-songwriting\\-coach|vocaler\\-youtube\\-background\\-music)$",
+   "content/music"
+  ],
+  [
+   "^(media\\-ad\\-read\\-script|media\\-animated\\-explainer\\-script|media\\-archival\\-footage\\-brief|media\\-assembly\\-cut\\-notes|media\\-asset\\-description\\-writer|media\\-b\\-roll\\-shot\\-list|media\\-carousel\\-script\\-writer|media\\-character\\-arc\\-planner|media\\-character\\-consistency\\-prompt|media\\-character\\-profile\\-writer|media\\-cinematic\\-shot\\-prompt|media\\-data\\-story\\-finder|media\\-documentary\\-narration\\-writer|media\\-dubbing\\-script\\-adapter|media\\-episode\\-concept\\-generator|media\\-episode\\-summary\\-writer|media\\-full\\-script\\-writer|media\\-interview\\-transcript\\-editor|media\\-legislative\\-history\\-brief|media\\-logline\\-creator|media\\-manuscript\\-formatter|media\\-map\\-caption\\-writer|media\\-niche\\-video\\-idea\\-generator|media\\-pitch\\-to\\-broadcaster|media\\-podcast\\-media\\-kit\\-generator|media\\-podcast\\-show\\-notes\\-writer|media\\-podcast\\-to\\-radio\\-adapter|media\\-presenter\\-briefing\\-writer|media\\-publication\\-history\\-finder|media\\-scene\\-writer|media\\-script\\-style\\-guide\\-checker|media\\-seo\\-meta\\-description\\-writer|media\\-shorts\\-script\\-adapter|media\\-solo\\-episode\\-script|media\\-stand\\-up\\-script\\-writer|media\\-story\\-angle\\-finder|media\\-subtitle\\-translator|media\\-subtitles\\-rewriter|media\\-transcript\\-cleanup|media\\-transcript\\-timecoder|media\\-voice\\-over\\-translator)$",
+   "content/video"
+  ],
+  [
+   "^(fiction\\-beta\\-reader\\-panel|fiction\\-character\\-card\\-builder|fiction\\-continuity\\-editor|fiction\\-copy\\-editor|fiction\\-developmental\\-editor|fiction\\-dialogue\\-gym|fiction\\-line\\-editor|fiction\\-prose\\-rhythm|fiction\\-psychic\\-distance|fiction\\-reverse\\-character\\-cards|fiction\\-scene\\-architecture|fiction\\-workshop\\-critique|media\\-ab\\-social\\-post\\-tester|media\\-ab\\-title\\-test\\-brief|media\\-ai\\-writing\\-detox|media\\-alert\\-writer|media\\-alt\\-text\\-writer|media\\-article\\-summary\\-writer|media\\-audience\\-feedback\\-summarizer|media\\-audience\\-persona\\-builder|media\\-author\\-bio\\-writer|media\\-award\\-submission\\-writer|media\\-basic\\-statistics\\-calculator|media\\-beat\\-setup\\-guide|media\\-beat\\-sheet\\-builder|media\\-boilerplate\\-writer|media\\-call\\-to\\-action\\-generator|media\\-chapter\\-timestamps|media\\-clip\\-selection\\-brief|media\\-cms\\-metadata\\-writer|media\\-cold\\-open\\-writer|media\\-column\\-voice\\-adapter|media\\-community\\-post\\-generator|media\\-competitor\\-framing\\-analyzer|media\\-conflict\\-of\\-interest\\-brief|media\\-contact\\-info\\-researcher|media\\-content\\-arc\\-planner|media\\-contributor\\-credits\\-writer|media\\-copyright\\-holder\\-finder|media\\-corporate\\-structure\\-brief|media\\-coverage\\-gap\\-identifier|media\\-coverage\\-report\\-writer|media\\-coverage\\-review\\-brief|media\\-creative\\-commons\\-explainer|media\\-crisis\\-statement\\-writer|media\\-cross\\-country\\-data\\-comparer|media\\-crowdfunding\\-campaign\\-writer|media\\-cultural\\-adaptation\\-brief|media\\-dark\\-aesthetic\\-prompt|media\\-data\\-cleaning\\-brief|media\\-data\\-table\\-formatter|media\\-data\\-viz\\-narrative\\-writer|media\\-debate\\-state\\-summary|media\\-demographic\\-data\\-brief|media\\-dialogue\\-polisher|media\\-disclosure\\-assessment|media\\-distributor\\-outreach\\-email|media\\-document\\-analysis\\-summary|media\\-document\\-authenticity\\-checker|media\\-docx|media\\-edition\\-writer|media\\-equipment\\-list\\-generator|media\\-eu\\-document\\-access\\-builder|media\\-event\\-chronology\\-builder|media\\-event\\-timeline\\-compiler|media\\-expert\\-finder\\-brief|media\\-facebook\\-post\\-writer|media\\-faq\\-document\\-writer|media\\-feature\\-article\\-writer|media\\-festival\\-strategy\\-brief|media\\-festival\\-synopsis\\-writer|media\\-footnotes\\-formatter|media\\-format\\-converter\\-brief|media\\-gdpr\\-data\\-handling\\-note|media\\-guest\\-outreach\\-email|media\\-hashtag\\-strategy\\-writer|media\\-historical\\-precedent\\-finder|media\\-holding\\-statement\\-writer|media\\-hook\\-generator|media\\-house\\-style\\-enforcer|media\\-internal\\-memo\\-writer|media\\-jargon\\-flagger|media\\-jargon\\-translator|media\\-journal\\-landscape\\-guide|media\\-landing\\-page\\-copy\\-writer|media\\-legal\\-risk\\-checker|media\\-location\\-request\\-letter|media\\-location\\-scout\\-brief|media\\-meta\\-analysis\\-finder|media\\-multi\\-author\\-harmonizer|media\\-niche\\-positioning\\-brief|media\\-obituary\\-writer|media\\-official\\-data\\-finder|media\\-one\\-pager\\-writer|media\\-op\\-ed\\-writer|media\\-paragraph\\-clarity\\-rewriter|media\\-passive\\-voice\\-checker|media\\-pdf|media\\-pdf\\-table\\-extractor\\-brief|media\\-performance\\-report\\-writer|media\\-person\\-biography\\-brief|media\\-picture\\-lock\\-checklist|media\\-platform\\-distribution\\-advisor|media\\-policy\\-decision\\-maker\\-mapper|media\\-polling\\-analysis\\-writer|media\\-press\\-release\\-translator|media\\-print\\-web\\-reformatter|media\\-prior\\-statements\\-researcher|media\\-production\\-schedule\\-writer|media\\-production\\-status\\-update\\-writer|media\\-project\\-memory|media\\-public\\-database\\-guide|media\\-publication\\-timing\\-advisor|media\\-pull\\-quote\\-selector|media\\-push\\-notification\\-writer|media\\-re\\-engagement\\-email\\-writer|media\\-reader\\-comments\\-analyzer|media\\-redundancy\\-checker|media\\-referral\\-copy\\-writer|media\\-regional\\-variant\\-adapter|media\\-release\\-form\\-writer|media\\-retracted\\-papers\\-checker|media\\-review\\-writer|media\\-rights\\-clearance\\-checklist|media\\-running\\-order\\-builder|media\\-scientific\\-consensus\\-brief|media\\-scientific\\-paper\\-summarizer|media\\-seo\\-title\\-optimizer|media\\-series\\-bible\\-generator|media\\-series\\-recap\\-writer|media\\-sign\\-off\\-writer|media\\-skill\\-creator|media\\-social\\-media\\-excerpt|media\\-social\\-post\\-translator|media\\-speaker\\-notes\\-writer|media\\-speech\\-writer|media\\-spokesperson\\-briefing\\-note|media\\-statistics\\-explainer|media\\-statistics\\-researcher|media\\-structure\\-flow\\-checker|media\\-structure\\-improvement\\-advisor|media\\-study\\-methodology\\-evaluator|media\\-style\\-guide\\-formatter|media\\-subject\\-line\\-writer|media\\-table\\-of\\-contents\\-writer|media\\-tag\\-keyword\\-generator|media\\-target\\-audience\\-definer|media\\-teaser\\-block\\-writer|media\\-text\\-condenser|media\\-text\\-expander|media\\-thread\\-writer|media\\-tone\\-consistency\\-checker|media\\-tone\\-rewriter|media\\-topic\\-background\\-brief|media\\-topic\\-glossary\\-writer|media\\-translation\\-glossary\\-builder|media\\-translation\\-reviewer|media\\-travel\\-logistics\\-brief|media\\-treatment\\-writer|media\\-trend\\-identifier|media\\-trending\\-topics\\-brief|media\\-web\\-section\\-splitter|media\\-youtube\\-media\\-kit\\-generator|practice\\-brand\\-guidelines|practice\\-content\\-style\\-guide|practice\\-database\\-schema\\-design|practice\\-design\\-critique|practice\\-design\\-system\\-generate|practice\\-email\\-campaign|practice\\-experiment\\-designer|practice\\-influencer\\-brief|practice\\-media\\-pitch|practice\\-photo\\-library\\-rescue|practice\\-photo\\-shot\\-list|practice\\-photography\\-quote\\-and\\-licence|practice\\-podcast\\-edit\\-notes|practice\\-podcast\\-episode\\-outline|practice\\-podcast\\-season\\-plan|practice\\-podcast\\-trailer\\-script|practice\\-press\\-release|practice\\-rehab\\-programme\\-design|practice\\-short\\-form\\-script)$",
+   "content/writing"
+  ],
+  [
+   "^(asgard\\-data\\-financial\\-analysis|asgard\\-stat\\-causal\\-inference|asgard\\-stat\\-hypothesis\\-testing|cx\\-contact\\-driver\\-taxonomy|cx\\-conversation\\-embedding\\-pipeline|cx\\-conversation\\-schema|cx\\-dashboard\\-review|cx\\-data\\-flow\\-review|cx\\-data\\-minimisation\\-review|cx\\-executive\\-reporting|cx\\-metric\\-definition\\-registry|cx\\-metric\\-movement\\-decomposition|cx\\-narrative\\-reporting|cx\\-recurring\\-report\\-spec|cx\\-schema\\-evolution|cx\\-tag\\-taxonomy\\-hygiene|cx\\-training\\-data\\-eligibility|cx\\-volume\\-forecasting|cx\\-warehouse\\-modeling|journalism\\-finishing\\-a\\-development\\-branch|journalism\\-mobile\\-debugging|journalism\\-security\\-checklist|journalism\\-systematic\\-debugging|journalism\\-tv\\-debloat|journalism\\-zero\\-build\\-frontend)$",
+   "data/analysis"
+  ],
+  [
+   "^(field\\-api\\-design\\-rest\\-resource\\-modeling\\-rpc|field\\-bioinformatics\\-variant\\-calling\\-sop|field\\-css\\-design\\-systems\\-responsive\\-layout\\-system|field\\-digital\\-services\\-public\\-interest\\-procurement|field\\-fundraising\\-governance\\-donor\\-stewardship\\-tiers|field\\-ops\\-planning\\-maintenance\\-planning\\-basics|field\\-study\\-design\\-control\\-condition\\-design|field\\-suppliers\\-freight\\-freight\\-cost\\-audit|practice\\-annual\\-meeting\\-pack|practice\\-archival\\-finding\\-aid|practice\\-auto\\-repair\\-estimate\\-decoder|practice\\-board\\-minutes|practice\\-board\\-pre\\-read|practice\\-book\\-chapter\\-outline|practice\\-briefing\\-note|practice\\-business\\-idea\\-validator|practice\\-candidate\\-scorecard|practice\\-capacity\\-planning|practice\\-cell\\-capacity\\-planning\\-note|practice\\-climate\\-risk\\-assessment|practice\\-collection\\-weeding\\-rationale|practice\\-competitor\\-signal\\-tracker|practice\\-control\\-centre\\-shift\\-handover|practice\\-crew\\-briefing\\-sheet|practice\\-data\\-cleaning\\-pass|practice\\-declutter\\-by\\-room|practice\\-deliberate\\-practice\\-plan|practice\\-demand\\-forecast\\-review|practice\\-discovery\\-call\\-prep|practice\\-email\\-triage|practice\\-exhibition\\-label\\-writer|practice\\-explain\\-simply|practice\\-fact\\-check\\-pass|practice\\-feature\\-definition\\-spec|practice\\-first\\-article\\-inspection\\-summary|practice\\-first\\-hire\\-plan|practice\\-functional\\-assessment\\-prep|practice\\-gemba\\-walk\\-to\\-actions|practice\\-grid\\-connection\\-application\\-summary|practice\\-meeting\\-prep\\-pack|practice\\-multi\\-agency\\-meeting\\-minutes|practice\\-okr\\-builder|practice\\-pastoral\\-visit\\-notes|practice\\-personal\\-operating\\-manual|practice\\-prior\\-authorization\\-letter|practice\\-production\\-shift\\-handover|practice\\-rate\\-card|practice\\-review\\-response|practice\\-reviewer\\-rebuttal\\-letter|practice\\-risk\\-register|practice\\-roadmap\\-narrative|practice\\-sop\\-writer|practice\\-stakeholder\\-influence\\-mapper|practice\\-studio\\-class\\-timetable|practice\\-subtitle\\-caption|practice\\-word\\-document)$",
+   "delivery/collaboration"
+  ],
+  [
+   "^(unreal\\-ue\\-actor\\-component\\-architecture|unreal\\-ue\\-ai\\-navigation|unreal\\-ue\\-animation\\-system|unreal\\-ue\\-async\\-threading|unreal\\-ue\\-audio\\-system|unreal\\-ue\\-blueprint\\-cpp\\-interop|unreal\\-ue\\-character\\-movement|unreal\\-ue\\-cpp\\-foundations|unreal\\-ue\\-data\\-assets\\-tables|unreal\\-ue\\-editor\\-tools|unreal\\-ue\\-game\\-features|unreal\\-ue\\-gameplay\\-abilities|unreal\\-ue\\-gameplay\\-cameras|unreal\\-ue\\-gameplay\\-framework|unreal\\-ue\\-gameplay\\-tags\\-messaging|unreal\\-ue\\-mass\\-entity|unreal\\-ue\\-materials\\-rendering|unreal\\-ue\\-module\\-build\\-system|unreal\\-ue\\-mover|unreal\\-ue\\-networking\\-replication|unreal\\-ue\\-physics\\-collision|unreal\\-ue\\-procedural\\-generation|unreal\\-ue\\-project\\-context|unreal\\-ue\\-sequencer\\-cinematics|unreal\\-ue\\-serialization\\-savegames|unreal\\-ue\\-state\\-trees|unreal\\-ue\\-testing\\-debugging|unreal\\-ue\\-ui\\-umg\\-slate|unreal\\-ue\\-world\\-level\\-streaming)$",
+   "design/games"
+  ],
+  [
+   "^(asgard\\-biz\\-pricing\\-strategy|asgard\\-ux\\-heuristic)$",
+   "design/interface"
+  ],
+  [
+   "^(openmed\\-dicom\\-basics\\-explainer|openmed\\-geriatric\\-falls\\-risk\\-educator|openmed\\-health\\-equity\\-impact\\-checklist|openmed\\-implementation\\-framework\\-educator|openmed\\-outbreak\\-investigation\\-checklist|openmed\\-outbreak\\-modeling\\-educator|openmed\\-pediatric\\-growth\\-reference\\-educator|openmed\\-psychiatric\\-case\\-vignette\\-educator|openmed\\-public\\-health\\-indicator\\-table\\-builder|openmed\\-quality\\-improvement\\-aim\\-statement|openmed\\-simulation\\-scenario\\-designer|openmed\\-teach\\-back\\-script\\-writer|practice\\-behavior\\-intervention\\-plan|practice\\-engineering\\-hiring\\-rubric|practice\\-exam\\-study\\-plan|practice\\-iep\\-goal\\-writer|practice\\-learning\\-outcome\\-spec|practice\\-lesson\\-plan\\-builder|practice\\-quiz\\-generator|practice\\-scholarship\\-essay|practice\\-spaced\\-repetition\\-setup|practice\\-student\\-feedback|practice\\-study\\-notes\\-synthesizer|practice\\-teaching\\-lesson\\-plan|practice\\-user\\-interview\\-synthesis|teaching\\-assessment\\-architect|teaching\\-bilingual\\-courseware|teaching\\-cohort\\-analyst|teaching\\-course\\-designer|teaching\\-deck\\-studio|teaching\\-lab\\-forge|teaching\\-lesson\\-builder|teaching\\-media\\-scripter|teaching\\-pipeline|teaching\\-reflector|teaching\\-student\\-mentor|teaching\\-submission\\-auditor|teaching\\-ta\\-coordinator)$",
+   "education/design"
+  ],
+  [
+   "^(privacy\\-age\\-gating\\-services|privacy\\-age\\-verification\\-methods|privacy\\-automating\\-storage\\-limitation\\-controls|privacy\\-children\\-data\\-minimization|privacy\\-children\\-deletion\\-requests|privacy\\-children\\-privacy\\-notice|privacy\\-children\\-profiling\\-limits|privacy\\-data\\-lineage\\-tracking|privacy\\-managing\\-consent\\-for\\-children)$",
+   "education/platforms"
+  ],
+  [
+   "^(expert\\-aerodynamicist|expert\\-aeronautical\\-engineer|expert\\-bridge\\-engineer|expert\\-building\\-science\\-engineer|expert\\-coastal\\-engineer|expert\\-computer\\-hardware\\-engineer|expert\\-computer\\-vision\\-scientist|expert\\-earthquake\\-engineer|expert\\-fire\\-protection\\-engineer|expert\\-geotechnical\\-engineer|expert\\-geotechnical\\-scientist|expert\\-hydraulic\\-engineer|expert\\-structural\\-engineer|expert\\-traffic\\-engineer|expert\\-transportation\\-engineer|expert\\-wind\\-engineering\\-specialist)$",
+   "engineering/civil"
+  ],
+  [
+   "^(expert\\-air\\-quality\\-scientist|expert\\-brain\\-computer\\-interface\\-engineer|expert\\-edge\\-embedded\\-ai\\-engineer|expert\\-electrical\\-engineer|expert\\-electromagnetics\\-engineer|expert\\-electronics\\-engineer|expert\\-energy\\-storage\\-battery\\-scientist|expert\\-fpga\\-engineer|expert\\-geomagnetist|expert\\-integrated\\-circuit\\-designer|expert\\-microelectronics\\-engineer|expert\\-network\\-scientist|expert\\-petroleum\\-reservoir\\-engineer|expert\\-photovoltaics\\-solar\\-cell\\-scientist|expert\\-power\\-electronics\\-engineer|expert\\-psycholinguist|expert\\-rf\\-microwave\\-engineer|expert\\-sensor\\-engineer|expert\\-surveyor\\-geomatics\\-engineer|expert\\-vlsi\\-chip\\-design\\-engineer)$",
+   "engineering/electronics"
+  ],
+  [
+   "^(asgard\\-algo\\-mfg\\-spc|asgard\\-mfg\\-oee\\-analysis|asgard\\-mfg\\-production\\-planning|asgard\\-mfg\\-supplier\\-scorecard|controller\\-bom\\-master\\-data\\-audit|controller\\-cash\\-flow\\-forecast\\-13\\-week|controller\\-co\\-packer\\-reconciliation|controller\\-consolidation|controller\\-eo\\-inventory\\-reserve|controller\\-inventory\\-reconciliation|controller\\-manufacturing\\-variance\\-analysis|controller\\-three\\-way\\-match|expert\\-additive\\-manufacturing\\-engineer|expert\\-control\\-systems\\-engineer|expert\\-electric\\-machines\\-engineer|expert\\-embedded\\-systems\\-engineer|expert\\-fluid\\-mechanics\\-engineer|expert\\-industrial\\-engineer|expert\\-instrumentation\\-engineer|expert\\-machine\\-learning\\-engineer|expert\\-machine\\-learning\\-researcher|expert\\-manufacturing\\-engineer|expert\\-marine\\-engineer|expert\\-power\\-systems\\-engineer|expert\\-precision\\-engineering\\-specialist|expert\\-process\\-engineer|expert\\-quality\\-six\\-sigma\\-engineer|expert\\-reliability\\-engineer|expert\\-systems\\-engineer|expert\\-turbomachinery\\-engineer|lab\\-iso\\-17025\\-de|manufacturing\\-ai\\-readiness|manufacturing\\-cert\\-and\\-inspection\\-check|manufacturing\\-containment\\-scoping|manufacturing\\-control\\-chart\\-rules|manufacturing\\-corrective\\-preventive\\-action|manufacturing\\-correlation\\-interpretation|manufacturing\\-correlations\\-categorical|manufacturing\\-correlations\\-continuous|manufacturing\\-cycle\\-time\\-analysis|manufacturing\\-distributions\\-continuous|manufacturing\\-distributions\\-discrete|manufacturing\\-doe\\-generation|manufacturing\\-downtime\\-analysis|manufacturing\\-erp\\-report\\-analyzer|manufacturing\\-fishbone\\-generation|manufacturing\\-five\\-why\\-root\\-cause|manufacturing\\-idle\\-time\\-reduction|manufacturing\\-measurement\\-system\\-analysis|manufacturing\\-pfmea\\-generation|manufacturing\\-process\\-window\\-discovery|manufacturing\\-rfq\\-intake\\-and\\-quote\\-prep|manufacturing\\-spc\\-capability|manufacturing\\-throughput\\-analysis|manufacturing\\-yield\\-analysis)$",
+   "engineering/industrial"
+  ],
+  [
+   "^(expert\\-biomaterials\\-scientist|expert\\-biomedical\\-engineer|expert\\-composites\\-engineer|expert\\-materials\\-scientist|expert\\-metallurgist|expert\\-semiconductor\\-materials\\-scientist|expert\\-tribologist|expert\\-welding\\-joining\\-engineer)$",
+   "engineering/materials"
+  ],
+  [
+   "^(expert\\-aerospace\\-engineer|expert\\-astronautical\\-engineer|expert\\-automotive\\-engineer|expert\\-bioprocess\\-microbiologist|expert\\-chemical\\-engineer|expert\\-combustion\\-engineer|expert\\-crystal\\-growth\\-specialist|expert\\-environmental\\-engineer|expert\\-fluid\\-dynamicist|expert\\-formal\\-methods\\-researcher|expert\\-heat\\-transfer\\-engineer|expert\\-hvac\\-engineer|expert\\-industrial\\-ecologist|expert\\-life\\-cycle\\-assessment\\-analyst|expert\\-mechanical\\-design\\-engineer|expert\\-mechanical\\-engineer|expert\\-mechatronics\\-engineer|expert\\-natural\\-language\\-processing\\-scientist|expert\\-naval\\-architect|expert\\-nuclear\\-engineer|expert\\-pollution\\-control\\-engineer|expert\\-propulsion\\-engineer|expert\\-robotics\\-engineer|expert\\-robotics\\-scientist|expert\\-separation\\-processes\\-engineer|expert\\-sustainability\\-scientist|expert\\-systems\\-biologist|expert\\-taxonomist\\-systematist|expert\\-thermodynamics\\-engineer|expert\\-vibration\\-dynamics\\-engineer)$",
+   "engineering/mechanical"
+  ],
+  [
+   "^(dental\\-author\\-disclosures|dental\\-clinical\\-evidence\\-reviewer|dental\\-content\\-creator|dental\\-evidence\\-report\\-artifact|dental\\-evidence\\-retriever|dental\\-image\\-generator|dental\\-paper\\-fetch|dental\\-research\\-critic|dental\\-statistical\\-forensics|expert\\-anesthesiologist|expert\\-audiologist|expert\\-cardiologist|expert\\-clinical\\-embryologist|expert\\-clinical\\-epidemiologist|expert\\-clinical\\-laboratory\\-scientist|expert\\-clinical\\-microbiologist|expert\\-clinical\\-trial\\-scientist|expert\\-critical\\-care\\-researcher|expert\\-dentist\\-scientist|expert\\-dermatologist|expert\\-digital\\-pathology\\-scientist|expert\\-emergency\\-medicine\\-researcher|expert\\-endocrinologist|expert\\-environmental\\-health\\-scientist|expert\\-epidemiologist|expert\\-exercise\\-physiologist|expert\\-gene\\-therapy\\-scientist|expert\\-gerontologist|expert\\-global\\-health\\-researcher|expert\\-health\\-economist|expert\\-health\\-informatician|expert\\-hematologist|expert\\-hepatologist|expert\\-immunotherapy\\-scientist|expert\\-medical\\-mycologist|expert\\-medical\\-parasitologist|expert\\-molecular\\-pathologist|expert\\-neuroendocrinologist|expert\\-neurologist|expert\\-nuclear\\-medicine\\-scientist|expert\\-nutrition\\-scientist|expert\\-oncologist|expert\\-ophthalmologist|expert\\-palliative\\-care\\-researcher|expert\\-physician\\-scientist|expert\\-plant\\-pathologist|expert\\-public\\-health\\-scientist|expert\\-radiologist|expert\\-regenerative\\-medicine\\-scientist|expert\\-rehabilitation\\-scientist|expert\\-sleep\\-scientist|expert\\-sports\\-scientist|expert\\-surgeon\\-scientist|expert\\-translational\\-researcher|expert\\-veterinary\\-epidemiologist|field\\-practice\\-ops\\-controlled\\-drug\\-log|field\\-quality\\-informatics\\-patient\\-teach\\-back|imaging\\-radiology\\-report\\-analysis|openmedica\\-lab\\-result\\-interpreter|openmedica\\-surgical\\-procedure\\-planner|openmedica\\-surgical\\-safety\\-checklist|practice\\-client\\-discharge\\-notes|practice\\-clinical\\-supervision\\-prep|practice\\-clinical\\-trial\\-protocol|practice\\-controlled\\-substance\\-audit|practice\\-dental\\-clinical\\-note|practice\\-dental\\-emergency\\-triage|practice\\-dental\\-referral\\-letter|practice\\-discharge\\-summary|practice\\-equipment\\-calibration\\-record|practice\\-gp\\-specialist\\-referral\\-letter|practice\\-health\\-inspection\\-prep|practice\\-lab\\-deviation\\-record|practice\\-lab\\-notebook\\-entry|practice\\-lab\\-sop\\-from\\-practice|practice\\-medication\\-management\\-system|practice\\-medication\\-therapy\\-review|practice\\-nursing\\-care\\-plan|practice\\-nursing\\-incident\\-report|practice\\-nursing\\-shift\\-handover|practice\\-pharmacy\\-counselling\\-script|practice\\-physio\\-discharge\\-summary|practice\\-therapy\\-referrer\\-letter|practice\\-treatment\\-plan\\-estimate|practice\\-treatment\\-plan\\-presentation)$",
+   "health/clinical"
+  ],
+  [
+   "^(heor\\-ch\\-analysenliste\\-application|heor\\-ch\\-klv\\-forms|heor\\-ch\\-migel\\-application|heor\\-economic\\-modeling|heor\\-eurhta\\-report|heor\\-hta\\-quality\\-check|heor\\-jev\\-screen|heor\\-prisma\\-review|heor\\-regulation\\-navigator|heor\\-tariff\\-scout|openmed\\-model\\-card\\-drafter|openmedica\\-fda\\-510k\\-documentation|openmedica\\-radiation\\-exposure\\-tracker)$",
+   "health/devices"
+  ],
+  [
+   "^(counsel\\-mi|openmedica\\-phq9\\-depression\\-screening)$",
+   "health/mental"
+  ],
+  [
+   "^(job\\-dent\\-treatment\\-plan\\-letter|job\\-diet\\-nutrition\\-assessment)$",
+   "health/nursing"
+  ],
+  [
+   "^(openmedica\\-drug\\-interaction\\-checker)$",
+   "health/pharmacy"
+  ],
+  [
+   "^(clinical\\-stats\\-propensity\\-score\\-matching\\-iptw|epi\\-spatial\\-analysis\\-inla|medsci\\-batch\\-cohort|medsci\\-calc\\-sample\\-size|medsci\\-check\\-reporting|medsci\\-clean\\-data|medsci\\-cross\\-national|medsci\\-deidentify|medsci\\-find\\-cohort\\-gap|medsci\\-generate\\-codebook|medsci\\-grant\\-builder|medsci\\-intake\\-project|medsci\\-ma\\-scout|medsci\\-manage\\-project|medsci\\-meta\\-analysis|medsci\\-publish\\-skill|openmed\\-ai\\-bias\\-audit\\-planner|openmed\\-assessment\\-blueprint\\-helper|openmed\\-cardiology\\-trial\\-endpoint\\-educator|openmed\\-case\\-report\\-form\\-designer|openmed\\-causal\\-diagram\\-builder|openmed\\-confounder\\-list\\-generator|openmed\\-consent\\-form\\-drafter|openmed\\-consent\\-simplifier|openmed\\-data\\-extraction\\-table\\-generator|openmed\\-data\\-quality\\-checklist|openmed\\-dct\\-planning\\-checklist|openmed\\-deidentification\\-checklist|openmed\\-diagnostic\\-accuracy\\-study\\-planner|openmed\\-diagnostic\\-ai\\-evaluation\\-checklist|openmed\\-effect\\-estimate\\-explainer|openmed\\-eligibility\\-parser|openmed\\-ethics\\-submission\\-checklist|openmed\\-grade\\-assessment\\-helper|openmed\\-health\\-economics\\-checklist|openmed\\-health\\-literacy\\-reviewer|openmed\\-healthcare\\-ai\\-safety\\-checklist|openmed\\-inclusion\\-exclusion\\-generator|openmed\\-journal\\-club\\-prep\\-helper|openmed\\-mcq\\-generator|openmed\\-medical\\-figure\\-builder|openmed\\-meta\\-analysis\\-planner|openmed\\-missing\\-data\\-strategy\\-checklist|openmed\\-osce\\-station\\-generator|openmed\\-pico\\-extractor|openmed\\-plain\\-language\\-trial\\-summary|openmed\\-prisma\\-flow\\-helper|openmed\\-protocol\\-amendment\\-checklist|openmed\\-protocol\\-outline\\-helper|openmed\\-protocol\\-to\\-data\\-dictionary|openmed\\-publication\\-ethics\\-checklist|openmed\\-pubmed\\-search\\-builder|openmed\\-randomization\\-allocation\\-helper|openmed\\-redcap\\-field\\-generator|openmed\\-regression\\-modeling\\-helper|openmed\\-research\\-question\\-builder|openmed\\-review\\-registration\\-helper|openmed\\-risk\\-of\\-bias\\-assistant|openmed\\-root\\-cause\\-analysis\\-worksheet|openmed\\-sample\\-size\\-rationale\\-helper|openmed\\-scoping\\-review\\-checklist|openmed\\-spirit\\-checklist\\-helper|openmed\\-statistical\\-analysis\\-plan\\-template|openmed\\-strobe\\-checklist\\-helper|openmed\\-survey\\-design\\-checklist|openmed\\-survival\\-analysis\\-explainer|openmedica\\-clinical\\-differential\\-diagnosis|openmedica\\-clinical\\-guideline\\-navigator|openmedica\\-emergency\\-triage\\-protocols|openmedica\\-outbreak\\-investigation)$",
+   "health/research"
+  ],
+  [
+   "^(clinical\\-stats\\-clinical\\-table1\\-generator|clinical\\-stats\\-shift\\-work\\-ics\\-planner|hse\\-anz\\-healthcare\\-specialist|hse\\-anz\\-psychosocial\\-risk\\-specialist|hse\\-chemical\\-exposure\\-register|hse\\-ergonomics\\-assessment|hse\\-psychosocial\\-risk\\-assessment|openmed\\-clinical\\-coding\\-helper|openmed\\-data\\-sharing\\-plan\\-builder|openmed\\-ehr\\-cohort\\-definition\\-checklist|openmed\\-fhir\\-resource\\-explainer|openmed\\-handover\\-communication\\-aid|openmed\\-omop\\-cdm\\-mapper|openmed\\-oncology\\-response\\-criteria\\-helper|openmed\\-pharmacovigilance\\-narrative\\-writer|openmed\\-privacy\\-impact\\-assessment\\-helper|openmed\\-rwe\\-suitability\\-checklist|openmed\\-soap\\-note\\-structurer|openmed\\-structured\\-radiology\\-report\\-drafter|openmed\\-synthetic\\-case\\-generator|openmed\\-terminology\\-systems\\-explainer|openmed\\-trial\\-registry\\-search\\-helper|openmed\\-variant\\-nomenclature\\-explainer|openmedica\\-fhir\\-data\\-access|openmedica\\-icd10\\-code\\-lookup|openmedica\\-iec\\-62304\\-compliance|openmedica\\-medication\\-administration\\-safety|privacy\\-employee\\-health\\-data|privacy\\-health\\-data\\-dpia|privacy\\-hipaa\\-mobile\\-health|privacy\\-telehealth\\-privacy)$",
+   "health/services"
+  ],
+  [
+   "^(expert\\-animal\\-geneticist\\-breeder|expert\\-animal\\-scientist|expert\\-aquaculture\\-scientist|expert\\-fisheries\\-scientist|expert\\-poultry\\-scientist|expert\\-veterinary\\-microbiologist)$",
+   "health/veterinary"
+  ],
+  [
+   "^(practice\\-accessible\\-travel\\-planner|practice\\-company\\-event\\-ops|practice\\-eulogy\\-and\\-obituary\\-writer|practice\\-event\\-budget\\-plan|practice\\-event\\-run\\-of\\-show|practice\\-event\\-safety\\-plan|practice\\-event\\-vendor\\-brief|practice\\-group\\-trip\\-negotiator|practice\\-guest\\-incident\\-log|practice\\-podcast\\-guest\\-prep\\-brief|practice\\-trip\\-planner)$",
+   "hospitality/events"
+  ],
+  [
+   "^(field\\-bar\\-program\\-bar\\-inventory\\-control|field\\-bar\\-program\\-cocktail\\-spec\\-cards|field\\-guest\\-experience\\-service\\-recovery\\-flow|field\\-kitchen\\-consistency\\-food\\-safety\\-log\\-discipline|field\\-kitchen\\-consistency\\-recipe\\-standardization|field\\-service\\-flow\\-allergen\\-communication|job\\-chef\\-haccp\\-plan|job\\-dish\\-chemical\\-safety\\-card|job\\-hkps\\-chemical\\-safety\\-sheet|job\\-locker\\-cleaning\\-rounds\\-log|job\\-prepwork\\-batch\\-recipe\\-scaler|practice\\-meal\\-prep\\-os|restaurant\\-food\\-safety\\-temperature\\-logs|restaurant\\-guest\\-review\\-replies|restaurant\\-menu\\-engineering|restaurant\\-recipe\\-costing|restaurant\\-skill|restaurant\\-staff\\-rota\\-check|restaurant\\-stock\\-par\\-ordering|wine\\-fact\\-guard|wine\\-house\\-somm|wine\\-list\\-audit)$",
+   "hospitality/kitchen"
+  ],
+  [
+   "^(vacationrental\\-bookings\\-reservations|vacationrental\\-finance\\-trust|vacationrental\\-guest\\-experience|vacationrental\\-housekeeping\\-maintenance|vacationrental\\-owner\\-relations)$",
+   "hospitality/lodging"
+  ],
+  [
+   "^(cx\\-article\\-effectiveness|cx\\-content\\-consolidation|cx\\-internal\\-vs\\-external\\-knowledge|cx\\-knowledge\\-from\\-conversations|cx\\-knowledge\\-lifecycle|cx\\-performance\\-documentation|cx\\-self\\-service\\-funnel)$",
+   "knowledge/bases"
+  ],
+  [
+   "^(archive\\-digital\\-preservation)$",
+   "knowledge/heritage"
+  ],
+  [
+   "^(privacy\\-ai\\-act\\-high\\-risk\\-docs|privacy\\-ai\\-automated\\-decisions|privacy\\-ai\\-bias\\-special\\-category|privacy\\-ai\\-data\\-retention|privacy\\-ai\\-data\\-subject\\-rights|privacy\\-ai\\-deployment\\-checklist|privacy\\-ai\\-dpia|privacy\\-ai\\-federated\\-learning|privacy\\-ai\\-model\\-privacy\\-audit|privacy\\-ai\\-privacy\\-assessment|privacy\\-ai\\-privacy\\-impact\\-template|privacy\\-ai\\-privacy\\-inference|privacy\\-ai\\-training\\-data\\-class|privacy\\-ai\\-training\\-lawfulness|privacy\\-ai\\-transparency\\-reqs|privacy\\-ai\\-vendor\\-privacy\\-due|privacy\\-biometric\\-dpia|privacy\\-employee\\-biometric\\-data|privacy\\-healthcare\\-ai\\-privacy|privacy\\-llm\\-output\\-privacy\\-risk)$",
+   "law/ai"
+  ],
+  [
+   "^(cx\\-regulated\\-advice\\-boundary|cx\\-regulatory\\-reporting\\-pack|grc\\-ccpa|grc\\-cis\\-controls|grc\\-cmmc|grc\\-csrd|grc\\-cyber\\-essentials|grc\\-dora|grc\\-dpdpa|grc\\-ear|grc\\-eu\\-ai\\-act|grc\\-eu\\-cra|grc\\-fedramp|grc\\-gdpr\\-compliance|grc\\-hipaa\\-compliance|grc\\-ism|grc\\-iso27701|grc\\-iso42001|grc\\-itar|grc\\-lgpd|grc\\-nis2|grc\\-nist\\-800\\-53|grc\\-nzism|grc\\-pci\\-compliance|grc\\-saudi\\-arabia\\-grc|grc\\-section\\-508|grc\\-sox\\-itgc|grc\\-swift\\-csp|grc\\-tisax|grc\\-tprm|grc\\-tsa\\-compliance|grc\\-uae\\-grc|grc\\-vn\\-pdpl|grc\\-wcag|privacy\\-audit\\-evidence\\-collect|privacy\\-audit\\-follow\\-up\\-verify|privacy\\-audit\\-remediation\\-program|privacy\\-audit\\-report\\-writing|privacy\\-audit\\-risk\\-assessment|privacy\\-audit\\-sampling\\-methods|privacy\\-automated\\-ropa\\-generation|privacy\\-byod\\-privacy\\-policy|privacy\\-classification\\-policy|privacy\\-cookie\\-audit|privacy\\-cookie\\-consent\\-ab\\-audit|privacy\\-cookie\\-lifetime\\-audit|privacy\\-dpia\\-register\\-mgmt|privacy\\-gdpr\\-accountability|privacy\\-gdpr\\-certification\\-scheme|privacy\\-gdpr\\-compliance\\-audit|privacy\\-gdpr\\-policy\\-framework|privacy\\-group\\-structure\\-ropa|privacy\\-hipaa\\-employee\\-training|privacy\\-internal\\-privacy\\-audit|privacy\\-maturity\\-model|privacy\\-preparing\\-iso\\-31700\\-certification|privacy\\-program\\-metrics|privacy\\-ropa\\-250\\-exemption|privacy\\-ropa\\-completeness\\-audit|privacy\\-ropa\\-dpia\\-linkage|privacy\\-ropa\\-executive\\-dashboard|privacy\\-ropa\\-maintenance\\-workflow|privacy\\-ropa\\-tool\\-integration|trestle\\-authoring\\-workflow|trestle\\-compliance\\-pipeline|trestle\\-control\\-implementation|trestle\\-governance|trestle\\-jinja\\-templating|trestle\\-oscal\\-document\\-engineering|trestle\\-poam|trestle\\-task\\-system|trestle\\-validation|trestle\\-workspace)$",
+   "law/compliance"
+  ],
+  [
+   "^(privacy\\-apac\\-transfers|privacy\\-bcr\\-establishment|privacy\\-connecticut\\-ctdpa|privacy\\-consent\\-for\\-transfers|privacy\\-dpa\\-drafting|privacy\\-dpa\\-inspection\\-prep|privacy\\-gdpr\\-dpa\\-cooperation|privacy\\-montana\\-mtdpa|privacy\\-pia\\-vendor\\-processing|privacy\\-prior\\-consultation\\-dpa|privacy\\-processor\\-ropa\\-creation|privacy\\-saas\\-vendor\\-inventory|privacy\\-scc\\-implementation|privacy\\-singapore\\-pdpa|privacy\\-sub\\-processor\\-management|privacy\\-thailand\\-pdpa|privacy\\-transfer\\-impact\\-assessment|privacy\\-transfer\\-records|privacy\\-uk\\-transfer\\-mechanisms|privacy\\-vcdpa\\-compliance|privacy\\-vendor\\-cert\\-acceptance|privacy\\-vendor\\-monitoring\\-program|privacy\\-vendor\\-privacy\\-audit|privacy\\-vendor\\-privacy\\-due\\-diligence|privacy\\-vendor\\-risk\\-scoring|privacy\\-vendor\\-termination\\-data)$",
+   "law/contracts"
+  ],
+  [
+   "^(legal\\-project\\-billing\\-cycle\\-manager|legal\\-project\\-budget\\-and\\-fee\\-manager|legal\\-project\\-collaboration\\-platform\\-advisor|legal\\-project\\-continuous\\-improvement\\-engine|legal\\-project\\-daily\\-briefing|legal\\-project\\-document\\-approval\\-tracker|legal\\-project\\-local\\-counsel\\-manager|legal\\-project\\-matter\\-drill\\-down|legal\\-project\\-matter\\-intake\\-scoping|legal\\-project\\-matter\\-plan\\-builder|legal\\-project\\-resource\\-planner|legal\\-project\\-risk\\-and\\-issues\\-manager|legal\\-project\\-scope\\-change\\-controller|legal\\-project\\-stakeholder\\-comms\\-planner|legal\\-project\\-status\\-report\\-drafter|legal\\-project\\-timeline\\-generator|legal\\-scholar\\-build\\-library|legal\\-scholar\\-build\\-zotero\\-library|legal\\-scholar\\-case\\-prep|legal\\-scholar\\-cite\\-check|legal\\-scholar\\-deep\\-research|legal\\-scholar\\-find\\-cite|legal\\-scholar\\-internal\\-proofread|legal\\-scholar\\-legal\\-research|legal\\-scholar\\-legal\\-research\\-memo|legal\\-scholar\\-proofread|practice\\-case\\-closure\\-summary|practice\\-claims\\-triage|practice\\-clause\\-explainer|practice\\-compliance\\-checklist|practice\\-content\\-calendar|practice\\-counsel\\-obligations\\-register|practice\\-court\\-report\\-structure|practice\\-delay\\-claim\\-letter|practice\\-demand\\-letter|practice\\-dispute\\-letter|practice\\-first\\-client\\-contract|practice\\-insurance\\-claim\\-appeal|practice\\-policy\\-memo|practice\\-social\\-work\\-case\\-note|practice\\-venue\\-contract\\-review|practice\\-witness\\-statement\\-writer)$",
+   "law/general"
+  ],
+  [
+   "^(privacy\\-42\\-cfr\\-part\\-2|privacy\\-adequacy\\-assessment|privacy\\-analytics\\-cookie\\-consent|privacy\\-apec\\-cbpr\\-cert|privacy\\-api\\-design|privacy\\-applying\\-privacy\\-design\\-patterns|privacy\\-australia\\-privacy\\-act|privacy\\-auto\\-data\\-discovery|privacy\\-auto\\-deletion\\-workflow|privacy\\-background\\-check\\-privacy|privacy\\-backup\\-retention\\-erasure|privacy\\-building\\-purpose\\-limitation\\-enforcement|privacy\\-canada\\-pipeda|privacy\\-china\\-pipl|privacy\\-cloud\\-migration\\-dpia|privacy\\-cloud\\-provider\\-assessment|privacy\\-cloud\\-retention\\-config|privacy\\-cnil\\-cookie\\-banner|privacy\\-colorado\\-cpa\\-compliance|privacy\\-comparing\\-pia\\-methodologies|privacy\\-conducting\\-gdpr\\-dpia|privacy\\-conducting\\-linddun\\-threat\\-modeling|privacy\\-conflicting\\-laws\\-mgmt|privacy\\-consent\\-platform\\-eval|privacy\\-consent\\-pref\\-center|privacy\\-consent\\-receipt\\-spec|privacy\\-consent\\-record\\-keeping|privacy\\-consent\\-withdrawal|privacy\\-continuous\\-compliance|privacy\\-cookie\\-consent\\-testing|privacy\\-cookieless\\-alternatives|privacy\\-coppa\\-compliance|privacy\\-cpra\\-sensitive\\-pi|privacy\\-criminal\\-data\\-handling|privacy\\-cross\\-jurisdiction\\-class|privacy\\-cross\\-jurisdiction\\-cookies|privacy\\-data\\-flow\\-mapping|privacy\\-data\\-inventory\\-mapping|privacy\\-data\\-labeling\\-system|privacy\\-data\\-localization|privacy\\-data\\-portability|privacy\\-data\\-sharing|privacy\\-delaware\\-dppa|privacy\\-designing\\-privacy\\-preserving\\-analytics|privacy\\-differential\\-privacy\\-prod|privacy\\-direct\\-collection\\-notice|privacy\\-double\\-opt\\-in\\-email|privacy\\-dpia\\-mitigation\\-plan|privacy\\-dpia\\-risk\\-scoring|privacy\\-dpia\\-stakeholder\\-consult|privacy\\-dsar\\-intake\\-system|privacy\\-edtech\\-privacy\\-assessment|privacy\\-eprivacy\\-essential\\-cookies|privacy\\-eu\\-code\\-of\\-conduct|privacy\\-eu\\-us\\-dpf\\-assessment|privacy\\-financial\\-retention|privacy\\-gdpr\\-codes\\-of\\-conduct|privacy\\-gdpr\\-doc\\-review|privacy\\-gdpr\\-eu\\-representative|privacy\\-gdpr\\-gap\\-analysis|privacy\\-gdpr\\-one\\-stop\\-shop|privacy\\-gdpr\\-parental\\-consent|privacy\\-gdpr\\-self\\-assessment|privacy\\-gdpr\\-valid\\-consent|privacy\\-global\\-privacy\\-control|privacy\\-google\\-consent\\-mode\\-v2|privacy\\-gpc\\-cookie\\-integration|privacy\\-hipaa\\-baa\\-management|privacy\\-hipaa\\-deidentification|privacy\\-hipaa\\-interoperability|privacy\\-hipaa\\-minimum\\-necessary|privacy\\-hipaa\\-research\\-privacy|privacy\\-hipaa\\-risk\\-analysis|privacy\\-hitech\\-act\\-privacy|privacy\\-implementing\\-data\\-minimization\\-architecture|privacy\\-implementing\\-data\\-protection\\-by\\-default|privacy\\-implementing\\-secure\\-multi\\-party\\-computation|privacy\\-iowa\\-consumer\\-privacy|privacy\\-japan\\-appi|privacy\\-joint\\-controller\\-art26|privacy\\-kentucky\\-kppa|privacy\\-korea\\-pipa|privacy\\-law\\-gap\\-analysis|privacy\\-law\\-monitoring|privacy\\-lawful\\-basis\\-assessment|privacy\\-legit\\-interest\\-vs\\-consent|privacy\\-legitimate\\-interest\\-lia|privacy\\-litigation\\-hold\\-mgmt|privacy\\-managing\\-consent\\-for\\-research|privacy\\-managing\\-mobile\\-app\\-consent|privacy\\-marketing\\-analytics\\-dpia|privacy\\-marketing\\-objection|privacy\\-metrics\\-dashboard|privacy\\-multi\\-jurisdiction\\-matrix|privacy\\-multi\\-state\\-compliance|privacy\\-new\\-tech\\-pia|privacy\\-nigeria\\-ndpr|privacy\\-nist\\-pf\\-communicate|privacy\\-nist\\-pf\\-control|privacy\\-nist\\-pf\\-govern|privacy\\-nist\\-privacy\\-identify|privacy\\-oregon\\-ocpa\\-compliance|privacy\\-personal\\-data\\-test|privacy\\-pia\\-review\\-cadence|privacy\\-pia\\-threshold\\-screening|privacy\\-pii\\-detection\\-pipeline|privacy\\-pii\\-in\\-unstructured|privacy\\-pseudo\\-vs\\-anon\\-data|privacy\\-purpose\\-based\\-access|privacy\\-record\\-linkage|privacy\\-regulatory\\-complaints|privacy\\-remote\\-work\\-monitoring|privacy\\-restriction\\-of\\-processing|privacy\\-retention\\-exception\\-mgmt|privacy\\-retention\\-impact\\-assess|privacy\\-retention\\-schedule|privacy\\-right\\-to\\-erasure|privacy\\-right\\-to\\-object|privacy\\-right\\-to\\-rectification|privacy\\-search\\-engine\\-erasure|privacy\\-secure\\-data\\-destruction|privacy\\-selecting\\-privacy\\-enhancing\\-technologies|privacy\\-server\\-side\\-tracking|privacy\\-south\\-africa\\-popia|privacy\\-special\\-category\\-data|privacy\\-state\\-law\\-applicability|privacy\\-state\\-law\\-tracker|privacy\\-supplementary\\-measures|privacy\\-tcf\\-v2\\-implementation|privacy\\-texas\\-tdpsa\\-compliance|privacy\\-threshold\\-analysis|privacy\\-transparent\\-communication|privacy\\-turkey\\-kvkk|privacy\\-uk\\-aadc\\-implementation|privacy\\-universal\\-opt\\-out|privacy\\-us\\-privacy\\-federal|privacy\\-whistleblower\\-data|privacy\\-workplace\\-email\\-privacy)$",
+   "law/privacy"
+  ],
+  [
+   "^(cx\\-account\\-escalation\\-protocol|cx\\-escalation\\-analysis|cx\\-incident\\-comms)$",
+   "operations/incidents"
+  ],
+  [
+   "^(talent\\-calibration\\-archetypes|talent\\-candidate\\-outreach\\-writer|talent\\-hm\\-weekly\\-update|talent\\-interview\\-pack\\-builder|talent\\-job\\-spec\\-auditor|talent\\-linkedin\\-profile\\-auditor|talent\\-market\\-mapper|talent\\-motivation\\-discovery|talent\\-outreach\\-intelligence|talent\\-pipeline\\-analyst|talent\\-role\\-calibrator|talent\\-shortlist\\-builder|talent\\-ta\\-prompt\\-bank)$",
+   "people/hiring"
+  ],
+  [
+   "^(nonprofit\\-faith\\-volunteer\\-lay\\-leadership|nonprofit\\-housing\\-construction\\-volunteers|nonprofit\\-retail\\-staffing|nonprofit\\-staff\\-retention|nonprofit\\-volunteer\\-management|practice\\-career\\-changer\\-cv|practice\\-coaching\\-season\\-plan|practice\\-company\\-tailored\\-cv|practice\\-cover\\-letter|practice\\-documentary\\-interview\\-plan|practice\\-informational\\-interview\\-prep|practice\\-interview\\-prep|practice\\-job\\-application|practice\\-salary\\-negotiation)$",
+   "people/management"
+  ],
+  [
+   "^(cx\\-attrition\\-early\\-warning|cx\\-hiring\\-profile|cx\\-onboarding\\-friction|cx\\-onboarding\\-ramp|cx\\-team\\-topology|privacy\\-employee\\-monitoring\\-dpia|privacy\\-employment\\-consent\\-limits|privacy\\-hr\\-system\\-privacy\\-config)$",
+   "people/operations"
+  ],
+  [
+   "^(expert\\-behavioral\\-ecologist|expert\\-behavioral\\-neuroscientist|expert\\-cellular\\-neuroscientist|expert\\-cognitive\\-neuroscientist|expert\\-cognitive\\-scientist|expert\\-computational\\-neuroscientist|expert\\-developmental\\-psychologist|expert\\-ethologist|expert\\-neuroscientist|field\\-match\\-intelligence\\-match\\-analysis\\-workflow|field\\-training\\-design\\-load\\-monitoring\\-practical|fitness\\-fitcoach\\-pro)$",
+   "people/psychology"
+  ],
+  [
+   "^(agrostack\\-01\\-crop\\-physiology\\-ecophys|agrostack\\-02\\-soil\\-biogeochem\\-nutrition|agrostack\\-03\\-remote\\-sensing\\-geospatial|agrostack\\-04\\-equipment\\-telemetry\\-vra|agrostack\\-05\\-field\\-ops\\-logistics|agrostack\\-06\\-on\\-farm\\-experiments\\-evals|agrostack\\-07\\-tailgate\\-advisor|agrostack\\-08\\-crop\\-protection\\-ipm|claw\\-aci\\-fit|claw\\-fluorescence|claw\\-gdd|claw\\-growth\\-analysis|claw\\-licor\\-6800|claw\\-light\\-response|claw\\-met\\-gxe|claw\\-soil|claw\\-stomatal\\-models|claw\\-vpd\\-transpiration|claw\\-water\\-balance|claw\\-weather|expert\\-agricultural\\-entomologist|expert\\-biosystems\\-agricultural\\-process\\-engineer|expert\\-crop\\-protection\\-scientist|expert\\-crop\\-scientist|expert\\-entomologist|expert\\-fermentation\\-scientist|expert\\-food\\-engineer|expert\\-food\\-microbiologist|expert\\-food\\-scientist|expert\\-forestry\\-scientist|expert\\-horticulturist|expert\\-plant\\-breeder|expert\\-plant\\-physiologist|expert\\-precision\\-agriculture\\-specialist|expert\\-sedimentologist|expert\\-viticulturist\\-enologist|expert\\-weed\\-scientist|field\\-crop\\-planning\\-rotation\\-plan\\-design|field\\-livestock\\-systems\\-herd\\-record\\-discipline|hse\\-anz\\-agriculture\\-specialist|hse\\-anz\\-fishing\\-aquaculture\\-specialist|hse\\-anz\\-forestry\\-specialist|hse\\-anz\\-horticulture\\-specialist|job\\-fishwk\\-catch\\-log|practice\\-crop\\-season\\-plan|practice\\-farm\\-records\\-book|practice\\-farm\\-subsidy\\-application|s4ag\\-agritourism|s4ag\\-biodynamic|s4ag\\-carbon|s4ag\\-certification|s4ag\\-climate\\-adaptation|s4ag\\-community|s4ag\\-composting|s4ag\\-controlled\\-environment|s4ag\\-direct\\-marketing|s4ag\\-earthworks|s4ag\\-education|s4ag\\-finance|s4ag\\-grains|s4ag\\-herbs|s4ag\\-indigenous|s4ag\\-korean\\-natural\\-farming|s4ag\\-labour|s4ag\\-land\\-reading|s4ag\\-market|s4ag\\-microgreens|s4ag\\-mycology|s4ag\\-pests|s4ag\\-polytunnels|s4ag\\-propagation|s4ag\\-regenerative|s4ag\\-s4ag|s4ag\\-seeds|s4ag\\-small\\-fruits|s4ag\\-soil|s4ag\\-storage|s4ag\\-succession|s4ag\\-vegetables|s4ag\\-water|s4ag\\-wildcrafting)$",
+   "primary/agronomy"
+  ],
+  [
+   "^(s4ag\\-aquaculture)$",
+   "primary/fishing"
+  ],
+  [
+   "^(hse\\-dgms\\-statutory\\-pack|hse\\-mine\\-incident\\-investigation|hse\\-mine\\-rescue\\-erp|hse\\-mine\\-ventilation\\-strata\\-blasting\\-plan|s4ag\\-biodiversity|s4ag\\-orchards|s4ag\\-permaculture|s4ag\\-pigs|s4ag\\-syntropic)$",
+   "primary/forestry"
+  ],
+  [
+   "^(s4ag\\-agroforestry|s4ag\\-bees|s4ag\\-fencing|s4ag\\-goats|s4ag\\-livestock|s4ag\\-poultry)$",
+   "primary/livestock"
+  ],
+  [
+   "^(asgard\\-econ\\-macro\\-indicators|field\\-playbook\\-public\\-sector\\-consultation\\-integrity)$",
+   "public/administration"
+  ],
+  [
+   "^(hse\\-business\\-continuity\\-plan|hse\\-emergency\\-response\\-plan|hse\\-wind\\-turbine\\-work\\-at\\-height\\-rescue|practice\\-family\\-emergency\\-plan|practice\\-gym\\-incident\\-report|practice\\-hazard\\-risk\\-map|practice\\-pr\\-crisis\\-response|practice\\-storm\\-readiness\\-briefing|practice\\-telecom\\-major\\-incident\\-report)$",
+   "public/safety"
+  ],
+  [
+   "^(job\\-child\\-behaviour\\-support\\-plan|job\\-funeral\\-arrangement\\-checklist|job\\-nanny\\-family\\-routine\\-planner|nonprofit\\-ai\\-adoption|nonprofit\\-annual\\-appeals|nonprofit\\-arts\\-grant\\-writing|nonprofit\\-arts\\-membership\\-program|nonprofit\\-arts\\-season\\-sponsorship|nonprofit\\-c3\\-c4\\-structure|nonprofit\\-capital\\-campaigns|nonprofit\\-change\\-management|nonprofit\\-coalition\\-building|nonprofit\\-corporate\\-sponsorships|nonprofit\\-data\\-privacy|nonprofit\\-digital\\-fundraising\\-tools|nonprofit\\-donation\\-intake\\-grading|nonprofit\\-donation\\-page\\-copy|nonprofit\\-donor\\-crm|nonprofit\\-donor\\-pipeline|nonprofit\\-donor\\-retention|nonprofit\\-eos\\-traction|nonprofit\\-executive\\-search|nonprofit\\-executive\\-transitions|nonprofit\\-faith\\-990\\-exemption|nonprofit\\-faith\\-employment\\-ministerial\\-exception|nonprofit\\-faith\\-facilities\\-sanctuary|nonprofit\\-faith\\-programs\\-social\\-services|nonprofit\\-faith\\-stewardship\\-giving|nonprofit\\-form\\-990|nonprofit\\-fundraising\\-events|nonprofit\\-grant\\-research|nonprofit\\-grant\\-writing|nonprofit\\-grassroots\\-mobilization|nonprofit\\-housing\\-advocacy\\-land\\-use|nonprofit\\-housing\\-affordable\\-rental\\-operations|nonprofit\\-housing\\-community\\-ownership|nonprofit\\-housing\\-continuum\\-planning|nonprofit\\-housing\\-fair\\-housing|nonprofit\\-housing\\-homelessness\\-services|nonprofit\\-housing\\-homeownership\\-programs|nonprofit\\-housing\\-permanent\\-supportive\\-housing|nonprofit\\-housing\\-rapid\\-rehousing\\-transitional|nonprofit\\-housing\\-repair\\-preservation|nonprofit\\-hr|nonprofit\\-legislative\\-advocacy|nonprofit\\-major\\-gifts|nonprofit\\-media\\-relations|nonprofit\\-mergers\\-fiscal\\-sponsorship|nonprofit\\-needs\\-assessment|nonprofit\\-nmtc\\-deals|nonprofit\\-online\\-resale|nonprofit\\-opportunity\\-zones|nonprofit\\-outcomes\\-measurement|nonprofit\\-peer\\-to\\-peer\\-fundraising|nonprofit\\-planned\\-giving|nonprofit\\-program\\-design|nonprofit\\-program\\-scaling|nonprofit\\-retail\\-pricing\\-merchandising|nonprofit\\-retail\\-store\\-operations|nonprofit\\-revenue\\-diversification|nonprofit\\-strategic\\-planning|nonprofit\\-succession\\-planning|nonprofit\\-vendor\\-facilities|nonprofit\\-voter\\-engagement|practice\\-care\\-decision\\-family\\-meeting|practice\\-caregiver\\-burnout\\-check|practice\\-donor\\-update|practice\\-impact\\-report|practice\\-long\\-term\\-care\\-options|practice\\-parent\\-communication|practice\\-parent\\-conference\\-prep|practice\\-social\\-work\\-assessment\\-writeup|practice\\-support\\-the\\-bereaved|practice\\-volunteer\\-rota\\-and\\-role)$",
+   "public/social"
+  ],
+  [
+   "^(bioinformatics\\-alphafold\\-db|bioinformatics\\-bio\\-database\\-fetch|bioinformatics\\-bioproject\\-search|bioinformatics\\-literature\\-search|bioinformatics\\-ml\\-peptide\\-generation|bioinformatics\\-molecular\\-dynamics|bioinformatics\\-paper\\-fulltext\\-extract|bioinformatics\\-peptide\\-design|bioinformatics\\-protein\\-docking\\-hdock|bioinformatics\\-protein\\-docking\\-lightdock|bioinformatics\\-protein\\-interactions|bioinformatics\\-protein\\-structure|bioinformatics\\-scientific\\-figures|bioinformatics\\-single\\-cell\\-rnaseq|claw\\-canopy\\-cover|claw\\-coexpression|claw\\-de\\-analysis|claw\\-enrichment|claw\\-fieldbook|claw\\-gene\\-lookup|claw\\-genomic\\-prediction|claw\\-gwas\\-crop|claw\\-ld\\-decay|claw\\-marker\\-qc|claw\\-ortho\\-qc|claw\\-plot\\-grid|claw\\-qtl\\-mapping|claw\\-rnaseq\\-import|claw\\-selection\\-index|claw\\-trial\\-analysis|claw\\-trial\\-design|claw\\-vi\\-extract|claw\\-yield\\-prediction|claw\\-yield\\-units|expert\\-aeronomy\\-scientist|expert\\-anatomist|expert\\-antimicrobial\\-resistance\\-scientist|expert\\-astrodynamicist|expert\\-bacteriologist|expert\\-biogeographer|expert\\-bioinformatician|expert\\-biomedical\\-imaging\\-scientist|expert\\-botanist|expert\\-cancer\\-biologist|expert\\-causal\\-inference\\-scientist|expert\\-cell\\-signaling\\-biologist|expert\\-chromatin\\-biologist|expert\\-chronobiologist|expert\\-communications\\-engineer|expert\\-community\\-ecologist|expert\\-comparative\\-physiologist|expert\\-computational\\-scientist|expert\\-connectomics\\-scientist|expert\\-conservation\\-biologist|expert\\-construction\\-engineer|expert\\-developmental\\-biologist|expert\\-ecologist|expert\\-ecosystem\\-ecologist|expert\\-evolutionary\\-biologist|expert\\-exoplanet\\-scientist|expert\\-finite\\-element\\-analyst|expert\\-geneticist|expert\\-genome\\-engineering\\-crispr\\-scientist|expert\\-glycobiologist|expert\\-herpetologist|expert\\-histologist|expert\\-human\\-computer\\-interaction\\-researcher|expert\\-ichthyologist|expert\\-immunogeneticist|expert\\-immunologist|expert\\-industrial\\-microbiologist|expert\\-landscape\\-ecologist|expert\\-marine\\-biologist|expert\\-microbial\\-ecologist|expert\\-microbial\\-physiologist|expert\\-microbiologist|expert\\-microbiome\\-scientist|expert\\-molecular\\-ecologist|expert\\-molecular\\-geneticist|expert\\-mycobacteriologist|expert\\-mycologist|expert\\-network\\-engineer|expert\\-neuroanatomist|expert\\-neuroinformatician|expert\\-neurophysiologist|expert\\-nonlinear\\-dynamics\\-chaos\\-scientist|expert\\-oral\\-biologist|expert\\-organoid\\-biologist|expert\\-ornithologist|expert\\-parasitologist|expert\\-phylogeneticist|expert\\-primatologist|expert\\-protistologist|expert\\-quantitative\\-biologist|expert\\-regulatory\\-affairs\\-scientist|expert\\-reproductive\\-biologist|expert\\-restoration\\-ecologist|expert\\-rna\\-biologist|expert\\-semiconductor\\-device\\-engineer|expert\\-space\\-weather\\-scientist|expert\\-string\\-theorist|expert\\-structural\\-biologist|expert\\-synthetic\\-biologist|expert\\-telecommunications\\-engineer|expert\\-wildlife\\-biologist)$",
+   "science/biology"
+  ],
+  [
+   "^(expert\\-analytical\\-chemist|expert\\-animal\\-nutritionist|expert\\-astrochemist|expert\\-atmospheric\\-chemist|expert\\-biochemist|expert\\-biogeochemist|expert\\-biophysical\\-chemist|expert\\-catalysis\\-engineer|expert\\-ceramics\\-engineer|expert\\-chemical\\-biologist|expert\\-cheminformatician|expert\\-colloid\\-chemist|expert\\-computational\\-chemist|expert\\-corrosion\\-engineer|expert\\-cosmochemist|expert\\-crystallographer|expert\\-economic\\-geologist|expert\\-electrochemist|expert\\-electronic\\-materials\\-engineer|expert\\-environmental\\-chemist|expert\\-environmental\\-microbiologist|expert\\-enzymologist|expert\\-extremophile\\-biologist|expert\\-flavor\\-fragrance\\-chemist|expert\\-food\\-chemist|expert\\-forensic\\-chemist|expert\\-geobiologist|expert\\-geochemist|expert\\-green\\-chemist|expert\\-inorganic\\-chemist|expert\\-isotope\\-geochemist|expert\\-mass\\-spectrometrist|expert\\-materials\\-chemist|expert\\-medicinal\\-chemist|expert\\-metabolomics\\-scientist|expert\\-molecular\\-neuroscientist|expert\\-molecular\\-virologist|expert\\-natural\\-products\\-chemist|expert\\-neuroengineer|expert\\-nuclear\\-chemist|expert\\-organic\\-chemist|expert\\-petrochemist|expert\\-physical\\-chemist|expert\\-planetary\\-geologist|expert\\-polymer\\-chemist|expert\\-polymer\\-scientist|expert\\-process\\-chemist|expert\\-proteomics\\-scientist|expert\\-single\\-cell\\-biologist|expert\\-supramolecular\\-chemist|expert\\-surface\\-chemist|expert\\-theoretical\\-chemist|expert\\-thin\\-film\\-scientist|expert\\-vacuum\\-science\\-technology\\-engineer)$",
+   "science/chemistry"
+  ],
+  [
+   "^(expert\\-agricultural\\-engineer|expert\\-agroecologist|expert\\-agronomist|expert\\-astrobiologist|expert\\-atmospheric\\-scientist|expert\\-biological\\-oceanographer|expert\\-carbon\\-cycle\\-scientist|expert\\-chemical\\-oceanographer|expert\\-civil\\-engineer|expert\\-climate\\-risk\\-analyst|expert\\-climate\\-scientist|expert\\-climatologist|expert\\-foundation\\-engineer|expert\\-geodesist|expert\\-geodynamics\\-tectonics\\-scientist|expert\\-geographic\\-information\\-scientist\\-gis|expert\\-geologist|expert\\-geomorphologist|expert\\-glaciologist|expert\\-hydrogeologist|expert\\-hydrologist|expert\\-limnologist|expert\\-marine\\-geologist|expert\\-meteorologist|expert\\-oceanographer|expert\\-paleobotanist|expert\\-paleoceanographer|expert\\-paleoclimatologist|expert\\-paleontologist|expert\\-pavement\\-engineer|expert\\-petroleum\\-geologist|expert\\-petrologist|expert\\-physical\\-oceanographer|expert\\-quaternary\\-scientist|expert\\-remote\\-sensing\\-scientist|expert\\-renewable\\-energy\\-scientist|expert\\-seismologist|expert\\-soil\\-ecologist|expert\\-soil\\-fertility\\-scientist|expert\\-stratigrapher|expert\\-structural\\-geologist|expert\\-water\\-resources\\-engineer|expert\\-water\\-resources\\-scientist|expert\\-wetland\\-scientist|expert\\-zoologist|geoai\\-detect\\-objects|geoai\\-inspect\\-geo|geoai\\-install\\-geoai|geoai\\-overture\\-data|geoai\\-process\\-raster|geoai\\-read\\-memories|geoai\\-search\\-stac)$",
+   "science/earth"
+  ],
+  [
+   "^(clinical\\-stats\\-clinical\\-agreement\\-and\\-randomization|clinical\\-stats\\-clinical\\-biostatistics\\-selector|clinical\\-stats\\-clinical\\-competing\\-risks\\-cif|clinical\\-stats\\-clinical\\-dose\\-response\\-curves|clinical\\-stats\\-clinical\\-grade\\-sof|clinical\\-stats\\-clinical\\-longitudinal\\-lmm\\-cluster\\-rct|clinical\\-stats\\-clinical\\-network\\-meta\\-analysis|clinical\\-stats\\-clinical\\-nonparametric\\-exact\\-tests|clinical\\-stats\\-clinical\\-parametric\\-survival\\-aft|clinical\\-stats\\-clinical\\-prediction\\-calibration\\-dca|clinical\\-stats\\-clinical\\-quasi\\-experimental\\-its\\-did|clinical\\-stats\\-clinical\\-regression\\-table2|clinical\\-stats\\-clinical\\-reporting\\-checklists|clinical\\-stats\\-clinical\\-survival\\-analysis|clinical\\-stats\\-diagnostic\\-accuracy\\-and\\-dca|clinical\\-stats\\-jikeyan\\-open\\-research\\-api|clinical\\-stats\\-jikeyan\\-scholar\\-workbench\\-workflow|clinical\\-stats\\-jikeyan\\-systematic\\-review\\-screening|clinical\\-stats\\-missing\\-data\\-rubins\\-rules|clinical\\-stats\\-multiple\\-testing\\-and\\-group\\-sequential|clinical\\-stats\\-open\\-medical\\-journal\\-finder|clinical\\-stats\\-prisma\\-2020\\-systematic\\-review|clinical\\-stats\\-pubmed\\-clinical\\-queries|clinical\\-stats\\-sci\\-medical\\-writing\\-phrasebank|medsci\\-academic\\-aio|medsci\\-add\\-journal|medsci\\-author\\-strategy|medsci\\-contribute|medsci\\-define\\-variables|medsci\\-fill\\-icmje\\-coi|medsci\\-fill\\-protocol|medsci\\-fulltext\\-retrieval|medsci\\-lit\\-sync|medsci\\-manage\\-refs|medsci\\-mllm\\-eval|medsci\\-model\\-selection|medsci\\-render\\-pdf\\-doc|medsci\\-replicate\\-study|medsci\\-review\\-paper|medsci\\-revise|medsci\\-search\\-lit|medsci\\-self\\-review|medsci\\-sync\\-submission|medsci\\-write\\-paper)$",
+   "science/literature"
+  ],
+  [
+   "^(expert\\-algebraist|expert\\-bayesian\\-statistician|expert\\-biostatistician|expert\\-combinatorialist|expert\\-differential\\-geometer|expert\\-dynamical\\-systems\\-theorist|expert\\-environmental\\-scientist|expert\\-epigeneticist|expert\\-functional\\-genomics\\-scientist|expert\\-high\\-performance\\-computing\\-specialist|expert\\-logician|expert\\-mathematical\\-analyst|expert\\-mathematical\\-modeler|expert\\-mathematical\\-statistician|expert\\-neuroimaging\\-scientist|expert\\-number\\-theorist|expert\\-numerical\\-analyst|expert\\-occupational\\-health\\-scientist|expert\\-operations\\-researcher|expert\\-optimization\\-scientist|expert\\-population\\-geneticist|expert\\-power\\-grid\\-engineer|expert\\-probabilist|expert\\-pure\\-mathematician|expert\\-signal\\-processing\\-engineer|expert\\-statistician|expert\\-topologist|expert\\-tunnel\\-underground\\-engineer|expert\\-urban\\-infrastructure\\-planner)$",
+   "science/mathematics"
+  ],
+  [
+   "^(drug\\-discovery\\-admet\\-prediction|drug\\-discovery\\-antibody\\-engineering|drug\\-discovery\\-autodock\\-vina|drug\\-discovery\\-binding\\-site\\-analysis|drug\\-discovery\\-boltz|drug\\-discovery\\-chemical\\-space|drug\\-discovery\\-clinicaltrials|drug\\-discovery\\-degraders|drug\\-discovery\\-free\\-energy\\-perturbation|drug\\-discovery\\-generative\\-design|drug\\-discovery\\-glycoengineering|drug\\-discovery\\-immunogenicity|drug\\-discovery\\-oligonucleotides|drug\\-discovery\\-patent\\-landscape|drug\\-discovery\\-pkpd\\-translation|drug\\-discovery\\-primekg|drug\\-discovery\\-retrosynthesis|drug\\-discovery\\-target\\-safety|drug\\-discovery\\-uniprot\\-rcsb|expert\\-clinical\\-data\\-manager|expert\\-clinical\\-pharmacologist|expert\\-ecotoxicologist|expert\\-electrophysiologist|expert\\-infectious\\-disease\\-specialist|expert\\-neuropharmacologist|expert\\-pharmaceutical\\-formulation\\-scientist|expert\\-pharmacokineticist|expert\\-pharmacologist|expert\\-pharmacovigilance\\-scientist|expert\\-toxicologist|expert\\-vaccinologist|expert\\-veterinarian)$",
+   "science/pharmacology"
+  ],
+  [
+   "^(expert\\-accelerator\\-physicist|expert\\-acoustical\\-engineer|expert\\-acoustics\\-physicist|expert\\-antenna\\-engineer|expert\\-applied\\-mathematician|expert\\-astronomer|expert\\-astronomical\\-instrumentation\\-scientist|expert\\-astroparticle\\-physicist|expert\\-astrophysicist|expert\\-astrostatistician|expert\\-atomic\\-molecular\\-optical\\-physicist|expert\\-biophysicist|expert\\-bioprocess\\-engineer|expert\\-catalysis\\-scientist|expert\\-cell\\-biologist|expert\\-comparative\\-medicine\\-researcher|expert\\-computational\\-physicist|expert\\-computer\\-architecture\\-researcher|expert\\-cosmologist|expert\\-cryo\\-em\\-structural\\-biologist|expert\\-cytogeneticist|expert\\-dairy\\-scientist|expert\\-energy\\-systems\\-engineer|expert\\-experimental\\-physicist|expert\\-fusion\\-scientist|expert\\-galactic\\-astronomer|expert\\-genetic\\-counselor|expert\\-geological\\-oceanographer|expert\\-geophysicist|expert\\-gravitational\\-physicist|expert\\-gravitational\\-wave\\-astronomer|expert\\-heliophysicist|expert\\-high\\-energy\\-astrophysicist|expert\\-laser\\-physicist|expert\\-low\\-temperature\\-physicist|expert\\-mammalogist|expert\\-materials\\-physicist|expert\\-mathematical\\-physicist|expert\\-medical\\-physicist|expert\\-membrane\\-biophysicist|expert\\-mems\\-engineer|expert\\-metrology\\-scientist|expert\\-mineralogist|expert\\-molecular\\-biologist|expert\\-nanomaterials\\-scientist|expert\\-nanophysicist|expert\\-nanotechnologist|expert\\-nuclear\\-physicist|expert\\-observational\\-astronomer|expert\\-optical\\-physicist|expert\\-optoelectronics\\-engineer|expert\\-orthopedic\\-biomechanist|expert\\-particle\\-physicist|expert\\-pathologist|expert\\-pedologist|expert\\-phage\\-biologist|expert\\-photochemist|expert\\-photonics\\-engineer|expert\\-planetary\\-scientist|expert\\-plasma\\-physicist|expert\\-precision\\-medicine\\-scientist|expert\\-protein\\-engineer|expert\\-psychophysicist|expert\\-quantum\\-chemist|expert\\-quantum\\-computing\\-scientist|expert\\-quantum\\-information\\-scientist|expert\\-quantum\\-optics\\-scientist|expert\\-quantum\\-physicist|expert\\-radiation\\-oncology\\-physicist|expert\\-radio\\-astronomer|expert\\-reaction\\-engineering\\-specialist|expert\\-semiconductor\\-physicist|expert\\-soft\\-matter\\-physicist|expert\\-spectroscopist|expert\\-spintronics\\-physicist|expert\\-statistical\\-physicist|expert\\-stellar\\-astrophysicist|expert\\-stem\\-cell\\-biologist|expert\\-superconductivity\\-scientist|expert\\-surface\\-engineering\\-specialist|expert\\-surface\\-physicist|expert\\-theoretical\\-physicist|expert\\-tissue\\-engineer|expert\\-virologist|expert\\-volcanologist|expert\\-x\\-ray\\-synchrotron\\-scientist)$",
+   "science/physics"
+  ],
+  [
+   "^(usap\\-appsec\\-code\\-review|usap\\-attack\\-path\\-analysis|usap\\-attack\\-surface\\-management|usap\\-build\\-integrity|usap\\-container\\-image\\-scan|usap\\-continuous\\-pentesting|usap\\-devsecops\\-pipeline|usap\\-iac\\-security|usap\\-owasp\\-top10\\-classifier|usap\\-patch\\-candidate|usap\\-sast\\-dast\\-coordinator|usap\\-secure\\-sdlc|usap\\-vuln\\-scan|usap\\-web\\-app\\-pentest)$",
+   "security/application"
+  ],
+  [
+   "^(usap\\-behavioral\\-analytics|usap\\-containment\\-advisor|usap\\-data\\-security\\-classification|usap\\-deception\\-honeypot|usap\\-detection\\-engineering|usap\\-forensics|usap\\-incident\\-classification|usap\\-incident\\-commander|usap\\-telemetry\\-signal\\-quality|usap\\-threat\\-hunting|usap\\-webapp\\-risk\\-triage|usap\\-zero\\-day\\-response)$",
+   "security/detection"
+  ],
+  [
+   "^(privacy\\-anonymization\\-alternative|privacy\\-breach\\-72h\\-notification|privacy\\-breach\\-credit\\-monitor|privacy\\-breach\\-detection\\-system|privacy\\-breach\\-documentation|privacy\\-breach\\-forensics|privacy\\-breach\\-multi\\-jurisdiction|privacy\\-breach\\-remediation|privacy\\-breach\\-response\\-playbook|privacy\\-breach\\-risk\\-assessment|privacy\\-breach\\-simulation|privacy\\-breach\\-subject\\-comms|privacy\\-ca\\-breach\\-notification|privacy\\-hipaa\\-breach\\-notify|privacy\\-implementing\\-homomorphic\\-encryption|privacy\\-pseudonymization\\-risk|privacy\\-vendor\\-breach\\-cascade|usap\\-ai\\-ethics\\-governance|usap\\-ciso\\-brief\\-generator|usap\\-compliance\\-mapping|usap\\-cyber\\-insurance|usap\\-enterprise\\-risk\\-assessment|usap\\-guardrail|usap\\-insider\\-physical\\-risk|usap\\-internal\\-audit\\-assurance|usap\\-privacy\\-dpia|usap\\-quantum\\-security\\-readiness|usap\\-regulatory\\-horizon|usap\\-security\\-architecture|usap\\-security\\-awareness|usap\\-security\\-debt\\-tracker|usap\\-security\\-policy\\-control|usap\\-security\\-posture\\-score|usap\\-security\\-requirements\\-review|usap\\-security\\-roadmap\\-planner|usap\\-supply\\-chain\\-risk|usap\\-third\\-party\\-vendor\\-risk|usap\\-threat\\-intelligence|usap\\-threat\\-model|usap\\-vulnerability\\-management)$",
+   "security/governance"
+  ],
+  [
+   "^(usap\\-cloud\\-security\\-posture|usap\\-cloud\\-workload\\-protection|usap\\-endpoint\\-os\\-security|usap\\-identity\\-access\\-risk|usap\\-network\\-exposure|usap\\-os\\-hardening|usap\\-ot\\-iot\\-device\\-security|usap\\-secrets\\-exposure)$",
+   "security/infrastructure"
+  ],
+  [
+   "^(practice\\-api\\-docs\\-writer|practice\\-corrective\\-action\\-report|practice\\-data\\-quality\\-checks|practice\\-database\\-migration\\-plan|practice\\-dbt\\-model\\-spec|practice\\-digitisation\\-project\\-brief|practice\\-microservices\\-decomposition|practice\\-non\\-conformance\\-report\\-draft|practice\\-pentest\\-report|practice\\-ransomware\\-first\\-response|practice\\-security\\-review|practice\\-sql\\-optimizer)$",
+   "software/tools"
+  ],
+  [
+   "^(cx\\-audit\\-trail\\-integrity|cx\\-calibration\\-agreement|cx\\-conversation\\-sampling|cx\\-cost\\-of\\-poor\\-quality|cx\\-data\\-quality\\-monitoring|cx\\-disclosure\\-audit|cx\\-dispute\\-quality|cx\\-financial\\-promotions\\-audit|cx\\-knowledge\\-base\\-audit|cx\\-macro\\-audit|cx\\-multilingual\\-quality|cx\\-outsourcer\\-scorecard|cx\\-pii\\-redaction\\-audit|cx\\-qa\\-appeal\\-process|cx\\-qa\\-coverage\\-economics|cx\\-qa\\-program\\-maturity|cx\\-qa\\-sampling\\-fairness|cx\\-qa\\-scorecard\\-design|cx\\-quality\\-attestation|cx\\-record\\-retention\\-audit|cx\\-reply\\-quality\\-coach|cx\\-routing\\-audit|cx\\-rubric\\-false\\-positive\\-audit|cx\\-rulebase\\-qa\\-coverage\\-audit|cx\\-scorecard\\-migration)$",
+   "testing/strategy"
+  ],
+  [
+   "^(architect\\-ai\\-policy|architect\\-architect|architect\\-area\\-check|architect\\-bid\\-response|architect\\-carbon\\-estimate|architect\\-citation\\-check|architect\\-client\\-pushback|architect\\-concept\\-narrative|architect\\-concept\\-parti|architect\\-contract\\-admin\\-letter|architect\\-cost\\-check|architect\\-design\\-critique|architect\\-design\\-diagram|architect\\-drawing\\-register\\-qa|architect\\-dxf\\-drawing|architect\\-fee\\-proposal|architect\\-ifc\\-query|architect\\-markup\\-review|architect\\-massing\\-study|architect\\-material\\-palette|architect\\-meeting\\-minutes|architect\\-objection\\-response|architect\\-planning\\-research|architect\\-poe\\-study|architect\\-practice\\-pulse|architect\\-precedent\\-study|architect\\-presentation\\-deck|architect\\-programme\\-schedule|architect\\-project\\-description|architect\\-project\\-email|architect\\-regulation\\-navigator|architect\\-render\\-prompt|architect\\-rfi|architect\\-rhino\\-grasshopper|architect\\-site\\-context|architect\\-site\\-map|architect\\-site\\-visit\\-report|architect\\-snag\\-list|architect\\-space\\-feel|architect\\-spec\\-writer|architect\\-sun\\-study|architect\\-tool\\-setup|architect\\-value\\-engineering|building\\-accessibility\\-universal\\-design|building\\-acoustics|building\\-bim\\-management|building\\-concrete\\-detailing|building\\-construction\\-detailing|building\\-construction\\-drawing\\-sketching|building\\-construction\\-freecad\\-bim|building\\-construction\\-scheduling\\-site|building\\-cost\\-management\\-din276|building\\-electrical\\-installations|building\\-existing\\-structures\\-retrofit|building\\-fire\\-protection\\-building|building\\-geotechnics\\-foundations|building\\-ifc\\-model\\-validation|building\\-ifcopenshell\\-bim\\-authoring|building\\-masonry\\-construction|building\\-materials|building\\-openings\\-windows\\-doors|building\\-physics\\-thermal\\-moisture|building\\-planning\\-spatial|building\\-regulations\\-permits|building\\-renovation\\-refurbishment|building\\-roofing\\-waterproofing|building\\-seismic\\-design|building\\-services\\-tga|building\\-simple\\-first\\-building|building\\-stairs\\-vertical\\-circulation|building\\-structural\\-analysis|building\\-structural\\-systems|building\\-sustainable\\-construction|building\\-timber\\-building\\-renovation|building\\-timber\\-steel\\-design|building\\-typology|civil\\-pm\\-risk|construction\\-bid\\-go\\-no\\-go|construction\\-case\\-study\\-from\\-facts|construction\\-change\\-order\\-pricing\\-narrative|construction\\-closeout\\-and\\-om\\-checklist|construction\\-code\\-and\\-accessibility\\-checklist|construction\\-constructability\\-risk\\-review|construction\\-contract\\-risk\\-review|construction\\-cost\\-to\\-complete\\-forecast|construction\\-defect\\-and\\-warranty\\-claim\\-response|construction\\-delay\\-time\\-impact\\-narrative|construction\\-design\\-brief\\-from\\-conversation|construction\\-design\\-review\\-agenda|construction\\-drawing\\-revision\\-check|construction\\-ifc\\-data\\-extraction\\-script|construction\\-inspection\\-and\\-test\\-plan|construction\\-interior\\-render\\-iteration|construction\\-job\\-cost\\-analysis\\-in\\-python|construction\\-load\\-path\\-sanity\\-check|construction\\-lookahead\\-constraint\\-sweep|construction\\-mep\\-coordination\\-clash\\-triage|construction\\-method\\-statement\\-draft|construction\\-notice\\-letter\\-draft|construction\\-photorealistic\\-exterior\\-render|construction\\-productivity\\-assumption\\-stress\\-test|construction\\-programme\\-and\\-sequencing\\-options|construction\\-proposal\\-tailoring|construction\\-punch\\-list\\-from\\-photos|construction\\-render\\-critique\\-before\\-client|construction\\-schedule\\-narrative\\-for\\-owner|construction\\-site\\-safety\\-inspection\\-report|construction\\-spec\\-to\\-submittal\\-register|construction\\-specification\\-section\\-draft|construction\\-subcontract\\-scope\\-gap\\-check|construction\\-subcontractor\\-prequalification|construction\\-submittal\\-review|construction\\-takeoff\\-review\\-checklist|construction\\-unit\\-rate\\-sanity\\-check|construction\\-value\\-engineering\\-options|construction\\-weekly\\-progress\\-report|field\\-solar\\-site\\-feasibility|gridline\\-cad\\-bim\\-automation|gridline\\-mep\\-coordination|practice\\-architectural\\-programme\\-brief|practice\\-architectural\\-specification|practice\\-architecture\\-client\\-presentation|practice\\-comparative\\-market\\-analysis|practice\\-ffe\\-schedule\\-builder|practice\\-finishes\\-schedule|practice\\-home\\-contractor\\-quote\\-decoder|practice\\-home\\-maintenance\\-calendar|practice\\-interior\\-concept\\-statement|practice\\-marketplace\\-listing\\-optimizer|practice\\-property\\-listing|practice\\-punch\\-list\\-builder|practice\\-site\\-daily\\-record|practice\\-site\\-early\\-warning\\-notice|practice\\-site\\-payment\\-application\\-check)$",
+   "trades/building"
+  ],
+  [
+   "^(job\\-carp\\-cut\\-list|job\\-hr\\-case\\-investigation|job\\-law\\-legal\\-memo|job\\-mkt\\-campaign\\-brief|printing\\-3d\\-print\\-designer)$",
+   "trades/crafts"
+  ],
+  [
+   "^(trades\\-circuit\\-sizing|trades\\-residential\\-load\\-calc)$",
+   "trades/installations"
+  ],
+  [
+   "^(automotive\\-body\\-paint\\-assistant|automotive\\-car\\-audio\\-electronics|automotive\\-classic\\-car\\-restorer|automotive\\-commercial\\-vehicle\\-assistant|automotive\\-diesel\\-specialist|automotive\\-ev\\-assistant|automotive\\-fleet\\-manager|automotive\\-mechanic\\-assistant|automotive\\-motorcycle\\-mechanic|automotive\\-obd2\\-diagnostic\\-assistant|automotive\\-repair\\-estimate\\-reviewer|automotive\\-service\\-intake\\-assistant|automotive\\-tire\\-wheel\\-advisor|automotive\\-towing\\-trailer\\-advisor|automotive\\-used\\-car\\-inspector|automotive\\-used\\-car\\-listing\\-assistant|automotive\\-vehicle\\-customization\\-advisor|automotive\\-vehicle\\-maintenance\\-planner|automotive\\-vehicle\\-recall\\-checker|automotive\\-vehicle\\-troubleshooting|job\\-eirep\\-board\\-repair|job\\-geoth\\-commissioning|property\\-maintenance\\-coordinator|restoration\\-loss\\-intake\\-summarizer)$",
+   "trades/maintenance"
+  ],
+  [
+   "^(hse\\-anz\\-complex\\-problem\\-analyst|hse\\-anz\\-confined\\-space\\-specialist|hse\\-anz\\-construction\\-specialist|hse\\-anz\\-crane\\-specialist|hse\\-anz\\-critical\\-risk\\-manager|hse\\-anz\\-drilling\\-specialist|hse\\-anz\\-electrical\\-energy\\-specialist|hse\\-anz\\-electricity\\-supply\\-specialist|hse\\-anz\\-energy\\-based\\-safety\\-specialist|hse\\-anz\\-ewp\\-specialist|hse\\-anz\\-excavation\\-specialist|hse\\-anz\\-food\\-processing\\-specialist|hse\\-anz\\-forklift\\-specialist|hse\\-anz\\-geothermal\\-specialist|hse\\-anz\\-hazardous\\-substances\\-specialist|hse\\-anz\\-high\\-risk\\-work\\-specialist|hse\\-anz\\-hospitality\\-specialist|hse\\-anz\\-hse\\-advisor|hse\\-anz\\-incident\\-investigator|hse\\-anz\\-lifting\\-rigging\\-specialist|hse\\-anz\\-machinery\\-safety\\-specialist|hse\\-anz\\-manufacturing\\-specialist|hse\\-anz\\-mining\\-quarrying\\-specialist|hse\\-anz\\-mobile\\-plant\\-traffic\\-specialist|hse\\-anz\\-oil\\-gas\\-specialist|hse\\-anz\\-pressure\\-equipment\\-specialist|hse\\-anz\\-scaffolding\\-specialist|hse\\-anz\\-stevedoring\\-specialist|hse\\-anz\\-violence\\-aggression\\-specialist|hse\\-anz\\-waste\\-recycling\\-specialist|hse\\-anz\\-water\\-safety\\-specialist|hse\\-anz\\-working\\-at\\-height\\-specialist|hse\\-arc\\-flash\\-assessment|hse\\-bbs\\-program\\-designer|hse\\-bocw\\-compliance|hse\\-bowtie\\-builder|hse\\-capa\\-manager|hse\\-construction\\-phase\\-plan|hse\\-contractor\\-prequalification|hse\\-dropped\\-objects\\-prevention|hse\\-electrical\\-permit\\-switching\\-program|hse\\-factories\\-act\\-returns|hse\\-ghs\\-classification\\-sds\\-author|hse\\-hazid\\-facilitator|hse\\-hazop\\-facilitator|hse\\-health\\-risk\\-assessment|hse\\-health\\-safety\\-file|hse\\-icmm\\-critical\\-control\\-management|hse\\-incident\\-investigation|hse\\-incident\\-rate\\-calculator|hse\\-india\\-msihc\\-mah\\-pack|hse\\-india\\-osh\\-code\\-pack|hse\\-india\\-state\\-form\\-finder|hse\\-induction\\-pack|hse\\-infection\\-control\\-plan|hse\\-iso45001\\-gap\\-analysis|hse\\-job\\-safety\\-analysis|hse\\-lab\\-biosafety\\-assessment|hse\\-lift\\-plan|hse\\-live\\-working\\-risk\\-assessment|hse\\-lone\\-working\\-assessment|hse\\-lopa\\-worksheet|hse\\-machine\\-guarding\\-assessment|hse\\-management\\-of\\-change|hse\\-mechanical\\-integrity|hse\\-offshore\\-safety\\-case|hse\\-patient\\-handling\\-assessment|hse\\-permit\\-to\\-work|hse\\-peso\\-licensing\\-assistant|hse\\-policy\\-generator|hse\\-ppe\\-matrix|hse\\-pre\\-construction\\-information|hse\\-principal\\-hazard\\-management\\-plan|hse\\-psm\\-program\\-manager|hse\\-rams\\-builder|hse\\-reactive\\-dust\\-explosion\\-assessment|hse\\-risk\\-assessment|hse\\-safety\\-walk\\-gemba|hse\\-sharps\\-needlestick\\-management|hse\\-skill\\-forge|hse\\-tank\\-farm\\-bunding\\-controls|hse\\-toolbox\\-talk|hse\\-toxic\\-release\\-dispersion\\-scenario|hse\\-training\\-needs\\-analysis|hse\\-warehouse\\-racking\\-mhe\\-safety|hse\\-weather\\-dynamic\\-risk\\-assessment|hse\\-whatif\\-facilitator|hse\\-workplace\\-violence\\-prevention)$",
+   "trades/safety"
+  ],
+  [
+   "^(hse\\-aviation\\-change\\-safety\\-assessment|hse\\-aviation\\-confidential\\-reporting|hse\\-aviation\\-fdm\\-foqa\\-analysis|hse\\-aviation\\-just\\-culture\\-policy|hse\\-aviation\\-sms\\-builder|hse\\-aviation\\-spi\\-spt\\-framework|hse\\-aviation\\-srb\\-minutes|practice\\-aviation\\-safety\\-report\\-writeup|practice\\-flight\\-disruption\\-passenger\\-notice|practice\\-irregular\\-ops\\-recovery\\-brief)$",
+   "transport/air"
+  ],
+  [
+   "^(hse\\-anz\\-rail\\-specialist|hse\\-level\\-crossing\\-track\\-worker\\-safety|hse\\-rail\\-safety\\-management\\-system)$",
+   "transport/rail"
+  ],
+  [
+   "^(hse\\-anz\\-transport\\-logistics\\-specialist|hse\\-chemical\\-transport\\-safety|hse\\-driver\\-fatigue\\-management|hse\\-traffic\\-management\\-plan|job\\-frtfwd\\-claims\\-handling|job\\-loco\\-predeparture\\-check|practice\\-driver\\-incident\\-investigation|practice\\-fleet\\-maintenance\\-programme|practice\\-hours\\-of\\-service\\-check|practice\\-logistics\\-incident\\-report|practice\\-vehicle\\-maintenance\\-schedule)$",
+   "transport/road"
+  ],
+  [
+   "^(hse\\-anz\\-maritime\\-ports\\-specialist|hse\\-marine\\-emergency\\-response|practice\\-cargo\\-damage\\-notice|practice\\-charter\\-party\\-clause\\-decoder|practice\\-laytime\\-statement\\-check)$",
+   "transport/sea"
+  ],
+  [
+   "^(controller\\-deduction\\-investigator|controller\\-freight\\-audit|controller\\-landed\\-cost\\-tariff\\-review)$",
+   "transport/trade"
+  ],
   [
    "^evolve-harness$",
    "agents/harness"

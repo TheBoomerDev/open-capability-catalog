@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import semantic, taxonomy
+import professions, semantic, taxonomy
 
 DIGESTS = {"model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
            "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"}
@@ -48,11 +48,11 @@ class Teacher:
 
 
 def wanted():
-    """Texts that search compares, by group: purposes, purposes in other languages, and needs of the routes."""
+    """Texts that search compares, by group: purposes, purposes in other languages, and the needs of routes and professions."""
     caps = json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"]
     needs = taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))
     return [[semantic.purpose_text(c) for c in caps], [x for c in caps for x in semantic.local_texts(c)],
-            list(dict.fromkeys(s for ss in needs.values() for s in ss))]
+            list(dict.fromkeys([*(s for ss in needs.values() for s in ss), *professions.job_texts()]))]
 
 
 def missing():

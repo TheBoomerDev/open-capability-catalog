@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-rnaseq-import",
+ "version": "1.0.0",
+ "name": "claw-rnaseq-import",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-rnaseq-import/SKILL.md"
+ },
+ "family": {
+  "purpose": "Import Salmon (quant.sf), kallisto (abundance.tsv) or featureCounts RNA-seq quantifications into gene-level counts with tximport, build the transcript-to-gene table (tx2gene) from a GFF3/GTF or a table, catch transcript ID mismatches (version suffixes, Phytozome vs Ensembl ID styles, wrong annotation release), and run sample QC - mapping rate, library size, detected genes, sample correlations, PCA on VST and outlier flags. Built for crops and non-model plants (soybean, maize, wheat, rice) whose annotation comes from GFF3 files rather than OrgDb packages. Use when the user has Salmon or kallisto output folders, quant.sf files or a featureCounts matrix and asks to import them, summarize transcripts to genes, make a gene count matrix, check RNA-seq sample quality, or find outlier samples before differential expression.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-rnaseq-import/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-rnaseq-import/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-rnaseq-import/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.3 with Bioconductor tximport, DESeq2 and SummarizedExperiment, plus jsonlite (CRAN); readr optional for faster reading. Tested with R 4.6.1, tximport 1.40, DESeq2 1.52. No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-rnaseq-import/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-rnaseq-import/SKILL.md"
+ }
+}

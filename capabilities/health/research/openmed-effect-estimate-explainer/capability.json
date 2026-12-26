@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "salikkhann",
+ "id": "openmed-effect-estimate-explainer",
+ "version": "1.0.0",
+ "name": "effect-estimate-explainer",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/salikkhann/openmedskills",
+  "commit": "795d892c4baff18751bf94aee82f0fcb2798cc4c",
+  "path": "skills/biostatistics/effect-estimate-explainer/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill explains what a research effect estimate means and what it does not: risk ratios versus odds ratios, the proportional hazards assumption behind a hazard ratio, number needed to treat, standardized mean differences, and the role of the confidence interval. It is a teaching and interpretation-support tool for researchers and students; it does not interpret real patient results and does not advise on treatment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/biostatistics/effect-estimate-explainer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/biostatistics/effect-estimate-explainer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/biostatistics/effect-estimate-explainer/SKILL.md",
+  "skills/biostatistics/effect-estimate-explainer/references/references.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/biostatistics/effect-estimate-explainer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/biostatistics/effect-estimate-explainer/SKILL.md"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-nzism",
+ "version": "1.0.0",
+ "name": "nzism",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/nzism/skills/nzism/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert New Zealand Information Security Manual (NZISM) advisor for NZ government agencies and their supply chains. Use for NZISM control guidance, gap analysis, agency security obligations, classification framework (Unclassified through Top Secret), security risk management, system certification, and GCSB/NCSC NZ compliance. Triggers on: NZISM controls, NZ government security, GCSB compliance, agency cybersecurity obligations, NZ classification markings, Restricted/Confidential/Secret system scoping, agency security policies, third-party supplier security, Certification and Accreditation (C&A), and any question about NZ government information security requirements or the NZISM framework.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/nzism/skills/nzism/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/nzism/skills/nzism/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/nzism/skills/nzism/SKILL.md",
+  "plugins/nzism/skills/nzism/references/classification-framework.md",
+  "plugins/nzism/skills/nzism/references/control-groups.md",
+  "plugins/nzism/skills/nzism/references/nzism-control-ids.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/nzism/skills/nzism/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/nzism/skills/nzism/SKILL.md"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-manufacturing-variance-analysis",
+ "version": "1.0.0",
+ "name": "manufacturing-variance-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/manufacturing-variance-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculates and explains standard cost variances in a manufacturing environment: purchase price variance (PPV), material usage, labor rate and efficiency, overhead spending and absorption/volume, yield and scrap, and production order variances. Use whenever the user mentions PPV, standard cost, manufacturing variances, absorption, under/over-absorbed overhead, yield loss, scrap, production order variance, plant P&L or cost of goods sold not matching standard.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/manufacturing-variance-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/manufacturing-variance-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/manufacturing-variance-analysis/SKILL.md",
+  "skills/manufacturing-variance-analysis/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/manufacturing-variance-analysis/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/manufacturing-variance-analysis/SKILL.md"
+ }
+}

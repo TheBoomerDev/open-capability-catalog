@@ -1,5 +1,5 @@
 # Software engineering
-> a246c7ca6fd0 | 278 Capabilities | entry points only; `map software/<subdomain>` lists the rest
+> 046f6776e6ba | 290 Capabilities | entry points only; `map software/<subdomain>` lists the rest
 
 ## software/design (8) — Architecture, modules and APIs
 design-modules-and-apis — Designs or improves the boundaries between parts of software so that they do a lot with little to learn and…
@@ -26,4 +26,4 @@ map-code — Builds or uses a map of a repository (files, symbols, calls, depend
 ## software/databases (33) — Databases and queries
 copilot-postgresql-optimization — PostgreSQL-specific development assistant focusing on unique PostgreSQL features, advanced data types, and…
 ## software/documentation (13) — Technical documentation
-## software/tools (5) — Developer tools and servers
+## software/tools (17) — Developer tools and servers

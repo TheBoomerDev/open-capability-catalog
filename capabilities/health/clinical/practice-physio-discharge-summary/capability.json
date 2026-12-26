@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-physio-discharge-summary",
+ "version": "1.0.0",
+ "name": "physio-discharge-summary",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/physio-discharge-summary/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write a physiotherapy discharge summary that closes the episode properly — outcomes against the goals that were set, what the patient is leaving with, what would bring them back, and what the referrer actually needs to know. Use when asked to write a discharge summary, close an episode of care, write to a referrer at discharge, or discharge a patient who has not fully recovered. Produces the outcome summary against baseline, the self-management plan, the flare-up and return criteria, the referrer letter, and the record of incomplete goals. A documentation framework for a licensed clinician.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/physio-discharge-summary/SKILL.md"
+ ],
+ "procedure": [
+  "skills/physio-discharge-summary/SKILL.md"
+ ],
+ "judgment": [
+  "skills/physio-discharge-summary/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/physio-discharge-summary/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/physio-discharge-summary/SKILL.md"
+ }
+}

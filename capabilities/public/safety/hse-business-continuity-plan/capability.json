@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-business-continuity-plan",
+ "version": "1.0.0",
+ "name": "business-continuity-plan",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/business-continuity-plan/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces an ISO 22301 business continuity plan for a named organisation — business impact analysis, recovery objectives (RTO/RPO/MTPD), continuity strategies, and a plan with named recovery roles. Use this skill whenever a user asks to write a business continuity plan, BCP, BIA, disaster-recovery or resilience plan, or to set RTO/RPO recovery objectives. It runs a BIA to find time-critical activities and their dependencies, derives RTO/RPO within the MTPD (RTO < MTPD, never asserted alone), selects continuity strategies, and documents the plan with named owners, deputies, and review dates — emitted as a branded report. It complements (not duplicates) the emergency-response-plan: ERP handles the incident response; BCP handles continuity of critical activities. Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/business-continuity-plan/SKILL.md"
+ ],
+ "procedure": [
+  "skills/business-continuity-plan/SKILL.md"
+ ],
+ "judgment": [
+  "skills/business-continuity-plan/SKILL.md",
+  "skills/business-continuity-plan/references/METHODOLOGY.md",
+  "skills/business-continuity-plan/references/QUALITY_CHECKLIST.md",
+  "skills/business-continuity-plan/references/_skill-kb.md",
+  "skills/business-continuity-plan/references/deid-checklist.md",
+  "skills/business-continuity-plan/references/intake.md",
+  "skills/business-continuity-plan/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/business-continuity-plan/branding/, skills/business-continuity-plan/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/business-continuity-plan/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/business-continuity-plan/SKILL.md"
+ }
+}

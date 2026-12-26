@@ -10,6 +10,7 @@ python3 tools/capabilities.py evolve "<goal>" --job "<job>" --done-when "<observ
 python3 tools/capabilities.py search --brief "debug intermittent error"   # name the task as a specialist would
 python3 tools/capabilities.py map                                          # if search misses: domains, then `map software`
 python3 tools/capabilities.py load --brief debug-root-cause
+python3 tools/capabilities.py profession "midwife"                         # when you know the person's trade, or their words for it
 ```
 
 Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one.

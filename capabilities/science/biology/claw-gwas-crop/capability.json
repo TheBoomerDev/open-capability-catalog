@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-gwas-crop",
+ "version": "1.0.0",
+ "name": "claw-gwas-crop",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-gwas-crop/SKILL.md"
+ },
+ "family": {
+  "purpose": "Genome-wide association study (GWAS) for crop diversity panels and breeding lines with a mixed linear model (statgenGWAS). Uses a marker kinship matrix (Astle-Balding, VanRaden or IBS), optional leave-one-chromosome-out (LOCO) kinship, principal components (Q+K model) and covariates, and a MAF filter. Applies Bonferroni or Benjamini-Hochberg FDR thresholds and reports the genomic-control inflation factor lambda, with QQ and Manhattan plots. Groups significant SNPs into QTL regions using an LD distance. Use when the user has SNP genotypes (0/1/2 table or VCF) and one phenotype value (BLUE) per line, and asks for GWAS, association mapping, marker-trait associations, MLM, EMMA, Q+K or kinship models, significant SNPs, QTL regions or candidate windows, Manhattan or QQ plots, or why GWAS p-values look inflated.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-gwas-crop/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-gwas-crop/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-gwas-crop/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with statgenGWAS and vcfR (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-gwas-crop/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-gwas-crop/SKILL.md"
+ }
+}

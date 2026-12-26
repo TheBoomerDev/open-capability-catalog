@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-marker-qc",
+ "version": "1.0.0",
+ "name": "claw-marker-qc",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-marker-qc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Quality control and format conversion for crop SNP genotype data from VCF, HapMap (TASSEL) or a 0/1/2 marker matrix. Reports marker call rate, minor allele frequency (MAF), heterozygosity and monomorphic markers; sample call rate, heterozygosity outliers (DNA contamination, seed mix or outcrossing in inbred lines) and duplicate or near-identical samples by identity-by-state (IBS); segregation distortion (chi-square; RIL/DH 1:1, F2 1:2:1, backcross 1:1) and parent consistency for biparental mapping populations. Writes a filtered 0/1/2 ALT-allele-count matrix (optionally VCF) ready for GWAS, LD decay, QTL mapping or genomic prediction. Use when the user has SNP-chip, GBS or sequencing genotypes and asks to clean, filter or QC markers, check missing data, find duplicated or mislabelled lines, check heterozygosity or off-types, test segregation ratios, or convert VCF/HapMap to a 0/1/2 matrix.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-marker-qc/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-marker-qc/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-marker-qc/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with the vcfR package (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-marker-qc/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-marker-qc/SKILL.md"
+ }
+}

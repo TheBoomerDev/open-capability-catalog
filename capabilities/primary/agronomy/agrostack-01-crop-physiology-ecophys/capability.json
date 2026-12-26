@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "agronomist",
+ "id": "agrostack-01-crop-physiology-ecophys",
+ "version": "1.0.0",
+ "name": "01-crop-physiology-ecophys",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/agronomist/agrostack",
+  "commit": "a0d5cf9d71ca37c2a6321e8fe63a7dc570e886c7",
+  "path": ".agent/skills/01-crop-physiology-ecophys/SKILL.md"
+ },
+ "family": {
+  "purpose": "Mechanistic crop ecophysiology skill for agrostack. Computes unimodal beta thermal time, Em-TS vs TS-An phasic partitioning & SDW_a x FE fruiting efficiency, hyperbolic plant-growth-rate kernel set (PGR_s vs KN_p), stand uniformity & ASI barrenness, 30% post-anthesis water banking & biopore root-clumping ESW, SLN stay-green senescence & reproductive organ heat-shock (T_organ > 35 degC), Boundary-Line WUE, PROSAIL, and stomatal VPD / Omega in strict SI units.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agent/skills/01-crop-physiology-ecophys/SKILL.md"
+ ],
+ "procedure": [
+  ".agent/skills/01-crop-physiology-ecophys/SKILL.md"
+ ],
+ "judgment": [
+  ".agent/skills/01-crop-physiology-ecophys/SKILL.md",
+  ".agent/skills/01-crop-physiology-ecophys/references/global_cultivar_cardinal_parameters.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agent/skills/01-crop-physiology-ecophys/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agent/skills/01-crop-physiology-ecophys/SKILL.md"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ssinder",
+ "id": "bioinformatics-peptide-design",
+ "version": "1.0.0",
+ "name": "peptide-design",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ssinder/bioinformatics-agent-skills",
+  "commit": "37d65650def8ad799ac1e98cdf2acc85c06b4507",
+  "path": "skills/peptide-design/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when analyzing or designing antimicrobial peptides — computing physicochemical properties, classifying peptides as antimicrobial or non-antimicrobial, deduplicating peptide libraries by clustering, and exporting FASTA or CSV. Computes molecular weight, isoelectric point, hydrophobicity and instability index; classifies peptides from GO terms and sequence features; clusters libraries with MMseqs2. 用于多肽性质计算、抗菌肽判别与去冗余。",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/peptide-design/SKILL.md"
+ ],
+ "procedure": [
+  "skills/peptide-design/SKILL.md"
+ ],
+ "judgment": [
+  "skills/peptide-design/SKILL.md",
+  "skills/peptide-design/references/methodology.md",
+  "skills/peptide-design/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.9+；理化性质计算为自包含纯 Python 实现（无需 Biopython/numpy）；MMseqs2 为可选外部依赖"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/peptide-design/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/peptide-design/SKILL.md"
+ }
+}

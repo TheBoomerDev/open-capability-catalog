@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-area-check",
+ "version": "1.0.0",
+ "name": "area-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/area-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Measures areas from the architect's own drawings or model (closed polylines by layer in a DXF, IfcSpace quantities in an IFC, or a CSV), totals them by category, computes net-to-gross efficiency, and checks each space against the brief within a stated tolerance, showing the basis of every figure. It is explicit that measurement standards differ (IPMS, RICS, BOMA, local regulations) and asks which applies. Use when the architect wants to \"check the areas\", \"measure this plan\", \"net to gross\", \"efficiency\", \"does the scheme hit the brief\", \"area schedule from the drawing\", \"GIA / NIA / GEA\", \"sellable or lettable area\", or a quick area audit before a client meeting. Pairs with programme-schedule, which sets targets; dxf-drawing, which draws them; ifc-query for broader model QA; and massing-study for feasibility yield.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/area-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/area-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/area-check/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/area-check/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/area-check/SKILL.md"
+ }
+}

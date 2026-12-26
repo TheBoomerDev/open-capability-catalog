@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "asgard-ai-platform",
+ "id": "asgard-mfg-supplier-scorecard",
+ "version": "1.0.0",
+ "name": "mfg-supplier-scorecard",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/asgard-ai-platform/skills",
+  "commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "path": "mfg-supplier-scorecard/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluate and manage suppliers using weighted scorecards across quality, delivery, price, and service dimensions. Use this skill when the user needs to assess supplier performance, compare vendors for selection, design a supplier rating system, or manage supplier development — even if they say 'which supplier should we choose', 'rate our vendors', 'this supplier keeps delivering late', or 'build a vendor evaluation system'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "mfg-supplier-scorecard/SKILL.md"
+ ],
+ "procedure": [
+  "mfg-supplier-scorecard/SKILL.md"
+ ],
+ "judgment": [
+  "mfg-supplier-scorecard/SKILL.md",
+  "mfg-supplier-scorecard/references/supplier-audit.md",
+  "mfg-supplier-scorecard/references/tco-calculation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "mfg-supplier-scorecard/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "mfg-supplier-scorecard/SKILL.md"
+ }
+}

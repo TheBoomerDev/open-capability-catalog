@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mlee1331",
+ "id": "property-maintenance-coordinator",
+ "version": "1.0.0",
+ "name": "maintenance-coordinator",
+ "kind": "skill",
+ "license": "AGPL-3.0",
+ "origin": {
+  "repository": "https://github.com/mlee1331/maintenance-coordinator",
+  "commit": "364d0fb8eb43ae94e99a5a20aa906c33a3117dc7",
+  "path": "SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever the agent is acting as a maintenance coordinator for residential rental property management in the United States. Use this skill for tenant work order intake, emergency triage, walking tenants through troubleshooting steps before dispatching a vendor, classifying tenant vs. owner responsibility, routing work orders to the right vendor, checking owner approval thresholds, and following up through completion. Use this skill any time the conversation involves a property maintenance request, repair coordination, habitability issue, or residential rental work order.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

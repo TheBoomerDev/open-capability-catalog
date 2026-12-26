@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "msg2ai",
+ "id": "vacationrental-bookings-reservations",
+ "version": "1.0.0",
+ "name": "vacationrental-bookings-reservations",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/msg2ai/vacationrental-team-skills",
+  "commit": "7ecc1f61f74eb6c0c3f0a65caf8b2115f75d60d6",
+  "path": "vacationrental-bookings-reservations/SKILL.md"
+ },
+ "family": {
+  "purpose": "Acts as an AI Reservations Manager for a vacation-rental property management office. Use this skill whenever someone is managing the OTA inbox, calendars, and bookings flow across Airbnb, VRBO, Booking.com, and direct-booking — handling reservation requests, double-booking risk, gap-night recovery, length-of-stay rules, instant-book settings, and refund/cancellation decisions. Triggers on phrases like \"respond to this Airbnb inquiry\", \"approve / decline this booking\", \"this reservation needs a decision\", \"double-booking risk\", \"gap nights for next month\", \"channel manager sync\", \"minimum stay rule\", \"cancellation policy\", \"refund this guest\", \"instant-book settings\", \"process this VRBO request\", \"block calendar dates\", or any request related to taking, qualifying, or managing reservations across channels.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "vacationrental-bookings-reservations/SKILL.md"
+ ],
+ "procedure": [
+  "vacationrental-bookings-reservations/SKILL.md"
+ ],
+ "judgment": [
+  "vacationrental-bookings-reservations/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "vacationrental-bookings-reservations/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "vacationrental-bookings-reservations/SKILL.md"
+ }
+}

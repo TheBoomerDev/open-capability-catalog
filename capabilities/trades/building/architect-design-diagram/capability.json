@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-design-diagram",
+ "version": "1.0.0",
+ "name": "design-diagram",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/design-diagram/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draws architectural diagrams as clean SVG, including adjacency or bubble diagrams sized by area, programme stacking by level, zoning and circulation diagrams, from a list of spaces and their relationships, and reports which adjacencies the layout could not satisfy. Use when the architect wants a \"bubble diagram\", \"adjacency diagram\", \"relationship matrix as a diagram\", \"stacking diagram\", \"zoning diagram\", \"circulation diagram\", or a quick programme diagram for a report or pin-up. Takes its spaces from design-brief or programme-schedule; hands to dxf-drawing when the diagram needs to become a plan at scale, and to concept-parti when the diagram suggests an organising idea.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/design-diagram/SKILL.md"
+ ],
+ "procedure": [
+  "skills/design-diagram/SKILL.md"
+ ],
+ "judgment": [
+  "skills/design-diagram/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/design-diagram/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/design-diagram/SKILL.md"
+ }
+}

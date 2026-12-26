@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-qtl-mapping",
+ "version": "1.0.0",
+ "name": "claw-qtl-mapping",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-qtl-mapping/SKILL.md"
+ },
+ "family": {
+  "purpose": "Map quantitative trait loci (QTL) in biparental and multiparent crop populations with R/qtl2 - recombinant inbred lines (RIL), F2, backcross, doubled haploids, and MAGIC or multi-parent RILs from a qtl2 control file. Computes genotype probabilities with a genotyping-error hidden Markov model, runs Haley-Knott regression or a LOCO linear mixed model genome scan, sets genome-wide LOD thresholds by permutation (5% and 10%, separate X thresholds), finds peaks with 1.5-LOD support or Bayes credible intervals (also in Mb when a physical map is given), estimates additive and dominance or founder allele effects with standard errors and percent variance explained, and reports marker QC (missing data, segregation distortion, duplicate lines). Use when the user asks for QTL mapping, interval mapping, a LOD scan or LOD profile, QTL support intervals, permutation thresholds, linkage mapping in a RIL, DH or F2 population, MAGIC or multiparent QTL analysis, or finding loci for a trait in a biparental cross.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-qtl-mapping/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-qtl-mapping/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-qtl-mapping/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with qtl2; openssl optional (SHA-256 checksums). No internet needed; the qtl2 example data used by the tests ship with the package."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-qtl-mapping/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-qtl-mapping/SKILL.md"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saizul",
+ "id": "restaurant-skill",
+ "version": "1.0.0",
+ "name": "skill",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saizul/restaurant-ops-skills",
+  "commit": "df5621bb48cfde9a7c1176eeb0ebd7c69257693b",
+  "path": "templates/skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "One or two sentences on WHAT the skill does (name the concrete checks, tools and outputs) followed by WHEN to use it. Use when the user asks to ... or mentions ..., ... (list the phrases and file names that should trigger it). Max 1024 characters.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "templates/skill/SKILL.md"
+ ],
+ "procedure": [
+  "templates/skill/SKILL.md"
+ ],
+ "judgment": [
+  "templates/skill/SKILL.md",
+  "templates/skill/references/details.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+. Mention required commands (openssl, docker) or OS assumptions here, or delete this line."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "templates/skill/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "templates/skill/SKILL.md"
+ }
+}

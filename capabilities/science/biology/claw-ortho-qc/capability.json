@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-ortho-qc",
+ "version": "1.0.0",
+ "name": "claw-ortho-qc",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-ortho-qc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Quality-check a drone/UAV orthomosaic (and optional DSM/DTM) before per-plot extraction - CRS and projection, ground sampling distance (pixel size) against plot size, rotation, extent versus the plot grid, band count and data type, reflectance versus digital numbers, declared NoData and zero collars, NoData holes and plot coverage, saturation, DSM elevation sanity, spikes and canopy height - each check pass, warn or fail against stated thresholds. Includes an OpenDroneMap processing guide (radiometric calibration with reflectance panels, ground control points, overlap and GSD trade-offs). Use when the user asks to check, validate or QC an orthomosaic, orthophoto, DSM or drone image, asks why plot values look wrong, or asks how to process drone imagery for plot trials.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-ortho-qc/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-ortho-qc/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-ortho-qc/SKILL.md",
+  "skills/claw-ortho-qc/references/processing-guide.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with terra, sf and exactextractr (GDAL, GEOS, PROJ). No internet needed. The processing guide is advice for OpenDroneMap; nothing in it is executed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-ortho-qc/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-ortho-qc/SKILL.md"
+ }
+}

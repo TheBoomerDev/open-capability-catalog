@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "asgard-ai-platform",
+ "id": "asgard-biz-pricing-strategy",
+ "version": "1.0.0",
+ "name": "biz-pricing-strategy",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/asgard-ai-platform/skills",
+  "commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "path": "biz-pricing-strategy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze and design pricing strategies including cost-plus, value-based, competitive, penetration, and skimming approaches with psychological pricing techniques. Use this skill when the user needs to set or change prices, evaluate pricing models, understand price elasticity, or apply psychological pricing — even if they say 'how much should we charge', 'are we priced right', or 'our margins are too low'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "biz-pricing-strategy/SKILL.md"
+ ],
+ "procedure": [
+  "biz-pricing-strategy/SKILL.md"
+ ],
+ "judgment": [
+  "biz-pricing-strategy/SKILL.md",
+  "biz-pricing-strategy/references/price-sensitivity.md",
+  "biz-pricing-strategy/references/saas-pricing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "biz-pricing-strategy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "biz-pricing-strategy/SKILL.md"
+ }
+}

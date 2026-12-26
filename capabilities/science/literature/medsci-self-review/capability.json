@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-self-review",
+ "version": "1.0.0",
+ "name": "self-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/self-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when checking your own manuscript before submission from a reviewer's perspective. Returns anticipated Major/Minor comments with fixes, including numerical, citation and leakage checks, with an optional multi-reviewer panel. Someone else's paper is /peer-review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/self-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/self-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/self-review/SKILL.md",
+  "skills/self-review/references/domain-probes/ai_overclaiming.md",
+  "skills/self-review/references/domain-probes/case_report.md",
+  "skills/self-review/references/domain-probes/clinical_prediction_model.md",
+  "skills/self-review/references/domain-probes/diagnostic_accuracy.md",
+  "skills/self-review/references/domain-probes/equity_fairness.md",
+  "skills/self-review/references/domain-probes/health_economic_evaluation.md",
+  "skills/self-review/references/domain-probes/image_synthesis.md",
+  "skills/self-review/references/domain-probes/mendelian_randomization.md",
+  "skills/self-review/references/domain-probes/mllm_evaluation.md",
+  "skills/self-review/references/domain-probes/model_development.md",
+  "skills/self-review/references/domain-probes/narrative_review.md",
+  "skills/self-review/references/domain-probes/network_meta_analysis.md",
+  "skills/self-review/references/domain-probes/observational_confounding.md",
+  "skills/self-review/references/domain-probes/polygenic_risk_score.md",
+  "skills/self-review/references/domain-probes/qualitative_research.md",
+  "skills/self-review/references/domain-probes/radiomics.md",
+  "skills/self-review/references/domain-probes/rct_trial.md",
+  "skills/self-review/references/domain-probes/record_routinely_collected_data.md",
+  "skills/self-review/references/domain-probes/scoping_review.md",
+  "skills/self-review/references/domain-probes/self_improving_system.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/self-review/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/self-review/SKILL.md"
+ }
+}

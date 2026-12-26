@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "K-Dense-AI",
+ "id": "drug-discovery-glycoengineering",
+ "version": "1.0.0",
+ "name": "glycoengineering",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/K-Dense-AI/drug-discovery-agent-skills",
+  "commit": "bad5374b43ee2f76692fcb01f182f4440218909a",
+  "path": "skills/glycoengineering/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze and engineer protein glycosylation. Scan sequences for canonical N-glycosylation sequons (N-X-S/T with X not proline, including overlapping sites), predict O-GalNAc hotspots, read glycan notation, and reach the curated external tooling (NetNGlyc, NetOGlyc, GlycoShield, GlycoWorkbench, GlyTouCan, GlyConnect). Use this skill for therapeutic antibody glycoengineering and afucosylation for ADCC, Fc glycan control, glycan shielding in vaccine immunogen design, sequon removal or insertion, and half-life engineering through sialylation. Also trigger on N-glycosylation, sequon, NXS/NXT, O-glycosylation, glycoform heterogeneity, afucosylation, high-mannose, GlyTouCan, or WURCS.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/glycoengineering/SKILL.md"
+ ],
+ "procedure": [
+  "skills/glycoengineering/SKILL.md"
+ ],
+ "judgment": [
+  "skills/glycoengineering/SKILL.md",
+  "skills/glycoengineering/references/glycan_databases.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.10+. The bundled sequon and notation analysis is standard library only. Optional extras — pandas and requests for the database lookups, glycoshield for ensemble modelling. The external predictors (NetNGlyc, NetOGlyc) are DTU web services requiring manual submission and, for some, an academic licence; there is no public REST API."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/glycoengineering/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/glycoengineering/SKILL.md"
+ }
+}

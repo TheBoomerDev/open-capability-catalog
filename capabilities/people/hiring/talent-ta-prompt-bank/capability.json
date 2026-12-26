@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-ta-prompt-bank",
+ "version": "1.0.0",
+ "name": "ta-prompt-bank",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md"
+ },
+ "family": {
+  "purpose": "Move's TA Prompt Bank: 66 ready-to-run prompts covering the full hiring lifecycle across 10 stages plus AI adoption — workforce planning, employer brand & EVP, role design & JDs, sourcing & talent intel, outreach, screening & interview, hiring manager enablement, offers & closing, candidate experience, and hiring outcomes. Use this skill whenever a TA leader, recruiter, or sourcer asks for help with a hiring task that maps to any of these stages — \"build a workforce plan\", \"write a decline message\", \"prep my hiring manager for an interview\", \"compare this CV to the brief\", \"build a comp benchmark\", \"boolean string for this role\", \"candidate NPS survey\" — or asks to browse the bank (\"what prompts do you have\", \"show me the outreach prompts\", \"what can you help with in hiring\"). If a more specialised skill in this stack covers the task in depth (job-spec-auditor, candidate-outreach-writer, interview-pack-builder, linkedin-profile-auditor), prefer that skill; use this bank for everything else in the lifecycle.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/01-strategy-workforce-planning.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/02-employer-brand-evp.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/03-role-design-jds.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/04-sourcing-talent-intel.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/05-outreach.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/06-screening-interview.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/07-hm-enablement.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/08-offer-closing.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/09-candidate-experience.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/10-hiring-outcomes-qoh.md",
+  "plugins/ta-hiring-stack/skills/ta-prompt-bank/references/extra-ai-mindset-adoption.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/ta-prompt-bank/SKILL.md"
+ }
+}

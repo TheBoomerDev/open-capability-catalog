@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-model-selection",
+ "version": "1.0.0",
+ "name": "model-selection",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/model-selection/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when choosing the model for a medical-imaging study. Picks a paper-grounded architecture family (CNN/ViT, U-Net/nnU-Net, detection, SAM/foundation, GNN), then vets the concrete repo or checkpoint for licence, version pin, weight provenance and benchmark overlap.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/model-selection/SKILL.md"
+ ],
+ "procedure": [
+  "skills/model-selection/SKILL.md"
+ ],
+ "judgment": [
+  "skills/model-selection/SKILL.md",
+  "skills/model-selection/references/classification.md",
+  "skills/model-selection/references/detection.md",
+  "skills/model-selection/references/foundation_models.md",
+  "skills/model-selection/references/graph.md",
+  "skills/model-selection/references/index.md",
+  "skills/model-selection/references/segmentation.md",
+  "skills/model-selection/references/synthesis.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/model-selection/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/model-selection/SKILL.md"
+ }
+}

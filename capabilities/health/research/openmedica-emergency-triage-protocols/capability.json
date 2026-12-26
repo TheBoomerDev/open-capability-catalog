@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Open-Medica",
+ "id": "openmedica-emergency-triage-protocols",
+ "version": "1.0.0",
+ "name": "emergency-triage-protocols",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Open-Medica/open-medical-skills",
+  "commit": "0275541192e5875baa17085483586dd76b26c84e",
+  "path": "skills/emergency-triage-protocols/SKILL.md"
+ },
+ "family": {
+  "purpose": "AI-assisted emergency department triage tool with evidence-based protocols for rapid patient assessment. Helps prioritize cases based on acuity and clinical presentation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/emergency-triage-protocols/SKILL.md"
+ ],
+ "procedure": [
+  "skills/emergency-triage-protocols/SKILL.md"
+ ],
+ "judgment": [
+  "skills/emergency-triage-protocols/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/emergency-triage-protocols/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/emergency-triage-protocols/SKILL.md"
+ }
+}

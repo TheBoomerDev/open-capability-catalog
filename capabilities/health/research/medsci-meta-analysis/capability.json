@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-meta-analysis",
+ "version": "1.0.0",
+ "name": "meta-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/meta-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when running a systematic review and meta-analysis, DTA or intervention. Covers PROSPERO protocol, search, screening, extraction, risk of bias (QUADAS-3, RoB 2, ROBINS-I), bivariate/HSROC or random-effects pooling, forest plots, heterogeneity and PRISMA reporting. Topic scouting is /ma-scout.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/meta-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/meta-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/meta-analysis/SKILL.md",
+  "skills/meta-analysis/references/LICENSES.md",
+  "skills/meta-analysis/references/PROSPERO_template.md",
+  "skills/meta-analysis/references/checklists/JBI_Case_Series.md",
+  "skills/meta-analysis/references/checklists/NOS.md",
+  "skills/meta-analysis/references/checklists/PRISMA_DTA.md",
+  "skills/meta-analysis/references/checklists/PROBAST.md",
+  "skills/meta-analysis/references/checklists/QUADAS2.md",
+  "skills/meta-analysis/references/checklists/QUADAS3.md",
+  "skills/meta-analysis/references/checklists/ROBINS_I.md",
+  "skills/meta-analysis/references/checklists/RoB2.md",
+  "skills/meta-analysis/references/data_integrity_checklist.md",
+  "skills/meta-analysis/references/empirical_lessons.md",
+  "skills/meta-analysis/references/icmje_coi_guide.md",
+  "skills/meta-analysis/references/phase10_recovery.md",
+  "skills/meta-analysis/references/phase3_screening_detail.md",
+  "skills/meta-analysis/references/phase4_extraction_detail.md",
+  "skills/meta-analysis/references/phase4_km_composite.md",
+  "skills/meta-analysis/references/phase6_statistical_synthesis.md",
+  "skills/meta-analysis/references/phase9_circulation.md",
+  "skills/meta-analysis/references/post_submission_release_ops.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/meta-analysis/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/meta-analysis/SKILL.md"
+ }
+}

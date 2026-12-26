@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "StudiOnzz",
+ "id": "job-law-legal-memo",
+ "version": "1.0.0",
+ "name": "law-legal-memo",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/StudiOnzz/claude-skills",
+  "commit": "ca1ef957231b4b0cc7f39eac53206f997cd1c21d",
+  "path": "skills/law-legal-memo/SKILL.md"
+ },
+ "family": {
+  "purpose": "Structures an internal legal research memo - question presented, short answer, facts, applicable law from the sources the lawyer provides, analysis applying law to facts with counterarguments, risks and recommendations - in IRAC or CREAC format. Use when a lawyer or trainee needs to organise research into a clear memo for a partner, client team or file.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/law-legal-memo/SKILL.md"
+ ],
+ "procedure": [
+  "skills/law-legal-memo/SKILL.md"
+ ],
+ "judgment": [
+  "skills/law-legal-memo/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Short template by trade. Check figures, rules and safety with a qualified person."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/law-legal-memo/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/law-legal-memo/SKILL.md"
+ }
+}

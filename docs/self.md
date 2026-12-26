@@ -10,17 +10,23 @@ flowchart LR
   will["will<br/><small>intention to state</small>"]
   skeleton["skeleton<br/><small>index and packages</small>"]
   growth["growth<br/><small>importers and training</small>"]
-  hands --> senses
+  trades["trades<br/><small>professions and their jobs</small>"]
   hands --> map
+  hands --> senses
+  hands --> trades
   hands --> will
   will --> hands
   will --> map
-  skeleton --> map
-  skeleton --> will
   skeleton --> hands
+  skeleton --> map
+  skeleton --> trades
+  skeleton --> will
   growth --> map
   growth --> senses
   growth --> skeleton
+  growth --> trades
+  trades --> senses
+  trades --> map
 ```
 
 An arrow means “uses”. It was read from the imports of the code: if one is missing here, the build fails.
@@ -39,3 +45,6 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
+| trades | The ranking only points at Capabilities that exist and are active | `test_professions.test_ranking_points_at_live_capabilities` |
+| trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
+| trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |

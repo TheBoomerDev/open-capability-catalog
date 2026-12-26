@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-linkedin-profile-auditor",
+ "version": "1.0.0",
+ "name": "linkedin-profile-auditor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits and rewrites a recruiter's or TA professional's LinkedIn profile, section by section, against their stated goal — scored out of 50 across profile picture, banner, headline, about section, and featured section, with full rewrites, not just observations. Use this skill whenever the user wants their LinkedIn profile reviewed, improved, scored, or rewritten: \"audit my LinkedIn\", \"review my profile\", \"is my headline any good\", \"rewrite my about section\", \"why don't candidates reply to my InMails\" (profile is the first suspect), \"help me get more inbound on LinkedIn\", or when the user uploads a LinkedIn profile PDF export, pastes, or screenshots any part of a LinkedIn profile and asks for feedback. Built by Move for recruiters, sourcers, and talent acquisition leaders.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/linkedin-profile-auditor/SKILL.md"
+ }
+}

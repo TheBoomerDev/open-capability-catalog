@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-enrichment",
+ "version": "1.0.0",
+ "name": "claw-enrichment",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-enrichment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Gene set over-representation analysis (ORA) for crop RNA-seq results with clusterProfiler - GO (BP, MF, CC), KEGG, MapMan, PANTHER or any gene-to-term table from crop annotation files (Phytozome annotation_info, Ensembl Plants BioMart, GAF), no OrgDb package needed. Uses the tested (expressed) genes as the background universe, optional GO propagation to parent terms with GO.db, gene-set size limits, Benjamini-Hochberg correction, and an ID check that catches mismatched gene IDs (e.g. soybean Glyma.01G000100 vs Glyma01g00010, or transcript vs gene IDs). Use when the user asks for GO enrichment, KEGG pathway enrichment, functional enrichment, over-represented terms or pathways among DE genes, up- or down-regulated genes, or the genes of a co-expression module, in soybean, maize, wheat, rice or other plants.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-enrichment/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-enrichment/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-enrichment/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.3 with Bioconductor clusterProfiler, GO.db and AnnotationDbi. Tested with R 4.6.1, clusterProfiler 4.20 and GO.db 3.23 (GO release 2026-01-23). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-enrichment/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-enrichment/SKILL.md"
+ }
+}

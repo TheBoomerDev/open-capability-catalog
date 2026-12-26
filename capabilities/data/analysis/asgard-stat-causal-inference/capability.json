@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "asgard-ai-platform",
+ "id": "asgard-stat-causal-inference",
+ "version": "1.0.0",
+ "name": "stat-causal-inference",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/asgard-ai-platform/skills",
+  "commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "path": "stat-causal-inference/SKILL.md"
+ },
+ "family": {
+  "purpose": "Apply causal inference methods — counterfactual framework, instrumental variables, propensity score matching, and difference-in-differences — to estimate causal effects from observational data. Use this skill when the user needs to determine if X caused Y from non-experimental data, evaluate program/policy impact without a randomized trial, or control for confounders — even if they say 'did this change cause the improvement', 'how do we measure the impact without an experiment', or 'is this correlation or causation'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "stat-causal-inference/SKILL.md"
+ ],
+ "procedure": [
+  "stat-causal-inference/SKILL.md"
+ ],
+ "judgment": [
+  "stat-causal-inference/SKILL.md",
+  "stat-causal-inference/references/causal-dags.md",
+  "stat-causal-inference/references/did-implementation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "stat-causal-inference/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "stat-causal-inference/SKILL.md"
+ }
+}

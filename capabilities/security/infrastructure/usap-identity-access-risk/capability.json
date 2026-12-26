@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "jaskaranhundal",
+ "id": "usap-identity-access-risk",
+ "version": "1.0.0",
+ "name": "identity-access-risk",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/jaskaranhundal/usap-skills",
+  "commit": "1e0c636ac5c20334bfdb2cb648fe764afb2f7fdb",
+  "path": "identity-access/identity-access-risk/SKILL.md"
+ },
+ "family": {
+  "purpose": "USAP agent skill for Identity and Access Risk Assessment. Use for IAM anomaly detection, privilege escalation path analysis, over-permissioned role scoring, CloudTrail behavioral review, dormant credential identification, and transitive permission chain mapping across AWS, Azure, and GCP.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "identity-access/identity-access-risk/SKILL.md"
+ ],
+ "procedure": [
+  "identity-access/identity-access-risk/SKILL.md"
+ ],
+ "judgment": [
+  "identity-access/identity-access-risk/SKILL.md",
+  "identity-access/identity-access-risk/references/cascade-intelligence.md",
+  "identity-access/identity-access-risk/references/cloudtrail-patterns.md",
+  "identity-access/identity-access-risk/references/iam_risk_matrix.md",
+  "identity-access/identity-access-risk/references/knowledge-sources.md",
+  "identity-access/identity-access-risk/references/least_privilege_guide.md",
+  "identity-access/identity-access-risk/references/mcp-connector.md",
+  "identity-access/identity-access-risk/references/mitre_attack_mapping.md",
+  "identity-access/identity-access-risk/references/post-incident-review.md",
+  "identity-access/identity-access-risk/references/tool-integration.md",
+  "identity-access/identity-access-risk/references/workflow.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires read access to AD / LDAP / Okta SCIM exports and CloudTrail / Azure Activity Log / GCP Cloud Audit Log streams. No mutation."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Only on systems you own or are authorised to test."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "identity-access/identity-access-risk/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "identity-access/identity-access-risk/SKILL.md"
+ }
+}

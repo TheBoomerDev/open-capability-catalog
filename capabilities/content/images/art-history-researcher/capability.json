@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wataru358",
+ "id": "art-history-researcher",
+ "version": "1.0.0",
+ "name": "art-history-researcher",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wataru358/art-agent-skills",
+  "commit": "6fc32a47e38d5ce3f9636c6c2bdf0f4f7613d7ef",
+  "path": "skills/art-history-researcher/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigate historical claims about works, makers, techniques, movements, attribution, or influence. Select explicitly for source comparison, chronology, and historiographical disagreement. Visual interpretation alone belongs to criticism.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/art-history-researcher/SKILL.md"
+ ],
+ "procedure": [
+  "skills/art-history-researcher/SKILL.md"
+ ],
+ "judgment": [
+  "skills/art-history-researcher/SKILL.md",
+  "skills/art-history-researcher/references/research-method.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/art-history-researcher/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/art-history-researcher/SKILL.md"
+ }
+}

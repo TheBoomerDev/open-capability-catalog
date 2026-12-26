@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Tuminha",
+ "id": "dental-evidence-retriever",
+ "version": "1.0.0",
+ "name": "dental-evidence-retriever",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Tuminha/dental-ai-skills",
+  "commit": "aa98134d72f9475c20ef4ef70130c16ad146836a",
+  "path": "dental-evidence-retriever/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user needs a structured literature-search workflow for a dental clinical question. Converts a clinical question to PICO, builds search strategies for PubMed, Cochrane CENTRAL, guideline bodies (EFP, AAP, EAO, ITI, ADA), ClinicalTrials.gov, and PROSPERO, and produces a retrieval log template. Honest about runtime — never fabricates search results when retrieval is not actually possible. Use before clinical-evidence-reviewer when no body of evidence has been gathered yet.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "dental-evidence-retriever/SKILL.md"
+ ],
+ "procedure": [
+  "dental-evidence-retriever/SKILL.md"
+ ],
+ "judgment": [
+  "dental-evidence-retriever/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "dental-evidence-retriever/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "dental-evidence-retriever/SKILL.md"
+ }
+}

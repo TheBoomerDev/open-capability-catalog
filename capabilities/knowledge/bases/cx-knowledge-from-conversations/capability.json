@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rulebase-co",
+ "id": "cx-knowledge-from-conversations",
+ "version": "1.0.0",
+ "name": "cx-knowledge-from-conversations",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rulebase-co/rulebase-skills",
+  "commit": "08f3c77975b66b211b06fce54ed9a6971c3b7a07",
+  "path": "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to mine resolved support conversations for missing or weak help articles, extracting reusable answers without copying PII. Trigger for \"what articles should we write from tickets\", conversation mining for KB, turn agent replies into help content, high-repeat contact drivers needing docs, knowledge creation from support, or closing KB gaps from real resolutions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cx-operations/cx-knowledge-from-conversations/SKILL.md"
+ }
+}

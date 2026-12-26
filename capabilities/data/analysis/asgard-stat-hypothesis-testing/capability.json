@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "asgard-ai-platform",
+ "id": "asgard-stat-hypothesis-testing",
+ "version": "1.0.0",
+ "name": "stat-hypothesis-testing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/asgard-ai-platform/skills",
+  "commit": "4e7f4f8e389847757a5a4236c2f1ed9813359179",
+  "path": "stat-hypothesis-testing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Conduct statistical hypothesis testing including null/alternative hypothesis formulation, p-values, Type I/II errors, and test statistic selection. Use this skill when the user needs to determine whether a result is statistically significant, choose the right statistical test, interpret p-values correctly, or evaluate research findings — even if they say 'is this result significant', 'which statistical test should I use', or 'what does this p-value mean'.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "stat-hypothesis-testing/SKILL.md"
+ ],
+ "procedure": [
+  "stat-hypothesis-testing/SKILL.md"
+ ],
+ "judgment": [
+  "stat-hypothesis-testing/SKILL.md",
+  "stat-hypothesis-testing/references/nonparametric-tests.md",
+  "stat-hypothesis-testing/references/sample-size.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "stat-hypothesis-testing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "stat-hypothesis-testing/SKILL.md"
+ }
+}

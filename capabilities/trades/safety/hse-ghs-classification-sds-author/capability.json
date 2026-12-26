@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-ghs-classification-sds-author",
+ "version": "1.0.0",
+ "name": "ghs-classification-sds-author",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/ghs-classification-sds-author/SKILL.md"
+ },
+ "family": {
+  "purpose": "Classify a substance or mixture to GHS / EU CLP (with REACH registration and SDS duties) and author or maintain a 16-section Safety Data Sheet — hazard class + category, pictograms, signal word, H/P statements, and §8 exposure controls ranked through the hierarchy of controls (engineering before PPE). Use it to classify a chemical, write an SDS, check CLP labelling, or work out REACH SDS / registration duties. Refuses to invent a hazard class on absent data — flags [GAP] and routes to a competent person / further testing. Decision-support only; a competent person must review the output, which is never an authoritative regulatory SDS.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ghs-classification-sds-author/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ghs-classification-sds-author/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ghs-classification-sds-author/SKILL.md",
+  "skills/ghs-classification-sds-author/references/METHODOLOGY.md",
+  "skills/ghs-classification-sds-author/references/QUALITY_CHECKLIST.md",
+  "skills/ghs-classification-sds-author/references/_skill-kb.md",
+  "skills/ghs-classification-sds-author/references/deid-checklist.md",
+  "skills/ghs-classification-sds-author/references/intake.md",
+  "skills/ghs-classification-sds-author/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/ghs-classification-sds-author/branding/, skills/ghs-classification-sds-author/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ghs-classification-sds-author/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ghs-classification-sds-author/SKILL.md"
+ }
+}

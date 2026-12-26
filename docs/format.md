@@ -1,6 +1,6 @@
 # Format
 
-A provisional reading of the OCTP profile. Decisions marked † belong to this repository; the [thesis](thesis/Exogenous_Training_ES.md) leaves them open.
+A provisional reading of the OCTP profile. Decisions marked † belong to this repository; the [thesis](thesis/Exogenous_Training_EN_revision_2026-12-26.md) leaves them open.
 
 ## Source folder
 
@@ -57,6 +57,10 @@ Requirements and effects are deduced from the original text by patterns, so some
 ## Remote content †
 
 External Capabilities only carry `capability.json` and `remote.json`, which points to a manifest in `sources/` with the repository, the commit and the digest of each file. The content is downloaded when loading or packing, and checked before use. Paths keep the original layout so that links work.
+
+## Original and adapted editions
+
+Text rewritten after seeing where a recipient fails is a **derived edition**, even with the same purpose. Give it its own version, cite the original in `sources` and state in `evidence.scope` which edition, model and environment were tried. If the change alters what counts as acceptable, it is another Capability.
 
 ## Package
 

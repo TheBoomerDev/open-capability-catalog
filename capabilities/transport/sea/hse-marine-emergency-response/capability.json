@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-marine-emergency-response",
+ "version": "1.0.0",
+ "name": "marine-emergency-response",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/marine-emergency-response/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produce a consultant-grade marine/offshore emergency-response (EER) plan for a named installation or vessel: muster + persons-on-board (POB) accounting, temporary-refuge integrity, the evacuation/escape/rescue hierarchy, TEMPSC/survival-craft, man-overboard (MOB) recovery, and helideck. Use this skill to build an offshore EER plan, a muster/station bill, a TEMPSC/lifeboat plan, an ERRV/standby-vessel or MOB/helideck response, or a temporary-refuge/PFEER plan for a platform, rig, FPSO, or support vessel. It builds scenario-keyed responses (muster -> temporary refuge -> evacuation -> escape -> rescue), leads with escalation prevention and TR integrity rather than 'muster and wait'/abandonment, checks TEMPSC capacity against POB (or records [GAP]), and de-identifies the station bill to role labels. It is the EER element the sibling offshore-safety-case (MAR-01) records -- cross-referenced, not rebuilt. Grounded in PFEER 1995 and SOLAS Chapter III. Decision-support only; review by a competent person required.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/marine-emergency-response/SKILL.md"
+ ],
+ "procedure": [
+  "skills/marine-emergency-response/SKILL.md"
+ ],
+ "judgment": [
+  "skills/marine-emergency-response/SKILL.md",
+  "skills/marine-emergency-response/references/METHODOLOGY.md",
+  "skills/marine-emergency-response/references/QUALITY_CHECKLIST.md",
+  "skills/marine-emergency-response/references/_skill-kb.md",
+  "skills/marine-emergency-response/references/deid-checklist.md",
+  "skills/marine-emergency-response/references/intake.md",
+  "skills/marine-emergency-response/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/marine-emergency-response/branding/, skills/marine-emergency-response/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/marine-emergency-response/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/marine-emergency-response/SKILL.md"
+ }
+}

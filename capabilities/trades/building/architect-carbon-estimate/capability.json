@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-carbon-estimate",
+ "version": "1.0.0",
+ "name": "carbon-estimate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/carbon-estimate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produce an early-stage embodied carbon estimate (A1-A3 product stage by default; A4-A5, B, or C only when the factors cover them) from material quantities, with every emission factor cited (ICE database version, EPD number and URL, or EC3 with attribution), units checked, scopes never mixed, and the result compared against a cited target labelled as a target, not a requirement. Ships a script that refuses to total uncited or unit-mismatched lines. Use when the architect wants \"embodied carbon\", \"carbon estimate\", \"kgCO2e per m2\", \"compare the carbon of timber vs concrete\", \"whole-life carbon early stage\", \"LETI / RIBA 2030 target check\", or \"which elements drive the carbon\". Takes quantities from ifc-query, area-check, or massing-study; hands to material-palette and spec-writer for lower-carbon alternatives.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/carbon-estimate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/carbon-estimate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/carbon-estimate/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/carbon-estimate/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/carbon-estimate/SKILL.md"
+ }
+}

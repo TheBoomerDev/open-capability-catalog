@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-aviation-sms-builder",
+ "version": "1.0.0",
+ "name": "aviation-sms-builder",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/aviation-sms-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build an ICAO Annex 19 four-pillar Safety Management System (SMS) manual — Safety Policy & Objectives, Safety Risk Management, Safety Assurance, Safety Promotion — scoped to a named aircraft operator, airport, or approved maintenance/training organisation, plus the SPI/SPT framework and just-culture policy it frames. Use this skill to build or review an aviation SMS manual, align an SMS to a State Safety Programme (the DGCA SSP in India), or structure an SMS-acceptance submission. Grounds every pillar in KB-STD-ICAO-ANNEX19, aligns the India layer to KB-REG-IN-DGCA, names the Accountable Manager and Safety Manager, forces operator/operation specificity, and ranks every risk mitigation through the hierarchy of controls. Decision-support only; a competent person (aviation SME) must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/aviation-sms-builder/SKILL.md"
+ ],
+ "procedure": [
+  "skills/aviation-sms-builder/SKILL.md"
+ ],
+ "judgment": [
+  "skills/aviation-sms-builder/SKILL.md",
+  "skills/aviation-sms-builder/references/METHODOLOGY.md",
+  "skills/aviation-sms-builder/references/QUALITY_CHECKLIST.md",
+  "skills/aviation-sms-builder/references/_skill-kb.md",
+  "skills/aviation-sms-builder/references/deid-checklist.md",
+  "skills/aviation-sms-builder/references/intake.md",
+  "skills/aviation-sms-builder/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/aviation-sms-builder/branding/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/aviation-sms-builder/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/aviation-sms-builder/SKILL.md"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saizul",
+ "id": "restaurant-staff-rota-check",
+ "version": "1.0.0",
+ "name": "staff-rota-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saizul/restaurant-ops-skills",
+  "commit": "df5621bb48cfde9a7c1176eeb0ebd7c69257693b",
+  "path": "skills/staff-rota-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Check a restaurant staff rota before it is published. A script reads shifts (staff, role, date, start, end, including shifts past midnight) and minimum staffing per role and time (by weekday or date), and reports cover gaps per 30-minute slot, double bookings, too little rest between shifts, long shifts and weekly hours above the limits the user sets from contracts and local labour rules. Includes a rota-building routine. Use when the user asks to check or build a staff schedule, find gaps for a busy night, or check rest and hours before publishing the rota.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/staff-rota-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/staff-rota-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/staff-rota-check/SKILL.md",
+  "skills/staff-rota-check/references/rota-routine.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+ standard library only. Limits are settings; the user sets them from contracts and local labour law. Offline."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/staff-rota-check/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/staff-rota-check/SKILL.md"
+ }
+}

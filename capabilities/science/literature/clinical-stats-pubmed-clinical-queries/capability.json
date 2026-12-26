@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-pubmed-clinical-queries",
+ "version": "1.0.0",
+ "name": "pubmed-clinical-queries",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/pubmed-clinical-queries/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build a reproducible PubMed and Europe PMC literature search for ten clinical study designs (rct, meta-analysis, systematic-review, cohort, case-control, cross-sectional, diagnostic, survival, prediction-model, case-report) with balanced Boolean blocks, PICO composition, broad or narrow scope and a PRISMA-S source record. Use when a protocol, review or manuscript needs an auditable search string, a MeSH concept check or a search-date record. Triggers include PubMed 检索式, Clinical Queries, MeSH 检索, PICO 检索, PRISMA-S, 文献检索策略 and 检索式复现. Search construction only, not medical advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/pubmed-clinical-queries/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pubmed-clinical-queries/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pubmed-clinical-queries/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/pubmed-clinical-queries/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pubmed-clinical-queries/SKILL.md"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-incident-rate-calculator",
+ "version": "1.0.0",
+ "name": "incident-rate-calculator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/incident-rate-calculator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Computes and presents OSHA-standard lagging incident rates — TRIR, DART, and LTIFR — for a named site, period, and exposure base by calling the shared, tested incident_rates engine and presenting its returned figures verbatim; the model never does the arithmetic itself, so the result is deterministic, reproducible, and audit-defensible. Use this skill whenever a user asks to calculate an incident rate, a TRIR / DART / LTIFR, a recordable or lost-time injury frequency rate, or to benchmark a safety rate against an industry figure. It runs a lean intake (recordable / DART / lost-time counts, mandatory hours worked, the period, the base), refuses to fabricate a denominator or annualize a partial period, surfaces a divide-by-zero as an honest error not a fake zero, de-identifies any pasted case log to aggregate counts only, and emits a branded report carrying each rate with its formula, inputs, base, and optional benchmark (source + year). Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/incident-rate-calculator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/incident-rate-calculator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/incident-rate-calculator/SKILL.md",
+  "skills/incident-rate-calculator/references/METHODOLOGY.md",
+  "skills/incident-rate-calculator/references/QUALITY_CHECKLIST.md",
+  "skills/incident-rate-calculator/references/_skill-kb.md",
+  "skills/incident-rate-calculator/references/deid-checklist.md",
+  "skills/incident-rate-calculator/references/intake.md",
+  "skills/incident-rate-calculator/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/incident-rate-calculator/branding/, skills/incident-rate-calculator/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/incident-rate-calculator/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/incident-rate-calculator/SKILL.md"
+ }
+}

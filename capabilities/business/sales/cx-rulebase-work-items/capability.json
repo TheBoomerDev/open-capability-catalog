@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rulebase-co",
+ "id": "cx-rulebase-work-items",
+ "version": "1.0.0",
+ "name": "rulebase-work-items",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rulebase-co/rulebase-skills",
+  "commit": "08f3c77975b66b211b06fce54ed9a6971c3b7a07",
+  "path": "skills/rulebase/rulebase-work-items/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to push back-office work into Rulebase over the REST API so it can be evaluated like a conversation, with a dry-run plan, idempotent external ids and an audit log. Trigger for \"send our back-office work to Rulebase\", \"push work items\", \"QA our operations team\", \"get case work into Rulebase\", disputes or KYC queues with no customer on the line, or duplicate work items appearing after a re-run.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rulebase/rulebase-work-items/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rulebase/rulebase-work-items/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rulebase/rulebase-work-items/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "env-rulebase-api-key",
+   "description": "Environment variable `RULEBASE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rulebase/rulebase-work-items/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "env-rulebase-api-key",
+   "resolved_by": "requirement:env-rulebase-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rulebase/rulebase-work-items/SKILL.md"
+ }
+}

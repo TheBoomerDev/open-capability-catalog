@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mohitagw15856",
+ "id": "practice-corrective-action-report",
+ "version": "1.0.0",
+ "name": "corrective-action-report",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mohitagw15856/pm-claude-skills",
+  "commit": "e5a2906808b3eda2118ef2bae109c2fbc74e96b0",
+  "path": "skills/corrective-action-report/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write a corrective action report from an investigation: problem statement, containment, root cause with the evidence for it, the corrective action, proof that it worked and what was changed to stop recurrence elsewhere. Use when asked to write a corrective action report, answer this customer corrective action request, document our root cause analysis or close out this CAPA. Produces a structured report with a why chain tied to evidence, an action table and a verification plan.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/corrective-action-report/SKILL.md"
+ ],
+ "procedure": [
+  "skills/corrective-action-report/SKILL.md"
+ ],
+ "judgment": [
+  "skills/corrective-action-report/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Drafts for a person to review. Where it touches health, law, money or safety, the qualified professional and the official source decide."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/corrective-action-report/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/corrective-action-report/SKILL.md"
+ }
+}

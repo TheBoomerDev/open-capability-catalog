@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-fieldbook",
+ "version": "1.0.0",
+ "name": "claw-fieldbook",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-fieldbook/SKILL.md"
+ },
+ "family": {
+  "purpose": "Move field-trial data between the design and the analysis. Exports a trial field book to a Field Book app (PhenoApps) field import CSV, and imports collected data (Field Book database or table exports, or any spreadsheet, from one or several tablets) back onto the design with QC - unknown or duplicated plot IDs, plots or traits with missing data, out-of-range values, robust (MAD) outliers, decimal commas and date problems - then writes a clean, analysis-ready table. Use when the user wants to load a trial into Field Book, merge phenotype data from tablets, check or clean field data before analysis, or find data-entry errors.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-fieldbook/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-fieldbook/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-fieldbook/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2, base R only (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-fieldbook/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-fieldbook/SKILL.md"
+ }
+}

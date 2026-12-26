@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-write-paper",
+ "version": "1.0.0",
+ "name": "write-paper",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/write-paper/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when drafting a medical research manuscript or any IMRAD section. Runs an 8-phase pipeline from outline to submission-ready draft for original articles, AI validation studies, case reports, meta-analyses, technical notes and more. Checking a draft is /self-review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/write-paper/SKILL.md"
+ ],
+ "procedure": [
+  "skills/write-paper/SKILL.md"
+ ],
+ "judgment": [
+  "skills/write-paper/SKILL.md",
+  "skills/write-paper/references/exemplar_abstract.md",
+  "skills/write-paper/references/exemplar_case_report.md",
+  "skills/write-paper/references/exemplar_case_report_radiology.md",
+  "skills/write-paper/references/exemplar_discussion/README.md",
+  "skills/write-paper/references/exemplar_discussion/ai_validation_tripod_claim.md",
+  "skills/write-paper/references/exemplar_discussion/diagnostic_accuracy_stard.md",
+  "skills/write-paper/references/exemplar_discussion/meta_analysis_prisma.md",
+  "skills/write-paper/references/exemplar_discussion/observational_cohort_strobe.md",
+  "skills/write-paper/references/exemplar_discussion/rct_consort.md",
+  "skills/write-paper/references/exemplar_introduction.md",
+  "skills/write-paper/references/exemplar_methods/README.md",
+  "skills/write-paper/references/exemplar_methods/ai_validation_tripod_claim.md",
+  "skills/write-paper/references/exemplar_methods/diagnostic_accuracy_stard.md",
+  "skills/write-paper/references/exemplar_methods/meta_analysis_prisma.md",
+  "skills/write-paper/references/exemplar_methods/observational_cohort_strobe.md",
+  "skills/write-paper/references/exemplar_methods/rct_consort.md",
+  "skills/write-paper/references/exemplar_results/README.md",
+  "skills/write-paper/references/exemplar_results/ai_validation_tripod_claim.md",
+  "skills/write-paper/references/exemplar_results/diagnostic_accuracy_stard.md",
+  "skills/write-paper/references/exemplar_results/meta_analysis_prisma.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): analysis/figures/filename.png."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/write-paper/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/write-paper/SKILL.md"
+ }
+}

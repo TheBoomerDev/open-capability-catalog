@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "YujxZJCN",
+ "id": "teaching-submission-auditor",
+ "version": "1.0.0",
+ "name": "submission-auditor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/YujxZJCN/teaching-skills",
+  "commit": "4aea4999c5694768b8ba5d565bfdc5a09e41fe9a",
+  "path": "submission-auditor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Specification-driven submission auditing for university professors: compiles templates, rubrics, or lab-forge autograders into a confirmed Submission Spec, runs deterministic (.md/.docx/.pdf/autograder) + quoted judgment audits, produces per-student feedback drafts, student self-checklists, and anonymous class pattern reports. Triggers on: check submissions, format check, check against template, does this meet the requirements, lab report check, audit student work, compliance check, submission requirements, batch check, self-check checklist, 检查作业, 格式检查, 格式审查, 实验报告检查, 论文格式, 检查是否符合要求, 批量检查, 提交规范, 提交自查表.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "submission-auditor/SKILL.md"
+ ],
+ "procedure": [
+  "submission-auditor/SKILL.md"
+ ],
+ "judgment": [
+  "submission-auditor/SKILL.md",
+  "submission-auditor/references/spec_design_guide.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "submission-auditor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "submission-auditor/SKILL.md"
+ }
+}

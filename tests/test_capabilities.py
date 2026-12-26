@@ -75,7 +75,7 @@ class Tests(unittest.TestCase):
                      {"jsonrpc": "2.0", "id": 5, "method": "nothing"})
         self.assertEqual(r[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual(r[1]["error"]["code"], -32700)
-        self.assertEqual(len(r[2]["result"]["tools"]), 6)
+        self.assertEqual(len(r[2]["result"]["tools"]), 7)
         self.assertIn("alpha", r[3]["result"]["content"][0]["text"])
         self.assertTrue(r[4]["result"]["isError"])
         self.assertEqual(r[5]["error"]["code"], -32601)

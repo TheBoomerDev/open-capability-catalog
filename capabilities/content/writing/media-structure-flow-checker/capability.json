@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ur-grue",
+ "id": "media-structure-flow-checker",
+ "version": "1.0.0",
+ "name": "structure-flow-checker",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ur-grue/autopunk-media-skills",
+  "commit": "39e119bfef25957223d6c44fccab0329e936d2f6",
+  "path": "skills/editing/structure-flow-checker/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyses a draft for logical sequence, narrative coherence, and transitions, then reports exactly where the structure breaks down and why.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/editing/structure-flow-checker/SKILL.md"
+ ],
+ "procedure": [
+  "skills/editing/structure-flow-checker/SKILL.md"
+ ],
+ "judgment": [
+  "skills/editing/structure-flow-checker/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/editing/structure-flow-checker/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/editing/structure-flow-checker/SKILL.md"
+ },
+ "related": [
+  "media-copy-editor",
+  "media-redundancy-checker",
+  "media-structure-improvement-advisor",
+  "media-tone-consistency-checker"
+ ]
+}

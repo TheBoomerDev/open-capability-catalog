@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Tuminha",
+ "id": "dental-statistical-forensics",
+ "version": "1.0.0",
+ "name": "dental-statistical-forensics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Tuminha/dental-ai-skills",
+  "commit": "aa98134d72f9475c20ef4ef70130c16ad146836a",
+  "path": "dental-statistical-forensics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user asks for a deep statistical or numerical audit of a dental/oral-health study, paper, abstract, systematic review, or evidence table. Use for standard deviations, confidence intervals, effect sizes, MCID, prediction or individual-patient variability, p-values, multiplicity, missing data, unit-of-analysis errors, clustered dental data, model appropriateness, survival analysis, diagnostic accuracy, meta-analysis statistics, and clinical interpretation of numbers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "dental-statistical-forensics/SKILL.md"
+ ],
+ "procedure": [
+  "dental-statistical-forensics/SKILL.md"
+ ],
+ "judgment": [
+  "dental-statistical-forensics/SKILL.md",
+  "dental-statistical-forensics/references/clinical-thresholds-and-mcid.md",
+  "dental-statistical-forensics/references/core-numerical-audit.md",
+  "dental-statistical-forensics/references/dental-domain-modules.md",
+  "dental-statistical-forensics/references/effect-measure-guide.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "dental-statistical-forensics/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "dental-statistical-forensics/SKILL.md"
+ }
+}

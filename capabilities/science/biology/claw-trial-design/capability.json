@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-trial-design",
+ "version": "1.0.0",
+ "name": "claw-trial-design",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-trial-design/SKILL.md"
+ },
+ "family": {
+  "purpose": "Randomize and lay out field trials with agricolae and FielDHub - RCBD, alpha-lattice (incomplete blocks), row-column, Latin square, CRD, augmented RCBD with checks, partially replicated (p-rep), diagonal-check, split-plot, strip-plot and factorial designs. Writes a field book CSV (plot, row, column, rep, block, entry, check flag, factor levels), a field map PNG and a design summary with efficiency and seed. Use when the user asks to design or randomize a trial, make a field layout, plot plan, planting map or field book, choose between RCBD and alpha-lattice, place checks in an early-generation yield trial, or set up a split-plot or strip-plot experiment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-trial-design/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-trial-design/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-trial-design/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with agricolae and FielDHub (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-trial-design/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-trial-design/SKILL.md"
+ }
+}

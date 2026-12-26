@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-de-analysis",
+ "version": "1.0.0",
+ "name": "claw-de-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-de-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Differential expression analysis of RNA-seq counts with DESeq2 - design formula with batch or block, explicit control/reference levels, pairwise contrasts (Wald test) or likelihood-ratio tests for time courses and multi-level factors, independent filtering, Benjamini-Hochberg FDR, apeglm log2 fold-change shrinkage for ranking, MA plot, volcano plot and PCA. Refuses TPM/FPKM input, unreplicated groups and batch confounded with treatment. Works for any crop (soybean, maize, wheat, rice) from tximport (Salmon/kallisto) or featureCounts counts. Use when the user asks for DEGs, differentially expressed genes, DESeq2, fold changes, up- and down-regulated genes between treatments or genotypes, drought, heat or stress versus control comparisons, time-course RNA-seq, or volcano and MA plots.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-de-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-de-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-de-analysis/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.3 with Bioconductor DESeq2, apeglm, SummarizedExperiment and S4Vectors. Tested with R 4.6.1, DESeq2 1.52 and apeglm 1.34. No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-de-analysis/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-de-analysis/SKILL.md"
+ }
+}

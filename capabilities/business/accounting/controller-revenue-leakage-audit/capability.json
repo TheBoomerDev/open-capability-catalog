@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-revenue-leakage-audit",
+ "version": "1.0.0",
+ "name": "revenue-leakage-audit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/revenue-leakage-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits billing against contracts, price lists and orders to find revenue leakage: wrong prices, missed price increases, unbilled shipments or services, unapplied surcharges, excess discounts and rebates paid in error. Use whenever the user mentions revenue leakage, billing errors, pricing audit, contract compliance, unbilled revenue, margin leakage or rebate audits.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/revenue-leakage-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/revenue-leakage-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/revenue-leakage-audit/SKILL.md",
+  "skills/revenue-leakage-audit/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/revenue-leakage-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/revenue-leakage-audit/SKILL.md"
+ }
+}

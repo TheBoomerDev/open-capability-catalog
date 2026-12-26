@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-dpdpa",
+ "version": "1.0.0",
+ "name": "dpdpa",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/dpdpa/skills/dpdpa/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert India Digital Personal Data Protection Act, 2023 (DPDPA) compliance advisor. Use this skill whenever a user asks about the DPDPA, DPDP Act, DPDP Rules 2025, India data privacy law, Data Fiduciary obligations, Data Principal rights, Significant Data Fiduciary, Data Protection Board of India, consent under DPDPA, notice requirements, breach notification India, children's data India, cross-border data transfer India, India privacy compliance, DPDPA gap analysis, DPDPA vs GDPR, or any obligation under India's personal data protection framework. Also trigger for: \"Section 6 consent\", \"Section 7 legitimate uses\", \"Section 9 children's data\", \"Section 10 SDF\", \"Section 16 cross-border\", \"Rule 7 breach notification\", \"Rule 13 SDF obligations\", \"Data Protection Board complaint\", \"verifiable parental consent India\", \"DPDPA compliance roadmap\", or \"India privacy law global company\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/dpdpa/skills/dpdpa/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/dpdpa/skills/dpdpa/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/dpdpa/skills/dpdpa/SKILL.md",
+  "plugins/dpdpa/skills/dpdpa/references/gdpr-comparison.md",
+  "plugins/dpdpa/skills/dpdpa/references/rights-and-obligations.md",
+  "plugins/dpdpa/skills/dpdpa/references/rules-2025.md",
+  "plugins/dpdpa/skills/dpdpa/references/sections-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/dpdpa/skills/dpdpa/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/dpdpa/skills/dpdpa/SKILL.md"
+ }
+}

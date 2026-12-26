@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-practice-pulse",
+ "version": "1.0.0",
+ "name": "practice-pulse",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/practice-pulse/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read a practice's health from its own timesheet, fee, and staff data. Computes fee burn, earned value, cost performance (CPI), forecast cost at completion, and staff utilisation, flags projects that are overrunning, and shows every formula. Ships a script that runs on plain CSV exports from any timesheet tool. Use when the architect or practice manager wants to know \"which projects are losing money\", \"fee burn\", \"are we over on this job\", \"utilisation\", \"resourcing next month\", \"project health check\", or \"practice dashboard\". Hands to fee-proposal to price the next job from actual hours, and to client-pushback when an overrun comes from scope creep.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/practice-pulse/SKILL.md"
+ ],
+ "procedure": [
+  "skills/practice-pulse/SKILL.md"
+ ],
+ "judgment": [
+  "skills/practice-pulse/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/practice-pulse/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/practice-pulse/SKILL.md"
+ }
+}

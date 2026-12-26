@@ -1,28 +1,28 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 4,113 Capabilities in 19 domains, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 6,639 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
 A **Capability** is a versioned representation of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
 
-It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogenous_Training_ES.md) (Mónica González Paz, 2026) and of its exchange profile, OCTP.
+It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogenous_Training_EN_revision_2026-12-26.md) (Mónica González Paz, 2026) and of its exchange profile, OCTP.
 
 > **Status: research draft.** The `octp/0.2-draft` schema is provisional. Being listed does not prove that a Capability works: none has acquisition evidence yet. Read its evidence and try it in your environment.
 
 ## What is inside
 
-Classified by 19 domains and 140 subdomains of knowledge:
+Classified by 25 domains and 177 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
 
-| Build | Run | Know | Organise | Make |
-|---|---|---|---|---|
-| [Software](catalog/software.md) · [Testing](catalog/testing.md) · [Product and delivery](catalog/delivery.md) · [AI agents](catalog/agents.md) · [AI models](catalog/ai.md) · [Data](catalog/data.md) | [Operations](catalog/operations.md) · [Cloud](catalog/cloud.md) · [Security](catalog/security.md) | [Knowledge and research](catalog/knowledge.md) · [Science](catalog/science.md) · [Education](catalog/education.md) | [Business](catalog/business.md) · [Law and taxes](catalog/law.md) · [People](catalog/people.md) | [Content](catalog/content.md) · [Design, 3D and games](catalog/design.md) · [Engineering](catalog/engineering.md) · [Everyday life](catalog/life.md) |
+| Build | Run | Know | Organise | Make | Work on site |
+|---|---|---|---|---|---|
+| [Software](catalog/software.md) · [Testing](catalog/testing.md) · [Product and delivery](catalog/delivery.md) · [AI agents](catalog/agents.md) · [AI models](catalog/ai.md) · [Data](catalog/data.md) | [Operations](catalog/operations.md) · [Cloud](catalog/cloud.md) · [Security](catalog/security.md) | [Knowledge and research](catalog/knowledge.md) · [Science](catalog/science.md) · [Education](catalog/education.md) · [Health and care](catalog/health.md) | [Business](catalog/business.md) · [Law and taxes](catalog/law.md) · [People](catalog/people.md) · [Public service](catalog/public.md) | [Content](catalog/content.md) · [Design, 3D and games](catalog/design.md) · [Engineering](catalog/engineering.md) · [Everyday life](catalog/life.md) | [Trades and field work](catalog/trades.md) · [Land and sea](catalog/primary.md) · [Transport](catalog/transport.md) · [Hospitality](catalog/hospitality.md) |
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 98 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each |
+| This catalogue | 134 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 106 external repositories | 3,082 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 167 external repositories | 5,572 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved the 106 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
+The maintainer has approved the 167 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -65,6 +65,17 @@ python3 tools/capabilities.py mini --url http://localhost:11434/v1 --model YOUR_
 
 It has only been tested against a simulated model. Trying it with real ones is pending.
 
+## By profession
+
+Ask for the trade, or just say what you do, and get its methods in order:
+
+```bash
+python3 tools/capabilities.py profession nurse
+python3 tools/capabilities.py profession "soy fontanero"
+```
+
+216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
+
 ## It adapts to what you want
 
 Say what you want and the harness moves from the state it is in to the one that needs, without filling the context or touching your work:
@@ -78,7 +89,7 @@ It answers what to load now, what to stop following, what does not fit, what is 
 
 ## How an agent decides what to load
 
-The agent does not read 4,113 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 6,639 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -114,11 +125,13 @@ The first row is the fairest, and with 68 queries its difference is not conclusi
 
 ## The thesis
 
-***Exogenous Training.** How to acquire, keep and transfer abilities without changing the parameters of the model.* Public edition in Spanish, 24 December 2026.
+***Exogenous Training.** How to acquire, retain and transfer capabilities without changing model parameters.* Revised draft, 26 December 2026.
 
-**[Read online](docs/thesis/Exogenous_Training_ES.md)** · **[PDF, 28 pages](docs/thesis/Exogenous_Training_ES.pdf)**
+**[Read it in English](docs/thesis/Exogenous_Training_EN_revision_2026-12-26.md)** · **[PDF, 34 pages](docs/thesis/Exogenous_Training_EN_revision_2026-12-26.pdf)** · [En español](docs/thesis/Exogenous_Training_ES_revision_2026-12-26.md) · [All editions](docs/thesis/README.md)
 
 It argues that part of the judgement acquired at work can be kept outside the model, travel to another system and serve in new cases. It is a hypothesis awaiting trial; the thesis also proposes the protocol to refute it.
+
+The revision adds a warning that applies to this catalogue. In published comparisons, a skill that works for one model can lower the success of another until it is adapted. So compare four things with your own cases: without the Capability, with it as it comes, adapted, and with a method of your own made at the same cost.
 
 ## What a Capability contains
 

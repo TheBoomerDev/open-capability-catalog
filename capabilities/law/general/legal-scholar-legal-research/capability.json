@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "danepps",
+ "id": "legal-scholar-legal-research",
+ "version": "1.0.0",
+ "name": "legal-research",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/danepps/legal-research-skills",
+  "commit": "2201136a17401c06b53cd52b3dedb760fadda396",
+  "path": "claude-code/skills/legal-research/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deep legal research that fans out multiple agents across free legal sources, verifies every authority, and returns a polished, well-cited memo. Use for case-law research, legal-scholarship / literature reviews, or both. Modes — caselaw | scholarship | both. Trigger when the user wants a thorough doctrinal memo, a survey of the academic debate, an answer grounded in cases/statutes, or a research deep-dive on a legal question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "claude-code/skills/legal-research/SKILL.md"
+ ],
+ "procedure": [
+  "claude-code/skills/legal-research/SKILL.md"
+ ],
+ "judgment": [
+  "claude-code/skills/legal-research/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-courtlistener-api-token",
+   "description": "Environment variable `COURTLISTENER_API_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-courtlistener-token",
+   "description": "Environment variable `COURTLISTENER_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "claude-code/skills/legal-research/SKILL.md"
+  },
+  {
+   "concept": "env-courtlistener-api-token",
+   "resolved_by": "requirement:env-courtlistener-api-token"
+  },
+  {
+   "concept": "env-courtlistener-token",
+   "resolved_by": "requirement:env-courtlistener-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "claude-code/skills/legal-research/SKILL.md"
+ }
+}

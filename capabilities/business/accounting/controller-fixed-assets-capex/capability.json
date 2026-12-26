@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-fixed-assets-capex",
+ "version": "1.0.0",
+ "name": "fixed-assets-capex",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/fixed-assets-capex/SKILL.md"
+ },
+ "family": {
+  "purpose": "Maintains the fixed asset roll-forward and reconciles it to the GL: additions, disposals, transfers, depreciation, construction in progress (CIP/Anlagen im Bau), capitalize-vs-expense decisions, useful lives and impairment indicators. Use whenever the user mentions fixed assets, asset register, Anlagenbuchhaltung, capex, capitalization, CIP, AuC, depreciation, disposals, asset roll-forward or impairment.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/fixed-assets-capex/SKILL.md"
+ ],
+ "procedure": [
+  "skills/fixed-assets-capex/SKILL.md"
+ ],
+ "judgment": [
+  "skills/fixed-assets-capex/SKILL.md",
+  "skills/fixed-assets-capex/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/fixed-assets-capex/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/fixed-assets-capex/SKILL.md"
+ }
+}

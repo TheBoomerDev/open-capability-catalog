@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-warehouse-racking-mhe-safety",
+ "version": "1.0.0",
+ "name": "warehouse-racking-mhe-safety",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/warehouse-racking-mhe-safety/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade warehouse racking + MHE/pedestrian-segregation safety artifact for a named warehouse, racking installation, and traffic layout — never a generic 'inspect carefully' or 'wear hi-vis'. Use this skill to assess pallet racking, build a racking inspection regime, classify rack damage on the SEMA Red/Amber/Green bands, plan MHE/forklift and pedestrian segregation, or check a warehouse against BS EN 15635 / SEMA / OSHA 1910.178 / PUWER / HSE L117. It is design- and engineering-control-led: racking is controlled by SWL-rated configuration, column protection and the EN 15635 inspection regime (PRRS, weekly visual, >=12-monthly expert), and MHE/pedestrian conflict by ENGINEERED segregation (barriers, one-way systems, marked walkways) before hi-vis. It gets the SEMA RAG priority right (Green=monitor; Amber=repair in 4 weeks + escalate; Red=immediate off-load + isolate), refuses a vague 'a warehouse', never assumes an SWL ([GAP]). Decision-support only; a competent person must review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/warehouse-racking-mhe-safety/SKILL.md"
+ ],
+ "procedure": [
+  "skills/warehouse-racking-mhe-safety/SKILL.md"
+ ],
+ "judgment": [
+  "skills/warehouse-racking-mhe-safety/SKILL.md",
+  "skills/warehouse-racking-mhe-safety/references/METHODOLOGY.md",
+  "skills/warehouse-racking-mhe-safety/references/QUALITY_CHECKLIST.md",
+  "skills/warehouse-racking-mhe-safety/references/_skill-kb.md",
+  "skills/warehouse-racking-mhe-safety/references/deid-checklist.md",
+  "skills/warehouse-racking-mhe-safety/references/intake.md",
+  "skills/warehouse-racking-mhe-safety/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/warehouse-racking-mhe-safety/branding/, skills/warehouse-racking-mhe-safety/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/warehouse-racking-mhe-safety/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/warehouse-racking-mhe-safety/SKILL.md"
+ }
+}

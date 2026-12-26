@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "StudiOnzz",
+ "id": "job-prepwork-batch-recipe-scaler",
+ "version": "1.0.0",
+ "name": "prepwork-batch-recipe-scaler",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/StudiOnzz/claude-skills",
+  "commit": "ca1ef957231b4b0cc7f39eac53206f997cd1c21d",
+  "path": "skills/prepwork-batch-recipe-scaler/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scales kitchen recipes up or down for batch prep - conversion factor, weight-based measurements, unit conversions, rounding to practical amounts, adjustments for spices, salt and cooking times, and a clean batch card - for soups, sauces, doughs and salads. Use when a food prep worker must make a recipe in a different quantity than written.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/prepwork-batch-recipe-scaler/SKILL.md"
+ ],
+ "procedure": [
+  "skills/prepwork-batch-recipe-scaler/SKILL.md"
+ ],
+ "judgment": [
+  "skills/prepwork-batch-recipe-scaler/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Short template by trade. Check figures, rules and safety with a qualified person."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/prepwork-batch-recipe-scaler/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/prepwork-batch-recipe-scaler/SKILL.md"
+ }
+}

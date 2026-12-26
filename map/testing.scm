@@ -1,7 +1,7 @@
 # Testing and quality
-> 74446e045186 | 216 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
+> 4916ad806cdf | 241 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
 
-## testing/strategy (40) — Strategy, risk and metrics
+## testing/strategy (65) — Strategy, risk and metrics
 ## testing/design (19) — Test design and cases
 test-first — Develops behaviour in short cycles: a failing test, the minimal code and clean-up. Use it to add a feature,…
 ## testing/automation (73) — Automated tests and tools

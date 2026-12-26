@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Maxbase91",
+ "id": "procurement-bid-compass",
+ "version": "1.0.0",
+ "name": "bid-compass",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Maxbase91/procurement-skills",
+  "commit": "041855d031482d077af0d10bc9bcce79187345bf",
+  "path": "bid-compass/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide users through RFP generation and RFP evaluation end-to-end with configurable scoring, mandatory quality gates, and structured product/supplier-specific advice. Use whenever the user wants to (a) create an RFP, RFI, or RFQ from a demand input, (b) evaluate vendor responses against criteria, (c) build a scoring matrix, or (d) shortlist suppliers. Trigger on phrases like \"draft an RFP\", \"RFP for [category]\", \"evaluate these bids\", \"scoring matrix\", \"vendor response analysis\", \"score these proposals\", \"shortlist\", \"BAFO\", \"RFI for\", or any procurement sourcing event where structured guidance is wanted. Walks the user through quality gates before allowing scoring to proceed. Never lets an underspecified RFP go out or an unweighted scoring matrix be applied.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "bid-compass/SKILL.md"
+ ],
+ "procedure": [
+  "bid-compass/SKILL.md"
+ ],
+ "judgment": [
+  "bid-compass/SKILL.md",
+  "bid-compass/references/category-advice.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "bid-compass/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "bid-compass/SKILL.md"
+ }
+}

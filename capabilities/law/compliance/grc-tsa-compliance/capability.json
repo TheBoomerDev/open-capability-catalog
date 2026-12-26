@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-tsa-compliance",
+ "version": "1.0.0",
+ "name": "tsa-compliance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert TSA cybersecurity compliance advisor for critical infrastructure owners and operators. Use this skill whenever a user asks about TSA Security Directives for pipelines, freight railroads, passenger rail, public transit, or bus operators; the TSA Cyber Risk Management Program (CRMP); Cybersecurity Implementation Plan (CIP); Cybersecurity Operational Implementation Plan (COIP); Cybersecurity Assessment Plan (CAP); incident reporting to CISA; designation of a Cybersecurity Coordinator; Critical Cyber Systems (CCS); OT/IT network segmentation; the TSA November 2024 NPRM; or any directive in the SD Pipeline-2021 series, SD 1580-21-01 (freight rail), SD 1582-21-01 (public transit/passenger rail), or SD 1580/82-2022-01 (rail CRMP). Also trigger for questions like \"are we covered by TSA directives?\", \"what does the TSA require for pipeline cybersecurity?\", \"how do I build a CIP?\", \"what must I report to CISA?\", or any request involving transportation critical infrastructure cybersecurity compliance.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md",
+  "plugins/tsa-compliance/skills/tsa-compliance/references/tsa-crmp-requirements.md",
+  "plugins/tsa-compliance/skills/tsa-compliance/references/tsa-directives-overview.md",
+  "plugins/tsa-compliance/skills/tsa-compliance/references/tsa-incident-reporting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/tsa-compliance/skills/tsa-compliance/SKILL.md"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-calibration-archetypes",
+ "version": "1.0.0",
+ "name": "calibration-archetypes",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds an interactive calibration scorecard for a role. It sets out 3 to 4 realistic candidate types and six real example LinkedIn profiles (three close matches, two borderline, one edge case). The hiring manager, a second hiring manager, someone doing the job and leadership each score every profile 1 to 5 on Projects, Skills, Level and Employers, on their own, before they can see each other's scores. Then it turns the team's scores into a calibration record the shortlist builder can use. Use whenever a recruiter or TA leader wants to calibrate a role with a hiring manager or hiring team, align on who to target, build candidate personas or archetypes, score sample profiles, run a calibration meeting, avoid \"I'll know it when I see it\", or when a hiring manager keeps rejecting candidates. Also use it to turn calibration scores or feedback into a calibration record.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Uses web search for research and the Clay connector (or recruiter-pasted LinkedIn URLs) for real profiles. Builds an HTML page with Node.js. In Claude (Cowork), the page is published as a private artifact whose scores are saved for everyone it's shared with. Elsewhere, it's delivered as an HTML file, and scorers copy their scores back."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/calibration-archetypes/SKILL.md"
+ }
+}

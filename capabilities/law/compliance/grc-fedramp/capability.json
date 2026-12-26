@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-fedramp",
+ "version": "1.0.0",
+ "name": "fedramp",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/fedramp/skills/fedramp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert guidance for FedRAMP certification and compliance under CR26 (FedRAMP Consolidated Rules for 2026). Use this skill whenever a user asks about FedRAMP authorization, ATO (Authority to Operate), cloud security for federal government, NIST SP 800-53 controls, CSP compliance, or any of the core FedRAMP document types: SSP, SAP, SAR, POA&M, CIS/CRM workbooks. Also trigger for questions about FedRAMP Certification Classes (A, B, C, D - new baseline labels: A = pilot/transitional, B = LI-SaaS/Low, C = Moderate, D = High, per NTC-0004), FedRAMP 20x (now the primary authorization pathway), CR26 machine-readable data requirements, 3PAO assessments, continuous monitoring (ConMon), gap assessments, system boundary definition, or architecture reviews for federal cloud. FedRAMP Ready retired July 28, 2026 (Legacy FedRAMP Ready). When in doubt, use this skill - it covers the full FedRAMP lifecycle from readiness through continuous monitoring.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/fedramp/skills/fedramp/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/fedramp/skills/fedramp/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/fedramp/skills/fedramp/SKILL.md",
+  "plugins/fedramp/skills/fedramp/references/appendices-guide.md",
+  "plugins/fedramp/skills/fedramp/references/control-families.md",
+  "plugins/fedramp/skills/fedramp/references/poam-guide.md",
+  "plugins/fedramp/skills/fedramp/references/readiness-checklist.md",
+  "plugins/fedramp/skills/fedramp/references/sap-sar-guide.md",
+  "plugins/fedramp/skills/fedramp/references/ssp-guide.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/fedramp/skills/fedramp/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/fedramp/skills/fedramp/SKILL.md"
+ }
+}

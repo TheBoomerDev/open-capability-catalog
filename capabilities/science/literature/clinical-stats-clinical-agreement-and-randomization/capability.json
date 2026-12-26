@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-clinical-agreement-and-randomization",
+ "version": "1.0.0",
+ "name": "clinical-agreement-and-randomization",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/clinical-agreement-and-randomization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plan reproducible randomized allocation and evaluate inter-rater agreement or scale reliability. Use when a protocol needs simple, permuted-block or stratified randomization with a SHA-256 audit digest and a CONSORT methods draft, or when a measurement study needs Cohen or weighted kappa with Gwet AC1, all six Shrout-Fleiss ICC forms, Bland-Altman limits of agreement with Lin concordance correlation, or Cronbach alpha with the Feldt confidence interval. Triggers include 随机分组, 区组随机, 分层随机, allocation concealment, SHA-256, CONSORT randomization, kappa, 加权kappa, Gwet AC1, ICC, Bland-Altman, 一致性, Lin CCC, Cronbach alpha, 信度, and 内部一致性. Research-methodology teaching and protocol planning only; a real trial must follow GCP with independent statistician double-checking.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/clinical-agreement-and-randomization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/clinical-agreement-and-randomization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/clinical-agreement-and-randomization/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/clinical-agreement-and-randomization/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/clinical-agreement-and-randomization/SKILL.md"
+ }
+}

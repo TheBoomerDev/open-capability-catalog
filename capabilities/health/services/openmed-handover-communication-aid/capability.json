@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "salikkhann",
+ "id": "openmed-handover-communication-aid",
+ "version": "1.0.0",
+ "name": "handover-communication-aid",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/salikkhann/openmedskills",
+  "commit": "795d892c4baff18751bf94aee82f0fcb2798cc4c",
+  "path": "skills/clinical-documentation/handover-communication-aid/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill drafts handover practice material: a structured handover scaffold (Situation, Background, Assessment, Recommendation) for a fictional clinical context, with prompts that show what belongs in each section and practice exercises that sort facts into the right section. It works from a handover context description; it does not write clinical content, decide care, or make any clinical recommendation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/clinical-documentation/handover-communication-aid/SKILL.md"
+ ],
+ "procedure": [
+  "skills/clinical-documentation/handover-communication-aid/SKILL.md"
+ ],
+ "judgment": [
+  "skills/clinical-documentation/handover-communication-aid/SKILL.md",
+  "skills/clinical-documentation/handover-communication-aid/references/references.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/clinical-documentation/handover-communication-aid/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/clinical-documentation/handover-communication-aid/SKILL.md"
+ }
+}

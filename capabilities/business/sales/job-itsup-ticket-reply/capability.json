@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "StudiOnzz",
+ "id": "job-itsup-ticket-reply",
+ "version": "1.0.0",
+ "name": "itsup-ticket-reply",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/StudiOnzz/claude-skills",
+  "commit": "ca1ef957231b4b0cc7f39eac53206f997cd1c21d",
+  "path": "skills/itsup-ticket-reply/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes clear, friendly help desk ticket replies for non-technical users - acknowledges the issue, asks only the needed diagnostic questions, gives numbered self-help steps, sets expectations on timing, and writes internal notes and escalation summaries. Use when an IT support agent needs to answer a ticket, ask for more details, or hand a ticket to the next support tier.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/itsup-ticket-reply/SKILL.md"
+ ],
+ "procedure": [
+  "skills/itsup-ticket-reply/SKILL.md"
+ ],
+ "judgment": [
+  "skills/itsup-ticket-reply/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Short template by trade. Check figures, rules and safety with a qualified person."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/itsup-ticket-reply/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/itsup-ticket-reply/SKILL.md"
+ }
+}

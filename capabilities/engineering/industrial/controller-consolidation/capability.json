@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudsquid",
+ "id": "controller-consolidation",
+ "version": "1.0.0",
+ "name": "consolidation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cloudsquid/finance-skill-library",
+  "commit": "c2afc98cbb63ca0489550f549082a8f9a83c4fae",
+  "path": "skills/consolidation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Prepares group consolidation from entity trial balances: currency translation with CTA proof, intercompany eliminations (balances, revenue/cost, dividends, investment/equity), elimination of unrealized profit in inventory, non-controlling interests (NCI) and a consolidated trial balance that ties. Use whenever the user mentions consolidation, Konsolidierung, group accounts, Konzernabschluss, eliminations, unrealized profit, Zwischengewinneliminierung, CTA, translation reserve, NCI or minority interest.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/consolidation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/consolidation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/consolidation/SKILL.md",
+  "skills/consolidation/references/finance-workpaper-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/consolidation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/consolidation/SKILL.md"
+ }
+}

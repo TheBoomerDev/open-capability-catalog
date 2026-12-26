@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Maxbase91",
+ "id": "procurement-procure-voice",
+ "version": "1.0.0",
+ "name": "procure-voice",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Maxbase91/procurement-skills",
+  "commit": "041855d031482d077af0d10bc9bcce79187345bf",
+  "path": "procure-voice/SKILL.md"
+ },
+ "family": {
+  "purpose": "Apply an honest, plain-English tone to procurement outputs. Use as a tone overlay whenever generating procurement content — contract reviews, RFP documents, spend analyses, supplier communications, category strategies, executive summaries, negotiation briefs, board updates, or any deliverable that will be read by a human procurement professional or business stakeholder. Trigger on phrases like \"make this less corporate\", \"rewrite in plain English\", \"less jargon\", \"humanise this\", \"more direct\", or whenever the other procurement skills (redline-sentry, spend-prism, bid-compass, supplier-truthcheck) produce content. The skill removes consultancy clichés, performative formality, and corporate filler, replacing them with direct, useful, professional prose that respects the reader's time.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "procure-voice/SKILL.md"
+ ],
+ "procedure": [
+  "procure-voice/SKILL.md"
+ ],
+ "judgment": [
+  "procure-voice/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "procure-voice/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "procure-voice/SKILL.md"
+ }
+}

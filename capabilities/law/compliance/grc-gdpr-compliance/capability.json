@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Sushegaad",
+ "id": "grc-gdpr-compliance",
+ "version": "1.0.0",
+ "name": "gdpr-compliance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+  "commit": "f6442e929cb86f56649104d8e6e09949193e32b8",
+  "path": "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Expert GDPR compliance assistant covering all four core workflows: (1) auditing code and systems for GDPR violations, (2) drafting GDPR-compliant documents such as privacy policies, Data Processing Agreements (DPAs), and consent notices, (3) answering GDPR compliance questions with authoritative article citations, and (4) reviewing data flows and PII handling practices. Use this skill whenever the user mentions GDPR, data protection, privacy compliance, lawful basis, data subject rights, DPA, privacy notices, consent management, data breaches, DPIAs, controller/ processor relationships, cross-border data transfers, or any EU/UK data privacy topic. Also trigger for questions like \"is this GDPR compliant?\", \"how do I handle personal data?\", \"what does a privacy policy need?\", or any request involving PII, personal data, or data retention in a regulatory context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md",
+  "plugins/gdpr-compliance/skills/gdpr-compliance/references/documents.md",
+  "plugins/gdpr-compliance/skills/gdpr-compliance/references/dpa-template.md",
+  "plugins/gdpr-compliance/skills/gdpr-compliance/references/privacy-notice.md",
+  "plugins/gdpr-compliance/skills/gdpr-compliance/references/updates-2025.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Compliance support, not certification or legal advice. Check the edition of the standard in force."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/gdpr-compliance/skills/gdpr-compliance/SKILL.md"
+ }
+}

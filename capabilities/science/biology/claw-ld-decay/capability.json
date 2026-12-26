@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-ld-decay",
+ "version": "1.0.0",
+ "name": "claw-ld-decay",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-ld-decay/SKILL.md"
+ },
+ "family": {
+  "purpose": "Linkage disequilibrium (LD) decay analysis for crop SNP data. Computes r2 between marker pairs within chromosomes and fits the Hill and Weir (1988) decay curve by nonlinear least squares, as in Remington et al. (2001), alongside a model-free binned curve. Reports the distance at which r2 falls to 0.2 and to half its maximum, per chromosome and genome-wide, plus the background r2 of unlinked markers. Writes an LD window table that sets GWAS QTL-region and candidate-gene search windows. Use when the user asks how fast LD decays, for the LD decay or half-decay distance, the extent of LD in a panel or population, r2-versus-distance plots, how wide a GWAS candidate window should be, or what marker density association mapping needs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-ld-decay/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-ld-decay/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-ld-decay/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with the vcfR package (openssl optional, for SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-ld-decay/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-ld-decay/SKILL.md"
+ }
+}

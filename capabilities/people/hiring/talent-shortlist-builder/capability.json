@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "we-are-move",
+ "id": "talent-shortlist-builder",
+ "version": "1.0.0",
+ "name": "shortlist-builder",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/we-are-move/claude-ta-hiring-stack",
+  "commit": "0549f526ae9e5d794403ea2a892071fbac2beea0",
+  "path": "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns a batch of candidate CVs or profiles into an evidence-based shortlist mapped to the intake brief or calibration record: every must-have checked against quoted evidence, each candidate matched to a calibration archetype, a Progress, Hold or Decline recommendation with reasons, and screening questions to close the gaps. Delivered as a Word document for the hiring manager, with an optional blind mode. Use whenever a recruiter or TA leader wants to shortlist, screen, rank or compare several candidates, review a batch of CVs or applications, decide who to put forward to the hiring manager, or check candidates against a calibration record. For a single CV against a brief, the prompt bank's CV-to-Brief Comparison (#31) is lighter.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "The Word document needs shell access with Node.js (Claude desktop app, Claude Code, or equivalent). No web research."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/ta-hiring-stack/skills/shortlist-builder/SKILL.md"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-site-map",
+ "version": "1.0.0",
+ "name": "site-map",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/site-map/SKILL.md"
+ },
+ "family": {
+  "purpose": "Makes a figure-ground and a context map of a site from OpenStreetMap (or a GeoJSON the architect already has), covering buildings, streets, green space, water and the site boundary, with a scale bar, north point and ODbL attribution, measures site area and building coverage in a projected coordinate system, and labels every OSM building height as tagged, assumed or unknown. Outputs PNG and SVG, plus an optional DXF base in local metres. Use when the architect wants a \"figure-ground\", \"site location plan base\", \"context map\", \"Nolli plan\", \"urban grain study\", \"site plan from OSM\", or \"how big is this site\". Hands its facts to site-context for the design reading and to massing-study for neighbouring heights.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/site-map/SKILL.md"
+ ],
+ "procedure": [
+  "skills/site-map/SKILL.md"
+ ],
+ "judgment": [
+  "skills/site-map/SKILL.md",
+  "skills/site-map/references/tool-notes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/site-map/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/site-map/SKILL.md"
+ }
+}

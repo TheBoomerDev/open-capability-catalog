@@ -1,0 +1,108 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-make-figures",
+ "version": "1.0.0",
+ "name": "make-figures",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/make-figures/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a paper needs publication-ready figures or a visual abstract. Makes ROC, forest, calibration, Kaplan-Meier and Bland-Altman plots, CONSORT/STARD/PRISMA flow diagrams, confusion matrices, pipeline diagrams and journal visual abstracts, checking the journal's AI-image policy first.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/make-figures/SKILL.md"
+ ],
+ "procedure": [
+  "skills/make-figures/SKILL.md"
+ ],
+ "judgment": [
+  "skills/make-figures/SKILL.md",
+  "skills/make-figures/references/critic_rubrics/data_plot.md",
+  "skills/make-figures/references/critic_rubrics/flow_diagram.md",
+  "skills/make-figures/references/design_principles.md",
+  "skills/make-figures/references/exemplar_diagrams/README.md",
+  "skills/make-figures/references/exemplar_diagrams/consort/README.md",
+  "skills/make-figures/references/exemplar_diagrams/other/other_02_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/README.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_01_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_03_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_04_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_05_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_06_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_07_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_08_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_09_why.md",
+  "skills/make-figures/references/exemplar_diagrams/pipeline/pipeline_10_why.md",
+  "skills/make-figures/references/exemplar_diagrams/prisma/README.md",
+  "skills/make-figures/references/exemplar_diagrams/stard/README.md",
+  "skills/make-figures/references/exemplar_plots/README.md",
+  "skills/make-figures/references/exemplar_plots/ai_assistance_effect.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/make-figures/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/make-figures/SKILL.md"
+ }
+}

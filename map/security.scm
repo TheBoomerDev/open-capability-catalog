@@ -1,15 +1,15 @@
 # Security
-> 223508c49af0 | 593 Capabilities | entry points only; `map security/<subdomain>` lists the rest
+> 1ae332ab37da | 667 Capabilities | entry points only; `map security/<subdomain>` lists the rest
 
-## security/application (120) — Application and code
+## security/application (134) — Application and code
 review-security — Looks for exploitable vulnerabilities by following data from whoever can attack them, and discards false…
 defense-threat-modeling — Run a structured threat-modeling session for a new feature, system, or architecture — STRIDE, attack trees,…
 cybersecurity-analyzing-email-headers-for-phishing-investigation — Parse and analyze email headers (Received chain, Return-Path, Message-ID) to trace the true origin of a…
 sentry-skill-scanner — Scan agent skills for security issues. Use when asked to "scan a skill", "audit a skill", "review skill…
-## security/infrastructure (71) — Cloud, containers and hardening
+## security/infrastructure (79) — Cloud, containers and hardening
 ## security/identity (73) — Identity and access
 control-cloud-identity — Reviews who can do what in AWS, Azure, Google Cloud, Kubernetes and pipelines, replaces long-lived keys with…
-## security/detection (123) — Detection and hunting
+## security/detection (135) — Detection and hunting
 defense-incident-triage — Guide rapid triage and initial response to a live security incident happening right now (ransomware hitting…
 ## security/forensics (72) — Forensics and malware
 ## security/intelligence (19) — Threat intelligence
@@ -18,6 +18,6 @@ defense-incident-triage — Guide rapid triage and initial response to a live se
 defense-dependency-audit — Audit project dependencies, frameworks, languages, and dev tools for known vulnerabilities, CVEs, and…
 ## security/cryptography (26) — Cryptography and secrets
 defense-secrets-audit — Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the…
-## security/governance (28) — Programme, risk and compliance
+## security/governance (68) — Programme, risk and compliance
 ## security/blockchain (13) — Smart contracts
 ## security/ai (9) — Security of AI

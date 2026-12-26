@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "opengeos",
+ "id": "geoai-process-raster",
+ "version": "1.0.0",
+ "name": "process-raster",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/opengeos/geoai-skills",
+  "commit": "1f0727c6d3448484bcbab7153084320d4068a9ed",
+  "path": "skills/process-raster/SKILL.md"
+ },
+ "family": {
+  "purpose": "Process raster data: clip by bounding box, stack multiple bands, mosaic GeoTIFFs, or convert between raster and vector formats.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/process-raster/SKILL.md"
+ ],
+ "procedure": [
+  "skills/process-raster/SKILL.md"
+ ],
+ "judgment": [
+  "skills/process-raster/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/process-raster/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/process-raster/SKILL.md"
+ }
+}

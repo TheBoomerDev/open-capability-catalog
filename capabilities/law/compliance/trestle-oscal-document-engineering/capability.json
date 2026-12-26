@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oscal-compass-lab",
+ "id": "trestle-oscal-document-engineering",
+ "version": "1.0.0",
+ "name": "oscal-document-engineering",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/oscal-compass-lab/compliance-trestle-skills",
+  "commit": "dee66a4feef00eb9bfddcf9ec6c557ff19903f86",
+  "path": "agent-skills/oscal-document-engineering/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert, validate, and maintain OSCAL documents from legacy SSP/PDF/DOCX/Markdown source material.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/oscal-document-engineering/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/oscal-document-engineering/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/oscal-document-engineering/SKILL.md",
+  "agent-skills/oscal-document-engineering/references/legacy-doc-ingestion.md",
+  "agent-skills/oscal-document-engineering/references/oscal-validation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/oscal-document-engineering/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/oscal-document-engineering/SKILL.md"
+ }
+}

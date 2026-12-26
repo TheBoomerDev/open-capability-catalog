@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saizul",
+ "id": "restaurant-food-safety-temperature-logs",
+ "version": "1.0.0",
+ "name": "food-safety-temperature-logs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saizul/restaurant-ops-skills",
+  "commit": "df5621bb48cfde9a7c1176eeb0ebd7c69257693b",
+  "path": "skills/food-safety-temperature-logs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review kitchen temperature logs for fridges, freezers, hot holding, cooking and reheating core temperatures and chilled or frozen deliveries. A script flags readings out of range against default limits that the user can override for local rules, readings with no corrective action written, days with missed checks per unit and units out of range on several days, so problems are fixed before an inspection. Includes corrective action guidance. Use when the user asks to check temperature records, prepare for a food safety inspection, set up a log sheet, or decide what to do about a reading out of range.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/food-safety-temperature-logs/SKILL.md"
+ ],
+ "procedure": [
+  "skills/food-safety-temperature-logs/SKILL.md"
+ ],
+ "judgment": [
+  "skills/food-safety-temperature-logs/SKILL.md",
+  "skills/food-safety-temperature-logs/references/corrective-actions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+ standard library only. Default limits are common guidance; local rules and the food safety plan decide. Offline."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/food-safety-temperature-logs/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/food-safety-temperature-logs/SKILL.md"
+ }
+}

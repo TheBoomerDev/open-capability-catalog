@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "871922384",
+ "id": "clinical-stats-clinical-network-meta-analysis",
+ "version": "1.0.0",
+ "name": "clinical-network-meta-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/871922384/jikeyan-agent-skills",
+  "commit": "239048975f6972b7a5091c8f155ec6f1d82d5c13",
+  "path": "skills/clinical-network-meta-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plan, run and report a frequentist network meta-analysis that combines direct and indirect evidence across many treatments. Use when a systematic review needs a graph-theoretical Rücker (2012) fit, multi-arm trial handling, fixed-effect or generalised DerSimonian-Laird random effects, tau-squared and Q_within / Q_between, every treatment versus a reference, an all-pairs league table, Rücker & Schwarzer (2015) P-score ranking, or back-calculation node-splitting for a closed loop. Triggers include 网状 Meta 分析, 网络 Meta, NMA, indirect comparison, P-score, league table, node-splitting, inconsistency and multi-arm trial. Research-methodology statistics only, not a medical device or drug recommendation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/clinical-network-meta-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/clinical-network-meta-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/clinical-network-meta-analysis/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/clinical-network-meta-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/clinical-network-meta-analysis/SKILL.md"
+ }
+}

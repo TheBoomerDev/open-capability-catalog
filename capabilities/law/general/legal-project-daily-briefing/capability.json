@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "legalopsconsulting",
+ "id": "legal-project-daily-briefing",
+ "version": "1.0.0",
+ "name": "daily-briefing",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/legalopsconsulting/lpm-skills",
+  "commit": "178ed52ac917b7490292aa2e6208d97f9799e937",
+  "path": "skills/daily-briefing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a portfolio-level morning briefing for an LPM running two or more active matters. Reads email, call notes and matter state across the portfolio and produces a triage surface structured around meetings (today and this week), deliverables (what is due, when, to whom), issues (current problems requiring action), and risks (plausible future problems requiring monitoring). Also reads Outlook Calendar to surface upcoming matter-relevant meetings and to flag past meetings where no follow-up correspondence has been identified. Use when the user asks \"run my daily briefing\", \"portfolio briefing\", \"what do I need to know today\", \"what's landed overnight\", \"Monday sweep\", \"pre-09:00 briefing\", \"weekend catchup\", or pastes correspondence spanning two or more matters. Not for single-matter briefings (use matter-drill-down) or for audience-facing status reports (use status-report-drafter). Produces a .docx working surface for the LPM's own consumption, not distribution.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for single-matter briefings (use matter-drill-down) or for audience-facing status reports (use status-report-drafter)."
+  ]
+ },
+ "semantics": [
+  "skills/daily-briefing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/daily-briefing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/daily-briefing/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/daily-briefing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/daily-briefing/SKILL.md"
+ }
+}

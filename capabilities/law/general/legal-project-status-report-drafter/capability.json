@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "legalopsconsulting",
+ "id": "legal-project-status-report-drafter",
+ "version": "1.0.0",
+ "name": "status-report-drafter",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/legalopsconsulting/lpm-skills",
+  "commit": "178ed52ac917b7490292aa2e6208d97f9799e937",
+  "path": "skills/status-report-drafter/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draft matter status reports from emails, call notes, and updates. Internal and client-facing formats, RAG logic, variance commentary, escalation flags. Use when asked to draft a status report, write a project update, summarise matter progress, prepare a client report, create a weekly or monthly update, convert emails into a status summary, or produce any kind of matter reporting. Also triggers when the user pastes email threads and asks what the status is, or needs to turn internal updates into client-facing reports. Also use when the user says things like \"pull something together for the partner call\", \"I need to update the client on where we are\", or \"can you summarise what's happened this week\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/status-report-drafter/SKILL.md"
+ ],
+ "procedure": [
+  "skills/status-report-drafter/SKILL.md"
+ ],
+ "judgment": [
+  "skills/status-report-drafter/SKILL.md",
+  "skills/status-report-drafter/references/output-templates.md",
+  "skills/status-report-drafter/references/rag-methodology.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/status-report-drafter/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/status-report-drafter/SKILL.md"
+ }
+}

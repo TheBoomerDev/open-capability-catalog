@@ -156,8 +156,11 @@ def by_words(query, kind=None):
     return ranking, by_name, cover
 
 
-# How much each part weighs. Tuned with the groups `tuning`, `colloquial` and `intents` of tests/data/queries.json.
-PURPOSE, WORDS, SILENT, WEAK = .5, .25, .4, .62
+# How much each part weighs. Tuned with the groups of tests/data/queries.json: with 6,639 Capabilities the words of
+# the request matter more than they did with 4,000, because many purposes now resemble one another from afar. DOOR is
+# the small preference for an entry point when nothing is asked for by name; more than this and a request that names
+# its own specialty ends up at the door instead.
+PURPOSE, WORDS, SILENT, WEAK, DOOR = .5, .3, .4, .62, .02
 
 
 def by_meaning(query, kind=None):
@@ -189,6 +192,12 @@ def search(query, kind=None, limit=8):
     scores = by_meaning(query, kind)
     for n, i in enumerate(words[:50]):
         scores[i] = scores.get(i, 0) + WORDS / (n + 1) * (1 if cover >= .3 or i in by_name else .5)
+    # An entry point is a door someone wrote for this kind of request; with thousands of Capabilities it is worth
+    # a little more than one that only resembles the words.
+    if not by_name:
+        for i in _cache["routes"]:
+            if i in scores:
+                scores[i] += DOOR
     top = max(scores.values(), default=0)
     for i in by_name:
         scores[i] = scores.get(i, 0) + 10
@@ -704,6 +713,8 @@ Skills live in a catalogue and are loaded one at a time, only when needed.
 
 It answers what to load now, what to stop following, what is missing and what needs permission. It writes nothing in the project, and `evolve --undo` goes back. Before saying you have finished, run `evolve --check` and show the evidence it asks for. Never write the outcome as seen by a person or a test if it was not.
 
+**When you learn what the person does for a living**, or they ask what there is for their trade: `profession`. It takes the name of the trade or their own words, in English or Spanish, and answers with the twelve Capabilities that serve it best. Say what you found, and let them choose.
+
 **A single thing:** search and load.
 
 1. **Search** for the Capability that fits. Do not paste the person's words: name the task the way a specialist would, preferably in English (“the page dies on Mondays” → “debug intermittent error”). If they type `/something`, load it directly by that name.
@@ -722,6 +733,7 @@ Those marked “external, unconfirmed” are by another author. When loaded, the
 | Map | `capability_map` | `{cli} map`, then `{cli} map software` |
 | Load | `load_capability` | `{cli} load --brief /sprint-status --arguments "alpha"` |
 | Read a resource | `read_resource` | `{cli} read docs/RESOLVER.md` |
+| Methods of a trade | `profession_capabilities` | `{cli} profession "midwife"` |
 | Status | `savia_status` | `{cli} status` |
 
 Use the MCP if available and the terminal otherwise. They do the same.
@@ -756,6 +768,23 @@ Check a delicate terminal command first. Exit code 2 means you must not run it:
 {cli} guard --command "git push --force"
 ```
 """
+
+
+def profession(name=None, detect=False, limit=12):
+    """Which Capabilities serve a trade, or which trade the person's words point to."""
+    sys.modules.setdefault("capabilities", sys.modules[__name__])
+    import professions
+    if not name:
+        return professions.listing()
+    if detect:
+        found = professions.detect(name)
+        if not found:
+            return "No profession recognised in that text."
+        return "\n".join(f"{i} {s}" + (f" (said: {', '.join(h)})" if h else "") for s, i, h in found)
+    try:
+        return professions.show(name, limit)
+    except KeyError as e:
+        raise Failure(str(e).strip('"')) from None
 
 
 def cmd():
@@ -888,6 +917,10 @@ TOOLS = [
          "pick": {"type": "array", "items": TEXT, "description": "Identifiers to include"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
          "project": {**TEXT, "description": "Folder of the project, if it is not the current one"}}},
      "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}},
+    {"name": "profession_capabilities", "description": "The Capabilities that serve a trade, ranked, with the jobs that trade asks for. Call it when you learn what the person does for a living, or when they ask what there is for their profession. It takes the name of the trade or their own words about their work, in English or Spanish.",
+     "inputSchema": {"type": "object", "required": ["work"], "properties": {
+         "work": {**TEXT, "description": "Trade, or how the person describes their work (“soy matrona”, “I fix air conditioners”)"},
+         "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 12}}}, "annotations": READ_ONLY},
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
 ]
@@ -904,6 +937,8 @@ class Server:
             return find(a["query"], a.get("kind"), a.get("limit", 8))
         if name == "read_resource":
             return read(a["path"], int(a.get("start", 0)))
+        if name == "profession_capabilities":
+            return profession(a["work"], limit=int(a.get("limit", 12)))
         if name == "capability_map":
             return show_map(a.get("where", ""), a.get("depth", 1))
         if name == "evolve":
@@ -1003,6 +1038,10 @@ def main():
     a.add_argument("--witness", choices=("person", "test", "agent"), default="agent", help="who saw the outcome")
     a = s.add_parser("self", help="what it is, where it is and what is active"); a.add_argument("organ", nargs="?"); a.add_argument("--project")
     s.add_parser("update", help="download the latest edition of the catalogue")
+    a = s.add_parser("profession", help="Capabilities of a trade, ranked; without arguments, the trades")
+    a.add_argument("name", nargs="*", help="name of the trade, or how the person describes their work")
+    a.add_argument("--detect", action="store_true", help="only say which trades those words point at")
+    a.add_argument("--limit", type=int, default=12)
     a = s.add_parser("harness", help="bring the linked harness, Savia2, for a CLI that has none"); a.add_argument("--dir", help="where; ~/savia2 if not given")
     s.add_parser("mcp", help="MCP server over standard input and output")
     s.add_parser("mini", help="mini harness for any model; `mini --help` shows its options", add_help=False)
@@ -1032,6 +1071,8 @@ def main():
                   else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget or e.BUDGET, o.add, o.pick, o.without, o.plan, o.project))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
+        elif o.cmd == "profession":
+            print(profession(" ".join(o.name), o.detect, o.limit))
         elif o.cmd == "harness":
             import harness
             try:

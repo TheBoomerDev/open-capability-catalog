@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ComplementAI",
+ "id": "manufacturing-process-window-discovery",
+ "version": "1.0.0",
+ "name": "process-window-discovery",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ComplementAI/manufacturing-skills",
+  "commit": "2fb383aeee1d3f198f52305ec526ebf780018b45",
+  "path": "skills/process-window-discovery/SKILL.md"
+ },
+ "family": {
+  "purpose": "Recommend an input parameter setpoint or operating window from existing process data, given a target outcome. Use when the user asks \"what should we set [X] to?\", \"what's the best [parameter]?\", \"how do we tune this?\", \"what value of X gives Y?\", \"what's the safe operating range?\", \"find the sweet spot\", \"recommend a recipe\", or \"what setpoint hits a target [outcome]?\", or describes a desired outcome value and asks how to achieve it. Also triggered when the user has process data plus a target spec or yield goal but no clear input setting in mind, or when correlation analysis reveals a usable input->output relationship and the natural next question is what input to choose. Distinct from doe-generation (designs a new experiment), spc-capability (evaluates current capability), and the correlation skills (describe a relationship without recommending an action): this skill answers \"what input value should we pick?\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/process-window-discovery/SKILL.md"
+ ],
+ "procedure": [
+  "skills/process-window-discovery/SKILL.md"
+ ],
+ "judgment": [
+  "skills/process-window-discovery/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/process-window-discovery/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/process-window-discovery/SKILL.md"
+ }
+}

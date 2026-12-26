@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-dropped-objects-prevention",
+ "version": "1.0.0",
+ "name": "dropped-objects-prevention",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/dropped-objects-prevention/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a consultant-grade dropped-objects-prevention artifact for a named offshore installation, vessel, or at-height area — a DROPS survey + dropped-object register + reliable-securing controls + exclusion zones per the DROPS Recommended Practice (2017) / IADC HSE Guidelines Section 16 / API RP 2D & 54. Use it to run or review a DROPS survey, build a dropped-object register, classify static vs dynamic objects, set reliable-securing standards, or set exclusion zones below at-height work — not a generic 'wear hard hats below'. It is reliable-securing-led: the survey, reliable securing and exclusion zones are the primary controls; a 'hard hats below' treatment is flagged and pushed up the hierarchy. Consequence banding uses the PUBLIC impact-energy method (energy approx. mass x g x fall height) with user-supplied mass and fall height; the licensed DROPS Calculator threshold values stay cite-only / [GAP]. It refuses a vague 'the platform' or 'looks secured'. Decision-support only; competent-person review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dropped-objects-prevention/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dropped-objects-prevention/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dropped-objects-prevention/SKILL.md",
+  "skills/dropped-objects-prevention/references/METHODOLOGY.md",
+  "skills/dropped-objects-prevention/references/QUALITY_CHECKLIST.md",
+  "skills/dropped-objects-prevention/references/_skill-kb.md",
+  "skills/dropped-objects-prevention/references/deid-checklist.md",
+  "skills/dropped-objects-prevention/references/intake.md",
+  "skills/dropped-objects-prevention/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/dropped-objects-prevention/branding/, skills/dropped-objects-prevention/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dropped-objects-prevention/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dropped-objects-prevention/SKILL.md"
+ }
+}

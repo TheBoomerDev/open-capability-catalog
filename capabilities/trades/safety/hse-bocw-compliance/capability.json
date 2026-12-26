@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ashley-eyekyam",
+ "id": "hse-bocw-compliance",
+ "version": "1.0.0",
+ "name": "bocw-compliance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ashley-eyekyam/hse-leadership-skills",
+  "commit": "2ffb2ca3287cf0954549fe00be9a127b5355eb94",
+  "path": "skills/bocw-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess India BOCW (Building & Other Construction Workers) statutory compliance for a named construction establishment: establishment registration, the 1% welfare cess, the Form XXV annual return (by 15 Feb), Safety Officer / Safety Committee thresholds, and accident notification — grounded in KB-REG-IN-BOCW with MANDATORY state detection. Use it to produce a BOCW compliance gap-list for a site in a given state, resolve which Welfare Board return is filed and when, and flag the OSH-Code (BOCW subsumed) transition. State detection is mandatory; state-specific values resolve from the KB row or are [GAP]-flagged, never invented; no hard-coded national form. Decision-support only; a competent person must review the output.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bocw-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bocw-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bocw-compliance/SKILL.md",
+  "skills/bocw-compliance/references/METHODOLOGY.md",
+  "skills/bocw-compliance/references/QUALITY_CHECKLIST.md",
+  "skills/bocw-compliance/references/_skill-kb.md",
+  "skills/bocw-compliance/references/deid-checklist.md",
+  "skills/bocw-compliance/references/intake.md",
+  "skills/bocw-compliance/references/sme-review.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: skills/bocw-compliance/branding/, skills/bocw-compliance/scripts/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support, not certification: follow the law of your country, the manufacturer and the competent person. In an emergency, call the emergency services."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bocw-compliance/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bocw-compliance/SKILL.md"
+ }
+}

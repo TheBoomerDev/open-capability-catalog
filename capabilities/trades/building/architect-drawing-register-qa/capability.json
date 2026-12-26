@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-drawing-register-qa",
+ "version": "1.0.0",
+ "name": "drawing-register-qa",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/drawing-register-qa/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reads the title blocks of a PDF drawing set (sheet number, title, revision, status, date, scale) and measures each sheet's paper size to build a drawing register, then checks it against the issued register or transmittal, reporting revision and status mismatches, title drift, sheets missing from the set or the register, duplicate numbers, and scales stated for the wrong paper size. Sheets with no text layer are flagged for OCR or manual entry, never guessed. Use when the architect wants to \"check the drawing issue\", \"QA the set before it goes out\", \"build a drawing register from these PDFs\", \"does the transmittal match the drawings\", \"title block check\", or \"what revision is everything at\". Pairs with markup-review for comments on the same set and project-email to send the issue.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/drawing-register-qa/SKILL.md"
+ ],
+ "procedure": [
+  "skills/drawing-register-qa/SKILL.md"
+ ],
+ "judgment": [
+  "skills/drawing-register-qa/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/drawing-register-qa/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/drawing-register-qa/SKILL.md"
+ }
+}

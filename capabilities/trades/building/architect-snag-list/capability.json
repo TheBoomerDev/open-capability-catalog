@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gaia-computer-technologies",
+ "id": "architect-snag-list",
+ "version": "1.0.0",
+ "name": "snag-list",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/gaia-computer-technologies/architect",
+  "commit": "f76127b88d9c909bcc63fdcbb0c4efcb2c6fb5b9",
+  "path": "skills/snag-list/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds and maintains a snagging / punch list organised by area, room, and trade — each item referenced, prioritised, photographed, and tracked through re-inspection to close-out — and turns a CSV of snags into a printable HTML list with a status summary. Use when the architect wants a \"snag list\", \"punch list\", \"defects list\", \"close-out list\", \"re-inspection\", or to sort a walk-round's notes and photos into something the contractor can work through. Records what was observed, never certifies completion. Hands routine site observations to site-visit-report and anything needing a formal notice or certificate letter to contract-admin-letter.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/snag-list/SKILL.md"
+ ],
+ "procedure": [
+  "skills/snag-list/SKILL.md"
+ ],
+ "judgment": [
+  "skills/snag-list/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/snag-list/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/snag-list/SKILL.md"
+ }
+}

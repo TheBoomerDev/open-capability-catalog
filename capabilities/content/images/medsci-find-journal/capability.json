@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Aperivue",
+ "id": "medsci-find-journal",
+ "version": "1.0.0",
+ "name": "find-journal",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Aperivue/medsci-skills",
+  "commit": "8f5b3bc73456d29992e83c8794e571cb41905e3b",
+  "path": "skills/find-journal/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when choosing where to submit a manuscript. Matches the abstract against curated journal profiles and returns ranked picks with scope fit, AI-disclosure policy, an acceptance-readiness pre-flight and a reject-fallback cascade. Impact and APC figures may be stale.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/find-journal/SKILL.md"
+ ],
+ "procedure": [
+  "skills/find-journal/SKILL.md"
+ ],
+ "judgment": [
+  "skills/find-journal/SKILL.md",
+  "skills/find-journal/references/acceptance_signals_schema.md",
+  "skills/find-journal/references/journal_profiles/AJKD.md",
+  "skills/find-journal/references/journal_profiles/AJNR.md",
+  "skills/find-journal/references/journal_profiles/AJR.md",
+  "skills/find-journal/references/journal_profiles/Abdominal_Radiology.md",
+  "skills/find-journal/references/journal_profiles/Academic_Radiology.md",
+  "skills/find-journal/references/journal_profiles/Annals_of_Internal_Medicine.md",
+  "skills/find-journal/references/journal_profiles/Annals_of_Oncology.md",
+  "skills/find-journal/references/journal_profiles/Applied_Clinical_Informatics.md",
+  "skills/find-journal/references/journal_profiles/Artificial_Intelligence_in_Medicine.md",
+  "skills/find-journal/references/journal_profiles/BJR_Case_Reports.md",
+  "skills/find-journal/references/journal_profiles/BMC_Medicine.md",
+  "skills/find-journal/references/journal_profiles/BMJ_Case_Reports.md",
+  "skills/find-journal/references/journal_profiles/British_Journal_of_Clinical_Pharmacology.md",
+  "skills/find-journal/references/journal_profiles/British_Journal_of_Radiology.md",
+  "skills/find-journal/references/journal_profiles/CVIR.md",
+  "skills/find-journal/references/journal_profiles/Cancer_Research_and_Treatment.md",
+  "skills/find-journal/references/journal_profiles/Chest.md",
+  "skills/find-journal/references/journal_profiles/Clinical_Cancer_Research.md",
+  "skills/find-journal/references/journal_profiles/Clinical_Radiology.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Support for health professionals: check it against the official source and local protocol. It does not diagnose, prescribe or replace emergency care."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/find-journal/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/find-journal/SKILL.md"
+ }
+}

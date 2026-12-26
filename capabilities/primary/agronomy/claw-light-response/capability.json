@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-light-response",
+ "version": "1.0.0",
+ "name": "claw-light-response",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-light-response/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fit photosynthetic light-response curves (A-Q, A vs PPFD or PAR) from LI-COR LI-6800 gas exchange with the non-rectangular hyperbola (minpack.lm) to estimate light-saturated net photosynthesis (Asat), apparent quantum yield, curvature (theta), dark respiration (Rd), light compensation point and a light saturation point defined as the PPFD where A reaches 90% of Asat. Flags too few low-light points for the quantum yield, photoinhibition at high light, curvature at its bounds and extrapolated saturation points; reports the quantum yield on an incident-light basis unless leaf absorptance was measured. Use when the user has light curves and asks for Amax, Asat, quantum efficiency, light compensation or saturation point, or compares light responses between genotypes or treatments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-light-response/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-light-response/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-light-response/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with minpack.lm. No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-light-response/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-light-response/SKILL.md"
+ }
+}

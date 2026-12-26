@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "saizul",
+ "id": "restaurant-stock-par-ordering",
+ "version": "1.0.0",
+ "name": "stock-par-ordering",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/saizul/restaurant-ops-skills",
+  "commit": "df5621bb48cfde9a7c1176eeb0ebd7c69257693b",
+  "path": "skills/stock-par-ordering/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a restaurant stock count into supplier orders. A script compares counted stock with par levels, rounds the order up to whole packs, caps perishable orders so stock does not outlive its shelf life at the current daily use, marks items with less than a day of cover as urgent, groups lines per supplier with totals and can write an order CSV. Includes how to set par levels and run a stock count. Use when the user asks what to order today, wants par levels set or checked, or wants to cut waste from over-ordering perishables.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/stock-par-ordering/SKILL.md"
+ ],
+ "procedure": [
+  "skills/stock-par-ordering/SKILL.md"
+ ],
+ "judgment": [
+  "skills/stock-par-ordering/SKILL.md",
+  "skills/stock-par-ordering/references/par-levels.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3.10+ standard library only. Works on the restaurant's own CSV exports. Offline."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/stock-par-ordering/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/stock-par-ordering/SKILL.md"
+ }
+}

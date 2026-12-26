@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bgtamang",
+ "id": "claw-genomic-prediction",
+ "version": "1.0.0",
+ "name": "claw-genomic-prediction",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/bgtamang/AgriClaw",
+  "commit": "f911d3217eb525b9dcf6281c40e4f745a0c1836c",
+  "path": "skills/claw-genomic-prediction/SKILL.md"
+ },
+ "family": {
+  "purpose": "Genomic prediction (genomic selection) of breeding values from SNP markers with GBLUP and RR-BLUP (rrBLUP) and optional Bayesian models BayesB, BayesC and Bayesian ridge regression (BGLR), evaluated by leakage-aware cross-validation - repeated k-fold, family-stratified folds, leave-one-family-out, and CV1/CV2 for multi-environment trials. Reports predictive ability r(y, y_hat) per fold (mean and SD), accuracy r/sqrt(h2), prediction bias (slope of observed on predicted), relatedness between test and training lines, and GEBVs for unphenotyped selection candidates. Use when the user asks for genomic prediction, genomic selection, GEBVs or GEBV ranking, GBLUP, rrBLUP, ridge regression BLUP, BayesB, BayesC, Bayesian alphabet, prediction accuracy, cross-validation of genomic prediction, training population design, predicting new families or untested lines, or sparse testing across environments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/claw-genomic-prediction/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claw-genomic-prediction/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claw-genomic-prediction/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "R >= 4.2 with rrBLUP; BGLR for Bayesian models; coda (optional, MCMC diagnostics), data.table (optional, fast CSV reading), openssl (optional, SHA-256 checksums). No internet needed."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claw-genomic-prediction/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claw-genomic-prediction/SKILL.md"
+ }
+}

@@ -1,8 +1,8 @@
 # Everyday life and emergencies
-> f50dc06f8c9a | 8 Capabilities | entry points only; `map life/<subdomain>` lists the rest
+> 7dbb0a8c81f7 | 11 Capabilities | entry points only; `map life/<subdomain>` lists the rest
 
 ## life/emergencies (2) — First aid and preparedness
 first-aid — Short guide to act in an emergency until help arrives: cardiac arrest, choking, bleeding, burn, stroke,…
 prepare-and-survive — Prepares home and family for blackouts, floods, fires or isolation, and orders priorities if someone gets…
-## life/home (6) — Home and travel
+## life/home (9) — Home and travel
 home-assistant-best-practices — Home Assistant (HA) best practices. Load first, before answering or exploring, on any HA request. TRIGGER…

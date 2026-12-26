@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ahacker-1",
+ "id": "cre-market-data",
+ "version": "1.0.0",
+ "name": "cre-market-data",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ahacker-1/cre-agent-skills",
+  "commit": "e0e5ab54f318a8c7088527327b17bc781998ff0a",
+  "path": "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+ },
+ "family": {
+  "purpose": "CRE Market Data suite - 5 skills that pull free public U.S. data for a property location: Census geography and permits, BLS labor and CPI, FEMA flood zone, HUD fair market rents, Treasury and SOFR rates, SEC filings. Optional live-data pack.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-bls-api-key",
+   "description": "Environment variable `BLS_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-census-api-key",
+   "description": "Environment variable `CENSUS_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-fred-api-key",
+   "description": "Environment variable `FRED_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-hud-api-token",
+   "description": "Environment variable `HUD_API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-bls-api-key",
+   "resolved_by": "requirement:env-bls-api-key"
+  },
+  {
+   "concept": "env-census-api-key",
+   "resolved_by": "requirement:env-census-api-key"
+  },
+  {
+   "concept": "env-fred-api-key",
+   "resolved_by": "requirement:env-fred-api-key"
+  },
+  {
+   "concept": "env-hud-api-token",
+   "resolved_by": "requirement:env-hud-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aicn-cre-market-data/skills/cre-market-data/SKILL.md"
+ }
+}
