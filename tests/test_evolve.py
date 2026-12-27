@@ -137,6 +137,13 @@ class Evolve(unittest.TestCase):
         self.assertTrue(others)
         self.assertIn("has failed here before", why)
 
+    def test_what_serves_one_product_gives_way(self):
+        tied = "tanstack-ai-debug-logging"
+        self.assertTrue(c.foreign(tied, "debug intermittent error"))
+        self.assertFalse(c.foreign(tied, "debug logging in TanStack AI"))
+        self.assertIn(tied, [x["id"] for x in c.search("debug logging in TanStack AI", limit=3)])
+        self.assertFalse(any(i.startswith(("media-", "privacy-", "practice-")) for i in c.products()))
+
     def test_success_gives_nothing(self):
         many = {"debug-root-cause": {"ok": 1000, "fail": 0}}
         plain = e.choose("review a pull request", set(), set(), {})[0]["id"]

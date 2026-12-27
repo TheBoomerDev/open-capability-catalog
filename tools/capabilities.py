@@ -162,6 +162,7 @@ def by_words(query, kind=None):
 # its own specialty ends up at the door instead.
 PURPOSE, WORDS, SILENT, WEAK, DOOR = .5, .3, .4, .62, .02
 SAID = .4  # weight of the person's own words when they come beside the task named by a specialist
+TIED = .1  # taken from what is written for the users of one product when nobody has named it
 
 
 def by_meaning(query, kind=None):
@@ -186,16 +187,49 @@ def by_meaning(query, kind=None):
     return out
 
 
-def search(query, kind=None, limit=8, said=None):
+def products():
+    """{identifier: product} of the ones written for the users of one product: the name in front of the identifier
+    is a proper name in its own purpose. `media-…` is a collection; `tanstack-…` speaks of TanStack."""
+    caps = index()
+    if _cache.get("tied") is not caps:
+        found, common, proper = {}, {}, {}
+        for i, c in caps.items():
+            name = i.split("-")[0]
+            if not c.get("remote") or len(name) < 3:
+                continue
+            for m in re.finditer(rf"(?<![\w-]){name}(?![\w-])", c["purpose"], re.I):
+                before = c["purpose"][:m.start()].rstrip()
+                here = c["remote"], name
+                if before.endswith("@"):  # a package: @tanstack/ai
+                    found[i], proper[here] = name, proper.get(here, 0) + 1
+                elif m[0].islower():
+                    common[here] = common.get(here, 0) + 1  # perhaps an ordinary word that a law or a title capitalises
+                elif m[0].isupper() and name not in c["remote"].split("+")[0].lower():
+                    continue  # the initials of a trade, not a product: HSE, SRE
+                # A capital at the start of a sentence says nothing, unless there is another one inside the word.
+                elif not m[0][1:].islower() or before and before[-1] not in ".!?:":
+                    found[i], proper[here] = name, proper.get(here, 0) + 1
+        found = {i: n for i, n in found.items() if common.get((caps[i]["remote"], n), 0) <= proper[caps[i]["remote"], n]}
+        _cache.update(tied=caps, products=found)
+    return _cache["products"]
+
+
+def foreign(ident, text):
+    """Whether it is written for the users of a product that the text does not name."""
+    name = products().get(ident)
+    return bool(name) and name not in re.findall(r"\w+", text.lower())
+
+
+def search(query, kind=None, limit=8, said=None, beside=""):
     """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers.
 
     `said` are the person's own words, beside `query`, the task named by a specialist. Each one finds things the other
     misses, so their scores are blended."""
     caps = index()
     if said and said.strip().lower() != query.strip().lower() and not intent.idle(said):
-        search(said, kind, 1)
+        search(said, kind, 1, beside=query)
         theirs = _cache["scores"]
-        found = search(query, kind, 1)
+        found = search(query, kind, 1, beside=said)
         mine = _cache["scores"]
         if theirs and found:
             both = {i: SAID * theirs.get(i, 0) + (1 - SAID) * mine.get(i, 0) for i in {*theirs, *mine}}
@@ -217,6 +251,10 @@ def search(query, kind=None, limit=8, said=None):
         for i in _cache["routes"]:
             if i in scores:
                 scores[i] += DOOR
+    # What is written for the users of one product gives way when nobody has named it.
+    for i in scores:
+        if i not in _cache["routes"] and foreign(i, f"{query} {beside}"):
+            scores[i] -= TIED
     top = max(scores.values(), default=0)
     for i in by_name:
         scores[i] = scores.get(i, 0) + 10
