@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-managing-experiment-lifecycle",
+ "version": "1.0.0",
+ "name": "managing-experiment-lifecycle",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides experiment state transitions: launching, pausing, resuming, freezing/unfreezing exposure, ending, shipping variants, archiving, resetting, duplicating, copying to another project, and migrating a legacy experiment to the new experiments engine. Covers preconditions, implications for variant assignment and analysis, and the decision framework for when to use each action. TRIGGER when: user asks to launch, pause, resume, end, ship, archive, reset, duplicate, or copy an experiment to another project, to freeze/unfreeze exposure (stop enrolling new users while metrics keep flowing, or reopen enrollment), or to migrate, convert, move or upgrade a legacy experiment to the new engine or the new metric format. DO NOT TRIGGER when: user is creating an experiment (use creating-experiments), configuring rollout (use configuring-experiment-rollout), or setting up metrics (use configuring-experiment-analytics).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: user is creating an experiment (use creating-experiments), configuring rollout (use configuring-experiment-rollout), or setting up metrics (use configuring-experiment-analytics)."
+  ]
+ },
+ "semantics": [
+  "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+ ],
+ "procedure": [
+  "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+ ],
+ "judgment": [
+  "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/experiments/skills/managing-experiment-lifecycle/SKILL.md"
+ }
+}

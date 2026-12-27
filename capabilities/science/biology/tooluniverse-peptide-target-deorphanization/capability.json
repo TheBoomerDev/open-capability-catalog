@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-peptide-target-deorphanization",
+ "version": "1.0.0",
+ "name": "tooluniverse-peptide-target-deorphanization",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Find the real protein target(s) of a peptide from its sequence — peptide target deorphanization / off-target identification, for ANY target class (GPCR, ion channel, protease, cytokine/growth-factor receptor, enzyme, integrin), not only GPCRs. Use when a peptide has a phenotype but does not bind its hypothesized target, when a peptide binds a target in one species or assay but not another, or to screen candidate targets for an orphan peptide. A target-class router steers a multi-route keyless pipeline (PROSITE/ELM motif, BLAST homology, HGNC/InterPro/GPCRdb/GtoPdb target-family enumeration, OpenTargets phenotype anchor, EnsemblCompara/Alliance cross-species reconciliation) plus optional NVIDIA-NIM co-folding (Boltz2, AlphaFold2-Multimer, OpenFold3) for structural confirmation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md",
+  "plugin/skills/tooluniverse-peptide-target-deorphanization/references/phases.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-nvidia-api-key",
+   "description": "Environment variable `NVIDIA_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-nvidia-api-key",
+   "resolved_by": "requirement:env-nvidia-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-peptide-target-deorphanization/SKILL.md"
+ }
+}

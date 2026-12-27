@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-design-ofdm-system",
+ "version": "1.0.0",
+ "name": "matlab-design-ofdm-system",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read BEFORE writing any code that builds or simulates OFDM systems (SISO or MIMO). The default MATLAB patterns for OFDM (e.g., direct ifft/fft, awgn with 0 dBW power, missing symOffset) produce subtly incorrect results — always use ofdmmod/ofdmdemod instead of direct IFFT/FFT. This skill specifies the correct calling conventions for ofdmmod, ofdmdemod, ofdmChannelResponse, ofdmEqualize, ofdmPrecode, blkdiagbfweights, ofdmCFOEstimate, ofdmPilotGrid, and critical anti-patterns that must be avoided. Use when building OFDM transmitters or receivers, allocating subcarriers and guard bands, inserting pilots, computing SNR for OFDM, configuring fading channels (comm.RayleighChannel, comm.RicianChannel, comm.MIMOChannel), estimating and equalizing channels, implementing timing and frequency synchronization, adding LDPC coding, designing resource grids, setting up OFDM link simulations, MIMO spatial multiplexing, or MIMO precoding and beamforming.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-fading-channel.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-ldpc-coding.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-mimo.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-pilots-and-estimation.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-synchronization.md",
+  "skills-catalog/wireless-communications/matlab-design-ofdm-system/references/ofdm-system-guide.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/wireless-communications/matlab-design-ofdm-system/SKILL.md"
+ }
+}

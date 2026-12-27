@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "datalab-to",
+ "id": "marker-marker",
+ "version": "1.0.0",
+ "name": "marker",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/datalab-to/marker",
+  "commit": "7695e4c5827a796ce0debc10663ad2df0f409e3f",
+  "path": "marker/skills/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert PDFs, images, and Office documents (DOCX, PPTX, XLSX, HTML, EPUB) to Markdown, JSON, RAG chunks, or HTML using Marker (marker-pdf). Use this skill whenever the user or task needs to read, parse, OCR, extract tables/equations/images from documents, run batch folder conversions, or launch the Marker viewer/API server.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "marker/skills/SKILL.md"
+ ],
+ "procedure": [
+  "marker/skills/SKILL.md"
+ ],
+ "judgment": [
+  "marker/skills/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-google-api-key",
+   "description": "Environment variable `GOOGLE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "marker/skills/SKILL.md"
+  },
+  {
+   "concept": "env-google-api-key",
+   "resolved_by": "requirement:env-google-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "marker/skills/SKILL.md"
+ }
+}

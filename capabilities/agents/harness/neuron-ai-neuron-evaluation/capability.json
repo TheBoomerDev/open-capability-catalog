@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neuron-core",
+ "id": "neuron-ai-neuron-evaluation",
+ "version": "1.0.0",
+ "name": "neuron-evaluation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neuron-core/neuron-ai",
+  "commit": "0d6a0201b5864350ec66f6acafed501fd5f634b3",
+  "path": "skills/neuron-evaluation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and run AI evaluations with datasets, assertions, and output drivers in Neuron AI. Use this skill whenever the user mentions evaluation, testing AI systems, creating evaluators, dataset-driven testing, assertion-based validation, or wants to measure AI system performance. Also trigger for tasks involving evaluator discovery, output configuration, result analysis, building custom assertions, multi-turn conversation evaluation, agent trajectory testing, tool-call assertions, human-in-the-loop (approval flow) testing, or simulated user conversations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/neuron-evaluation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/neuron-evaluation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/neuron-evaluation/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-typesafe-api-key",
+   "description": "Environment variable `TYPESAFE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/neuron-evaluation/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-typesafe-api-key",
+   "resolved_by": "requirement:env-typesafe-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/neuron-evaluation/SKILL.md"
+ }
+}

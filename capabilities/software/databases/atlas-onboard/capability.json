@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ariga",
+ "id": "atlas-onboard",
+ "version": "1.0.0",
+ "name": "atlas-onboard",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ariga/atlas",
+  "commit": "ac90f89ccf78be195cc9b9116ff0d6c61b2b3bd5",
+  "path": "skills/atlas-onboard/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guided onboarding of a repository onto Atlas, one verified stage at a time: plan the units and the workflow, define the schema as code, set up the migration workflow, add CI with the Atlas Registry, deploy to staging, and promote to production. Each stage ends on a check the agent runs itself, such as a dry run with no changes or a deployment recorded in Atlas Cloud. Use when the user asks to onboard, adopt, or set up Atlas for a project or a team, or to resume an onboarding.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/atlas-onboard/SKILL.md"
+ ],
+ "procedure": [
+  "skills/atlas-onboard/SKILL.md"
+ ],
+ "judgment": [
+  "skills/atlas-onboard/SKILL.md",
+  "skills/atlas-onboard/references/stage-0-plan.md",
+  "skills/atlas-onboard/references/stage-1-schema.md",
+  "skills/atlas-onboard/references/stage-2-workflow.md",
+  "skills/atlas-onboard/references/stage-3-ci.md",
+  "skills/atlas-onboard/references/stage-4-deploy.md",
+  "skills/atlas-onboard/references/stage-5-promote.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/atlas-onboard/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/atlas-onboard/SKILL.md"
+ },
+ "related": [
+  "atlas-action",
+  "atlas-atlas",
+  "atlas-operator"
+ ]
+}

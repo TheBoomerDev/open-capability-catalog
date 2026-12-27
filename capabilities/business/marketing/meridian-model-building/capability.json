@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "meridian-model-building",
+ "version": "1.0.0",
+ "name": "meridian_model_building",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/meridian",
+  "commit": "bd907b353b9d8847c4aa28bc25eaa69ed79a7e00",
+  "path": "skills/meridian_model_building/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides users through building a Meridian Marketing Mix Modeling (MMM) model. Use when a user wants to load data, map columns, configure ModelSpec, run Exploratory Data Analysis (EDA), fit a model, and save the model. Don't use for visualizing results or creating a scenario planner.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for visualizing results or creating a scenario planner."
+  ]
+ },
+ "semantics": [
+  "skills/meridian_model_building/SKILL.md"
+ ],
+ "procedure": [
+  "skills/meridian_model_building/SKILL.md"
+ ],
+ "judgment": [
+  "skills/meridian_model_building/SKILL.md",
+  "skills/meridian_model_building/references/csv_format_reference.md",
+  "skills/meridian_model_building/references/data_builder_template.md",
+  "skills/meridian_model_building/references/model_spec_template.md",
+  "skills/meridian_model_building/references/script_template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/meridian_model_building/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/meridian_model_building/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-lab-protocols",
+ "version": "1.0.0",
+ "name": "tooluniverse-lab-protocols",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+ },
+ "family": {
+  "purpose": "Find and inspect published, peer-reviewed or community lab protocols from protocols.io — search by technique/keyword, pull a protocol's full description and materials list, or get its ordered step-by-step instructions. Use when someone asks to \"find a protocol for X\", \"how do others do [technique]\", \"get the steps for protocol [ID/DOI]\", or \"check the materials list for this method\" before designing or running a wet-lab experiment. NOT for designing a novel cloning/assembly strategy from scratch (use tooluniverse-molecular-cloning), NOT for primer design (use tooluniverse-primer-design). Honest: protocols.io requires an OAuth Bearer token (PROTOCOLS_IO_API_KEY) for every call, including public reads — without it these tools are blocked, not degraded.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "NOT for designing a novel cloning/assembly strategy from scratch (use tooluniverse-molecular-cloning), NOT for primer design (use tooluniverse-primer-design)."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-lab-protocols/SKILL.md"
+ }
+}

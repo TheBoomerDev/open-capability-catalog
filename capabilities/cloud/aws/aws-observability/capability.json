@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-observability",
+ "version": "1.0.0",
+ "name": "aws-observability",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-observability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigates root cause on the Omni context graph and Intelligence observations; builds/configures/debugs AWS observability - detecting Omni vs classic. CloudWatch on a reporting service: fleet health, Log Insights (cost), metric/composite/anomaly alarms, custom metrics/EMF, dashboards, X-Ray/ADOT tracing, canaries, CloudTrail, CloudWatch Profiles (hotspots, flame graphs), Dynamic Instrumentation (breakpoints), Application Signals service map. CloudWatch Omni on an existing Space: SQL over logs/traces, PromQL, LLM inference (vLLM) diagnosis, Omni dashboards, alerts, Slack notifications, programmatic/IaC access, driving Omni from coding agents/skills, AI agent quality from traces - on-demand/online evals, evaluators. Experiments (AI agent quality gates, not SageMaker model eval): CI runs, verdicts, stop/delete runs, roles. First-time setup (Omni Space, access grants, ingestion, ADOT instrumentation for Application Signals/Omni): use setting-up-cloudwatch-observability. Not for app logging or threat detection.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for app logging or threat detection."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-observability/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-observability/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-observability/SKILL.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/agent-evaluation.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/ai-inference-diagnosis.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/alerts.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/concepts.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/context-graph.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/dashboards.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/experiments.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/intelligence.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/programmatic-access.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/query/agentcore-resources.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/query/promql-metrics.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/query/sql-logs-traces.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/query/trace-exploration.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/query/views.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/service-health.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch/alarms.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch/cloudtrail.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch/dashboards.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch/dynamic-instrumentation.md",
+  "plugins/aws-core/skills/aws-observability/references/cloudwatch/dynamic-instrumentation/breakpoint-creation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-observability/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-observability/SKILL.md"
+ }
+}

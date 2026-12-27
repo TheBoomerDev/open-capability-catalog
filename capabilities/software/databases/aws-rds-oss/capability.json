@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-rds-oss",
+ "version": "1.0.0",
+ "name": "rds-oss",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/rds-oss/SKILL.md"
+ },
+ "family": {
+  "purpose": "Advises on Amazon RDS open-source engines (MySQL, MariaDB, PostgreSQL) for instance creation, upgrade planning, commitment pricing, proxy evaluation, and Blue/Green deployments. Handles any RDS MySQL, MariaDB, or PostgreSQL question, including create a production-ready RDS MySQL instance, provision an RDS PostgreSQL database, run the RDS upgrade advisor for my RDS MySQL instance, what are my upgrade options, upgrade RDS MariaDB from 10.6 to the latest version, should I buy reserved instances or a savings plan for db.r7g.2xlarge RDS MySQL, change a VARCHAR to INT column on RDS MySQL 8.0 with Blue/Green, and does RDS Proxy help when PgBouncer already runs in transaction mode. Covers instance creation with production best practices, describe-db-instances and describe-db-engine-versions upgrade-target workflow, live prechecks via SSM or direct connection, RI versus DSP commitment pricing, RDS Proxy versus PgBouncer, and Blue/Green lifecycle with binlog replay compatibility.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/rds-oss/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/rds-oss/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/rds-oss/SKILL.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/bluegreen-advisor-workflow.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/bluegreen-ddl-mysql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/bluegreen-ddl-postgresql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/commitment-basics.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/commitment-pricing-workflow.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/commitment-scenarios.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/proxy-advisor-workflow.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/proxy-pinning-mysql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/proxy-pinning-postgresql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-post-checklist.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-pre-checklist.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-prechecks-mysql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-prechecks-postgresql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-query-load-mysql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-query-load-postgresql.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/upgrade-workflow.md",
+  "skills/specialized-skills/database-skills/rds-oss/references/verify-dependencies.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/rds-oss/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/rds-oss/SKILL.md"
+ }
+}

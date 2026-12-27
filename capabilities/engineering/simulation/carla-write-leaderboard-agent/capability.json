@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-write-leaderboard-agent",
+ "version": "1.0.0",
+ "name": "write-leaderboard-agent",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/leaderboard/write-leaderboard-agent/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes an autonomous agent for the CARLA Leaderboard — an AutonomousAgent subclass with setup/sensors/run_step/destroy, a sensor suite inside the track's budget, and the right constructor signature for the leaderboard version (1.0 and 2.x differ). Generates a working skeleton, validates the sensor configuration against the real per-track limits offline, and covers the ROS1/ROS2 agent base classes. Use when the user asks to \"write a leaderboard agent\", \"make my agent work with the leaderboard\", \"add sensors to my agent\", \"port my agent to 2.1\", or hits SensorConfigurationInvalid.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/leaderboard/write-leaderboard-agent/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/leaderboard/write-leaderboard-agent/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/leaderboard/write-leaderboard-agent/SKILL.md",
+  "Skills/leaderboard/write-leaderboard-agent/references/sensors.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with a leaderboard checkout (plus a matching scenario_runner for 1.0/2.0/2.1). Validation runs offline. Running the agent needs a matching CARLA. Sensor budgets and the constructor signature depend on the leaderboard version — 1.0 differs from 2.0/2.1."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/leaderboard/write-leaderboard-agent/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/leaderboard/write-leaderboard-agent/SKILL.md"
+ }
+}

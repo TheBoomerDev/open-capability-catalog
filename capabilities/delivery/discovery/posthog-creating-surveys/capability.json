@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-creating-surveys",
+ "version": "1.0.0",
+ "name": "creating-surveys",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/surveys/skills/creating-surveys/SKILL.md"
+ },
+ "family": {
+  "purpose": "Creates and launches PostHog surveys through MCP, including NPS/CSAT popovers, hosted feedback forms, and headless surveys. Guides survey type selection, audience targeting, draft review, and launch readiness. Use when asked to create a survey or form, or before calling survey-create. For investigating an existing survey's delivery or responses, use debugging-surveys instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/surveys/skills/creating-surveys/SKILL.md"
+ ],
+ "procedure": [
+  "products/surveys/skills/creating-surveys/SKILL.md"
+ ],
+ "judgment": [
+  "products/surveys/skills/creating-surveys/SKILL.md",
+  "products/surveys/skills/creating-surveys/references/examples.md",
+  "products/surveys/skills/creating-surveys/references/response-rates.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/surveys/skills/creating-surveys/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/surveys/skills/creating-surveys/SKILL.md"
+ }
+}

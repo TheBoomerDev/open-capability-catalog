@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-modeling-conversion-metrics",
+ "version": "1.0.0",
+ "name": "modeling-conversion-metrics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build reusable conversion models — funnel/step conversion rates, drop-off, and time-to-convert — on either PostHog data-warehouse views (HogQL) or an external dbt project. Use when the user wants to model, define, or compute a conversion rate, funnel, step completion, drop-off, activation-funnel, signup-to-paid, or any \"what % of users who did A went on to do B (within N days)\" metric. Covers the funnel model (ordered steps, the conversion-window time-box, strict vs any-order), the person-vs-group aggregation unit, overall vs step-to-step conversion (two different numbers), breakdown attribution, and when a saved funnel insight beats a warehouse view. On PostHog, model funnels in HogQL with windowFunnel; in dbt, stage the event stream and compute an fct_conversion mart with tests. Read modeling-warehouse-foundations first for the view-vs-dbt mechanics; pairs with query-funnel for interactive analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md"
+ ],
+ "procedure": [
+  "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md"
+ ],
+ "judgment": [
+  "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md",
+  "products/data_modeling/skills/modeling-conversion-metrics/references/conversion-metric-definitions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/data_modeling/skills/modeling-conversion-metrics/SKILL.md"
+ }
+}

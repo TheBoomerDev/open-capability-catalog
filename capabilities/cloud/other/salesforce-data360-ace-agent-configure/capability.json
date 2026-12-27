@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-data360-ace-agent-configure",
+ "version": "1.0.0",
+ "name": "data360-ace-agent-configure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "skills/data360-ace-agent-configure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Register and manage Salesforce Data 360 ACE (Agentic Context Engine) agents end to end — create/register, list and view, edit, deregister, enable context and memory (with a readiness check), and attach business context packs — all through the Data 360 MCP server. Use when the user wants to register, create, onboard, view, list, edit, update, deregister, delete, or set up an ACE / Data 360 / Agentic Context agent; enable or check context and memory readiness for an agent; or find, compare, attach, or verify context packs on an agent. Do NOT use for authoring or activating the context pack Markdown itself (that is sf-d360-context-pack-author) or for Agentforce Agent Script.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for authoring or activating the context pack Markdown itself (that is sf-d360-context-pack-author) or for Agentforce Agent Script."
+  ]
+ },
+ "semantics": [
+  "skills/data360-ace-agent-configure/SKILL.md"
+ ],
+ "procedure": [
+  "skills/data360-ace-agent-configure/SKILL.md"
+ ],
+ "judgment": [
+  "skills/data360-ace-agent-configure/SKILL.md",
+  "skills/data360-ace-agent-configure/references/behavior-contract.md",
+  "skills/data360-ace-agent-configure/references/connect-api-spec.md",
+  "skills/data360-ace-agent-configure/references/context-pack-association.md",
+  "skills/data360-ace-agent-configure/references/create-agent-form.md",
+  "skills/data360-ace-agent-configure/references/lifecycle.md",
+  "skills/data360-ace-agent-configure/references/prerequisites.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/data360-ace-agent-configure/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/data360-ace-agent-configure/SKILL.md"
+ }
+}

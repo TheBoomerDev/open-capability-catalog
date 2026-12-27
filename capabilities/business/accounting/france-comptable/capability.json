@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "romainsimon",
+ "id": "france-comptable",
+ "version": "1.0.0",
+ "name": "comptable",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/romainsimon/paperasse",
+  "commit": "ae70cb546096eee9afc61bd504e40746ee674266",
+  "path": "comptable/SKILL.md"
+ },
+ "family": {
+  "purpose": "Comptabilité, fiscalité et facturation pour entreprises françaises. Gère écritures PCG, déclarations TVA, IS/IR, clôture annuelle, liasse fiscale (2033/2065), FEC, états financiers, et chaîne facturation (mentions obligatoires, numérotation, Factur-X/UBL/CII, plateformes agréées PDP/PA, e-reporting, réforme 2026, PEPPOL). Utiliser dès qu'une question porte sur comptabilité française, TVA, impôts, bilan, compte de résultat, amortissement, PCA, clôture, notes de frais, indemnités kilométriques, facture, avoir, devis, acompte, facturation électronique, ou e-invoicing. Couvre aussi le social et la TVA des artistes-auteurs : affiliation URSSAF, cotisations, RAAP/IRCEC, revenus sans précompte, franchise de TVA des auteurs (293 B I bis), régularisation. Triggers : artiste-auteur, droits d'auteur, précompte, URSSAF Limousin, Maison des artistes, IRCEC, RAAP, Patreon, Substack, autoédition, franchise auteurs, 293 B.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "comptable/SKILL.md"
+ ],
+ "procedure": [
+  "comptable/SKILL.md"
+ ],
+ "judgment": [
+  "comptable/SKILL.md",
+  "comptable/references/arborescence.md",
+  "comptable/references/artistes-auteurs-champ.md",
+  "comptable/references/artistes-auteurs-plateformes.md",
+  "comptable/references/artistes-auteurs-tva.md",
+  "comptable/references/artistes-auteurs.md",
+  "comptable/references/calendar.md",
+  "comptable/references/closing.md",
+  "comptable/references/cloture-workflow.md",
+  "comptable/references/facturation/e-reporting.md",
+  "comptable/references/facturation/formats-facturx.md",
+  "comptable/references/facturation/mentions-obligatoires.md",
+  "comptable/references/facturation/numerotation-conservation.md",
+  "comptable/references/facturation/plateformes-agreees.md",
+  "comptable/references/facturation/reforme-2026.md",
+  "comptable/references/facturation/setup-facturation.md",
+  "comptable/references/facturation/stripe-sync.md",
+  "comptable/references/facturation/workflow.md",
+  "comptable/references/formats.md",
+  "comptable/references/frais-professionnels.md",
+  "comptable/references/integrations.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "French law and tax only, and they change: check the figures and dates against the official source. It does not replace a chartered accountant, a tax adviser or a notary."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "comptable/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "comptable/SKILL.md"
+ }
+}

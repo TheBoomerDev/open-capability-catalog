@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-custom-apis",
+ "version": "1.0.0",
+ "name": "custom-apis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/custom-apis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build and share third-party HTTP API emulators with emulate. Use to emulate an external provider, add a custom service plugin, model stateful vendor endpoints, configure custom seeds, or package an emulator. For an existing built-in service, use that service's skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/custom-apis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/custom-apis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/custom-apis/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/custom-apis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/custom-apis/SKILL.md"
+ }
+}

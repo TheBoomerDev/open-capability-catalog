@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "atlassian",
+ "id": "atlassian-dependency-map",
+ "version": "1.0.0",
+ "name": "dependency-map",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/atlassian/atlassian-mcp-server",
+  "commit": "1b4f2d5304589c9a562753850150843bb4fea2a5",
+  "path": "skills/dependency-map/SKILL.md"
+ },
+ "family": {
+  "purpose": "Map what a project, goal, epic, team or service depends on and what depends on it, across teams and tools, using Teamwork Graph and Projects and Jira records. Answers in the conversation first with dependency direction, state and source, blocked or at-risk work, stale handoffs, unrecorded dependencies and the owner to contact. Offers an HTML report with the existing SVG dependency diagram on request, and publication only when Atlassian Artifacts is available and requested. Use for dependencies, cross-team blockers, who is waiting on whom, or /dependency-map.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dependency-map/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dependency-map/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dependency-map/SKILL.md",
+  "skills/dependency-map/references/hand-built.md",
+  "skills/dependency-map/references/recorded-links.md",
+  "skills/dependency-map/references/report-export.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dependency-map/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dependency-map/SKILL.md"
+ }
+}

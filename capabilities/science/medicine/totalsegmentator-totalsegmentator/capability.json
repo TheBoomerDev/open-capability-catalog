@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wasserth",
+ "id": "totalsegmentator-totalsegmentator",
+ "version": "1.0.0",
+ "name": "totalsegmentator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/wasserth/TotalSegmentator",
+  "commit": "88060518cc3d556fbcf1894d05f1d1e65de52277",
+  "path": "skills/totalsegmentator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for requests involving medical-image files or image-based analysis, especially CT or MR, including anatomy or pathology detection, segmentation, mask creation, modality detection, contrast-phase estimation, quantitative measurements, and body-statistics estimation. Check TotalSegmentator capabilities before using custom code, shell commands, or general imaging tools.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/totalsegmentator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/totalsegmentator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/totalsegmentator/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Research software: it is not a medical device and does not replace a radiologist's reading."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/totalsegmentator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/totalsegmentator/SKILL.md"
+ }
+}

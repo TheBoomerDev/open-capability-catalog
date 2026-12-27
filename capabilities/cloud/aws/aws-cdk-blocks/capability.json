@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-cdk-blocks",
+ "version": "1.0.0",
+ "name": "aws-cdk-blocks",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK. Each Block packages an application capability with its infrastructure, the app code that connects to it, and a local implementation, deployed into the developer's own AWS account. Triggers when the user mentions CDK Blocks, AWS Blocks, or the aws-cdk-blocks, @aws-cdk-blocks or @aws-blocks packages, or adding capabilities such as agents, sign-in, a database, background jobs or file uploads to an app using CDK. Does not apply to requests that name neither Blocks nor CDK. Covers starter templates, composing Blocks into app code (KVStore, Agents, Email, Database, Auth, Realtime, AsyncJob, FileBucket, etc.), running locally, deploying to AWS, Swift, Kotlin and Dart clients, and custom Blocks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/custom-block.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/deploying.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/existing-cdk-app.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/existing-project.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/migrating-from-aws-blocks.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/native-clients.md",
+  "plugins/aws-core/skills/aws-cdk-blocks/references/security.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-cdk-blocks/SKILL.md"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-dx-org-manage",
+ "version": "1.0.0",
+ "name": "dx-org-manage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to EXECUTE Salesforce org operations immediately via the sf CLI (this skill runs them, it does NOT generate scripts): create scratch orgs (from edition, definition file, snapshot, or org shape), list/display/resume/delete scratch orgs, open orgs in browser. Trigger: 'create scratch org', 'create org from snapshot', 'delete scratch org', 'open my org'. Do NOT use for switching the default org (use dx-org-switch), deploying metadata (use platform-metadata-deploy), or creating/checking/listing/deleting org snapshots (use dx-org-snapshot-manage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for switching the default org (use dx-org-switch), deploying metadata (use platform-metadata-deploy), or creating/checking/listing/deleting org snapshots (use dx-org-snapshot-manage)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/cli_flags.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/creating-scratch-org.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/creating-snapshot.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/definition_file_options.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/edition_types.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/opening-org.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/scratch-org-create.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/scratch-org-operations.md",
+  "plugins/builder/salesforce-development/skills/dx-org-manage/references/snapshot_usage.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-development/skills/dx-org-manage/SKILL.md"
+ }
+}

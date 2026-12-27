@@ -1,5 +1,5 @@
 # Health and care
-> 5a2ffec1420d | 220 Capabilities | entry points only; `map health/<subdomain>` lists the rest
+> a1e676f7351b | 222 Capabilities | entry points only; `map health/<subdomain>` lists the rest
 
 ## health/clinical (87) — Diagnosis, imaging and clinical practice
 handover-prehospital-patient — Structures the handover from ambulance to hospital and the first minutes of an incident with several…
@@ -13,6 +13,6 @@ adapt-daily-activities — Assesses how a person manages daily activities and pr
 support-speech-therapy — Prepares speech and language therapy: case history, choice of assessment, measurable goals, activities by…
 ## health/mental (2) — Mental health and counselling
 ## health/research (70) — Trials, epidemiology and evidence
-## health/services (31) — Management, coding and health systems
+## health/services (33) — Management, coding and health systems
 ## health/veterinary (6) — Animal health
 ## health/devices (17) — Medical devices and regulatory affairs

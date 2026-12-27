@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-run-openscenario",
+ "version": "1.0.0",
+ "name": "run-openscenario",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/scenario-runner/run-openscenario/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs standard-format scenarios through ScenarioRunner — ASAM OpenSCENARIO 1.x (.xosc, via --openscenario, with catalogs and ParameterDeclaration overrides) and OpenSCENARIO 2.0 (.osc, via --openscenario2, the ANTLR/osc2 pipeline). Validates a file against the schema before running, lists the bundled examples, and reports which OSC features ScenarioRunner actually implements. Use when the user asks to \"run an xosc\", \"run an OpenSCENARIO file\", \"use the OpenSCENARIO standard\", \"run a .osc / OSC2 scenario\", or hands over a scenario file from another tool.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/scenario-runner/run-openscenario/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/scenario-runner/run-openscenario/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/scenario-runner/run-openscenario/SKILL.md",
+  "Skills/scenario-runner/run-openscenario/references/openscenario.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with a scenario_runner checkout, importable CARLA PythonAPI and a running server. OSC 1.x needs xmlschema==1.0.18; OSC 2.0 needs graphviz and antlr4-python3-runtime matching the branch's parser (4.9.3 on ue58-dev, 4.10 on master and ue5-master). Example locations differ by branch (srunner/examples on master, srunner/osc_examples on ue5-master and ue58-dev)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/scenario-runner/run-openscenario/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/scenario-runner/run-openscenario/SKILL.md"
+ }
+}

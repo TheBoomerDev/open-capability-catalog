@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-legal-dpa-review",
+ "version": "1.0.0",
+ "name": "dpa-review",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/claude-for-legal",
+  "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+  "path": "privacy-legal/skills/dpa-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review a Data Processing Agreement against your DPA playbook — auto-detects whether you're processor or controller and applies the right half of the playbook. Use when the user says \"review this DPA\", \"check this data processing addendum\", \"customer sent their DPA\", \"is this DPA okay\", or attaches a DPA.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "privacy-legal/skills/dpa-review/SKILL.md"
+ ],
+ "procedure": [
+  "privacy-legal/skills/dpa-review/SKILL.md"
+ ],
+ "judgment": [
+  "privacy-legal/skills/dpa-review/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the law of the United States. A qualified lawyer answers for the result."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "privacy-legal/skills/dpa-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "privacy-legal/skills/dpa-review/SKILL.md"
+ }
+}

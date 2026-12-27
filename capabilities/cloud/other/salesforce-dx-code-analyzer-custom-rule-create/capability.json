@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-dx-code-analyzer-custom-rule-create",
+ "version": "1.0.0",
+ "name": "dx-code-analyzer-custom-rule-create",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create custom Code Analyzer rules for Regex (pattern matching), PMD (XPath/AST for Apex and metadata XML), and ESLint (LWC/JavaScript/TypeScript). Use when users want to enforce coding standards, ban patterns, detect hardcoded values, govern metadata, or add rules not in the built-in set. TRIGGER when: user says 'create a rule', 'ban System.debug', 'enforce naming convention', 'detect hardcoded IDs', 'custom rule', 'xpath rule', 'regex rule', 'add a PMD rule', 'enforce a policy', 'create a check for', 'flag this pattern', 'make a rule that catches', 'metadata rule', 'check permissions', 'enforce API version', 'eslint rule', 'lwc rule', 'override rule threshold', 'customize complexity', or describes a pattern to enforce. DO NOT TRIGGER when: user wants to run a scan (use dx-code-analyzer-run), configure engines (use dx-code-analyzer-configure), or explain existing rules (use dx-code-analyzer-run).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: user wants to run a scan (use dx-code-analyzer-run), configure engines (use dx-code-analyzer-configure), or explain existing rules (use dx-code-analyzer-run)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/advanced-pmd-patterns.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/apex-ast-reference.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/eslint-custom-plugins.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/eslint-rules-discovery.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/eslint-tier2-configurable.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/eslint-tier3-custom-plugins.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/metadata-xml-rules.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/regex-rule-schema.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/troubleshooting.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/xpath-patterns-governor-limits.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/xpath-patterns-method-calls.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/xpath-patterns-security.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/xpath-patterns-structure.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/references/xpath-patterns.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-custom-rule-create/SKILL.md"
+ }
+}

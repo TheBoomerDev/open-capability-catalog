@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-managing-amazon-kinesis-data-streams",
+ "version": "1.0.0",
+ "name": "managing-amazon-kinesis-data-streams",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md"
+ },
+ "family": {
+  "purpose": "Operates data delivery and queues in Amazon Kinesis Data Streams (KDS). Covers delivering a stream to Iceberg tables on S3 Tables or to S3 buckets, and queue-based consumption: receive, acknowledge, visibility timeout, and migrating KCL, GetRecords, or Lambda consumers. Applies when records can be processed independently, without shard ordering: to consume a stream without managing shards, leases, or checkpoints, run more consumers than shards, or stop one bad record blocking a shard, whether or not they mention Kinesis queues. Triggers: Kinesis Data Streams, KDS, streaming tables, stream to S3, stream to Iceberg, stream to S3 Tables, KDS delivery, KDS channel, CreateChannel, data channel, data freshness, dead-letter queue, KDS lakehouse, serverless Kinesis delivery, Firehose alternative for KDS, zero-ops Kinesis to S3, ReceiveQueueRecords, Kinesis dead-letter records. Not for Kinesis Data Firehose, Kinesis Video Streams, Managed Service for Apache Flink, SQS dead-letter queues, or tuning a KCL app.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Kinesis Data Firehose, Kinesis Video Streams, Managed Service for Apache Flink, SQS dead-letter queues, or tuning a KCL app."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/data-delivery-general-purpose-delivery-to-s3.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/data-delivery-monitoring-security-and-limits.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/data-delivery-streaming-tables.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/queues-dead-letter-records.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/queues-getting-started.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/queues-migration.md",
+  "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/references/queues-operations-and-iam.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/analytics-skills/managing-amazon-kinesis-data-streams/SKILL.md"
+ }
+}

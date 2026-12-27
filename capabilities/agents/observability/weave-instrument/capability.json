@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wandb",
+ "id": "weave-instrument",
+ "version": "1.0.0",
+ "name": "weave-instrument",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/wandb/weave",
+  "commit": "0148277bfff59dfc95f6bf3054efdf87076f3e32",
+  "path": "skills/weave-instrument/SKILL.md"
+ },
+ "family": {
+  "purpose": "Add Weave (Weights & Biases) observability to an LLM or agent codebase. This covers calling `weave.init()`, setting up authentication, and choosing between OTEL auto-instrumentation and the explicit Session SDK agent-logging APIs (Turn, LLM, Tool, SubAgent), based on the libraries the code already uses. Works for Python and TypeScript/Node. Use this whenever the user wants to instrument, trace, or add observability, logging, or monitoring to an agent, chatbot, RAG pipeline, or LLM app. This includes phrasings like \"log my agent to weave\", \"add agent tracing\", \"get my agent into the Weave Agents tab\", \"instrument this with the weave session sdk\", \"trace my tool calls\", or \"set up weave logging\", even when the user does not name a specific API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/weave-instrument/SKILL.md"
+ ],
+ "procedure": [
+  "skills/weave-instrument/SKILL.md"
+ ],
+ "judgment": [
+  "skills/weave-instrument/SKILL.md",
+  "skills/weave-instrument/references/decision.md",
+  "skills/weave-instrument/references/otel_auto.md",
+  "skills/weave-instrument/references/otel_endpoint.md",
+  "skills/weave-instrument/references/session_sdk_python.md",
+  "skills/weave-instrument/references/session_sdk_typescript.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-wandb-api-key",
+   "description": "Environment variable `WANDB_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/weave-instrument/SKILL.md"
+  },
+  {
+   "concept": "env-wandb-api-key",
+   "resolved_by": "requirement:env-wandb-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/weave-instrument/SKILL.md"
+ }
+}

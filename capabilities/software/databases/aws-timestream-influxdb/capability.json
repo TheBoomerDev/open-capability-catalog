@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-timestream-influxdb",
+ "version": "1.0.0",
+ "name": "timestream-influxdb",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md"
+ },
+ "family": {
+  "purpose": "Retrieves authoritative guidance on Amazon Timestream for InfluxDB across its supported engine variants. Applicable to any InfluxDB-on-AWS request including engine variant and licensing selection, provisioning and IAM, encryption at rest (AWS-owned and customer-managed KMS keys, key policies, and key lifecycle), schema design (tags vs fields, cardinality, HTTP/sensor/metric data modeling), migration from LiveAnalytics, Processing Engine plugins, backup and restore, maintenance windows, connectivity (database endpoints and private or public access), and write/query errors.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/backup-restore.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/encryption.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/getting-started.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/migration-guide.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/monitoring-metrics.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/monitoring-operations.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/processing-engine-guide.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/s3-vpc-endpoint-troubleshooting.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/schema-design-guide.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/security-best-practices.md",
+  "skills/specialized-skills/database-skills/timestream-influxdb/references/troubleshooting-runbook.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/timestream-influxdb/SKILL.md"
+ }
+}

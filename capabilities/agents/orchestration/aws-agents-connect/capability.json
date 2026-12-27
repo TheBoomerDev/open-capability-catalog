@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-agents-connect",
+ "version": "1.0.0",
+ "name": "agents-connect",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-agents/skills/agents-connect/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when connecting an AgentCore Runtime or Harness to external APIs, MCP servers, Lambda tools, or OpenAPI services through Gateway, or controlling Gateway tools with Cedar policies. Covers Gateway targets, API keys, OAuth, outbound credentials, and policy engines, plus the AWS Marketplace connector for finding paid x402 APIs and agents (\"AWS Marketplace connector\", \"find paid APIs\"). For inbound Runtime auth use agents-harden; for private VPC networking use agents-build.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-agents/skills/agents-connect/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-agents/skills/agents-connect/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-agents/skills/agents-connect/SKILL.md",
+  "plugins/aws-agents/skills/agents-connect/references/aws-marketplace-connector.md",
+  "plugins/aws-agents/skills/agents-connect/references/policy.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-agents/skills/agents-connect/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-agents/skills/agents-connect/SKILL.md"
+ }
+}

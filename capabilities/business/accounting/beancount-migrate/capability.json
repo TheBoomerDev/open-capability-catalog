@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bex-co",
+ "id": "beancount-migrate",
+ "version": "1.0.0",
+ "name": "beancount-migrate",
+ "kind": "skill",
+ "license": "MIT-0",
+ "origin": {
+  "repository": "https://github.com/bex-co/beancount-io",
+  "commit": "b8e0180ee07735bde9501a29efe98587659b256d",
+  "path": "skills/beancount-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate full transaction history from Mint, Monarch, QuickBooks Online or another category-tagged finance-app export into a fresh local Beancount ledger, including requests to create a new ledger and bring in that history. Read this SKILL.md before beancount-init's guide to establish source mappings, transfer pairing and source reconciliation; use init for scaffolding within the migration. Confirm account/category mappings, pair transfers, preserve source IDs, write through bea and reconcile source counts and balances. Skip empty-ledger setup with no history (beancount-init), ongoing bank imports (beancount-import), populated-ledger merges, investment lot reconstruction, and ledgers hosted on Beancount.io.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip empty-ledger setup with no history (beancount-init), ongoing bank imports (beancount-import), populated-ledger merges, investment lot reconstruction, and ledgers hosted on Beancount.io."
+  ]
+ },
+ "semantics": [
+  "skills/beancount-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/beancount-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/beancount-migrate/SKILL.md",
+  "skills/beancount-migrate/references/mapping.md",
+  "skills/beancount-migrate/references/mint.md",
+  "skills/beancount-migrate/references/monarch.md",
+  "skills/beancount-migrate/references/qbo.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/beancount-migrate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/beancount-migrate/SKILL.md"
+ }
+}

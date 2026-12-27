@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-medical-imaging-radiology",
+ "version": "1.0.0",
+ "name": "tooluniverse-medical-imaging-radiology",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md"
+ },
+ "family": {
+  "purpose": "Discover and characterize cancer radiology imaging cohorts from The Cancer Imaging Archive (TCIA) — list public collections (e.g. LIDC-IDRI, TCGA-GBM, TCGA-LUAD, TCGA-BRCA), enumerate patients/subjects and studies within a collection, browse DICOM series by modality (CT, MR, PT, CR, DX, US, NM) or body part (CHEST, BRAIN, ABDOMEN, ...), pull series-level DICOM metadata and scanner manufacturer, estimate download size before pulling data, and enumerate individual DICOM instance (slice) UIDs within a series. Use when someone asks to \"find a CT/MRI/PET imaging cohort for [cancer type]\", \"how many patients/studies/series are in [TCIA collection]\", \"what imaging modalities/body parts/scanners does [collection] have\", \"look up DICOM series metadata for [SeriesInstanceUID]\", \"estimate the size of this TCIA series before downloading\", or \"build a radiology imaging research cohort\". NOT for microscopy/cell imaging quantification (use tooluniverse-image-analysis), NOT for actual DICOM pixel data analysis, segmentation, or diagnosis (TCIA tools here return metadata only — no pixel access), NOT for tumor genomic/omics data (use tooluniverse-cancer-genomics-tcga).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "NOT for microscopy/cell imaging quantification (use tooluniverse-image-analysis), NOT for actual DICOM pixel data analysis, segmentation, or diagnosis (TCIA tools here return metadata only — no pixel access), NOT for tumor genomic/omics data (use tooluniverse-cancer-genomics-tcga)."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md",
+  "plugin/skills/tooluniverse-medical-imaging-radiology/references/tcia_tool_reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-medical-imaging-radiology/SKILL.md"
+ }
+}

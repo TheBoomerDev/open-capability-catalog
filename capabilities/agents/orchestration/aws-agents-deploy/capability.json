@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-agents-deploy",
+ "version": "1.0.0",
+ "name": "agents-deploy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-agents/skills/agents-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when deploying your agent to AWS, or when a deploy has failed. Handles pre-flight checks, local builds, CDK/IAM/quota error diagnosis, deployment targets, version management, rollback, and teardown. Triggers on: \"deploy my agent\", \"agentcore deploy\", \"agentcore build\", \"deploy failed\", \"CDK error\", \"rollback\", \"canary deploy\", \"pin version\", \"redeploy\", \"deploy stuck\", \"deployment target\", \"tear down\", \"teardown\", \"delete my stack\", \"remove everything\", \"clean up AWS resources\". Not for production hardening — use agents-harden. Not for adding capabilities before deploy — use agents-build or agents-connect. Not for VPC configuration errors — use agents-build.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for production hardening — use agents-harden.",
+   "Not for adding capabilities before deploy — use agents-build or agents-connect.",
+   "Not for VPC configuration errors — use agents-build."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-agents/skills/agents-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-agents/skills/agents-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-agents/skills/agents-deploy/SKILL.md",
+  "plugins/aws-agents/skills/agents-deploy/references/versioning.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-agents/skills/agents-deploy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-agents/skills/agents-deploy/SKILL.md"
+ }
+}

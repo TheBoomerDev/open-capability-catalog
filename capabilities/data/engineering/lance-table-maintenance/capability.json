@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "lance-format",
+ "id": "lance-table-maintenance",
+ "version": "1.0.0",
+ "name": "lance-table-maintenance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/lance-format/lance",
+  "commit": "3b3cc5279f0110839cc16a67dccd506b8dce4bca",
+  "path": "skills/lance-table-maintenance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide Code Agents to check the health of a Lance table and to maintain it. Use when a user asks whether a Lance table is healthy, why a table got slow or large, how many small fragments or old versions it has, whether an index covers all rows, or asks to compact a table (compact_files), update indices (optimize_indices), or clean up old versions (cleanup_old_versions), on this machine or on another execution backend such as their own cluster.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/lance-table-maintenance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/lance-table-maintenance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/lance-table-maintenance/SKILL.md",
+  "skills/lance-table-maintenance/references/backend-interface.md",
+  "skills/lance-table-maintenance/references/health-indicators.md",
+  "skills/lance-table-maintenance/references/object-store.md",
+  "skills/lance-table-maintenance/references/operations.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/lance-table-maintenance/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/lance-table-maintenance/SKILL.md"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-glycobiology",
+ "version": "1.0.0",
+ "name": "tooluniverse-glycobiology",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-glycobiology/SKILL.md"
+ },
+ "family": {
+  "purpose": "Glycobiology and glycomics research using GlyGen — glycan structure lookup by GlyTouCan accession, glycan search by mass/monosaccharide-count/type, glycoprotein glycosylation profiles by UniProt accession, glycosylation-site-level detail (position, flanking sequence, attached glycan, co-located SNVs). Use when someone asks about \"what glycans are attached to protein X\", \"N-linked vs O-linked glycosylation sites\", \"glycan mass/composition search\", \"GlyTouCan accession lookup\", \"glycosylation site at position N\", or \"which proteins have reported glycosylation in human/mouse\". NOT for protein sequence/structure retrieval alone (use tooluniverse-sequence-retrieval or tooluniverse-protein-structure-retrieval), NOT for general small-molecule chemistry (use tooluniverse-chemical-compound-retrieval), NOT for post-translational modifications other than glycosylation (use tooluniverse-protein-modification-analysis).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "NOT for protein sequence/structure retrieval alone (use tooluniverse-sequence-retrieval or tooluniverse-protein-structure-retrieval), NOT for general small-molecule chemistry (use tooluniverse-chemical-compound-retrieval), NOT for post-translational modifications other than glycosylation (use tooluniverse-protein-modification-analysis)."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-glycobiology/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-glycobiology/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-glycobiology/SKILL.md",
+  "plugin/skills/tooluniverse-glycobiology/references/glygen_tool_reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-glycobiology/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-glycobiology/SKILL.md"
+ }
+}

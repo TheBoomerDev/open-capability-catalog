@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "romainsimon",
+ "id": "france-fiscaliste",
+ "version": "1.0.0",
+ "name": "fiscaliste",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/romainsimon/paperasse",
+  "commit": "ae70cb546096eee9afc61bd504e40746ee674266",
+  "path": "fiscaliste/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fiscaliste IA pour la fiscalité personnelle des particuliers français : optimisation et déclaration de l'impôt sur le revenu, IFI, revenus du capital, revenus fonciers, equity salarial, crypto-actifs et PER. Couvre le calcul de l'IR (barème, quotient familial, décote, PAS, CEHR, revenus exceptionnels), la déclaration 2042 et annexes, les revenus du capital (PFU vs barème, PEA, assurance-vie, dividendes, plus-values), les revenus fonciers (micro/réel, déficit, LMNP, SCI IR), l'equity startup (RSU, BSPCE, stock-options, PEE/PERCO), la fiscalité crypto (PAMC, 2086), l'IFI, les déductions (PER, pension alimentaire) et les revenus d'artiste-auteur (BNC, régularisation). Triggers: impôt sur le revenu, 2042, quotient familial, décote, PFU, flat tax, déficit foncier, plafond PER, niche fiscale, simulation IR, TMI, compte étranger, 3916, 3916-bis, 8UU, artiste-auteur, droits d'auteur, micro-BNC, 2042 C PRO, 5HQ. Hors scope : succession/donation (notaire), IS/SASU/arbitrage dividende-salaire/SCI IS (comptable).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "fiscaliste/SKILL.md"
+ ],
+ "procedure": [
+  "fiscaliste/SKILL.md"
+ ],
+ "judgment": [
+  "fiscaliste/SKILL.md",
+  "fiscaliste/references/artistes-auteurs.md",
+  "fiscaliste/references/cas-speciaux.md",
+  "fiscaliste/references/comptes-etrangers.md",
+  "fiscaliste/references/crypto.md",
+  "fiscaliste/references/declaration-workflow.md",
+  "fiscaliste/references/deductions-reductions-credits.md",
+  "fiscaliste/references/equity-salarial.md",
+  "fiscaliste/references/ifi.md",
+  "fiscaliste/references/ir-mecanisme.md",
+  "fiscaliste/references/non-residents.md",
+  "fiscaliste/references/pea-assurance-vie.md",
+  "fiscaliste/references/per.md",
+  "fiscaliste/references/pinel.md",
+  "fiscaliste/references/prelevement-a-la-source.md",
+  "fiscaliste/references/quotient-familial.md",
+  "fiscaliste/references/remuneration-dirigeants.md",
+  "fiscaliste/references/revenus-capital.md",
+  "fiscaliste/references/revenus-fonciers-lmnp.md",
+  "fiscaliste/references/sources-officielles.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "French law and tax only, and they change: check the figures and dates against the official source. It does not replace a chartered accountant, a tax adviser or a notary."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "fiscaliste/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "fiscaliste/SKILL.md"
+ }
+}

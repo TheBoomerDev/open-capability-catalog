@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-3dsmax-lighting-rendering",
+ "version": "1.0.0",
+ "name": "scenario-3dsmax-lighting-rendering",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when lighting or rendering in 3ds Max with Arnold, V-Ray 7 or Corona: \"my render is noisy\", fireflies, blotches, flicker in an animation, a render that takes too long, washed-out, crushed or yellow renders, blown-out windows, ACES or OCIO looking wrong, double tone mapping, HDRI or sun and sky setup, interior day or night lighting, studio or product lighting, LightMix or light groups, render elements and AOVs, Cryptomatte masks, which denoiser, rendering big and downscaling, render settings or test renders by script, or estimating render time and cost before a long render.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md",
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/references/critique.md",
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/references/expert-notes.md",
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/references/gui-paths.md",
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/references/procedures.md",
+  "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/references/sources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dcc/3dsmax/scenario-3dsmax-lighting-rendering/SKILL.md"
+ }
+}

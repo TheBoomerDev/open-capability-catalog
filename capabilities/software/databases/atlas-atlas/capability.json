@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ariga",
+ "id": "atlas-atlas",
+ "version": "1.0.0",
+ "name": "atlas",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ariga/atlas",
+  "commit": "ac90f89ccf78be195cc9b9116ff0d6c61b2b3bd5",
+  "path": "skills/atlas/SKILL.md"
+ },
+ "family": {
+  "purpose": "Database schema management, migrations, data scripts, and Atlas Cloud operations with the Atlas CLI. Use when: generating or applying migrations, diffing, linting, validating, or testing schemas, working with atlas.hcl, schema.hcl, or ORM schemas (GORM, Drizzle, SQLAlchemy, Django, Ent, Sequelize, TypeORM, Prisma), running data backfills, purges, or reports with atlas script, or answering questions about Atlas Cloud: which databases are synced, pending, or failed, recent or failed deployments, what is waiting for deployment, registry repos, and pending plan approvals.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/atlas/SKILL.md"
+ ],
+ "procedure": [
+  "skills/atlas/SKILL.md"
+ ],
+ "judgment": [
+  "skills/atlas/SKILL.md",
+  "skills/atlas/references/cicd.md",
+  "skills/atlas/references/cloud.md",
+  "skills/atlas/references/declarative.md",
+  "skills/atlas/references/drift.md",
+  "skills/atlas/references/lint.md",
+  "skills/atlas/references/schema-sources.md",
+  "skills/atlas/references/scripts.md",
+  "skills/atlas/references/testing.md",
+  "skills/atlas/references/versioned.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-atlas-token",
+   "description": "Environment variable `ATLAS_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/atlas/SKILL.md"
+  },
+  {
+   "concept": "env-atlas-token",
+   "resolved_by": "requirement:env-atlas-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/atlas/SKILL.md"
+ }
+}

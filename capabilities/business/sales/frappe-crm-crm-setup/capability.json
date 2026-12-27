@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "frappe",
+ "id": "frappe-crm-crm-setup",
+ "version": "1.0.0",
+ "name": "crm-setup",
+ "kind": "skill",
+ "license": "AGPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/frappe/crm",
+  "commit": "7b8594783f85c7a8b57981e8bf6aab777352dce0",
+  "path": "skills/crm-setup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Rules for the setup chat on CRM's /crm/setup page, where CRM shows each step as a piece and only the piece's buttons save. Use only in that chat (the crm/setup agent). To set up CRM from any other chat, use crm-onboarding.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/crm-setup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/crm-setup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/crm-setup/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/crm-setup/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/crm-setup/SKILL.md"
+ }
+}

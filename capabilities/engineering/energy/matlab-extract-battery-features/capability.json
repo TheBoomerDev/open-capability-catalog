@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-extract-battery-features",
+ "version": "1.0.0",
+ "name": "matlab-extract-battery-features",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md"
+ },
+ "family": {
+  "purpose": "Extract battery features in MATLAB from voltage, current, and temperature measurements: multi-cycle cycling tests, HPPC / pulse tests, EIS impedance sweeps, or a single in-field charge or discharge segment. Use when the user asks for battery features, or for SOH, RUL, degradation, internal-resistance, or impedance analysis that needs them. Output is a feature table; does not train SOH / RUL models. Do not trigger only because battery data is present. Triggers on battery* functions such as batteryTestDataParser, batteryTestFeatureExtractor, batteryPulseFeatures, batteryEISFeatures.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not trigger only because battery data is present."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling-pipeline.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling/feature-selection.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling/multi-cell.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling/postprocess.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling/schedule-verification.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/cycling/tolerance-tuning.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/eis-features.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/individual-cycling-functions.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/parameter-tuning.md",
+  "skills-catalog/control-systems/matlab-extract-battery-features/references/pulse-features.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/control-systems/matlab-extract-battery-features/SKILL.md"
+ }
+}

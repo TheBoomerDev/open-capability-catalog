@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-directconnect",
+ "version": "1.0.0",
+ "name": "directconnect",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures AWS Direct Connect: choosing a connection model (dedicated, hosted, or a link aggregation group) and completing the cross connect; creating private, public, and transit virtual interfaces and bringing up BGP; reaching many VPCs through a Direct Connect gateway including cross-account transit gateway associations; encrypting traffic with MACsec or a private IP Site-to-Site VPN; making the connection resilient and tuning failover; managing link aggregation groups; SiteLink; and migrating from a virtual private gateway to a transit gateway. Use when the user wants a private, consistent network link between a data center and AWS, or operates an existing Direct Connect setup and needs to extend, encrypt, or harden it. Routes to the right per-task procedure in references. Do NOT use for transit gateway route tables and attachments (transitgateway skill), Site-to-Site VPN without Direct Connect (sitetositevpn skill), or Route 53 DNS routing (route53 skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for transit gateway route tables and attachments (transitgateway skill), Site-to-Site VPN without Direct Connect (sitetositevpn skill), or Route 53 DNS routing (route53 skill)."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/choosing-a-direct-connect-connection-type.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/connecting-many-vpcs-through-a-direct-connect-gateway.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/creating-a-direct-connect-virtual-interface-and-configuring-bgp.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/encrypting-traffic-over-direct-connect.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/making-a-direct-connect-connection-resilient.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/managing-direct-connect-link-aggregation-groups.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/migrating-direct-connect-from-a-virtual-private-gateway-to-a-transit-gateway.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/references/setting-up-direct-connect-sitelink.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/networking-and-content-delivery-skills/directconnect/SKILL.md"
+ }
+}

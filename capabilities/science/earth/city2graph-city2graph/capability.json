@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "c2g-dev",
+ "id": "city2graph-city2graph",
+ "version": "1.0.0",
+ "name": "city2graph",
+ "kind": "skill",
+ "license": "BSD-3-Clause",
+ "origin": {
+  "repository": "https://github.com/c2g-dev/city2graph",
+  "commit": "c5ea945ff34dccf0f28c278bda98c8d55d62a5f9",
+  "path": "skills/city2graph/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds, combines, and analyses urban and spatial networks in Python with City2Graph: streets, buildings, public transport, zones, points of interest, and mobility flows, separately or as one multi-layer graph. Accepts local GIS files, GeoDataFrames, and CSV tables, Overture Maps, GTFS, and GBFS, and generates GTFS from OpenStreetMap or custom route tables when no feed exists. Use for isochrones, travel times and access to facilities, centrality, road-closure and transit scenarios, urban form, proximity and contiguity graphs, spatial weights, commuting and migration flows, or conversion between GeoPandas, NetworkX, and PyTorch Geometric. Not for raster or satellite imagery, or for graphs without a spatial component.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for raster or satellite imagery, or for graphs without a spatial component."
+  ]
+ },
+ "semantics": [
+  "skills/city2graph/SKILL.md"
+ ],
+ "procedure": [
+  "skills/city2graph/SKILL.md"
+ ],
+ "judgment": [
+  "skills/city2graph/SKILL.md",
+  "skills/city2graph/references/data.md",
+  "skills/city2graph/references/graph.md",
+  "skills/city2graph/references/metapath.md",
+  "skills/city2graph/references/mobility.md",
+  "skills/city2graph/references/morphology.md",
+  "skills/city2graph/references/proximity.md",
+  "skills/city2graph/references/transportation.md",
+  "skills/city2graph/references/utils.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.12-3.14 and city2graph (pip install city2graph). PyTorch and PyTorch Geometric are optional and needed only for tensor conversion. No credentials. Network access is needed only to download Overture Maps or OpenStreetMap data."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/city2graph/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/city2graph/SKILL.md"
+ }
+}

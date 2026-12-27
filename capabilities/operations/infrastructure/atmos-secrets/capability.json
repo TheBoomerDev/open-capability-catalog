@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudposse",
+ "id": "atmos-secrets",
+ "version": "1.0.0",
+ "name": "atmos-secrets",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cloudposse/atmos",
+  "commit": "a2d62f2acb3e34d2afe83a8f49910b81cc802f97",
+  "path": "agent-skills/skills/atmos-secrets/SKILL.md"
+ },
+ "family": {
+  "purpose": "Atmos Secrets: declarative secrets.vars, !secret, cloud/Vault/1Password/SOPS backends, init/set/get/import/push/pull/shell/exec/validate, masking, and CI validation",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/skills/atmos-secrets/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/skills/atmos-secrets/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/skills/atmos-secrets/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-datadog-api-key",
+   "description": "Environment variable `DATADOG_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/skills/atmos-secrets/SKILL.md"
+  },
+  {
+   "concept": "env-datadog-api-key",
+   "resolved_by": "requirement:env-datadog-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/skills/atmos-secrets/SKILL.md"
+ },
+ "related": [
+  "atmos-auth",
+  "atmos-stores"
+ ]
+}

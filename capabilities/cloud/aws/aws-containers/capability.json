@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-containers",
+ "version": "1.0.0",
+ "name": "aws-containers",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-containers/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds and deploys containerized workloads on Elastic Kubernetes Service (EKS), Elastic Container Service (ECS), Fargate, and ECR (Elastic Container Registry). Covers general EKS knowledge, Karpenter, AWS Load Balancer Controller and leveraging various open source Kubernetes projects with EKS. Covers general ECS knowledge, task definitions, Fargate services, ECS Exec, ECS Express Mode and ECS Managed Instances. Covers general Elastic Beanstalk knowledge, Elastic Beanstalk configuration and platforms supported by Elastic Beanstalk. Covers general ECR knowledge, ECR repository setup and lifecycle policies. Includes recommending, enabling, and reading Amazon ECS Action Logs to troubleshoot control-plane failures (deployment rollback/circuit-breaker, task placement, scaling, task replacement). Applies when deploying, debugging, or optimizing containers on AWS. Should be used instead of relying on internal knowledge for these services.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-containers/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-containers/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-containers/SKILL.md",
+  "plugins/aws-core/skills/aws-containers/references/action-logs.md",
+  "plugins/aws-core/skills/aws-containers/references/beanstalk-configuration.md",
+  "plugins/aws-core/skills/aws-containers/references/beanstalk-platforms.md",
+  "plugins/aws-core/skills/aws-containers/references/beanstalk.md",
+  "plugins/aws-core/skills/aws-containers/references/ecr.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs-gateway.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs-gpu-sharing.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs-isolated-tasks.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs-managing-compute.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs-workloads.md",
+  "plugins/aws-core/skills/aws-containers/references/ecs.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-auto-mode.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-capabilities.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-control-plane.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-load-balancer-controller.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-managing-compute.md",
+  "plugins/aws-core/skills/aws-containers/references/eks-networking.md",
+  "plugins/aws-core/skills/aws-containers/references/eks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-containers/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-containers/SKILL.md"
+ }
+}

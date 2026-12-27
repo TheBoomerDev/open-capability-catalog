@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-google",
+ "version": "1.0.0",
+ "name": "google",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/google/SKILL.md"
+ },
+ "family": {
+  "purpose": "Emulated Google OAuth 2.0, OpenID Connect, Gmail, Calendar, and Drive for local development and testing. Use when the user needs to test Google sign-in locally, emulate OIDC discovery, handle Google token exchange, configure Google OAuth clients, read the Gmail mailbox profile, work with Gmail messages/drafts/threads/labels, manage Calendar events, upload or list Drive files, or work with Google userinfo without hitting real Google APIs. Triggers include \"Google OAuth\", \"emulate Google\", \"mock Google login\", \"test Google sign-in\", \"OIDC emulator\", \"Google OIDC\", \"Gmail API\", \"Gmail profile\", \"Google Calendar\", \"Google Drive\", \"local Google auth\", or any task requiring a local Google API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/google/SKILL.md"
+ ],
+ "procedure": [
+  "skills/google/SKILL.md"
+ ],
+ "judgment": [
+  "skills/google/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-sync-token",
+   "description": "Environment variable `SYNC_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/google/SKILL.md"
+  },
+  {
+   "concept": "env-sync-token",
+   "resolved_by": "requirement:env-sync-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/google/SKILL.md"
+ }
+}

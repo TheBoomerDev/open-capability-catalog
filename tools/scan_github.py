@@ -194,15 +194,33 @@ def sift(looked, pins, stars):
             yield r, s, verdict
 
 
-def closest(texts, base, model, block=2000):
+def encoded(texts, teacher, folder, batch=2000):
+    """Vectors of the texts, kept in batches: what was already encoded is not encoded again."""
+    import numpy as np
+    folder.mkdir(exist_ok=True)
+    key, have = lambda t: hashlib.sha256(t.encode()).hexdigest()[:20], {}
+    for f in sorted(folder.glob("*.npz")):
+        with np.load(f) as z:
+            have.update(zip(z["keys"].tolist(), z["vectors"]))
+    todo = list(dict.fromkeys(t for t in texts if key(t) not in have))
+    for i in range(0, len(todo), batch):
+        part = todo[i:i + batch]
+        v = teacher(part, "passage: ", limit=96).astype(np.float16)
+        np.savez(folder / f"{key(part[0])}.npz", keys=np.array([key(t) for t in part]), vectors=v)
+        have.update(zip([key(t) for t in part], v))
+        print(f"{i + len(part)} of {len(todo)} descriptions encoded", file=sys.stderr, flush=True)
+    return np.array([have[key(t)] for t in texts], np.float32)
+
+
+def closest(texts, base, model, folder, block=2000):
     """For each text, in order: (what it resembles most in `base`, how much; what it resembles most among the texts before it, how much)."""
     import build_vectors
     import numpy as np
     teacher = build_vectors.Teacher(model)
-    there = teacher(base, "passage: ")
+    there, mine = (encoded(x, teacher, folder) for x in (base, texts))
     mean = there.mean(0)
     norm = lambda m: (m - mean) / np.linalg.norm(m - mean, axis=1, keepdims=True)
-    there, mine = norm(there), norm(teacher(texts, "passage: "))
+    there, mine = norm(there), norm(mine)
     for a in range(0, len(mine), block):
         rows = mine[a:a + block]
         near, before = rows @ there.T, rows @ mine[:a + block].T
@@ -229,7 +247,7 @@ def proposing(state, least, model):
             verdicts[re.sub(r"^copy of .*", "copy of another repository", verdict)] += 1
     here = [x for x in c.index().values() if x["status"] == "active"]
     text = [f"{s['name']}: {s['about']}"[:600] for _, s in chosen]
-    for (name, s), (x, much, y, same) in zip(chosen, closest(text, [semantic.purpose_text(x) for x in here], model)):
+    for (name, s), (x, much, y, same) in zip(chosen, closest(text, [semantic.purpose_text(x) for x in here], model, state / "vectors")):
         s.update(nearest=here[x]["id"], likeness=round(much, 2))
         verdict = "resembles one already here" if much >= least else "resembles another candidate" if same >= least else "candidate"
         verdicts[verdict] += 1
@@ -240,7 +258,7 @@ def proposing(state, least, model):
     return {"listed": len(listed), "down_to_stars": min((r["stars"] for r in listed.values()), default=None),
             "triage": dict(collections.Counter(triage(r, sources, judged)[1] for r in listed.values())), "opened": len(looked),
             "could_not_open": sum("error" in r for r in looked.values()), "with_skills": sum(bool(r["skills"]) for r in looked.values()),
-            "read_only_in_part": sorted(n for n, r in looked.items() if r.get("count", 0) > MOST), "skills": dict(verdicts)}, table
+            "read_only_in_part": sum(r.get("count", 0) > MOST for r in looked.values()), "skills": dict(verdicts)}, table
 
 
 def main():
@@ -265,7 +283,7 @@ def main():
         found, table = proposing(a.state, a.least, a.model)
         OUT.write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", "utf-8")
         (a.state / "proposals.json").write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", "utf-8")
-        print(json.dumps({**found, "read_only_in_part": len(found["read_only_in_part"])}, indent=1))
+        print(json.dumps(found, indent=1))
         print(f"{len(table)} repositories with something to read, in {a.state / 'proposals.json'}. The count is in {OUT.relative_to(ROOT)}")
 
 

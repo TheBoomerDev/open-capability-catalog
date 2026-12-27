@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-product-safety-surveillance",
+ "version": "1.0.0",
+ "name": "tooluniverse-product-safety-surveillance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Post-market safety surveillance and recall/adverse-event RETRIEVAL across the full spectrum of FDA-regulated products that are NOT covered by the drug-AE signal skills: medical devices, food / dietary supplements / cosmetics, veterinary drugs, and drug supply (shortages). Orchestrates openFDA endpoints (MAUDE device adverse events + device recalls + 510(k), CAERS food/supplement/ cosmetic adverse events, veterinary adverse events, drug shortages, and cross-product enforcement/recall reports). USE WHEN the user asks: \"are there adverse events for [device / pacemaker / infusion pump / insulin pump]\", \"device recalls for [firm/product]\", \"supplement / vitamin / cosmetic adverse reactions\", \"is [drug] in shortage\", \"what injectables are on shortage\", \"veterinary / animal adverse events for [drug] in [dog/cat/horse]\", \"food recall for listeria\", \"MAUDE report for [device]\", \"CAERS reactions for [brand]\". DO NOT USE for drug adverse-event SIGNAL detection or disproportionality (PRR / ROR / IC) or drug-AE association scoring — that is `tooluniverse-pharmacovigilance` / `tooluniverse-adverse-event-detection`. This skill is multi-product surveillance and retrieval, not drug-AE statistical signal mining.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT USE for drug adverse-event SIGNAL detection or disproportionality (PRR / ROR / IC) or drug-AE association scoring — that is `tooluniverse-pharmacovigilance` / `tooluniverse-adverse-event-detection`."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md",
+  "plugin/skills/tooluniverse-product-safety-surveillance/references/openfda_fields.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-product-safety-surveillance/SKILL.md"
+ }
+}

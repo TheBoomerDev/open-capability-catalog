@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-analyze-pcb-pdn",
+ "version": "1.0.0",
+ "name": "matlab-analyze-pcb-pdn",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md"
+ },
+ "family": {
+  "purpose": "PDN DC voltage/current analysis, IR drop, design rule checking, and multi-net batch analysis on imported PCB layouts. TRIGGER: user asks about power integrity, PDN analysis, IR drop, voltage distribution, current density, power nets, or design rule checking on a PCB. Invoke BEFORE writing code — the PDN API chain is specialized and non-obvious. SKIP: importing a PCB file (use matlab-read-pcb-layout), EM field/S-parameter extraction (use matlab-analyze-em), material/stackup setup only (use matlab-manage-pcb-material), transmission line design (use matlab-design-pcb-transmission-line).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "SKIP: importing a PCB file (use matlab-read-pcb-layout), EM field/S-parameter extraction (use matlab-analyze-em), material/stackup setup only (use matlab-manage-pcb-material), transmission line design (use matlab-design-pcb-transmission-line)."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md",
+  "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/references/batch-analysis.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/rf-and-mixed-signal/matlab-analyze-pcb-pdn/SKILL.md"
+ }
+}

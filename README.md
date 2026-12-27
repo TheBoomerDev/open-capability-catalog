@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 7,601 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 9,038 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -12,7 +12,7 @@ It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogen
 
 ## What is inside
 
-Classified by 25 domains and 178 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
+Classified by 25 domains and 179 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
 
 | Build | Run | Know | Organise | Make | Work on site |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Classified by 25 domains and 178 subdomains of knowledge, and reachable by [prof
 |---|---:|---|
 | This catalogue | 163 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 201 external repositories | 6,505 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 453 external repositories | 7,942 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 105 of the 201 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 4,670 of the 7,601 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 105 of the 453 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 4,670 of the 9,038 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -166,7 +166,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 7,601 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 9,038 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -192,12 +192,12 @@ Right answer among the first three, by words alone and by words and meaning, ove
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
-| Requests by other authors, first sample (85) | 69 % | 69 % |
-| Intents from Savia, mostly in Spanish (114) | 61 % | 60 % |
-| Symptoms, as whoever has the problem tells them (155) | 76 % | 89 % |
-| Everyday words, English and Spanish (56) | 50 % | 75 % |
-| Task named as a specialist would (38) | 97 % | 100 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
+| Requests by other authors, first sample (85) | 74 % | 73 % |
+| Intents from Savia, mostly in Spanish (114) | 61 % | 61 % |
+| Symptoms, as whoever has the problem tells them (155) | 75 % | 90 % |
+| Everyday words, English and Spanish (56) | 48 % | 79 % |
+| Task named as a specialist would (38) | 95 % | 100 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
 
 The first row is the fairest. The everyday ones and those of the trades were used for tuning or written beside their routes, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-debugging-surveys",
+ "version": "1.0.0",
+ "name": "debugging-surveys",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/surveys/skills/debugging-surveys/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose PostHog Surveys configuration and responses across all five SDKs (web/posthog-js, iOS, Android, Flutter, React Native). Use when a survey misbehaves (\"survey not showing\", \"fewer responses than expected\", \"responses disappeared\", \"responses are incomplete\", \"only the first question was answered\", \"the user says they didn't mean to submit\", \"survey shows on wrong platform\"), or when diagnosing why a survey does or doesn't display. Covers the eligibility pipeline, how a response actually gets stored (partial responses, branching, optional questions, auto-submit), cross-SDK feature parity, the known-cause catalog, and read-only diagnostic queries.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/surveys/skills/debugging-surveys/SKILL.md"
+ ],
+ "procedure": [
+  "products/surveys/skills/debugging-surveys/SKILL.md"
+ ],
+ "judgment": [
+  "products/surveys/skills/debugging-surveys/SKILL.md",
+  "products/surveys/skills/debugging-surveys/references/diagnostic-queries.md",
+  "products/surveys/skills/debugging-surveys/references/reading-responses.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/surveys/skills/debugging-surveys/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/surveys/skills/debugging-surveys/SKILL.md"
+ }
+}

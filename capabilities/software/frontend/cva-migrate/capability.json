@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "joe-bell",
+ "id": "cva-migrate",
+ "version": "1.0.0",
+ "name": "cva-migrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/joe-bell/cva",
+  "commit": "2ed23fc0a840380b2442d0db8e3ed45b27ea17b6",
+  "path": "skills/cva-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate a project between cva versions, routing to a curated per-release guide when one exists and researching the release history when it does not. Use when changing the cva version in a project, when replacing class-variance-authority with cva, when a build breaks after a cva upgrade with errors about missing exports such as compose, hooks, defineConfig or getSchema, or when asked to move cva imports onto a newer entry point.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cva-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cva-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cva-migrate/SKILL.md",
+  "skills/cva-migrate/references/beta/cva-1.0.0-beta.11.md",
+  "skills/cva-migrate/references/beta/cva-1.0.0-beta.12.md",
+  "skills/cva-migrate/references/class-variance-authority-0.x.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cva-migrate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cva-migrate/SKILL.md"
+ }
+}

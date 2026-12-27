@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-service-email-to-case-configure",
+ "version": "1.0.0",
+ "name": "service-email-to-case-configure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to configure Salesforce Email-to-Case headlessly via the Metadata API. Reads CaseSettings, applies the emailToCase config with a Metadata CRUD update, and verifies by re-reading. Use this instead of generic CaseSettings metadata CRUD for any Email-to-Case task. Also the entry point for attaching an Agentforce agent to Email-to-Case: configures the E2C base, then delegates agent creation and channel wiring. TRIGGER on set up/configure Email-to-Case, enable E2C routing addresses, add a routing address, turn HTML email, email drafts, word count or other Email-to-Case defaults on or off (opt out of the default toggles), or E2C with an Agentforce agent. DO NOT TRIGGER for the interactive Easy Setup wizard, On-Demand E2C only, general Case/web-to-case setup, or an agent with no E2C involved.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for the interactive Easy Setup wizard, On-Demand E2C only, general Case/web-to-case setup, or an agent with no E2C involved."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/_vendored/service-onboarding-delegation-guidelines.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/agent-delegation.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/apply-mechanics.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/end-to-end-proof.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/onboarding-delegated-run.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/routing_address_reference.md",
+  "plugins/builder/service-engagement/skills/service-email-to-case-configure/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/service-engagement/skills/service-email-to-case-configure/SKILL.md"
+ }
+}

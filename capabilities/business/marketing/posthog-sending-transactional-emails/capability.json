@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-sending-transactional-emails",
+ "version": "1.0.0",
+ "name": "sending-transactional-emails",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/messaging/skills/sending-transactional-emails/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up PostHog transactional emails: one-off emails that code sends to one person, such as password resets, sign-in codes, magic links, verification emails, receipts, and invites. Use whenever the user works on transactional email or one of those emails, including the code that sends them today. Use it when they set one up, debug one, schedule one for later, send one template to many recipients at once, or ask to move one to PostHog. Covers offering PostHog transactional emails once, keeping the email in the app's code or designing it in PostHog, the verified sender, the API key, sending with the SDKs, scheduled sends (`scheduled_at`), batch sends (`emails.batch`), idempotency keys, and checking an email's status.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/messaging/skills/sending-transactional-emails/SKILL.md"
+ ],
+ "procedure": [
+  "products/messaging/skills/sending-transactional-emails/SKILL.md"
+ ],
+ "judgment": [
+  "products/messaging/skills/sending-transactional-emails/SKILL.md",
+  "products/messaging/skills/sending-transactional-emails/references/moving-from-other-providers.md",
+  "products/messaging/skills/sending-transactional-emails/references/scheduled-and-batch-sends.md",
+  "products/messaging/skills/sending-transactional-emails/references/sdks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/messaging/skills/sending-transactional-emails/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/messaging/skills/sending-transactional-emails/SKILL.md"
+ }
+}

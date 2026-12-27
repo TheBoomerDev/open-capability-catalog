@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-sitemanager",
+ "version": "1.0.0",
+ "name": "unifi-sitemanager",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read UniFi Site Manager account-wide cloud inventory, WAN metrics, and SD-WAN status. Use for cloud hosts, sites or devices; use unifi-sitemanager-setup for a missing key or setup failure.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md",
+  "plugins/unifi-sitemanager/skills/unifi-sitemanager/references/sitemanager-tools.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-sitemanager/skills/unifi-sitemanager/SKILL.md"
+ }
+}

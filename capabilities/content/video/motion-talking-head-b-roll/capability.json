@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "iart-ai",
+ "id": "motion-talking-head-b-roll",
+ "version": "1.0.0",
+ "name": "talking-head-b-roll",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/iart-ai/motion-skills",
+  "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+  "path": "skills/talking-head-b-roll/SKILL.md"
+ },
+ "family": {
+  "purpose": "Add b-roll motion graphics to a talking-head video. Transcribes the recording with word timings, decides line by line when the speaker is shown, when a graphic is laid over them and when a full-frame graphic covers them, draws each graphic from what is actually said (numbers, comparisons, steps, key words) in JavaScript on a canvas, and renders the finished MP4 with the original sound, plus the b-roll alone with alpha for an editor. Use when someone has a recording of a person talking to camera (a talking head, a spoken explainer, a course lesson, an ad read, a podcast clip) and wants it more engaging to watch, wants b-roll, or wants motion graphics added to it.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/talking-head-b-roll/SKILL.md"
+ ],
+ "procedure": [
+  "skills/talking-head-b-roll/SKILL.md"
+ ],
+ "judgment": [
+  "skills/talking-head-b-roll/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-elevenlabs-api-key",
+   "description": "Environment variable `ELEVENLABS_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/talking-head-b-roll/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-elevenlabs-api-key",
+   "resolved_by": "requirement:env-elevenlabs-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/talking-head-b-roll/SKILL.md"
+ }
+}

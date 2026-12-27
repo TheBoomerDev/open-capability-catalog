@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-amazon-aurora-mysql",
+ "version": "1.0.0",
+ "name": "amazon-aurora-mysql",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md"
+ },
+ "family": {
+  "purpose": "Amazon Aurora MySQL — creates, modifies, and advises on Aurora MySQL clusters specifically (MySQL-compatible engine, Aurora serverless, parallel query). Trigger for Aurora MySQL cluster operations, ACU sizing, I/O-Optimized storage, commitment pricing, or MySQL upgrade planning. Aurora MySQL uses full (VPC-based) configuration — express configuration is PostgreSQL-only. For Aurora PostgreSQL, use amazon-aurora-postgresql instead. Contains safety guardrails and response templates that override defaults.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-basics.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-instructions.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-mechanics.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-scenarios.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-skipped-cluster.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/commitment-pricing-worked-examples.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/create-instructions.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/io-optimized-data-collection.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/io-optimized-instructions.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/io-optimized-pricing-tables.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/io-optimized-pricing.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/io-optimized-worked-examples.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/serverless-advisory-concepts.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/serverless-advisory-formulas-and-examples.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/serverless-advisory-instructions.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/serverless-advisory-migration.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/serverless-advisory-worked-examples.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/shared-foundation-security-considerations.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/upgrade-planning-documentation-links.md",
+  "skills/specialized-skills/database-skills/amazon-aurora-mysql/references/upgrade-planning-instructions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/amazon-aurora-mysql/SKILL.md"
+ }
+}

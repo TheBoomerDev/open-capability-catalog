@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "modelscope",
+ "id": "ms-swift-swift-usage",
+ "version": "1.0.0",
+ "name": "swift-usage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/modelscope/ms-swift",
+  "commit": "cf97376c0f7b5f110d81e77797574000d97017ea",
+  "path": "skills/swift-usage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Usage manual for ms-swift v5 (swift CLI + swift.dev recipes + twinkle components) covering training, inference, deployment, RL, plugin development, custom datasets, server-client mode, and Ray/infra. Use when the user wants to train/fine-tune/deploy models with swift, write plugins (reward/tool/callback/dataset/sampler), turn raw business data into a trainable dataset, drive a twinkle-server, or compose these into automated research (auto-research) pipelines. Routes to seven topic files for progressive disclosure.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/swift-usage/SKILL.md"
+ ],
+ "procedure": [
+  "skills/swift-usage/SKILL.md"
+ ],
+ "judgment": [
+  "skills/swift-usage/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/swift-usage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/swift-usage/SKILL.md"
+ }
+}

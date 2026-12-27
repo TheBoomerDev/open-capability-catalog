@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA-Omniverse",
+ "id": "physx-ovphysx-session-write",
+ "version": "1.0.0",
+ "name": "ovphysx-session-write",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA-Omniverse/PhysX",
+  "commit": "f87feb8a733d81fe168e427656bdcc11be104187",
+  "path": "ovphysx/skills/ovphysx-session-write/SKILL.md"
+ },
+ "family": {
+  "purpose": "Push caller-owned bulk control inputs and state into an ovphysx simulation with the session write API — Python `PhysX.write_sync()` or the `PhysX.query()` + `PhysX.write()` operations, C `ovphysx_write()`. Covers writing rigid-body and articulation state and control (poses, velocities, joint positions/velocities and their targets, forces and wrenches, mass properties) for one or more attributes per session by filling borrowed write groups, identifying each by its request index, and committing them, then stepping. The successor to the deprecated tensor-binding write; for reading simulation output back, use the ovphysx-output-read skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "ovphysx/skills/ovphysx-session-write/SKILL.md"
+ ],
+ "procedure": [
+  "ovphysx/skills/ovphysx-session-write/SKILL.md"
+ ],
+ "judgment": [
+  "ovphysx/skills/ovphysx-session-write/SKILL.md",
+  "ovphysx/skills/ovphysx-session-write/references/c_api.md",
+  "ovphysx/skills/ovphysx-session-write/references/python.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires matching ovphysx headers/library with the task-based session API and an attached ovstage Stage; supports the Python wheel and C SDK. Python session writes create Warp arrays and need a writable Warp cache directory. If the default cache location is not writable, set WARP_CACHE_PATH before Warp is initialized."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "ovphysx/skills/ovphysx-session-write/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "ovphysx/skills/ovphysx-session-write/SKILL.md"
+ }
+}

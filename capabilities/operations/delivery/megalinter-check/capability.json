@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oxsecurity",
+ "id": "megalinter-check",
+ "version": "1.0.0",
+ "name": "megalinter-check",
+ "kind": "skill",
+ "license": "AGPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/oxsecurity/megalinter",
+  "commit": "f7cb3ac22cb357899d79e7a83983100cce039ac1",
+  "path": "skills/megalinter-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Collect MegaLinter lint errors for the current repository. Use when the user wants to know if the code passes linting, why the MegaLinter CI job fails, or before/after fixing lint errors. Two modes - watch a CI job (GitHub Actions, GitLab CI, Azure Pipelines, Bitbucket Pipelines) and parse its logs, or run MegaLinter locally: natively without Docker when the repository lists NATIVE_LINTERS (seconds per run), otherwise with Docker (full run or fast parallel standalone linter runs). Also says when an accepted-debt threshold (DISABLE_ERRORS_IF_LESS_THAN) can be lowered.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/megalinter-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/megalinter-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/megalinter-check/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/megalinter-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/megalinter-check/SKILL.md"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "opendataloader-project",
+ "id": "opendataloader-pdf-odl-pdf",
+ "version": "1.0.0",
+ "name": "odl-pdf",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/opendataloader-project/opendataloader-pdf",
+  "commit": "5396a1de8fd88c57312e5b0d01896bf3d5131f17",
+  "path": "skills/odl-pdf/SKILL.md"
+ },
+ "family": {
+  "purpose": "Procedure for extracting structured data from PDFs with opendataloader-pdf (ODL) correctly: read the installed tool's own help to discover its current options, build the minimal command for the user's goal, verify the extraction actually succeeded, and diagnose silent failures the tool does not report. Use when the user is using, evaluating, or considering opendataloader-pdf/ODL to extract, parse, or convert PDF content to text, markdown, JSON, or HTML — including scanned-PDF OCR, tables, bounding boxes, or a RAG pipeline over PDFs. Do NOT use for PDF merge/split/rotate, Office-format conversion, form filling, or PDF/UA accessibility-compliance tagging.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for PDF merge/split/rotate, Office-format conversion, form filling, or PDF/UA accessibility-compliance tagging."
+  ]
+ },
+ "semantics": [
+  "skills/odl-pdf/SKILL.md"
+ ],
+ "procedure": [
+  "skills/odl-pdf/SKILL.md"
+ ],
+ "judgment": [
+  "skills/odl-pdf/SKILL.md",
+  "skills/odl-pdf/references/eval-metrics.md",
+  "skills/odl-pdf/references/format-guide.md",
+  "skills/odl-pdf/references/hybrid-guide.md",
+  "skills/odl-pdf/references/installation-matrix.md",
+  "skills/odl-pdf/references/integration-examples.md",
+  "skills/odl-pdf/references/option-interactions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires an installed opendataloader-pdf runtime plus whatever prerequisites that installed version declares. Do not assume a specific runtime version; discover the requirement from the installed package and its help."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/odl-pdf/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/odl-pdf/SKILL.md"
+ }
+}

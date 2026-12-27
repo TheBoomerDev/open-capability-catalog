@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "google",
+ "id": "meridian-scenario-planner",
+ "version": "1.0.0",
+ "name": "meridian_scenario_planner",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/google/meridian",
+  "commit": "bd907b353b9d8847c4aa28bc25eaa69ed79a7e00",
+  "path": "skills/meridian_scenario_planner/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates Scenario Planner data from a fitted Meridian model and exports it for Looker Studio dashboard creation via Colab handoff. Use when the user wants to generate scenario planning data, budget grids, or Looker Studio dashboards from a saved model. Don't use for visualizing model results (use meridian-result-visualization) or running standard budget optimization (use meridian-budget-optimization).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for visualizing model results (use meridian-result-visualization) or running standard budget optimization (use meridian-budget-optimization)."
+  ]
+ },
+ "semantics": [
+  "skills/meridian_scenario_planner/SKILL.md"
+ ],
+ "procedure": [
+  "skills/meridian_scenario_planner/SKILL.md"
+ ],
+ "judgment": [
+  "skills/meridian_scenario_planner/SKILL.md",
+  "skills/meridian_scenario_planner/references/script_template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/meridian_scenario_planner/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/meridian_scenario_planner/SKILL.md"
+ }
+}

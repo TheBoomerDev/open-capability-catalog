@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "kubeshark",
+ "id": "kubeshark-security-audit",
+ "version": "1.0.0",
+ "name": "security-audit",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/kubeshark/kubeshark",
+  "commit": "b0543976f3130e73fd72bbf390cc3f7161b77e67",
+  "path": "skills/security-audit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Kubernetes network security audit skill powered by Kubeshark MCP. Use this skill whenever the user wants to audit a cluster for security threats, detect compromised workloads, find malicious traffic patterns, hunt for indicators of compromise (IOCs), check for data exfiltration, identify C2 (command and control) communication, detect cryptomining, find lateral movement, discover credential theft attempts, assess network security posture, or perform threat hunting in Kubernetes. Also trigger when the user mentions security audit, threat detection, compromise assessment, vulnerability scan, \"is my cluster compromised\", \"find malicious traffic\", \"check for threats\", DNS exfiltration, DNS tunneling, port scanning, IMDS access, reverse shell, crypto miner, MITRE ATT&CK, IOC detection, anomaly detection, suspicious traffic, rogue workloads, unauthorized access, or any request to evaluate cluster security through network traffic analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/security-audit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/security-audit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/security-audit/SKILL.md",
+  "skills/security-audit/references/kfl-security-filters.md",
+  "skills/security-audit/references/report-template.md",
+  "skills/security-audit/references/threat-catalog.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/security-audit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/security-audit/SKILL.md"
+ }
+}

@@ -28,6 +28,12 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
 7. **From the maintainer's own lists**: 48 repositories on 27 December 2026. 492 skills came from 17 of them, 270 from one collection on interface, 3D and games. Each candidate was compared by meaning with the whole catalogue: general ones that repeated something already here were left out. Fifteen were also left out because they ask to install packages that do not exist in their registry, so anybody could publish something under that name.
 
+8. **From the best-known repositories of GitHub**: on 27 December 2026 the 100,000 with the most stars were gone through, down to 655 stars ([how](#going-through-github)). 42,380 had not changed since the format exists and 95 were already known; the other 57,525 were opened one by one. 8,065 had skills. After taking away copies, texts with no licence or no description and what resembled something already here or another candidate, 43,707 skills were left in 5,994 repositories. That is far more than anybody can vouch for, so the names and purposes were narrowed with rules and the rest read by hand, with one criterion: **who makes a tool explains how to use it**. 1,437 skills came from 252 repositories, most of them the maker's own: frameworks, databases, test tools, clouds, maps, CAD, simulation, bioinformatics. They wait for the maintainer's approval.
+
+   Search was measured again with a fifth more Capabilities. At first it fell below the floor of two tests, because a skill for one product took the place of the general one. Six entry points gained the words people use for them, and seven marginal skills were withdrawn. Two of those seven were found by looking at a miss in the queries kept apart, so that row of the README is slightly less clean than before.
+
+   Left out on purpose: skills to maintain the maker's own repository, harness internals, personal set-ups, offensive security, trading, leaks, collections that gather other people's skills under one licence, and those whose packages or cited files do not exist. What was not read is not judged: a repository missing here may simply not have been reached.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -115,7 +121,7 @@ Those on law, tax, people, electricity, robots and security carry their own noti
 4. **Sift:** a text already pinned here, a copy of another author's, no description, no licence, terms that are not open, risk signals.
 5. **Compare by meaning** with everything in the catalogue. What resembles something already here is noted, not proposed.
 
-The outcome is a list to read, outside the repository, and its count in `sources/scan.json`. It does not touch the selection or the approvals: that is decided by reading. It can be cut at any time and goes on where it stopped.
+The outcome is a list to read, outside the repository, and its count in [`sources/scan.json`](../sources/scan.json). It does not touch the selection or the approvals: that is decided by reading. It can be cut at any time and goes on where it stopped.
 
 ```bash
 python tools/scan_github.py list --top 100000
@@ -130,7 +136,7 @@ What it does not see: methods that are not in a `SKILL.md`, repositories outside
 The selection is in [`sources/selection.json`](../sources/selection.json): repository, commit, licence and skills.
 
 ```bash
-git clone https://github.com/stripe/ai /tmp/sources/stripe+ai     # at the commit you are going to pin
+git clone https://github.com/stripe/ai /tmp/sources/stripe+ai     # at the commit you are going to pin; --filter=blob:none is enough
 python tools/import_external.py --sources /tmp/sources            # needs every repository in the selection
 python tools/catalog.py index
 ```

@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-custom-application-generate",
+ "version": "1.0.0",
+ "name": "platform-custom-application-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when users need to create or configure tab-based Salesforce Custom Applications with navigation, branding, and action overrides. Trigger when users mention custom apps, application metadata, app navigation, or organizing tabs into applications. Use when users want to create app containers for tabs and pages. Do NOT use when the goal is hosting a React UI bundle in the App Launcher — use experience-ui-bundle-custom-app-generate for that case.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use when the goal is hosting a React UI bundle in the App Launcher — use experience-ui-bundle-custom-app-generate for that case."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md",
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/references/app-properties.md",
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/references/app-visibility.md",
+  "plugins/builder/salesforce-development/skills/platform-custom-application-generate/references/utility-bar.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-development/skills/platform-custom-application-generate/SKILL.md"
+ }
+}

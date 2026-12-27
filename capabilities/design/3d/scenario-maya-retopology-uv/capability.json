@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-maya-retopology-uv",
+ "version": "1.0.0",
+ "name": "scenario-maya-retopology-uv",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when turning a dense sculpt, scan, ZBrush export or AI-generated mesh into animation-ready or game-ready topology in Maya without a mouse (\"clean up this AI mesh\", \"retopo this character\", Quad Draw, Retopologize), testing it deforms before rigging (bad elbow or wrist bend, lids popping through the eyes), or unwrapping UVs, cutting seams, setting texel density, mip-safe padding, UDIMs, lightmap UVs, stacking mirrored shells, or preparing a low poly and cage for baking. Keywords: edge flow, eye and mouth loops, Unfold3D, bake prep.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md",
+  "skills/dcc/maya/scenario-maya-retopology-uv/references/critique.md",
+  "skills/dcc/maya/scenario-maya-retopology-uv/references/expert-notes.md",
+  "skills/dcc/maya/scenario-maya-retopology-uv/references/gui-paths.md",
+  "skills/dcc/maya/scenario-maya-retopology-uv/references/procedures.md",
+  "skills/dcc/maya/scenario-maya-retopology-uv/references/sources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dcc/maya/scenario-maya-retopology-uv/SKILL.md"
+ }
+}

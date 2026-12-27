@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-classify-tabular-data",
+ "version": "1.0.0",
+ "name": "matlab-classify-tabular-data",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to classify tabular data end-to-end in MATLAB — load a dataset, prepare and clean it, select promising classifiers, train them, and compare accuracies with cross-validation, holdout, or hyperparameter optimization plus statistical tests. TRIGGER when: user asks to classify tabular data, pick classifiers for a dataset, compare the accuracy of several classifiers by cross-validation or holdout, or find the best model with statistical uncertainty. DO NOT TRIGGER when: user has non-tabular inputs (images, sequences, time series), wants a regression model, wants the Classification or Regression Learner app (use matlab-use-machine-learning-apps), evaluates one model already chosen, is training a specific neural network architecture (use matlab-train-network), or wants cost-sensitive learning or an arbitrary class-prior vector (use fitc* with 'Prior' or 'Cost'; this skill only supports the built-in uniform-prior toggle).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: user has non-tabular inputs (images, sequences, time series), wants a regression model, wants the Classification or Regression Learner app (use matlab-use-machine-learning-apps), evaluates one model already chosen, is training a specific neural network architecture (use matlab-train-network), or wants cost-sensitive learning or an arbitrary class-prior vector (use fitc* with 'Prior' or 'Cost'; this skill only supports the built-in uniform-prior toggle)."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/README.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/boosting.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/communication.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/dataprep.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/helpers.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/hpo.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/save-and-export.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/select-classifiers-imbalanced.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/select-classifiers.md",
+  "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/references/training.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/ai-and-statistics/matlab-classify-tabular-data/SKILL.md"
+ }
+}

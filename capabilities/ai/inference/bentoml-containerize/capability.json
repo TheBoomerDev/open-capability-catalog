@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bentoml",
+ "id": "bentoml-containerize",
+ "version": "1.0.0",
+ "name": "bentoml-containerize",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/bentoml/BentoML",
+  "commit": "adb91c7c8169b00ee04c1f0a804afebe0c845cfd",
+  "path": "skills/bentoml-containerize/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build a local BentoML project into a Bento, containerize it into an OCI/Docker image, smoke-test it locally, and push it to a container registry (Docker Hub, GHCR, ECR, private registry, kind/minikube local load, or ttl.sh). Use when the user asks to \"containerize a Bento\", \"build a Docker image for my BentoML service\", \"package my BentoML service for deployment\", \"push my Bento image to a registry\", or as the first step of deploying BentoML to Kubernetes or EC2. Does NOT deploy anything itself — hand off to bentoml-k8s-deploy or bentoml-ec2-deploy for that.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/bentoml-containerize/SKILL.md"
+ ],
+ "procedure": [
+  "skills/bentoml-containerize/SKILL.md"
+ ],
+ "judgment": [
+  "skills/bentoml-containerize/SKILL.md",
+  "skills/bentoml-containerize/references/bentoml-workflow.md",
+  "skills/bentoml-containerize/references/cross-platform.md",
+  "skills/bentoml-containerize/references/registries.md",
+  "skills/bentoml-containerize/references/runtime-environment.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires the bentoml CLI (>= 1.4), a running Docker daemon, and network access to the target image registry; AWS CLI v2 for ECR pushes."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/bentoml-containerize/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/bentoml-containerize/SKILL.md"
+ }
+}

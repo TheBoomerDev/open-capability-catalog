@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-self-hosted-llm-batch-inference",
+ "version": "1.0.0",
+ "name": "self-hosted-llm-batch-inference",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill should be used when a startup without a dedicated ML platform team needs recurring, latency-tolerant offline inference for a self-hosted 1B to 8B generative language model on AWS while minimizing GPU spend and recovering automatically from Spot interruption. It prescribes AWS Batch backed by Amazon ECS Managed Instances Spot, with model artifacts staged in Amazon S3, deterministic input shards, vLLM offline inference on one GPU, bounded retries, and output reconciliation before success. Covers sizing from the real prompt and model footprint, choosing networking without an avoidable idle cost floor, and verifying that results are complete and GPU capacity is gone. Not for online endpoints, training, embeddings, other inference engines, multi-GPU or distributed inference, or one-off experiments where manual rerun is acceptable.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for online endpoints, training, embeddings, other inference engines, multi-GPU or distributed inference, or one-off experiments where manual rerun is acceptable."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md",
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/references/prepare-model-and-input.md",
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/references/run-with-aws-batch.md",
+  "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/references/verify-and-optimize.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-startup-advisor/skills/self-hosted-llm-batch-inference/SKILL.md"
+ }
+}

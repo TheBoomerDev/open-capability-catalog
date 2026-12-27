@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Oleafly",
+ "id": "oleafly-experiment-loop",
+ "version": "1.0.0",
+ "name": "oleafly-experiment-loop",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Oleafly/Oleafly",
+  "commit": "d527f3d613f40817c17f758888db087301b99928",
+  "path": "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run a series of small, recorded experiments toward one goal inside an Oleafly research task. Use when the task is to improve a metric, tune a model or analysis, compare methods, or reproduce a result. Measures a baseline first, changes one thing per run, keeps only changes that help, records every result in the task's ledger, and writes the numbers into the manuscript with run markers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md"
+ ],
+ "procedure": [
+  "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md"
+ ],
+ "judgment": [
+  "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md",
+  "src-tauri/resources/skills/oleafly-experiment-loop/references/ledger.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Made for Oleafly research tasks, which provide start_run, wait_runs, read_run_log, ledger_append and results_table. Commands follow the task's brief (allowed, ask first, or off)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src-tauri/resources/skills/oleafly-experiment-loop/SKILL.md"
+ }
+}

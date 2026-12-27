@@ -1,0 +1,119 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "TanStack",
+ "id": "tanstack-ai-adapter-configuration",
+ "version": "1.0.0",
+ "name": "adapter-configuration",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/TanStack/ai",
+  "commit": "b3cf46f6ff5c7ea3c0a74927a54c6bc454cee0b7",
+  "path": "packages/ai/skills/ai-core/adapter-configuration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provider adapter selection and configuration: openaiText, anthropicText, geminiText, ollamaText, grokText, groqText, openRouterText, bedrockText, byteplusText, openaiCompatible. Per-model type safety with modelOptions, reasoning/thinking configuration, runtime adapter switching, extendAdapter() for custom models, createModel(). Generic OpenAI-compatible providers (DeepSeek, Together, Fireworks, etc.) via openaiCompatible({ baseURL, apiKey, models }) from @tanstack/ai-openai/compatible. API key env vars: OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY/GEMINI_API_KEY, XAI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, OLLAMA_HOST, BEDROCK_API_KEY (or AWS_BEARER_TOKEN_BEDROCK). BytePlus needs TWO keys: ARK_API_KEY (ModelArk — chat/video/image) and BYTEPLUS_VOICE_API_KEY (Seed Speech — TTS/transcription); neither is a fallback for the other.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "packages/ai/skills/ai-core/adapter-configuration/SKILL.md"
+ ],
+ "procedure": [
+  "packages/ai/skills/ai-core/adapter-configuration/SKILL.md"
+ ],
+ "judgment": [
+  "packages/ai/skills/ai-core/adapter-configuration/SKILL.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/anthropic-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/byteplus-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/gemini-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/grok-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/groq-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/ollama-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/openai-adapter.md",
+  "packages/ai/skills/ai-core/adapter-configuration/references/openrouter-adapter.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-ark-api-key",
+   "description": "Environment variable `ARK_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-bedrock-api-key",
+   "description": "Environment variable `BEDROCK_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-byteplus-api-key",
+   "description": "Environment variable `BYTEPLUS_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-cloudflare-api-token",
+   "description": "Environment variable `CLOUDFLARE_API_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-deepseek-api-key",
+   "description": "Environment variable `DEEPSEEK_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packages/ai/skills/ai-core/adapter-configuration/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-ark-api-key",
+   "resolved_by": "requirement:env-ark-api-key"
+  },
+  {
+   "concept": "env-bedrock-api-key",
+   "resolved_by": "requirement:env-bedrock-api-key"
+  },
+  {
+   "concept": "env-byteplus-api-key",
+   "resolved_by": "requirement:env-byteplus-api-key"
+  },
+  {
+   "concept": "env-cloudflare-api-token",
+   "resolved_by": "requirement:env-cloudflare-api-token"
+  },
+  {
+   "concept": "env-deepseek-api-key",
+   "resolved_by": "requirement:env-deepseek-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packages/ai/skills/ai-core/adapter-configuration/SKILL.md"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-experience-lwc-base-components-integrate",
+ "version": "1.0.0",
+ "name": "experience-lwc-base-components-integrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Pick the right Lightning Base Component (`lightning-*`) for a given UI task, retrieve its full API (props, methods, events, slots) from the bundled per-component reference, and wire it into an LWC (LWC `.html`, `.js`, and `.css` files) without breaking SLDS. Use this skill when users say \"I need a Lightning modal / datatable / combobox / record form\", ask which `lightning-*` component fits a use case, want a shortlist of LBC candidates, are about to hand-roll a UI that a base component already provides, or are editing an LWC bundle's `.html` / `.js` / `.css` and need to select or wire a base component. Also triggers on \"Lightning base component\", \"LBC\", \"lightning-combobox\", \"lightning-datatable\", \"use `lightning-` tag\". DO NOT TRIGGER for applying SLDS design tokens, blueprints, or styling guidance in general — that is `design-systems-slds-apply`; this skill only selects and wires `lightning-*` base components.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for applying SLDS design tokens, blueprints, or styling guidance in general — that is `design-systems-slds-apply`; this skill only selects and wires `lightning-*` base components."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/references/lbc-expert-guidance.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/references/lightning-component-index.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/references/lightning-components.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/experience-lwc/skills/experience-lwc-base-components-integrate/SKILL.md"
+ }
+}

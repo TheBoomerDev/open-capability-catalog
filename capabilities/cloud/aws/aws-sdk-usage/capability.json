@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-sdk-usage",
+ "version": "1.0.0",
+ "name": "aws-sdk-usage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-sdk-usage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or the AWS SDK for Swift. Covers dependencies and HTTP clients, credential and region resolution (including SDK use of `aws login` profiles), retries and timeouts, pagination, waiters, error handling, streaming, S3 transfers and presigned URLs, and the high-level DynamoDB clients, including SDK code for one service such as DynamoDB or Kinesis. Applies when code imports software.amazon.awssdk, boto3, botocore, @aws-sdk/client-* or @aws-sdk/lib-*, or Swift modules such as AWSS3, or when a user asks how to call, configure, or debug an AWS API from Java, Python, JavaScript, TypeScript, or Swift. For any Java SDK 1.x to 2.x migration, including a single class, use aws-transform. Not for infrastructure as code (aws-cdk), DynamoDB data modeling (amazon-dynamodb), Bedrock model invocation (amazon-bedrock), or pointing an SDK at AWS Emulator (aws-emulator).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for infrastructure as code (aws-cdk), DynamoDB data modeling (amazon-dynamodb), Bedrock model invocation (amazon-bedrock), or pointing an SDK at AWS Emulator (aws-emulator)."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-sdk-usage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-sdk-usage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-sdk-usage/SKILL.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/client-configuration.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/dependencies.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/overview.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/s3.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/sqs-batching.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/startup.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/java/waiters.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/clients.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/credentials.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/dynamodb.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/error-handling.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/http-and-retries.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/lambda.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/overview.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/performance.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/requests.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/s3.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/schemas.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/sigv4a.md",
+  "plugins/aws-core/skills/aws-sdk-usage/references/javascript/typescript.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-sdk-usage/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-sdk-usage/SKILL.md"
+ }
+}

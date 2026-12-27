@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-debugging-mwaa-workflow",
+ "version": "1.0.0",
+ "name": "debugging-mwaa-workflow",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses and root-causes Amazon MWAA workflow failures across Provisioned (Python DAG) and Serverless (YAML workflow) environments. Provisioned uses aws mwaa invoke-rest-api, CloudWatch log groups, and get-environment; Serverless uses aws mwaa-serverless API (GetWorkflowRun, ListWorkflowRuns, GetTaskInstance) and CloudWatch logs. Covers failed runs and tasks, DAGs not appearing, import errors, worker OOM, IAM denials, and dependency drift. Triggers on: DAG failed, task failed, workflow run failed, MWAA error, debug my DAG, why did my workflow fail, DAG not showing up, MWAA import error, requirements failing, worker crashed, serverless run failed. Not applicable to authoring workflows (handled by authoring-mwaa-workflow), running or smoke-testing a workflow (handled by testing-mwaa-workflow), or CI-CD deploy failures.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md",
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/references/failure-catalog.md",
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/references/provisioned-diagnostics.md",
+  "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/references/serverless-diagnostics.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-data-analytics/skills/debugging-mwaa-workflow/SKILL.md"
+ }
+}

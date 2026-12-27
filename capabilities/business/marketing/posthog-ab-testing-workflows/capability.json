@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-ab-testing-workflows",
+ "version": "1.0.0",
+ "name": "ab-testing-workflows",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/workflows/skills/ab-testing-workflows/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run an A/B test or a holdout inside a PostHog workflow over MCP: add an `ab_test` step that splits people between two branches, pick the metric it is judged on, publish it, read its results from the experiment it creates, and ship or stop it. Use when asked to A/B test, split test or compare two versions of an email, message or branch in a workflow, to test whether an email matters at all with a holdout, to check how a workflow test is doing or why it has no winner yet, or to pick a winner. Needs the workflows-ab-tests feature flag.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/workflows/skills/ab-testing-workflows/SKILL.md"
+ ],
+ "procedure": [
+  "products/workflows/skills/ab-testing-workflows/SKILL.md"
+ ],
+ "judgment": [
+  "products/workflows/skills/ab-testing-workflows/SKILL.md",
+  "products/workflows/skills/ab-testing-workflows/references/step-config.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/workflows/skills/ab-testing-workflows/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/workflows/skills/ab-testing-workflows/SKILL.md"
+ }
+}

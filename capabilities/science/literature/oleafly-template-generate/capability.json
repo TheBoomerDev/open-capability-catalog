@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Oleafly",
+ "id": "oleafly-template-generate",
+ "version": "1.0.0",
+ "name": "template-generate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Oleafly/Oleafly",
+  "commit": "d527f3d613f40817c17f758888db087301b99928",
+  "path": "src-tauri/resources/skills/template-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn the current document into a reusable Oleafly template that follows the template pack authoring rules. Use when the user says make this a template, save this layout, reuse this format for future papers, build a starter for my group, or asks how to add a template to the New Project gallery or how to package a class or style for reuse.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src-tauri/resources/skills/template-generate/SKILL.md"
+ ],
+ "procedure": [
+  "src-tauri/resources/skills/template-generate/SKILL.md"
+ ],
+ "judgment": [
+  "src-tauri/resources/skills/template-generate/SKILL.md",
+  "src-tauri/resources/skills/template-generate/references/authoring-rules.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs an open Oleafly project. Installing the finished template into the gallery uses an approval-gated shell command to copy a folder into the user's data directory."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src-tauri/resources/skills/template-generate/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src-tauri/resources/skills/template-generate/SKILL.md"
+ }
+}

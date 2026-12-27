@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-metadata-deploy",
+ "version": "1.0.0",
+ "name": "platform-metadata-deploy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Salesforce DevOps automation using sf CLI v2. TRIGGER when: user deploys metadata, validates a deploy or does a dry-run, deploys to a Production org, quick-deploys a validated job ID, ships/promotes to prod, creates/manages scratch orgs or sandboxes, sets up CI/CD pipelines, or troubleshoots deployment errors with sf project deploy. DO NOT TRIGGER when: writing Apex code, building LWC components (use experience-lwc-generate), creating metadata definitions (use platform-custom-object-generate), deleting metadata from an org (use platform-destructive-deploy), or querying org data (use platform-data-manage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: writing Apex code, building LWC components (use experience-lwc-generate), creating metadata definitions (use platform-custom-object-generate), deleting metadata from an org (use platform-destructive-deploy), or querying org data (use platform-data-manage)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md",
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/references/agent-deployment-guide.md",
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/references/deployment-report-template.md",
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/references/deployment-workflows.md",
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/references/orchestration.md",
+  "plugins/builder/salesforce-development/skills/platform-metadata-deploy/references/trigger-deployment-safety.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../agentforce-generate/SKILL.md, ../experience-lwc-generate/SKILL.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-development/skills/platform-metadata-deploy/SKILL.md"
+ },
+ "related": [
+  "salesforce-platform-data-manage"
+ ]
+}

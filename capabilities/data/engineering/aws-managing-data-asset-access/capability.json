@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-managing-data-asset-access",
+ "version": "1.0.0",
+ "name": "managing-data-asset-access",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md"
+ },
+ "family": {
+  "purpose": "Grants, requests, audits and removes access to data assets in an AWS data catalog (the Amazon SageMaker Catalog supported by Amazon DataZone) through catalog subscriptions over published listings. Covers requesting a subscription, approving or rejecting requests with a recorded decision, sharing a listing with a project, revoking one or many subscriptions, and confirming grant settlement. Triggers on: give another team access to a table, request access to a dataset, approve or reject an access request, share a listing with a project, who has access to this table, revoke access, bulk revoke, is the access actually gone, subscription grant status. Not for: IAM roles, policies or STS (use aws-iam), S3 bucket policies (use securing-s3-buckets), Clean Rooms permissions (use aws-cleanrooms), or writing catalog metadata, glossaries and forms, publishing listings, or retiring or deleting an asset that other teams are subscribed to and the order of operations that needs (use managing-data-catalog)",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for: IAM roles, policies or STS (use aws-iam), S3 bucket policies (use securing-s3-buckets), Clean Rooms permissions (use aws-cleanrooms), or writing catalog metadata, glossaries and forms, publishing listings, or retiring or deleting an asset that other teams are subscribed to and the order of operations that needs (use managing-data-catalog)"
+  ]
+ },
+ "semantics": [
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/access-model-detection.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/access-safety.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/approving-access.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/auditing-and-revoking.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/bulk-revocation.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/requesting-access.md",
+  "plugins/aws-data-analytics/skills/managing-data-asset-access/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-data-analytics/skills/managing-data-asset-access/SKILL.md"
+ }
+}

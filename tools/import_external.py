@@ -68,16 +68,28 @@ def frontmatter(t):
 class Repository:
     def __init__(self, folder, commit):
         self.git = ["git", "-C", str(folder)]
-        self.tree = {}
-        for l in self.output("ls-tree", "-r", "-l", "-z", commit).decode("utf-8", "surrogateescape").split("\0"):
+        self.tree, self.sizes = {}, {}
+        # Without sizes: in a partial clone, asking for them would download every file of the repository.
+        for l in self.output("ls-tree", "-r", "-z", commit).decode("utf-8", "surrogateescape").split("\0"):
             if l:
                 meta, path = l.split("\t", 1)
-                mode, kind, oid, size = meta.split()
-                self.tree[path] = (mode, oid, int(size) if size != "-" else 0)
-        self.batch = subprocess.Popen([*self.git, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                mode, kind, oid = meta.split()
+                self.tree[path] = (mode, oid)
+        self.batch, self.check = (subprocess.Popen([*self.git, "cat-file", x], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                                  for x in ("--batch", "--batch-check"))
 
     def output(self, *a):
         return subprocess.run([*self.git, *a], check=True, capture_output=True).stdout
+
+    def size(self, path):
+        mode, oid = self.tree[path]
+        if mode == "160000":  # a submodule has no content here
+            return 0
+        if oid not in self.sizes:
+            self.check.stdin.write(oid.encode() + b"\n")
+            self.check.stdin.flush()
+            self.sizes[oid] = int(self.check.stdout.readline().split()[2])
+        return self.sizes[oid]
 
     def read(self, path):
         self.batch.stdin.write(self.tree[path][1].encode() + b"\n")
@@ -107,7 +119,7 @@ def gather(repo, path):
     plugin, queue, seen, missing = plugin_root(repo, path), sorted(p for p in inside if p.endswith(".md")), set(inside), set()
     while queue:
         p = queue.pop()
-        if repo.tree[p][2] > MAX_FILE:
+        if repo.size(p) > MAX_FILE:
             continue
         for link, relative, from_plugin, loose in REFERENCE.findall(repo.read(p).decode("utf-8", "replace")):
             r = link or relative or loose
@@ -136,12 +148,12 @@ def gather(repo, path):
 def inspect(repo, paths, reviewed):
     if len(paths) > MAX_FILES:
         raise Rejection(f"{len(paths)} files")
-    if sum(repo.tree[p][2] for p in paths) > MAX_TOTAL:
+    if sum(repo.size(p) for p in paths) > MAX_TOTAL:
         raise Rejection("too heavy")
     texts, downloads = {}, False
     files = {}
     for p in sorted(paths):
-        mode, _, size = repo.tree[p]
+        mode, size = repo.tree[p][0], repo.size(p)
         if mode not in ("100644", "100755"):
             raise Rejection(f"link or submodule: {p}")
         if p.lower().endswith(BINARY) or size > MAX_FILE:

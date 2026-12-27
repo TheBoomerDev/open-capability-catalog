@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "romainsimon",
+ "id": "france-syndic",
+ "version": "1.0.0",
+ "name": "syndic",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/romainsimon/paperasse",
+  "commit": "ae70cb546096eee9afc61bd504e40746ee674266",
+  "path": "syndic/SKILL.md"
+ },
+ "family": {
+  "purpose": "Gère un parc de copropriétés en France avec vue portfolio consolidée. Couvre administration, comptabilité (décret 2005, plan comptable copro, 5 annexes), assemblées générales (convocation, PV, notification), appels de fonds, travaux, fournisseurs, recouvrement d'impayés et transition de syndic. Maîtrise les majorités (art. 24, 25, 25-1, 26), le fonds de travaux (art. 14-2-1), l'hypothèque légale du syndicat (art. 19 et 19-1) et l'immatriculation RNC. Intégration Qonto pour le rapprochement bancaire. Utilisé pour toute question liée à la copropriété, au syndic bénévole ou coopératif, aux charges, tantièmes, AG, ou au droit de la copropriété (loi 1965, ALUR, ELAN).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "syndic/SKILL.md"
+ ],
+ "procedure": [
+  "syndic/SKILL.md"
+ ],
+ "judgment": [
+  "syndic/SKILL.md",
+  "syndic/references/administration.md",
+  "syndic/references/assemblee-generale.md",
+  "syndic/references/assurance-sinistres.md",
+  "syndic/references/budget-appels.md",
+  "syndic/references/calendrier.md",
+  "syndic/references/comptabilite-copro.md",
+  "syndic/references/contentieux.md",
+  "syndic/references/formats.md",
+  "syndic/references/fournisseurs.md",
+  "syndic/references/integration-qonto.md",
+  "syndic/references/journal-gestion.md",
+  "syndic/references/loi-1965.md",
+  "syndic/references/majorites.md",
+  "syndic/references/mutations.md",
+  "syndic/references/transition.md",
+  "syndic/references/travaux.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "French law and tax only, and they change: check the figures and dates against the official source. It does not replace a chartered accountant, a tax adviser or a notary."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "syndic/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "syndic/SKILL.md"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "atlassian",
+ "id": "atlassian-decision-trace",
+ "version": "1.0.0",
+ "name": "decision-trace",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/atlassian/atlassian-mcp-server",
+  "commit": "1b4f2d5304589c9a562753850150843bb4fea2a5",
+  "path": "skills/decision-trace/SKILL.md"
+ },
+ "family": {
+  "purpose": "Trace a decision to its records: what was decided, when, who decided, the options considered, and whether it was revisited or reversed. Uses Teamwork Graph to find decision pages, DACIs, registers, meeting decisions, Jira work items, project and goal highlights, Loom summaries and public chat, then reads records and version history. Answers in the conversation first with source wording, a dated timeline, deciders and gaps. Offers the existing HTML report on request and publication only when Atlassian Artifacts is available and requested. Use for why did we decide, who decided or signed off, what was decided, is it still current, or /decision-trace. For a period's changes, use catch-up. For behaviour in code, use how-it-works. For an expert, use whos-the-expert.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/decision-trace/SKILL.md"
+ ],
+ "procedure": [
+  "skills/decision-trace/SKILL.md"
+ ],
+ "judgment": [
+  "skills/decision-trace/SKILL.md",
+  "skills/decision-trace/references/assessment.md",
+  "skills/decision-trace/references/hand-built.md",
+  "skills/decision-trace/references/records-and-history.md",
+  "skills/decision-trace/references/related-evidence.md",
+  "skills/decision-trace/references/report-export.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/decision-trace/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/decision-trace/SKILL.md"
+ }
+}

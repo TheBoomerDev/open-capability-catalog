@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Oleafly",
+ "id": "oleafly-data-analysis",
+ "version": "1.0.0",
+ "name": "oleafly-data-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Oleafly/Oleafly",
+  "commit": "d527f3d613f40817c17f758888db087301b99928",
+  "path": "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Take data files that live in the project through to numbers, figures, and tables in the manuscript. Picks the method with the statistics skills, runs it as a saved script rather than an inline command, writes figures to figures/ and LaTeX tables to tables/, and reports effect sizes and confidence intervals in APA style.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md",
+  "src-tauri/resources/skills/oleafly-data-analysis/references/analysis-layout.md",
+  "src-tauri/resources/skills/oleafly-data-analysis/references/reporting.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs python3 on the login shell PATH with the analysis packages the method requires. Scripts run through run_command in the project directory, with a 120 second timeout and a 200 KiB output cap."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src-tauri/resources/skills/oleafly-data-analysis/SKILL.md"
+ }
+}

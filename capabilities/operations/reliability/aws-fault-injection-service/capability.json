@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-fault-injection-service",
+ "version": "1.0.0",
+ "name": "aws-fault-injection-service",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans, builds, runs, and analyzes fault injection experiments with AWS Fault Injection Service (AWS FIS) to validate application resilience through chaos engineering. Covers experiment templates (actions, targets, stop conditions), the FIS actions catalog and action selection, the scenario library (AZ power interruption, cross-Region connectivity, EC2/EKS/EBS stress), experiment lifecycle and monitoring, logging and reports, multi-account experiments, the experiment IAM role, and blast-radius safety. Applies when a user mentions AWS FIS or fault injection, asks what experiment to run for a failure mode (AZ, Region, API errors/throttling, instance/pod/DB/cache failure, latency, packet loss), wants to author an experiment template or CLI/CloudFormation, or needs to safely run chaos experiments in pre-production or production. For the broader resilience program across Resilience Hub and ARC, see aws-resilience-lifecycle; for ARC routing controls and zonal shift, see recovery-controller-setup.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md",
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/references/fis-actions-reference.md",
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/references/fis-api-reference.md",
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/references/fis-concepts.md",
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/references/fis-security.md",
+  "skills/specialized-skills/resilience-skills/aws-fault-injection-service/references/fis-workflow.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/resilience-skills/aws-fault-injection-service/SKILL.md"
+ }
+}

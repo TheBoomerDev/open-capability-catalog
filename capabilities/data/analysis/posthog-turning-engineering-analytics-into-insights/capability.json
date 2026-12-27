@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-turning-engineering-analytics-into-insights",
+ "version": "1.0.0",
+ "name": "turning-engineering-analytics-into-insights",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns engineering analytics (PR and CI) data into saved PostHog insights, dashboards, and subscriptions, and explains how to query the data with SQL. Covers finding the per-team GitHub warehouse tables with engineering-analytics-sources, writing HogQL that matches the product's own rules, reading the managed engineering_analytics_* warehouse views for CI cost, job history, and fingerprinted failures, saving queries with insight-create, and scheduling delivery with subscriptions-create. Use when asked to \"save this as an insight\", \"put CI health or merge times on a dashboard\", \"email me PR throughput weekly\", \"chart CI cost\", \"track time to first review\", \"subscribe to these numbers\", \"alert on CI success rate\", or \"what tables and views does engineering analytics read\". For one-off CI and merge questions use diagnosing-ci-and-merge-bottlenecks. To investigate one CI failure use investigating-ci-failures.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md"
+ ],
+ "procedure": [
+  "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md"
+ ],
+ "judgment": [
+  "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md",
+  "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/references/hogql-recipes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/engineering_analytics/skills/turning-engineering-analytics-into-insights/SKILL.md"
+ }
+}

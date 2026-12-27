@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-network-health-check",
+ "version": "1.0.0",
+ "name": "network-health-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-network/skills/network-health-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run a UniFi network health check — diagnose device status, connectivity issues, firmware updates, and system health. Use when asked to check network health, find what's down, diagnose connectivity issues, or get a network status summary.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-network/skills/network-health-check/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-network/skills/network-health-check/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-network/skills/network-health-check/SKILL.md",
+  "plugins/unifi-network/skills/network-health-check/references/alarm-types.md",
+  "plugins/unifi-network/skills/network-health-check/references/device-states.md",
+  "plugins/unifi-network/skills/network-health-check/references/health-subsystems.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-network/skills/network-health-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-network/skills/network-health-check/SKILL.md"
+ }
+}

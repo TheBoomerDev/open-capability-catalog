@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-amazon-bedrock",
+ "version": "1.0.0",
+ "name": "amazon-bedrock",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/amazon-bedrock/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds generative AI applications on Amazon Bedrock. Covers model invocation (Converse API, InvokeModel), RAG with Knowledge Bases, Bedrock Agents, Guardrails, and AgentCore (including the Harness managed agent loop). Applies when invoking models, setting up or migrating Knowledge Bases to Managed, deploying to AgentCore, migrating/porting/converting a Bedrock Agent (including inline agents) to an AgentCore Harness, troubleshooting Bedrock errors (ThrottlingException, AccessDeniedException), or choosing Bedrock models (Claude, Llama, Nova, Titan). Also for prompt caching, quota and throttling diagnosis, cost tracking, migrating between Claude model generations, chunking strategies, and Bedrock model selection. Covers AgentCore Payments (x402, microtransactions, Payment Manager, Connector, Instrument, Coinbase CDP, Stripe Privy, paid endpoints, agent payments). NOT for custom model training, Rekognition, or Comprehend. For SageMaker model discovery, customization, or endpoints, use aws-ai-ml.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "NOT for custom model training, Rekognition, or Comprehend."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/amazon-bedrock/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/amazon-bedrock/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/amazon-bedrock/SKILL.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-credentials-and-security.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-gateway.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-harness.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-memory-observability.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-payments-setup-script.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-payments-wiring.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-payments.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-registry-evaluations.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-runtime-container-build.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agentcore-runtime.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/agents-and-action-groups.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-agents-to-agentcore-harness/cli.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-agents-to-agentcore-harness/deploy.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-agents-to-agentcore-harness/discovery.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-agents-to-agentcore-harness/eligibility.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-agents-to-agentcore-harness/mapping.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-kb-migration/cost-analysis.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-kb-migration/discovery.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-kb-migration/handoff.md",
+  "plugins/aws-core/skills/amazon-bedrock/references/bedrock-kb-migration/iac-schema.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/amazon-bedrock/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/amazon-bedrock/SKILL.md"
+ }
+}

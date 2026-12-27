@@ -1,0 +1,125 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "0x0funky",
+ "id": "sprite-forge-generate2dsprite",
+ "version": "1.0.0",
+ "name": "generate2dsprite",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/0x0funky/agent-sprite-forge",
+  "commit": "d8a39eb98e0ce78d101f70b383ac660b5221348b",
+  "path": "skills/generate2dsprite/SKILL.md"
+ },
+ "family": {
+  "purpose": "Make game-ready 2D characters, creatures, bosses with parts that break off, props, icons and FX as master stills, sprite sheets or animation clips; things that turn and break; small figures in eight directions. Generate the art (image generation is the default, through generate2dmedia route_media.py - the API when a key is configured, else the local Codex, Antigravity or Grok CLI); approve one master still per character; then key, slice, register, scale, palette, QA and export frames for a game engine (Aseprite JSON, Godot SpriteFrames or Sprite3D). HD finish by default, pixel finish on request. Character animation is one image-to-video clip per action (video2dsprite), or key drawings by the image model without a clip; sheets are for FX, icons and props. Use for sprites, masters, sheets and packaging frames from any source. Not for maps, tiles or backgrounds (generate2dmap), video clips (video2dsprite), code-drawn art (codeart2d, only on request) or calling an image or video API by itself (generate2dmedia).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for maps, tiles or backgrounds (generate2dmap), video clips (video2dsprite), code-drawn art (codeart2d, only on request) or calling an image or video API by itself (generate2dmedia)."
+  ]
+ },
+ "semantics": [
+  "skills/generate2dsprite/SKILL.md"
+ ],
+ "procedure": [
+  "skills/generate2dsprite/SKILL.md"
+ ],
+ "judgment": [
+  "skills/generate2dsprite/SKILL.md",
+  "skills/generate2dsprite/references/action-recipes.md",
+  "skills/generate2dsprite/references/animation-planning.md",
+  "skills/generate2dsprite/references/battle-figures.md",
+  "skills/generate2dsprite/references/character-animation.md",
+  "skills/generate2dsprite/references/eight-directions.md",
+  "skills/generate2dsprite/references/engine-export.md",
+  "skills/generate2dsprite/references/frames-and-clips.md",
+  "skills/generate2dsprite/references/hibit.md",
+  "skills/generate2dsprite/references/master-still.md",
+  "skills/generate2dsprite/references/modes.md",
+  "skills/generate2dsprite/references/painted-motion.md",
+  "skills/generate2dsprite/references/palette-and-pixels.md",
+  "skills/generate2dsprite/references/pixel-looks.md",
+  "skills/generate2dsprite/references/processing.md",
+  "skills/generate2dsprite/references/prompt-rules.md",
+  "skills/generate2dsprite/references/runtime-integration.md",
+  "skills/generate2dsprite/references/turning-things.md",
+  "skills/generate2dsprite/references/video-handoff.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ark-api-key",
+   "description": "Environment variable `ARK_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-xai-api-key",
+   "description": "Environment variable `XAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/generate2dsprite/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ark-api-key",
+   "resolved_by": "requirement:env-ark-api-key"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  },
+  {
+   "concept": "env-xai-api-key",
+   "resolved_by": "requirement:env-xai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/generate2dsprite/SKILL.md"
+ },
+ "related": [
+  "sprite-forge-generate2dmap",
+  "sprite-forge-video2dsprite"
+ ]
+}

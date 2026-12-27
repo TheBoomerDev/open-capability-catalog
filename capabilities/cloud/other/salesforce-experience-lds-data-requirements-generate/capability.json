@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-experience-lds-data-requirements-generate",
+ "version": "1.0.0",
+ "name": "experience-lds-data-requirements-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a Lightning Web Component data need is described in ambiguous natural language — turn \"get contact info\" or \"show account data\" into a clear, PRD-ready data-requirements spec. TRIGGER when the user says \"define data requirements for this LWC\", \"turn this PRD data section into validated object/field names\", \"recommend GraphQL vs UIAPI for this data need\", \"validate these Salesforce API names\", or \"spec out the LDS adapter for this component\", or references LWC bundle files (`.js`, `.js-meta.xml`) whose data layer is not yet specified. DO NOT TRIGGER when the data layer is already fully specified, when authoring the actual query or adapter code from a known spec, or when implementing an LWC end-to-end (use experience-lwc-generate).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when the data layer is already fully specified, when authoring the actual query or adapter code from a known spec, or when implementing an LWC end-to-end (use experience-lwc-generate)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/api-name-validation.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/api-recommendation.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/lds-data-consistency.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/lds-expert.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/lds-referential-integrity.md",
+  "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/references/requirements-analysis.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/experience-lwc/skills/experience-lds-data-requirements-generate/SKILL.md"
+ }
+}

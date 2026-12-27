@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-firewall-auditor",
+ "version": "1.0.0",
+ "name": "firewall-auditor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-network/skills/firewall-auditor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit UniFi firewall policies for conflicts, redundancies, security gaps, and best practices. Use when asked to review firewall rules, check for security issues, audit network policies, or optimize firewall configuration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-network/skills/firewall-auditor/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-network/skills/firewall-auditor/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-network/skills/firewall-auditor/SKILL.md",
+  "plugins/unifi-network/skills/firewall-auditor/references/dns-redirect.md",
+  "plugins/unifi-network/skills/firewall-auditor/references/scoring-rubric.md",
+  "plugins/unifi-network/skills/firewall-auditor/references/security-benchmarks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-network/skills/firewall-auditor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-network/skills/firewall-auditor/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "symfony",
+ "id": "symfony-messenger-failures",
+ "version": "1.0.0",
+ "name": "symfony-messenger-failures",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/symfony/ai",
+  "commit": "c712a758b954f23abfb4a34308c06e4ea212bcb3",
+  "path": "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose Messenger messages that fail, a worker (messenger:consume) that keeps failing, or a failure transport that keeps growing. Groups every failed message by cause, so a small real bug is not hidden behind a flood of one transient failure. Use instead of paging through messenger:failed:show; works when the kernel does not boot.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+ ],
+ "procedure": [
+  "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+ ],
+ "judgment": [
+  "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src/mate/src/Bridge/Symfony/skills/symfony-messenger-failures/SKILL.md"
+ }
+}

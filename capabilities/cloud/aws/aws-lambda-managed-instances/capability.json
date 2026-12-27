@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-lambda-managed-instances",
+ "version": "1.0.0",
+ "name": "aws-lambda-managed-instances",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates, configures, and migrates workloads to AWS Lambda Managed Instances (LMI). Runs Lambda Event Functions on EC2 instances in the user's account while AWS manages provisioning, patching, and scaling. Triggers when queries mention Lambda Managed Instances, LMI, capacity providers, multi-concurrent execution environments, EC2-backed Lambda, persistent Lambda instances, PerExecutionEnvironmentMaxConcurrency, CapacityProviderConfig, cold start elimination via dedicated instances, SOCI (Seekable OCI) image lazy loading, GPU functions (AcceleratorConfig, vLLM/SGLang), migrating Lambda Event Functions to managed instances, or LMI cost comparison with Savings Plans or Reserved Instances. Also covers long-running and asynchronous workloads, the 90-minute (5400s) timeout for asynchronous and event-source-mapping (SQS, Kinesis, DynamoDB Streams / ESM) invocations and the 30-minute (1800s) synchronous limit, including how to raise the function timeout up to 90 minutes / 5400s.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/configuration-guide.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/cost-comparison.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/gpu-acceleration.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/infrastructure-setup.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/migration-patterns.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/thread-safety.md",
+  "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/serverless-skills/aws-lambda-managed-instances/SKILL.md"
+ }
+}

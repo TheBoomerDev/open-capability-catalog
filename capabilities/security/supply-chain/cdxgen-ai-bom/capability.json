@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cdxgen",
+ "id": "cdxgen-ai-bom",
+ "version": "1.0.0",
+ "name": "ai-bom",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cdxgen/cdxgen",
+  "commit": "1458e6be8ace0959bbbdd37d0a6438783c4df0f3",
+  "path": "agent-plugin/skills/ai-bom/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates AI-BOM, MCP inventory, AI skill inventory, and AI authorship provenance documents with cdxgen, cataloging models, inference services, Hugging Face purls, MCP servers and their tools/prompts/resources, agent instruction files, and cdx:ai:codegen provenance signals, then audits them with AI-focused rule packs. Use when asked to inventory AI or ML usage, catalog MCP servers, audit agent instruction or skill files, assess AI supply-chain risk, or detect AI-generated code authorship.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-plugin/skills/ai-bom/SKILL.md"
+ ],
+ "procedure": [
+  "agent-plugin/skills/ai-bom/SKILL.md"
+ ],
+ "judgment": [
+  "agent-plugin/skills/ai-bom/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-plugin/skills/ai-bom/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-plugin/skills/ai-bom/SKILL.md"
+ }
+}

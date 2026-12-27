@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudflare",
+ "id": "cloudflare-cloudflare",
+ "version": "1.0.0",
+ "name": "cloudflare",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cloudflare/skills",
+  "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "path": "skills/cloudflare/SKILL.md"
+ },
+ "family": {
+  "purpose": "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cloudflare/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloudflare/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloudflare/SKILL.md",
+  "skills/cloudflare/references/ai-gateway/README.md",
+  "skills/cloudflare/references/ai-gateway/configuration.md",
+  "skills/cloudflare/references/ai-gateway/dynamic-routing.md",
+  "skills/cloudflare/references/ai-gateway/features.md",
+  "skills/cloudflare/references/ai-gateway/sdk-integration.md",
+  "skills/cloudflare/references/ai-gateway/troubleshooting.md",
+  "skills/cloudflare/references/ai-search/README.md",
+  "skills/cloudflare/references/ai-search/api.md",
+  "skills/cloudflare/references/ai-search/configuration.md",
+  "skills/cloudflare/references/ai-search/gotchas.md",
+  "skills/cloudflare/references/ai-search/patterns.md",
+  "skills/cloudflare/references/bindings/README.md",
+  "skills/cloudflare/references/bindings/api.md",
+  "skills/cloudflare/references/bindings/configuration.md",
+  "skills/cloudflare/references/bindings/gotchas.md",
+  "skills/cloudflare/references/bindings/patterns.md",
+  "skills/cloudflare/references/browser-rendering/README.md",
+  "skills/cloudflare/references/browser-rendering/api.md",
+  "skills/cloudflare/references/browser-rendering/configuration.md",
+  "skills/cloudflare/references/browser-rendering/gotchas.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloudflare/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloudflare/SKILL.md"
+ },
+ "related": [
+  "cloudflare-gateway-workers",
+  "cloudflare-programmable-flow-protection"
+ ]
+}

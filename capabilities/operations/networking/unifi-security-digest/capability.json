@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-security-digest",
+ "version": "1.0.0",
+ "name": "security-digest",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-protect/skills/security-digest/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate a security digest summarizing events across UniFi Protect cameras, Access door events, and Network firewall activity. Use when asked about what happened overnight, security summary, event digest, recent activity, or reviewing camera and access events.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-protect/skills/security-digest/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-protect/skills/security-digest/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-protect/skills/security-digest/SKILL.md",
+  "plugins/unifi-protect/skills/security-digest/references/correlation-rules.md",
+  "plugins/unifi-protect/skills/security-digest/references/event-types.md",
+  "plugins/unifi-protect/skills/security-digest/references/severity-model.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-protect/skills/security-digest/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-protect/skills/security-digest/SKILL.md"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-configure-java",
+ "version": "1.0.0",
+ "name": "matlab-configure-java",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md"
+ },
+ "family": {
+  "purpose": "Check which Java version MATLAB is using, switch it, or reset it without accidentally starting Java. Use this skill when a user wants to determine which Java/JDK/JRE version MATLAB is using, configure MATLAB to use a different JDK, or revert to the MATLAB default Java, or when a MATLAB script errors on a java.* API call (\"no runtime environment for Java applications has been found\", \"Unable to find Java library\"). Covers jenv and matlab_jenv, R2025a+ dynamic loading, restart requirements based on Java load status, and release- and platform-specific reset behavior. Also handles installing OpenJDK (the MATLAB Add-Ons Explorer, Adoptium, or a command-line mpm install through matlab-core:matlab-install-products).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md",
+  "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/references/error-signatures.md",
+  "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/references/load-status-check.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/matlab-external-language-interfaces/matlab-configure-java/SKILL.md"
+ }
+}

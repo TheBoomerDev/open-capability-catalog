@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pyrevitlabs",
+ "id": "pyrevit-family-editing",
+ "version": "1.0.0",
+ "name": "family-editing",
+ "kind": "skill",
+ "license": "GPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/pyrevitlabs/pyRevit",
+  "commit": "e6d0114b9991ee1c3b228518a0eccac7f5452c31",
+  "path": "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when editing Revit families, opening from the project, parameters, types, formulas and loading back, e.g. \"add a parameter to these families\", \"create door types\", \"fix family formulas\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+ ],
+ "procedure": [
+  "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+ ],
+ "judgment": [
+  "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "pyrevitlib/pyrevit/agent/skills/family-editing/SKILL.md"
+ }
+}

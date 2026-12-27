@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-ecology-biodiversity",
+ "version": "1.0.0",
+ "name": "tooluniverse-ecology-biodiversity",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+ },
+ "family": {
+  "purpose": "Ecology, biodiversity, and conservation biology research — species identification (GBIF, NCBI Taxonomy), invasive species impact, ecosystem dynamics, conservation status (IUCN), niche ecology. Use for biodiversity questions, species comparison, invasion biology, conservation prioritization, and ecology-related literature search.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-iucn-api-key",
+   "description": "Environment variable `IUCN_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+  },
+  {
+   "concept": "env-iucn-api-key",
+   "resolved_by": "requirement:env-iucn-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-ecology-biodiversity/SKILL.md"
+ }
+}

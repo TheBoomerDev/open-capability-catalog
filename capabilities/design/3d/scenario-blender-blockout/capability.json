@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-blender-blockout",
+ "version": "1.0.0",
+ "name": "scenario-blender-blockout",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/dcc/blender/scenario-blender-blockout/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a text brief or a reference image must become a Blender blockout whose playblast guides a render-to-real video pass (a video model that takes a reference clip, such as Seedance, or the Render Video lane of the Scenario Blender Plugin): graybox or previs built for a video model, color-coded proxies at metric scale from rough to detailed, density levels from a simple shot to an expert scene with crowds, traffic and many cuts, character stand-ins chosen per video model (colored capsules, capsules with signature features, rigged gray mannequins), a camera locked to the timeline, rail or tracking camera rigs, lens per shot, framing and occlusion checks, a playblast, a hand-off sheet for the video prompt. Also when a render-to-real pass renders the proxies as boxes, reads one figure as two people, gives runners a stiff, lockstep or sliding gait, swaps a car's front and rear, drifts at the end, or the guide camera pops on a cut.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dcc/blender/scenario-blender-blockout/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dcc/blender/scenario-blender-blockout/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dcc/blender/scenario-blender-blockout/SKILL.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/audits.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/cast.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/contract.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/examples.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/handoff.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/levels.md",
+  "skills/dcc/blender/scenario-blender-blockout/references/plugin.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dcc/blender/scenario-blender-blockout/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dcc/blender/scenario-blender-blockout/SKILL.md"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "dmno-dev",
+ "id": "varlock-varlock",
+ "version": "1.0.0",
+ "name": "varlock",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/dmno-dev/varlock",
+  "commit": "19073f6becd25a7395dcd83a295b1f7a84980aa6",
+  "path": "skills/varlock/SKILL.md"
+ },
+ "family": {
+  "purpose": "Secure environment variable management with Varlock. Use when handling secrets, API keys, credentials, or any sensitive configuration. Ensures secrets are never exposed in terminal, logs, or LLM context. Provides guidance around integrating varlock into a project, reading/editing .env.schema and other .env files, using the varlock CLI, adding plugins and framework integrations. Trigger phrases include \"environment variable\", \"env var\", \"secrets\", \".env\", \"API key\", \"credentials\", \"sensitive\", \"varlock\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/varlock/SKILL.md"
+ ],
+ "procedure": [
+  "skills/varlock/SKILL.md"
+ ],
+ "judgment": [
+  "skills/varlock/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-op-token",
+   "description": "Environment variable `OP_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-xyz-api-key",
+   "description": "Environment variable `XYZ_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/varlock/SKILL.md"
+  },
+  {
+   "concept": "env-op-token",
+   "resolved_by": "requirement:env-op-token"
+  },
+  {
+   "concept": "env-xyz-api-key",
+   "resolved_by": "requirement:env-xyz-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/varlock/SKILL.md"
+ }
+}

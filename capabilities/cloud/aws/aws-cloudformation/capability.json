@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-cloudformation",
+ "version": "1.0.0",
+ "name": "aws-cloudformation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-cloudformation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Authors, validates, and troubleshoots AWS CloudFormation templates. Covers template authoring with secure defaults, local validation with either cfn-lint or cloudformation-validate, cfn-guard security and compliance checks as a recommended default, account-aware CloudFormation service pre-deployment validation, CloudFormation Express mode for faster deployments, and root-cause diagnosis of failed stacks using CloudFormation events and CloudTrail correlation. Also covers author-time template intelligence with the CloudFormation Language Server and published cloudformation-validate libraries.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-cloudformation/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-cloudformation/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-cloudformation/SKILL.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/author-cloudformation-best-practices.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/check-cloudformation-template-compliance.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/cloudformation-language-server.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/cloudformation-pre-deploy-validation.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/deploy-with-express-mode.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/lookup-resource-properties.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/persist-template-context.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/retrieve-template-context.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/security-considerations.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/template-safety-guidance.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/troubleshoot-deployment.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/troubleshoot-failed-stack.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/validate-with-cfn-lint.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/validate-with-cloudformation-validate.script.md",
+  "plugins/aws-core/skills/aws-cloudformation/references/validation-tool-selection.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-cloudformation/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-cloudformation/SKILL.md"
+ }
+}

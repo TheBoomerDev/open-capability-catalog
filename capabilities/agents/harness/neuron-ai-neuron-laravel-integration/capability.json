@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neuron-core",
+ "id": "neuron-ai-neuron-laravel-integration",
+ "version": "1.0.0",
+ "name": "neuron-laravel-integration",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neuron-core/neuron-ai",
+  "commit": "0d6a0201b5864350ec66f6acafed501fd5f634b3",
+  "path": "skills/neuron-laravel-integration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Integrate Neuron AI agents into a Laravel 13 app the framework-native way — setup checklist (App\\Neuron layout, config/neuron.php and an AIProviderManager that switches providers per environment, one migration, NeuronServiceProvider, bootstrap/app.php exception mapping, neuron:evaluate), container-built agents bound per thread with for(), thread authorization, JSON and AG-UI, CopilotKit or Vercel streaming, conversation reload, queued jobs through Reverb, a Mercure hub, a Redis SSE relay or an IQ streaming server, failed-turn recovery, a Stop button, evaluations and tests. Use this skill whenever the user mentions Neuron AI in a Laravel app, an AI chat or assistant in a Laravel project, a different AI provider per environment (Ollama locally, a hosted vendor in production), streaming an agent from a controller, CopilotKit or useChat with a Laravel backend, an agent in a queue job, Reverb, Mercure, an IQ streaming server, reloading a conversation, stopping a generation, or testing or evaluating a Laravel agent. Also trigger for NeuronServiceProvider, AIProviderManager, AIProvider::driver(), NEURON_PROVIDER, EloquentMessageStore, DatabasePersistence, RunInFlightException, retry_after, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, FakeAIProvider, or config:cache and API keys.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/neuron-laravel-integration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/neuron-laravel-integration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/neuron-laravel-integration/SKILL.md",
+  "skills/neuron-laravel-integration/references/database.md",
+  "skills/neuron-laravel-integration/references/evaluation.md",
+  "skills/neuron-laravel-integration/references/iq-stream.md",
+  "skills/neuron-laravel-integration/references/mercure.md",
+  "skills/neuron-laravel-integration/references/observability.md",
+  "skills/neuron-laravel-integration/references/redis-relay.md",
+  "skills/neuron-laravel-integration/references/reverb.md",
+  "skills/neuron-laravel-integration/references/streaming-endpoints.md",
+  "skills/neuron-laravel-integration/references/testing.md",
+  "skills/neuron-laravel-integration/references/tools.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/neuron-laravel-integration/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/neuron-laravel-integration/SKILL.md"
+ }
+}

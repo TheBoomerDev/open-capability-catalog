@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "owasp-dep-scan",
+ "id": "dep-scan-depscan-change-risk",
+ "version": "1.0.0",
+ "name": "depscan-change-risk",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/owasp-dep-scan/dep-scan",
+  "commit": "b57422a56754b63c794611882d221123c7afc05e",
+  "path": "agent-plugin/skills/depscan-change-risk/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reports what changed between two dep-scan scans, builds or source revisions and whether it made things worse: the MCP diff_scans tool or a fresh scan pair for findings, dosai diff for .NET data-flow deltas, atom-tools drift for flow-level risk deltas with a pass or fail gate, and blint diff for binary hardening regressions. Use for pull-request and release questions such as \"did this change add exposure\", \"what new findings did this introduce\", or \"did the new build lose hardening\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-plugin/skills/depscan-change-risk/SKILL.md"
+ ],
+ "procedure": [
+  "agent-plugin/skills/depscan-change-risk/SKILL.md"
+ ],
+ "judgment": [
+  "agent-plugin/skills/depscan-change-risk/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-plugin/skills/depscan-change-risk/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-plugin/skills/depscan-change-risk/SKILL.md"
+ }
+}

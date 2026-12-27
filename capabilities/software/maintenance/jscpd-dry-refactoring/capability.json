@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "kucherenko",
+ "id": "jscpd-dry-refactoring",
+ "version": "1.0.0",
+ "name": "dry-refactoring",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/kucherenko/jscpd",
+  "commit": "4a1b7803877da3e38e48976b4cc345dc3c653dd9",
+  "path": "skills/dry-refactoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guided workflow to eliminate copy-paste duplication detected by jscpd. Refactor exact, renamed and near-miss clones using extract function, parameterize, module, constant, or base class strategies, starting from the hotspots the summary ranks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dry-refactoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dry-refactoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dry-refactoring/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dry-refactoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dry-refactoring/SKILL.md"
+ },
+ "related": [
+  "jscpd-jscpd"
+ ]
+}

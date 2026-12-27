@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "atlassian",
+ "id": "atlassian-assess-release",
+ "version": "1.0.0",
+ "name": "assess-release",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/atlassian/atlassian-mcp-server",
+  "commit": "1b4f2d5304589c9a562753850150843bb4fea2a5",
+  "path": "skills/assess-release/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess whether a release, fix version or milestone is ready to ship using Teamwork Graph across Jira, Projects, Confluence, connected code, deployments and chat. Answers in the conversation first with a rule-based verdict (Ready, Ready with conditions or Not ready), linked blockers, readiness by area, open work, decisions and recorded owners, and evidence gaps. Offers the existing HTML report on request and publication only when Atlassian Artifacts is available and requested. Use for release readiness, a go or no-go view, or /assess-release. For dependencies alone, use dependency-map. For goal health, use status-check. For shipped changes, use release-notes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/assess-release/SKILL.md"
+ ],
+ "procedure": [
+  "skills/assess-release/SKILL.md"
+ ],
+ "judgment": [
+  "skills/assess-release/SKILL.md",
+  "skills/assess-release/references/collection.md",
+  "skills/assess-release/references/hand-built.md",
+  "skills/assess-release/references/readiness-rules.md",
+  "skills/assess-release/references/report-export.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/assess-release/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/assess-release/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-drive",
+ "version": "1.0.0",
+ "name": "unifi-drive",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-drive/skills/unifi-drive/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read UniFi Drive storage on a UniFi NAS (UNAS) — storage pools, RAID state, disk SMART health and shared drives — and manage its file services and NFS client connections with preview-first writes. Use for NAS capacity, disk health, SMB, NFS or Time Machine, and NFS mounts; use unifi-drive-setup for a missing host or a login failure.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-drive/skills/unifi-drive/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-drive/skills/unifi-drive/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-drive/skills/unifi-drive/SKILL.md",
+  "plugins/unifi-drive/skills/unifi-drive/references/drive-tools.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-drive/skills/unifi-drive/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-drive/skills/unifi-drive/SKILL.md"
+ }
+}

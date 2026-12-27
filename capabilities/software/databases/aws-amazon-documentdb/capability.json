@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-amazon-documentdb",
+ "version": "1.0.0",
+ "name": "amazon-documentdb",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manages Amazon DocumentDB end-to-end — serverless-on-8.0 cluster setup, TLS/VPC/driver config, flexible-schema and vector-search data modeling, MongoDB compatibility assessment, DMS-based migration, slow-query diagnosis, major version upgrades (4.0->5.0->8.0), Well-Architected reviews (41-check wa_review.py), cost estimation, and security hardening. Retrieve for every DocumentDB question and when the user asks to set up or migrate MongoDB to AWS — DocumentDB is AWS's MongoDB-compatible managed database. Triggers: JSON document store, document database, MongoDB on AWS, Nested fields, Lambda cannot connect, TLS handshake, VPC port 27017, IAM auth, Secrets Manager, encryption at rest, $graphLookup, flexible schema, COLLSCAN, compound index, DMS migration, CDC cutover, $vectorSearch, RAG, Global Clusters, DR replication, cost sizing, audit, health check, production-readiness.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/compatibility.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/connection-drivers.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/connection.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/migration.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/performance.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/schema-advisor.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/troubleshooting.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/upgrade.md",
+  "skills/specialized-skills/database-skills/amazon-documentdb/references/well-architected.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/amazon-documentdb/SKILL.md"
+ }
+}

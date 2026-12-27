@@ -1,7 +1,7 @@
 # Product and delivery
-> a13b4e5286f4 | 327 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
+> f9b20dc2dc43 | 350 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
 
-## delivery/discovery (49) — Discovery and research with users
+## delivery/discovery (63) — Discovery and research with users
 clarify-before-building — Finds out what is wanted and why before building, with only the questions that matter and a recommendation…
 discover-product — Finds out whether a problem deserves a solution and what to test first, with interviews, assumptions and…
 savia-skill-product-discovery — JTBD and PRD analysis before breaking PBIs down.
@@ -20,16 +20,17 @@ savia-command-sprint-retro — Generates the retrospective template with the spr
 savia-skill-pbi-decomposition — Breaks a PBI or user story down into tasks and estimates the hours.
 savia-skill-azure-devops-queries — WIQL queries, work item updates and sprint data in Azure DevOps.
 count-working-days — Counts the working days between two dates, or finds the date a number of working days away, leaving out…
-## delivery/tracking (17) — Status, metrics and reports
+## delivery/tracking (23) — Status, metrics and reports
 savia-command-kpi-dashboard — Shows the full dashboard with every KPI defined for the team.
 savia-skill-weekly-report — Generates the project's weekly status report.
 savia-skill-executive-reporting — Generates a multi-project executive report for management.
-## delivery/portfolio (24) — Projects, portfolio and risk
+## delivery/portfolio (25) — Projects, portfolio and risk
 savia-skill-capacity-planning — Calculates team capacity for a sprint or period.
 savia-command-risk-log — Structured project risk register with likelihood, impact, mitigation and risk burndown.
-## delivery/decisions (14) — Decisions
+## delivery/decisions (15) — Decisions
 ask-for-a-decision — Presents a pending decision so it can be resolved in a minute and with knowledge. Use it when an agent or…
 savia-command-adr-create — Creates an Architecture Decision Record for an important architectural decision, with sequential numbering…
 decide-with-reviewable-evidence — Records a decision with its evidence for and against, its validity and what would change it. Use it for…
-## delivery/collaboration (98) — Meetings, messages and calendars
+## delivery/collaboration (99) — Meetings, messages and calendars
 organise-an-office — Organises everyday administration: inbox and calendar, file naming, invoice processing, expense reports,…
+savia-command-savia-send — Sends a direct message in Company Savia, with end-to-end encryption and priority.

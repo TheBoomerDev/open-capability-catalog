@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "tconbeer",
+ "id": "harlequin-harlequin",
+ "version": "1.0.0",
+ "name": "harlequin",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/tconbeer/harlequin",
+  "commit": "5a2dc61bd54583512840f608486a51b55292b62e",
+  "path": "src/harlequin/hsql/skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run SQL against any database from the command line with hsql, Harlequin's headless SQL client — execute a query or a .sql file, inspect a database's schemas, tables and columns, read the history of queries run against it, export results as CSV/JSON/Parquet, and read or write harlequin.toml profiles. Covers DuckDB, SQLite, Postgres, MySQL and other Harlequin adapters. Use whenever the work involves running SQL, finding out what is in a database, checking a connection string or DSN, a .sql file, or a config file for a database connection — including when the user never says \"hsql\" or \"harlequin\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src/harlequin/hsql/skill/SKILL.md"
+ ],
+ "procedure": [
+  "src/harlequin/hsql/skill/SKILL.md"
+ ],
+ "judgment": [
+  "src/harlequin/hsql/skill/SKILL.md",
+  "src/harlequin/hsql/skill/references/config.md",
+  "src/harlequin/hsql/skill/references/queries.md",
+  "src/harlequin/hsql/skill/references/scripting.md",
+  "src/harlequin/hsql/skill/references/sessions.md",
+  "src/harlequin/hsql/skill/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src/harlequin/hsql/skill/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src/harlequin/hsql/skill/SKILL.md"
+ }
+}

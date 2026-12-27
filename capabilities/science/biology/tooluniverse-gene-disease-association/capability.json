@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-gene-disease-association",
+ "version": "1.0.0",
+ "name": "tooluniverse-gene-disease-association",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+ },
+ "family": {
+  "purpose": "Gene-disease association analysis across DisGeNET, OpenTargets, Monarch, OMIM, GenCC, Orphanet, Gene2Phenotype (G2P). Cross-references multiple sources for evidence-graded association reports with concordance scoring (5/5 sources agree → strong, 1/5 → weak). Use for 'which diseases is gene X associated with' or 'which genes cause disease Y' queries with quantitative confidence, including clinical-panel-based curation (developmental disorders, cancer, cardiac, skeletal, eye, skin panels).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-disgenet-api-key",
+   "description": "Environment variable `DISGENET_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-omim-api-key",
+   "description": "Environment variable `OMIM_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+  },
+  {
+   "concept": "env-disgenet-api-key",
+   "resolved_by": "requirement:env-disgenet-api-key"
+  },
+  {
+   "concept": "env-omim-api-key",
+   "resolved_by": "requirement:env-omim-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-gene-disease-association/SKILL.md"
+ },
+ "related": [
+  "tooluniverse-disease-research",
+  "tooluniverse-drug-target-validation",
+  "tooluniverse-rare-disease-diagnosis"
+ ]
+}

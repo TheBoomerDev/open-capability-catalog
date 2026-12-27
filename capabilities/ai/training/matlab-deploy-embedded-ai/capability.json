@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-deploy-embedded-ai",
+ "version": "1.0.0",
+ "name": "matlab-deploy-embedded-ai",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploy AI models to embedded hardware using MathWorks tools (MATLAB, Simulink, Embedded Coder). Covers two workflow patterns: (1) MathWorks-native or imported models rebuilt as dlnetwork for lean hardware, (2) direct C/C++ code generation from PyTorch and LiteRT models. Both patterns support all targets (Cortex-M/A/R, x86, GPU). Trigger when: user wants to deploy AI to embedded targets; generate C/CUDA from neural networks; compress AI models for MCU; integrate AI in Simulink for system-level simulation; import PyTorch/ONNX/TensorFlow models for embedded deployment; optimize AI for resource-constrained hardware; or use loadPyTorchExportedProgram, loadLiteRTModel, importNetworkFromPyTorch, importNetworkFromONNX, importNetworkFromTensorFlow, importNetworkFromKeras, dlquantizer, exportNetworkToSimulink, or Embedded Coder with AI models.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/codegen-embedded.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression-classical-ml.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression-decision.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression-projection.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression-pruning.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression-quantization.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/compression.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/custom-layers-codegen.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/data-preparation.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/native-rebuild-patterns.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/native-rebuild-preparation.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/placeholder-blocks.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/simulink-integration.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/troubleshooting.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern1/workflow.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern2/architecture-patterns.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern2/coder-configuration.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern2/pytorch-export.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern2/troubleshooting.md",
+  "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/references/pattern2/verification-testing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/ai-and-statistics/matlab-deploy-embedded-ai/SKILL.md"
+ }
+}

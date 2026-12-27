@@ -1,0 +1,102 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-experience-lwc-generate",
+ "version": "1.0.0",
+ "name": "experience-lwc-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Lightning Web Components with PICKLES methodology and 165-point scoring. Use this skill when the user creates or edits LWC components, builds wire service patterns, or writes Jest tests for LWC. TRIGGER when: user creates/edits LWC components, touches lwc/**/*.js, .html, .css, .js-meta.xml files, or asks about wire service, SLDS, or Jest LWC tests. DO NOT TRIGGER when: Apex classes (use platform-apex-generate), Aura components, or Visualforce.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: Apex classes (use platform-apex-generate), Aura components, or Visualforce."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/accessibility-guide.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/advanced-features.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/async-notification-patterns.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/cli-commands.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/component-patterns.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/flow-integration-guide.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/jest-testing.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/lms-guide.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/lwc-best-practices.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/performance-guide.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/scoring-and-testing.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/slds-design-guide.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/state-management.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/template-anti-patterns.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-generate/references/triangle-pattern.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../automation-flow-generate/SKILL.md, ../platform-apex-generate/SKILL.md, ../platform-apex-test-run/SKILL.md, ../platform-metadata-deploy/SKILL.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/experience-lwc/skills/experience-lwc-generate/SKILL.md"
+ }
+}

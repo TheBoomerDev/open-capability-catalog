@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sceneview",
+ "id": "sceneview-web",
+ "version": "1.0.0",
+ "name": "sceneview-web",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/sceneview/sceneview",
+  "commit": "521c21ebf86cc596f1fa19deeb3035db2e8a768c",
+  "path": "agents/sceneview-web/SKILL.md"
+ },
+ "family": {
+  "purpose": "Show 3D models in a web page or a React app with SceneView for Web, a viewer over Filament.js (WebGL2/WASM), the rendering engine of SceneView Android. Use whenever the user asks for \"3D in the browser\", \"a web model viewer\", \"a product configurator\", a GLB, glTF, 3MF or Gaussian splat on a page, and the dependency is `sceneview-web`, `sceneview.js` or their CDN scripts. It has no AR and no VR. For Jetpack Compose use the `sceneview` skill. SceneView for SwiftUI is end of life at 4.68.0. Skip for raw Three.js / Babylon.js / model-viewer / A-Frame work.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip for raw Three.js / Babylon.js / model-viewer / A-Frame work."
+  ]
+ },
+ "semantics": [
+  "agents/sceneview-web/SKILL.md"
+ ],
+ "procedure": [
+  "agents/sceneview-web/SKILL.md"
+ ],
+ "judgment": [
+  "agents/sceneview-web/SKILL.md",
+  "agents/sceneview-web/references/cheatsheet.md",
+  "agents/sceneview-web/references/migration.md",
+  "agents/sceneview-web/references/recipes.md",
+  "agents/sceneview-web/references/splats-and-picking.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agents/sceneview-web/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agents/sceneview-web/SKILL.md"
+ }
+}

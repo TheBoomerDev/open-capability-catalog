@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gravitational",
+ "id": "teleport-investigate",
+ "version": "1.0.0",
+ "name": "teleport-investigate",
+ "kind": "skill",
+ "license": "AGPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/gravitational/teleport",
+  "commit": "1283425b60ec5f60d509ba4c791183d452923ff7",
+  "path": "skills/teleport-investigate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when investigating identity or resource activity in a Teleport cluster. Covers `tctl investigate` filter semantics, fast facet-only exploration, custom Lucene query construction, and token-efficient parsing patterns.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/teleport-investigate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/teleport-investigate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/teleport-investigate/SKILL.md",
+  "skills/teleport-investigate/references/EXPERIENCE.md",
+  "skills/teleport-investigate/references/QUERY.md",
+  "skills/teleport-investigate/references/SCHEMA.md",
+  "skills/teleport-investigate/references/SECURITY.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/teleport-investigate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/teleport-investigate/SKILL.md"
+ }
+}

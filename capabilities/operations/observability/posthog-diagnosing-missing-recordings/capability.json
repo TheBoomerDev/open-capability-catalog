@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-diagnosing-missing-recordings",
+ "version": "1.0.0",
+ "name": "diagnosing-missing-recordings",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses why a session recording is missing or was not captured. Use when a user asks why a session has no replay, why recordings aren't appearing, or wants to troubleshoot session replay capture issues for a specific session ID or across their project. Covers SDK diagnostic signals, project settings, sampling, triggers, ad blockers, and quota/billing scenarios.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md"
+ ],
+ "procedure": [
+  "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md"
+ ],
+ "judgment": [
+  "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md",
+  "products/session_replay/skills/diagnosing-missing-recordings/references/diagnosis-logic.md",
+  "products/session_replay/skills/diagnosing-missing-recordings/references/diagnostic-signals.md",
+  "products/session_replay/skills/diagnosing-missing-recordings/references/examples.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/session_replay/skills/diagnosing-missing-recordings/SKILL.md"
+ }
+}

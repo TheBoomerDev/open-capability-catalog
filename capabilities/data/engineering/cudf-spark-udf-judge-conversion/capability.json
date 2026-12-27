@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "cudf-spark-udf-judge-conversion",
+ "version": "1.0.0",
+ "name": "udf-judge-conversion",
+ "kind": "skill",
+ "license": "CC-BY-4.0 AND Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/cudf-spark",
+  "commit": "f7b19f8b4c0869b8bf33afec524ea94ae5be9d5b",
+  "path": "skills/udf-judge-conversion/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reviews generated UDF tests and GPU/SQL implementations for robustness, anti-cheating, and GPU execution integrity. Use when the user requests a judge/review-agent pass, or when manually reviewing a completed conversion.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/udf-judge-conversion/SKILL.md"
+ ],
+ "procedure": [
+  "skills/udf-judge-conversion/SKILL.md"
+ ],
+ "judgment": [
+  "skills/udf-judge-conversion/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/udf-judge-conversion/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/udf-judge-conversion/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elvisun",
+ "id": "newsjack-citation-foodchain",
+ "version": "1.0.0",
+ "name": "citation-foodchain",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/elvisun/newsjack",
+  "commit": "48e6e82083657ef140d86a1e276e58d541c42bfe",
+  "path": "plugins/newsjack/skills/citation-foodchain/SKILL.md"
+ },
+ "family": {
+  "purpose": "Trace where an AI answer's information actually comes from. Split the answer into claims, check which cited page really supports each one, then follow every page's own sources hop by hop — press release, wire, outlet, Wikipedia, Reddit, content farm — until you reach the root. AI sources are a food chain; first-degree citations only show the last link. Also finds the exact page that introduced a wrong fact about you.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/newsjack/skills/citation-foodchain/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/newsjack/skills/citation-foodchain/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/newsjack/skills/citation-foodchain/SKILL.md",
+  "plugins/newsjack/skills/citation-foodchain/references/evidence-signals.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/newsjack/skills/citation-foodchain/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/newsjack/skills/citation-foodchain/SKILL.md"
+ }
+}

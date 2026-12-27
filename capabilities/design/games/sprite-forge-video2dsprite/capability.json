@@ -1,0 +1,98 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "0x0funky",
+ "id": "sprite-forge-video2dsprite",
+ "version": "1.0.0",
+ "name": "video2dsprite",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/0x0funky/agent-sprite-forge",
+  "commit": "d8a39eb98e0ce78d101f70b383ac660b5221348b",
+  "path": "skills/video2dsprite/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn one approved master still into a character's whole animated sprite set - one image-to-video clip per action (idle, walk, run, attack, jump, hurt, cast and so on), all from that still, generated through generate2dmedia route_media.py (the xAI API when a key is configured, else the local Grok CLI) - then gate each take, key it with a soft matte, register it to the master, pick loops or retime actions, finish (HD by default, pixel on request) and package fixed-canvas frames, alpha WebM, packed MP4 for iPhone and a PNG fallback with engine metadata and a JS runtime. Also processes a supplied clip. Use for character and creature animation, fluid motion and any video-to-sprite work. Not for FX, icon or prop sheets (generate2dsprite), maps or plate loops (generate2dmap), code-drawn animation (codeart2d, only on request) or calling a video API by itself (generate2dmedia).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for FX, icon or prop sheets (generate2dsprite), maps or plate loops (generate2dmap), code-drawn animation (codeart2d, only on request) or calling a video API by itself (generate2dmedia)."
+  ]
+ },
+ "semantics": [
+  "skills/video2dsprite/SKILL.md"
+ ],
+ "procedure": [
+  "skills/video2dsprite/SKILL.md"
+ ],
+ "judgment": [
+  "skills/video2dsprite/SKILL.md",
+  "skills/video2dsprite/references/animation-review.md",
+  "skills/video2dsprite/references/finishing.md",
+  "skills/video2dsprite/references/matte.md",
+  "skills/video2dsprite/references/motion-prompts.md",
+  "skills/video2dsprite/references/pipeline.md",
+  "skills/video2dsprite/references/prompt-rules.md",
+  "skills/video2dsprite/references/sprite-set.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ark-api-key",
+   "description": "Environment variable `ARK_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-xai-api-key",
+   "description": "Environment variable `XAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/video2dsprite/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ark-api-key",
+   "resolved_by": "requirement:env-ark-api-key"
+  },
+  {
+   "concept": "env-xai-api-key",
+   "resolved_by": "requirement:env-xai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/video2dsprite/SKILL.md"
+ },
+ "related": [
+  "sprite-forge-generate2dmap",
+  "sprite-forge-generate2dsprite"
+ ]
+}

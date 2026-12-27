@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "frappe",
+ "id": "frappe-builder-frappe-builder",
+ "version": "1.0.0",
+ "name": "frappe-builder",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/frappe/builder",
+  "commit": "1279210381e20ab155b69c3e8592b61f6d5c1174",
+  "path": "skills/frappe-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manage a Frappe Builder website from outside the editor when the site runs the Builder app. Use to create, edit or publish Builder pages and components, retheme, add data-driven or dynamic-route pages, forms and page scripts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/frappe-builder/SKILL.md"
+ ],
+ "procedure": [
+  "skills/frappe-builder/SKILL.md"
+ ],
+ "judgment": [
+  "skills/frappe-builder/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/frappe-builder/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/frappe-builder/SKILL.md"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "moonrepo",
+ "id": "moon-debug-task",
+ "version": "1.0.0",
+ "name": "debug-task",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/moonrepo/moon",
+  "commit": "17c65128456a3eaa868246e3ce724582b4ec436a",
+  "path": "skills/debug-task/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose and fix moon tasks that are broken, misconfigured, or behaving unexpectedly. Use this skill when a moon task is failing, not running, skipped, hanging, producing stale or wrong output, cached when it shouldn't be, re-running every time, or missing outputs after a cache hit. Also covers pipeline hangs, tasks that only work in CI but not locally (or vice versa), tasks skipped or selected by --affected, --affected-depth, --dependents, or --no-dependencies, and task inheritance not applying to a project. Activate on any mention of \"moon run\" or \"moon task\" combined with a problem — errors, stale cache, missing outputs, wrong results, \"nothing to do\", or unexpected behavior. Also use for task options (persistent, runInCI, onFailure, envOverride, affectedFiles, lock, timeout, outputStyle, cacheLifetime), affectedOnly inputs, task checks, cleanup and wait dependencies, and project-level taskOptions. Not for creating new tasks, setting up workspaces, configuring toolchains, or learning moon concepts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for creating new tasks, setting up workspaces, configuring toolchains, or learning moon concepts."
+  ]
+ },
+ "semantics": [
+  "skills/debug-task/SKILL.md"
+ ],
+ "procedure": [
+  "skills/debug-task/SKILL.md"
+ ],
+ "judgment": [
+  "skills/debug-task/SKILL.md",
+  "skills/debug-task/references/cache-issues.md",
+  "skills/debug-task/references/config-mistakes.md",
+  "skills/debug-task/references/decision-tree.md",
+  "skills/debug-task/references/environment-debug.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires moon >= 3.0.0 CLI installed and a configured moon workspace."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/debug-task/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/debug-task/SKILL.md"
+ }
+}

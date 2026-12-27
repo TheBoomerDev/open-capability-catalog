@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "deepset-ai",
+ "id": "haystack-langchain-to-haystack",
+ "version": "1.0.0",
+ "name": "langchain-to-haystack",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/deepset-ai/haystack",
+  "commit": "604d2963c9cbb635af8f9d08dd5cb7aeb965c596",
+  "path": "skills/langchain-to-haystack/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrates LangChain or LangGraph code to Haystack. Use when the user asks to migrate, port, convert or rewrite LangChain or LangGraph code to Haystack, or to replace LangChain with Haystack. Covers agents (`create_agent`, `create_react_agent`, `AgentExecutor`), graphs and workflows built with `StateGraph`, and chains (`LLMChain`, LCEL chains written with `|`, `RetrievalQA`). Old LangChain 0.x code with memory classes is covered too. First writes a short spec of what the code does and waits for the user's approval. Then builds the Haystack `Agent` or `Pipeline` from the approved spec and reports what was built and what was not.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/langchain-to-haystack/SKILL.md"
+ ],
+ "procedure": [
+  "skills/langchain-to-haystack/SKILL.md"
+ ],
+ "judgment": [
+  "skills/langchain-to-haystack/SKILL.md",
+  "skills/langchain-to-haystack/references/agent-or-pipeline.md",
+  "skills/langchain-to-haystack/references/chat-models.md",
+  "skills/langchain-to-haystack/references/concept-mapping.md",
+  "skills/langchain-to-haystack/references/document-search.md",
+  "skills/langchain-to-haystack/references/gaps.md",
+  "skills/langchain-to-haystack/references/graphs.md",
+  "skills/langchain-to-haystack/references/legacy-langchain.md",
+  "skills/langchain-to-haystack/references/live-runs.md",
+  "skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md",
+  "skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md",
+  "skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md",
+  "skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md",
+  "skills/langchain-to-haystack/references/spec-examples/ticket-triage.md",
+  "skills/langchain-to-haystack/references/spec-format.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/langchain-to-haystack/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/langchain-to-haystack/SKILL.md"
+ }
+}

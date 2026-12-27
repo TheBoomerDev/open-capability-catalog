@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bex-co",
+ "id": "beancount-importer-author",
+ "version": "1.0.0",
+ "name": "beancount-importer-author",
+ "kind": "skill",
+ "license": "MIT-0",
+ "origin": {
+  "repository": "https://github.com/bex-co/beancount-io",
+  "commit": "b8e0180ee07735bde9501a29efe98587659b256d",
+  "path": "skills/beancount-importer-author/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write or repair a reusable Beangulp importer from a sample bank export for a local ledger, with reviewed golden files and a passing test harness. Use when a source needs a tested Python importer or its format changed, e.g. \"write a beangulp importer for my bank's CSV\" or \"my importer broke after the bank renamed its columns\". Wire the confirmed runner through bea ingest; keep generate/test in the authoring project. Skip one-off imports, reconciliation, finance-app migration, ledger writes, and ledgers hosted on Beancount.io.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip one-off imports, reconciliation, finance-app migration, ledger writes, and ledgers hosted on Beancount.io."
+  ]
+ },
+ "semantics": [
+  "skills/beancount-importer-author/SKILL.md"
+ ],
+ "procedure": [
+  "skills/beancount-importer-author/SKILL.md"
+ ],
+ "judgment": [
+  "skills/beancount-importer-author/SKILL.md",
+  "skills/beancount-importer-author/references/beangulp-api.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/beancount-importer-author/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/beancount-importer-author/SKILL.md"
+ }
+}

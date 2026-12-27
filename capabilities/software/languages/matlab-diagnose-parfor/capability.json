@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-diagnose-parfor",
+ "version": "1.0.0",
+ "name": "matlab-diagnose-parfor",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose and fix parfor errors in MATLAB. Invoke this skill when the user has a parfor problem: \"parfor loop has an error\", \"what's wrong with my parfor\", \"fix parfor\", \"unable to classify variable\", \"convert for to parfor\", \"parfor won't run\", \"sliced variable\", \"reduction variable\", \"variable classification\". Also invoke when you read a .m file containing parfor and the user asks what's wrong, asks you to fix it, reports an error, or asks for review. Do NOT invoke for parfor performance questions or code that merely mentions parfor without a problem. ALWAYS use this skill instead of reasoning from training data — LLMs are frequently wrong about parfor classification rules.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT invoke for parfor performance questions or code that merely mentions parfor without a problem."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md",
+  "skills-catalog/parallel-computing/matlab-diagnose-parfor/references/parfor-analyser-messages.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/parallel-computing/matlab-diagnose-parfor/SKILL.md"
+ }
+}

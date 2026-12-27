@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "espressif",
+ "id": "esp-dl-espdl-quantize",
+ "version": "1.0.0",
+ "name": "espdl-quantize",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/espressif/esp-dl",
+  "commit": "ffd9cbc4ca4cf31e9b3613b817ee06f45fe66c30",
+  "path": "tools/agents/skills/espdl-quantize/SKILL.md"
+ },
+ "family": {
+  "purpose": "Iteratively tune esp-ppq QuantizationSetting to recover post-quantization accuracy on ESP-DL targets. Drives a closed loop of \"baseline -> calibration × TQT(default) cartesian product -> distribution-aware residual fixes -> agent-driven open exploration -> re-evaluate\" in the current Python environment, using a minimal user contract (calib dataloader + evaluate function). Generic across architectures (ResNet / EfficientNet / ViT / DETR / YOLO / LSTM and any esp-ppq-supported graph) — the search procedure is distribution-driven and does not depend on a specific network family. Method ordering is accuracy-first with a soft penalty for passes that slow down on-device inference; once the prescribed Phase-1/2/3 sequence exhausts, the skill hands control to the agent (Phase 5) with a structured history of improving levers + the per-iteration error artifacts to read, so the agent can compose multi-knob iterations (lever stacking, calibration cross-pollination, ablation, cost-trim) without a rigid template. LSQ on POWER_OF_2 targets is auto-disabled (silent degenerate; use TQT instead) and esp32p4 layer-wise equalization is warn-only (esp-ppq officially \"Not recommend\" for per-channel weights but empirically can still help on some models). Use this skill whenever the user wants to improve a quantized esp-dl/.espdl model's accuracy, debug high quantization error, choose between calibration algorithms, decide on equalization / bias correction / weight split / mixed precision / TQT / blockwise reconstruction settings, or run an automated search over esp-ppq quantization options. Also triggers for \"esp-ppq 量化调参\", \"降低量化误差\", \"Layerwise quantization error 分析\", \"QuantizationSettingFactory.espdl_setting 怎么调\", \"混合精度量化\", \"量化精度恢复\", \"espdl 量化优化\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "tools/agents/skills/espdl-quantize/SKILL.md"
+ ],
+ "procedure": [
+  "tools/agents/skills/espdl-quantize/SKILL.md"
+ ],
+ "judgment": [
+  "tools/agents/skills/espdl-quantize/SKILL.md",
+  "tools/agents/skills/espdl-quantize/references/contract.md",
+  "tools/agents/skills/espdl-quantize/references/decision_playbook.md",
+  "tools/agents/skills/espdl-quantize/references/ppq_methods.md",
+  "tools/agents/skills/espdl-quantize/references/setting_json_schema.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "tools/agents/skills/espdl-quantize/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "tools/agents/skills/espdl-quantize/SKILL.md"
+ }
+}

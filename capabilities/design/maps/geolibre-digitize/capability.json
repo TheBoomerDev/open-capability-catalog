@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "opengeos",
+ "id": "geolibre-digitize",
+ "version": "1.0.0",
+ "name": "geolibre-digitize",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/opengeos/GeoLibre",
+  "commit": "df6d6be3b71876bb8e5a73f8e55166e5f5914f9b",
+  "path": "skills/geolibre-digitize/SKILL.md"
+ },
+ "family": {
+  "purpose": "Digitize map features (buildings, roads, land use, points) from satellite or aerial imagery by tracing them live in GeoLibre's Geo Editor, in a visible browser the user can watch and take over. Use for requests to digitize, trace or map the buildings or roads of a place, OSM-style mapping from a basemap, or a demo or recording of AI-assisted digitizing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/geolibre-digitize/SKILL.md"
+ ],
+ "procedure": [
+  "skills/geolibre-digitize/SKILL.md"
+ ],
+ "judgment": [
+  "skills/geolibre-digitize/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/geolibre-digitize/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/geolibre-digitize/SKILL.md"
+ }
+}
