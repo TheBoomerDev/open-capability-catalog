@@ -1,0 +1,97 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "resolve-time-window",
+  "version": "1.0.0",
+  "name": "Turn “last quarter” into dates",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "dates",
+    "period",
+    "quarter",
+    "time-zone",
+    "calendar"
+  ],
+  "related": [
+    "count-working-days",
+    "query-table"
+  ],
+  "tool": {
+    "usage": "WINDOW [--today YYYY-MM-DD] [--zone ZONE] [--week-starts sunday] [--fiscal MONTH]",
+    "sample": [
+      "el trimestre pasado",
+      "--today",
+      "2026-12-27",
+      "--zone",
+      "Europe/Madrid"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Convertir «el trimestre pasado» en fechas",
+      "purpose": "Convierte una expresión de tiempo en español o inglés en primer y último día exactos: el trimestre pasado, lo que va de mes, los últimos 30 días, la semana pasada; con zona horaria, inicio de semana y ejercicio fiscal. Antes de filtrar un informe o una consulta por un periodo relativo."
+    }
+  },
+  "family": {
+    "purpose": "Turns a time expression in English or Spanish into exact first and last day: last quarter, this month so far, last 30 days, Q3 2026, la semana pasada; with time zone, first day of the week and business year. Use it before filtering a report or a query by a relative period (date range, time window, relative date, calendar).",
+    "inputs": [
+      "The expression, and the time zone of whoever asks"
+    ],
+    "outputs": [
+      "First and last day, how it was read, and the instants to filter by"
+    ],
+    "exclusions": [
+      "Counting working days: use count-working-days",
+      "Vague expressions such as “recently”"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-illustration-ink-sketch",
+ "version": "1.0.0",
+ "name": "illustration-ink-sketch",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/illustration/illustration-ink-sketch/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draws hand-inked cartoon critters and living objects as SVG cards (480x360), each acting out a coding or design idea. Identified by thick black brush-pen outlines that swell and taper and break into separate strokes, loose marker-and-watercolour fills that slip past the line, diagonal hatching instead of solid shadow, huge googly eyes with two specular dots, and stray ink hairs and flecks, in tomato red, leaf green, sunflower yellow, sky blue and teal on white. Covers palette, brush numbers, mascot construction (eyes, blush, mouths, 3-finger hands), props, ground patches and a tested, seeded brush kit. Use when asked for ink sketch, hand-drawn, brush pen, sketchy, doodle, marker or watercolour-cartoon illustrations, googly-eyed mascots or critters, playful empty states, onboarding, 404 or error pages, loading states, blog headers, feature spots or marketing cards.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/illustration/illustration-ink-sketch/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/illustration/illustration-ink-sketch/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/illustration/illustration-ink-sketch/SKILL.md",
+  "agent-skills/illustration/illustration-ink-sketch/references/craft.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/illustration/illustration-ink-sketch/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/illustration/illustration-ink-sketch/SKILL.md"
+ }
+}

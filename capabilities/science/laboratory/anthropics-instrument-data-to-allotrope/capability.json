@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-instrument-data-to-allotrope",
+ "version": "1.0.0",
+ "name": "instrument-data-to-allotrope",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+  "path": "bio-research/skills/instrument-data-to-allotrope/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert laboratory instrument output files (PDF, CSV, Excel, TXT) to Allotrope Simple Model (ASM) JSON format or flattened 2D CSV. Use this skill when scientists need to standardize instrument data for LIMS systems, data lakes, or downstream analysis. Supports auto-detection of instrument types. Outputs include full ASM JSON, flattened CSV for easy import, and exportable Python code for data engineers. Common triggers include converting instrument files, standardizing lab data, preparing data for upload to LIMS/ELN systems, or generating parser code for production pipelines.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "bio-research/skills/instrument-data-to-allotrope/SKILL.md"
+ ],
+ "procedure": [
+  "bio-research/skills/instrument-data-to-allotrope/SKILL.md"
+ ],
+ "judgment": [
+  "bio-research/skills/instrument-data-to-allotrope/SKILL.md",
+  "bio-research/skills/instrument-data-to-allotrope/references/asm_schema_overview.md",
+  "bio-research/skills/instrument-data-to-allotrope/references/field_classification_guide.md",
+  "bio-research/skills/instrument-data-to-allotrope/references/flattening_guide.md",
+  "bio-research/skills/instrument-data-to-allotrope/references/supported_instruments.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States in accounting and labour matters: adapt rules and deadlines to your country."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "bio-research/skills/instrument-data-to-allotrope/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "bio-research/skills/instrument-data-to-allotrope/SKILL.md"
+ }
+}

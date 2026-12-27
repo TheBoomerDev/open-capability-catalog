@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-scroll-3d-scene-tour",
+ "version": "1.0.0",
+ "name": "scroll-3d-scene-tour",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/3d/scroll-3d-scene-tour/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn any Three.js 3D scene into an editorial scroll-driven multi-chapter tour where scrolling smoothly glides the camera through distinct parts of the scene with per-chapter focal lengths, shallow-focus depth-of-field, continuous time-of-day mood morphing, alternating frosted glass cards, vertical chapter rail, and instant Free Orbit handoff. Use when the user asks to scroll through different parts of a 3D site, add scrollytelling camera chapters to a 3D scene, or shift lighting/time-of-day as you scroll.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/3d/scroll-3d-scene-tour/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/3d/scroll-3d-scene-tour/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/3d/scroll-3d-scene-tour/SKILL.md",
+  "agent-skills/3d/scroll-3d-scene-tour/references/camera-choreography.md",
+  "agent-skills/3d/scroll-3d-scene-tour/references/chapters-and-ui.md",
+  "agent-skills/3d/scroll-3d-scene-tour/references/mood-and-dof-transitions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/3d/scroll-3d-scene-tour/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/3d/scroll-3d-scene-tour/SKILL.md"
+ }
+}

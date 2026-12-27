@@ -1,12 +1,12 @@
 # Law and taxes
-> b7abe2430904 | 477 Capabilities | entry points only; `map law/<subdomain>` lists the rest
+> ab0be0faa4ca | 486 Capabilities | entry points only; `map law/<subdomain>` lists the rest
 
-## law/general (46) — Law in force and method
+## law/general (51) — Law in force and method
 check-law-in-force — Finds the applicable rule, its text in force on the date that matters and its changes, in the BOE, EUR-Lex…
 prepare-a-notarial-act — Prepares what a notary or registry needs: identity, capacity, powers, title, charges and documents for a…
 mediate-a-dispute — Prepares and conducts a mediation or a negotiation between parties: suitability, rules, interests, options,…
 draft-reasoned-decision — Structures a reasoned decision by a judge, arbitrator, public authority or disciplinary body: question,…
-## law/contracts (46) — Commercial and corporate
+## law/contracts (47) — Commercial and corporate
 spanish-law-mercantil-revision — Revisa contratos mercantiles contra el playbook del despacho e identifica desviaciones
 savia-skill-legal-document-drafter — Drafts Spanish legal documents such as contracts, NDAs and termination agreements, marking pending data.
 ## law/labour (8) — Labour
@@ -29,8 +29,8 @@ run-a-police-procedure — Prepares what a police or security intervention has t
 spanish-law-consumo-condiciones-generales — Revisor de condiciones generales de la contratación — analiza unas CGC para contratos con consumidores,…
 ## law/intellectual (5) — Intellectual property
 spanish-law-propiedad-intelectual-busqueda-marca — Realiza un screening preliminar de disponibilidad de marca con análisis de riesgo de confusión
-## law/compliance (100) — Regulatory compliance
-## law/tax (62) — Taxes
+## law/compliance (101) — Regulatory compliance
+## law/tax (64) — Taxes
 openaccountants-es-income-tax — Use this Guide for 2026 Spanish resident personal income tax in the fifteen common-territory autonomous…
 openaccountants-es-vat-return — Calculates ordinary Spanish IVA for 2026 and reconciles the return to invoices, bank settlements, customs…
 openaccountants-es-autonomous-worker — Compute the 2026 tax, social contributions and cash position of a Spanish resident sole trader or…

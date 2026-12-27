@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "WhiteTowerAI",
+ "id": "ohmygame-ohmygame",
+ "version": "1.0.0",
+ "name": "ohmygame",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/WhiteTowerAI/ohmygame",
+  "commit": "de82439243df01f3161d3e018b9fd0daf44768fd",
+  "path": "skills/ohmygame/SKILL.md"
+ },
+ "family": {
+  "purpose": "Make games with OhMyGame from the command line. Generates images, sprites, video, 3D models and audio with the person's own configured models, and keeps them in the game project. Use when asked to make a game or game assets, or when the working folder is an OhMyGame project (has ohmygame.json).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/ohmygame/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ohmygame/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ohmygame/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): path/demo.mp4."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ohmygame/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ohmygame/SKILL.md"
+ }
+}

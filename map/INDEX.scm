@@ -1,24 +1,24 @@
 # Capability map
-> bc6d22e9c538 | 7106 Capabilities | next: map/<domain>.scm
+> e724f992c8f4 | 7601 Capabilities | next: map/<domain>.scm
 
-software (298) — Write, change, review or understand code
-testing (247) — Decide what to test, write tests or judge a test suite
-delivery (314) — Define what to build, plan it and follow it up
-agents (495) — Design, direct, limit or evaluate agents
+software (333) — Write, change, review or understand code
+testing (260) — Decide what to test, write tests or judge a test suite
+delivery (327) — Define what to build, plan it and follow it up
+agents (511) — Design, direct, limit or evaluate agents
 ai (516) — Train, serve, compare or apply models
-data (109) — Move, query, analyse or show data
-operations (398) — Deploy, observe, connect or recover systems
+data (112) — Move, query, analyse or show data
+operations (406) — Deploy, observe, connect or recover systems
 cloud (183) — The request names a cloud or one of its services
-security (668) — Prevent, find or respond to security problems
-knowledge (92) — Investigate, organise or keep knowledge
-content (479) — Write, present, draw, or produce audio and video
-design (197) — Interfaces, scenes and games
-business (454) — Run, fund, sell or grow an organisation
-law (477) — Rules, contracts, personal data and taxes
-people (144) — Hire, support, develop or look after people
-education (225) — Prepare, teach or assess learning
-science (682) — Prove, compute, experiment or find scientific evidence
-engineering (379) — Circuits, devices, machines, energy and robots
+security (669) — Prevent, find or respond to security problems
+knowledge (94) — Investigate, organise or keep knowledge
+content (521) — Write, present, draw, or produce audio and video
+design (443) — Interfaces, scenes and games
+business (535) — Run, fund, sell or grow an organisation
+law (486) — Rules, contracts, personal data and taxes
+people (148) — Hire, support, develop or look after people
+education (241) — Prepare, teach or assess learning
+science (687) — Prove, compute, experiment or find scientific evidence
+engineering (380) — Circuits, devices, machines, energy and robots
 life (11) — Someone is in danger, or you want to be prepared
 health (220) — Attend, record or organise the care of people and animals
 trades (255) — Build, install, repair or maintain on site

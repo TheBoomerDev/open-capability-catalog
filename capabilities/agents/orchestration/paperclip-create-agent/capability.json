@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "paperclipai",
+ "id": "paperclip-create-agent",
+ "version": "1.0.0",
+ "name": "paperclip-create-agent",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/paperclipai/paperclip",
+  "commit": "50ddda90425bd35891692cb0fc9b3decbc788810",
+  "path": "skills/paperclip-create-agent/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create new agents in Paperclip with governance-aware hiring. Use when you need to inspect adapter configuration options, compare existing agent configs, draft a new agent prompt/config, and submit a hire request.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/paperclip-create-agent/SKILL.md"
+ ],
+ "procedure": [
+  "skills/paperclip-create-agent/SKILL.md"
+ ],
+ "judgment": [
+  "skills/paperclip-create-agent/SKILL.md",
+  "skills/paperclip-create-agent/references/agent-instruction-templates.md",
+  "skills/paperclip-create-agent/references/agents/coder.md",
+  "skills/paperclip-create-agent/references/agents/qa.md",
+  "skills/paperclip-create-agent/references/agents/securityengineer.md",
+  "skills/paperclip-create-agent/references/agents/uxdesigner.md",
+  "skills/paperclip-create-agent/references/api-reference.md",
+  "skills/paperclip-create-agent/references/baseline-role-guide.md",
+  "skills/paperclip-create-agent/references/draft-review-checklist.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-paperclip-api-key",
+   "description": "Environment variable `PAPERCLIP_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/paperclip-create-agent/SKILL.md"
+  },
+  {
+   "concept": "env-paperclip-api-key",
+   "resolved_by": "requirement:env-paperclip-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/paperclip-create-agent/SKILL.md"
+ }
+}

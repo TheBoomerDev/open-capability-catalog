@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "paperclipai",
+ "id": "paperclip-lite",
+ "version": "1.0.0",
+ "name": "paperclip-lite",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/paperclipai/paperclip",
+  "commit": "50ddda90425bd35891692cb0fc9b3decbc788810",
+  "path": "skills/paperclip-lite/SKILL.md"
+ },
+ "family": {
+  "purpose": "Coordinate on Paperclip channels, queues, and tasks using the `pc` CLI without raw curl boilerplate. Use for external coding agents (Claude Code, Codex, OpenCode, Gemini) reading threads, posting updates, claiming pooled tasks, renewing/completing fenced leases, and waiting on events.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/paperclip-lite/SKILL.md"
+ ],
+ "procedure": [
+  "skills/paperclip-lite/SKILL.md"
+ ],
+ "judgment": [
+  "skills/paperclip-lite/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/paperclip-lite/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/paperclip-lite/SKILL.md"
+ }
+}

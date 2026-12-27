@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "addyosmani",
+ "id": "addyosmani-documentation-and-adrs",
+ "version": "1.0.0",
+ "name": "documentation-and-adrs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/addyosmani/agent-skills",
+  "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+  "path": "skills/documentation-and-adrs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with the code they describe, when working out which module docs are still accurate, or when setting up a check so docs cannot silently go out of date again.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/documentation-and-adrs/SKILL.md"
+ ],
+ "procedure": [
+  "skills/documentation-and-adrs/SKILL.md"
+ ],
+ "judgment": [
+  "skills/documentation-and-adrs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/documentation-and-adrs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/documentation-and-adrs/SKILL.md"
+ }
+}

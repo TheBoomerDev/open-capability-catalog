@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-zoom-mcp",
+ "version": "1.0.0",
+ "name": "zoom-mcp",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+  "path": "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guidance for the bundled Zoom MCP connectors. Use after routing to an MCP workflow when planning or troubleshooting tool-based access to meetings, recordings, meeting assets, or transcripts. Route Zoom Docs requests to the dedicated Docs MCP server and Whiteboard-specific requests to `zoom-mcp/whiteboard`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md"
+ ],
+ "procedure": [
+  "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md"
+ ],
+ "judgment": [
+  "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md",
+  "partner-built/zoom-plugin/skills/zoom-mcp/references/error-codes.md",
+  "partner-built/zoom-plugin/skills/zoom-mcp/references/tools.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States in accounting and labour matters: adapt rules and deadlines to your country."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "partner-built/zoom-plugin/skills/zoom-mcp/SKILL.md"
+ },
+ "related": [
+  "anthropics-zoom-oauth",
+  "anthropics-zoom-rest-api",
+  "anthropics-zoom-rtms",
+  "anthropics-zoom-webhooks"
+ ]
+}

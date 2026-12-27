@@ -1,0 +1,134 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "HKUDS",
+ "id": "cli-anything-matrix-video-creation",
+ "version": "1.0.0",
+ "name": "matrix-video-creation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/HKUDS/CLI-Anything",
+  "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+  "path": "cli-hub-matrix/video-creation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Capability-based multi-tool matrix for video production. Agents pick providers (CLI-Anything harnesses, public CLIs, Python libs, native binaries, cloud APIs) per capability rather than marching through fixed stages, including storyboard planning, story/audio direction, source triage, internet video/music search/download, capture/generation, analysis, sound design, high-end caption design, NLE/render doctor investigation, review, and packaging.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "cli-hub-matrix/video-creation/SKILL.md"
+ ],
+ "procedure": [
+  "cli-hub-matrix/video-creation/SKILL.md"
+ ],
+ "judgment": [
+  "cli-hub-matrix/video-creation/SKILL.md",
+  "cli-hub-matrix/video-creation/references/art-direction-review.md",
+  "cli-hub-matrix/video-creation/references/captions.md",
+  "cli-hub-matrix/video-creation/references/nle-shotcut-kdenlive.md",
+  "cli-hub-matrix/video-creation/references/render-doctor.md",
+  "cli-hub-matrix/video-creation/references/sound-design.md",
+  "cli-hub-matrix/video-creation/references/source-triage.md",
+  "cli-hub-matrix/video-creation/references/story-structure-audio.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-assemblyai-api-key",
+   "description": "Environment variable `ASSEMBLYAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-deepgram-api-key",
+   "description": "Environment variable `DEEPGRAM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-elevenlabs-api-key",
+   "description": "Environment variable `ELEVENLABS_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-ideogram-api-key",
+   "description": "Environment variable `IDEOGRAM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-kling-api-key",
+   "description": "Environment variable `KLING_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-minimax-api-key",
+   "description": "Environment variable `MINIMAX_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../../docs/cli-matrix/matrix_registry.schema.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "cli-hub-matrix/video-creation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-assemblyai-api-key",
+   "resolved_by": "requirement:env-assemblyai-api-key"
+  },
+  {
+   "concept": "env-deepgram-api-key",
+   "resolved_by": "requirement:env-deepgram-api-key"
+  },
+  {
+   "concept": "env-elevenlabs-api-key",
+   "resolved_by": "requirement:env-elevenlabs-api-key"
+  },
+  {
+   "concept": "env-ideogram-api-key",
+   "resolved_by": "requirement:env-ideogram-api-key"
+  },
+  {
+   "concept": "env-kling-api-key",
+   "resolved_by": "requirement:env-kling-api-key"
+  },
+  {
+   "concept": "env-minimax-api-key",
+   "resolved_by": "requirement:env-minimax-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "cli-hub-matrix/video-creation/SKILL.md"
+ }
+}
