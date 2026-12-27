@@ -19,13 +19,24 @@ Resolve the base and check that the diff is not empty. Include untracked files. 
 
 If there are subagents, each line goes in one with a clean context. If not, do them in two passes and say so.
 
+Go through the paths before reading what the change says of itself. Then take the message and the description and try to **prove each claim false**: “behaves the same as before” is testimony, not proof, even if a comment repeats it.
+
+Easy to miss:
+
+- **What was deleted.** Did it hold a check or a promise nobody has put back?
+- **The rest of the set.** If the change touches two of three states, what happens with the third?
+- **The declaration of what is called:** order, number and default of its arguments, also in tests.
+- **What is checked twice.** Something in between can invalidate it: what is skipped when the second check fails?
+
 ## 3. Look for what breaks elsewhere
 
 The list of callers comes from a search. The damage is usually where the search does not reach: the JSON another service consumes, a column, a permission, the shutdown order, a pinned version of a dependency. Identify **the fact on which the safety of the change depends** and prove it by running something.
 
 ## 4. Try to knock down each finding
 
-Before reporting: is it already solved elsewhere?, can that input arrive?, does a test cover it?, did it already happen before the change? Discard what does not hold. Mark as **unverified** what you cannot check.
+Before reporting: is it already solved elsewhere?, can that input arrive?, does a test cover it?, did it already happen before the change? It ends up in one of three: **confirmed**, with the line that proves it; **refuted**, with the line that prevents it; or **plausible**, with the check that would settle it. Decide first whether it can happen and only then how serious it is: “it is rare” does not refute.
+
+A missing test is a finding only if you can name **the regression it would catch and who would suffer it**. “This line can be removed and nothing fails” does not reach.
 
 ## 5. Report
 

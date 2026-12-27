@@ -1,5 +1,5 @@
 # Knowledge and research
-> 1e6bea947c1d | 91 Capabilities | entry points only; `map knowledge/<subdomain>` lists the rest
+> a40f7f051978 | 92 Capabilities | entry points only; `map knowledge/<subdomain>` lists the rest
 
 ## knowledge/research (9) — Research with sources
 research-with-sources — Researches a question, contrasts sources it has actually opened and separates what is checked from what is…
@@ -13,4 +13,5 @@ obsidian-markdown — Create and edit Obsidian Flavored Markdown with wikilinks,
 design-ontology — Models the concepts, relations and rules of a domain so that people and systems use the same meaning, and…
 ## knowledge/heritage (2) — Heritage and archives
 publish-digital-heritage — Publishes collections with IIIF and annotations, preserves originals and respects rights and communities.…
-## knowledge/documents (11) — Reading and converting documents
+## knowledge/documents (12) — Reading and converting documents
+distill-documents — Turns one or several long documents, transcripts or threads into a short note: the conclusion first, one…

@@ -1,0 +1,104 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "write-agent-instructions",
+ "version": "1.0.0",
+ "name": "Write the instructions of a repository for agents",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "agents-md",
+  "claude-md",
+  "instructions",
+  "repository",
+  "context"
+ ],
+ "related": [
+  "prune-instructions",
+  "learn-from-work",
+  "design-agent-harness",
+  "microsoft-wiki-agents-md"
+ ],
+ "sources": [
+  {
+   "name": "bmad-code-org/BMAD-METHOD",
+   "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/2047f07bc848a1f92fa28790237092cf3d260427/skills/method/bmad-project-context/references/best-practices.md",
+   "commit": "2047f07bc848a1f92fa28790237092cf3d260427",
+   "path": "skills/method/bmad-project-context/references/best-practices.md",
+   "license": "MIT",
+   "contributes": "The cost of not knowing as criterion, and four grounds for deleting"
+  },
+  {
+   "name": "bmad-code-org/BMAD-METHOD",
+   "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/2047f07bc848a1f92fa28790237092cf3d260427/skills/method/bmad-project-context/SKILL.md",
+   "commit": "2047f07bc848a1f92fa28790237092cf3d260427",
+   "path": "skills/method/bmad-project-context/SKILL.md",
+   "license": "MIT",
+   "contributes": "Ledger of each existing instruction, and interview only about the gaps"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Escribir las instrucciones de un repositorio para agentes",
+   "purpose": "Crea, adopta o actualiza el AGENTS.md o CLAUDE.md de un repositorio: qué merece una línea, qué va a un documento enlazado o a una comprobación automática y qué se puede borrar del que ya existe. Cuando los agentes repiten errores en un proyecto o sus instrucciones han envejecido."
+  }
+ },
+ "family": {
+  "purpose": "Creates, adopts or refreshes the AGENTS.md or CLAUDE.md of a repository: what deserves a line, what belongs in a linked document or an automatic check, and what may be deleted from the one already there. Use it when agents keep making the same mistakes in a project or its instructions have aged (project context, coding agents, onboarding).",
+  "inputs": [
+   "The repository, and whoever knows its rules"
+  ],
+  "outputs": [
+   "Instruction file with its difference, and the fate of each previous line"
+  ],
+  "exclusions": [
+   "Personal preferences that apply to every project",
+   "Documentation for people"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The repository contradicts the person and nobody has settled it",
+   "It is not known which tools load the file"
+  ],
+  "prohibitions": [
+   "Deleting a person's rule without asking for it by itself",
+   "Writing a command nobody has run as if it worked"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

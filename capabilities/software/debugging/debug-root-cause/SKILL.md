@@ -36,7 +36,7 @@ Write three to five, ranked, each with its prediction: “if it is X, changing Y
 3. One change at a time, with no improvements on the side.
 4. Check that it passes. Remove the fix and check that it fails again. Restore it.
 5. Run the original signal and the rest of the tests.
-6. Remove the instrumentation.
+6. Remove the instrumentation. Give it a mark of its own from the start (`[DEBUG-a1]`), and that way a search proves none is left.
 
 ## When to stop
 
