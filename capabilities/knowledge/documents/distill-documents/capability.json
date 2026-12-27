@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "distill-documents",
+ "version": "1.0.0",
+ "name": "Distil documents into a note that can be trusted",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "summary",
+  "digest",
+  "minutes",
+  "documents",
+  "citations"
+ ],
+ "related": [
+  "research-with-sources",
+  "manage-context",
+  "savia-skill-meeting-transcript-extract"
+ ],
+ "sources": [
+  {
+   "name": "bmad-code-org/BMAD-METHOD",
+   "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/2047f07bc848a1f92fa28790237092cf3d260427/skills/core-tools/bmad-distill/references/distill.md",
+   "commit": "2047f07bc848a1f92fa28790237092cf3d260427",
+   "path": "skills/core-tools/bmad-distill/references/distill.md",
+   "license": "MIT",
+   "contributes": "Conclusion first, one claim per point, reversals and unsettled points"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Destilar documentos en una nota fiable",
+   "purpose": "Convierte uno o varios documentos largos, transcripciones o hilos en una nota corta: la conclusión primero, una afirmación por punto con enlace a su pasaje, decisiones con responsable y fecha, y lo que sigue sin resolver. Para resumir informes, reuniones, entrevistas o contratos sin perder lo importante."
+  }
+ },
+ "family": {
+  "purpose": "Turns one or several long documents, transcripts or threads into a short note: the conclusion first, one claim per point with a link to its passage, decisions with owner and date, and what is unsettled. Use it to summarise reports, meetings, interviews or contracts without losing what matters (summary, digest, minutes, key points, TL;DR).",
+  "inputs": [
+   "The documents and what the note is for"
+  ],
+  "outputs": [
+   "Note with the conclusion, numbered points with a link and what is unsettled"
+  ],
+  "exclusions": [
+   "Translating or rewriting in full",
+   "Looking for new information: use research-with-sources"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "Part of the document cannot be read",
+   "The note will replace a text with legal or medical effect"
+  ],
+  "prohibitions": [
+   "Adding what the source does not say",
+   "Omitting a condition of a contract, a dose or a warning to shorten"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

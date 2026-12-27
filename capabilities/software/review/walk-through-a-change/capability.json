@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "walk-through-a-change",
+ "version": "1.0.0",
+ "name": "Walk a person through a change",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "review",
+  "walkthrough",
+  "diff",
+  "human",
+  "explain"
+ ],
+ "related": [
+  "review-code",
+  "classify-change-risk",
+  "trailofbits-review-walkthrough"
+ ],
+ "sources": [
+  {
+   "name": "bmad-code-org/BMAD-METHOD",
+   "url": "https://github.com/bmad-code-org/BMAD-METHOD/blob/2047f07bc848a1f92fa28790237092cf3d260427/skills/method/bmad-walkthrough/workflow.md",
+   "commit": "2047f07bc848a1f92fa28790237092cf3d260427",
+   "path": "skills/method/bmad-walkthrough/workflow.md",
+   "license": "MIT",
+   "contributes": "Blocks by concern, and only the person closes them"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Guiar a una persona por un cambio",
+   "purpose": "Guía a una persona por un commit, una pull request o una carpeta en bloques pequeños, desde el porqué hasta los detalles, para que la entienda y la juzgue sin leerla por orden de ficheros. Cuando alguien tiene que aprobar código que no ha escrito, sobre todo si lo escribió un agente."
+  }
+ },
+ "family": {
+  "purpose": "Guides a person through a commit, a pull request or a folder in small blocks, from why it exists to its details, so that they understand and judge it without reading everything in file order. Use it when somebody has to approve code they did not write, above all if an agent wrote it (guided review, walkthrough, explain this diff).",
+  "inputs": [
+   "A commit, pull request, file or folder, and its request if there is one"
+  ],
+  "outputs": [
+   "Walk by blocks, with findings, decisions and what was left unseen"
+  ],
+  "exclusions": [
+   "Looking for defects by itself: use review-code",
+   "Approving or merging"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "What the change is for is not known"
+  ],
+  "prohibitions": [
+   "Taking a block as accepted without the person saying so"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

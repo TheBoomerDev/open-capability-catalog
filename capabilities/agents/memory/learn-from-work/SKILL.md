@@ -22,6 +22,17 @@ Once is not a pattern. A repeated correction is.
 
 A text that can be forgotten is worse than a test that fails.
 
+## Looking back over a finished piece
+
+Go to what was left behind, not to memory: commits, reviews, failed runs, notes, what was marked as unverified. **Each lesson cites where it was seen**; without that, it falls. Then ask in this order:
+
+1. Which mistake would an automatic check have caught? Does it exist and is it switched off?
+2. Which rule is surplus or nobody follows? Propose removing it.
+3. Where was time lost looking for something? One line with the path.
+4. Which tool was slow or gave no answer that could be used?
+
+What depends on judgement goes where the reviewer reads, not in the instructions of every session. Show the exact change and apply what is approved. It is not the time to redo the code.
+
 ## Before generalising
 
 Propose two explanations of the same error and find the case that separates them. Write the **scope** where it holds, the source and what would make it expire. If it is not clear which one is right, store the doubt as a doubt.
