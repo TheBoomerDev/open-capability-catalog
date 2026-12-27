@@ -236,6 +236,8 @@ def choose(job, taken, avoid, seen, said=None):
     for x in good:
         if not ready(best) and of(best) - of(x) > STAND_IN:
             continue
+        if x is not best and c.foreign(x["id"], job):  # what serves one product does not stand in for a general method
+            continue
         if ready(x) and not doubtful(x["id"], seen):
             why = "" if x is best else f"{best['id']} " + ("has failed here before" if doubtful(best["id"], seen) else "is an unconfirmed source")
             return x, near(x) if x is best else [best], why

@@ -61,6 +61,7 @@ It also says what it does not know: your model, how full the context is, your pe
 
 ## Not yet
 
+- Its choices were measured on 27 December 2026 over ten real tasks of the maintainer, three jobs each, with the domains that count as right written down before running it. One plain search of the whole task, loading the first three, reached 23 of the 30 jobs and cost 7,500 tokens on average; a search per job with nine methods in sight, 27 and 17,900; `evolve`, 15 and 3,000. It spends far less and leaves more jobs without a method: nine of the thirty were declared as gaps or left for later instead of filled. The criterion is coarse and favours plain search, because any method of the right domain counts even if it is no use for the task.
 - It has not been measured with real agents: whether they call `evolve` when they should and finish better work. That is the test that matters.
 - Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it; what is loaded next counts for that project.
 - An agent could write a failure or a success as seen by a test. The worst it achieves is changing the order of the candidates, and `--forget experience` undoes it.

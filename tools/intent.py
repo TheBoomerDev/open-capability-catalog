@@ -55,7 +55,7 @@ def idle(text):
 QUOTE = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"]*\"")
 # Work on the words themselves: what is quoted is the material, not the errand.
 WORDING = re.compile(r"\b(traduc\w*|translat\w*|corrig\w*|corrix\w*|proofread|reescrib\w*|rewrite|rephrase|deletrea|spell|pronuncia\w*|pronounce|titul\w*|como se (dice|escribe|di)|how do you (say|spell)|que significa|what does)\b")
-APART = re.compile(r"(sin|sen) (hacer|facer) .*|without doing .*|(no|non|not) (el|la|los|las|lo|o|a|os|as|the|his|her|its)( (su|seu|sua))? [a-z]+")
+APART = re.compile(r"(sin|sen) (hacer|facer) .*|without doing .*|(no|non|not) (el|la|los|las|lo|o|a|os|as|the|his|her|its|su|sus|seu|sua)( (su|seu|sua))? [a-z]+")
 
 
 def core(text):
