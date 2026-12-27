@@ -35,7 +35,9 @@ def get(url, limit=8 * 2**20):
 
 
 def rows(file):
-    return [json.loads(x) for x in file.read_text("utf-8").splitlines() if x.strip()] if file.exists() else []
+    """Whole lines only: another command may be writing the last one, or it was cut there."""
+    text = file.read_text("utf-8") if file.exists() else ""
+    return [json.loads(x) for x in text[:text.rfind("\n") + 1].split("\n") if x.strip()]
 
 
 def add(file, items):
@@ -63,9 +65,17 @@ def asking(fetch, wait):
     return ask
 
 
+def mend(file):
+    """Drops a last line that was cut in the middle, before writing after it."""
+    body = file.read_bytes() if file.exists() else b""
+    if body and not body.endswith(b"\n"):
+        file.write_bytes(body[:body.rfind(b"\n") + 1])
+
+
 def listing(state, top, fetch=get, wait=time.sleep):
     """From the most starred down. Each search gives a thousand at most, so the next one starts at the stars of the last."""
     file = state / "repositories.jsonl"
+    mend(file)
     seen = {r["name"]: r for r in rows(file)}
     roof = min((r["stars"] for r in seen.values()), default=None)
     ask = asking(fetch, wait)
@@ -150,6 +160,7 @@ def look(r):
 
 def looking(state, limit, workers):
     sources, judged, _ = known()
+    mend(state / "looked.jsonl")
     done = {r["name"] for r in rows(state / "looked.jsonl")}
     todo = [r for r in rows(state / "repositories.jsonl") if r["name"] not in done and triage(r, sources, judged)[0]][:limit]
     start, n, hits = time.time(), 0, 0

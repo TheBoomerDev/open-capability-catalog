@@ -46,6 +46,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(found["big/awesome-skills", "same"], "copy of ana/bus")
         self.assertEqual([found["ana/bus", k] for k in ("same", "pinned", "b", "c", "d")], ["candidate", "already here", "risk signals", "no useful description", "terms that are not open"])
 
+    def test_a_line_half_written_is_not_read(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "x.jsonl"
+            f.write_text('{"a": 1}\n{"a": ', "utf-8")
+            self.assertEqual(g.rows(f), [{"a": 1}])
+
     def test_it_approves_nothing(self):
         text = (ROOT / "tools/scan_github.py").read_text("utf-8")
         for file in ("approved.json", "TRUST"):
