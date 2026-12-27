@@ -38,7 +38,9 @@ OWL assumes that what is not stated might be true; SHACL checks what is there. C
 
 ## 5. Check separately
 
-That it can be read, that it is consistent when reasoning, that the data meet the constraints, that it answers the questions and that an expert recognises it as their domain. Include cases that **must** fail. Whatever has not been run is recorded as “unchecked”.
+That it can be read, that it is consistent when reasoning, that the data meet the constraints, that it answers the questions and that an expert recognises it as their domain. Include cases that **must** fail. In SHACL, ask for the node, the field and the rule that is missing: an authorisation without an expiry date breaks a `sh:minCount 1`. Whether it is **still in force today** is another question, and is decided apart. Whatever has not been run is recorded as “unchecked”.
+
+When moving the graph to another store, compare before and after: number of nodes and of relations by type, ends of each relation, identifiers, and the competency questions with the same answer. Matching totals can hide relations that changed ends.
 
 ## 6. Govern
 

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "xrnavigation",
+ "id": "xrnavigation-pdf-tagger",
+ "version": "1.0.0",
+ "name": "pdf-tagger",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/xrnavigation/pdf-tagger-skill",
+  "commit": "187a1e791f533d8701c4e97f8369372bbafda49a",
+  "path": "SKILL.md"
+ },
+ "family": {
+  "purpose": "Tag an existing PDF for accessibility (PDF/UA-1, Section 508, WCAG) while keeping it pixel-identical to the original. Use when asked to \"tag a PDF\", \"make a PDF accessible\", \"remediate a PDF\", \"add accessibility tags / a structure tree\", \"make a PDF screen-reader friendly\", \"add tooltips to PDF form fields\", or to make a PDF \"508 compliant\" / \"PDF/UA compliant\". Builds headings, paragraphs, tables, artifacts, and Form elements with accessible names for every field; sets title/language metadata; verifies output renders pixel-identically and passes veraPDF PDF/UA validation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

@@ -1,6 +1,6 @@
 """What a person's words ask for, before searching: whether there is work to start, and who they are talking about.
 
-Two small readings, by rule and in English and Spanish. They only recognise what is plain: anything else goes on to the
+Small readings, by rule, in English and Spanish and, for what not to do, Galician. They only recognise what is plain: anything else goes on to the
 search as before, because losing a real request costs more than an unneeded suggestion.
 """
 import re
@@ -20,14 +20,18 @@ IDLE = [re.compile(x) for x in (
     r"(olvida|cancela|deja|forget|cancel|drop)(lo|la)?( about)?( (todo|eso|esto|it|that|this|everything|(el|la|lo|the|my) (encargo|tarea|trabajo|anterior|de antes|pedido de antes|previous (task|request|job)|task|request|job|last (task|request|job))( de antes| anterior)?))?",
     # Nothing decided
     r"(todavia|aun) no (he decidido|se)( (que|lo que) .*)?|i (haven'?t|have not) decided( yet| what .*)?|not sure (yet )?what i want",
-    # A request that only says what not to do
+)]
+# Only what not to do
+BANS = [re.compile(x) for x in (
     r"(por favor )?no (?!(" + STATES + r")\b)[a-z]+[ae](s|is)( .*)?",
+    r"(por favor )?non (?!(tes|podes|sabes|entendes|ves|es|estas|queres|vas|debes|funcionas)\b)[a-z]+[ae]s( .*)?",
     r"no quiero (que [a-z]+[ae]s .*|(un|una|unos|unas|ningun|ninguna|nada|mas)\b.*)",
     r"(please )?(do not|don'?t|never) (?!(know|understand|see|have|want|get|work|remember|think|like|feel|need)\b)[a-z]+( .*)?",
     r"i (do not|don'?t) (want|need) (a|an|any|anything|you to)\b.*",
     r"no [a-z][a-z -]{2,40} (please|needed|required|today|for now|thanks)",
     r"(ni|nor|or) (un|una|a|an) [a-z]+",
 )]
+IDLE += BANS
 
 
 def plain(text):
@@ -46,6 +50,20 @@ def idle(text):
     """True when there is nothing to start: a greeting, thanks, a pause, a cancellation or only what not to do."""
     parts = clauses(text)
     return bool(parts) and all(any(r.fullmatch(p) for r in IDLE) for p in parts)
+
+
+QUOTE = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"]*\"")
+# Work on the words themselves: what is quoted is the material, not the errand.
+WORDING = re.compile(r"\b(traduc\w*|translat\w*|corrig\w*|corrix\w*|proofread|reescrib\w*|rewrite|rephrase|deletrea|spell|pronuncia\w*|pronounce|titul\w*|como se (dice|escribe|di)|how do you (say|spell)|que significa|what does)\b")
+APART = re.compile(r"(sin|sen) (hacer|facer) .*|without doing .*|(no|non|not) (el|la|los|las|lo|o|a|os|as|the|his|her|its)( (su|seu|sua))? [a-z]+")
+
+
+def core(text):
+    """The request without what it says not to do, nor the words it quotes to have them translated or corrected."""
+    kept = QUOTE.sub(" ", text) if WORDING.search(plain(QUOTE.sub(" ", text))) else text
+    parts = [x.strip() for x in re.split(r"(?<=[.;:!?\n,])\s+", kept) if x.strip()]
+    asked = [p for p in parts if not any(b.fullmatch(plain(p).strip(" .;:!?,¿¡")) for b in (*BANS, APART))]
+    return " ".join(asked) if asked and re.search(r"\w{3}", " ".join(asked)) else text
 
 
 WAS = r"\b(ya no (soy|trabajo|ejerzo)|no soy|era|fui|antes (era|trabajaba)|(i'?m|i am) (not|no longer)|i (was|used to be|worked as)|not an?)\b"

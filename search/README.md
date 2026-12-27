@@ -13,6 +13,7 @@
 3. `score = 0.5 × purpose + best(need, purpose) + 0.3 / position by words`, plus 0.02 for an entry point. A low best score returns nothing; a middling one adds a notice.
 4. With `--said`, the person's own words are searched too: `score = 0.4 × their words + 0.6 × the task`. Each one finds things the other misses.
 5. A greeting, a pause, a cancellation or a request that only says what not to do returns nothing. `tools/intent.py` recognises them by rule, in English and Spanish.
+6. What a request says not to do, or quotes to have it translated or corrected, is left out before searching: “translate «cost per portion», without calculating” is a translation. Of eight requests of that kind written outside, in Spanish and Galician, one led first to the method it named, and one still does: a rule cannot see that somebody who asks what is in a dish does not want its cost.
 
 A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision and at about 0.15 s per text and search. The tests allow 20.
 

@@ -1,0 +1,98 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "reconcile-room-inventory",
+  "version": "1.0.0",
+  "name": "Reconcile rooms by night and channel",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "hotel",
+    "rooms",
+    "bookings",
+    "overbooking",
+    "availability"
+  ],
+  "related": [
+    "vacationrental-bookings-reservations",
+    "supply-chain-hotel-inventory-management"
+  ],
+  "tool": {
+    "usage": "ROOMS BOOKINGS [--blocked CSV] [--from YYYY-MM-DD] [--nights N]",
+    "sample": [
+      "rooms.csv",
+      "bookings.csv",
+      "--blocked",
+      "blocked.csv",
+      "--nights",
+      "2"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Conciliar habitaciones por noche y canal",
+      "purpose": "Cuenta las habitaciones libres de cada noche y tipo a partir de las reservas de todos los canales, sin contar dos veces duplicados ni cancelaciones repetidas y restando las bloqueadas, y avisa de la sobreventa. Para hoteles, casas rurales y alquiler vacacional."
+    }
+  },
+  "family": {
+    "purpose": "Counts the free rooms of each night and type from the bookings of every channel, with duplicates and repeated cancellations counted once and rooms out of service taken away, and warns of overbooking. Use it in hotels, guest houses and holiday lets (room inventory, availability, cancellations, channel manager).",
+    "inputs": [
+      "Rooms by type and bookings exported to CSV"
+    ],
+    "outputs": [
+      "Rooms sold, blocked and free by night, and the nights overbooked"
+    ],
+    "exclusions": [
+      "Changing rates, bookings or channels",
+      "Deciding who is moved when there is overbooking"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

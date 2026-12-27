@@ -198,7 +198,7 @@ def jobs_of(a):
 
 
 def ready(cap):
-    return not cap.get("remote") or c.confirmed(cap["remote"])
+    return c.usable(cap)
 
 
 # --- Evolving -----------------------------------------------------------------------------------

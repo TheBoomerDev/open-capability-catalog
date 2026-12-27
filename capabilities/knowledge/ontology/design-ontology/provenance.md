@@ -9,3 +9,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [SuperChason/ontology-driven-ai-data-management-skills](https://github.com/SuperChason/ontology-driven-ai-data-management-skills/blob/76184c45fb60a49683b46c256be7a7fd1d459c4b/skills/ontology-model-multilayer-quality-gate/SKILL.md) | Layered quality control | MIT |
 | [ontology-of-everything/concept-skills](https://github.com/ontology-of-everything/concept-skills) | Concept design | Apache-2.0 |
 | Savia Domains | Glossary with SKOS fields, drafts and human certification | Own |
+| [RDFLib/pySHACL](https://github.com/RDFLib/pySHACL/tree/e1967ac1222045f4d66b6bbb61d27a91ac26ca37) | Reports of constraints on RDF | Apache-2.0 |
+| [microsoft/postgres-skills](https://github.com/microsoft/postgres-skills/blob/b10cde4de34568635468280fe3ac6ce4ba9f50e2/plugin/skills/pg-graph/SKILL.md) | Checks when moving a graph | MIT |

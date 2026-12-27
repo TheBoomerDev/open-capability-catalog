@@ -42,7 +42,7 @@ sign that this body of skills is being treated as a corpus to learn from rather 
 - **Limits and evidence as fields, not prose.** Every Capability declares exclusions, effects, requirements and the
   status of its evidence. NVIDIA's skill card is the nearest thing in the industry, and it is a document per skill in
   one vendor's catalogue, not a schema the search uses.
-- **Classification by domain of knowledge**, with 25 domains and 177 subdomains, and a typed graph with an ontology
+- **Classification by domain of knowledge**, with 25 domains and 178 subdomains, and a typed graph with an ontology
   the build enforces. The registries classify by origin, popularity or tags.
 - **Professions.** 216 trades and the 1,070 jobs they ask for, with the Capabilities that serve each one ranked. No
   registry found organises anything by what the person does for a living.

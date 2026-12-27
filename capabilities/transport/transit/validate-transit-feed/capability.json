@@ -1,0 +1,94 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "validate-transit-feed",
+  "version": "1.0.0",
+  "name": "Validate a public transport timetable",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "gtfs",
+    "timetable",
+    "transit",
+    "bus",
+    "validation"
+  ],
+  "related": [
+    "assess-transit-connection"
+  ],
+  "tool": {
+    "usage": "FEED [--day YYYY-MM-DD] [--limit N]",
+    "sample": [
+      "feed",
+      "--day",
+      "2027-01-06"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Validar un horario de transporte público",
+      "purpose": "Comprueba un horario GTFS de autobús, tren, tranvía o barco antes de publicarlo: ficheros que faltan, paradas y viajes que no existen, horas y coordenadas imposibles, días sin servicio. Explica qué circula un día concreto, con festivos y salidas de madrugada como las 25:10."
+    }
+  },
+  "family": {
+    "purpose": "Checks a GTFS timetable of buses, trains, trams or ferries before it is published: missing files, stops and trips that do not exist, impossible times and coordinates, days without service. Also explains what runs on a given day, with holidays and departures after midnight such as 25:10. Use it to review a transit feed (GTFS schedule, stop_times, calendar_dates, bus timetable).",
+    "inputs": [
+      "A GTFS folder or zip"
+    ],
+    "outputs": [
+      "Errors with file and line, warnings, and what runs on the day asked"
+    ],
+    "exclusions": [
+      "Live positions or delays (GTFS Realtime)",
+      "Planning a journey: use assess-transit-connection"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

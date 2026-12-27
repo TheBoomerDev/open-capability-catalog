@@ -13,7 +13,7 @@
   "map": {
    "short": "domains, routes and graph",
    "does": "Says what there is and how it relates, by levels",
-   "modules": ["taxonomy", "graph"], "commands": ["map"], "uses": [],
+   "modules": ["taxonomy", "graph", "licences"], "commands": ["map"], "uses": [],
    "writes": "nothing",
    "promises": [{"says": "Every relation follows the ontology", "test": "test_semantic.test_catalogue_follows_the_ontology"}]
   },
@@ -36,6 +36,7 @@
    "promises": [{"says": "It leaves the project as it was, byte by byte", "test": "test_evolve.test_never_touches_the_project"},
                 {"says": "Every change can be undone", "test": "test_evolve.test_undo"},
                 {"says": "What it offers is good enough by itself: if the right one waits for its source, it waits, and nothing worse takes its place", "test": "test_intentions.test_the_right_one_waits_for_its_source"},
+                {"says": "The maintainer's approval does not reach what is not under an open licence: each person reads its terms", "test": "test_licences.test_approval_does_not_reach_what_is_not_open"},
                 {"says": "Nothing pending is forgotten when closing", "test": "test_intentions.test_closing_says_when_a_person_is_needed"},
                 {"says": "Experience can lower a Capability, never grant it anything", "test": "test_evolve.test_only_verified_failures_lower"},
                 {"says": "This portrait matches the code", "test": "test_evolve.test_portrait_matches_the_code"}]

@@ -27,6 +27,14 @@ class Reading(unittest.TestCase):
         self.assertEqual([t for t in asked if intent.idle(t)], [])
         self.assertEqual(c.search("Revisa la PR pero no la fusiones")[0]["id"], "review-code")
 
+    def test_what_not_to_do_is_not_the_errand(self):
+        for text, want in {"Traduce al inglés «coste por ración», sin hacer cálculos.": "coste", "Non analices o CSV. Ponlle un nome ao ficheiro.": "analices",
+                           "Só quero saber os ingredientes deste prato, non o seu custo.": "custo"}.items():
+            self.assertNotIn(want, intent.core(text), text)
+        for text in ("El botón «Enviar» no funciona", "No quiero perder datos, migra la tabla", "Revisa la PR pero no la fusiones"):
+            self.assertEqual(intent.core(text), text)
+        self.assertTrue(intent.idle("Non envíes a factura"))
+
     def test_whose_trade_it_is(self):
         """Their own trade is recognised; one they left, somebody else's or one they want to hire is not theirs."""
         right = 0
@@ -91,6 +99,8 @@ class State(unittest.TestCase):
         self.addCleanup(m.stop)
 
     def test_the_right_one_waits_for_its_source(self):
+        """Without the tool written here since, the case an outside test found: only the external one costs a recipe."""
+        self.withdraw("cost-a-recipe")
         with mock.patch.object(c, "confirmed", lambda *a: False):
             text = self.go("Restaurant", jobs=[self.COSTING])
             self.assertEqual(self.state()["active"], [])

@@ -19,6 +19,8 @@ description: "Compares agents, models, prompts or skills with real tasks, hidden
 - **Admit a task only if the test fails before the fix and passes after**, with the same files.
 - Prepare the copy in the earlier state and remove the solution from the history. Check that it can no longer be recovered.
 - Acceptance tests appear neither in the task nor in the copy. State in the task the public names the tests will use.
+- For a skill: the same task with and without it, with the same model, tools and budget, and a check that neither of them can touch. If it does not improve the result, set it aside or merge it.
+- For whoever talks to people: conversations in which they change their mind (“book two”, “better three”, “wait, I was only asking”). What is scored is **the final state**, zero bookings, not how good the dialogue sounded. Use invented accounts.
 - Include cases where the right thing is **not to act**.
 - Separate tuning and exam cases by family, not only by wording.
 

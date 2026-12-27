@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-localization-coverage",
+  "version": "1.0.0",
+  "name": "Check the translations of an application",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "i18n",
+    "translation",
+    "plurals",
+    "json",
+    "localization"
+  ],
+  "related": [
+    "i18next-localization"
+  ],
+  "tool": {
+    "usage": "FOLDER [--base en] [--only LANGUAGE] [--limit N]",
+    "sample": [
+      "locales"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar las traducciones de una aplicación",
+      "purpose": "Compara los textos JSON de una aplicación por idioma con el de referencia: claves que faltan o están vacías, variables perdidas, como el importe, y plurales que cada idioma necesita. Antes de publicar una versión en varios idiomas."
+    }
+  },
+  "family": {
+    "purpose": "Compares the JSON texts of an application by language against a reference: keys that are missing or empty, variables that were lost, such as the amount, and plural forms each language needs. Use it before releasing a version in several languages (i18n, i18next, localization, missing translations, plurals).",
+    "inputs": [
+      "A folder with one JSON file or subfolder per language"
+    ],
+    "outputs": [
+      "Problems by language, with the key"
+    ],
+    "exclusions": [
+      "Judging whether a translation is right",
+      "PO, XLIFF, .strings or Android files: convert them to JSON first"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

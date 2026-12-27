@@ -29,6 +29,7 @@ Save what you find in files and consult it in pieces. Reread the goal before eac
 2. Check the real state: branch, unsaved changes, remote, processes, deadlines.
 3. Verify each “done” that supports the next step.
 4. If there was an unconfirmed external action, find out whether it happened before repeating it.
+   Better still, design it before: write down the decision, give the operation a key of its own and then carry it out, so that repeating it with the same key does nothing. Test it by cutting right after the effect and resuming: there has to be **one** operation.
 5. Apply the person's corrections in order: the last one wins only where it contradicts.
 6. Say in two lines where you are and what you will do.
 

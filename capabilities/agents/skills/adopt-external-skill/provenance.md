@@ -8,3 +8,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 | Savia Labs | Immutable commit and byte-by-byte verification | Own |
 | [getsentry/skills](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/skill-scanner/SKILL.md) | Risk signals in skills | Apache-2.0 |
 | Exogenous Training | Closure, provenance and conflict between editions | Own |
+| [aboutcode-org/license-expression](https://github.com/aboutcode-org/license-expression/tree/2efada20a05837dd573fa6852fbc0974939f2b14) | Complete licence expressions | Apache-2.0 |
+| [AI-Lab-for-Cities-at-Harvard/civic-skill-exchange](https://github.com/AI-Lab-for-Cities-at-Harvard/civic-skill-exchange/blob/549b0539e37b8f3609ec8ed25f93bd17cb0853cb/skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md) | Taking a procedure to another town without inventing its rules | CC0-1.0 |

@@ -1,9 +1,9 @@
 # Science
-> 11b257f35f20 | 681 Capabilities | entry points only; `map science/<subdomain>` lists the rest
+> 64d09124a6af | 682 Capabilities | entry points only; `map science/<subdomain>` lists the rest
 
 ## science/mathematics (34) — Mathematics and optimisation
 solve-mathematics — Solves problems, models and proves with exact computer calculation, independent checks and, if needed,…
-## science/method (8) — Method and experiments
+## science/method (9) — Method and experiments
 preregister-experiments — Fixes hypothesis, measure, threshold and analysis before seeing data, and avoids declaring confirmed what…
 ## science/literature (73) — Literature and scientific writing
 deepmind-pubmed-database — Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text.…

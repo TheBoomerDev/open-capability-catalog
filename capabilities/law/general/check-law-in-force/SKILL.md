@@ -55,4 +55,6 @@ The article, its exceptions, the definitions and the references. “May” and �
 - Which facts would change the answer.
 - When to see a professional: running deadlines, sanctions, dismissals, minors, criminal matters.
 
+For terms that are not law, such as those of a service or a contract, keep each version with its date and digest. Point out the clause that changed, apart from menus and layout, and separate **what changed** from **what it means**.
+
 A news item or a blog helps to find the rule; it does not replace it. If sources disagree, say so.

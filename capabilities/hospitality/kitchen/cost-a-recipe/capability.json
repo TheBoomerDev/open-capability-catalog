@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "cost-a-recipe",
+  "version": "1.0.0",
+  "name": "Cost a recipe and count portions",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "recipe",
+    "cost",
+    "portions",
+    "food-cost",
+    "stock"
+  ],
+  "related": [
+    "restaurant-recipe-costing",
+    "restaurant-menu-engineering",
+    "restaurant-stock-par-ordering"
+  ],
+  "tool": {
+    "usage": "RECIPE PRICES --portions N [--menu-price PRICE]",
+    "sample": [
+      "croquettes.csv",
+      "prices.csv",
+      "--portions",
+      "10",
+      "--menu-price",
+      "8"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular el coste de una ración y cuántas salen",
+      "purpose": "Calcula lo que cuesta cada ración de un plato con la receta y los precios de los proveedores, con mermas y paso de kilos a gramos, y cuántas raciones salen de lo que hay en el almacén. Escandallo para carta, catering y obrador."
+    }
+  },
+  "family": {
+    "purpose": "Works out what each portion of a dish costs from the recipe and the prices of the suppliers, with waste and changes of unit from kilos to grams, and how many portions the stock gives. Use it for menus, catering and pastry (recipe costing, food cost, yield, plate cost).",
+    "inputs": [
+      "Recipe and prices in CSV"
+    ],
+    "outputs": [
+      "Cost per portion and by ingredient, portions possible and share of the price"
+    ],
+    "exclusions": [
+      "Setting the price of the menu",
+      "Allergens or nutrition"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

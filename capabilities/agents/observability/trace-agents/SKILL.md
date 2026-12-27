@@ -26,6 +26,10 @@ run (task, version of the agent, result)
 
 Follow the OpenTelemetry conventions for generative AI in the version you install, and write that version down: they still change. Turn on the framework's instrumentation, then fill the gaps by hand. Check that nested agents hang from the correct parent.
 
+## What has to be redone
+
+If each run records which data it read and wrote, with their version, correcting a table answers at once which reports depend on it and which do not. Record identifiers and digests, not rows. OpenLineage has the vocabulary.
+
 ## Content is sensitive
 
 By default, record sizes, identifiers and digests. If you need the text: sampled, redacted **before it leaves the process**, with limited access and expiry. Prompts, documents and tool outputs usually carry personal data and keys. Never record private reasoning as if it were an explanation: it is not proof of the cause.

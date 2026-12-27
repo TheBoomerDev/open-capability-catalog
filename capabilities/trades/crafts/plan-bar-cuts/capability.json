@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "plan-bar-cuts",
+  "version": "1.0.0",
+  "name": "Plan the cuts of bars and boards by length",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "cutting-stock",
+    "carpentry",
+    "metalwork",
+    "kerf",
+    "materials"
+  ],
+  "related": [
+    "job-carp-cut-list",
+    "machine-and-fabricate-metal",
+    "supply-chain-1d-cutting-stock"
+  ],
+  "tool": {
+    "usage": "LENGTHxQUANTITY… --bar LENGTH [--kerf WIDTH] [--trim LENGTH]",
+    "sample": [
+      "600x2",
+      "400x2",
+      "--bar",
+      "1000",
+      "--kerf",
+      "3"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular cuántas barras comprar y cómo cortarlas",
+      "purpose": "Calcula cuántas barras, tubos, perfiles o listones comprar y cómo cortarlos, contando lo que se come la sierra y el despunte, y dice si con menos es imposible. Para listas de corte de carpintería, herrería, aluminio o fontanería."
+    }
+  },
+  "family": {
+    "purpose": "Works out how many bars, tubes, profiles or battens to buy and how to cut them, counting what the saw takes and the trim, and says whether fewer is impossible. Use it for carpentry, metalwork, aluminium or plumbing cut lists (cutting stock, kerf, saw, offcuts, waste).",
+    "inputs": [
+      "Pieces with their quantity, length of the bar, width of the cut"
+    ],
+    "outputs": [
+      "Bars needed, cuts of each and what is left over"
+    ],
+    "exclusions": [
+      "Boards cut in two directions",
+      "Grain, mitres or using up old offcuts"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}
