@@ -19,7 +19,7 @@ import intent
 import taxonomy
 
 HOME = c.DATA / "evolution"
-BUDGET, JOBS, KEPT = 6000, 4, 20  # tokens of method, jobs per intention, states that can be undone
+BUDGET, JOBS, KEPT = 8000, 4, 20  # tokens of method, jobs per intention, states that can be undone
 CLOSE = .1  # with less difference than this in the search, the runners-up are shown so that the model can correct
 STAND_IN = .25  # how far below the right one another may be to take its place while its source is confirmed
 ENOUGH_FAILURES, TRUST = 3, .4  # when a Capability stops being proposed first
@@ -246,6 +246,13 @@ def choose(job, taken, avoid, seen, said=None):
     return best, near(best), ""
 
 
+def within_reach(job):
+    """The ones good enough by themselves for a job, best first."""
+    found = c.search(job, limit=4)
+    scores = c._cache.get("scores", {})
+    return [x for x in found if x["kind"] not in ("guard", "context") and scores.get(x["id"], 0) >= c.WEAK and not c.foreign(x["id"], job)]
+
+
 def limit_of(budget, old, add):
     """The budget asked for, or the one already agreed when only adding, or the usual one."""
     if budget is None:
@@ -306,6 +313,12 @@ def plan(project, intention, jobs=(), done_when="", budget=None, add=False, pick
             fits = next((x for x in others if used + cost(x) <= budget and ready(x) and not doubtful(x["id"], seen)), None)
             if fits:
                 return enter(fits, job, [cap] + [x for x in others if x is not fits])
+            # A smaller one that is good enough by itself serves the job today; the larger one is named beside it.
+            fits = None if cap["id"] in pick else next((x for x in within_reach(job) if x["id"] not in avoid and x is not cap and ready(x) and not doubtful(x["id"], seen)
+                                                        and (used + cost(x) <= budget or any(a["id"] == x["id"] for a in active))), None)
+            if fits:
+                notes.append(f"{cap['id']} (~{tokens}) is closer to “{job}” and does not fit: {fits['id']} takes its place")
+                return enter(fits, job)
             later.append({"id": cap["id"], "job": job, "tokens": tokens})
             return
         used += tokens
@@ -365,7 +378,9 @@ def report(old, new, notes, moved):
                if x["tokens"] > new["budget"] else "Give it to a subagent, or evolve again when the rest is done.") for x in new["later"]]
     out += [f"* {x['id']} fits: {x['job']}. Its source is unconfirmed, so it waits: the person decides with `trust {x['source']}`. Nothing else as good is available." for x in new["waiting"]]
     for g in new["gaps"]:
-        out.append(f"? {g['why']} for: {g['job']}" + (f". Candidates: {', '.join(g['candidates'])} (--pick to take one)" if g["candidates"] else ". Work without a Capability, or name the job in technical words."))
+        out.append(f"? {g['why']} for: {g['job']}. " + ("If one of these is what it needs, evolve --add --pick it; if not, work without one:" if g["candidates"]
+                                                        else "Work without a Capability, or name the job in technical words."))
+        out += [f"    {i} (~{cost(caps[i])}): {c.taxonomy.brief(caps[i]['purpose'], 90)}" for i in g["candidates"] if i in caps]
     out += [f"! {x}" for x in notes]
     missing = sorted({m for i in of for m in c.missing(caps[i]) if not m.startswith("`.claude")})
     if missing:

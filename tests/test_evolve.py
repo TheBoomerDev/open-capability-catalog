@@ -137,6 +137,24 @@ class Evolve(unittest.TestCase):
         self.assertTrue(others)
         self.assertIn("has failed here before", why)
 
+    def test_a_smaller_one_takes_the_place_of_one_that_does_not_fit(self):
+        job = "find where secrets are used"
+        near = e.within_reach(job)
+        small = min(near, key=e.cost)
+        self.assertGreater(len(near), 1)
+        with mock.patch.object(e, "cost", lambda x: 10 if x["id"] == small["id"] else 9000), \
+             mock.patch.object(e, "choose", lambda *a, **k: (next(x for x in near if x is not small), [], "")):
+            _, state, notes = e.plan(self.project, "goal", [job])
+        self.assertEqual([a["id"] for a in state["active"]], [small["id"]])
+        self.assertIn("takes its place", " ".join(notes))
+
+    def test_a_gap_says_what_each_candidate_is_for(self):
+        with mock.patch.object(e, "choose", lambda *a, **k: (None, [c.index()["scan-secrets"]], "weak match")):
+            _, state, notes = e.plan(self.project, "goal", ["something odd"])
+        text = e.report({"revision": 0, "active": []}, {**state, "revision": 0}, notes, False)
+        self.assertIn("scan-secrets (~", text)
+        self.assertIn("--pick", text)
+
     def test_what_serves_one_product_gives_way(self):
         tied = "tanstack-ai-debug-logging"
         self.assertTrue(c.foreign(tied, "debug intermittent error"))

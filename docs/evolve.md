@@ -26,7 +26,7 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **The program chooses, not a large model.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why a change costs about 150 tokens, `self` says what is active and was never loaded, and `--check` repeats at the end what each method had to leave.
 
-**Few things at a time.** Up to four jobs and 6,000 tokens of method. The budget is a limit: a method larger than all of it waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
+**Few things at a time.** Up to four jobs and 8,000 tokens of method. The budget is a limit: when the closest method does not fit, a smaller one that is good enough by itself takes its place and the plan names both; if there is none, it waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
 
 **What is offered is good enough by itself.** A test from outside asked what a plate of croquettes costs. The right method came first and its source was unconfirmed, so the plan offered Azure prices, which could be loaded. Now a stand-in needs a good score of its own, close to that of the one it replaces. If there is none, the right one waits, the plan says which source the person has to confirm, and nothing takes its place.
 
@@ -61,7 +61,8 @@ It also says what it does not know: your model, how full the context is, your pe
 
 ## Not yet
 
-- Its choices were measured on 27 December 2026 over ten real tasks of the maintainer, three jobs each, with the domains that count as right written down before running it. One plain search of the whole task, loading the first three, reached 23 of the 30 jobs and cost 7,500 tokens on average; a search per job with nine methods in sight, 27 and 17,900; `evolve`, 15 and 3,000. It spends far less and leaves more jobs without a method: nine of the thirty were declared as gaps or left for later instead of filled. The criterion is coarse and favours plain search, because any method of the right domain counts even if it is no use for the task.
+- Its choices were measured on 27 December 2026 with 115 jobs: the 55 of the repository, 30 from ten real tasks of the maintainer and 30 written as a control before changing anything. It served 67 with a right method, and 73 after three changes: a smaller method takes the place of one that does not fit, the budget went from 6,000 to 8,000 tokens, and for a job that nobody serves well each candidate comes with its size and what it is for, so that the model can take one. On average it loads about 3,300 tokens. In the ten real tasks it serves 16 of 30; one plain search of the whole task reaches 23, with 7,500 tokens and a criterion that favours it, because any method of the right domain counts even if it is no use.
+- Tried and left out: reading a vague job in the light of the whole goal. It brought no more right choices and added wrong ones.
 - It has not been measured with real agents: whether they call `evolve` when they should and finish better work. That is the test that matters.
 - Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it; what is loaded next counts for that project.
 - An agent could write a failure or a success as seen by a test. The worst it achieves is changing the order of the candidates, and `--forget experience` undoes it.
