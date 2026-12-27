@@ -22,7 +22,7 @@ Classified by 25 domains and 177 subdomains of knowledge, and reachable by [prof
 |---|---:|---|
 | This catalogue | 145 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 167 external repositories | 5,572 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 168 external repositories | 5,990 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved the 167 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source.
+The maintainer has approved 106 of the 168 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 4,568 of the 7,068 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them.
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -74,7 +74,7 @@ python3 tools/capabilities.py profession nurse
 python3 tools/capabilities.py profession "soy fontanero"
 ```
 
-216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
+216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
 ## It adapts to what you want
 
@@ -85,7 +85,7 @@ python3 tools/capabilities.py evolve "fix the payments bug and leave it covered"
   --job "debug intermittent error" --job "write regression tests" --done-when "the failing case passes"
 ```
 
-It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
+It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. If the right method has a source nobody has confirmed, it waits for you instead of giving way to a worse one. `evolve --check` lists before finishing what each method must leave, when to stop and ask you, and what was left undone. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
 
 ## Burning tokens is the last resort
 
@@ -135,20 +135,25 @@ against its root before anything is adopted: the chain, the envelope and every f
 `tools/catalog.py plugin <domain>` writes an Agent Plugin 1.1.0, with an `mcp.json` that points back at the whole
 catalogue. **[How it federates](docs/federation.md)** · [Who else is doing this](docs/landscape.md)
 
-## Ask it in English
+## Ask it with two voices
 
-Search is measured against `tests/data/queries.json`, group by group. Asking in the English a specialist in that trade
-would use finds the right Capability far more often than the same question in another language, so a harness
-translates the task first and then searches once. The Spanish names and the street phrasing in `locales` and
-`map/routes.scm` are a second route, for when the English term is not obvious:
+The agent names the task in the English of a specialist and passes your own words beside it, untranslated:
 
-```
-$ python3 tools/capabilities.py search --brief "boiler fault finding"      # 1st: work-the-trades
-$ python3 tools/capabilities.py search --brief "la caldera no calienta"    # also 1st, through the Spanish route
+```bash
+python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta"
 ```
 
-The instruction travels with the catalogue: it is in the skill a host installs, in the MCP tool's own description and
-in `AGENTS.md`.
+Each one finds things the other misses. Over [60 intentions](tests/data/intentions.json) written by somebody outside the catalogue, with the accepted answers set beforehand:
+
+| What is searched | First | Among three | Chosen by `evolve` |
+|---|---:|---:|---:|
+| Your words, in Spanish | 38 | 44 | 38 |
+| Your words, in English | 48 | 55 | 40 |
+| The task as a specialist would name it, in English | 52 | 58 | 52 |
+| **That task and your words in Spanish** | 58 | 59 | 55 |
+| **That task and your words in English** | 55 | 59 | 52 |
+
+The weight of each voice was chosen on this same sample, so the last rows are optimistic. A greeting, a pause or a “do nothing” starts nothing. The instruction travels with the catalogue: in the skill a host installs, in the MCP tools and in `AGENTS.md`.
 
 ## How an agent decides what to load
 
@@ -157,7 +162,7 @@ The agent does not read 7,068 descriptions. It goes down by levels and stops whe
 | Level | Command | Approximate cost |
 |---|---|---:|
 | Change state | `evolve "…" --job "…"` | ~150 tokens |
-| Search by task | `search --brief "debug intermittent error"` | ~320 tokens |
+| Search by task | `search --brief "debug intermittent error" --said "…"` | ~320 tokens |
 | Domains | `map` | ~300 tokens |
 | Entry points of a domain | `map software` | 150–1,000 tokens |
 | Everything in a subdomain | `map software/review` | depends on size |
@@ -174,17 +179,19 @@ Modelled on the retrieval of Savia Vaults, without a server or anything to insta
 - **Meaning**: a 4 MB encoder, distilled from an open multilingual model, compares the query with what each Capability is for and with [what people say when they need it](map/routes.scm). It runs in plain Python, on your machine, in about a third of a second.
 - **Graph**: [typed relations](map/ontology.json) checked on every build. They explain and navigate (`map review-code --depth 2`). Only one changes the ranking: a synthesis stands for the ones it gathers. The others were tried and made it worse, as had already been measured in Savia Vaults.
 
-Right answer among the first three, before and after adding meaning, over [the queries in the repository](tests/data/queries.json):
+Right answer among the first three, by words alone and by words and meaning, over [the queries in the repository](tests/data/queries.json):
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 79 % | 85 % |
-| Requests by other authors, first sample (85) | 60 % | 73 % |
-| Intents from Savia, mostly in Spanish (114) | 60 % | 64 % |
-| Everyday words, English and Spanish (56) | 38 % | 80 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
+| Requests by other authors, first sample (85) | 69 % | 71 % |
+| Intents from Savia, mostly in Spanish (114) | 61 % | 61 % |
+| Symptoms, as whoever has the problem tells them (155) | 76 % | 90 % |
+| Everyday words, English and Spanish (56) | 52 % | 75 % |
 | Task named as a specialist would (38) | 97 % | 100 % |
+| Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
 
-The first row is the fairest, and with 68 queries its difference is not conclusive. The everyday ones were used for tuning, so their figure is optimistic: with symptoms described in ways nobody had foreseen, the first version only reached 32 %, and writing down more needs is what helps most. Naming the task before searching is still the safest route. Search may also suggest something when nothing is needed. [Method and limits](search/README.md).
+The first row is the fairest. The everyday ones and those of the trades were used for tuning or written beside their routes, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).
 
 ## The thesis
 

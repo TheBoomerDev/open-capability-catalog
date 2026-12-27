@@ -68,6 +68,9 @@ class Ranking(unittest.TestCase):
         old = professions.freshness({"remote": "c+d"}, dates, today)
         ancient = professions.freshness({"remote": "e+f"}, dates, today)
         self.assertGreater(new, old)
+        near = lambda days: professions.freshness({"remote": "x+y"}, {"x/y": str(today - __import__("datetime").timedelta(days=days))}, today)
+        self.assertAlmostEqual(near(91), 1.0, 2)
+        self.assertAlmostEqual(near(91 + 731), 0.5, 2)
         self.assertGreater(old, ancient)
         self.assertEqual(professions.freshness({}, dates, today), 1.0)
         self.assertLess(professions.freshness({"origin": {}}, dates, today), 1.0)
@@ -113,6 +116,7 @@ class Client(unittest.TestCase):
         answer = server.call("profession_capabilities", {"work": "enfermera", "limit": 3})
         self.assertIn("registered nurse", answer)
         self.assertEqual(answer.count("\n| `"), 3)
+        self.assertIn("Can be loaded", answer)
 
     def test_without_a_name_it_lists_the_trades(self):
         text = capabilities.profession()

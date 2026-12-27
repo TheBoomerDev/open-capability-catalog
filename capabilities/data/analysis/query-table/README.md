@@ -3,7 +3,7 @@
 Runs a SQL query over CSV, TSV, JSON or JSON lines files, each one as a table, to filter, join, group, sum or rank without loading the data into the conversation. Use it for any total, average, count or join over exported data (csv, spreadsheet export, aggregate, pivot).
 
 ```bash
-python3 tool.py 'SELECT …' FILE [FILE…] [--limit N]
+python3 tool.py 'SELECT …' FILE [FILE…] [--decimal ,] [--limit N]
 ```
 
 For the [sample](sample/), `python3 ../tool.py 'SELECT substr(date,1,7) month, shop, sum(units) units, count(*) rows FROM sales GROUP BY 1,2 ORDER BY 1,2' sales.csv` prints:
@@ -18,5 +18,5 @@ month	shop	units	rows
 
 - **Gives:** the result as tab-separated text.
 - **Not for:** changing the files, or reading Excel workbooks.
-- **Keep in mind:** decimal commas and thousands separators stay as text.
+- **Keep in mind:** `--decimal ,` reads `1.234,50` as 1234.5. Without it such numbers stay as text, and the tool refuses to add or average them. A row with more fields than the header is an error, not a cut row.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

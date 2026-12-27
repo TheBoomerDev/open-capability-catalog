@@ -10,7 +10,9 @@
 
 1. The query goes through the small encoder. `tools/semantic.py` does it with the standard library alone.
 2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
-3. `score = 0.5 × purpose + best(need, purpose) + 0.25 / position by words`. A low best score returns nothing; a middling one adds a notice.
+3. `score = 0.5 × purpose + best(need, purpose) + 0.3 / position by words`, plus 0.02 for an entry point. A low best score returns nothing; a middling one adds a notice.
+4. With `--said`, the person's own words are searched too: `score = 0.4 × their words + 0.6 × the task`. Each one finds things the other misses.
+5. A greeting, a pause, a cancellation or a request that only says what not to do returns nothing. `tools/intent.py` recognises them by rule, in English and Spanish.
 
 A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision and at about 0.15 s per text and search. The tests allow 20.
 
@@ -30,4 +32,4 @@ The small encoder learned to give 312,458 texts the vector the full model gives 
 
 - Trained for English and Spanish. Other languages may work worse; they were not measured.
 - One person labelled the queries. A search that offers a valid Capability nobody had foreseen counts as a miss.
-- It does not always keep quiet: in the final test, 4 of 8 questions that needed nothing got a suggestion, against 2 of 8 before.
+- It does not always keep quiet. Plain greetings, pauses and cancellations are recognised; an odd question (“which drawer did I leave the keys in?”) may still get a weak suggestion, marked as such.

@@ -15,11 +15,13 @@ import time
 from pathlib import Path
 
 import capabilities as c
+import intent
 import taxonomy
 
 HOME = c.DATA / "evolution"
 BUDGET, JOBS, KEPT = 6000, 4, 20  # tokens of method, jobs per intention, states that can be undone
 CLOSE = .1  # with less difference than this in the search, the runners-up are shown so that the model can correct
+STAND_IN = .25  # how far below the right one another may be to take its place while its source is confirmed
 ENOUGH_FAILURES, TRUST = 3, .4  # when a Capability stops being proposed first
 OUTCOMES, WITNESSES = ("ok", "fail"), ("person", "test", "agent")
 HOSTS = (("CLAUDECODE", "Claude Code"), ("CODEX_SANDBOX", "Codex"), ("CODEX_THREAD_ID", "Codex"), ("OPENCODE", "OpenCode"),
@@ -133,7 +135,7 @@ def host():
 
 # --- Its state ----------------------------------------------------------------------------------
 
-EMPTY = {"revision": 0, "intention": "", "done_when": "", "active": [], "gaps": []}
+EMPTY = {"revision": 0, "intention": "", "done_when": "", "active": [], "gaps": [], "later": [], "waiting": []}
 
 
 def current(project):
@@ -171,89 +173,171 @@ def cost(cap):
     return max(1, size // 4)
 
 
+def edition(cap):
+    """What tells one edition of a method from another: its version and the digest of its text."""
+    if cap.get("remote"):
+        mark = c.manifest(cap["remote"])["files"][cap["entry"]]["sha256"]
+    else:
+        f = (c.ROOT / "shared/savia" / cap["entry"]) if cap.get("origin") else c.ROOT / cap["path"] / cap["entry"]
+        mark = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else ""
+    return {"version": cap["version"], "digest": mark[:16]}
+
+
+def gone(ident):
+    """Why it can no longer be followed, or None if it can."""
+    cap = c.index().get(ident)
+    if cap is None:
+        return "it is no longer in the catalogue"
+    if cap["status"] != "active":
+        return "withdrawn: " + ((cap.get("withdrawal") or {}).get("reason") or "no reason given")
+    return None
+
+
+def jobs_of(a):
+    return a.get("jobs") or [a["job"]]
+
+
 def ready(cap):
     return not cap.get("remote") or c.confirmed(cap["remote"])
 
 
 # --- Evolving -----------------------------------------------------------------------------------
 
-def choose(job, taken, avoid, seen):
-    """(Capability or None, other candidates, why). Computed: search, then what is known about each candidate."""
+def choose(job, taken, avoid, seen, said=None):
+    """(Capability or None, other candidates, why). Computed: search, then what is known about each candidate.
+
+    Whatever is finally offered has to be good enough by itself. If the right one waits for a person to confirm its
+    source, it is returned as it is, not ready: a worse one that happens to be available is a different job.
+    """
+    if intent.idle(job):
+        return None, [], "nothing to start"
     c.index()
-    found = [x for x in c.search(job, limit=6) if x["kind"] not in ("guard", "context")]
-    sure, scores = c._cache["confidence"], c._cache.get("scores", {})
-    near = lambda x: [y for y in options[:3] if y is not x and abs(scores.get(x["id"], 0) - scores.get(y["id"], 0)) < CLOSE]
+    found = [x for x in c.search(job, limit=6, said=said) if x["kind"] not in ("guard", "context")]
+    scores = c._cache.get("scores", {})
     if not found:
         return None, [], "nothing close"
     options = [x for x in found if x["id"] not in avoid]
     if not options:
         return None, [], "all the candidates were left out"
-    if sure < c.WEAK:
+    of = lambda x: scores.get(x["id"], 0)
+    good = [x for x in options[:3] if of(x) >= c.WEAK]
+    if not good:
         return None, options[:3], "weak match"
+    near = lambda x: [y for y in good if y is not x and abs(of(x) - of(y)) < CLOSE]
     # Burning tokens is the last resort: between candidates this close, the one that names the tool which resolves
     # the job costs the host a command instead of a page of method.
-    tooled = [x for x in options[:3] if (x.get("determinism") or {}).get("tools")
-              and abs(scores.get(options[0]["id"], 0) - scores.get(x["id"], 0)) < CLOSE]
+    tooled = [x for x in good if (x.get("determinism") or {}).get("tools") and of(options[0]) - of(x) < CLOSE]
     if tooled:
-        options = [tooled[0], *[x for x in options if x is not tooled[0]]]
-    best = options[0]
+        good = [tooled[0], *[x for x in good if x is not tooled[0]]]
+    best = good[0]
     if best["id"] in taken:
         return best, [], "already serves another job"
     # A doubtful or unconfirmed one gives way only to another good candidate.
-    for x in options[:3]:
+    for x in good:
+        if not ready(best) and of(best) - of(x) > STAND_IN:
+            continue
         if ready(x) and not doubtful(x["id"], seen):
             why = "" if x is best else f"{best['id']} " + ("has failed here before" if doubtful(best["id"], seen) else "is an unconfirmed source")
             return x, near(x) if x is best else [best], why
-    return best, near(best), "has failed here before" if doubtful(best["id"], seen) else ""
+    if doubtful(best["id"], seen):
+        return best, [x for x in options[:3] if x is not best], "has failed here before, and nothing else is good enough: look at the alternatives"
+    return best, near(best), ""
 
 
-def plan(project, intention, jobs=(), done_when="", budget=BUDGET, add=False, pick=(), avoid=()):
+def limit_of(budget, old, add):
+    """The budget asked for, or the one already agreed when only adding, or the usual one."""
+    if budget is None:
+        return (old.get("budget") if add else None) or BUDGET
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1:
+        raise c.Failure("the budget is a whole number of tokens, from 1 up")
+    return budget
+
+
+def plan(project, intention, jobs=(), done_when="", budget=None, add=False, pick=(), avoid=(), said=None):
     """The state the intention needs, without moving to it."""
     intention = " ".join(intention.split())[:400]
     old, seen, caps = current(project), experience(), c.index()
     if not intention and not add:
         raise c.Failure("say what you want to achieve")
+    budget = limit_of(budget, old, add)
     jobs = [" ".join(j.split())[:200] for j in jobs if j.strip()]
-    todo = jobs or ([] if pick else [intention])
+    todo = jobs or ([] if pick or not intention else [intention])
     if len(todo) > JOBS:
         raise c.Failure(f"{len(todo)} jobs at once saturate the context: leave the first {JOBS} and evolve again when they are done")
-    pick = [c.resolve_id(i) for i in pick]
-    avoid = {c.resolve_id(i) for i in avoid}
-    kept = [a for a in old["active"] if a["id"] in caps and a["id"] not in avoid] if add else []
-    active, gaps, later, notes = list(kept), [], [], []
+    todo = list(dict.fromkeys(todo))
+    # What was pending stays pending until it is served or somebody drops it, by identifier or by its own words.
+    pending = [x["job"] for k in ("later", "waiting", "gaps") for x in old[k]] if add else []
+    dropped = {j for j in pending for x in avoid if " ".join(x.split()).lower() == j.lower()}
+    pick = list(dict.fromkeys(c.resolve_id(i) for i in pick))
+    avoid = {c.resolve_id(i) for i in avoid if " ".join(i.split()).lower() not in {j.lower() for j in dropped}}
+    both = [i for i in pick if i in avoid]
+    if both:
+        raise c.Failure(f"{', '.join(both)}: asked for and left out at the same time")
+    for i in pick:
+        if gone(i):
+            raise c.Failure(f"{i} cannot be chosen, {gone(i)}")
+    active, gaps, later, waiting, notes = [], [], [], [], []
+    for a in old["active"] if add else []:
+        if a["id"] in avoid:
+            continue
+        if gone(a["id"]):
+            notes.append(f"{a['id']} is no longer followed, {gone(a['id'])}")
+            todo += [j for j in jobs_of(a) if j not in todo and j != "chosen by name"]
+        else:
+            active.append(a)
     used = sum(a["tokens"] for a in active)
     before = {a["id"]: a for a in old["active"]}
 
     def enter(cap, job, others=()):
         nonlocal used
-        if cap["id"] in {a["id"] for a in active}:
+        mine = next((a for a in active if a["id"] == cap["id"]), None)
+        if mine:
+            if job not in jobs_of(mine):
+                mine["jobs"] = [*jobs_of(mine), job]
+            return
+        if not ready(cap) and cap["id"] not in pick:
+            waiting.append({"id": cap["id"], "job": job, "source": cap["remote"].replace("+", "/")})
             return
         tokens = cost(cap)
-        # The first one enters even if it is large: without it there is nothing to follow.
         if used + tokens > budget:
-            # In a close call, the one that fits wins.
+            # In a close call, the one that fits wins. `others` only holds candidates as good as this one.
             fits = next((x for x in others if used + cost(x) <= budget and ready(x) and not doubtful(x["id"], seen)), None)
             if fits:
                 return enter(fits, job, [cap] + [x for x in others if x is not fits])
-        if active and used + tokens > budget:
             later.append({"id": cap["id"], "job": job, "tokens": tokens})
             return
         used += tokens
-        active.append({"id": cap["id"], "job": job, "tokens": tokens, "loaded": before.get(cap["id"], {}).get("loaded", False)})
+        same = before.get(cap["id"], {})
+        now = edition(cap)
+        active.append({"id": cap["id"], "job": job, "jobs": [job], "tokens": tokens, **now,
+                       "loaded": bool(same.get("loaded")) and same.get("digest", now["digest"]) == now["digest"]})
         if others:
             active[-1]["or"] = [x["id"] for x in others]
+
     for i in pick:
-        enter(caps[i], "chosen by name")
+        enter(caps[i], next((x["job"] for k in ("waiting", "later") for x in old[k] if add and x["id"] == i), None)
+              or next((g["job"] for g in old["gaps"] if add and i in g["candidates"]), "chosen by name"))
     for job in todo:
-        cap, others, why = choose(job, {a["id"] for a in active}, avoid, seen)
+        cap, others, why = choose(job, {a["id"] for a in active}, avoid, seen, said if len(todo) == 1 else None)
         if cap is None:
-            gaps.append({"job": job, "why": why, "candidates": [x["id"] for x in others]})
+            if why != "nothing to start":
+                gaps.append({"job": job, "why": why, "candidates": [x["id"] for x in others]})
+            elif not notes:
+                notes.append("nothing to start here: a greeting, a pause or only what not to do. If there is a job, say what has to be done")
             continue
-        if why and why != "already serves another job":
+        if why and why != "already serves another job" and ready(cap):
             notes.append(f"{cap['id']}: {why}")
-        enter(cap, job, others)
+        enter(cap, job, others if ready(cap) else ())
+    if add:
+        served = {j for a in active for j in jobs_of(a)} | {x["job"] for x in later + waiting + gaps} | dropped
+        for x in old["later"]:
+            if (x["job"], x["id"]) not in {(y["job"], y["id"]) for y in later} and x["job"] not in served - {"chosen by name"} and x["id"] not in avoid \
+                    and x["id"] not in {a["id"] for a in active} and not gone(x["id"]):
+                enter(caps[x["id"]], x["job"])  # it waited for room, and there may be some now
+        waiting += [x for x in old["waiting"] if x["job"] not in served and x["id"] not in avoid and not gone(x["id"])]
+        gaps += [x for x in old["gaps"] if x["job"] not in served]
     state = {"intention": intention or old["intention"], "done_when": " ".join(done_when.split())[:300] or (old["done_when"] if add else ""),
-             "active": active, "gaps": gaps, "later": later, "budget": budget, "used": used}
+             "active": active, "gaps": gaps, "later": later, "waiting": waiting, "budget": budget, "used": used}
     return old, state, notes
 
 
@@ -268,13 +352,16 @@ def report(old, new, notes, moved):
     of = {a["id"]: a for a in new["active"]}
     n = f"State {old['revision']} -> {new['revision']}" if moved else f"Plan from state {old['revision']}; nothing has changed"
     out = [f"{n} · {new['used']} of {new['budget']} tokens of method"]
-    out += [f"+ {i} (~{of[i]['tokens']}) for: {of[i]['job']}" + (f" · or: {', '.join(of[i]['or'])}" if of[i].get("or") else "") for i in enter]
+    out += [f"+ {i} (~{of[i]['tokens']}) for: {'; '.join(jobs_of(of[i]))}" + (f" · or: {', '.join(of[i]['or'])}" if of[i].get("or") else "") for i in enter]
     out += [f"= {i}{'' if of[i]['loaded'] else ' (not loaded yet)'}" for i in stay]
     if any(of[i].get("or") for i in enter):
         out.append("Close calls have alternatives. If one fits better: evolve --add --without <this> --pick <that>.")
     if leave:
         out.append(f"- Stop following: {', '.join(leave)}")
-    out += [f"~ Does not fit now: {x['id']} (~{x['tokens']}) for: {x['job']}. Give it to a subagent, or evolve again when the rest is done." for x in new["later"]]
+    out += [f"~ Does not fit now: {x['id']} (~{x['tokens']}) for: {x['job']}. "
+            + (f"It is larger than the whole budget: give it to a subagent, or accept it with --budget {x['tokens']}."
+               if x["tokens"] > new["budget"] else "Give it to a subagent, or evolve again when the rest is done.") for x in new["later"]]
+    out += [f"* {x['id']} fits: {x['job']}. Its source is unconfirmed, so it waits: the person decides with `trust {x['source']}`. Nothing else as good is available." for x in new["waiting"]]
     for g in new["gaps"]:
         out.append(f"? {g['why']} for: {g['job']}" + (f". Candidates: {', '.join(g['candidates'])} (--pick to take one)" if g["candidates"] else ". Work without a Capability, or name the job in technical words."))
     out += [f"! {x}" for x in notes]
@@ -297,16 +384,29 @@ def report(old, new, notes, moved):
     return "\n".join(out)
 
 
-def evolve(intention="", jobs=(), done_when="", budget=BUDGET, add=False, pick=(), avoid=(), dry=False, project=None):
+def shape(st):
+    """Everything that makes two states the same one: what is followed and for what, what is pending and the limit."""
+    return (st["intention"], st["done_when"], st.get("budget"), [(a["id"], a.get("digest"), sorted(jobs_of(a))) for a in st["active"]],
+            *[sorted((x.get("id", ""), x["job"]) for x in st[k]) for k in ("later", "waiting", "gaps")])
+
+
+def pending_text(st):
+    said = [f"{x['job']} ({why}{': ' + x['id'] if x.get('id') else ''})" for k, why in
+            (("later", "did not fit"), ("waiting", "source to confirm"), ("gaps", "no method")) for x in st[k]]
+    return " Still pending: " + "; ".join(said) + "." if said else ""
+
+
+def evolve(intention="", jobs=(), done_when="", budget=None, add=False, pick=(), avoid=(), dry=False, project=None, said=None):
     project = root_of(project)
     if dry:
-        old, new, notes = plan(project, intention, jobs, done_when, budget, add, pick, avoid)
+        old, new, notes = plan(project, intention, jobs, done_when, budget, add, pick, avoid, said)
         return report(old, new, notes, False)
     with alone():
-        old, new, notes = plan(project, intention, jobs, done_when, budget, add, pick, avoid)
-        same = [a["id"] for a in old["active"]] == [a["id"] for a in new["active"]]
-        if same and (old["intention"], old["done_when"]) == (new["intention"], new["done_when"]) and old["revision"]:
-            return f"State {old['revision']} already serves this. " + (f"Active: {', '.join(a['id'] for a in old['active'])}." if old["active"] else "Nothing is active.")
+        old, new, notes = plan(project, intention, jobs, done_when, budget, add, pick, avoid, said)
+        if intent.idle(intention) and not (jobs or pick or add):
+            return "Nothing to start, so nothing has changed: a greeting, a pause or only what not to do. If there is a job, say what has to be done."
+        if old["revision"] and shape(old) == shape(new):
+            return f"State {old['revision']} already serves this. " + (f"Active: {', '.join(a['id'] for a in old['active'])}." if old["active"] else "Nothing is active.") + pending_text(new)
         new = keep(project, new, "evolve")
         if new["gaps"]:
             missed = recall(HOME / "gaps.json", {})
@@ -324,11 +424,17 @@ def undo(project=None):
         if not past:
             raise c.Failure("there is no previous state")
         back = {**EMPTY, **past[-1]}
+        lost = [(a, gone(a["id"])) for a in back["active"] if gone(a["id"])]
+        if lost:  # what was withdrawn since then does not come back: its jobs stay as pending
+            ids = {a["id"] for a, _ in lost}
+            back["active"] = [a for a in back["active"] if a["id"] not in ids]
+            back["gaps"] = back["gaps"] + [{"job": j, "why": f"{a['id']} {why}", "candidates": []} for a, why in lost for j in jobs_of(a)]
         save(f / "state.json", {**back, "revision": now["revision"] + 1, "why": f"undo {now['revision']}"})
         save(f / "past.json", past[:-1])
     enter, _, leave = difference(now, back)
     return (f"Back to state {back['revision']}" + (f": {back['intention']}" if back["intention"] else ", empty") + "."
             + (f" Follow again: {', '.join(enter)}." if enter else "") + (f" Stop following: {', '.join(leave)}." if leave else "")
+            + "".join(f" {a['id']} does not come back, {why}." for a, why in lost)
             + " Only what is active has changed; the files of the project are as they were.")
 
 
@@ -349,22 +455,29 @@ def loaded(ident, project=None):
 def check(project=None):
     """What must hold before saying it is done. Read at the end, when instructions loaded long ago weigh least."""
     st, caps = current(root_of(project)), c.index()
-    if not st["active"]:
+    if not (st["active"] or st["later"] or st["waiting"] or st["gaps"]):
         return "Nothing is active: there is no method to check against."
     out = [f"Intention: {st['intention']}", f"Done when: {st['done_when'] or 'nobody has said; ask before calling it finished'}"]
     for a in st["active"]:
-        cap = caps.get(a["id"])
-        if not cap:
+        cap, lost = caps.get(a["id"]), gone(a["id"])
+        if lost:
+            out.append(f"- {a['id']}: stop following it, {lost}. Evolve again for: {'; '.join(jobs_of(a))}.")
             continue
         if not a["loaded"]:
             out.append(f"- {a['id']}: active and never loaded. Load it or say why it was not needed.")
+            continue
+        if a.get("digest", edition(cap)["digest"]) != edition(cap)["digest"]:
+            out.append(f"- {a['id']}: its text has changed since you loaded it. Load it again.")
             continue
         d = json.loads((c.ROOT / cap["path"] / "capability.json").read_text("utf-8"))
         if cap.get("remote") or cap.get("origin"):
             out.append(f"- {a['id']}: go back to its own closing checks.")
             continue
-        out.append(f"- {a['id']} must leave: {'; '.join(d['family']['outputs'][:2])}. Stops if: {'; '.join(d['limits']['stop_conditions'][1:4])}"
+        out.append(f"- {a['id']} must leave: {'; '.join(d['family']['outputs'][:2])}. Stop and ask a person if: {'; '.join(x.rstrip('.') for x in d['limits']['stop_conditions'])}"
                    + (f". Never: {'; '.join(d['limits']['prohibitions'][:2])}" if d["limits"]["prohibitions"] else ""))
+    out += [f"- NOT DONE: {x['job']}. {x['id']} did not fit." for x in st["later"]]
+    out += [f"- NOT DONE: {x['job']}. {x['id']} waits for a person to confirm {x['source']}." for x in st["waiting"]]
+    out += [f"- NOT DONE by any method: {x['job']}. Say how it was solved." for x in st["gaps"]]
     return "\n".join(out + ["Show the evidence for each line. Then note how it went: evolve --outcome ok|fail --witness person|test|agent."])
 
 
@@ -500,7 +613,8 @@ def myself(organ=None, project=None):
         f"Project: {project.name}" + (f" ({', '.join(p['kinds'])})" if p["kinds"] else "") + changes + (f". Its rules come first: {', '.join(p['rules'])}" if p["rules"] else "") + ".",
         f"Skills already installed: {len(p['skills'])}" + (f"; also here: {', '.join(known[:6])}" if known else "") + "." if p["skills"] else "",
         f"State {st['revision']}: {st['intention']}" if st["intention"] else "State: nothing active.",
-        "Active: " + ", ".join(a["id"] + ("" if a["loaded"] else " (not loaded)") for a in st["active"]) if st["active"] else "",
+        "Active: " + ", ".join(a["id"] + (" (stop: it was withdrawn)" if gone(a["id"]) else "" if a["loaded"] else " (not loaded)") for a in st["active"]) if st["active"] else "",
+        pending_text(st).strip(),
         f"Done when: {st['done_when']}" if st["done_when"] else "",
         f"With repeated failures: {', '.join(low[:6])}." if low else "",
         "I cannot see: your model, how full your context is, your permissions, or whether you follow what you load.",

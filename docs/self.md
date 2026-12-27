@@ -18,6 +18,7 @@ flowchart LR
   hands --> will
   will --> hands
   will --> map
+  will --> senses
   skeleton --> map
   skeleton --> will
   skeleton --> hands
@@ -33,6 +34,7 @@ flowchart LR
   exchange --> growth
   trades --> senses
   trades --> map
+  trades --> hands
 ```
 
 An arrow means “uses”. It was read from the imports of the code: if one is missing here, the build fails.
@@ -41,6 +43,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 |---|---|---|
 | senses | It works without the full model and without network | `test_semantic.test_a_text_without_vector_still_works` |
 | senses | It does not get worse without anyone noticing | `test_capabilities.test_search_quality` |
+| senses | A greeting, a pause or a cancellation starts no work, and a real request is never taken for one | `test_intentions.test_a_real_request_is_never_taken_for_silence` |
 | map | Every relation follows the ontology | `test_semantic.test_catalogue_follows_the_ontology` |
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
@@ -49,6 +52,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | hands | Where a tool resolves the mechanical part, the method does not come first | `test_determinism.test_the_route_comes_before_the_method` |
 | will | It leaves the project as it was, byte by byte | `test_evolve.test_never_touches_the_project` |
 | will | Every change can be undone | `test_evolve.test_undo` |
+| will | What it offers is good enough by itself: if the right one waits for its source, it waits, and nothing worse takes its place | `test_intentions.test_the_right_one_waits_for_its_source` |
+| will | Nothing pending is forgotten when closing | `test_intentions.test_closing_says_when_a_person_is_needed` |
 | will | Experience can lower a Capability, never grant it anything | `test_evolve.test_only_verified_failures_lower` |
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |

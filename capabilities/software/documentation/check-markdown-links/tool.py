@@ -59,8 +59,13 @@ def rows(body):
 def anchors(body):
     """The names GitHub gives to headings, and those written by hand."""
     seen, out = {}, set(re.findall(r"""<[^>]*\b(?:id|name)=["']([^"']+)["']""", body))
-    for _, row in rows(body):
+    before, last = "", 0
+    for n, row in rows(body):
         m = re.match(r" {0,3}#{1,6}\s+(.*?)\s*#*\s*$", row)
+        # The other way of writing a heading: a line underlined with = or -.
+        if not m and re.match(r" {0,3}(=+|-+)\s*$", row) and last == n - 1 and before.strip() and not re.match(r"\s*([-*+>|]|\d+[.)])\s", before):
+            m = re.match(r"\s*(.*?)\s*$", before)
+        before, last = ("" if m else row), n
         if not m:
             continue
         title = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", m[1])

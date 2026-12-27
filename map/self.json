@@ -4,10 +4,11 @@
   "senses": {
    "short": "search and meaning",
    "does": "Finds which Capability answers a request, by words and by meaning",
-   "modules": ["semantic"], "commands": ["search"], "uses": [],
+   "modules": ["semantic", "intent"], "commands": ["search"], "uses": [],
    "writes": "nothing",
    "promises": [{"says": "It works without the full model and without network", "test": "test_semantic.test_a_text_without_vector_still_works"},
-                {"says": "It does not get worse without anyone noticing", "test": "test_capabilities.test_search_quality"}]
+                {"says": "It does not get worse without anyone noticing", "test": "test_capabilities.test_search_quality"},
+                {"says": "A greeting, a pause or a cancellation starts no work, and a real request is never taken for one", "test": "test_intentions.test_a_real_request_is_never_taken_for_silence"}]
   },
   "map": {
    "short": "domains, routes and graph",
@@ -30,10 +31,12 @@
   "will": {
    "short": "intention to state",
    "does": "Takes the harness from its current state to the one an intention needs, within a budget, and remembers how it went",
-   "modules": ["evolve"], "commands": ["evolve", "self"], "uses": ["hands", "map"],
+   "modules": ["evolve"], "commands": ["evolve", "self"], "uses": ["hands", "map", "senses"],
    "writes": "Its state, its past and its experience, in the `evolution` folder of the data folder. Never in a project",
    "promises": [{"says": "It leaves the project as it was, byte by byte", "test": "test_evolve.test_never_touches_the_project"},
                 {"says": "Every change can be undone", "test": "test_evolve.test_undo"},
+                {"says": "What it offers is good enough by itself: if the right one waits for its source, it waits, and nothing worse takes its place", "test": "test_intentions.test_the_right_one_waits_for_its_source"},
+                {"says": "Nothing pending is forgotten when closing", "test": "test_intentions.test_closing_says_when_a_person_is_needed"},
                 {"says": "Experience can lower a Capability, never grant it anything", "test": "test_evolve.test_only_verified_failures_lower"},
                 {"says": "This portrait matches the code", "test": "test_evolve.test_portrait_matches_the_code"}]
   },
@@ -64,7 +67,7 @@
   "trades": {
    "short": "professions and their jobs",
    "does": "Says which Capabilities serve each trade, ranked, and which trade a person's words point to",
-   "modules": ["professions"], "commands": [], "uses": ["senses", "map"],
+   "modules": ["professions"], "commands": [], "uses": ["senses", "map", "hands"],
    "writes": "The generated map of professions and its page of the catalogue",
    "promises": [{"says": "The ranking only points at Capabilities that exist and are active", "test": "test_professions.test_ranking_points_at_live_capabilities"},
                 {"says": "A trade is recognised by its name in English or Spanish, and by how its work is described", "test": "test_professions.test_detects_a_trade_from_its_words"},

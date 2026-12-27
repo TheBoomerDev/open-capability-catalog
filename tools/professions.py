@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import intent
 import semantic
 import taxonomy
 
@@ -45,8 +46,17 @@ def commits():
     return json.loads(f.read_text("utf-8")) if f.exists() else {}
 
 
+GRACE, HALF_LIFE = 0.25, 2.0  # years a text counts as new, and years it then takes to lose half
+
+
+def reference_date(dates):
+    """The day freshness is measured from: the newest pinned commit, not the clock, so that the same edition of the
+    catalogue gives the same ranking whenever it is rebuilt."""
+    return max((date.fromisoformat(d) for d in dates.values()), default=date(2026, 12, 26))
+
+
 def freshness(cap, dates, today):
-    """1 for a text revised this season, falling by half every two years. The catalogue's own texts count as current."""
+    """1 for a text revised within three months of `today`, then half every two years. The catalogue's own count as current."""
     if not cap.get("remote"):
         return 0.75 if "origin" in cap else 1.0
     when = dates.get(cap["remote"].replace("+", "/", 1))
@@ -56,7 +66,7 @@ def freshness(cap, dates, today):
         years = (today - date.fromisoformat(when)).days / 365.25
     except ValueError:
         return 0.5
-    return round(0.5 ** max(0.0, years) / 0.5 ** 0.25, 3) if years > 0.25 else 1.0
+    return round(0.5 ** (max(0.0, years - GRACE) / HALF_LIFE), 3)
 
 
 def names(p):
@@ -90,7 +100,8 @@ def rank(caps=None, profs=None, encoder=None):
     caps = [c for c in (index() if caps is None else caps) if c["status"] == "active" and c["kind"] != "guard"]
     improved = {i for c in caps for i in c.get("improves", [])}
     caps = [c for c in caps if c["id"] not in improved]
-    profs, dates, today = profs or professions(), commits(), date.today()
+    profs, dates = profs or professions(), commits()
+    today = reference_date(dates)
     if not caps:
         return {p["id"]: [] for p in profs}, {}
     vectors = semantic.Vectors(encoder or semantic.Encoder())
@@ -168,6 +179,11 @@ def read():
     return out
 
 
+def formula():
+    """The score as it is computed, for whoever reads a table of results."""
+    return f"{VALUE:.2f} value + {DEMAND:.2f} demand + {FRESHNESS:.2f} freshness − general + {TOOLED:.2f} with a deterministic route"
+
+
 def words(text):
     return {w for w in re.findall(r"[\w'·-]{3,}", text.lower()) if w not in STOP}
 
@@ -176,7 +192,12 @@ STOP = set("the and for with from that this they them are was were have has had 
 
 
 def detect(text, limit=3, encoder=None):
-    """Which professions the person's words point to. English or Spanish, name or task."""
+    """Which professions the person's words point to. English or Spanish, name or task.
+
+    Only what they say of themselves counts: a trade they left, that of their partner or one they want to hire is not theirs."""
+    text, foreign = intent.speaker(text)
+    if foreign:
+        return []
     profs = professions()
     vectors = semantic.Vectors(encoder or semantic.Encoder())
     q = vectors.encoder.encode(taxonomy.brief(text, 300))
@@ -196,12 +217,23 @@ def detect(text, limit=3, encoder=None):
     return out[:limit]
 
 
+def mentioned(text):
+    """Trades named in a text, whoever they belong to."""
+    low = text.lower()
+    return [p for p in professions() if any(re.search(r"(?<!\w)" + re.escape(n.lower()) + r"(?!\w)", low) for n in names(p))]
+
+
 def show(name, limit=TOP):
     """Text answer for `capabilities.py profession`: the trade, its jobs and its Capabilities."""
     profs = {p["id"]: p for p in professions()}
     order = read()
     found = profs.get(name)
     if not found:
+        if intent.speaker(name)[1]:
+            others = mentioned(name)
+            return ("That names somebody else's trade, not the one of whoever speaks. "
+                    + (f"For its methods: `profession {others[0]['id']}`. " if others else "")
+                    + "If it matters for the job, ask the person what they do.")
         guess = detect(name, 3)
         if not guess or guess[0][0] < 0.45:
             raise KeyError(f"no profession close to `{name}`; `capabilities.py profession` with no argument lists them")
@@ -210,12 +242,27 @@ def show(name, limit=TOP):
     lines = [f"# {found['name']} ({found['id']})",
              "Also: " + ", ".join(found["aliases"]["en"] + found["aliases"]["es"]) if found["aliases"]["en"] or found["aliases"]["es"] else "",
              f"ISCO-08: {', '.join(found['isco'])}" if found["isco"] else "",
-             "", "Jobs it asks for: " + "; ".join(found["jobs"]), "", "| Capability | Score | Fit | Demand | Freshness | Purpose |", "|---|---:|---:|---:|---:|---|"]
+             "", "Jobs it asks for: " + "; ".join(found["jobs"]), "", "| Capability | Can be loaded | Score | Fit | Demand | Freshness | Purpose |", "|---|---|---:|---:|---:|---:|---|"]
+    waits = 0
     for i, s, f, d, fr in order.get(found["id"], [])[:limit]:
         c = caps.get(i)
-        lines.append(f"| `{i}` | {s} | {f} | {d} | {fr} | {taxonomy.brief(c['purpose'], 90) if c else '—'} |")
-    lines += ["", "Score = 0.60 value + 0.25 demand + 0.15 freshness. `load` the one that fits; the fit is a guess, not a measurement."]
+        if not c or c["status"] != "active":
+            continue
+        ok = available(c)
+        waits += not ok
+        lines.append(f"| `{i}` | {'yes' if ok else 'source to confirm'} | {s} | {f} | {d} | {fr} | {taxonomy.brief(c['purpose'], 90) if c else '—'} |")
+    if waits:
+        lines += ["", f"{waits} of these come from a source nobody has confirmed here. The person decides with `capabilities.py trust <owner>/<repository>`; `trust` alone lists them."]
+    lines += ["", f"Score = {formula()}. `load` the one that fits; the fit is a guess, not a measurement."]
     return "\n".join(l for l in lines if l is not None)
+
+
+def available(cap):
+    """Whether it can be loaded on this machine without asking the person about its source."""
+    if not cap.get("remote"):
+        return True
+    import capabilities
+    return capabilities.confirmed(cap["remote"])
 
 
 def listing():

@@ -116,18 +116,26 @@ class Evolve(unittest.TestCase):
         self.assertEqual(self.active(), ["debug-root-cause", "test-first"])
 
     def test_only_verified_failures_lower(self):
-        first = lambda: e.choose("debug intermittent error", set(), set(), e.experience())[0]["id"]
+        job = "write regression tests"
+        first = lambda: e.choose(job, set(), set(), e.experience())[0]["id"]
+        usual = first()
         for witness, times in (("agent", 5), ("test", 3)):
             for n in range(times):
-                self.go(intention=f"{witness} {n}")
-                e.loaded("debug-root-cause", self.project)
+                self.go(intention=f"{witness} {n}", jobs=[job])
+                e.loaded(usual, self.project)
                 e.outcome("fail", witness, self.project)
             if witness == "agent":
                 self.assertEqual(e.experience(), {})
-                self.assertEqual(first(), "debug-root-cause")
-        self.assertNotEqual(first(), "debug-root-cause")
+                self.assertEqual(first(), usual)
+        self.assertNotEqual(first(), usual)
         e.forget("experience")
-        self.assertEqual(first(), "debug-root-cause")
+        self.assertEqual(first(), usual)
+
+    def test_a_failed_one_with_no_good_replacement_says_so(self):
+        cap, others, why = e.choose("debug intermittent error", set(), set(), {"debug-root-cause": {"ok": 0, "fail": 3}})
+        self.assertEqual(cap["id"], "debug-root-cause")
+        self.assertTrue(others)
+        self.assertIn("has failed here before", why)
 
     def test_success_gives_nothing(self):
         many = {"debug-root-cause": {"ok": 1000, "fail": 0}}

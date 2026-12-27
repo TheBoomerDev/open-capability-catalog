@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Risk of a change from the paths it touches: how much human review it deserves. It does not read the content."""
 import argparse
+import fnmatch
 import re
 import subprocess
 import sys
@@ -15,7 +16,7 @@ ADVICE = {
 # Whole words of the path, so that `author` is not `auth`. The first rule that fits gives the reason.
 RULES = [
     ("critical", "decides what runs or who may do it", r"(^|/)(\.github/workflows|\.circleci|\.gitlab-ci\.yml|azure-pipelines[^/]*|jenkinsfile|codeowners)(/|$)"),
-    ("critical", "instructions, permissions or hooks of an agent", r"(^|/)(claude\.md|agents\.md|\.claude/(settings[^/]*\.json|hooks/.*)|\.mcp\.json|\.cursor/rules/.*)$"),
+    ("critical", "instructions, permissions or hooks of an agent", r"(^|/)(claude\.md|agents\.md|gemini\.md|\.cursorrules|\.claude/(settings[^/]*\.json|hooks/.*)|\.codex/.*|\.gemini/(settings\.json|hooks/.*)|\.mcp\.json|\.(cursor|vscode)/mcp\.json|\.cursor/(rules/.*|hooks\.json)|opencode\.jsonc?|\.github/copilot-instructions\.md)$"),
     ("critical", "infrastructure", r"\.(tf|tfvars|bicep)$|(^|/)(terraform|infra|infrastructure|k8s|kubernetes|helm|charts)/"),
     ("critical", "production", r"(^|[/._-])(prod|production)([/._-]|$)"),
     ("high", "a secret or a key", r"(^|/)\.env(\.|$)|\.(pem|key|pfx|p12)$|(^|[/._-])(secrets?|credentials?)([/._-]|$)"),
@@ -33,8 +34,11 @@ RULES = [
 RULES = [(level, why, re.compile(rule)) for level, why, rule in RULES]
 
 
-def judge(path):
-    """What nobody recognises is high: it is not assumed to be harmless."""
+def judge(path, own=()):
+    """What nobody recognises is high: it is not assumed to be harmless. The rules of the project go first."""
+    for level, shape in own:
+        if fnmatch.fnmatch(path.replace("\\", "/"), shape):
+            return level, f"rule of this project: {shape}"
     name = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", path.replace("\\", "/")).lower()
     plain = path.replace("\\", "/").lower()
     for level, why, rule in RULES:
@@ -66,8 +70,12 @@ def main():
     p.add_argument("paths", nargs="*", help="changed files, or - to read them from the standard input")
     p.add_argument("--since", metavar="REF", help="compare with this revision, such as origin/main")
     p.add_argument("--repo", default=".", help="folder of the repository, with --since")
+    p.add_argument("--rule", action="append", default=[], metavar="LEVEL:PATTERN", help="a rule of this project, such as critical:config/limits/*; repeatable")
     p.add_argument("--limit", type=int, default=20, help="files to print")
     a = p.parse_args()
+    own = [tuple(x.split(":", 1)) for x in a.rule]
+    if any(len(x) != 2 or x[0] not in LEVELS or not x[1] for x in own):
+        p.error("a rule is LEVEL:PATTERN, with low, medium, high or critical")
     try:
         paths = changed(a.since, a.repo) if a.since else a.paths
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
@@ -77,7 +85,7 @@ def main():
     paths = sorted(set(paths))
     if not paths:
         sys.exit("error: no changed files, so there is nothing to judge")
-    judged = sorted(((path, *judge(path)) for path in paths), key=lambda x: (-LEVELS.index(x[1]), x[0]))
+    judged = sorted(((path, *judge(path, own)) for path in paths), key=lambda x: (-LEVELS.index(x[1]), x[0]))
     top = judged[0][1]
     print(f"risk: {top}. {ADVICE[top]}")
     count = ", ".join(f"{n} {level}" for level in reversed(LEVELS) if (n := sum(j[1] == level for j in judged)))

@@ -18,5 +18,5 @@ For the [sample](sample/), `python3 ../tool.py before.json after.json --key id` 
 
 - **Gives:** one line per difference with its path.
 - **Not for:** deciding whether a difference matters.
-- **Keep in mind:** lists are compared by position unless --key names a field that identifies each item.
+- **Keep in mind:** decimals are compared digit by digit, without rounding. Lists are compared by position unless --key names a field that identifies each item.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

@@ -421,8 +421,8 @@ class Agent:
         """Search the catalogue without spending model: the agent gets three candidates and saves a turn."""
         if not self.catalog or self.history:
             return task
-        c = self.catalog.search(task[:400], limit=3)
-        return task + ("\n\n[Capabilities that may help]\n" + self.catalog.listing(c, brief=True) if c else "")
+        found = self.catalog.hint(task[:400])
+        return task + ("\n\n[Capabilities that may help]\n" + found if found else "")
 
     def log(self, h):
         with open(self.session / "log.jsonl", "a", encoding="utf-8") as f:
