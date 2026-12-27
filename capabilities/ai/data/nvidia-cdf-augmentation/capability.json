@@ -1,0 +1,114 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-cdf-augmentation",
+ "version": "1.0.0",
+ "name": "cdf-augmentation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/cdf-augmentation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when authoring or validating Cosmos Data Factory (CDF) augmentation YAML configs, or running remote Cosmos Transfer (including Cosmos3 WSM controls), Cosmos Predict, image-edit, or image-to-video inference.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cdf-augmentation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cdf-augmentation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cdf-augmentation/SKILL.md",
+  "skills/cdf-augmentation/references/captioning-strategy-guide.md",
+  "skills/cdf-augmentation/references/config-decision-tree.md",
+  "skills/cdf-augmentation/references/configuration-schema.md",
+  "skills/cdf-augmentation/references/evaluator-setup-guide.md",
+  "skills/cdf-augmentation/references/event-video-gen.md",
+  "skills/cdf-augmentation/references/image-attribute-augmentation.md",
+  "skills/cdf-augmentation/references/pipeline-operations.md",
+  "skills/cdf-augmentation/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-llm-api-key",
+   "description": "Environment variable `LLM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-veo-api-key",
+   "description": "Environment variable `VEO_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-vlm-api-key",
+   "description": "Environment variable `VLM_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/cdf-augmentation/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cdf-augmentation/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-llm-api-key",
+   "resolved_by": "requirement:env-llm-api-key"
+  },
+  {
+   "concept": "env-veo-api-key",
+   "resolved_by": "requirement:env-veo-api-key"
+  },
+  {
+   "concept": "env-vlm-api-key",
+   "resolved_by": "requirement:env-vlm-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cdf-augmentation/SKILL.md"
+ }
+}

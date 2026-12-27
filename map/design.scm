@@ -1,9 +1,9 @@
 # Design, 3D and games
-> 2f6ff601fbc6 | 186 Capabilities | entry points only; `map design/<subdomain>` lists the rest
+> 4134457eda38 | 195 Capabilities | entry points only; `map design/<subdomain>` lists the rest
 
 ## design/interface (30) — Interface design
 design-interface — Designs or improves an interface with a visual direction chosen for that request, avoiding the generic look,…
-## design/3d (28) — 3D and scenes
+## design/3d (37) — 3D and scenes
 blender-core — Run bpy in Blender 5.2 LTS or 5.3 via MCP or headless CLI. Inspect a .blend, find tools, resolve API errors…
 ## design/games (114) — Game development
 gamedev-unity-csharp-scripting — Writes and fixes Unity 6.7 and 6.3 LTS C# gameplay scripts. Use for MonoBehaviour lifecycle, per-frame…

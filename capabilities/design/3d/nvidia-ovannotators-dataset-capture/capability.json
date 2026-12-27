@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-ovannotators-dataset-capture",
+ "version": "1.0.0",
+ "name": "ovannotators-dataset-capture",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/ovannotators-dataset-capture/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plan and run an ovannotators capture that turns renderer output or the user's own arrays into a training dataset: choose the writer and profile, supply the render variables it needs, choose the storage destination, and verify the written dataset. Use when the user asks to \"capture a COCO, KITTI, YOLO, BOP, LeRobot, or Cosmos dataset\", \"write ovrtx render outputs to a dataset\", \"save labeled images from a USD scene\", \"export synthetic data to S3\", \"package a dataset as WebDataset shards\", or \"which render vars does writer X need\". For a first dataset that names no format, source, or destination, start with ovannotators-dataset-quickstart. Not for adding a format or a destination; for those, see the new-writer and new-backend skills in the ovannotators repository.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for adding a format or a destination; for those, see the new-writer and new-backend skills in the ovannotators repository."
+  ]
+ },
+ "semantics": [
+  "skills/ovannotators-dataset-capture/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ovannotators-dataset-capture/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ovannotators-dataset-capture/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Python 3.11 or newer and network access to PyPI. Renderer capture needs an NVIDIA RTX GPU, CUDA 12, and a driver that runs ovrtx. The lerobot_v3 and lerobot_lance writers encode video with NVENC, so they need an NVIDIA GPU and the video extra, plus the lerobot or cosmos-multiview extra. S3 and ovstorage output need their extras and credentials."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/EVAL.md, evals/config.yml, evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/ovannotators-dataset-capture/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ovannotators-dataset-capture/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ovannotators-dataset-capture/SKILL.md"
+ }
+}

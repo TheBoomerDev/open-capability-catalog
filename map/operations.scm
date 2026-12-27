@@ -1,9 +1,9 @@
 # Operations
-> a633cfc11764 | 341 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
+> 2e2a45baabc8 | 398 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
 
 ## operations/kubernetes (73) — Kubernetes
 operate-kubernetes — Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common…
-## operations/infrastructure (24) — Infrastructure as code
+## operations/infrastructure (28) — Infrastructure as code
 review-infrastructure-change — Reads a Terraform, OpenTofu, Bicep, CloudFormation or Ansible plan and says what is destroyed, what is…
 ## operations/delivery (18) — CI/CD and deployment
 savia-command-pipeline-create — Creates a new pipeline in Azure Pipelines from a YAML template, with preview and confirmation.
@@ -15,7 +15,7 @@ group-log-lines — Groups the lines of a log by their pattern, ignoring dates, 
 recover-service — Designs backups, restore and continuity with measurable objectives, and proves they work by really…
 ## operations/incidents (32) — Incidents, problems and postmortems
 respond-and-learn-from-incidents — Guides an incident from the first alert to the postmortem and its follow-up: severity, roles, mitigation,…
-## operations/networking (2) — Networks
+## operations/networking (55) — Networks
 diagnose-network — Locates failures of DNS, TLS, IPv6, MTU, routes or firewalls layer by layer, with tests that tell causes…
 ## operations/automation (14) — Workflow automation
 n8n-workflow-patterns — Proven workflow architectural patterns from real n8n workflows. Use when building new workflows, designing…

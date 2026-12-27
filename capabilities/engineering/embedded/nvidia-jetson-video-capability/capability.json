@@ -34,10 +34,16 @@
   "skills/jetson-video-capability/references/capability-queries.md",
   "skills/jetson-video-capability/references/surface-selection-contract.md"
  ],
- "requirements": [],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
  "limits": {
   "effects": [
-   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
   ],
   "stop_conditions": [
    "The person has not confirmed the source, or a digest does not match.",
@@ -49,13 +55,19 @@
  },
  "evidence": {
   "status": "not_evaluated",
-  "resources": [],
-  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+  "resources": [
+   "skills/jetson-video-capability/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
  },
  "needs": [
   {
    "concept": "instructions",
    "resolved_by": "skills/jetson-video-capability/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
   }
  ],
  "entrypoints": {

@@ -18,7 +18,10 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `map/ontology.json` | Node types and allowed relations of the graph |
 | `map/self.json` | Portrait of the catalogue: organs, uses and promises, each with its test. The build fails if it no longer matches the code |
 | `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |
+| `.well-known/agent-skills/index.json` | What this catalogue publishes for any client. Generated |
 | `sources/selection.json` | External repositories, commit and chosen skills |
+| `sources/keys/` | Root certificates of the publishers that sign. Only a person adds one |
+| `sources/wellknown.json` | Proposals read from another publisher's site. Not a source until approved |
 | `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
 | `shared/savia/` | Verbatim copy of Savia. Partly in Spanish |
 | `index.json`, `CATALOG.md`, `catalog/`, other `map/*.scm` | Generated: `python tools/catalog.py index` |
@@ -31,7 +34,8 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 - Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.
 - Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
 - The client uses only the standard library and must run on Python 3.9.
-- Adding a source to `sources/approved.json` goes through a pull request that a person merges.
+- Adding a source to `sources/approved.json`, or a root certificate to `sources/keys/`, goes through a pull request that a person merges.
+- A publisher's signature that does not hold is a rejection, never a warning. See [`docs/federation.md`](docs/federation.md).
 - Nothing private: no secrets, personal data, or names of private repositories.
 
 ## Before finishing

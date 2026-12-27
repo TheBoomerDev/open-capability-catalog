@@ -1,0 +1,112 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-cdf-orchestration-preflight",
+ "version": "1.0.0",
+ "name": "cdf-orchestration-preflight",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/cdf-orchestration-preflight/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up missing Linux prerequisites and audit whether a Cosmos Data Factory (CDF) Orchestration checkout and its Kubernetes or OSMO environment are ready to install the controller and run every packaged DAG. Use for prerequisite, pre-setup, Kubernetes, GPU, RWX/NFS, credential, controller-readiness, and quick-start checks. Not for deploying the controller (use cdf-orchestration-setup, which calls this audit first), authoring payloads, or running workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for deploying the controller (use cdf-orchestration-setup, which calls this audit first), authoring payloads, or running workflows."
+  ]
+ },
+ "semantics": [
+  "skills/cdf-orchestration-preflight/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cdf-orchestration-preflight/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cdf-orchestration-preflight/SKILL.md",
+  "skills/cdf-orchestration-preflight/references/bootstrap.md",
+  "skills/cdf-orchestration-preflight/references/nfs-remediation.md",
+  "skills/cdf-orchestration-preflight/references/readiness-model.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-airflow-token",
+   "description": "Environment variable `AIRFLOW_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-ngc-api-key",
+   "description": "Environment variable `NGC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../../docs/autonomous-vehicle-dataset-generation/prerequisites.md, ../../docs/getting-started.md."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/cdf-orchestration-preflight/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cdf-orchestration-preflight/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-airflow-token",
+   "resolved_by": "requirement:env-airflow-token"
+  },
+  {
+   "concept": "env-ngc-api-key",
+   "resolved_by": "requirement:env-ngc-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cdf-orchestration-preflight/SKILL.md"
+ },
+ "related": [
+  "nvidia-cdf-orchestration-setup"
+ ]
+}

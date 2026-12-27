@@ -1,9 +1,9 @@
 # Business
-> 4d28509e3e3c | 451 Capabilities | entry points only; `map business/<subdomain>` lists the rest
+> 716af7221260 | 452 Capabilities | entry points only; `map business/<subdomain>` lists the rest
 
 ## business/management (85) — Management and strategy
 run-a-business — Helps with management: goals, cash, pricing, operations, people, risks and decisions, with clear figures and…
-## business/finance (73) — Finance and valuation
+## business/finance (74) — Finance and valuation
 savia-skill-finance-cash-flow-analyst — Liquidity analysis and treasury forecast with ratios, risk periods and concrete recommendations.
 anthropics-dcf-model — Real DCF (Discounted Cash Flow) model creation for equity valuation. Retrieves financial data from SEC…
 ## business/accounting (38) — Accounting and control

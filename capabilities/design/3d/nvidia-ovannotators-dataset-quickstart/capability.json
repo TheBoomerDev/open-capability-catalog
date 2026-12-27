@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-ovannotators-dataset-quickstart",
+ "version": "1.0.0",
+ "name": "ovannotators-dataset-quickstart",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/ovannotators-dataset-quickstart/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produce a small labeled synthetic dataset with ovannotators in minutes, on CPU by default, then hand off to ovannotators-dataset-capture for the user's own scene, data, format, or storage. Use when the user is new to ovannotators or asks to \"generate a synthetic dataset\", \"get images with labels\", \"make a COCO dataset from synthetic data\", \"try ovannotators\", \"synthetic data generation (SDG) quickstart\", or \"render a USD scene into an annotated dataset\" and has not yet produced output. Not for adding a format or a storage destination; for those, see the new-writer and new-backend skills in the ovannotators repository.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for adding a format or a storage destination; for those, see the new-writer and new-backend skills in the ovannotators repository."
+  ]
+ },
+ "semantics": [
+  "skills/ovannotators-dataset-quickstart/SKILL.md"
+ ],
+ "procedure": [
+  "skills/ovannotators-dataset-quickstart/SKILL.md"
+ ],
+ "judgment": [
+  "skills/ovannotators-dataset-quickstart/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Python 3.11 or newer and network access to PyPI. The GPU lane also needs git, uv, Linux or Windows x86_64 or Linux aarch64, an NVIDIA RTX GPU, CUDA 12, and a driver that runs ovrtx."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/EVAL.md, evals/config.yml, evals/evals.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/ovannotators-dataset-quickstart/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/ovannotators-dataset-quickstart/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/ovannotators-dataset-quickstart/SKILL.md"
+ }
+}

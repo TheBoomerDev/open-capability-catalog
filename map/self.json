@@ -40,16 +40,26 @@
   "skeleton": {
    "short": "index and packages",
    "does": "Checks every Capability, builds the index and the maps, and packs and verifies editions",
-   "modules": ["catalog", "closure"], "commands": [], "uses": ["map", "will", "hands", "trades"],
+   "modules": ["catalog", "closure"], "commands": [], "uses": ["map", "will", "hands", "trades", "exchange"],
    "writes": "The generated files of this repository",
    "promises": [{"says": "A withdrawn edition is marked everywhere", "test": "test_catalog.test_withdrawal"}]
   },
   "growth": {
    "short": "importers and training",
    "does": "Brings in what others wrote and trains the senses. Only the maintainer uses it",
-   "modules": ["import_external", "import_savia", "build_vectors", "train_encoder"], "commands": [], "uses": ["map", "senses", "skeleton", "trades"],
+   "modules": ["import_external", "import_savia", "build_vectors", "train_encoder", "signatures"], "commands": [], "uses": ["map", "senses", "skeleton", "trades", "exchange"],
    "writes": "`capabilities/`, `sources/`, `shared/` and `search/` of this repository",
-   "promises": [{"says": "What it brings is tied to a commit and a digest", "test": "test_external.test_approved_match_manifests"}]
+   "promises": [{"says": "What it brings is tied to a commit and a digest", "test": "test_external.test_approved_match_manifests"},
+                {"says": "A publisher that signs its skills is taken at its signature, or not taken", "test": "test_signatures.test_a_changed_file_is_not_signed"}]
+  },
+  "exchange": {
+   "short": "what it publishes and what it reads from others",
+   "does": "Publishes the discovery index any client installs from, and reads another publisher's",
+   "modules": ["discovery", "plugins", "import_wellknown"], "commands": [], "uses": ["map", "senses", "growth"],
+   "writes": "The discovery index of this repository, the plugins it is asked to write, and the proposals read from another site",
+   "promises": [{"says": "What is published would be accepted by a client, and nothing external is republished", "test": "test_discovery.test_the_published_index_is_what_a_client_accepts"},
+                {"says": "A plugin carries only what was written here, without this repository's bookkeeping", "test": "test_plugins.test_the_catalogue_s_own_declaration_does_not_travel"},
+                {"says": "What is read from another site is a proposal until a person approves the source", "test": "test_discovery.test_what_is_read_is_only_a_proposal"}]
   },
   "trades": {
    "short": "professions and their jobs",

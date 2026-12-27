@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "nvidia-nv-generate-ct-rflow",
+ "version": "1.0.0",
+ "name": "nv-generate-ct-rflow",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/skills",
+  "commit": "6082b69f5fc93f713e7a5a59f6a54708e34bb82d",
+  "path": "skills/nv-generate-ct-rflow/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generates synthetic CT volumes and anatomy label masks with NV-Generate-CTMR rflow-ct. The skill bundles several wrapper scripts and setup commands; each does a single step, such as generating paired CT and labels, a mask alone, a CT image from a mask, or a CT image without labels, listing anatomy labels, cloning the pinned upstream repository, installing its dependencies, or downloading weights and mask data. Not for production training data without review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for production training data without review."
+  ]
+ },
+ "semantics": [
+  "skills/nv-generate-ct-rflow/SKILL.md"
+ ],
+ "procedure": [
+  "skills/nv-generate-ct-rflow/SKILL.md"
+ ],
+ "judgment": [
+  "skills/nv-generate-ct-rflow/SKILL.md",
+  "skills/nv-generate-ct-rflow/references/ct-from-mask-format.md",
+  "skills/nv-generate-ct-rflow/references/ct-mask-label-space.md",
+  "skills/nv-generate-ct-rflow/references/fov-and-downloads.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: evals/evals.json, evals/files/abdomen_request.json. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Guidance for NVIDIA's own libraries, SDKs and services. Most of it needs an NVIDIA GPU, a driver and the matching release; check the versions before following a command."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/nv-generate-ct-rflow/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md. Its publisher signs it, and the signature over every file taken from here was checked against the root certificate this catalogue keeps."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/nv-generate-ct-rflow/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/nv-generate-ct-rflow/SKILL.md"
+ }
+}

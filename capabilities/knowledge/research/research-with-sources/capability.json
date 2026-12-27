@@ -92,6 +92,13 @@
         "name": "retraction",
         "run": "curl -sS 'https://api.labs.crossref.org/data/retractionwatch?doi=<doi>'",
         "does": "says whether it was retracted"
+      },
+      {
+        "name": "blood-browser",
+        "run": "blood-browser fetch <url> --text  # a browser in one 26 MB file, no Chromium inside",
+        "does": "renders a page that needs JavaScript and gives back its text, from one binary",
+        "instead_of": "driving a full browser, or reading a page that renders to nothing without JavaScript",
+        "checks": "it prints the text of the page, not an empty body or a consent wall"
       }
     ],
     "model_for": "what the source supports, and what it does not"
