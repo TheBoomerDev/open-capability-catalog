@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "AI-Lab-for-Cities-at-Harvard",
+ "id": "civic-localize-skill",
+ "version": "1.0.0",
+ "name": "localize-skill",
+ "kind": "skill",
+ "license": "CC0-1.0",
+ "origin": {
+  "repository": "https://github.com/AI-Lab-for-Cities-at-Harvard/civic-skill-exchange",
+  "commit": "549b0539e37b8f3609ec8ed25f93bd17cb0853cb",
+  "path": "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Fits a generalized skill to one organization writes its local values back in and produces an ordinary, self-contained skill that runs without a context file. Works out what it can from the organization's own data and public sources, and asks a person only what no source can answer, at the precision the value actually needs. Confirms every machine-consumed value before shipping, because a plausible wrong value is worse than a blank one.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md"
+ ],
+ "procedure": [
+  "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md"
+ ],
+ "judgment": [
+  "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md",
+  "skills/civic-skills/localize-skill/skills/localize-skill/references/asking.md",
+  "skills/civic-skills/localize-skill/skills/localize-skill/references/contract.md",
+  "skills/civic-skills/localize-skill/skills/localize-skill/references/verify.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Reads and writes local files. Optionally reads public open-data catalogues to propose values, which are always confirmed and never written unseen. No credentials, no writes to any external service."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Examples come from particular cities: channels, deadlines and rules of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/civic-skills/localize-skill/skills/localize-skill/SKILL.md"
+ }
+}

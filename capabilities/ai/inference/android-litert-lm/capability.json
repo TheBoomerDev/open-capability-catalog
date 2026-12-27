@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "android",
+ "id": "android-litert-lm",
+ "version": "1.0.0",
+ "name": "litert-lm",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/android/skills",
+  "commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+  "path": "device-ai/litert/litert-lm/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds an Android app running an open text LLM on-device (CPU or GPU) with the LiteRT-LM Kotlin API (com.google.ai.edge.litertlm:litertlm-android). Use it for a chat, summarization, or extraction feature with a .litertlm model from Hugging Face litert-community (Gemma, Qwen, Llama, Phi), including the Gradle dependency, GPU manifest entries, getting the model onto the device, Engine initialization off the main thread, streamed multi-turn Conversation (sendMessageAsync), and the AndroidViewModel and Compose screen. Also fixes chat apps that create a new Engine and Conversation per message (slow-starting replies, growing memory, forgotten earlier messages). Don't use for .tflite vision, audio, or embedding models (CompiledModel API), image or audio input, tool calling, NPU backends, or converting models.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Don't use for .tflite vision, audio, or embedding models (CompiledModel API), image or audio input, tool calling, NPU backends, or converting models."
+  ]
+ },
+ "semantics": [
+  "device-ai/litert/litert-lm/SKILL.md"
+ ],
+ "procedure": [
+  "device-ai/litert/litert-lm/SKILL.md"
+ ],
+ "judgment": [
+  "device-ai/litert/litert-lm/SKILL.md",
+  "device-ai/litert/litert-lm/references/android/google/play/on-device-ai.md",
+  "device-ai/litert/litert-lm/references/get-a-model.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "device-ai/litert/litert-lm/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "device-ai/litert/litert-lm/SKILL.md"
+ }
+}

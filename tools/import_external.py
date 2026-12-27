@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import signatures
+import licences, signatures
 from taxonomy import place
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,8 +44,6 @@ ENV_VAR = re.compile(r"\b([A-Z][A-Z0-9]*_(?:API_KEY|API_TOKEN|TOKEN|SECRET_KEY|A
 REFERENCE = re.compile(r"\]\(<?([^)>\s#]+)|`((?:\.\./)+[\w./-]+)`|\$\{?CLAUDE_PLUGIN_ROOT\}?/([\w./-]+)|\s((?:\.\./)+[\w./-]+\.\w+)")
 BINARY = (".exe", ".dll", ".so", ".dylib", ".pyc", ".jar")
 TEXT = (".md", ".txt", ".sh", ".py", ".js", ".ts", ".mjs", ".json", ".yaml", ".yml", ".toml", ".ps1")
-SPDX = (("AGPL", "AGPL-3.0"), ("MPL", "MPL-2.0"), ("CC-BY-SA", "CC-BY-SA-4.0"), ("CC-BY", "CC-BY-4.0"), ("APACHE", "Apache-2.0"),
-        ("BSD-2", "BSD-2-Clause"), ("BSD", "BSD-3-Clause"), ("MIT", "MIT"))
 
 
 class Rejection(Exception):
@@ -241,14 +239,19 @@ def main():
                     raise Rejection("cites files that do not exist in its repository: " + ", ".join(sorted(missing)[:4]))
                 base = posixpath.dirname(path)
                 out = out + tuple(sorted({posixpath.relpath(p, base) for p in dropped if not p.endswith(".sig")})[:4])
-                lic = next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
+                terms = s.get("terms", {})  # a source whose texts do not follow the licence at its root
+                lic = terms.get("file") or next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
                 if not lic:
                     raise Rejection("no licence file")
                 paths |= {lic} | {p for p in repo.tree if "/" not in p and re.match(r"(notice|third_party)", p, re.I)}
                 files, texts, downloads = inspect(repo, paths, reviewed)
                 head = frontmatter(texts[path])
-                declared = str(head.get("license") or "").upper()
-                license_ = next((v for k, v in SPDX if k in declared), s["license"])
+                declared = " ".join(str(head.get("license") or "").split())
+                decided = terms.get("licence") or s.get("licences", {}).get(name)  # read by a person and written in the selection
+                try:
+                    license_, basis = (decided, "decision") if decided else licences.resolve(declared, repo.read(lic).decode("utf-8", "replace"), s["license"])
+                except licences.Conflict as e:
+                    raise Rejection(f"licence: {e}")
                 # The publisher's own card, where there is one: owner, licence, dependencies and known risks.
                 card = next((p for p in sorted(files) if posixpath.dirname(p) == base
                              and re.fullmatch(r"(skill|plugin)-card\.md", posixpath.basename(p), re.I)), None)
@@ -270,13 +273,13 @@ def main():
                                     "why": f"no root certificate for {repo_name.split('/')[0]} in sources/keys"}
                 sl = slug(name)
                 cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, s.get("notice"), out, card, signed)
+                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, " ".join(x for x in (s.get("notice"), terms.get("notice")) if x) or None, out, card, signed)
             except Rejection as e:
                 rejections.append(f"{repo_name} {name}: {e}")
                 continue
             ids[path] = by_name[name] = cid
             m["files"].update(files)
-            m["skills"][cid] = {"license": lic, "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
+            m["skills"][cid] = {"license": lic, "basis": basis, **({"declared": declared[:160]} if declared and declared != license_ else {}), "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
         for cid, e in m["skills"].items():
             own_name = decls[cid]["name"]
             rel = {ids[p] for p in e["files"] if p in ids} | {by_name[n] for n in cited[own_name] if n in by_name}

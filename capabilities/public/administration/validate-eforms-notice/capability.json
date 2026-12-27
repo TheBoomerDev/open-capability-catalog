@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "validate-eforms-notice",
+ "version": "1.0.0",
+ "name": "Validate a European procurement notice",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "eforms",
+  "procurement",
+  "ted",
+  "xml",
+  "tender"
+ ],
+ "related": [
+  "run-a-public-procedure",
+  "reconstruct-procurement-history",
+  "spanish-law-administrativo-contratacion"
+ ],
+ "sources": [
+  {
+   "name": "OP-TED/eForms-SDK",
+   "url": "https://github.com/OP-TED/eForms-SDK/tree/78630927759558fff6ae8be892dfbc113221f470",
+   "commit": "78630927759558fff6ae8be892dfbc113221f470",
+   "license": "CC-BY-4.0",
+   "contributes": "Schemas, codes and rules by version"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Validar un anuncio europeo de licitación",
+   "purpose": "Comprueba un anuncio de licitación para el Diario Oficial de la UE antes de enviarlo: estructura, listas de códigos y reglas de la versión exacta de eForms que declara, con la ruta de cada error. Para anuncios de licitación o adjudicación (TED, XML)."
+  }
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "xmllint",
+    "run": "xmllint --noout --schema schemas/maindoc/<schema>.xsd <notice>.xml",
+    "does": "checks the structure against the schema of the declared version",
+    "instead_of": "reading the XML looking for what is missing",
+    "checks": "it says `validates`; it proves nothing about codes or rules"
+   }
+  ],
+  "model_for": "whether the text, the deadline and the amounts match the file, and explaining each error to whoever has to correct it"
+ },
+ "family": {
+  "purpose": "Checks a public procurement notice for the Official Journal of the EU before sending it: structure, code lists and business rules of the exact eForms version it declares, with the path of each error. Use it when preparing or receiving a tender or award notice (eForms, TED, XML, Schematron, contract notice).",
+  "inputs": [
+   "The notice in XML and the version of eForms it declares"
+  ],
+  "outputs": [
+   "Report of errors with rule, path and field, and what was not checked"
+  ],
+  "exclusions": [
+   "Drafting the tender documents",
+   "National invoices: see keep-accounts"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The version cannot be determined or its SDK is not at hand",
+   "The next step is to send or publish"
+  ],
+  "prohibitions": [
+   "Sending, publishing or signing anything"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

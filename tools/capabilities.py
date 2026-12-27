@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import graph, intent, semantic, taxonomy
+import graph, intent, licences, semantic, taxonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 POOL, MANIFEST = ROOT / "shared/savia", ROOT / "shared/savia.json"
@@ -206,6 +206,7 @@ def search(query, kind=None, limit=8, said=None):
     if intent.idle(query):  # a greeting, a pause or only what not to do
         _cache.update(confidence=0, scores={})
         return []
+    query = intent.core(query)  # what it says not to do, or quotes to have it translated, is not the errand
     words, by_name, cover = by_words(query, kind)
     scores = by_meaning(query, kind)
     for n, i in enumerate(words[:50]):
@@ -342,6 +343,16 @@ def confirmed(source, m=None):
     return commit in (trusted().get(source, {}).get("commit"), approved().get(source))
 
 
+def usable(cap):
+    """Can it be loaded without asking? The maintainer's approval does not reach what is not under an open licence: whether
+    its terms allow a use depends on who uses it, so each person reads them and confirms the source themselves."""
+    if not cap.get("remote"):
+        return True
+    if licences.restricted(cap["license"]):
+        return manifest(cap["remote"])["commit"] == trusted().get(cap["remote"], {}).get("commit")
+    return confirmed(cap["remote"])
+
+
 def trust(names, all_=False, remove=False):
     """Only a person at a terminal can add a source. Removing one needs no confirmation."""
     available = {f.stem: f for f in sorted((ROOT / "sources").glob("*+*.json"))}
@@ -400,8 +411,13 @@ def download(url, limit):
 def fetch(source, cid):
     """Local folder with the files of a remote Capability, identical to those in the pinned commit."""
     m = manifest(source)
-    if not confirmed(source, m):
+    cap = index().get(cid, {"remote": source, "license": ""})
+    if not usable(cap):
         repo = source.replace("+", "/")
+        if confirmed(source, m):
+            raise Failure(f"`{cid}` is not open source ({cap['license']}), so the maintainer's approval is not enough: whether you may use it depends on who you are and what for. "
+                          f"The person reads the terms and, if they allow it, confirms the source in their own terminal; do not do it yourself:\n\n  {cmd()} \"{Path(__file__).resolve()}\" trust {repo}\n\n"
+                          f"Terms: {m['repository']}/blob/{m['commit']}/{m['skills'][cid]['license']}")
         raise Failure(f"`{cid}` comes from {repo}, a source the person has not confirmed yet. Ask them to do it in their own terminal; "
                     f"do not do it yourself:\n\n  {cmd()} \"{Path(__file__).resolve()}\" trust {repo}\n\n"
                     f"Content, so they can look at it first: {m['repository']}/tree/{m['commit']}")
@@ -714,9 +730,9 @@ def listing(caps, brief=False):
     if brief:
         short = lambda t: t if len(t) <= 110 else t[:109].rsplit(" ", 1)[0] + "…"
         mark = lambda c: " (tool)" if c.get("kind") == "tool" else " [route]" if (c.get("determinism") or {}).get("tools") else ""
-        return "\n".join(f"{c['id']}{'' if not c.get('remote') or confirmed(c['remote']) else ' (unconfirmed source)'}"
+        return "\n".join(f"{c['id']}{'' if not c.get('remote') or usable(c) else ' (unconfirmed source)'}"
                          f"{mark(c)}: {short(c['purpose'])}" for c in caps)
-    note = lambda c: "" if not c.get("remote") else ", external" if confirmed(c["remote"]) else ", external, unconfirmed"
+    note = lambda c: "" if not c.get("remote") else ", external" if usable(c) else ", external, unconfirmed"
     tool = lambda c: ", deterministic route" if (c.get("determinism") or {}).get("tools") else ""
     return "\n".join(f"- `{c['id']}` ({c.get('kind', 'skill')}{note(c)}{tool(c)}): {c['purpose'][:260]}" for c in caps)
 

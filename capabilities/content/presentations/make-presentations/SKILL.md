@@ -47,4 +47,4 @@ Convert to images and review **all of them**: cut text, overlaps, alignment, orp
 
 ## 7. Rehearse
 
-Notes with what is said, not what can already be read. An appendix for three predictable questions. Reading order and alternative text for screen reader users.
+Notes with what is said, not what can already be read. An appendix for three predictable questions. Reading order and alternative text for screen reader users. To repair a deck somebody else made, work on a copy: a real title on each slide, reading order, images without description pointed out for a person to write. Compare text and formulas with the original before returning it.

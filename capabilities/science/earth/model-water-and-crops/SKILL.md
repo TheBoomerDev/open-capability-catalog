@@ -24,7 +24,9 @@ Per series: station, altitude, time zone, unit, **wind height** (the formula wan
 1. Soil capacity by texture and **root depth** at each stage.
 2. Deplete only the fraction the crop tolerates.
 3. Under stress the plant transpires less: apply the coefficient or the result overshoots.
-4. Contrast with measured moisture or, at least, with a spade and the plant.
+4. A day with unknown rain is not a day without rain: carry two balances, with nothing and with the likely maximum, or give the range from there on.
+5. Redo a week with another implementation, such as pyfao56, with the same coefficients. If they differ, look at units and area first.
+6. Contrast with measured moisture or, at least, with a spade and the plant.
 
 ## Models and satellite
 

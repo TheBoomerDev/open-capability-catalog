@@ -8,3 +8,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/e4e38c16181e688f379e7fbe287a9fae882b447d/skills/literature-review/SKILL.md) | Documented, repeatable search | MIT |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot/blob/72b50b3a8e3730d0d4f715cb8202740894414f74/skills/doublecheck/SKILL.md) | Extracting and verifying claims | MIT |
 | Exogenous Training | Independence of origins | Own |
+| [ASReview/asreview](https://github.com/ASReview/asreview/tree/18ccb07f8e4e437345d5837eba80cefe21d7fed0) | Screening by priority and when to stop | Apache-2.0 |
+| [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/70ef23d4f0a7c380772db25bc9ba83a44739ab67/skills/reproducibility-statement/SKILL.md) | What a reproducible report declares | MIT |

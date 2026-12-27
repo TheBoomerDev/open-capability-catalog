@@ -1,0 +1,93 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-epub-accessibility",
+  "version": "1.0.0",
+  "name": "Check an e-book and its accessibility",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "epub",
+    "ebook",
+    "accessibility",
+    "screen-reader",
+    "publishing"
+  ],
+  "related": [
+    "qa-accessibility-testing",
+    "publish-digital-heritage"
+  ],
+  "tool": {
+    "usage": "BOOK [--limit N]",
+    "sample": [
+      "book"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar un libro electrónico y su accesibilidad",
+      "purpose": "Abre un EPUB y separa lo que está roto, lo que impide leerlo con un lector de pantalla y lo que debe decidir una persona: ficheros que faltan, enlaces muertos, imágenes sin descripción, títulos que saltan de nivel, páginas sin idioma y metadatos de accesibilidad sin declarar."
+    }
+  },
+  "family": {
+    "purpose": "Opens an EPUB and separates what is broken in the file, what hinders reading it with a screen reader and what a person has to decide: missing files, dead links, images without description, headings that jump, pages without language, tables without headers and undeclared accessibility metadata. Use it before distributing an e-book (EPUB, epubcheck, WCAG, digital book).",
+    "inputs": [
+      "An EPUB file, or the folder of one unpacked"
+    ],
+    "outputs": [
+      "Faults, barriers and decisions, each with its page"
+    ],
+    "exclusions": [
+      "Judging whether a description is good, or the contrast and layout",
+      "PDF files"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

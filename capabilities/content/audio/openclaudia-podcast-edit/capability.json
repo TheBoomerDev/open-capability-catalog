@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "OpenClaudia",
+ "id": "openclaudia-podcast-edit",
+ "version": "1.0.0",
+ "name": "podcast-edit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/OpenClaudia/openclaudia-skills",
+  "commit": "68534afdae4a670e23ec2c217cd855991e2697fd",
+  "path": "skills/podcast-edit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Edit podcast audio or video — trim pre/post-show chat, remove filler words, cut silences, enhance audio quality, and cut a video version of the same edit. Use when the user asks to edit a podcast, clean up audio, remove fillers, trim a recording, or improve voice quality.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/podcast-edit/SKILL.md"
+ ],
+ "procedure": [
+  "skills/podcast-edit/SKILL.md"
+ ],
+ "judgment": [
+  "skills/podcast-edit/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/podcast-edit/SKILL.md"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/podcast-edit/SKILL.md"
+ }
+}

@@ -10,3 +10,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [datadog-labs/agent-skills](https://github.com/datadog-labs/agent-skills/blob/d3eca44756f516b88c59badca368f2414f5159c4/agent-observability/agent-observability-trace-rca/SKILL.md) | Root cause from the symptom to the first deviation | MIT |
 | [honeycombio/agent-skill](https://github.com/honeycombio/agent-skill/blob/82a24b0c45eeb780461b71f1e2f4ed0ef3f213fe/honeycomb/skills/otel-genai-instrumentation/SKILL.md) | GenAI instrumentation and verifying that the trace arrives | MIT |
 | [Siddhant-K-code/agent-trace](https://github.com/Siddhant-K-code/agent-trace/blob/443ca2a8d7c7275659989f81e6d98fb7f8096513/skills/agent-strace/SKILL.md) | What a session did and did not prove | MIT |
+| [OpenLineage/OpenLineage](https://github.com/OpenLineage/OpenLineage/tree/3db89608678c718c6575bfa51a8fb343b915846b) | Runs and datasets linked | Apache-2.0 |

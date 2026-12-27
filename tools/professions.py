@@ -262,7 +262,7 @@ def available(cap):
     if not cap.get("remote"):
         return True
     import capabilities
-    return capabilities.confirmed(cap["remote"])
+    return capabilities.usable(cap)
 
 
 def listing():

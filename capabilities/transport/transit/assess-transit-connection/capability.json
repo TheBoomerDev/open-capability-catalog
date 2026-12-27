@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "assess-transit-connection",
+  "version": "1.0.0",
+  "name": "Tell whether a connection can be made",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "gtfs",
+    "connection",
+    "transfer",
+    "journey",
+    "train"
+  ],
+  "related": [
+    "validate-transit-feed",
+    "practice-trip-planner"
+  ],
+  "tool": {
+    "usage": "FEED --from STOP --to STOP --at 'YYYY-MM-DD HH:MM' [--walk MIN] [--change MIN]",
+    "sample": [
+      "feed",
+      "--from",
+      "Praza Maior",
+      "--to",
+      "A Coruña",
+      "--at",
+      "2027-01-04 08:50",
+      "--walk=5",
+      "--change=8"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Saber si da tiempo a un transbordo",
+      "purpose": "Dice si da tiempo a cambiar de autobús o llegar al tren: llegada más temprana entre dos paradas de un horario GTFS, minutos a pie hasta la primera, margen en cada cambio y qué enlace se descarta por falta de tiempo."
+    }
+  },
+  "family": {
+    "purpose": "Tells whether there is time to change from one bus or train to another: earliest arrival between two stops of a GTFS timetable, walking time to the first stop, slack at each change and which connection is ruled out because there is not enough margin. Use it for journeys with changes (transfer, connection, catch the train, multimodal trip, itinerary).",
+    "inputs": [
+      "A GTFS folder or zip",
+      "Origin, destination, date and time, minutes on foot and minutes needed to change"
+    ],
+    "outputs": [
+      "Whether it can be done, each leg with its slack, and the connections ruled out"
+    ],
+    "exclusions": [
+      "Delays, cancellations and strikes",
+      "Walking between streets: it does not know the map, so give the minutes"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

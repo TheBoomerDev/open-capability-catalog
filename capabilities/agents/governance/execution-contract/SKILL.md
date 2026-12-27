@@ -36,6 +36,10 @@ Show the summary with its digest and explain in one line why that scope. Approva
 - Outside, prepare an **amendment**: new version, one-line difference, new approval. Until it arrives, go on with what does not depend on it.
 - Stopping is always allowed.
 
+## Test the gate
+
+In a disposable environment, compare what each operation declares with what it changed: a “query” that writes has to make the check fail. Try also an expired permission, a withdrawn one and work resumed after the withdrawal. If none of the three stops it, there is no gate.
+
 ## Close
 
 Run the conditions, deliver the evidence, say what was not done and revoke the contract.

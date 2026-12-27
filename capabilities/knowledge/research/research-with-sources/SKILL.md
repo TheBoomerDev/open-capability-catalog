@@ -15,6 +15,14 @@ description: "Researches a question, contrasts sources it has actually opened an
 8. **Note date and version.** What is true for one version may be false for another.
 9. **Look for what would knock down your conclusion** before writing it.
 
+## If it is a review of the literature
+
+Write criteria for inclusion and exclusion before looking. Prioritising by similarity saves reading, but the rule for stopping is fixed beforehand. Measure on a set already labelled how many relevant studies you would have found halfway, and have a person review a sample of what was left unread. Each exclusion keeps its reason.
+
+## If it has figures
+
+Whoever comes later should be able to redo one: data, code, versions and the command, together. Regenerate a figure in a clean environment and compare it. State which data are restricted and how they are requested. Read the code before running it: a report that recalculates itself executes whatever it carries.
+
 ## Classify each claim
 
 | Label | Meaning |

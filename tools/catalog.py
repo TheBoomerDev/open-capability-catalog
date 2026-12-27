@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key, l
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import discovery, evolve, graph, plugins, professions, taxonomy
+import discovery, evolve, graph, licences, plugins, professions, taxonomy
 from closure import Pool
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -344,7 +344,7 @@ def check_readme(entries, profs):
     sources = {e["remote"] for e in entries if "remote" in e}
     approved = json.loads((ROOT / "sources/approved.json").read_text("utf-8"))["sources"]
     ready = [x for x in sources if approved.get(x.replace("+", "/")) == external(x)["commit"]]
-    loads = sum("remote" not in e or e["remote"] in ready for e in entries)
+    loads = sum("remote" not in e or (e["remote"] in ready and not licences.restricted(e["license"])) for e in entries)
     for said in (f"| This catalogue | {number(sum('remote' not in e and 'origin' not in e for e in entries))} |",
                  f"| {number(sum('origin' in e and 'remote' not in e for e in entries))} | Faithful conversion",
                  f"| {len(sources)} external repositories | {number(sum('remote' in e for e in entries))} |",
@@ -385,7 +385,7 @@ def render_professions(entries):
         return kept
     order, caps = professions.rank(entries, profs)
     approved = json.loads((ROOT / "sources/approved.json").read_text("utf-8"))["sources"]
-    usable = lambda e: "remote" not in e or approved.get(e["remote"].replace("+", "/")) == external(e["remote"])["commit"]
+    usable = lambda e: "remote" not in e or (not licences.restricted(e["license"]) and approved.get(e["remote"].replace("+", "/")) == external(e["remote"])["commit"])
     missing = [i for v in order.values() for _, i, *_ in v if i not in caps]
     require(not missing, f"ranking points at Capabilities that do not exist: {missing[:5]}")
     scm = professions.text(order, profs)

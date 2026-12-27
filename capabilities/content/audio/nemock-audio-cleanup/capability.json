@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "nemock",
+ "id": "nemock-audio-cleanup",
+ "version": "1.0.0",
+ "name": "audio-cleanup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/nemock/audio-cleanup-skill",
+  "commit": "189b73c3e011231679cba5c69c5d5e8f8fd91814",
+  "path": "skills/audio-cleanup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever the user wants to clean up, fix, master, denoise, de-hum, level, normalize, or enhance the audio on a video file or audio file. Trigger on direct requests like \"clean up the audio,\" \"fix this audio,\" \"master the audio,\" \"make this sound like a podcast,\" \"podcast-grade audio,\" \"enhance my voice,\" \"remove the hum,\" \"remove background noise,\" \"denoise,\" \"de-hiss,\" \"the audio sounds bad,\" \"voice sounds muddy/tinny/quiet/uneven,\" \"even out the levels,\" \"make it broadcast loud,\" \"normalize loudness to -16 LUFS,\" \"remove 60 Hz hum\" (or 50 Hz), or any indirect ask where they share a recording and want it to sound professional. Works on MP4, MOV, MKV, WAV, MP3, M4A, AAC. Preserves the video stream untouched.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/audio-cleanup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/audio-cleanup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/audio-cleanup/SKILL.md",
+  "skills/audio-cleanup/references/filter-reference.md",
+  "skills/audio-cleanup/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/audio-cleanup/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/audio-cleanup/SKILL.md"
+ }
+}

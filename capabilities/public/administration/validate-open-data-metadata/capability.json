@@ -1,0 +1,121 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "validate-open-data-metadata",
+ "version": "1.0.0",
+ "name": "Validate the metadata of an open dataset",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "open-data",
+  "dcat",
+  "metadata",
+  "portal",
+  "shacl"
+ ],
+ "related": [
+  "design-ontology",
+  "run-a-public-procedure",
+  "overheid-don-data",
+  "profile-table"
+ ],
+ "sources": [
+  {
+   "name": "SEMICeu/DCAT-AP",
+   "url": "https://github.com/SEMICeu/DCAT-AP/tree/4470b8ea907b7eb9ec55ab22befd1ecd2210ff32",
+   "commit": "4470b8ea907b7eb9ec55ab22befd1ecd2210ff32",
+   "license": "CC-BY-4.0",
+   "contributes": "Vocabulary, levels and shapes of the European profile"
+  },
+  {
+   "name": "developer-overheid-nl/skills-developer-overheid-nl",
+   "url": "https://github.com/developer-overheid-nl/skills-developer-overheid-nl/blob/f0b9ca06459b935ed00573ee123c0fe8f10e57aa/skills/don-data/SKILL.md",
+   "commit": "f0b9ca06459b935ed00573ee123c0fe8f10e57aa",
+   "path": "skills/don-data/SKILL.md",
+   "license": "EUPL-1.2",
+   "contributes": "How a government teaches its own profile"
+  },
+  {
+   "name": "RDFLib/pySHACL",
+   "url": "https://github.com/RDFLib/pySHACL/tree/e1967ac1222045f4d66b6bbb61d27a91ac26ca37",
+   "commit": "e1967ac1222045f4d66b6bbb61d27a91ac26ca37",
+   "license": "Apache-2.0",
+   "contributes": "Checking with SHACL"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Validar los metadatos de un conjunto de datos abiertos",
+   "purpose": "Comprueba la descripción de un conjunto de datos antes de publicarlo en un portal público: perfil y versión de DCAT-AP, campos obligatorios, conjunto separado de sus distribuciones, licencia, editor y fechas. Para datos abiertos municipales o estatales."
+  }
+ },
+ "determinism": {
+  "tools": [
+   {
+    "name": "pyshacl",
+    "run": "pyshacl -s <shapes of the profile>.ttl -f human <description>.ttl",
+    "does": "lists the fields that break the profile, with the rule and its level",
+    "instead_of": "reciting which fields are compulsory",
+    "checks": "`Conforms: True`, with the version of the shapes noted"
+   }
+  ],
+  "model_for": "whether what is described is a dataset or a distribution, and whether it can identify people"
+ },
+ "family": {
+  "purpose": "Checks the description of a dataset before publishing it in a public portal: DCAT-AP profile and version, compulsory fields, dataset apart from its distributions, licence, publisher and dates that hold. Use it when preparing municipal or state open data (DCAT, metadata, catalogue, data portal, SHACL).",
+  "inputs": [
+   "The dataset or its description, and the portal it is for"
+  ],
+  "outputs": [
+   "Missing fields by level, proposals with their source and what stays pending"
+  ],
+  "exclusions": [
+   "Cleaning the data",
+   "Deciding whether something can be made public"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The profile or the portal is not known",
+   "There may be personal data"
+  ],
+  "prohibitions": [
+   "Sending, publishing or signing anything"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

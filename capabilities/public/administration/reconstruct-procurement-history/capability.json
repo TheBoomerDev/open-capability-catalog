@@ -1,0 +1,94 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "reconstruct-procurement-history",
+  "version": "1.0.0",
+  "name": "Rebuild the history of a public contract",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ocds",
+    "procurement",
+    "contracts",
+    "transparency",
+    "timeline"
+  ],
+  "related": [
+    "run-a-public-procedure",
+    "audit-with-evidence",
+    "spanish-law-administrativo-contratacion"
+  ],
+  "tool": {
+    "usage": "FILE… [--process OCID] [--limit N]",
+    "sample": [
+      "releases.json"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Reconstruir la historia de un contrato público",
+      "purpose": "Reconstruye un contrato público a partir de sus datos abiertos: qué se anunció, adjudicó, firmó y modificó, en qué fecha y cuánto cambió el importe o el plazo, sin contar una modificación como otro contrato. Para transparencia, periodismo y control."
+    }
+  },
+  "family": {
+    "purpose": "Rebuilds a public contract from its open data releases: what was announced, awarded, signed and modified, on what date and by how much the value or the deadline changed, without counting an amendment as another contract. Use it for transparency, journalism, control and audit of public procurement (OCDS, open contracting, tender, award, amendment).",
+    "inputs": [
+      "OCDS releases, packages, or records that include their releases, in JSON"
+    ],
+    "outputs": [
+      "Each process in order, with what changes and what is not published"
+    ],
+    "exclusions": [
+      "Declaring that there is an irregularity",
+      "Data that are not in the OCDS standard"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

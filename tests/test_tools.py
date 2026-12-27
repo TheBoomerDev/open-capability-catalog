@@ -1,5 +1,5 @@
 """The tools of the catalogue keep their word. This is the only place where they run."""
-import hashlib, json, os, shutil, subprocess, sys, tempfile, unittest
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +46,82 @@ class Tests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((source / c["tool"]["file"]).read_bytes()).hexdigest(), c["tool"]["sha256"])
                 self.assertLess(len(first[1]), 1600)
                 self.assertEqual(self.run_tool(name, "--help")[0], 0)
+
+    def sample(self, name):
+        box = self.tmp / name
+        shutil.copytree(ROOT / TOOLS[name]["path"] / "sample", box)
+        return box
+
+    def test_a_timetable_with_a_ghost_stop_is_not_valid(self):
+        box = self.sample("validate-transit-feed") / "feed"
+        stops = (box / "stops.txt").read_text("utf-8")
+        (box / "stops.txt").write_text(stops.replace("coruna,", "corunha,"), "utf-8")
+        code, out = self.run_tool("validate-transit-feed", str(box))
+        self.assertEqual(code, 1)
+        self.assertIn("line 10: stop coruna does not exist", out)
+
+    def test_six_minutes_are_not_eight(self):
+        feed = str(self.sample("assess-transit-connection") / "feed")
+        go = lambda *a: self.run_tool("assess-transit-connection", feed, *a)
+        trip = ("--from", "plaza", "--to", "coruna", "--at", "2027-01-04 08:55")
+        self.assertIn("arrives at 10:58", go(*trip, "--change", "8")[1])
+        self.assertIn("6 min to change and 8 are needed", go(*trip, "--change", "8")[1])
+        self.assertIn("arrives at 10:05", go(*trip, "--change", "6")[1])
+        # 24:50 of a holiday is 00:50 of the day after.
+        self.assertIn("arrives at 01:10", go("--from", "plaza", "--to", "est", "--at", "2027-01-07 00:10")[1])
+        self.assertEqual(go("--from", "plaza", "--to", "est", "--at", "2030-01-07 00:10")[0], 1)
+
+    def test_a_valid_book_may_still_have_barriers(self):
+        box = self.sample("check-epub-accessibility") / "book"
+        page = box / "OEBPS/one.xhtml"
+        page.write_text(re.sub(' alt="[^"]*"', "", page.read_text("utf-8")), "utf-8")
+        code, out = self.run_tool("check-epub-accessibility", str(box))
+        self.assertEqual(code, 1)
+        self.assertIn("0 faults in the file, 1 barriers", out)
+
+    def test_a_lost_variable_and_a_lost_plural_are_seen(self):
+        box = self.sample("check-localization-coverage") / "locales"
+        (box / "gl.json").write_text((box / "gl.json").read_text("utf-8").replace(" {{amount}}", ""), "utf-8")
+        (box / "pl.json").write_text((box / "pl.json").read_text("utf-8").replace("items_few", "items_two"), "utf-8")
+        code, out = self.run_tool("check-localization-coverage", str(box))
+        self.assertEqual(code, 1)
+        self.assertIn("variables: cart.total has none", out)
+        self.assertIn("plural: cart.items lacks few", out)
+
+    def test_removing_a_column_names_who_reads_it(self):
+        box = self.sample("check-data-contract-change")
+        (box / "v3.yaml").write_text((box / "v2.yaml").read_text("utf-8").replace("name: shop", "name: store"), "utf-8")
+        code, out = self.run_tool("check-data-contract-change", "v2.yaml", "v3.yaml", "--consumers", "consumers.csv", cwd=box)
+        self.assertEqual(code, 1)
+        self.assertIn("orders.shop the column is gone → monthly report", out)
+        (box / "odd.yaml").write_text("a: &x 1\nb: *x\n", "utf-8")
+        self.assertIn("convert the contract to JSON", self.run_tool("check-data-contract-change", "v2.yaml", "odd.yaml", cwd=box)[1])
+
+    def test_the_saw_costs_a_bar(self):
+        cut = lambda *a: self.run_tool("plan-bar-cuts", "600x2", "400x2", "--bar", "1000", *a)[1]
+        self.assertTrue(cut().startswith("2 bars"))
+        self.assertTrue(cut("--kerf", "3").startswith("3 bars of 1000 for 4 pieces: fewer is impossible"))
+
+    def test_a_cancellation_frees_a_room_once(self):
+        box = self.sample("reconcile-room-inventory")
+        out = self.run_tool("reconcile-room-inventory", "rooms.csv", "bookings.csv", "--nights", "2", cwd=box)[1]
+        self.assertIn("2027-03-05\tdouble\t3\t1\t0\t2", out)
+        self.write(b__csv="booking,type,checkin,checkout,status\n" + "".join(f"X{i},single,2027-03-05,2027-03-06,confirmed\n" for i in range(3)))
+        code, out = self.run_tool("reconcile-room-inventory", str(box / "rooms.csv"), str(self.tmp / "b.csv"))
+        self.assertEqual((code, "OVERBOOKED" in out), (1, True))
+
+    def test_an_amendment_is_not_another_contract(self):
+        box = self.sample("reconstruct-procurement-history")
+        out = self.run_tool("reconstruct-procurement-history", "releases.json", cwd=box)[1]
+        self.assertIn("1 contracts; contract C1 52,000 EUR → 57,200 EUR", out)
+        self.assertIn("came twice, the same: counted once", out)
+
+    def test_portions_and_no_grams_out_of_millilitres(self):
+        self.write(r__csv="ingredient;quantity;unit\nfish;250;g\n", p__csv="ingredient;price;quantity;unit;stock\nfish;12,50;1;kg;1,25\n", l__csv="ingredient;quantity;unit\nfish;300;ml\n")
+        cost = lambda r: self.run_tool("cost-a-recipe", str(self.tmp / r), str(self.tmp / "p.csv"), "--portions", "1")
+        self.assertIn("portions from the stock: 5, limited by fish", cost("r.csv")[1])
+        self.assertEqual(cost("l.csv")[0], 1)
+        self.assertIn("density", cost("l.csv")[1])
 
     def test_what_is_not_a_tool_is_refused(self):
         def broken(change):

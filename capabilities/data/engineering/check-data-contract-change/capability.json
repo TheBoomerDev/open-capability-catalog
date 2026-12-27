@@ -1,0 +1,100 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-data-contract-change",
+  "version": "1.0.0",
+  "name": "Check a change of data contract",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "data-contract",
+    "odcs",
+    "schema",
+    "breaking-change",
+    "columns"
+  ],
+  "related": [
+    "datacontract-breaking-change-check",
+    "datacontract-quality-rules",
+    "practice-data-quality-checks"
+  ],
+  "tool": {
+    "usage": "OLD NEW [--consumers CSV] [--data CSV] [--table NAME]",
+    "sample": [
+      "v1.yaml",
+      "v2.yaml",
+      "--consumers",
+      "consumers.csv",
+      "--data",
+      "orders.csv"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar un cambio de contrato de datos",
+      "purpose": "Compara dos versiones de un contrato de datos y dice si quitar o cambiar una columna rompe un informe, a quién afecta, qué se exige a quien escribe y qué es inocuo; también comprueba una entrega CSV. Antes de cambiar una tabla que otros leen."
+    }
+  },
+  "family": {
+    "purpose": "Compares two versions of a data contract and says whether removing or changing a column breaks a report, who reads it, what is asked of whoever writes and what is harmless; also checks a CSV delivery against the new contract. Use it before changing a table others read (ODCS, data contract, breaking change, schema evolution).",
+    "inputs": [
+      "Two contracts, ODCS or Data Contract Specification, in YAML or JSON",
+      "If there is one, the list of who reads each column"
+    ],
+    "outputs": [
+      "Breaking, demanding and harmless changes, with those affected"
+    ],
+    "exclusions": [
+      "Connecting to a database or a warehouse",
+      "Rules of quality written in SQL"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

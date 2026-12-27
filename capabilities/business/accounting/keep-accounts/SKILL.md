@@ -33,6 +33,10 @@ Legal form, fiscal year, applicable plan (general or SME), cash or accrual basis
 
 *Example:* an invoice for services of €1,000 with 21 % VAT: 1,000 debited to the expense account, 210 debited to input VAT and 1,210 credited to creditors.
 
+## Electronic invoices
+
+Recognise the syntax and version before validating: **Facturae** is checked against its official Spanish XSD; **UBL** and **CII** against the rules of EN 16931 and those of the profile the recipient asks for. A validator of one says nothing of another. Checking is neither signing nor sending.
+
 ## Close
 
 1. **Reconcile** banks, customers, suppliers, VAT, payroll and loans. Each difference has an explanation, not an adjustment to make it fit.

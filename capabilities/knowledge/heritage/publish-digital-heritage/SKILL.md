@@ -37,6 +37,10 @@ The change log announces additions, changes and deletions. A deletion may mean w
 
 Untouched original, with digest, in three copies and two places. Open formats. Check digests from time to time and restore a sample.
 
+On receiving an original, ask three different things: **what format it is** (by its content, not its extension), whether it is **well formed** and whether it is **valid** for that format. A truncated TIFF keeps its extension and opens in half the viewers. JHOVE answers the three by module; record the tool, its version and the result, and do not “repair” the original.
+
+For e-books, `check-epub-accessibility`.
+
 ## People and communities
 
 Photographs of living people, human remains, sacred objects or a community's knowledge require consultation and are sometimes not published. Describe with respect, keep an offensive historical title only with context and offer a withdrawal channel.

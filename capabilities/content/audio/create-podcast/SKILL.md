@@ -41,7 +41,8 @@ Check each fact against its citation, read it aloud and show it to the person. O
 1. Try twenty seconds of each voice before generating everything.
 2. Generate by turn and keep each file, so you can redo one without repeating the rest.
 3. Join with natural pauses, level the volume and export. A usual reference is −16 LUFS in stereo, with peaks below −1 dBTP; check your platform's.
-4. **Listen to the result**, or transcribe it and compare it with the script. Look for mispronounced names, cuts and voice changes.
+4. If there are recorded people, work on separate tracks and never delete the originals. Measure loudness and true peak before and after, cut the hum before raising the volume, and compare two versions of thirty seconds without knowing which is which. **Do not remove breaths, silences and hesitations automatically**: they are part of what was said.
+5. **Listen to the result**, or transcribe it and compare it with the script. Look for mispronounced names, cuts and voice changes.
 
 ## Tools
 
