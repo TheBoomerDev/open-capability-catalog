@@ -163,6 +163,7 @@ def by_words(query, kind=None):
 PURPOSE, WORDS, SILENT, WEAK, DOOR = .5, .3, .4, .62, .02
 SAID = .4  # weight of the person's own words when they come beside the task named by a specialist
 TIED = .1  # taken from what is written for the users of one product when nobody has named it
+OUTSIDE = .2  # taken from what is out of the fields named for the task; anything from .1 to .5 gave the same
 
 
 def by_meaning(query, kind=None):
@@ -214,22 +215,33 @@ def products():
     return _cache["products"]
 
 
+def fields(names):
+    """The domains named, checked: “education, health” or a list."""
+    names = [n.strip().lower() for x in ([names] if isinstance(names, str) else names) for n in x.split(",") if n.strip()]
+    odd = [n for n in names if n not in taxonomy.DOMAINS]
+    if odd:
+        raise Failure(f"there is no field “{odd[0]}”. They are: {', '.join(taxonomy.DOMAINS)}")
+    return tuple(names)
+
+
 def foreign(ident, text):
     """Whether it is written for the users of a product that the text does not name."""
     name = products().get(ident)
     return bool(name) and name not in re.findall(r"\w+", text.lower())
 
 
-def search(query, kind=None, limit=8, said=None, beside=""):
+def search(query, kind=None, limit=8, said=None, beside="", field=()):
     """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers.
 
+    `field` are the domains where a specialist would look, named by whoever understands the task. Working them out here,
+    with the same encoder, added nothing: it repeats what the encoder already said.
     `said` are the person's own words, beside `query`, the task named by a specialist. Each one finds things the other
     misses, so their scores are blended."""
     caps = index()
     if said and said.strip().lower() != query.strip().lower() and not intent.idle(said):
-        search(said, kind, 1, beside=query)
+        search(said, kind, 1, beside=query, field=field)
         theirs = _cache["scores"]
-        found = search(query, kind, 1, beside=said)
+        found = search(query, kind, 1, beside=said, field=field)
         mine = _cache["scores"]
         if theirs and found:
             both = {i: SAID * theirs.get(i, 0) + (1 - SAID) * mine.get(i, 0) for i in {*theirs, *mine}}
@@ -243,6 +255,8 @@ def search(query, kind=None, limit=8, said=None, beside=""):
     query = intent.core(query)  # what it says not to do, or quotes to have it translated, is not the errand
     words, by_name, cover = by_words(query, kind)
     scores = by_meaning(query, kind)
+    # Two origins that do not look at each other: which one each would put first.
+    _cache["firsts"] = (words[0] if words else None, max(scores, key=scores.get) if scores else None, by_name)
     for n, i in enumerate(words[:50]):
         scores[i] = scores.get(i, 0) + WORDS / (n + 1) * (1 if cover >= .3 or i in by_name else .5)
     # An entry point is a door someone wrote for this kind of request; with thousands of Capabilities it is worth
@@ -255,6 +269,8 @@ def search(query, kind=None, limit=8, said=None, beside=""):
     for i in scores:
         if i not in _cache["routes"] and foreign(i, f"{query} {beside}"):
             scores[i] -= TIED
+        if field and caps[i]["domain"] not in field:
+            scores[i] -= OUTSIDE
     top = max(scores.values(), default=0)
     for i in by_name:
         scores[i] = scores.get(i, 0) + 10
@@ -315,8 +331,8 @@ def hint(query, limit=3):
     return listing(found, brief=True) + (NOTICE_WEAK if _cache["confidence"] < WEAK else "") if found else ""
 
 
-def find(query, kind=None, limit=8, brief=False, said=None):
-    found = search(query, kind, limit, said)
+def find(query, kind=None, limit=8, brief=False, said=None, field=()):
+    found = search(query, kind, limit, said, field=fields(field))
     if not found and intent.idle(query):
         return "Nothing to start: a greeting, a pause or only what not to do. If there is a job, say what has to be done."
     if not found:
@@ -836,8 +852,11 @@ Skills live in a catalogue and are loaded one at a time, only when needed.
 **A task with several steps, or a change of goal:** evolve. Say what the person wants, the one to four jobs it takes, named as a specialist would, and how you will know it is done:
 
 ```
-{cli} evolve "fix the payments bug and leave it covered" --job "debug intermittent error" --job "write regression tests" --done-when "the case that failed passes and the suite too"
+{cli} evolve "fix the payments bug and leave it covered" --job "software: debug an intermittent payment error" --job "testing: write regression tests for a bug" --done-when "the case that failed passes and the suite too"
+{cli} evolve --add --pick 1a --pick 2b
 ```
+
+**The program finds and you choose.** It decides alone only when it is certain; for the rest it gives up to four candidates per job, a line each. Take the one that does exactly that job, or none: a method of the same field that does something else costs more than it helps. Name each job so that it is understood by itself (“write a dismissal letter”, not “write the letter”), with one or two fields in front: software, testing, delivery, agents, ai, data, operations, cloud, security, knowledge, content, design, business, law, people, education, science, engineering, life, health, trades, primary, transport, hospitality, public.
 
 It answers what to load now, what to stop following, what is missing and what needs permission. It writes nothing in the project, and `evolve --undo` goes back. Before saying you have finished, run `evolve --check` and show the evidence it asks for. Never write the outcome as seen by a person or a test if it was not.
 
@@ -845,7 +864,7 @@ It answers what to load now, what to stop following, what is missing and what ne
 
 **A single thing:** search and load.
 
-1. **Search** for the Capability that fits. Translate the task into English and name it the way a specialist in that trade would, and pass the person's own words beside it with `--said` (`said` in MCP): `search --brief "boiler fault finding" --said "la caldera no calienta"`. Each one finds things the other misses. If they type `/something`, load it directly by that name. A greeting, a pause or a “do nothing” is not a search.
+1. **Search** for the Capability that fits. Translate the task into English and name it the way a specialist in that trade would, and pass the person's own words beside it with `--said` (`said` in MCP): `search --brief "boiler fault finding" --said "la caldera no calienta" --field trades`. Each one finds things the other misses. If they type `/something`, load it directly by that name. A greeting, a pause or a “do nothing” is not a search.
 2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability.
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
 4. **Read** other resources only when a step asks for them.
@@ -1026,6 +1045,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["query"], "properties": {
          "query": {**TEXT, "description": "The task named as a specialist would, preferably in English (“debug intermittent error”, not the person's own words), or the name of a command, skill or agent"},
          "said": {**TEXT, "description": "The person's own words, untranslated. Together with `query` they find more than either alone"},
+         "field": {**TEXT, "description": "Where a specialist would look: one or two domains of the map, separated by a comma"},
          "kind": {**TEXT, "enum": list(KINDS), "description": "Optional"},
          "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 8}}}, "annotations": READ_ONLY},
     {"name": "load_capability", "description": "Returns the instructions, limits and requirements of a Capability so you can follow them. Takes the identifier or the Savia name (/sprint-status, architect).",
@@ -1037,15 +1057,15 @@ TOOLS = [
          "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
     {"name": "capability_map", "description": "What the catalogue holds, by levels. Without arguments, the domains; with `software`, the entry points of each subdomain; with `software/review`, everything in it; with an identifier, how it relates to others.",
      "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "With an identifier, how many relations away"}}}, "annotations": READ_ONLY},
-    {"name": "evolve", "description": "Call it when a task of several steps starts and whenever the goal changes. Computes which Capabilities the intention needs, compares them with the active ones and moves to the new state: what to load, what to stop following, what is missing. Changes nothing in the project and can be undone. Also: `check` before finishing, `self` to know where you are.",
+    {"name": "evolve", "description": "Call it when a task of several steps starts and whenever the goal changes. Computes which Capabilities the intention needs, compares them with the active ones and moves to the new state: what to load and what to stop following. Where it is not certain, which is most of the time, it shows up to four candidates per job and you choose with `add` and `pick`. Changes nothing in the project and can be undone. Also: `check` before finishing, `self` to know where you are.",
      "inputSchema": {"type": "object", "properties": {
          "action": {**TEXT, "enum": ["evolve", "plan", "check", "undo", "self"], "default": "evolve", "description": "`plan` shows it without moving"},
          "intention": {**TEXT, "description": "What the person wants, in one sentence"},
          "said": {**TEXT, "description": "With a single job, the person's own words for it, untranslated: together they find more"},
-         "jobs": {"type": "array", "items": TEXT, "maxItems": 4, "description": "The jobs it takes, named as a specialist would, in English"},
+         "jobs": {"type": "array", "items": TEXT, "maxItems": 4, "description": "The jobs it takes, in English, named as a specialist would, understandable without the intention and with their field in front: `law: write a dismissal letter`"},
          "done_when": {**TEXT, "description": "Observable finish line"},
          "add": {"type": "boolean", "description": "Keep what is active and add to it"},
-         "pick": {"type": "array", "items": TEXT, "description": "Identifiers to include"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
+         "pick": {"type": "array", "items": TEXT, "description": "Candidates to take: `1a`, `2c`, or identifiers"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
          "budget": {"type": "integer", "minimum": 1, "description": "Tokens of method that fit; 6000 if left out, or the current limit with `add`"},
          "project": {**TEXT, "description": "Folder of the project, if it is not the current one"}}},
      "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}},
@@ -1068,7 +1088,7 @@ class Server:
 
     def call(self, name, a):
         if name == "search_capabilities":
-            return find(a["query"], a.get("kind"), a.get("limit", 8), said=a.get("said"))
+            return find(a["query"], a.get("kind"), a.get("limit", 8), said=a.get("said"), field=a.get("field", ""))
         if name == "read_resource":
             return read(a["path"], int(a.get("start", 0)))
         if name == "profession_capabilities":
@@ -1148,6 +1168,7 @@ def main():
     a.add_argument("--kind", choices=KINDS); a.add_argument("--limit", type=int, default=8)
     a.add_argument("--brief", action="store_true", help="one short line per result")
     a.add_argument("--said", help="the person's own words, beside the task named by a specialist: together they find more")
+    a.add_argument("--field", default="", help="where a specialist would look: one or two domains of the map, as in “education, health”")
     a = s.add_parser("load", help="show the instructions of a Capability"); a.add_argument("id"); a.add_argument("--arguments", default="")
     a.add_argument("--brief", action="store_true", help="only the method and its limits, to spend less context")
     a.add_argument("--project", help="folder of the project that will follow it, if it is not the current one")
@@ -1164,10 +1185,10 @@ def main():
     a = s.add_parser("trust", help="confirm external sources; without arguments, lists them")
     a.add_argument("source", nargs="*", help="owner/repository"); a.add_argument("--all", action="store_true"); a.add_argument("--remove", action="store_true")
     a = s.add_parser("evolve", help="move to the state an intention needs; writes nothing in the project")
-    a.add_argument("intention", nargs="*"); a.add_argument("--job", action="append", default=[], help="a job it takes, named as a specialist would; up to four")
+    a.add_argument("intention", nargs="*"); a.add_argument("--job", action="append", default=[], help="a job it takes, named as a specialist would, understandable by itself and with its field before a colon: “health: write a care plan”; up to four")
     a.add_argument("--said", help="with a single job, the person's own words for it: together they find more")
     a.add_argument("--done-when", default="", help="observable finish line"); a.add_argument("--budget", type=int, help="tokens of method that fit")
-    a.add_argument("--add", action="store_true", help="keep what is active"); a.add_argument("--pick", action="append", default=[], help="include this Capability")
+    a.add_argument("--add", action="store_true", help="keep what is active"); a.add_argument("--pick", action="append", default=[], help="take this candidate: 1a, 2c, or its identifier")
     a.add_argument("--without", action="append", default=[], help="leave this one out"); a.add_argument("--project")
     g = a.add_mutually_exclusive_group()
     g.add_argument("--plan", action="store_true", help="show it without moving"); g.add_argument("--check", action="store_true", help="what must hold before finishing")
@@ -1191,7 +1212,7 @@ def main():
         if o.cmd == "mcp":
             Server().serve()
         elif o.cmd == "search":
-            print(find(" ".join(o.query), o.kind, o.limit, o.brief, o.said))
+            print(find(" ".join(o.query), o.kind, o.limit, o.brief, o.said, o.field))
         elif o.cmd == "load":
             print(load(o.id, o.arguments, o.brief, o.project))
         elif o.cmd == "read":

@@ -11,10 +11,11 @@
 1. The query goes through the small encoder. `tools/semantic.py` does it with the standard library alone.
 2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
 3. `score = 0.5 × purpose + best(need, purpose) + 0.3 / position by words`, plus 0.02 for an entry point. A low best score returns nothing; a middling one adds a notice.
-4. What is written for the users of one product loses 0.1 when nobody has named the product: asked for “debug an intermittent error”, the general method goes before the one of a library. The product is recognised because the name in front of the identifier is a proper name in its own purpose. In `evolve` it never stands in for a general method.
+4. What is written for the users of one product loses 0.1 when nobody has named the product: asked for “debug an intermittent error”, the general method goes before the one of a library. The product is recognised because the name in front of the identifier is a proper name in its own purpose.
 5. With `--said`, the person's own words are searched too: `score = 0.4 × their words + 0.6 × the task`. Each one finds things the other misses.
-6. A greeting, a pause, a cancellation or a request that only says what not to do returns nothing. `tools/intent.py` recognises them by rule, in English and Spanish.
-7. What a request says not to do, or quotes to have it translated or corrected, is left out before searching: “translate «cost per portion», without calculating” is a translation. Of eight requests of that kind written outside, in Spanish and Galician, one led first to the method it named, and one still does: a rule cannot see that somebody who asks what is in a dish does not want its cost.
+6. With `--field`, what is out of the domains named loses 0.2. Any value from 0.1 to 0.5 gave the same.
+7. A greeting, a pause, a cancellation or a request that only says what not to do returns nothing. `tools/intent.py` recognises them by rule, in English and Spanish.
+8. What a request says not to do, or quotes to have it translated or corrected, is left out before searching: “translate «cost per portion», without calculating” is a translation. Of eight requests of that kind written outside, in Spanish and Galician, one led first to the method it named, and one still does: a rule cannot see that somebody who asks what is in a dish does not want its cost.
 
 A new or edited text has no vector until someone runs `build_vectors.py`. Meanwhile the small encoder makes one on the fly, with less precision and at about 0.15 s per text and search. The tests allow 20.
 

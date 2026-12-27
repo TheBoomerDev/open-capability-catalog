@@ -15,7 +15,7 @@ class Reading(unittest.TestCase):
         for text in DATA["idle"]:
             self.assertTrue(intent.idle(text), text)
             self.assertEqual(c.search(text), [], text)
-            self.assertIsNone(e.choose(text, set(), set(), {})[0], text)
+            self.assertEqual(e.slate(text, set(), {})[0], [], text)
             self.assertEqual(c.hint(text), "", text)
 
     def test_a_real_request_is_never_taken_for_silence(self):
@@ -59,17 +59,15 @@ class Finding(unittest.TestCase):
         self.assertGreaterEqual(first, 55)
         self.assertGreaterEqual(sum(bool({*f} & {*i["right"]}) for f, i in zip(self.found, DATA["intentions"])), 57)
 
-    def test_what_is_offered_is_good_enough_by_itself(self):
-        """The right one waits for its source; nobody gets cloud prices for a plate of croquettes."""
-        right = wrong = 0
+    def test_the_program_decides_only_when_it_is_certain(self):
+        """What it settles by itself is right; for the rest, the right one is among the candidates."""
+        alone = right = seen = 0
         for i in DATA["intentions"]:
-            cap, _, _ = e.choose(i["task"], set(), set(), {}, i["es"])
-            if cap:
-                self.assertGreaterEqual(c._cache["scores"][cap["id"]], c.WEAK, i["task"])
-                right += cap["id"] in i["right"]
-                wrong += cap["id"] not in i["right"] and e.ready(cap)
-        self.assertGreaterEqual(right, 52)
-        self.assertLessEqual(wrong, 4)
+            options, sure, _ = e.slate(i["task"], set(), {}, i["es"])
+            alone, right = alone + sure, right + (sure and options[0]["id"] in i["right"])
+            seen += any(x["id"] in i["right"] for x in options)
+        self.assertGreaterEqual(right / max(alone, 1), .9)
+        self.assertGreaterEqual(seen, 57)
 
 
 class State(unittest.TestCase):
@@ -183,7 +181,7 @@ class State(unittest.TestCase):
 
     def test_two_jobs_one_method(self):
         jobs = ["Aggregate CSV sales by store and month with SQL", "Sum CSV amounts per region with SQL"]
-        self.go(jobs=jobs)
+        self.go(jobs=jobs, pick=["query-table"])
         self.assertEqual([a["id"] for a in self.state()["active"]], ["query-table"])
         self.assertEqual(self.state()["active"][0]["jobs"], jobs)
 

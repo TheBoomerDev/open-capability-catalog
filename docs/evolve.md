@@ -12,9 +12,9 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 | Step | Command | Who does it |
 |---|---|---|
 | Know where it is | `self` | Program |
-| Turn the goal into one to four jobs and a finish line | `--job`, `--done-when`; with a single job, `--said` with the person's own words | The model, which understands it better |
-| Choose, fit in the budget and compare with what is active | `evolve` | Program |
-| Correct a close call | `evolve --add --without <this> --pick <that>` | The model |
+| Turn the goal into one to four jobs and a finish line | `--job "field: job"`, `--done-when`; with a single job, `--said` with the person's own words | The model, which understands it better |
+| Find the candidates, settle the certain ones and compare with what is active | `evolve` | Program |
+| Choose among the candidates, or none | `evolve --add --pick 1a --pick 2c` | The model, which understands the task |
 | Work | `load --brief` | The model, with its own tools and permissions |
 | Check before finishing | `evolve --check` | The model shows the evidence |
 | Go back | `evolve --undo` | Anyone. The last 20 states are kept |
@@ -24,11 +24,17 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 ## Why it is like this
 
-**The program chooses, not a large model.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why a change costs about 150 tokens, `self` says what is active and was never loaded, and `--check` repeats at the end what each method had to leave.
+**The program finds and the model chooses.** Until December 2026 the program did both. Looking for where the right method was lost, layer by layer, over 115 jobs: it was among the first three in 101, and it ended up active in 73. Two thirds of the losses were in the last decision, taken by the part that understands least: an encoder of 4 MB. The catalogue already said so in [`route-capabilities`](../capabilities/agents/skills/route-capabilities/SKILL.md): a program searches, and whoever reads the task chooses between two and four, or none.
 
-**Few things at a time.** Up to four jobs and 8,000 tokens of method. The budget is a limit: when the closest method does not fit, a smaller one that is good enough by itself takes its place and the plan names both; if there is none, it waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
+**It decides alone only when it is certain.** Two signals that do not look at each other, the words and the meaning, have to put the same one first and well ahead of the next. Over 493 labelled requests that was right 85 times in 100; the rest of the time the first one was right in fewer than half. The rule comes from [`calibrate-and-defer`](../capabilities/agents/evaluation/calibrate-and-defer/SKILL.md): agreement between independent origins is worth more than the confidence something declares about itself.
 
-**What is offered is good enough by itself.** A test from outside asked what a plate of croquettes costs. The right method came first and its source was unconfirmed, so the plan offered Azure prices, which could be loaded. Now a stand-in needs a good score of its own, close to that of the one it replaces. If there is none, the right one waits, the plan says which source the person has to confirm, and nothing takes its place.
+**The model names the field.** A method for a brake disc was behind one for Markdown links, because search did not look at the map. Working out the field with the same encoder added nothing: it repeats what the encoder already said. When the model names it, one or two of the 25 domains, the first one found is right in 76 of 100 of the jobs in the repository instead of 67.
+
+**A line per candidate is cheap.** It costs about 40 tokens; a method that does not serve, about a thousand, and it also misleads.
+
+**Few things at a time.** Up to four jobs and 6,000 tokens of method. The budget is a limit: a method that does not fit waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
+
+**Nothing worse takes the place of the right one.** If its source is unconfirmed or it has failed here before, the line says so, and nothing replaces it in silence.
 
 **What is pending is not forgotten.** What did not fit, what waits for its source and what nobody serves stay in the state. `--check` lists them as not done, along with the conditions under which each method stops and asks a person. They leave when they are served, or with `--add --without "<the job>"`.
 
@@ -36,7 +42,9 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **Always with a way back.** In [another study](https://arxiv.org/abs/2604.25850), only 11.8 % of the regressions the agent predicted were right. It is safer to undo than to trust the forecast.
 
-**Experience lowers and never grants.** Three verified failures, without successes that offset them, put another candidate first. Successes give no permission and no preference. The word of the agent about its own work does not count. The idea comes from Savia: learning proposes, a person decides.
+**Experience lowers and never grants.** After three verified failures, without successes that offset them, a method no longer enters alone, and its line says it. Successes give no permission and no preference. The word of the agent about its own work does not count. The idea comes from Savia: learning proposes, a person decides.
+
+**What matters is that it is followed.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why `self` says what is active and was never loaded, and `--check` repeats at the end what each method had to leave.
 
 **The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives when it is not sure does help.
 
@@ -59,10 +67,27 @@ It also says what it does not know: your model, how full the context is, your pe
 
 `evolve --gaps` lists the jobs nobody served on your machine. It is the raw material for new routes and Capabilities. It does not leave your machine, and nothing enters the catalogue without a pull request that a person merges.
 
+## What was measured
+
+The hypothesis, the measure, the threshold and the cost allowed were written and sealed before programming. An agent that did not see the catalogue wrote 60 jobs for 20 professions drawn by lot. Another one, playing the host, chose among the candidates. A third one judged every method without knowing where it came from; when it saw 60 of them again, it gave the same grade to 55. The jobs, their field and the grades are in [`tests/data/jobs.json`](../tests/data/jobs.json).
+
+| 60 new jobs | Before | The model chooses | It also names the field |
+|---|---:|---:|---:|
+| Right method | 9 | 22 | 23 |
+| Partial help | 10 | 7 | 7 |
+| Wrong method | 10 | 0 | 0 |
+| None | 31 | 31 | 30 |
+| A right one was in sight | | 22 | 23 |
+| Tokens per goal, plan and methods | 2,699 | 2,409 | 2,366 |
+
+- “Before” leaves ten more jobs waiting for a person to confirm the source. Counting them, it has 12 right and 12 wrong.
+- The tokens are with the budget of 6,000. Five of the methods chosen do not fit in it and wait: 18 of the 23 enter.
+- The model takes every right one there is in sight. In 37 of the 60 there was none among the four, and that is now the limit: what the catalogue holds, not how it chooses.
+- The third column was measured over the same 60 jobs, once the first result was known. It is weaker evidence than the second.
+- The host and the judge are models of the same family. A person may grade differently.
+
 ## Not yet
 
-- Its choices were measured on 27 December 2026 with 115 jobs: the 55 of the repository, 30 from ten real tasks of the maintainer and 30 written as a control before changing anything. It served 67 with a right method, and 73 after three changes: a smaller method takes the place of one that does not fit, the budget went from 6,000 to 8,000 tokens, and for a job that nobody serves well each candidate comes with its size and what it is for, so that the model can take one. On average it loads about 3,300 tokens. In the ten real tasks it serves 16 of 30; one plain search of the whole task reaches 23, with 7,500 tokens and a criterion that favours it, because any method of the right domain counts even if it is no use.
-- Tried and left out: reading a vague job in the light of the whole goal. It brought no more right choices and added wrong ones.
 - It has not been measured with real agents: whether they call `evolve` when they should and finish better work. That is the test that matters.
 - Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it; what is loaded next counts for that project.
 - An agent could write a failure or a success as seen by a test. The worst it achieves is changing the order of the candidates, and `--forget experience` undoes it.

@@ -82,10 +82,13 @@ Say what you want and the harness moves from the state it is in to the one that 
 
 ```bash
 python3 tools/capabilities.py evolve "fix the payments bug and leave it covered" \
-  --job "debug intermittent error" --job "write regression tests" --done-when "the failing case passes"
+  --job "software: debug an intermittent payment error" --job "testing: write regression tests for a bug" --done-when "the failing case passes"
+python3 tools/capabilities.py evolve --add --pick 1a --pick 2b
 ```
 
-It answers what to load now, what to stop following, what does not fit, what is missing and what needs your permission, in about 150 tokens and without calling a model. If the right method has a source nobody has confirmed, it waits for you instead of giving way to a worse one. `evolve --check` lists before finishing what each method must leave, when to stop and ask you, and what was left undone. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
+The program finds and the model that is doing the work chooses. When it is certain, a method enters alone; for the rest it gives up to four candidates per job, a line each, about 170 tokens per job. Over 60 jobs of 20 trades written for the occasion and judged blind, that took the right methods from 9 to 23 and the wrong ones from 10 to none, for fewer tokens. In the other 37 the catalogue had nothing right in sight, and it was left empty. **[How it was measured](docs/evolve.md#what-was-measured)**
+
+It also says what to stop following, what does not fit, what is missing and what needs your permission. `evolve --check` lists before finishing what each method must leave, when to stop and ask you, and what was left undone. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
 
 ## Burning tokens is the last resort
 
@@ -149,18 +152,18 @@ catalogue. **[How it federates](docs/federation.md)** · [Who else is doing this
 The agent names the task in the English of a specialist and passes your own words beside it, untranslated:
 
 ```bash
-python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta"
+python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta" --field trades
 ```
 
-Each one finds things the other misses. Over [60 intentions](tests/data/intentions.json) written by somebody outside the catalogue, with the accepted answers set beforehand:
+`--field` says where a specialist would look: one or two of the 25 domains. Each voice finds things the other misses. Over [60 intentions](tests/data/intentions.json) written by somebody outside the catalogue, with the accepted answers set beforehand:
 
-| What is searched | First | Among three | Chosen by `evolve` |
-|---|---:|---:|---:|
-| Your words, in Spanish | 39 | 45 | 39 |
-| Your words, in English | 47 | 53 | 39 |
-| The task as a specialist would name it, in English | 52 | 58 | 52 |
-| **That task and your words in Spanish** | 58 | 59 | 55 |
-| **That task and your words in English** | 55 | 59 | 52 |
+| What is searched | First | Among three |
+|---|---:|---:|
+| Your words, in Spanish | 39 | 45 |
+| Your words, in English | 46 | 54 |
+| The task as a specialist would name it, in English | 51 | 58 |
+| **That task and your words in Spanish** | 58 | 59 |
+| **That task and your words in English** | 55 | 59 |
 
 The weight of each voice was chosen on this same sample, so the last rows are optimistic. A greeting, a pause or a “do nothing” starts nothing. The instruction travels with the catalogue: in the skill a host installs, in the MCP tools and in `AGENTS.md`.
 
@@ -170,7 +173,7 @@ The agent does not read 9,037 descriptions. It goes down by levels and stops whe
 
 | Level | Command | Approximate cost |
 |---|---|---:|
-| Change state | `evolve "…" --job "…"` | ~150 tokens |
+| Change state | `evolve "…" --job "…"` | ~170 tokens per job |
 | Search by task | `search --brief "debug intermittent error" --said "…"` | ~320 tokens |
 | Domains | `map` | ~300 tokens |
 | Entry points of a domain | `map software` | 150–1,000 tokens |
