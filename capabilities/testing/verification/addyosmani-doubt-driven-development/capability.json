@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "addyosmani",
+ "id": "addyosmani-doubt-driven-development",
+ "version": "1.0.0",
+ "name": "doubt-driven-development",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/addyosmani/agent-skills",
+  "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+  "path": "skills/doubt-driven-development/SKILL.md"
+ },
+ "family": {
+  "purpose": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want every assumption cross-examined before proceeding, when stress-testing a plan for hidden failure modes, when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production auth, security-sensitive logic, a high-stakes migration, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/doubt-driven-development/SKILL.md"
+ ],
+ "procedure": [
+  "skills/doubt-driven-development/SKILL.md"
+ ],
+ "judgment": [
+  "skills/doubt-driven-development/SKILL.md",
+  "skills/doubt-driven-development/references/shared/orchestration-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/doubt-driven-development/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/doubt-driven-development/SKILL.md"
+ }
+}

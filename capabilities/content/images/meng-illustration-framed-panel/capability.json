@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-illustration-framed-panel",
+ "version": "1.0.0",
+ "name": "illustration-framed-panel",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/illustration/illustration-framed-panel/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draws original design-and-coding scenes as SVG cards (480x360) in a framed-panel cartoon style. Identifying traits are a soft pastel card with a periwinkle-violet panel framed in thin navy, outline-only clouds and a pale lavender floor band with dashes inside it; L-shaped corner brackets outside two corners; white speech bubbles, UI cards and bushes that break out over the frame edge; and a semi-real character with a thin navy outline (1.25 px), muted flat fills, navy hair with violet highlights, blush and short paired hatch marks. Covers people working with laptops, screens, UI parts and devices. Use when someone asks for a framed panel, window-frame or picture-frame illustration, pastel violet cartoon, outlined flat character scene, empty-state, onboarding or 404 art, a blog header, a feature spot, a support, about or team page illustration, or a marketing card with a person.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/illustration/illustration-framed-panel/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/illustration/illustration-framed-panel/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/illustration/illustration-framed-panel/SKILL.md",
+  "agent-skills/illustration/illustration-framed-panel/references/craft.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/illustration/illustration-framed-panel/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/illustration/illustration-framed-panel/SKILL.md"
+ }
+}

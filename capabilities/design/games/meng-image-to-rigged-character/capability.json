@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-image-to-rigged-character",
+ "version": "1.0.0",
+ "name": "image-to-rigged-character",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/game-development/image-to-rigged-character/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a character's front (and back) view into a textured, rigged, animated 3D model that plays idle, walk and run in three.js. Covers choosing the route (Tripo Studio's H3.5 Preview for the most detail, Smart Mesh for clean quads, or Tripo 3.1 and Meshy through an API or Fil's MCP when an agent must do it alone), the settings and prices, auto-rigging with a Mixamo-style skeleton, preset animations exported in place, the fixes Tripo's files need, and a three.js viewer with GLTFLoader, AnimationMixer and cross-fades between clips, plus side-by-side checks of triangles, quads, maps and file size. Use whenever someone wants to rig or animate a generated character, turn a character sheet or concept into a game-ready model, compare \"generated model vs Smart Mesh\", get a walking or running character into three.js, or asks about Tripo, H3.5, Smart Mesh, auto-rig, Mixamo clips or AnimationMixer, even if they don't name a tool.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/game-development/image-to-rigged-character/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/game-development/image-to-rigged-character/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/game-development/image-to-rigged-character/SKILL.md",
+  "agent-skills/game-development/image-to-rigged-character/references/comparison.md",
+  "agent-skills/game-development/image-to-rigged-character/references/fixes.md",
+  "agent-skills/game-development/image-to-rigged-character/references/tripo-studio.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/game-development/image-to-rigged-character/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/game-development/image-to-rigged-character/SKILL.md"
+ },
+ "related": [
+  "meng-character-turnaround-sheet",
+  "meng-game-dev-character-model",
+  "meng-image-to-3d-character"
+ ]
+}

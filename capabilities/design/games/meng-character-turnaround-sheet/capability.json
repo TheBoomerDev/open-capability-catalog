@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-character-turnaround-sheet",
+ "version": "1.0.0",
+ "name": "character-turnaround-sheet",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/game-development/character-turnaround-sheet/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design an original game or web character and make the pictures a 3D model is built from - a written brief, a mood board made from words, a few concepts, a clean turnaround sheet (front, three-quarter, side, back in one A-pose) and the single front and back views that image-to-3D tools such as Tripo, Meshy or Hi3D need. Covers where to find references without copying anyone, the exact prompt shape that gives consistent angles, which image models hold a pose and a face across views, the checks before any 3D spend, and pricing every run first. Use whenever someone wants a character sheet, a turnaround, model sheet, \"front side back views\", \"different angles of my character\", a reference for Tripo or Meshy, a character concept for a three.js game or landing page, or says \"design a character\", even if they never say \"turnaround\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/game-development/character-turnaround-sheet/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/game-development/character-turnaround-sheet/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/game-development/character-turnaround-sheet/SKILL.md",
+  "agent-skills/game-development/character-turnaround-sheet/references/brief-template.md",
+  "agent-skills/game-development/character-turnaround-sheet/references/checklist.md",
+  "agent-skills/game-development/character-turnaround-sheet/references/model-notes.md",
+  "agent-skills/game-development/character-turnaround-sheet/references/prompts.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/game-development/character-turnaround-sheet/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/game-development/character-turnaround-sheet/SKILL.md"
+ },
+ "related": [
+  "meng-image-to-3d-character",
+  "meng-image-to-rigged-character"
+ ]
+}

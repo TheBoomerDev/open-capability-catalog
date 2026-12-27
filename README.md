@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 7,106 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 7,601 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -20,9 +20,9 @@ Classified by 25 domains and 178 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 160 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 163 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 186 external repositories | 6,013 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 201 external repositories | 6,505 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 105 of the 186 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 4,523 of the 7,106 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 105 of the 201 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 4,670 of the 7,601 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -110,6 +110,7 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Following a public contract through its releases | [`reconstruct-procurement-history`](capabilities/public/administration/reconstruct-procurement-history/) |
 | Asking whether a column can be removed | [`check-data-contract-change`](capabilities/data/engineering/check-data-contract-change/) |
 | Comparing translations key by key | [`check-localization-coverage`](capabilities/software/frontend/check-localization-coverage/) |
+| Guessing the dates of “last quarter” | [`resolve-time-window`](capabilities/data/analysis/resolve-time-window/) |
 | Counting days on a calendar | [`count-working-days`](capabilities/delivery/planning/count-working-days/) |
 
 ```bash
@@ -155,8 +156,8 @@ Each one finds things the other misses. Over [60 intentions](tests/data/intentio
 
 | What is searched | First | Among three | Chosen by `evolve` |
 |---|---:|---:|---:|
-| Your words, in Spanish | 38 | 45 | 39 |
-| Your words, in English | 48 | 55 | 40 |
+| Your words, in Spanish | 39 | 45 | 39 |
+| Your words, in English | 47 | 53 | 39 |
 | The task as a specialist would name it, in English | 52 | 58 | 52 |
 | **That task and your words in Spanish** | 58 | 59 | 55 |
 | **That task and your words in English** | 55 | 59 | 52 |
@@ -165,7 +166,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 7,106 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 7,601 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

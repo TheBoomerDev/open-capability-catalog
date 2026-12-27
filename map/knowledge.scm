@@ -1,7 +1,7 @@
 # Knowledge and research
-> a40f7f051978 | 92 Capabilities | entry points only; `map knowledge/<subdomain>` lists the rest
+> bb53e1677016 | 94 Capabilities | entry points only; `map knowledge/<subdomain>` lists the rest
 
-## knowledge/research (9) — Research with sources
+## knowledge/research (11) — Research with sources
 research-with-sources — Researches a question, contrasts sources it has actually opened and separates what is checked from what is…
 source-independence — Decides whether several sources corroborate a claim or repeat a single origin. Use it to contrast…
 certify-what-is-unknown — Turns an “I don't know” into a useful answer: what is missing, what would be needed and which query would…

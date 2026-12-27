@@ -1,0 +1,94 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "audit-continuous-integration",
+ "version": "1.0.0",
+ "name": "Audit the speed and cost of continuous integration",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "ci",
+  "github-actions",
+  "build-time",
+  "cost",
+  "cache"
+ ],
+ "related": [
+  "measure-performance",
+  "triage-and-prevent-regressions",
+  "addyosmani-ci-cd-and-automation"
+ ],
+ "sources": [
+  {
+   "name": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack/blob/e5d29ccd21d36e8a71e18755bb15015ebf4d8794/ci-audit/SKILL.md",
+   "commit": "e5d29ccd21d36e8a71e18755bb15015ebf4d8794",
+   "path": "ci-audit/SKILL.md",
+   "license": "MIT",
+   "contributes": "Separating critical path from cost, and signs to look for"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Auditar la velocidad y el coste de la integración continua",
+   "purpose": "Encuentra por qué las comprobaciones de cada cambio tardan o cuestan tanto: camino crítico, esperas, trabajo repetido, cachés inútiles, máquinas sobradas y fallos que queman minutos. Cuando el pipeline va lento, sube la factura de los runners o la gente deja de esperar el resultado."
+  }
+ },
+ "family": {
+  "purpose": "Finds why the checks of each change take so long or cost so much: critical path, waiting, repeated work, useless caches, oversized machines and failures that burn minutes. Use it when the pipeline is slow, the runner bill grows or people stop waiting for the result (CI, GitHub Actions, build time, runner minutes, cache).",
+  "inputs": [
+   "The definition of the workflows and two weeks of runs"
+  ],
+  "outputs": [
+   "Ordered findings with evidence, proposed change and way back"
+  ],
+  "exclusions": [
+   "Fixing the unstable tests themselves",
+   "Changing permissions or secrets"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "There are no real runs to measure",
+   "The proposal removes a check and nobody has accepted the risk"
+  ],
+  "prohibitions": [
+   "Changing the workflows without approval"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

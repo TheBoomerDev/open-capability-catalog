@@ -26,6 +26,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
 6. **By everyday need**: an outside review, on 27 December 2026, looked for what people ask and the catalogue did not answer: whether there is time to change trains, what a dish costs, how many bars to buy, whether a column can be removed. It proposed 65 repositories. From them came nine tools and two methods written here, 27 skills from 19 sources, which wait for the maintainer's approval, and criteria for the methods that already existed.
 
+7. **From the maintainer's own lists**: 48 repositories on 27 December 2026. 492 skills came from 17 of them, 270 from one collection on interface, 3D and games. Each candidate was compared by meaning with the whole catalogue: general ones that repeated something already here were left out. Fifteen were also left out because they ask to install packages that do not exist in their registry, so anybody could publish something under that name.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -39,6 +41,23 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [zavora-ai/skill-inventory-warehouse](https://github.com/zavora-ai/skill-inventory-warehouse) | Warehouse stock, Apache-2.0 | It needs its own server. The order of the picking route is covered by another source |
 | [masmeert/skills](https://github.com/masmeert/skills) | A GTFS explorer | No licence file. `validate-transit-feed` was written from the standard |
 | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | Editable diagrams, until December 2026 in the catalogue as MIT | Its licence is not MIT but one of its own that excludes some users. `draw-diagrams` does not carry its text |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | 79 skills for planning, reviewing and shipping, MIT | Each one starts by running programs of its own installation. Two gaps it pointed at were written here: `audit-continuous-integration` and `stand-in-for-external-services` |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Terse answers and compressed notes, Apache-2.0 | `savia-skill-caveman` already does it, and the rest measures its own cloud service |
+| [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | Router of model providers, MIT | 47 manuals of its own server. Part of it shares sessions of personal subscriptions, which providers usually forbid |
+| [agentvivekkumar/dontbemichael](https://github.com/agentvivekkumar/dontbemichael) | Agents that share memory, MIT | Thirteen skills turn “last month” into dates. A program does it better: `resolve-time-window` |
+| [fastrepl/anarlog](https://github.com/fastrepl/anarlog) | A meeting notebook, MIT | Two of its 26 skills serve outside its repository and were adopted |
+| [yetone/magpie](https://github.com/yetone/magpie) | A desktop agent, MIT | Its skills are test data |
+| [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | Shortens the output of commands, Apache-2.0 | Its skills maintain its own repository. The program is a deterministic route worth naming |
+| [monid-ai/monid](https://github.com/monid-ai/monid) | Payments between agents, MIT | Copies of OpenSpec, which is already here from the original |
+| [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI) | Drives websites with the person's signed-in browser, Apache-2.0 | Undocumented interface with the person's session |
+| [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | Reads social networks with the person's cookies, MIT | Undocumented interface with the person's session |
+| [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | Automated intrusion tests, AGPL-3.0 | Mostly offensive. What defends is covered by other sources |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | Offensive security, MIT | Out of scope |
+| [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | List of models without safeguards, MIT | Out of scope |
+| [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | Uses other models inside Claude Code, AGPL-3.0 | A program that stands between a product and its provider. No method |
+| [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) | Joins the free quotas of several providers, MIT | A program. Its use depends on the terms of each provider |
+| Alexandria job tools, from Firecrawl | A web page that offers job search to agents | No text or licence to adopt. The page addresses agents and asks them to create accounts: it is data, and was not followed |
+| Handy, freefall, omlx, OmniVoice, Ultimate Vocal Remover, RustXNG, wacrm, theta, basalt, Magnitude, rusty-teams, GNM, mcp-for-blender, Concat | Applications and libraries | Programs, not method: they hold no `SKILL.md` that serves outside |
 | Libraries and engines such as OpenTripPlanner, VROOM, OR-Tools, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 
 ## Who else is doing this
@@ -85,6 +104,26 @@ The catalogue guarantees that external text is, byte for byte, that of the state
 Several methods from Savia Labs rest on small experiments or synthetic data; where it matters, the text says so.
 
 Those on law, tax, people, electricity, robots and security carry their own notice when loaded. Spanish tax ones come from a source with official links, but many are not signed by an accountant. Legal ones may miss recent case law.
+
+## Going through GitHub
+
+[`tools/scan_github.py`](../tools/scan_github.py) takes the best-known repositories, from the most starred down, and gives each one a decision with its reason:
+
+1. **List.** Up to the number asked for. The search interface gives a thousand results at a time, so each search starts at the stars where the last one ended.
+2. **Rule out without opening:** those already a source, those examined before, and those with no changes since the `SKILL.md` format exists.
+3. **Open the rest one by one**, without downloading their files: only the list of names, and the text of the skills there are. Nothing is executed.
+4. **Sift:** a text already pinned here, a copy of another author's, no description, no licence, terms that are not open, risk signals.
+5. **Compare by meaning** with everything in the catalogue. What resembles something already here is noted, not proposed.
+
+The outcome is a list to read, outside the repository, and its count in `sources/scan.json`. It does not touch the selection or the approvals: that is decided by reading. It can be cut at any time and goes on where it stopped.
+
+```bash
+python tools/scan_github.py list --top 100000
+python tools/scan_github.py look --limit 5000 --workers 20
+python tools/scan_github.py propose --model FOLDER   # that of build_vectors.py
+```
+
+What it does not see: methods that are not in a `SKILL.md`, repositories outside GitHub, and little-known authors, who often write the best about a trade. Stars measure fame.
 
 ## Update or add a source
 

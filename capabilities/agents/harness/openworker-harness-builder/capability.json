@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "andrewyng",
+ "id": "openworker-harness-builder",
+ "version": "1.0.0",
+ "name": "openworker-harness-builder",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/andrewyng/openworker",
+  "commit": "b054c4ac30895b53ec6c3e552e948da574ec1497",
+  "path": "skills/openworker-harness-builder/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build or adapt desktop apps, web apps and Node.js scripts using the OpenWorker harness SDK, including custom tools, approvals, streamed sessions, model configuration, application packaging and Railway deployment. Use for OpenWorker integrations, not general website design or unrelated agent frameworks.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/openworker-harness-builder/SKILL.md"
+ ],
+ "procedure": [
+  "skills/openworker-harness-builder/SKILL.md"
+ ],
+ "judgment": [
+  "skills/openworker-harness-builder/SKILL.md",
+  "skills/openworker-harness-builder/references/approvals.md",
+  "skills/openworker-harness-builder/references/desktop.md",
+  "skills/openworker-harness-builder/references/evals.md",
+  "skills/openworker-harness-builder/references/local-script.md",
+  "skills/openworker-harness-builder/references/memory.md",
+  "skills/openworker-harness-builder/references/observability.md",
+  "skills/openworker-harness-builder/references/projects.md",
+  "skills/openworker-harness-builder/references/railway.md",
+  "skills/openworker-harness-builder/references/runtime-options.md",
+  "skills/openworker-harness-builder/references/sdk.md",
+  "skills/openworker-harness-builder/references/subagents.md",
+  "skills/openworker-harness-builder/references/tools.md",
+  "skills/openworker-harness-builder/references/web.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/openworker-harness-builder/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/openworker-harness-builder/SKILL.md"
+ }
+}

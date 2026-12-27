@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "MengTo",
+ "id": "meng-create-project-history",
+ "version": "1.0.0",
+ "name": "create-project-history",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/MengTo/Skills",
+  "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+  "path": "agent-skills/workflow/create-project-history/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create or update a project’s HISTORY.md from the original prompts, decisions, commits, tools, models, plugins, skills, music, voices, assets, open-source projects and URLs studied. Use to recover how a project was built, audit credits or prepare a sourced handoff for a tutorial.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/workflow/create-project-history/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/workflow/create-project-history/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/workflow/create-project-history/SKILL.md",
+  "agent-skills/workflow/create-project-history/references/evidence.md",
+  "agent-skills/workflow/create-project-history/references/formatter.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Some effects need their own accounts, models or heavy graphics: check performance, reduced motion and accessibility before publishing."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/workflow/create-project-history/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/workflow/create-project-history/SKILL.md"
+ }
+}

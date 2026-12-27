@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "paperclipai",
+ "id": "paperclip-paperclip",
+ "version": "1.0.0",
+ "name": "paperclip",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/paperclipai/paperclip",
+  "commit": "50ddda90425bd35891692cb0fc9b3decbc788810",
+  "path": "skills/paperclip/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for Paperclip-managed tasks and heartbeats: reading task context, delivering task documents or files, updating completion or blockers, coordinating or delegating work, and following company governance. Includes control plane API operations for assignments, comments, approvals, and routines.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/paperclip/SKILL.md"
+ ],
+ "procedure": [
+  "skills/paperclip/SKILL.md"
+ ],
+ "judgment": [
+  "skills/paperclip/SKILL.md",
+  "skills/paperclip/references/api-reference.md",
+  "skills/paperclip/references/artifacts.md",
+  "skills/paperclip/references/company-skills.md",
+  "skills/paperclip/references/decision-view-design-guide.md",
+  "skills/paperclip/references/issue-documents.md",
+  "skills/paperclip/references/issue-workspaces.md",
+  "skills/paperclip/references/routines.md",
+  "skills/paperclip/references/run-diagnostics.md",
+  "skills/paperclip/references/workflows.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  },
+  {
+   "id": "env-paperclip-api-key",
+   "description": "Environment variable `PAPERCLIP_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/paperclip/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  },
+  {
+   "concept": "env-paperclip-api-key",
+   "resolved_by": "requirement:env-paperclip-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/paperclip/SKILL.md"
+ }
+}

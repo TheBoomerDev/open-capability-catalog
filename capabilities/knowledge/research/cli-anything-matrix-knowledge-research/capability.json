@@ -1,0 +1,119 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "HKUDS",
+ "id": "cli-anything-matrix-knowledge-research",
+ "version": "1.0.0",
+ "name": "matrix-knowledge-research",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/HKUDS/CLI-Anything",
+  "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+  "path": "cli-hub-matrix/knowledge-research/SKILL.md"
+ },
+ "family": {
+  "purpose": "Capability-based multi-tool matrix for research, note-taking, document authoring, and publishing. Agents compose providers (CLI-Anything harnesses, public CLIs, Python libs, native binaries, cloud APIs) per capability.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "cli-hub-matrix/knowledge-research/SKILL.md"
+ ],
+ "procedure": [
+  "cli-hub-matrix/knowledge-research/SKILL.md"
+ ],
+ "judgment": [
+  "cli-hub-matrix/knowledge-research/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-brave-api-key",
+   "description": "Environment variable `BRAVE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-cloudconvert-api-key",
+   "description": "Environment variable `CLOUDCONVERT_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-exa-api-key",
+   "description": "Environment variable `EXA_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-firecrawl-api-key",
+   "description": "Environment variable `FIRECRAWL_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-google-api-key",
+   "description": "Environment variable `GOOGLE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): ../../docs/cli-matrix/cli-matrix-plan.md, ../../docs/cli-matrix/matrix_registry.schema.md."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "cli-hub-matrix/knowledge-research/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-brave-api-key",
+   "resolved_by": "requirement:env-brave-api-key"
+  },
+  {
+   "concept": "env-cloudconvert-api-key",
+   "resolved_by": "requirement:env-cloudconvert-api-key"
+  },
+  {
+   "concept": "env-exa-api-key",
+   "resolved_by": "requirement:env-exa-api-key"
+  },
+  {
+   "concept": "env-firecrawl-api-key",
+   "resolved_by": "requirement:env-firecrawl-api-key"
+  },
+  {
+   "concept": "env-google-api-key",
+   "resolved_by": "requirement:env-google-api-key"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "cli-hub-matrix/knowledge-research/SKILL.md"
+ }
+}

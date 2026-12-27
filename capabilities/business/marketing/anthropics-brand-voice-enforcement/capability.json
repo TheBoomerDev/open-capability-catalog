@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-brand-voice-enforcement",
+ "version": "1.0.0",
+ "name": "brand-voice-enforcement",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+  "path": "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill applies brand guidelines to content creation. It should be used when the user asks to \"write an email\", \"draft a proposal\", \"create a pitch deck\", \"write a LinkedIn post\", \"draft a presentation\", \"write a Slack message\", \"draft sales content\", or any content creation request where brand voice should be applied. Also triggers on \"on-brand\", \"brand voice\", \"enforce voice\", \"apply brand guidelines\", \"brand-aligned content\", \"write in our voice\", \"use our brand tone\", \"make this sound like us\", \"rewrite this in our tone\", or \"this doesn't sound on-brand\". Not for generating guidelines from scratch (use guideline-generation) or discovering brand materials (use discover-brand).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for generating guidelines from scratch (use guideline-generation) or discovering brand materials (use discover-brand)."
+  ]
+ },
+ "semantics": [
+  "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+ ],
+ "procedure": [
+  "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+ ],
+ "judgment": [
+  "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md",
+  "partner-built/brand-voice/skills/brand-voice-enforcement/references/before-after-examples.md",
+  "partner-built/brand-voice/skills/brand-voice-enforcement/references/voice-constant-tone-flexes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States in accounting and labour matters: adapt rules and deadlines to your country."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "partner-built/brand-voice/skills/brand-voice-enforcement/SKILL.md"
+ }
+}

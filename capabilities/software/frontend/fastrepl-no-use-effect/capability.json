@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "fastrepl",
+ "id": "fastrepl-no-use-effect",
+ "version": "1.0.0",
+ "name": "no-use-effect",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/fastrepl/anarlog",
+  "commit": "f3956f08020229ea07b22ac27f1e85f1ef7809b1",
+  "path": ".agents/skills/no-use-effect/SKILL.md"
+ },
+ "family": {
+  "purpose": "Avoid direct React `useEffect` usage when writing or reviewing React components and hooks. Use this skill when creating new React code, refactoring existing `useEffect` calls, reviewing PRs that introduce `useEffect`, or when an agent reaches for `useEffect` as a default. Replace effects with derived state, query or mutation libraries, event handlers, `useMountEffect` for mount-only external sync, or `key`-based remounts.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Avoid direct React `useEffect` usage when writing or reviewing React components and hooks."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/no-use-effect/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/no-use-effect/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/no-use-effect/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/no-use-effect/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/no-use-effect/SKILL.md"
+ }
+}

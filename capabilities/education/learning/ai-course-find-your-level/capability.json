@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rohitg00",
+ "id": "ai-course-find-your-level",
+ "version": "1.0.0",
+ "name": "find-your-level",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rohitg00/ai-engineering-from-scratch",
+  "commit": "74b7f8d023c8f9e62df672c8914f53cb51501731",
+  "path": "skills/find-your-level/SKILL.md"
+ },
+ "family": {
+  "purpose": "Interactive quiz that maps your AI/ML knowledge to a starting point in the 542-lesson, 20-phase AI Engineering from Scratch curriculum. Trigger phrases: \"where should I start\", \"find my level\", \"what do I know\", \"which phase\", \"assess my knowledge\", \"placement test\", \"skip ahead\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/find-your-level/SKILL.md"
+ ],
+ "procedure": [
+  "skills/find-your-level/SKILL.md"
+ ],
+ "judgment": [
+  "skills/find-your-level/SKILL.md",
+  "skills/find-your-level/references/answer-key.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/find-your-level/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/find-your-level/SKILL.md"
+ }
+}

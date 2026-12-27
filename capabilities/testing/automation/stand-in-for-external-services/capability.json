@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "stand-in-for-external-services",
+ "version": "1.0.0",
+ "name": "Test against stand-ins for external services",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "fake",
+  "mock-server",
+  "webhook",
+  "api",
+  "end-to-end"
+ ],
+ "related": [
+  "test-first",
+  "triage-and-prevent-regressions",
+  "testland-testcontainers",
+  "review-security"
+ ],
+ "sources": [
+  {
+   "name": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack/blob/e5d29ccd21d36e8a71e18755bb15015ebf4d8794/digital-twin/SKILL.md",
+   "commit": "e5d29ccd21d36e8a71e18755bb15015ebf4d8794",
+   "path": "digital-twin/SKILL.md",
+   "license": "MIT",
+   "contributes": "Order of choice, local only, and declaring what is not proven"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Probar con dobles de servicios externos",
+   "purpose": "Prueba lo que habla con un servicio externo de pagos, correo, inicio de sesión u otro sin sus claves reales: elige entre simulador oficial, servidor a partir de la especificación, grabaciones o un doble local pequeño, y lo mantiene fiel al contrato. Para webhooks, reintentos, límites e idempotencia."
+  }
+ },
+ "family": {
+  "purpose": "Tests whatever talks to a payment, mail, login or any other outside service without its real keys: chooses between the official simulator, a server from the specification, recordings or a small local double, and keeps it faithful to the contract. Use it for webhooks, retries, rate limits and idempotency (fake, mock server, sandbox, third-party API, end-to-end).",
+  "inputs": [
+   "The integration, its contract and the situations that matter"
+  ],
+  "outputs": [
+   "Tests with their double, what they cover and what they do not"
+  ],
+  "exclusions": [
+   "Load tests against the provider",
+   "Replacing the tests of your own logic"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "There is no contract or documentation to be faithful to",
+   "It would call the real service with real data"
+  ],
+  "prohibitions": [
+   "Using production keys or data"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}
