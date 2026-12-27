@@ -1,101 +1,107 @@
 {
- "profile": "octp/0.2-draft",
- "publisher": "gonzalezpazmonica",
- "id": "support-midwifery-care",
- "version": "1.0.0",
- "name": "Midwifery care",
- "kind": "skill",
- "license": "MIT",
- "tags": [
-  "midwife",
-  "pregnancy",
-  "birth",
-  "postnatal",
-  "breastfeeding"
- ],
- "related": [
-  "first-aid"
- ],
- "sources": [
-  {
-   "name": "WHO recommendations on antenatal care for a positive pregnancy experience (2016)",
-   "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
-   "contributes": "Figures and structure cited in the text"
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "support-midwifery-care",
+  "version": "1.0.0",
+  "name": "Midwifery care",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "midwife",
+    "pregnancy",
+    "birth",
+    "postnatal",
+    "breastfeeding"
+  ],
+  "related": [
+    "first-aid"
+  ],
+  "sources": [
+    {
+      "name": "WHO recommendations on antenatal care for a positive pregnancy experience (2016)",
+      "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
+      "contributes": "Figures and structure cited in the text"
+    },
+    {
+      "name": "WHO recommendations on postnatal care (2022)",
+      "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth",
+      "contributes": "Figures and structure cited in the text"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Atender en matronería",
+      "purpose": "Prepara y registra la atención de matrona: consultas del embarazo, preferencias de parto, traspaso en el parto y visitas posparto, con los signos que obligan a avisar ya. Úsala para consulta prenatal, plan de parto, nota de evolución del parto, apoyo a la lactancia o revisión posparto (está de parto y no hay obstetra, no se coge al pecho, sangra después del parto)."
+    }
   },
-  {
-   "name": "WHO recommendations on postnatal care (2022)",
-   "url": "https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth",
-   "contributes": "Figures and structure cited in the text"
+  "family": {
+    "purpose": "Prepares and records midwifery care: antenatal contacts, birth preferences, labour handover and postnatal visits, with the signs that need urgent escalation. Use it for antenatal visit, birth plan, labour progress note, breastfeeding support or postnatal check.",
+    "inputs": [
+      "The case, with what the person already knows about it",
+      "The local rule, protocol or regulation that applies"
+    ],
+    "outputs": [
+      "Antenatal contacts, birth preferences, labour handover and postnatal visits, with the signs that need urgent escalation"
+    ],
+    "exclusions": [
+      "Interpreting a trace, dosing or deciding treatment instead of the professional",
+      "Delaying escalation to complete a form"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "requirements": [
+    {
+      "id": "local-rule",
+      "description": "The protocol, regulation or policy in force where the work is done; it prevails over this text."
+    },
+    {
+      "id": "qualified-person",
+      "description": "A qualified person to decide and sign where the trade requires it."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Produces drafts, records and plans that a person reviews before they are used."
+    ],
+    "stop_conditions": [
+      "There are signs that need urgent attention, or action by somebody with the authority or the qualification",
+      "The data that would change the answer is missing and cannot be obtained"
+    ],
+    "prohibitions": [
+      "Interpreting a trace, dosing or deciding treatment instead of the professional",
+      "Delaying escalation to complete a form"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Written for this catalogue from the practice of the trade and the sources cited. It has not been measured in any harness, and no professional body has reviewed it.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
   }
- ],
- "family": {
-  "purpose": "Prepares and records midwifery care: antenatal contacts, birth preferences, labour handover and postnatal visits, with the signs that need urgent escalation. Use it for antenatal visit, birth plan, labour progress note, breastfeeding support or postnatal check.",
-  "inputs": [
-   "The case, with what the person already knows about it",
-   "The local rule, protocol or regulation that applies"
-  ],
-  "outputs": [
-   "Antenatal contacts, birth preferences, labour handover and postnatal visits, with the signs that need urgent escalation"
-  ],
-  "exclusions": [
-   "Interpreting a trace, dosing or deciding treatment instead of the professional",
-   "Delaying escalation to complete a form"
-  ]
- },
- "semantics": [
-  "SKILL.md"
- ],
- "procedure": [
-  "SKILL.md"
- ],
- "judgment": [
-  "SKILL.md",
-  "cases.md"
- ],
- "requirements": [
-  {
-   "id": "local-rule",
-   "description": "The protocol, regulation or policy in force where the work is done; it prevails over this text."
-  },
-  {
-   "id": "qualified-person",
-   "description": "A qualified person to decide and sign where the trade requires it."
-  }
- ],
- "limits": {
-  "effects": [
-   "Produces drafts, records and plans that a person reviews before they are used."
-  ],
-  "stop_conditions": [
-   "There are signs that need urgent attention, or action by somebody with the authority or the qualification",
-   "The data that would change the answer is missing and cannot be obtained"
-  ],
-  "prohibitions": [
-   "Interpreting a trace, dosing or deciding treatment instead of the professional",
-   "Delaying escalation to complete a form"
-  ]
- },
- "evidence": {
-  "status": "not_evaluated",
-  "scope": "Written for this catalogue from the practice of the trade and the sources cited. It has not been measured in any harness, and no professional body has reviewed it.",
-  "resources": []
- },
- "needs": [
-  {
-   "concept": "procedure and criterion",
-   "resolved_by": "SKILL.md"
-  },
-  {
-   "concept": "cases to check it",
-   "resolved_by": "cases.md"
-  },
-  {
-   "concept": "provenance of each criterion",
-   "resolved_by": "provenance.md"
-  }
- ],
- "entrypoints": {
-  "operational": "SKILL.md",
-  "cognitive": "SKILL.md"
- }
 }

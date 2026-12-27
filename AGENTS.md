@@ -4,7 +4,7 @@ A catalogue of Capabilities (portable skills with their limits and evidence) and
 
 ## Use it
 
-Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<job>"`. When you know what the person does for a living, `profession "<trade or their own words>"`.
+Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/capabilities.py search --brief "<task in a specialist's English>" --said "<their own words>"`, then `load --brief <id>`; if search misses, `map`. For several steps, `evolve "<goal>" --job "<job>"`. When you know what the person does for a living, `profession "<trade or their own words>"`.
 
 ## Where things are
 
@@ -29,8 +29,9 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 ## Rules
 
 - Burning tokens is the last resort: prefer the deterministic route a Capability declares, and declare one when the purpose has it. See [`docs/determinism.md`](docs/determinism.md).
-- Write in English. Search also works in Spanish through `locales` and `map/routes.scm`.
+- Write in English. Search in English too, naming the task as a specialist would, with the person's own words in `--said`: measured, together they find more than either alone.
 - A new module, command or promise goes in `map/self.json`.
+- Keep the README and `docs/` current in the same change. The build checks the figures the README states (Capabilities, domains, professions, sources and how many are approved) and fails when they drift.
 - Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.
 - Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
 - The client uses only the standard library and must run on Python 3.9.
@@ -41,7 +42,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 ## Before finishing
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-build.txt
 python tools/catalog.py index
 python -m unittest discover -s tests
 ```

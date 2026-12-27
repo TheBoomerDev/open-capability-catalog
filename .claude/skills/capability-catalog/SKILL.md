@@ -7,11 +7,13 @@ description: Finds and loads skills from this repository's own catalogue, by dom
 
 ```bash
 python3 tools/capabilities.py evolve "<goal>" --job "<job>" --done-when "<observable>"   # several steps, or the goal changes
-python3 tools/capabilities.py search --brief "debug intermittent error"   # name the task as a specialist would
+python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta"   # the specialist's English, and their own words
 python3 tools/capabilities.py map                                          # if search misses: domains, then `map software`
 python3 tools/capabilities.py load --brief debug-root-cause
 python3 tools/capabilities.py profession "midwife"                         # when you know the person's trade, or their words for it
 ```
+
+Search in English, naming the task as a specialist in that trade would, and pass the person's own words with `--said`: together they find more than either alone. A greeting, a pause or a “do nothing” is not a search.
 
 Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one.
 

@@ -151,6 +151,53 @@ class Tests(unittest.TestCase):
             self.assertEqual(self.run_tool("count-working-days", *args)[0], 1)
         self.assertIn("2025-12-31", self.run_tool("count-working-days", "2026-01-01", "-1")[1])
 
+    def test_an_incomplete_report_is_not_a_pass(self):
+        self.write(one__trx='<TestRun><Results><UnitTestResult testName="pay" /></Results></TestRun>')
+        code, out = self.run_tool("summarise-test-results", "one.trx")
+        self.assertEqual(code, 1)
+        self.assertIn("INCOMPLETE one.trx: 1 without an outcome: pay", out)
+        self.write(ok__xml='<testsuite tests="1" failures="0"><testcase name="a"/></testsuite>', bad__xml='<testsuite tests="3" failures="3"/>')
+        code, out = self.run_tool("summarise-test-results", ".")
+        self.assertEqual(code, 1)
+        self.assertIn("bad.xml: announces 3 tests and 3 failures, and details 0 and 0", out)
+        (self.tmp / "nested").mkdir()
+        (self.tmp / "nested/n.xml").write_text('<testsuites tests="2" failures="1"><testsuite tests="1" failures="0"><testcase name="a"/></testsuite>'
+                                               '<testsuite tests="1" failures="1"><testcase name="b"><failure message="no"/></testcase></testsuite></testsuites>')
+        self.assertNotIn("INCOMPLETE", self.run_tool("summarise-test-results", "nested")[1])
+
+    def test_decimal_commas_and_wide_rows(self):
+        self.write(v__csv="zone;amount\nNorth;10,50\nNorth;1.003,75\n", w__csv="zone;amount\nNorth;12;EXTRA\n", t__csv="zone;amount\nNorth;12;\n")
+        ask = "SELECT SUM(amount) AS total FROM v"
+        code, out = self.run_tool("query-table", ask, "v.csv")
+        self.assertEqual(code, 1)
+        self.assertIn("repeat with --decimal ,", out)
+        self.assertIn("1014.25", self.run_tool("query-table", ask, "v.csv", "--decimal", ",")[1])
+        self.assertIn("decimal comma", self.run_tool("profile-table", "v.csv")[1])
+        for tool, args in (("query-table", ("SELECT * FROM w", "w.csv")), ("profile-table", ("w.csv",))):
+            code, out = self.run_tool(tool, *args)
+            self.assertEqual(code, 1)
+            self.assertIn("row 2 has 3 fields", out)
+        self.assertEqual(self.run_tool("profile-table", "t.csv")[0], 0)  # an empty extra field loses nothing
+
+    def test_values_that_only_look_the_same(self):
+        self.write(m__json='[{"x":1},{"x":"1"}]', a__json='{"n":0.1234567890123456789,"k":1.0}', b__json='{"n":0.1234567890123456790,"k":1}')
+        self.assertIn("2 distinct", self.run_tool("profile-table", "m.json")[1])
+        out = self.run_tool("compare-json", "a.json", "b.json")[1]
+        self.assertIn("1 differences", out)
+        self.assertIn("0.1234567890123456789 -> 0.1234567890123456790", out)
+
+    def test_every_agent_is_governed_the_same(self):
+        for path in (".claude/settings.json", ".codex/config.toml", ".gemini/settings.json", "GEMINI.md", ".vscode/mcp.json", "opencode.json"):
+            self.assertIn("risk: critical", self.run_tool("classify-change-risk", path)[1], path)
+        self.assertIn("risk: medium", self.run_tool("classify-change-risk", "app/config.toml")[1])
+        self.assertIn("rule of this project", self.run_tool("classify-change-risk", "app/config.toml", "--rule", "critical:app/*.toml")[1])
+        self.assertEqual(self.run_tool("classify-change-risk", "a.py", "--rule", "huge:a.py")[0], 2)
+
+    def test_underlined_headings_are_headings(self):
+        self.write(a__md="First part\n===========\n\nSecond\n------\n\n[one](#first-part) [two](#second) [no](#third)\n\n- item\n---\n")
+        out = self.run_tool("check-markdown-links", "a.md")[1]
+        self.assertIn("3 relative links in 1 files, 1 broken", out)
+
 
 if __name__ == "__main__":
     unittest.main()

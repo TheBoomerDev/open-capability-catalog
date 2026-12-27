@@ -15,5 +15,5 @@ slowest: cart.slow 2.5 s
 
 - **Gives:** totals, failures with their message, slowest tests.
 - **Not for:** running the tests or explaining why they fail.
-- **Keep in mind:** exit code 1 if something failed or could not be read.
+- **Keep in mind:** exit code 1 if something failed, could not be read or is incomplete: a result without an outcome, or a suite that announces more tests or failures than it details, is not counted as a pass.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

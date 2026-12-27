@@ -51,7 +51,12 @@ def write(caps, root, out, where=None, version="0.1.0", command=None):
     """Writes the plugin and returns (folder, how many skills). `root` is this repository; `out` the folder to fill."""
     chosen = mine(caps, where)
     if not chosen:
-        raise ValueError(f"nothing of our own in `{where}`" if where else "nothing of our own to package")
+        there = [c for c in caps if c["status"] == "active" and where in (None, c["domain"], f"{c['domain']}/{c['subdomain']}")]
+        if not there:
+            raise ValueError(f"there is no `{where}`; `capabilities.py map` lists the domains" if where else "nothing to package")
+        tools = sum(c["kind"] == "tool" for c in there)
+        raise ValueError(f"`{where}` has {len(there)} Capabilities and none can travel in a plugin: {tools} are tools, which are programs and not a "
+                         f"SKILL.md, and {len(there) - tools} belong to other authors and stay in their repositories. They are reached by connecting the catalogue")
     slug = (where or "all").replace("/", ".")
     name = f"open-capability-catalog.{slug}"
     subject = f"the {where} domain of" if where else "every Capability written in"

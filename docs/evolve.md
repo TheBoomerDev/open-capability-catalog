@@ -12,7 +12,7 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 | Step | Command | Who does it |
 |---|---|---|
 | Know where it is | `self` | Program |
-| Turn the goal into one to four jobs and a finish line | `--job`, `--done-when` | The model, which understands it better |
+| Turn the goal into one to four jobs and a finish line | `--job`, `--done-when`; with a single job, `--said` with the person's own words | The model, which understands it better |
 | Choose, fit in the budget and compare with what is active | `evolve` | Program |
 | Correct a close call | `evolve --add --without <this> --pick <that>` | The model |
 | Work | `load --brief` | The model, with its own tools and permissions |
@@ -26,13 +26,19 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **The program chooses, not a large model.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why a change costs about 150 tokens, `self` says what is active and was never loaded, and `--check` repeats at the end what each method had to leave.
 
-**Few things at a time.** Up to four jobs and 6,000 tokens of method. What does not fit waits, or goes to a subagent. `--budget` changes the limit.
+**Few things at a time.** Up to four jobs and 6,000 tokens of method. The budget is a limit: a method larger than all of it waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
+
+**What is offered is good enough by itself.** A test from outside asked what a plate of croquettes costs. The right method came first and its source was unconfirmed, so the plan offered Azure prices, which could be loaded. Now a stand-in needs a good score of its own, close to that of the one it replaces. If there is none, the right one waits, the plan says which source the person has to confirm, and nothing takes its place.
+
+**What is pending is not forgotten.** What did not fit, what waits for its source and what nobody serves stay in the state. `--check` lists them as not done, along with the conditions under which each method stops and asks a person. They leave when they are served, or with `--add --without "<the job>"`.
+
+**What is withdrawn does not come back.** The state keeps the version and digest of each method. If one is withdrawn, `--undo` does not restore it and `--check` asks to leave it; if its text changes, `--check` asks to load it again.
 
 **Always with a way back.** In [another study](https://arxiv.org/abs/2604.25850), only 11.8 % of the regressions the agent predicted were right. It is safer to undo than to trust the forecast.
 
 **Experience lowers and never grants.** Three verified failures, without successes that offset them, put another candidate first. Successes give no permission and no preference. The word of the agent about its own work does not count. The idea comes from Savia: learning proposes, a person decides.
 
-**The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives when it is not sure does help: alone it chooses right in 35 of 55, and with the alternatives the right one is in sight in 45.
+**The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives when it is not sure does help.
 
 ## Your work is safe
 
@@ -56,6 +62,6 @@ It also says what it does not know: your model, how full the context is, your pe
 ## Not yet
 
 - It has not been measured with real agents: whether they call `evolve` when they should and finish better work. That is the test that matters.
-- Two sessions in the same project share the state.
+- Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it; what is loaded next counts for that project.
 - An agent could write a failure or a success as seen by a test. The worst it achieves is changing the order of the candidates, and `--forget experience` undoes it.
 - It does not adjust the rest of the harness: tools, model or memory. It says what is missing and leaves it to you.

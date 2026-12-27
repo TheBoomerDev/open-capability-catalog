@@ -4,14 +4,26 @@ import argparse
 import json
 import re
 import sys
+from decimal import Decimal
 
 
 def join(path, k):
     return f"{path}.{k}" if re.fullmatch(r"\w+", str(k)) else f"{path}[{json.dumps(k, ensure_ascii=False)}]"
 
 
+def written(v):
+    """JSON text, with the decimals exactly as they came: a float would round 0.1234567890123456789."""
+    if isinstance(v, Decimal):
+        return str(v)
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"{json.dumps(k, ensure_ascii=False)}: {written(x)}" for k, x in v.items()) + "}"
+    if isinstance(v, list):
+        return "[" + ", ".join(map(written, v)) + "]"
+    return json.dumps(v, ensure_ascii=False)
+
+
 def short(v):
-    s = json.dumps(v, ensure_ascii=False)
+    s = written(v)
     return s if len(s) <= 100 else s[:99] + "…"
 
 
@@ -30,7 +42,7 @@ def walk(a, b, path, key):
             else:
                 yield from walk(a[k], b[k], where, key)
     elif isinstance(a, list) and isinstance(b, list):
-        named = [{json.dumps(x[key]): x for x in side if isinstance(x, dict) and key in x} for side in (a, b)] if key else [{}, {}]
+        named = [{written(x[key]): x for x in side if isinstance(x, dict) and key in x} for side in (a, b)] if key else [{}, {}]
         if key and a + b and (len(named[0]), len(named[1])) == (len(a), len(b)):
             one, two = named
             for k in [*one, *(k for k in two if k not in one)]:
@@ -65,7 +77,7 @@ def main():
         sides = []
         for f in (a.before, a.after):
             with open(f, encoding="utf-8-sig") as x:
-                sides.append(json.load(x))
+                sides.append(json.load(x, parse_float=Decimal))
         found = list(walk(*sides, "$", a.key))
     except (OSError, ValueError, RecursionError) as e:
         sys.exit(f"error: {e}")

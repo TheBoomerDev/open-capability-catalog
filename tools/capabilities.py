@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import graph, semantic, taxonomy
+import graph, intent, semantic, taxonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 POOL, MANIFEST = ROOT / "shared/savia", ROOT / "shared/savia.json"
@@ -161,6 +161,7 @@ def by_words(query, kind=None):
 # the small preference for an entry point when nothing is asked for by name; more than this and a request that names
 # its own specialty ends up at the door instead.
 PURPOSE, WORDS, SILENT, WEAK, DOOR = .5, .3, .4, .62, .02
+SAID = .4  # weight of the person's own words when they come beside the task named by a specialist
 
 
 def by_meaning(query, kind=None):
@@ -185,9 +186,26 @@ def by_meaning(query, kind=None):
     return out
 
 
-def search(query, kind=None, limit=8):
-    """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers."""
+def search(query, kind=None, limit=8, said=None):
+    """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers.
+
+    `said` are the person's own words, beside `query`, the task named by a specialist. Each one finds things the other
+    misses, so their scores are blended."""
     caps = index()
+    if said and said.strip().lower() != query.strip().lower() and not intent.idle(said):
+        search(said, kind, 1)
+        theirs = _cache["scores"]
+        found = search(query, kind, 1)
+        mine = _cache["scores"]
+        if theirs and found:
+            both = {i: SAID * theirs.get(i, 0) + (1 - SAID) * mine.get(i, 0) for i in {*theirs, *mine}}
+            ranking = sorted(both, key=lambda i: (-both[i], i))
+            top = both[ranking[0]]
+            _cache.update(scores=both, confidence=min(top, 1) if top >= SILENT else 0)
+            return [caps[i] for i in ranking[:max(1, min(int(limit), 50))]] if top >= SILENT else []
+    if intent.idle(query):  # a greeting, a pause or only what not to do
+        _cache.update(confidence=0, scores={})
+        return []
     words, by_name, cover = by_words(query, kind)
     scores = by_meaning(query, kind)
     for n, i in enumerate(words[:50]):
@@ -203,6 +221,7 @@ def search(query, kind=None, limit=8):
         scores[i] = scores.get(i, 0) + 10
     _cache["confidence"] = 1 if by_name else top
     if not by_name and top < SILENT:
+        _cache["scores"] = {}
         return []  # better silent than off target
     # A synthesis takes the place of the ones it gathers, unless one is asked for by name.
     for i, c in caps.items():
@@ -233,6 +252,8 @@ def show_map(where="", depth=1):
     order = [r for r, x in graph.RELATIONS.items() if x["from"] == x["to"] == "capability"]
     order += [graph.RELATIONS[r]["inverse"] for r in order]
     lines = [f"{c['id']} — {taxonomy.brief(c['purpose'], 200)}", f"in: {c['domain']}/{c['subdomain']}"]
+    if c["status"] != "active":
+        lines.insert(1, f"WITHDRAWN: {c['withdrawal']['reason']}. It cannot be loaded.")
     grouped = {}
     for level, a, r, b in graph.walk(near, c["id"], max(1, min(int(depth), 4)), order):
         grouped.setdefault((level, a, r), []).append(b)
@@ -246,10 +267,27 @@ def show_map(where="", depth=1):
     return "\n".join(lines)
 
 
-def find(query, kind=None, limit=8, brief=False):
-    text = listing(search(query, kind, limit), brief)
+NOTICE_WEAK = "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
+
+
+def hint(query, limit=3):
+    """What may help with a task, for a harness to put beside it. Empty when nothing is close or there is nothing to start."""
+    found = search(query, limit=limit)
+    return listing(found, brief=True) + (NOTICE_WEAK if _cache["confidence"] < WEAK else "") if found else ""
+
+
+def find(query, kind=None, limit=8, brief=False, said=None):
+    found = search(query, kind, limit, said)
+    if not found and intent.idle(query):
+        return "Nothing to start: a greeting, a pause or only what not to do. If there is a job, say what has to be done."
+    if not found:
+        # Silence is the contract of `search`; saying nothing at all would read as a broken command.
+        return ("Nothing close enough to offer. Say the task as a specialist in that trade would say it, in English, "
+                "or look at the map: `python3 tools/capabilities.py map`."
+                + (f" There is no Capability of kind `{kind}` for this." if kind else ""))
+    text = listing(found, brief)
     if SILENT <= _cache["confidence"] < WEAK:
-        text += "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
+        text += NOTICE_WEAK
     return text
 
 
@@ -596,9 +634,10 @@ def load_brief(cap, arguments):
     return "\n".join(head) + "\n\n" + text
 
 
-def load(name, arguments="", brief=False):
+def load(name, arguments="", brief=False, project=None):
+    """The method, and a note that this project has read it. `project` is resolved as `evolve` does."""
     text = instructions(name, arguments, brief)
-    evolution().loaded(resolve_id(name))
+    evolution().loaded(resolve_id(name), project)
     return text
 
 
@@ -752,7 +791,7 @@ It answers what to load now, what to stop following, what is missing and what ne
 
 **A single thing:** search and load.
 
-1. **Search** for the Capability that fits. Do not paste the person's words: name the task the way a specialist would, preferably in English (“the page dies on Mondays” → “debug intermittent error”). If they type `/something`, load it directly by that name.
+1. **Search** for the Capability that fits. Translate the task into English and name it the way a specialist in that trade would, and pass the person's own words beside it with `--said` (`said` in MCP): `search --brief "boiler fault finding" --said "la caldera no calienta"`. Each one finds things the other misses. If they type `/something`, load it directly by that name. A greeting, a pause or a “do nothing” is not a search.
 2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability.
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
 4. **Read** other resources only when a step asks for them.
@@ -929,14 +968,16 @@ PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 TEXT = {"type": "string"}
 TOOLS = [
-    {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Returns identifiers for load_capability. If nothing fits, call capability_map.",
+    {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Ask in English, whatever language the person speaks: translate the task first and name it as a specialist in that trade would, which is measured to find the right one far more often. Returns identifiers for load_capability. If nothing fits, call capability_map.",
      "inputSchema": {"type": "object", "required": ["query"], "properties": {
          "query": {**TEXT, "description": "The task named as a specialist would, preferably in English (“debug intermittent error”, not the person's own words), or the name of a command, skill or agent"},
+         "said": {**TEXT, "description": "The person's own words, untranslated. Together with `query` they find more than either alone"},
          "kind": {**TEXT, "enum": list(KINDS), "description": "Optional"},
          "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 8}}}, "annotations": READ_ONLY},
     {"name": "load_capability", "description": "Returns the instructions, limits and requirements of a Capability so you can follow them. Takes the identifier or the Savia name (/sprint-status, architect).",
      "inputSchema": {"type": "object", "required": ["id"], "properties": {
-         "id": TEXT, "arguments": {**TEXT, "description": "Arguments of the command, if any"}}}, "annotations": READ_ONLY},
+         "id": TEXT, "arguments": {**TEXT, "description": "Arguments of the command, if any"},
+         "project": {**TEXT, "description": "Folder of the project that will follow it. If left out, the one of the last `evolve`, or the current one"}}}, "annotations": READ_ONLY},
     {"name": "read_resource", "description": "Reads a file or lists a folder: Savia workspace paths (docs/RESOLVER.md) or the absolute path of a resource of a loaded Capability.",
      "inputSchema": {"type": "object", "required": ["path"], "properties": {
          "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
@@ -946,10 +987,12 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {
          "action": {**TEXT, "enum": ["evolve", "plan", "check", "undo", "self"], "default": "evolve", "description": "`plan` shows it without moving"},
          "intention": {**TEXT, "description": "What the person wants, in one sentence"},
+         "said": {**TEXT, "description": "With a single job, the person's own words for it, untranslated: together they find more"},
          "jobs": {"type": "array", "items": TEXT, "maxItems": 4, "description": "The jobs it takes, named as a specialist would, in English"},
          "done_when": {**TEXT, "description": "Observable finish line"},
          "add": {"type": "boolean", "description": "Keep what is active and add to it"},
          "pick": {"type": "array", "items": TEXT, "description": "Identifiers to include"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
+         "budget": {"type": "integer", "minimum": 1, "description": "Tokens of method that fit; 6000 if left out, or the current limit with `add`"},
          "project": {**TEXT, "description": "Folder of the project, if it is not the current one"}}},
      "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}},
     {"name": "profession_capabilities", "description": "The Capabilities that serve a trade, ranked, with the jobs that trade asks for. Call it when you learn what the person does for a living, or when they ask what there is for their profession. It takes the name of the trade or their own words about their work, in English or Spanish.",
@@ -959,7 +1002,7 @@ TOOLS = [
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
 ]
-INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
+INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English, naming the task as a specialist would, and pass the person's own words in `said`. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
                 "nothing: scripts are started from your terminal, with your permissions.")
 NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
@@ -967,9 +1010,11 @@ NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
 
 
 class Server:
+    project = None  # the one the last `evolve` named, so that what is loaded next counts for it
+
     def call(self, name, a):
         if name == "search_capabilities":
-            return find(a["query"], a.get("kind"), a.get("limit", 8))
+            return find(a["query"], a.get("kind"), a.get("limit", 8), said=a.get("said"))
         if name == "read_resource":
             return read(a["path"], int(a.get("start", 0)))
         if name == "profession_capabilities":
@@ -977,18 +1022,19 @@ class Server:
         if name == "capability_map":
             return show_map(a.get("where", ""), a.get("depth", 1))
         if name == "evolve":
-            e, action, project = evolution(), a.get("action", "evolve"), a.get("project")
+            e, action, project = evolution(), a.get("action", "evolve"), a.get("project") or self.project
+            self.project = project
             if action == "check":
                 return e.check(project)
             if action == "undo":
                 return e.undo(project)
             if action == "self":
                 return e.myself(project=project)
-            return e.evolve(a.get("intention", ""), a.get("jobs", ()), a.get("done_when", ""), add=a.get("add", False), pick=a.get("pick", ()),
-                            avoid=a.get("without", ()), dry=action == "plan", project=project)
+            return e.evolve(a.get("intention", ""), a.get("jobs", ()), a.get("done_when", ""), a.get("budget"), add=a.get("add", False), pick=a.get("pick", ()),
+                            avoid=a.get("without", ()), dry=action == "plan", project=project, said=a.get("said"))
         if name == "savia_status":
             return summary()
-        return load(a["id"], a.get("arguments", ""))
+        return load(a["id"], a.get("arguments", ""), project=a.get("project") or self.project)
 
     def respond(self, m):
         method, p = m.get("method"), m.get("params") or {}
@@ -1047,8 +1093,10 @@ def main():
     a = s.add_parser("search", help="find Capabilities by task"); a.add_argument("query", nargs="+")
     a.add_argument("--kind", choices=KINDS); a.add_argument("--limit", type=int, default=8)
     a.add_argument("--brief", action="store_true", help="one short line per result")
+    a.add_argument("--said", help="the person's own words, beside the task named by a specialist: together they find more")
     a = s.add_parser("load", help="show the instructions of a Capability"); a.add_argument("id"); a.add_argument("--arguments", default="")
     a.add_argument("--brief", action="store_true", help="only the method and its limits, to spend less context")
+    a.add_argument("--project", help="folder of the project that will follow it, if it is not the current one")
     a = s.add_parser("read", help="read a resource of the Savia workspace"); a.add_argument("path"); a.add_argument("--start", type=int, default=0)
     s.add_parser("status", help="version and paths")
     a = s.add_parser("map", help="what there is: domains, a domain, a subdomain or one Capability"); a.add_argument("where", nargs="?", default="")
@@ -1063,6 +1111,7 @@ def main():
     a.add_argument("source", nargs="*", help="owner/repository"); a.add_argument("--all", action="store_true"); a.add_argument("--remove", action="store_true")
     a = s.add_parser("evolve", help="move to the state an intention needs; writes nothing in the project")
     a.add_argument("intention", nargs="*"); a.add_argument("--job", action="append", default=[], help="a job it takes, named as a specialist would; up to four")
+    a.add_argument("--said", help="with a single job, the person's own words for it: together they find more")
     a.add_argument("--done-when", default="", help="observable finish line"); a.add_argument("--budget", type=int, help="tokens of method that fit")
     a.add_argument("--add", action="store_true", help="keep what is active"); a.add_argument("--pick", action="append", default=[], help="include this Capability")
     a.add_argument("--without", action="append", default=[], help="leave this one out"); a.add_argument("--project")
@@ -1088,9 +1137,9 @@ def main():
         if o.cmd == "mcp":
             Server().serve()
         elif o.cmd == "search":
-            print(find(" ".join(o.query), o.kind, o.limit, o.brief))
+            print(find(" ".join(o.query), o.kind, o.limit, o.brief, o.said))
         elif o.cmd == "load":
-            print(load(o.id, o.arguments, o.brief))
+            print(load(o.id, o.arguments, o.brief, o.project))
         elif o.cmd == "read":
             print(read(o.path, o.start))
         elif o.cmd == "status":
@@ -1103,7 +1152,7 @@ def main():
             e = evolution()
             print(e.check(o.project) if o.check else e.undo(o.project) if o.undo else e.gaps() if o.gaps else e.forget(o.forget, o.project) if o.forget
                   else e.outcome(o.outcome, o.witness, o.project) if o.outcome
-                  else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget or e.BUDGET, o.add, o.pick, o.without, o.plan, o.project))
+                  else e.evolve(" ".join(o.intention), o.job, o.done_when, o.budget, o.add, o.pick, o.without, o.plan, o.project, o.said))
         elif o.cmd == "connect":
             print("Set up:\n" + "\n".join(f"  {h}" for h in connect(o.harness, o.project, o.guards)))
         elif o.cmd == "profession":

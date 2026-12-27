@@ -13,8 +13,16 @@ from pathlib import Path
 csv.field_size_limit(1 << 24)
 
 
-def cell(v):
+COMMA = re.compile(r"-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d+")  # 10,50 or 1.234,50
+
+
+def cell(v, decimal="."):
     v = v.strip()
+    if decimal == ",":
+        if COMMA.fullmatch(v) or re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+", v):
+            v = v.replace(".", "").replace(",", ".")
+        elif "." in v:
+            return v
     if re.fullmatch(r"-?(?:0|[1-9]\d*)", v) and len(v) < 16:
         return int(v)
     if re.fullmatch(r"-?(?:0|[1-9]\d*)\.\d+", v) and len(v) < 18:
@@ -22,7 +30,7 @@ def cell(v):
     return v if v else None
 
 
-def load(path):
+def load(path, decimal="."):
     """(columns, rows) of a CSV, TSV, JSON list or JSON lines file. Codes with leading zeros stay as text."""
     raw = Path(path).read_bytes()
     try:
@@ -50,7 +58,21 @@ def load(path):
         seen[n.lower()] = seen.get(n.lower(), 0) + 1
         names.append(n if seen[n.lower()] == 1 else f"{n}_{seen[n.lower()]}")
     width = len(names)
-    return names, [[cell(v) for v in (r + [""] * width)[:width]] for r in rows[1:]]
+    for n, r in enumerate(rows[1:], 2):
+        if any(v.strip() for v in r[width:]):
+            raise ValueError(f"row {n} has {len(r)} fields and the header {width}: fix the file, or the extra ones would be lost ({'; '.join(r)[:80]})")
+    return names, [[cell(v, decimal) for v in (r + [""] * width)[:width]] for r in rows[1:]]
+
+
+def commas(names, rows):
+    """Columns whose every value is a number written with a decimal comma. They were kept as text."""
+    found = []
+    for i, name in enumerate(names):
+        values = [r[i] for r in rows if r[i] is not None]
+        text = [v for v in values if isinstance(v, str)]
+        if text and all(COMMA.fullmatch(v) if isinstance(v, str) else isinstance(v, (int, float)) for v in values):
+            found.append(name)
+    return found
 
 
 def kind(values):
@@ -68,17 +90,21 @@ def kind(values):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file")
+    p.add_argument("--decimal", choices=(".", ","), default=".", help="decimal mark of the numbers in CSV files; with a comma, 1.234,50 is 1234.5")
     a = p.parse_args()
     try:
-        names, rows = load(a.file)
+        names, rows = load(a.file, a.decimal)
     except (OSError, ValueError, RecursionError) as e:
         sys.exit(f"error: {e}")
     repeated = len(rows) - len({json.dumps(r) for r in rows})
     print(f"{len(rows)} rows, {len(names)} columns, {repeated} repeated rows")
+    written = commas(names, rows)
     short = lambda v: re.sub(r"\s+", " ", str(v))[:40]
     for i, name in enumerate(names):
         values = [r[i] for r in rows if r[i] is not None]
-        t, tally = kind(values), Counter(map(str, values))
+        # The number 1 and the text "1" are two values, even if they print the same.
+        t = kind(values)
+        tally = Counter(json.dumps(v, ensure_ascii=False) if t == "mixed" else str(v) for v in values)
         parts = [t, f"{len(rows) - len(values)} empty", f"{len(tally)} distinct"]
         if t in ("integer", "number"):
             parts.append(f"{min(values):.6g} to {max(values):.6g}, mean {statistics.fmean(values):.6g}, median {statistics.median(values):.6g}")
@@ -89,6 +115,8 @@ def main():
             parts.append("top " + ", ".join(f"{short(v)} ({n})" for v, n in top))
         elif values and len(tally) == len(rows) > 1:
             parts.append("unique")
+        if name in written:
+            parts.append("numbers with a decimal comma: repeat with --decimal ,")
         print(f"- {short(name)}: " + "; ".join(parts))
 
 
