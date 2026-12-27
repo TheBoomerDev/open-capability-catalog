@@ -247,7 +247,13 @@ def show_map(where="", depth=1):
 
 
 def find(query, kind=None, limit=8, brief=False):
-    text = listing(search(query, kind, limit), brief)
+    found = search(query, kind, limit)
+    if not found:
+        # Silence is the contract of `search`; saying nothing at all would read as a broken command.
+        return ("Nothing close enough to offer. Say the task as a specialist in that trade would say it, in English, "
+                "or look at the map: `python3 tools/capabilities.py map`."
+                + (f" There is no Capability of kind `{kind}` for this." if kind else ""))
+    text = listing(found, brief)
     if SILENT <= _cache["confidence"] < WEAK:
         text += "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
     return text
@@ -752,7 +758,7 @@ It answers what to load now, what to stop following, what is missing and what ne
 
 **A single thing:** search and load.
 
-1. **Search** for the Capability that fits. Do not paste the person's words: name the task the way a specialist would, preferably in English (“the page dies on Mondays” → “debug intermittent error”). If they type `/something`, load it directly by that name.
+1. **Search** for the Capability that fits. Do not paste the person's words: translate the task into English and name it the way a specialist in that trade would (“la caldera no calienta” → “boiler fault finding”, “the page dies on Mondays” → “debug intermittent error”). English is measured to find the right one far more often than the same question in another language, so translate first and search once. Spanish phrasing is a second route, kept for when the English term is not obvious. If they type `/something`, load it directly by that name.
 2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability.
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
 4. **Read** other resources only when a step asks for them.
@@ -929,7 +935,7 @@ PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
 TEXT = {"type": "string"}
 TOOLS = [
-    {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Returns identifiers for load_capability. If nothing fits, call capability_map.",
+    {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Ask in English, whatever language the person speaks: translate the task first and name it as a specialist in that trade would, which is measured to find the right one far more often. Returns identifiers for load_capability. If nothing fits, call capability_map.",
      "inputSchema": {"type": "object", "required": ["query"], "properties": {
          "query": {**TEXT, "description": "The task named as a specialist would, preferably in English (“debug intermittent error”, not the person's own words), or the name of a command, skill or agent"},
          "kind": {**TEXT, "enum": list(KINDS), "description": "Optional"},
@@ -959,7 +965,7 @@ TOOLS = [
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
      "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
 ]
-INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
+INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English: translate the task before searching and name it as a specialist would. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
                 "nothing: scripts are started from your terminal, with your permissions.")
 NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",

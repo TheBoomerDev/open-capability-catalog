@@ -286,6 +286,7 @@ def build_index(root=ROOT):
     require(not orphans, f"withdrawals without an edition: {sorted(orphans)}")
     rows = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in entries)
     index = '{"profile":"octp/0.2-draft","capabilities":[\n' + rows + "\n]}\n"
+    check_readme(entries, professions.professions())
     pages = render_catalogue(entries)
     return {"index.json": index, **pages, **render_map(root, entries), **(render_self() if root == ROOT else {})}
 
@@ -323,6 +324,23 @@ def render_catalogue(entries):
     output.update(render_professions(entries))
     output[".well-known/agent-skills/index.json"] = render_discovery(entries)
     return output
+
+
+def check_readme(entries, profs):
+    """The figures the README states have to be the figures of the catalogue, or the first page lies."""
+    text = (ROOT / "README.md").read_text("utf-8")
+    places = {(c["domain"], c["subdomain"]) for c in entries}
+    want = {"Capabilities": len(entries), "domains": len({d for d, _ in places}),
+            "subdomains": len(places), "professions": len(profs)}
+    for what, n in want.items():
+        found = {int(x.replace(",", "")) for x in re.findall(rf"([\d,]+)\s+{what}\b", text)}
+        require(found, f"README says nothing about how many {what} there are")
+        wrong = sorted(x for x in found if x != n)
+        if wrong:
+            require(False, f"README says {wrong[0]:,} {what} and there are {n:,}: update it")
+    said = {int(x.replace(",", "")) for x in re.findall(r"does not read ([\d,]+) descriptions", text)}
+    if said and said != {len(entries)}:
+        require(False, f"README says the agent does not read {sorted(said)[0]:,} descriptions and there are {len(entries):,}")
 
 
 def render_discovery(entries):

@@ -13,6 +13,8 @@ python3 tools/capabilities.py load --brief debug-root-cause
 python3 tools/capabilities.py profession "midwife"                         # when you know the person's trade, or their words for it
 ```
 
+Search in English: translate the task first and name it as a specialist in that trade would. It is measured — the English term finds the right Capability far more often than the same question in another language, and the Spanish names and street phrasing are a second route.
+
 Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one.
 
 - **Burning tokens is the last resort.** When a Capability prints a deterministic route, or a result is marked `[tool]`, run the tool and read its output: a command that counts, adds, resolves or looks up answers by construction, repeats and can be checked. Spend the method on what is left for judgement. The command is a description, not an authorisation: read it, and check it exists here.

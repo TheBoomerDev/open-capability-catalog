@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 6,650 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 7,068 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -135,9 +135,24 @@ against its root before anything is adopted: the chain, the envelope and every f
 `tools/catalog.py plugin <domain>` writes an Agent Plugin 1.1.0, with an `mcp.json` that points back at the whole
 catalogue. **[How it federates](docs/federation.md)** · [Who else is doing this](docs/landscape.md)
 
+## Ask it in English
+
+Search is measured against `tests/data/queries.json`, group by group. Asking in the English a specialist in that trade
+would use finds the right Capability far more often than the same question in another language, so a harness
+translates the task first and then searches once. The Spanish names and the street phrasing in `locales` and
+`map/routes.scm` are a second route, for when the English term is not obvious:
+
+```
+$ python3 tools/capabilities.py search --brief "boiler fault finding"      # 1st: work-the-trades
+$ python3 tools/capabilities.py search --brief "la caldera no calienta"    # also 1st, through the Spanish route
+```
+
+The instruction travels with the catalogue: it is in the skill a host installs, in the MCP tool's own description and
+in `AGENTS.md`.
+
 ## How an agent decides what to load
 
-The agent does not read 6,650 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 7,068 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

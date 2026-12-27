@@ -29,8 +29,9 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 ## Rules
 
 - Burning tokens is the last resort: prefer the deterministic route a Capability declares, and declare one when the purpose has it. See [`docs/determinism.md`](docs/determinism.md).
-- Write in English. Search also works in Spanish through `locales` and `map/routes.scm`.
+- Write in English, and search in English: translating the task first finds the right Capability far more often. Spanish works too, through `locales` and `map/routes.scm`, as a second route.
 - A new module, command or promise goes in `map/self.json`.
+- Keep the README and `docs/` current in the same change. The build checks the figures the README states (Capabilities, domains, subdomains, professions) against the catalogue and fails when they drift.
 - Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.
 - Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
 - The client uses only the standard library and must run on Python 3.9.

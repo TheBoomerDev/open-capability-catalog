@@ -44,7 +44,7 @@ class Tests(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import capabilities as c
         groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
-        floors = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8}
+        floors = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8, "trades": .8}
         for group, floor in floors.items():
             asked = [x for x in groups[group] if x[1]]
             hits = 0
