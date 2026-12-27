@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-service-digital-engagement-messaging-site-integrate",
+ "version": "1.0.0",
+ "name": "service-digital-engagement-messaging-site-integrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Integrates a Messaging for In-App and Web (MIAW) Embedded Messaging chat widget into an Experience Cloud site by patching the site's LWR or Aura page bundle, deploying, publishing, and verifying guest access. Use when the user wants to embed messaging on an Experience site, add a chat widget to a community, place the Embedded Messaging component on an LWR or Aura page, wire an embedded service deployment to a site, references the retrieved bundle artifacts (`content.json`, `homeGuestLayout.json`, or a `*.site-meta.xml` file), or automates the retrieve/patch-JSON/deploy/publish flow instead of clicking through Experience Builder. DO NOT TRIGGER when creating the messaging channel (use service-digital-engagement-channel-configure), when creating or updating the EmbeddedServiceConfig deployment (use service-digital-engagement-deployment-configure), or when generating a standalone JavaScript snippet for a non-Experience website.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when creating the messaging channel (use service-digital-engagement-channel-configure), when creating or updating the EmbeddedServiceConfig deployment (use service-digital-engagement-deployment-configure), or when generating a standalone JavaScript snippet for a non-Experience website."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/aura_patch.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/bundle_detection.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/deploy_and_publish.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/lwr_patch.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/lwr_route_scaffolding.md",
+  "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/references/manual_fallback.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/service-engagement/skills/service-digital-engagement-messaging-site-integrate/SKILL.md"
+ }
+}

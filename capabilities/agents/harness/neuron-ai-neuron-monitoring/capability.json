@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neuron-core",
+ "id": "neuron-ai-neuron-monitoring",
+ "version": "1.0.0",
+ "name": "neuron-monitoring",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neuron-core/neuron-ai",
+  "commit": "0d6a0201b5864350ec66f6acafed501fd5f634b3",
+  "path": "skills/neuron-monitoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Monitor Neuron AI agents and workflows with events observability, logging, and performance analysis. Use this skill whenever the user mentions debugging, monitoring, observability, performance analysis, tracing, or needs to understand why an agent is behaving a certain way. Also trigger for tasks involving agent execution timeline, tool call inspection, latency problems, or general troubleshooting of Neuron AI applications.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/neuron-monitoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/neuron-monitoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/neuron-monitoring/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/neuron-monitoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/neuron-monitoring/SKILL.md"
+ }
+}

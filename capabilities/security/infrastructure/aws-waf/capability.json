@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-waf",
+ "version": "1.0.0",
+ "name": "waf",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures AWS WAF to filter web traffic: creating web access control lists (web ACLs) on CloudFront, Application Load Balancers, API Gateway, and AppSync; AWS Managed Rules tuned in Count mode; rate-based rules for HTTP floods; IP set and geographic match rules; Bot Control (Common and Targeted); turning bot labels into a confidence signal; stripping spoofed inbound x-amzn-waf-* headers; recovering the real client IP behind a CDN; Fraud Control (account takeover and account creation fraud prevention); and logging and request sampling. Use when the user wants to protect a web application or API from common exploits, bots, credential stuffing, fake-account creation, or HTTP floods at the application layer (layer 7). Routes to the right per-task procedure in references. Do NOT use for L3/L4 DDoS protection (shieldadvanced skill), multi-account WAF rollout (firewallmanager skill), CloudFront configuration (cloudfront skill), or Route 53 health checks or records (route53 skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for L3/L4 DDoS protection (shieldadvanced skill), multi-account WAF rollout (firewallmanager skill), CloudFront configuration (cloudfront skill), or Route 53 health checks or records (route53 skill)."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/adaptive-mitigation-playbook-for-forwarded-signals.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/adding-managed-rules-and-tuning-with-count-mode.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/adding-rate-based-rules.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/creating-a-web-acl-and-associating-it-with-a-resource.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/forwarding-signals-with-dynamic-label-interpolation.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/protecting-against-bots-with-bot-control.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/protecting-logins-and-signups-with-fraud-control.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/recovering-the-real-client-ip-behind-a-cdn.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/seeing-and-managing-ai-crawler-traffic.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/setting-up-logging-and-request-sampling.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/stripping-inbound-waf-headers-before-trusting-them.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/turning-bot-control-labels-into-a-confidence-signal.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/waf/references/using-ip-sets-and-geographic-match-rules.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/networking-and-content-delivery-skills/waf/SKILL.md"
+ }
+}

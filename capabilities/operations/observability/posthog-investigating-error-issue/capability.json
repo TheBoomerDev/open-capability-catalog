@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-investigating-error-issue",
+ "version": "1.0.0",
+ "name": "investigating-error-issue",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigates a single PostHog error tracking issue end-to-end. Use when the user provides an issue ID or pastes an issue URL (`/error-tracking/<id>`) and wants to understand the error — who it affects, what triggers it, when it started, whether it correlates with a release, browser, OS, or feature flag, and what the next step should be. Pulls aggregated metrics, sample exception events, segment breakdowns, linked replays, and synthesizes a hypothesis-grade summary in one pass.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+ ],
+ "procedure": [
+  "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+ ],
+ "judgment": [
+  "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/error_tracking/skills/investigating-error-issue/SKILL.md"
+ }
+}

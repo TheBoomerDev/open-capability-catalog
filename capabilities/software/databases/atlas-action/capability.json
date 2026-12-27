@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ariga",
+ "id": "atlas-action",
+ "version": "1.0.0",
+ "name": "atlas-action",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ariga/atlas",
+  "commit": "ac90f89ccf78be195cc9b9116ff0d6c61b2b3bd5",
+  "path": "skills/atlas-action/SKILL.md"
+ },
+ "family": {
+  "purpose": "Atlas in CI/CD pipelines with the Atlas actions: ariga/setup-atlas and ariga/atlas-action on GitHub Actions, the GitLab CI components, the CircleCI orb, the Bitbucket pipe, and the Azure DevOps AtlasAction task. The CI/CD steps (migrate lint, push, diff, hash, autorebase, test, apply, down, set, drift; schema plan, plan approve, push, apply, lint, test; script exec, query, loop, test, push; security scan; monitor schema; create-repo) with its inputs, outputs, tokens, permissions, and pull request comments, plus pinning versions, runners, and fixing a failed run. Use with the atlas skill whenever a pipeline runs Atlas or an Atlas check in CI fails.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/atlas-action/SKILL.md"
+ ],
+ "procedure": [
+  "skills/atlas-action/SKILL.md"
+ ],
+ "judgment": [
+  "skills/atlas-action/SKILL.md",
+  "skills/atlas-action/references/actions.md",
+  "skills/atlas-action/references/apply.md",
+  "skills/atlas-action/references/declarative.md",
+  "skills/atlas-action/references/diff.md",
+  "skills/atlas-action/references/drift.md",
+  "skills/atlas-action/references/lint.md",
+  "skills/atlas-action/references/platforms.md",
+  "skills/atlas-action/references/push.md",
+  "skills/atlas-action/references/rebase.md",
+  "skills/atlas-action/references/scripts.md",
+  "skills/atlas-action/references/security-scan.md",
+  "skills/atlas-action/references/setup.md",
+  "skills/atlas-action/references/testing.md",
+  "skills/atlas-action/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/atlas-action/SKILL.md"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/atlas-action/SKILL.md"
+ },
+ "related": [
+  "atlas-atlas"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sirkirby",
+ "id": "unifi-innerspace",
+ "version": "1.0.0",
+ "name": "unifi-innerspace",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sirkirby/unifi-mcp",
+  "commit": "f32dc3b1d8dca7103af52ebf84bbe51f3d1bf278",
+  "path": "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read UniFi InnerSpace floor plans, plan images, placed devices, walls and attenuation on a UniFi console, and edit a plan's layout with a preview before every change. Use unifi-innerspace-setup for a missing login or setup failure.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md",
+  "plugins/unifi-innerspace/skills/unifi-innerspace/references/innerspace-tools.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/unifi-innerspace/skills/unifi-innerspace/SKILL.md"
+ }
+}

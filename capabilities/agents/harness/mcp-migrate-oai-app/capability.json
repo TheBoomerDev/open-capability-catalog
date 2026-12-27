@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "modelcontextprotocol",
+ "id": "mcp-migrate-oai-app",
+ "version": "1.0.0",
+ "name": "migrate-oai-app",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/modelcontextprotocol/ext-apps",
+  "commit": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+  "path": "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+ },
+ "family": {
+  "purpose": "This skill should be used when the user asks to \"migrate from OpenAI Apps SDK\", \"convert OpenAI App to MCP\", \"port from window.openai\", \"migrate from skybridge\", \"convert openai/outputTemplate\", or needs guidance on converting OpenAI Apps SDK applications to MCP Apps SDK. Provides step-by-step migration guidance with API mapping tables.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/mcp-apps/skills/migrate-oai-app/SKILL.md"
+ }
+}

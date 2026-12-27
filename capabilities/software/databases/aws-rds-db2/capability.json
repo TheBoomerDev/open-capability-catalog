@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-rds-db2",
+ "version": "1.0.0",
+ "name": "rds-db2",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/rds-db2/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provisions, connects, migrates, and operates Amazon RDS for Db2. Applies when provisioning with IBM customer and site IDs (License Manager, BYOL, GovCloud), connecting over TLS, fixing SQL30082N after Secrets Manager rotation, migration from Db2 LUW (Linux, AIX, Windows, AS400) or z/OS mainframe (ADB2GEN, Q Replication), choosing code page/collation (EBCDIC, CCSID), S3 backup/restore, Multi-AZ and cross-region standby replicas, RDSADMIN procedures, customer-managed KMS BYOK, self-managed Active Directory Kerberos, Db2 audit to S3, minimum IAM, or colocation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/rds-db2/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/rds-db2/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/rds-db2/SKILL.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/ad-kerberos.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/backup-restore.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/byok-kms.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/code-page-collation.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/colocation.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/connection-drivers.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/connectivity-tls.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/connectivity.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/db2-audit.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/ha-dr.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/mainframe-migration.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/migration.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/minimum-iam.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/operations.md",
+  "skills/specialized-skills/database-skills/rds-db2/references/provisioning.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Mentions commands that download an installer from the Internet and run it unchecked."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/rds-db2/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/rds-db2/SKILL.md"
+ }
+}

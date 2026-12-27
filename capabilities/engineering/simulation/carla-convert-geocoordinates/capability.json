@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-convert-geocoordinates",
+ "version": "1.0.0",
+ "name": "convert-geocoordinates",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/python-api/convert-geocoordinates/SKILL.md"
+ },
+ "family": {
+  "purpose": "Converts between CARLA locations (X, Y, Z in metres) and geographic coordinates (latitude, longitude, altitude) on a running CARLA server, through the map's own OpenDRIVE projection or a PROJ string you give — single points, an actor's position, or a CSV of points, each checked by a round trip; reads the map's georeference and projection; and snaps a lat/lon to the nearest driving lane to tell a point on the road from one off the map. Use when the user asks \"where is this lat/lon in CARLA\", \"what are the GPS coordinates of the ego\", \"convert these GNSS points to the map\", \"which projection does this map use\", or a GNSS reading does not land where expected.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/python-api/convert-geocoordinates/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/python-api/convert-geocoordinates/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/python-api/convert-geocoordinates/SKILL.md",
+  "Skills/python-api/convert-geocoordinates/references/geocoordinates.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with the CARLA PythonAPI installed for the active interpreter and a reachable, already-running CARLA server. Needs the geocoordinate API of CARLA 1.0 (ue58-dev); `--proj` needs the carla.GeoProjection* classes. Verified against ue58-dev ccc52d24d."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/python-api/convert-geocoordinates/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/python-api/convert-geocoordinates/SKILL.md"
+ }
+}

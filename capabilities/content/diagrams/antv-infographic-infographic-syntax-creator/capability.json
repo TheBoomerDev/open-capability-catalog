@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "antvis",
+ "id": "antv-infographic-infographic-syntax-creator",
+ "version": "1.0.0",
+ "name": "infographic-syntax-creator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/antvis/Infographic",
+  "commit": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
+  "path": "skills/infographic-syntax-creator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate AntV Infographic syntax only. Use when asked to turn notes, outlines, reports, or other user content into the Infographic DSL with template selection, data structuring, and theme hints. Do not use for HTML rendering or TS/TSX component implementation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for HTML rendering or TS/TSX component implementation."
+  ]
+ },
+ "semantics": [
+  "skills/infographic-syntax-creator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/infographic-syntax-creator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/infographic-syntax-creator/SKILL.md",
+  "skills/infographic-syntax-creator/references/prompt.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/infographic-syntax-creator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/infographic-syntax-creator/SKILL.md"
+ }
+}

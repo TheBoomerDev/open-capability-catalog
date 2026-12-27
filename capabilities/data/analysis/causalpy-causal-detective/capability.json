@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pymc-labs",
+ "id": "causalpy-causal-detective",
+ "version": "1.0.0",
+ "name": "causal-detective",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/pymc-labs/CausalPy",
+  "commit": "5018247a75f4e473b01b32766d8bda4ca4c3861b",
+  "path": "causalpy/skills/causal-detective/SKILL.md"
+ },
+ "family": {
+  "purpose": "Challenge causal claims through structured threat assessment, counterfactual reasoning, and CausalPy falsification checks. Use when validating whether a causal effect is real or when the user asks \"is this effect real?\" or \"can I trust this result?\"",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "causalpy/skills/causal-detective/SKILL.md"
+ ],
+ "procedure": [
+  "causalpy/skills/causal-detective/SKILL.md"
+ ],
+ "judgment": [
+  "causalpy/skills/causal-detective/SKILL.md",
+  "causalpy/skills/causal-detective/references/counterfactual_analysis.md",
+  "causalpy/skills/causal-detective/references/falsification_tests.md",
+  "causalpy/skills/causal-detective/references/threat_catalog.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "causalpy/skills/causal-detective/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "causalpy/skills/causal-detective/SKILL.md"
+ }
+}

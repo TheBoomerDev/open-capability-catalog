@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gravitational",
+ "id": "teleport-access-review",
+ "version": "1.0.0",
+ "name": "teleport-access-review",
+ "kind": "skill",
+ "license": "AGPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/gravitational/teleport",
+  "commit": "1283425b60ec5f60d509ba4c791183d452923ff7",
+  "path": "skills/teleport-access-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when reviewing who can access which resources in a Teleport cluster, or whether that access is actually used — access list / ACL recertification, \"who can reach this database/server\", \"what can this user access\", attesting access for audit/compliance, and finding dormant or unused standing privileges. Covers `tctl access-review`, the `access_path` SQL query language, output semantics, and combining it with `tctl investigate`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/teleport-access-review/SKILL.md"
+ ],
+ "procedure": [
+  "skills/teleport-access-review/SKILL.md"
+ ],
+ "judgment": [
+  "skills/teleport-access-review/SKILL.md",
+  "skills/teleport-access-review/references/EXPERIENCE.md",
+  "skills/teleport-access-review/references/QUERY.md",
+  "skills/teleport-access-review/references/SCHEMA.md",
+  "skills/teleport-access-review/references/SECURITY.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/teleport-access-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/teleport-access-review/SKILL.md"
+ }
+}

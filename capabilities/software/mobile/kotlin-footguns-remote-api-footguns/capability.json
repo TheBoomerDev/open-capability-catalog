@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "maxrave-dev",
+ "id": "kotlin-footguns-remote-api-footguns",
+ "version": "1.0.0",
+ "name": "remote-api-footguns",
+ "kind": "skill",
+ "license": "GPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/maxrave-dev/kotlin-footguns",
+  "commit": "2c391bc9c9f873580aa855d7a7b1c3a2ed9e68ae",
+  "path": "skills/remote-api-footguns/SKILL.md"
+ },
+ "family": {
+  "purpose": "Remote API traps in Kotlin Multiplatform: Ktor clients, defensive parsing, Resource envelopes, OK responses that dropped your data, auth callbacks, retry backoff, downloads, websockets, clock sync. Use when calls succeed but data never lands.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/remote-api-footguns/SKILL.md"
+ ],
+ "procedure": [
+  "skills/remote-api-footguns/SKILL.md"
+ ],
+ "judgment": [
+  "skills/remote-api-footguns/SKILL.md",
+  "skills/remote-api-footguns/references/api-ok-but-ignored.md",
+  "skills/remote-api-footguns/references/borrowed-wire-protocol-discipline.md",
+  "skills/remote-api-footguns/references/curl-logger-ktor-plugin.md",
+  "skills/remote-api-footguns/references/enum-normalize-over-legacy-data.md",
+  "skills/remote-api-footguns/references/ktor-kmp-client-architecture.md",
+  "skills/remote-api-footguns/references/login-state-fans-out-to-settings.md",
+  "skills/remote-api-footguns/references/monotonic-clock-offset-sync.md",
+  "skills/remote-api-footguns/references/nested-flag-settings-auto-disable.md",
+  "skills/remote-api-footguns/references/oauth-callback-not-through-nav.md",
+  "skills/remote-api-footguns/references/parallel-chunked-download.md",
+  "skills/remote-api-footguns/references/protobuf-without-codegen-kmp.md",
+  "skills/remote-api-footguns/references/publish-a-snapshot-on-taking-the-role.md",
+  "skills/remote-api-footguns/references/response-to-domain-flow.md",
+  "skills/remote-api-footguns/references/retry-needs-backoff-and-cap.md",
+  "skills/remote-api-footguns/references/structural-defensive-parsing.md",
+  "skills/remote-api-footguns/references/unknown-not-a-valid-score.md",
+  "skills/remote-api-footguns/references/websocket-session-handshake-lifecycle.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/remote-api-footguns/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/remote-api-footguns/SKILL.md"
+ }
+}

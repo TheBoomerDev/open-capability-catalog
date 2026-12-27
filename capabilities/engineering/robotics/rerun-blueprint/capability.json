@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rerun-io",
+ "id": "rerun-blueprint",
+ "version": "1.0.0",
+ "name": "rerun-blueprint",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/rerun-io/rerun",
+  "commit": "99ed9a2b53b06d32d2f636f00e59bc7e3ca1614f",
+  "path": "skills/rerun-blueprint/SKILL.md"
+ },
+ "family": {
+  "purpose": "Change how the Rerun viewer shows a recording by writing a blueprint. Read this whenever asked to change the look of a recording, such as laying out a recording, designing a default blueprint for a recording or dataset, or deciding which views show which entities. Covers archetype-to-view mapping, layout reasoning, the rrb construction API, the contents grammar, and the screenshot loop. For tables, such as hiding columns, filtering rows, cards with previews, or a scatter plot of a dataset's segments, read rerun-table-blueprint instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rerun-blueprint/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rerun-blueprint/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rerun-blueprint/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rerun-blueprint/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rerun-blueprint/SKILL.md"
+ }
+}

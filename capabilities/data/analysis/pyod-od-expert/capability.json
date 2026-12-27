@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "yzhao062",
+ "id": "pyod-od-expert",
+ "version": "1.0.0",
+ "name": "od_expert",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/yzhao062/pyod",
+  "commit": "a94681fac14f24991410edb2b6fc21cf68339e27",
+  "path": "pyod/skills/od_expert/SKILL.md"
+ },
+ "family": {
+  "purpose": "Anomaly detection expert backed by PyOD's ADEngine. Drives autonomous detection workflows on tabular, time series, graph, text, and image data: profiling, planning, multi-detector comparison, quality assessment, iteration, and reporting. Encodes deep OD knowledge so non-expert users can run the full workflow without driving every decision.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "pyod/skills/od_expert/SKILL.md"
+ ],
+ "procedure": [
+  "pyod/skills/od_expert/SKILL.md"
+ ],
+ "judgment": [
+  "pyod/skills/od_expert/SKILL.md",
+  "pyod/skills/od_expert/references/graph.md",
+  "pyod/skills/od_expert/references/pitfalls.md",
+  "pyod/skills/od_expert/references/tabular.md",
+  "pyod/skills/od_expert/references/text_image.md",
+  "pyod/skills/od_expert/references/time_series.md",
+  "pyod/skills/od_expert/references/workflow.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "pyod/skills/od_expert/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "pyod/skills/od_expert/SKILL.md"
+ }
+}

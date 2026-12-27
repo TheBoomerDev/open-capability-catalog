@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-maya-deformation",
+ "version": "1.0.0",
+ "name": "scenario-maya-deformation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/dcc/maya/scenario-maya-deformation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when skinning a character in Maya (\"bind skin\", \"fix the weights\", weight painting, Skin Tools or ngSkinTools layers), when deformation looks wrong (pinching, candy-wrapper wrist, collapsing elbow or shoulder, volume loss, clothes poking through), when mirroring, copying or capping skin weights for Unreal or Unity, building blend shapes, corrective shapes or pose space deformation (Pose Editor on IK-driven joints), a face rig with shapes or joints, multiple skinClusters, Delta Mush or the ML Deformer, or running a range-of-motion deformation test.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dcc/maya/scenario-maya-deformation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dcc/maya/scenario-maya-deformation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dcc/maya/scenario-maya-deformation/SKILL.md",
+  "skills/dcc/maya/scenario-maya-deformation/references/critique.md",
+  "skills/dcc/maya/scenario-maya-deformation/references/expert-notes.md",
+  "skills/dcc/maya/scenario-maya-deformation/references/gui-paths.md",
+  "skills/dcc/maya/scenario-maya-deformation/references/procedures.md",
+  "skills/dcc/maya/scenario-maya-deformation/references/sources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dcc/maya/scenario-maya-deformation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dcc/maya/scenario-maya-deformation/SKILL.md"
+ }
+}

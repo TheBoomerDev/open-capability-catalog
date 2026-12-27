@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-encryption-configure",
+ "version": "1.0.0",
+ "name": "platform-encryption-configure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configure Salesforce Shield Platform Encryption — generate deployable encryption settings and encrypted-field metadata, and answer key-model and lifecycle questions. TRIGGER when: user wants to turn on deterministic encryption, encrypt a field, set up Cache-Only Keys, External Key Management, or replay detection, or mentions Shield Platform Encryption, encryption at rest, deterministic vs probabilistic encryption, encryptionScheme, PlatformEncryptionSettings, EncryptionKeySettings, BYOK, BYOKMS, tenant secrets, key rotation, or .settings-meta.xml / .field-meta.xml for encryption — even when they don't say 'Shield'. SKIP when: user needs a generic custom field with no encryption (use platform-custom-field-generate), needs the raw Metadata API type reference (use platform-metadata-api-context-get), or asks about Classic Encryption (encrypted text fields), which is a different feature. Use this skill for any Platform Encryption configuration, field-encryption, or key-model question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "SKIP when: user needs a generic custom field with no encryption (use platform-custom-field-generate), needs the raw Metadata API type reference (use platform-metadata-api-context-get), or asks about Classic Encryption (encrypted text fields), which is a different feature."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md",
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/references/encryption-schemes.md",
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/references/key-models.md",
+  "plugins/builder/platform-trust-security/skills/platform-encryption-configure/references/tenant-secret-lifecycle.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/platform-trust-security/skills/platform-encryption-configure/SKILL.md"
+ }
+}

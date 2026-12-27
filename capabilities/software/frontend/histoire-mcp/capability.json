@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "histoire-dev",
+ "id": "histoire-mcp",
+ "version": "1.0.0",
+ "name": "histoire-mcp",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/histoire-dev/histoire",
+  "commit": "34e46c921a77895a805d9ae43b313fbde04e9235",
+  "path": "packages/histoire/skills/histoire-mcp/SKILL.md"
+ },
+ "family": {
+  "purpose": "Connect to Histoire MCP, find stories, read source and docs, inspect rendered variants, capture screenshots or run story tests through MCP.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "packages/histoire/skills/histoire-mcp/SKILL.md"
+ ],
+ "procedure": [
+  "packages/histoire/skills/histoire-mcp/SKILL.md"
+ ],
+ "judgment": [
+  "packages/histoire/skills/histoire-mcp/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packages/histoire/skills/histoire-mcp/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packages/histoire/skills/histoire-mcp/SKILL.md"
+ }
+}

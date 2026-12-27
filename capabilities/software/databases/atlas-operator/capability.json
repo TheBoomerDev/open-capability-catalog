@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ariga",
+ "id": "atlas-operator",
+ "version": "1.0.0",
+ "name": "atlas-operator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/ariga/atlas",
+  "commit": "ac90f89ccf78be195cc9b9116ff0d6c61b2b3bd5",
+  "path": "skills/atlas-operator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Atlas Kubernetes Operator setup and operations: Helm install and values, AtlasSchema (declarative) and AtlasMigration (versioned) resources, Atlas Cloud bot tokens and the registry, database credentials and URL scope, the dev database in the cluster, lint and review policies, pre-approved and ad-hoc plans, down migrations, drift detection (policy.drift and AtlasDriftCheck), security scans (AtlasSecurityScan), custom atlas.hcl config and IAM auth, GitOps with Argo CD, Argo Rollouts, Flux, and Octopus Deploy, and troubleshooting from status conditions and events. Use with the atlas skill whenever Atlas runs in Kubernetes, or the user asks to deploy schema changes with the operator.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/atlas-operator/SKILL.md"
+ ],
+ "procedure": [
+  "skills/atlas-operator/SKILL.md"
+ ],
+ "judgment": [
+  "skills/atlas-operator/SKILL.md",
+  "skills/atlas-operator/references/config.md",
+  "skills/atlas-operator/references/credentials.md",
+  "skills/atlas-operator/references/declarative.md",
+  "skills/atlas-operator/references/dev-database.md",
+  "skills/atlas-operator/references/drift.md",
+  "skills/atlas-operator/references/gitops.md",
+  "skills/atlas-operator/references/install.md",
+  "skills/atlas-operator/references/security-scan.md",
+  "skills/atlas-operator/references/testing.md",
+  "skills/atlas-operator/references/troubleshooting.md",
+  "skills/atlas-operator/references/versioned.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-atlas-token",
+   "description": "Environment variable `ATLAS_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/atlas-operator/SKILL.md"
+  },
+  {
+   "concept": "env-atlas-token",
+   "resolved_by": "requirement:env-atlas-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/atlas-operator/SKILL.md"
+ },
+ "related": [
+  "atlas-atlas",
+  "atlas-mssql"
+ ]
+}

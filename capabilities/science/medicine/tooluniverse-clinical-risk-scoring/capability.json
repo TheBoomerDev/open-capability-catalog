@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-clinical-risk-scoring",
+ "version": "1.0.0",
+ "name": "tooluniverse-clinical-risk-scoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Compute and interpret validated bedside clinical risk scores and pretest probabilities for an INDIVIDUAL patient — pick the right score for the scenario, gather inputs, run the deterministic calculator tool, and read the result against an interpretation table. Covers CHA2DS2-VASc (AF stroke risk), HAS-BLED (bleeding on anticoagulation), CURB-65 (pneumonia severity / admit decision), qSOFA (sepsis screen), Child-Pugh + MELD-Na / MELD 3.0 (cirrhosis severity / transplant priority), Wells DVT and Wells PE (VTE pretest probability), ASCVD (10-year cardiovascular risk / statin decision), and eGFR CKD-EPI (kidney function / drug dosing). Also covers liver-fibrosis indices (APRI, FIB-4), PERC (PE rule-out, pairs with Wells PE), CHADS2 (older AF stroke score), Cockcroft-Gault creatinine clearance (renal drug dosing), and common bedside calculators (anion gap, albumin-corrected calcium, FENa, mean arterial pressure, QTc, Glasgow Coma Scale, weight/BSA-based dosing). Use when asked things like \"stroke risk for this AF patient\", \"should this patient be anticoagulated\", \"pneumonia severity — admit or not?\", \"sepsis screen this patient\", \"DVT/PE pretest probability\", \"10-year cardiovascular risk\", \"cirrhosis severity / MELD score\", or \"eGFR / kidney function\". Pairs CHA2DS2-VASc with HAS-BLED to weigh anticoagulation. NOT for polygenic/genetic risk (use tooluniverse-polygenic-risk-score), NOT for population-level epidemiology/incidence (use tooluniverse-epidemiological-analysis), and NOT for diagnostic test sensitivity/specificity/likelihood-ratio math (use tooluniverse-diagnostic-test-evaluation).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "NOT for polygenic/genetic risk (use tooluniverse-polygenic-risk-score), NOT for population-level epidemiology/incidence (use tooluniverse-epidemiological-analysis), and NOT for diagnostic test sensitivity/specificity/likelihood-ratio math (use tooluniverse-diagnostic-test-evaluation)."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-clinical-risk-scoring/SKILL.md"
+ }
+}

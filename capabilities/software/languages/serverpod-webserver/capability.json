@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "serverpod",
+ "id": "serverpod-webserver",
+ "version": "1.0.0",
+ "name": "serverpod-webserver",
+ "kind": "skill",
+ "license": "BSD-3-Clause",
+ "origin": {
+  "repository": "https://github.com/serverpod/serverpod",
+  "commit": "3e0946a041522e51e2aff6e18605d945ef818627",
+  "path": "packages/serverpod/skills/serverpod-webserver/SKILL.md"
+ },
+ "family": {
+  "purpose": "Serverpod web server (Relic) — REST APIs, webhooks, middleware, static files, server-rendered HTML, SPAs, Flutter web. Use when adding raw HTTP routes, serving web pages or web apps, or intercepting requests. Not for RPC endpoints called from the generated client — use serverpod-endpoints for those.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for RPC endpoints called from the generated client — use serverpod-endpoints for those."
+  ]
+ },
+ "semantics": [
+  "packages/serverpod/skills/serverpod-webserver/SKILL.md"
+ ],
+ "procedure": [
+  "packages/serverpod/skills/serverpod-webserver/SKILL.md"
+ ],
+ "judgment": [
+  "packages/serverpod/skills/serverpod-webserver/SKILL.md",
+  "packages/serverpod/skills/serverpod-webserver/references/server-rendered-html.md",
+  "packages/serverpod/skills/serverpod-webserver/references/spa-and-flutter-web.md",
+  "packages/serverpod/skills/serverpod-webserver/references/static-files.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packages/serverpod/skills/serverpod-webserver/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packages/serverpod/skills/serverpod-webserver/SKILL.md"
+ }
+}

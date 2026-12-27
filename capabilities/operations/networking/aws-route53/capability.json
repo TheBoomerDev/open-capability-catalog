@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-route53",
+ "version": "1.0.0",
+ "name": "route53",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures Amazon Route 53 DNS: public and private records, traffic-steering routing policies, health checks, DNS Firewall, Route 53 Profiles, VPC Resolver (also known as Route 53 Resolver) for hybrid and Outposts networks, and Global Resolver. Applicable when the customer wants to point a hostname at a target, split or fail over traffic across endpoints, monitor an endpoint, block malicious domains, centralize DNS across accounts, or resolve private DNS across a hybrid network. Routes to the right per-task procedure in references. Does not cover CloudFront-specific setup or non-DNS networking.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/blocking-malicious-domains.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/centralizing-dns-firewall.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/configuring-failover-routing.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/configuring-route53-profiles.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/creating-a-public-dns-record.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/identifying-the-effective-dns-firewall-rule.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/resolving-private-dns-for-hybrid-networks.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/running-route53-resolver-on-outposts.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/setting-up-a-route53-health-check.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/setting-up-route53-global-resolver.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/route53/references/splitting-traffic-with-weighted-routing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/networking-and-content-delivery-skills/route53/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-creating-replay-vision-scanners",
+ "version": "1.0.0",
+ "name": "creating-replay-vision-scanners",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides agents through creating and safely sizing a Replay Vision scanner: choosing the scanner type (monitor/classifier/scorer/summarizer), shaping the RecordingsQuery that selects sessions, and — crucially — estimating the credits it will spend and checking the org's remaining budget before creating, so a broad scanner doesn't exhaust the budget on its first scheduled sweep. TRIGGER when: user asks to create, set up, or configure a Replay Vision scanner, OR when you are about to call vision-scanners-create, OR when widening a scanner's query, sampling_rate or model via vision-scanners-update, OR after an on-demand scan whose question also applies to future recordings, to offer a scanner. DO NOT TRIGGER when: only reading scanners or observations, deleting a scanner, or running an existing scanner against sessions on demand (vision-scanners-scan-session/-scan-sessions). For a one-off question about sessions you already have, use vision-scanners-inline-scan rather than creating a scanner.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: only reading scanners or observations, deleting a scanner, or running an existing scanner against sessions on demand (vision-scanners-scan-session/-scan-sessions)."
+  ]
+ },
+ "semantics": [
+  "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+ ],
+ "procedure": [
+  "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+ ],
+ "judgment": [
+  "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/replay_vision/skills/creating-replay-vision-scanners/SKILL.md"
+ }
+}

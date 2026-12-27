@@ -1,0 +1,83 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-graviton-graviton-savings-assessment",
+ "version": "1.0.0",
+ "name": "graviton-savings-assessment",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/aws/aws-graviton-getting-started",
+  "commit": "f3bf583f7c63781ea9578cefaf1228cf4eff20dc",
+  "path": "tools/skills/cost/graviton-savings-assessment/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assess AWS compute fleets for Graviton (ARM64) migration savings. Use when asked to estimate Graviton savings, assess a fleet for migration, classify instance types, generate a Graviton migration report, find ARM64 opportunities, reduce EC2/RDS/ElastiCache/OpenSearch costs, or analyze compute spend — even if the user doesn't mention Graviton explicitly.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "tools/skills/cost/graviton-savings-assessment/SKILL.md"
+ ],
+ "procedure": [
+  "tools/skills/cost/graviton-savings-assessment/SKILL.md"
+ ],
+ "judgment": [
+  "tools/skills/cost/graviton-savings-assessment/SKILL.md",
+  "tools/skills/cost/graviton-savings-assessment/references/blocked-instances.md",
+  "tools/skills/cost/graviton-savings-assessment/references/engine-compatibility.md",
+  "tools/skills/cost/graviton-savings-assessment/references/error-codes.md",
+  "tools/skills/cost/graviton-savings-assessment/references/migration-waves.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.10+ and boto3."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "tools/skills/cost/graviton-savings-assessment/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "tools/skills/cost/graviton-savings-assessment/SKILL.md"
+ }
+}

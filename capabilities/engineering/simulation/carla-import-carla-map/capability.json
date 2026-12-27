@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-import-carla-map",
+ "version": "1.0.0",
+ "name": "import-carla-map",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/ue4/import-carla-map/SKILL.md"
+ },
+ "family": {
+  "purpose": "Imports a custom RoadRunner map (FBX geometry + XODR OpenDRIVE) into a CARLA source build as a drivable map — reads the map from the directory the user names, runs CARLA's Import.py to cook the level, Traffic Manager graph and (standard maps only) pedestrian navmesh, and verifies it loads on a server. Handles both standard maps and large tiled maps; large maps get no navmesh, matching upstream CARLA. Use when the user asks to \"import a map into CARLA\", \"add a custom/RoadRunner map\", \"ingest an FBX+XODR map\", \"make import\", bring in a \"large/tiled map\", or fix missing walkers / a missing pedestrian navmesh.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/ue4/import-carla-map/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/ue4/import-carla-map/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/ue4/import-carla-map/SKILL.md",
+  "Skills/ue4/import-carla-map/references/maps.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Linux. Requires a built CarlaUnreal UE 4.26 fork (UE4_ROOT), a built CARLA checkout, and a python that can `import carla` — Import.py runs in-process. Compiles nothing; defers to build-carla-ue4. A standard map is one editor boot (~minutes); a large map scales with tile count. The pedestrian navmesh needs Blender 3.3+ and is standard-maps-only."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/ue4/import-carla-map/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/ue4/import-carla-map/SKILL.md"
+ }
+}

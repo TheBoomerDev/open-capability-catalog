@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-managing-endpoint-versions",
+ "version": "1.0.0",
+ "name": "managing-endpoint-versions",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+ },
+ "family": {
+  "purpose": "Work safely with endpoint versions — preview a draft in the playground, roll back to an older version, update settings on one version without bumping query history, deactivate a specific version. Use when the user asks \"how do I roll back my endpoint\", \"preview my changes before publishing\", \"I want to fix v5 without bumping the version\", or anything involving the version history. Calls out today's limitations honestly: there is no pointer flip; \"rollback\" means forking the old query into a new top version.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+ ],
+ "procedure": [
+  "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+ ],
+ "judgment": [
+  "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/endpoints/skills/managing-endpoint-versions/SKILL.md"
+ }
+}

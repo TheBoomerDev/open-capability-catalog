@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "TanStack",
+ "id": "tanstack-ai-ai-persistence",
+ "version": "1.0.0",
+ "name": "ai-persistence",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/TanStack/ai",
+  "commit": "b3cf46f6ff5c7ea3c0a74927a54c6bc454cee0b7",
+  "path": "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+ },
+ "family": {
+  "purpose": "Durability and state persistence for TanStack AI chats with @tanstack/ai-persistence. Routes to server chat persistence (withPersistence), client persistence (localStorage/IndexedDB), the store contracts, and adapter recipes. Distinguishes delivery durability (resumable streams) from conversation state. Use when conversations must survive reloads, multi-device, approvals, or server restarts — NOT for stream reconnect alone.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+ ],
+ "procedure": [
+  "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+ ],
+ "judgment": [
+  "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packages/ai-persistence/skills/ai-persistence/SKILL.md"
+ }
+}

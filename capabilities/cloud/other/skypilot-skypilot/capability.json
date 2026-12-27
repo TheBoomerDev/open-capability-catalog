@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "skypilot-org",
+ "id": "skypilot-skypilot",
+ "version": "1.0.0",
+ "name": "skypilot",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/skypilot-org/skypilot",
+  "commit": "e1b6b5891ac9eb6e22bd888bf41b137aab341b95",
+  "path": "agent/skills/skypilot/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when launching cloud VMs, Kubernetes pods, or Slurm jobs for GPU/TPU/CPU workloads, training or fine-tuning models on cloud GPUs, deploying inference servers (vllm, TGI, etc.) with autoscaling, writing or debugging SkyPilot task YAML files, using spot/preemptible instances for cost savings, comparing GPU prices across clouds, managing compute across 25+ clouds, Kubernetes, Slurm, and on-prem clusters with failover between them, troubleshooting resource availability or SkyPilot errors, optimizing cost and GPU availability, or migrating an existing Slurm workload (converting sbatch scripts, salloc sessions, job arrays or srun invocations into SkyPilot task YAMLs, and mapping Slurm commands, directives and SLURM_* environment variables to their SkyPilot equivalents), or calling a SkyPilot API server over its REST API when the sky CLI or Python SDK cannot be used.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent/skills/skypilot/SKILL.md"
+ ],
+ "procedure": [
+  "agent/skills/skypilot/SKILL.md"
+ ],
+ "judgment": [
+  "agent/skills/skypilot/SKILL.md",
+  "agent/skills/skypilot/references/advanced-patterns.md",
+  "agent/skills/skypilot/references/cli-reference.md",
+  "agent/skills/skypilot/references/examples.md",
+  "agent/skills/skypilot/references/job-investigation.md",
+  "agent/skills/skypilot/references/migrating-from-slurm.md",
+  "agent/skills/skypilot/references/python-sdk.md",
+  "agent/skills/skypilot/references/rest-api.md",
+  "agent/skills/skypilot/references/troubleshooting.md",
+  "agent/skills/skypilot/references/yaml-spec.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent/skills/skypilot/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent/skills/skypilot/SKILL.md"
+ }
+}

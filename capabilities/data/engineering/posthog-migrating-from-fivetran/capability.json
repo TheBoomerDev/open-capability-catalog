@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-migrating-from-fivetran",
+ "version": "1.0.0",
+ "name": "migrating-from-fivetran",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md"
+ },
+ "family": {
+  "purpose": "Move a user's Fivetran connectors into PostHog data warehouse sources. Use when the user says \"migrate from Fivetran\", \"import my Fivetran setup\", \"replace Fivetran with PostHog\", or asks what of their Fivetran account PostHog can take over. Reads the Fivetran account with a read-only key or through the user's Fivetran MCP server, reports which connections move as they are, which move with caveats, and which PostHog cannot take yet, then creates the PostHog sources one at a time while the user enters only the secrets.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md"
+ ],
+ "procedure": [
+  "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md"
+ ],
+ "judgment": [
+  "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md",
+  "products/warehouse_sources/skills/migrating-from-fivetran/references/connector-notes.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/warehouse_sources/skills/migrating-from-fivetran/SKILL.md"
+ }
+}

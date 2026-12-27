@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-estimating-aws-workload-costs",
+ "version": "1.0.0",
+ "name": "estimating-aws-workload-costs",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Estimates the monthly cost of a planned AWS workload from a described architecture, design doc or text diagram, including the hidden costs the design brings that the user did not name, such as NAT gateway data processing, CloudWatch Logs, cross-AZ data transfer and public IPv4 addresses. Returns a Low, Mid and High estimate per service, priced through the AWS Pricing Calculator. Use when the user describes their own planned architecture or design and wants a monthly cost estimate or budget for it before building it. If the cost estimate is for a single service family whose own skill estimates its cost, such as a media streaming workflow, defer to that skill. Use this skill when the design combines services from different areas, or when no service skill estimates its cost. Not for explaining an existing bill, past spend or a cost change.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for explaining an existing bill, past spend or a cost change."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md",
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/references/cloudwatch-questions.md",
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/references/genai-must-ask.md",
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/references/secondary-costs.md",
+  "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/references/usage-interpretation.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/aws-billing-and-cost-management-skills/estimating-aws-workload-costs/SKILL.md"
+ }
+}

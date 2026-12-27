@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "atlassian",
+ "id": "atlassian-capture-tasks-from-meeting-notes",
+ "version": "1.0.0",
+ "name": "capture-tasks-from-meeting-notes",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/atlassian/atlassian-mcp-server",
+  "commit": "1b4f2d5304589c9a562753850150843bb4fea2a5",
+  "path": "skills/capture-tasks-from-meeting-notes/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze meeting notes to find action items and create Jira tasks for assigned work. When an agent needs to: (1) Create Jira tasks or tickets from meeting notes, (2) Extract or find action items from notes or Confluence pages, (3) Parse meeting notes for assigned tasks, or (4) Analyze notes and generate tasks for team members. Identifies assignees, looks up account IDs, and creates tasks with proper context.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/capture-tasks-from-meeting-notes/SKILL.md"
+ ],
+ "procedure": [
+  "skills/capture-tasks-from-meeting-notes/SKILL.md"
+ ],
+ "judgment": [
+  "skills/capture-tasks-from-meeting-notes/SKILL.md",
+  "skills/capture-tasks-from-meeting-notes/references/action-item-patterns.md",
+  "skills/capture-tasks-from-meeting-notes/references/meeting-examples.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/capture-tasks-from-meeting-notes/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/capture-tasks-from-meeting-notes/SKILL.md"
+ }
+}

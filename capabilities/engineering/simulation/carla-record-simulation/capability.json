@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-record-simulation",
+ "version": "1.0.0",
+ "name": "record-simulation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/python-api/record-simulation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Records a running CARLA simulation to a .log file via start_recorder/stop_recorder for later deterministic replay — capturing actor spawns, transforms, traffic-light states and animations (optionally velocities/controls). Use when the user asks to \"record the simulation\", \"start/stop the recorder\", \"capture this run\", or \"save a scenario to replay later\". Does NOT capture sensor images.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/python-api/record-simulation/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/python-api/record-simulation/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/python-api/record-simulation/SKILL.md",
+  "Skills/python-api/record-simulation/references/recorder.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with the CARLA PythonAPI installed for the active interpreter and a reachable, already-running CARLA server. Does NOT need UE4_ROOT or a source checkout. Tested against CARLA 0.9.16."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/python-api/record-simulation/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/python-api/record-simulation/SKILL.md"
+ },
+ "related": [
+  "carla-query-recording"
+ ]
+}

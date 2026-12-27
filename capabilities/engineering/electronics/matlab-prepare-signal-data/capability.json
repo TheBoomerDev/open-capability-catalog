@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-prepare-signal-data",
+ "version": "1.0.0",
+ "name": "matlab-prepare-signal-data",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when conditioning, loading, preparing, or labeling signal data for analysis or ML training. Covers: cleaning a single signal (fill gaps, remove drift, deoutlier, denoise, resample/align a time base) BEFORE analysis; building a `signalDatastore` pipeline; creating a `labeledSignalSet` for Signal Labeler; deriving labels (filename, folder, in-file, ROI, time-frequency ROI); stratified train/val/test splits; framing long signals; parallel processing; and shaping datastore output for `trainnet`. Triggers include \"clean up this signal\", \"remove drift / detrend\", \"fill gaps\", \"remove spikes / outliers\", \"denoise\", \"resample to a uniform rate\", \"align channels\", \"labels from filenames\", \"stratified split\", \"prepare for Signal Labeler\", and function names like `fillgaps`, `fillmissing`, `detrend`, `filloutliers`, `smoothdata`, `resample`, `synchronize`, `signalDatastore`, `labeledSignalSet`, `filenames2labels`, `folders2labels`, `splitlabels`, `framesig`, `framelbl`, `createDatastores`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-countlabels.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-detrend.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-filenames2labels.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-fillgaps.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-fillmissing.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-filloutliers.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-folders2labels.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-framelbl.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-framesig.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-hampel.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-labeledsignalset.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-labelspectrogramoptions.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-medfilt1.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-partition.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-resample.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-retime.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-sgolayfilt.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-signaldatastore.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-signallabeldefinition.md",
+  "skills-catalog/signal-processing/matlab-prepare-signal-data/references/fn-signalmask-getmask.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/signal-processing/matlab-prepare-signal-data/SKILL.md"
+ }
+}

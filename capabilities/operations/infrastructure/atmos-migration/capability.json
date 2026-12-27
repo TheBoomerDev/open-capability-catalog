@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudposse",
+ "id": "atmos-migration",
+ "version": "1.0.0",
+ "name": "atmos-migration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cloudposse/atmos",
+  "commit": "a2d62f2acb3e34d2afe83a8f49910b81cc802f97",
+  "path": "agent-skills/skills/atmos-migration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate to Atmos from native Terraform, Terraform CLI workspaces, HCP Terraform (Terraform Cloud), Terraform Enterprise, HCP Stacks, Fogg, Terramate, Terragrunt, Make, Just, or Task; migrate Rain or raw CloudFormation stacks to the aws/cloudformation component; migrate tool versions from mise or Aqua CLI; migrate AWS/GCP/Azure CLI configs, Leapp, Granted, saml2aws, or okta-aws-cli to atmos auth; and replace GitHub Actions CI (dflook, tfcmt, cloud OIDC, component updater, TFLint, Checkov, Trivy, KICS, Infracost, tfsec) with Atmos Native CI. Use for incremental adoption that preserves layout, state, task behavior, and CI enforcement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/skills/atmos-migration/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/skills/atmos-migration/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/skills/atmos-migration/SKILL.md",
+  "agent-skills/skills/atmos-migration/references/from-aqua.md",
+  "agent-skills/skills/atmos-migration/references/from-aws-config.md",
+  "agent-skills/skills/atmos-migration/references/from-aws2saml.md",
+  "agent-skills/skills/atmos-migration/references/from-azure-config.md",
+  "agent-skills/skills/atmos-migration/references/from-component-updater.md",
+  "agent-skills/skills/atmos-migration/references/from-fogg.md",
+  "agent-skills/skills/atmos-migration/references/from-gcp-config.md",
+  "agent-skills/skills/atmos-migration/references/from-granted.md",
+  "agent-skills/skills/atmos-migration/references/from-hcp-terraform.md",
+  "agent-skills/skills/atmos-migration/references/from-justfile.md",
+  "agent-skills/skills/atmos-migration/references/from-leapp.md",
+  "agent-skills/skills/atmos-migration/references/from-makefile.md",
+  "agent-skills/skills/atmos-migration/references/from-mise.md",
+  "agent-skills/skills/atmos-migration/references/from-native-terraform.md",
+  "agent-skills/skills/atmos-migration/references/from-okta-cli.md",
+  "agent-skills/skills/atmos-migration/references/from-rain.md",
+  "agent-skills/skills/atmos-migration/references/from-taskfile.md",
+  "agent-skills/skills/atmos-migration/references/from-terraform-workspaces.md",
+  "agent-skills/skills/atmos-migration/references/from-terragrunt.md",
+  "agent-skills/skills/atmos-migration/references/from-terramate.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/skills/atmos-migration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/skills/atmos-migration/SKILL.md"
+ },
+ "related": [
+  "atmos-auth",
+  "atmos-ci",
+  "atmos-components",
+  "atmos-config",
+  "atmos-custom-commands",
+  "atmos-introspection",
+  "atmos-secrets",
+  "atmos-stores",
+  "atmos-templates",
+  "atmos-validation",
+  "atmos-vendoring"
+ ]
+}

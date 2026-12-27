@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "earthtojake",
+ "id": "text-to-cad-engineering-drawing",
+ "version": "1.0.0",
+ "name": "engineering-drawing",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/earthtojake/text-to-cad",
+  "commit": "505e299a1bfe506a31c20a655f677c1bed951533",
+  "path": "skills/engineering-drawing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Makes an engineering drawing of a part as a PDF, projected from its 3D geometry so the drawing follows the model, with dimensioned orthographic views, hole callouts, notes and a title block. Use when the person asks for a drawing, a dimensioned sheet, shop or manufacturing drawings, a blueprint, or \"2D views of this part\". Not for DXF cut layouts or flat patterns, which the cad skill makes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for DXF cut layouts or flat patterns, which the cad skill makes."
+  ]
+ },
+ "semantics": [
+  "skills/engineering-drawing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/engineering-drawing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/engineering-drawing/SKILL.md",
+  "skills/engineering-drawing/references/sheet-api.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/engineering-drawing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/engineering-drawing/SKILL.md"
+ }
+}

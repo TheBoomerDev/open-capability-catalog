@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-odb-aws",
+ "version": "1.0.0",
+ "name": "odb-aws",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/odb-aws/SKILL.md"
+ },
+ "family": {
+  "purpose": "Oracle Database@AWS (ODB@AWS) toolkit for Exadata Database Service and Autonomous Database running on OCI-managed Exadata inside AWS. Covers ODB@AWS connectivity scenarios including cannot connect to Exadata on AWS, ORA-12170 timeout, ORA-12154 could not resolve connect identifier, ORA-29024 certificate validation with SSM tunnel, ORA-28759, ODB peering, Route 53 Resolver DNS forwarding for oraclevcn.com, SCAN hostname, connecting Lambda with python-oracledb, multiple VPCs to the same Exadata via Transit Gateway and RAM, wallet from Secrets Manager, TCPS, and OCI IAM. Includes network topology, app code for Python/Java/Node.js/SQLcl/SQL Developer/DBeaver, and TNS/DNS/wallet diagnostics.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/odb-aws/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/odb-aws/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/odb-aws/SKILL.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/auth-kerberos-tde.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/auth-oci-iam.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/auth-wallet-tcps.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/authorization-db-users.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/compute-runtimes.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/connect-cli-gui.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/connect-java.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/connect-nodejs.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/connect-python.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/connect-ssh-tunnel.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-cloud-wan.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-dns-resolver.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-enterprise-hybrid.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-odb-peering.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-transit-gateway.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/networking-vpc-lattice.md",
+  "skills/specialized-skills/database-skills/odb-aws/references/troubleshooting-errors.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/odb-aws/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/odb-aws/SKILL.md"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-education-cloud-student-recruitment-agent-configure",
+ "version": "1.0.0",
+ "name": "education-cloud-student-recruitment-agent-configure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to set up and configure the Education Cloud Student Recruitment Agent (SRA) — the packaged Agentforce agent (namespace sturecruitment) that answers admissions FAQs, captures inquiries, registers campus tours, and files applications for prospective students. TRIGGER when the user wants to: create or configure an admissions, recruitment, or enrollment agent, set up the Student Recruitment Agent, deploy SRA to an Experience Cloud site, clone the SRA flows or permission sets, add the SRA subagents (Admissions and Enrollments FAQ; Admissions Application; Campus Tours, Visits, and Events Registration; Request for Information), wire Learning Program grounding, or build the escalation subagent. Guides platform enablement, permissions, grounding, agent creation, and channel deployment — API-first with UI fallback. DO NOT TRIGGER for the Transfer Credit Agent, generic Agentforce authoring (use agentforce-generate), or base Education Cloud domain enablement (use education-cloud-domain-configure).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for the Transfer Credit Agent, generic Agentforce authoring (use agentforce-generate), or base Education Cloud domain enablement (use education-cloud-domain-configure)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/agent-and-subagents.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/customer-narration.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/execution-model.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/flows.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/grounding.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/permissions.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/platform-enablement.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/prerequisites.md",
+  "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/references/routing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/education-cloud/skills/education-cloud-student-recruitment-agent-configure/SKILL.md"
+ }
+}

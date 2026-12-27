@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-migrating-to-amazon-redshift",
+ "version": "1.0.0",
+ "name": "migrating-to-amazon-redshift",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides an end-to-end data-warehouse migration to Amazon Redshift — discovery, schema/SQL/stored-procedure/macro/script conversion, data migration, validation, performance comparison, and reporting. Source-routed via references/<source>/; Teradata (Vantage) is the supported source; additional sources are added as their own references/<source>/ sets. Text-only knowledge (no executable code) — the AI generates all execution at runtime. Applies when a user wants to migrate Teradata to Amazon Redshift, convert Teradata DDL/SQL/stored procedures/macros/BTEQ to Redshift/RSQL, or assess Teradata-to-Redshift migration complexity. Applies only when the migration target is Amazon Redshift — a migration to any other target warehouse is out of scope regardless of source. Does not cover general Redshift administration, performance tuning, or troubleshooting of existing Redshift clusters (no migration involved), or sources not listed under references/.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/architecture-mapping.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/bteq-to-rsql.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/common-errors.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/conversion-rules.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/data-migration-patterns.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/data-type-mapping.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/discovery-queries.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/orchestration.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/performance.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/reporting.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/sizing.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/stored-procedure-migration.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/temporal-tables.md",
+  "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/references/teradata/validation-patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/analytics-skills/migrating-to-amazon-redshift/SKILL.md"
+ }
+}

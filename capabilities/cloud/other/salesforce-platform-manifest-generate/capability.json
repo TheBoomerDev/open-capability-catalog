@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-manifest-generate",
+ "version": "1.0.0",
+ "name": "platform-manifest-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to generate a package.xml (and optionally destructiveChanges.xml / Pre / Post) from a source dir, a component list, or org introspection. Trigger on 'generate a package.xml from this folder', 'create a manifest for these classes', 'I need a deploy manifest', or 'destructiveChanges.xml for deletions'. Encodes wildcard-vs-explicit-member rules per metadata type. DO NOT TRIGGER to deploy (platform-metadata-deploy), delete (platform-destructive-deploy), or retrieve (platform-metadata-retrieve).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER to deploy (platform-metadata-deploy), delete (platform-destructive-deploy), or retrieve (platform-metadata-retrieve)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md",
+  "plugins/builder/salesforce-development/skills/platform-manifest-generate/references/wildcard-allowlist.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-development/skills/platform-manifest-generate/SKILL.md"
+ }
+}

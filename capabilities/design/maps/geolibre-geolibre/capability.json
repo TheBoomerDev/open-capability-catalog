@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "opengeos",
+ "id": "geolibre-geolibre",
+ "version": "1.0.0",
+ "name": "geolibre",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/opengeos/GeoLibre",
+  "commit": "df6d6be3b71876bb8e5a73f8e55166e5f5914f9b",
+  "path": "skills/geolibre/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build interactive web maps with GeoLibre. Use whenever the deliverable is a map rather than a number or a static figure: \"make me a map of X\", \"a choropleth of Y\", \"plot these points\", \"show this GeoTIFF\", \"build a web map I can share\". Covers authoring `.geolibre.json` projects with the `geolibre-mcp` MCP server, the `geolibre` Python package in a notebook, driving a live embedded map, and exporting a standalone HTML page anyone can open. Also trigger on GeoLibre, `.geolibre.json`, `geolibre-mcp`, or when someone has geospatial data (GeoJSON, GeoParquet, FlatGeobuf, Shapefile, COG/GeoTIFF, PMTiles, MBTiles, WMS/WMTS, 3D Tiles, LiDAR) and wants to see it.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/geolibre/SKILL.md"
+ ],
+ "procedure": [
+  "skills/geolibre/SKILL.md"
+ ],
+ "judgment": [
+  "skills/geolibre/SKILL.md",
+  "skills/geolibre/references/catalog.md",
+  "skills/geolibre/references/mcp-tools.md",
+  "skills/geolibre/references/project-json.md",
+  "skills/geolibre/references/python-api.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/geolibre/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/geolibre/SKILL.md"
+ }
+}

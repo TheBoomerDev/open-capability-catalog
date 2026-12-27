@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-aws",
+ "version": "1.0.0",
+ "name": "aws",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/aws/SKILL.md"
+ },
+ "family": {
+  "purpose": "Emulated AWS cloud services (S3, SQS, Cognito, IAM, STS) for local development and testing. Use when the user needs to interact with AWS API endpoints locally, test S3 bucket and object operations, emulate SQS queues and messages, test Cognito sign-up, sign-in, JWTs, or Identity Pools, manage IAM users/roles/access keys, test STS assume role, or work without hitting real AWS APIs. Triggers include \"AWS emulator\", \"emulate AWS\", \"mock S3\", \"local SQS\", \"test IAM\", \"emulate S3\", \"AWS locally\", \"STS assume role\", or any task requiring local AWS service emulation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/aws/SKILL.md"
+ ],
+ "procedure": [
+  "skills/aws/SKILL.md"
+ ],
+ "judgment": [
+  "skills/aws/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-id-token",
+   "description": "Environment variable `ID_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-refresh-token",
+   "description": "Environment variable `REFRESH_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/aws/SKILL.md"
+  },
+  {
+   "concept": "env-id-token",
+   "resolved_by": "requirement:env-id-token"
+  },
+  {
+   "concept": "env-refresh-token",
+   "resolved_by": "requirement:env-refresh-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/aws/SKILL.md"
+ }
+}

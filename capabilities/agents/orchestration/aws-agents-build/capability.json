@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-agents-build",
+ "version": "1.0.0",
+ "name": "agents-build",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-agents/skills/agents-build/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use to extend an existing agent project with memory, app integration, VPC, multi-agent, migration, model, browser, code interpreter, payments, or resource removal. Triggers: \"add memory\", \"remember across sessions\", \"call agent from app\", \"invoke agent from code\", \"agent auth\", \"streaming\", \"VPC\", \"VPC connectivity\", \"can't reach from VPC\", \"multi-agent\", \"A2A\", \"A2A auth\", \"orchestrator not delegating\", \"specialist not called\", \"migrate Bedrock Agent\", \"migration issue\", \"change model\", \"browser tool\", \"code interpreter\", \"delete agent\", \"agentcore remove\", \"cross-account memory\", \"add payments to my agent\", \"wire payments plugin\", \"x402 or MPP payments\", \"pay with AWS Billing\", \"accept payments with Amazon Pay, Stripe, or PayPal\", \"checkout with buyer approval\". External APIs via Gateway: use agents-connect. New project: use agents-get-started. CLI/dev-server errors: use agents-debug. Runtime x402/MPP payments: use agents-pay. Migration-specific Strands vs LangGraph routes here.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-agents/skills/agents-build/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-agents/skills/agents-build/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-agents/skills/agents-build/SKILL.md",
+  "plugins/aws-agents/skills/agents-build/references/browser.md",
+  "plugins/aws-agents/skills/agents-build/references/code-interpreter.md",
+  "plugins/aws-agents/skills/agents-build/references/integrate.md",
+  "plugins/aws-agents/skills/agents-build/references/local-vs-deployed.md",
+  "plugins/aws-agents/skills/agents-build/references/memory.md",
+  "plugins/aws-agents/skills/agents-build/references/migrate.md",
+  "plugins/aws-agents/skills/agents-build/references/multi-agent.md",
+  "plugins/aws-agents/skills/agents-build/references/payments/agentic-commerce.md",
+  "plugins/aws-agents/skills/agents-build/references/payments/microtransactions.md",
+  "plugins/aws-agents/skills/agents-build/references/request-headers.md",
+  "plugins/aws-agents/skills/agents-build/references/teardown.md",
+  "plugins/aws-agents/skills/agents-build/references/vpc.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-agents/skills/agents-build/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-agents/skills/agents-build/SKILL.md"
+ },
+ "related": [
+  "aws-agents-connect"
+ ]
+}

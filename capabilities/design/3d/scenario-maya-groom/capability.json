@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-maya-groom",
+ "version": "1.0.0",
+ "name": "scenario-maya-groom",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/dcc/maya/scenario-maya-groom/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when grooming hair or fur in Maya with XGen (Interactive Groom splines or legacy descriptions): scalp hair, eyebrows, eyelashes, fur, guides, clumps, noise, parting, density maps, a fill layer, aiStandardHair shading, noisy or flickering hair renders, hair that must move (Linear Wire, nHair, Alembic caches), or a groom for Unreal (groom Alembic, cards). Also when XGen hair looks CG, clumps look uniform, the scalp shows through, or an XGen script fails.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/dcc/maya/scenario-maya-groom/SKILL.md"
+ ],
+ "procedure": [
+  "skills/dcc/maya/scenario-maya-groom/SKILL.md"
+ ],
+ "judgment": [
+  "skills/dcc/maya/scenario-maya-groom/SKILL.md",
+  "skills/dcc/maya/scenario-maya-groom/references/critique.md",
+  "skills/dcc/maya/scenario-maya-groom/references/expert-notes.md",
+  "skills/dcc/maya/scenario-maya-groom/references/gui-paths.md",
+  "skills/dcc/maya/scenario-maya-groom/references/procedures.md",
+  "skills/dcc/maya/scenario-maya-groom/references/sources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/dcc/maya/scenario-maya-groom/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/dcc/maya/scenario-maya-groom/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "jdx",
+ "id": "hk-debug",
+ "version": "1.0.0",
+ "name": "hk-debug",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/jdx/hk",
+  "commit": "49ad86a8710fac5d7e7833d0cbbff8d0b5551f7b",
+  "path": "skills/hk-debug/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose failing or unexpectedly skipped hk checks and git hooks, including file selection, configuration overrides, and partially staged files. Use when a project using hk has a hook failure or a step runs on the wrong files.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/hk-debug/SKILL.md"
+ ],
+ "procedure": [
+  "skills/hk-debug/SKILL.md"
+ ],
+ "judgment": [
+  "skills/hk-debug/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/hk-debug/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/hk-debug/SKILL.md"
+ }
+}

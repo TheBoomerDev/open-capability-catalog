@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "smithy-lang",
+ "id": "smithy-docs-navigator",
+ "version": "1.0.0",
+ "name": "smithy-docs-navigator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/smithy-lang/smithy",
+  "commit": "3109c8e7815d26375dc8f123afc6edff31f8defc",
+  "path": "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Answer any Smithy question from the authoritative source instead of memory or a lossy web-fetch. Use whenever a task involves Smithy - writing, reading, reviewing, or fixing a Smithy model; the IDL syntax or grammar; a trait's exact rules (@length, @pattern, @range, @required, @http, @paginated, etc.); selectors; shapes, resources, operations, or services; HTTP bindings, protocols, or auth; whether a model change is backward compatible; or which code generator to use for a target language. Reads the published llms.txt index and the canonical source file of each page (`.rst` or `.md`), instead of a lossy web-fetch. Trigger phrases include \"in Smithy\", \"Smithy model\", \"smithy.io\", \"what does the Smithy spec say\", \"how do I define ... in Smithy\", \"is this a breaking change\", \"which Smithy codegen\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+ ],
+ "procedure": [
+  "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+ ],
+ "judgment": [
+  "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "smithy-agent-skills/src/main/resources/skills/core/smithy-docs-navigator/SKILL.md"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-data-manage",
+ "version": "1.0.0",
+ "name": "platform-data-manage",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md"
+ },
+ "family": {
+  "purpose": "Salesforce data operations with 130-point scoring. Use to create, update, delete, bulk import/export, generate test data, and clean up org records via sf CLI and anonymous Apex. TRIGGER on creating test data, bulk import/export, sf data CLI commands, data-factory patterns for Apex tests, or seeding/cleaning org records. DO NOT TRIGGER for SOQL query writing only (use platform-soql-query), Apex test execution (use platform-apex-test-run), or metadata deployment (use platform-metadata-deploy).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for SOQL query writing only (use platform-soql-query), Apex test execution (use platform-apex-test-run), or metadata deployment (use platform-metadata-deploy)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/anonymous-apex-guide.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/bulk-operations-guide.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/bulk-testing-example.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/cleanup-rollback-example.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/cleanup-rollback-guide.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/crud-workflow-example.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/governor-limits-reference.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/orchestration.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/relationship-query-examples.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/sf-cli-data-commands.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/soql-relationship-guide.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/test-data-best-practices.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/test-data-factory-usage.md",
+  "plugins/builder/salesforce-development/skills/platform-data-manage/references/test-data-patterns.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-development/skills/platform-data-manage/SKILL.md"
+ },
+ "related": [
+  "salesforce-platform-custom-field-generate",
+  "salesforce-platform-metadata-deploy",
+  "salesforce-platform-soql-query"
+ ]
+}

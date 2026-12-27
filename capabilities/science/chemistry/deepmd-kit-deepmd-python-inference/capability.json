@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "deepmodeling",
+ "id": "deepmd-kit-deepmd-python-inference",
+ "version": "1.0.0",
+ "name": "deepmd-python-inference",
+ "kind": "skill",
+ "license": "LGPL-3.0-or-later",
+ "origin": {
+  "repository": "https://github.com/deepmodeling/deepmd-kit",
+  "commit": "7405bd8ce1d07720dabf90c5bdd407f8022828a9",
+  "path": "skills/deepmd-python-inference/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run Python inference with DeePMD-kit models using the DeepPot API. Use when the user wants to load a checkpoint, frozen model (.pb or .pth), DPA4/SeZM AOTInductor deployment archive (.pt2), or built-in pretrained model in Python; predict energy/force/virial; evaluate supported descriptors; calculate model deviation; or use `dp test` against labeled data.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/deepmd-python-inference/SKILL.md"
+ ],
+ "procedure": [
+  "skills/deepmd-python-inference/SKILL.md"
+ ],
+ "judgment": [
+  "skills/deepmd-python-inference/SKILL.md",
+  "skills/deepmd-python-inference/references/dpa4-freeze-policy.md",
+  "skills/deepmd-python-inference/references/held-out-evaluation.md",
+  "skills/deepmd-python-inference/references/model-artifacts.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires deepmd-kit installed with the backend required by the selected model artifact."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/deepmd-python-inference/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/deepmd-python-inference/SKILL.md"
+ }
+}

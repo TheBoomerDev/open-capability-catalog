@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-cloudfront",
+ "version": "1.0.0",
+ "name": "cloudfront",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md"
+ },
+ "family": {
+  "purpose": "Configures Amazon CloudFront content delivery across six workflows: when to use CloudFront and how it fits with AWS WAF, Shield, CloudFront Functions, Lambda@Edge, Route 53, and origins (creating a distribution, caching, and Flat Rate Pricing (FRP) versus pay-as-you-go pricing); managing custom-domain TLS certificates (ACM in us-east-1); configuring multi-tenant distributions; protecting origins with origin access control (OAC), VPC origins, and origin mutual TLS (mTLS); securing content with signed URLs and cookies, geographic restrictions, viewer mutual TLS, and edge token validation; and observing traffic with standard and real-time logs. Applicable when the customer wants to put CloudFront in front of content, choose pricing, lock an origin, restrict who can view content, or analyze logs. Not applicable for the Route 53 DNS side of a CloudFront custom domain or failover between distributions, or for pure-Route 53 DNS work (see the route53 skill).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/cloudfront-observability.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/managing-certificates-with-cloudfront.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/multi-tenant-distributions.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/protecting-your-origins.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/securing-your-content.md",
+  "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/references/when-to-use-cloudfront.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/networking-and-content-delivery-skills/cloudfront/SKILL.md"
+ }
+}

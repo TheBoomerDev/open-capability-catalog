@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "kubeshark",
+ "id": "kubeshark-install",
+ "version": "1.0.0",
+ "name": "install",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/kubeshark/kubeshark",
+  "commit": "b0543976f3130e73fd72bbf390cc3f7161b77e67",
+  "path": "skills/install/SKILL.md"
+ },
+ "family": {
+  "purpose": "Kubeshark installation and deployment skill. Use this skill whenever the user wants to install Kubeshark, deploy Kubeshark to a Kubernetes cluster, set up Kubeshark, configure Kubeshark helm values, generate a Kubeshark config file, customize Kubeshark deployment, troubleshoot Kubeshark installation, upgrade Kubeshark, uninstall Kubeshark, or manage the Kubeshark Helm release. Also trigger when the user mentions \"kubeshark tap\", \"kubeshark clean\", \"helm install kubeshark\", \"get kubeshark running\", \"set up traffic capture\", \"deploy kubeshark\", \"kubeshark not starting\", \"kubeshark pods not ready\", \"configure namespaces\", \"persistent storage\", \"cloud storage for snapshots\", \"kubeshark ingress\", \"kubeshark auth\", \"kubeshark SAML\", \"kubeshark license\", \"kubeshark config\", \"custom helm values\", \"kubeshark on EKS/GKE/AKS\", \"kubeshark on OpenShift\", \"kubeshark on KinD/minikube/k3s\", \"air-gapped\", \"offline install\", or any request related to getting Kubeshark installed, configured, and running in a Kubernetes cluster.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/install/SKILL.md"
+ ],
+ "procedure": [
+  "skills/install/SKILL.md"
+ ],
+ "judgment": [
+  "skills/install/SKILL.md",
+  "skills/install/references/cloud-storage.md",
+  "skills/install/references/helm-values.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/install/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/install/SKILL.md"
+ }
+}

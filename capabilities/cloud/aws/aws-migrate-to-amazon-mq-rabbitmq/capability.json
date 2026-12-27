@@ -1,0 +1,86 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-migrate-to-amazon-mq-rabbitmq",
+ "version": "1.0.0",
+ "name": "migrate-to-amazon-mq-rabbitmq",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans and runs a migration from ActiveMQ (self-managed or Amazon MQ for ActiveMQ) with JMS client applications, or from a self-managed RabbitMQ cluster, to Amazon MQ for RabbitMQ, stage by stage with the user's approval. Assesses an activemq.xml, a RabbitMQ definitions export, client code or a description and returns a Yes, No or Maybe verdict; plans the target (definitions.json, CreateBroker parameters, sizing, monthly cost); creates the broker only after explicit approval; rewrites the client connection layer; writes a test plan and a cutover runbook. Use when the user asks whether or how to migrate off ActiveMQ, OpenWire or JMS workloads to RabbitMQ or Amazon MQ for RabbitMQ, or an on-premises RabbitMQ cluster to Amazon MQ, what would block it, what it costs, how to change JMS or AMQP client code, or when to retire or delete the old broker once migrated. Not for choosing a service, a new app's broker or ActiveMQ version upgrades; use aws-messaging-and-streaming. Non-JMS ActiveMQ clients are out of scope.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for choosing a service, a new app's broker or ActiveMQ version upgrades; use aws-messaging-and-streaming."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/assess.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/best-practices.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/broker-parameters.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/client-quirks.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/config-surfaces.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/cutover.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/decisions-format.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/feedback.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/jms-compatibility.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/migrate-clients.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/monitoring.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/plan.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/provision.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/rabbitmq-source.md",
+  "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/references/validate.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/analytics-skills/migrate-to-amazon-mq-rabbitmq/SKILL.md"
+ }
+}

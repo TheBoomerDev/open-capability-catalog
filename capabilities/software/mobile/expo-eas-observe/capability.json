@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "expo",
+ "id": "expo-eas-observe",
+ "version": "1.0.0",
+ "name": "eas-observe",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/expo/skills",
+  "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+  "path": "plugins/expo/skills/eas-observe/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for anything related to EAS Observe - adding `expo-observe` to an Expo project (ObserveRoot/AppMetricsRoot, markInteractive, useObserve, ObserveInteractiveMarker, the Expo Router / React Navigation integrations for per-route metrics, the expo-image and Reanimated integrations, `Observe.logEvent` events, error reporting via ObserveErrorBoundary and `Observe.reportError`, native crashes, source map and iOS dSYM upload for symbolication, network traces, and config such as sampleRate, errorSampleRate and networkTraces), querying via the EAS CLI (`eas observe:metrics-summary`, `observe:metrics`, `observe:routes`, `observe:events`, `observe:session`, `observe:versions`, `observe:errors`, `observe:traces`, `observe:trace`, `observe:event`) or the Expo MCP `observe_*` tools, interpreting the results (cold/warm launch, TTR, TTI, navigation TTR, update download, and the TTI frameRate/device/network params for slow startups), or shipping an Observe integration inside a third-party package.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/expo/skills/eas-observe/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/expo/skills/eas-observe/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/expo/skills/eas-observe/SKILL.md",
+  "plugins/expo/skills/eas-observe/references/library-integrations.md",
+  "plugins/expo/skills/eas-observe/references/metrics.md",
+  "plugins/expo/skills/eas-observe/references/queries.md",
+  "plugins/expo/skills/eas-observe/references/setup.md",
+  "plugins/expo/skills/eas-observe/references/third-party.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/expo/skills/eas-observe/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/expo/skills/eas-observe/SKILL.md"
+ }
+}

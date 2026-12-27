@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cloudposse",
+ "id": "atmos-auth",
+ "version": "1.0.0",
+ "name": "atmos-auth",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cloudposse/atmos",
+  "commit": "a2d62f2acb3e34d2afe83a8f49910b81cc802f97",
+  "path": "agent-skills/skills/atmos-auth/SKILL.md"
+ },
+ "family": {
+  "purpose": "Authentication and identity management: providers (SSO/SAML/OIDC/GCP/Atmos Pro), identities, keyring, identity chaining, login/exec/shell/console, AWS credential_process (consume helpers, serve the AWS CLI), and github/sts for private GitHub access",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/skills/atmos-auth/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/skills/atmos-auth/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/skills/atmos-auth/SKILL.md",
+  "agent-skills/skills/atmos-auth/references/aws-credential-process.md",
+  "agent-skills/skills/atmos-auth/references/azure-acr-integration.md",
+  "agent-skills/skills/atmos-auth/references/azure-aks-integration.md",
+  "agent-skills/skills/atmos-auth/references/commands-reference.md",
+  "agent-skills/skills/atmos-auth/references/providers-and-identities.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-github-token",
+   "description": "Environment variable `GITHUB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/skills/atmos-auth/SKILL.md"
+  },
+  {
+   "concept": "env-github-token",
+   "resolved_by": "requirement:env-github-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/skills/atmos-auth/SKILL.md"
+ },
+ "related": [
+  "atmos-ci"
+ ]
+}

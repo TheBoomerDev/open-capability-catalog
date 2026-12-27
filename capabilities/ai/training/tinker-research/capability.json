@@ -1,0 +1,97 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "thinking-machines-lab",
+ "id": "tinker-research",
+ "version": "1.0.0",
+ "name": "research",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/thinking-machines-lab/tinker-cookbook",
+  "commit": "0602d28e1fd9e2f97384c1e1e77bd161c9a07fb6",
+  "path": "skills/research/SKILL.md"
+ },
+ "family": {
+  "purpose": "Conduct post-training research for LLMs using the Tinker API — replicate paper results, explore new training ideas, run and monitor experiments, and document findings. Use this skill whenever the user wants to do research, replicate experiments from a paper or repo, investigate training hypotheses, run experiment sweeps, explore post-training techniques (SFT, RL, DPO, distillation, etc.), set up training, write training code, choose a model, tune hyperparameters, manage checkpoints, export weights, or analyze training logs — even if they just say \"try this idea\" or \"let's see what happens if...\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/research/SKILL.md"
+ ],
+ "procedure": [
+  "skills/research/SKILL.md"
+ ],
+ "judgment": [
+  "skills/research/SKILL.md",
+  "skills/research/references/cli.md",
+  "skills/research/references/dev.md",
+  "skills/research/references/distillation.md",
+  "skills/research/references/hyperparams.md",
+  "skills/research/references/models.md",
+  "skills/research/references/ops.md",
+  "skills/research/references/preferences.md",
+  "skills/research/references/rl.md",
+  "skills/research/references/sdk.md",
+  "skills/research/references/sft.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-hf-token",
+   "description": "Environment variable `HF_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "env-tinker-api-key",
+   "description": "Environment variable `TINKER_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-wandb-api-key",
+   "description": "Environment variable `WANDB_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/research/SKILL.md"
+  },
+  {
+   "concept": "env-hf-token",
+   "resolved_by": "requirement:env-hf-token"
+  },
+  {
+   "concept": "env-tinker-api-key",
+   "resolved_by": "requirement:env-tinker-api-key"
+  },
+  {
+   "concept": "env-wandb-api-key",
+   "resolved_by": "requirement:env-wandb-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/research/SKILL.md"
+ }
+}

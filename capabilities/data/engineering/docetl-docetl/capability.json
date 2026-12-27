@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ucbepic",
+ "id": "docetl-docetl",
+ "version": "1.0.0",
+ "name": "docetl",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ucbepic/docetl",
+  "commit": "a01389b924eba0958f15a4a1601b44cd3b14c0d6",
+  "path": "docetl/skills/docetl/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build and run LLM- and decision-model-powered data processing pipelines with DocETL. Use when users say \"docetl\", want to analyze unstructured data, process documents, extract information, classify/route/score rows with decision models (like TypeSafe Jev), or run ETL tasks on text. Helps with data collection, pipeline creation, execution, and optimization.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "docetl/skills/docetl/SKILL.md"
+ ],
+ "procedure": [
+  "docetl/skills/docetl/SKILL.md"
+ ],
+ "judgment": [
+  "docetl/skills/docetl/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-anthropic-api-key",
+   "description": "Environment variable `ANTHROPIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-azure-api-key",
+   "description": "Environment variable `AZURE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-typesafe-api-key",
+   "description": "Environment variable `TYPESAFE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "docetl/skills/docetl/SKILL.md"
+  },
+  {
+   "concept": "env-anthropic-api-key",
+   "resolved_by": "requirement:env-anthropic-api-key"
+  },
+  {
+   "concept": "env-azure-api-key",
+   "resolved_by": "requirement:env-azure-api-key"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  },
+  {
+   "concept": "env-typesafe-api-key",
+   "resolved_by": "requirement:env-typesafe-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "docetl/skills/docetl/SKILL.md"
+ }
+}

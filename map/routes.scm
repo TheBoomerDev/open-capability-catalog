@@ -19,7 +19,7 @@ review-code: review pr, pull request, review my branch, before merging, code rev
 classify-change-risk: how risky is this change, does this pull request need a human review, risk level of a branch before merging; cómo de arriesgado es este cambio, necesita revisión humana este pull request, nivel de riesgo de una rama antes de fusionar
 
 # software/debugging
-debug-root-cause: bug, broken, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky, it closes by itself, it used to work and now it does not, only fails on some computers, it gives an error and I do not know why, the numbers come out wrong, find out why this fails; bug, falla, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar, se cierra solo, antes iba y ahora no, solo falla en algunos ordenadores, da error y no sé por qué, los números salen mal, averigua por qué falla esto
+debug-root-cause: bug, broken, compiler errors, it does not compile, the build fails, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky, it closes by itself, it used to work and now it does not, only fails on some computers, it gives an error and I do not know why, the numbers come out wrong, find out why this fails; bug, falla, errores de compilación, no compila, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar, se cierra solo, antes iba y ahora no, solo falla en algunos ordenadores, da error y no sé por qué, los números salen mal, averigua por qué falla esto
 
 # software/maintenance
 simplify-code: messy code, hard to read, refactor, duplicated code, clean up code, too complicated, the same code is repeated in many places, a huge file nobody wants to touch, make this easier to understand, tidy this up without changing what it does; código complicado, enrevesado, difícil de leer, refactorizar, duplicado, limpiar código, el mismo código repetido en muchos sitios, un archivo enorme que nadie quiere tocar, haz esto más fácil de entender, ordena esto sin cambiar lo que hace
@@ -27,7 +27,7 @@ migrate-and-retire: retire an endpoint, deprecate, remove old version, migrate v
 connect-or-retire: dead code, unused code, nobody uses it, half finished features, is this still being used by anyone, can I delete this file; código muerto, nadie lo usa, sin usar, funciones a medias, qué sobra, esto lo usa alguien todavía, puedo borrar este archivo
 
 # software/comprehension
-map-code: code map, understand the repository, what breaks if I change, who calls this function, dependencies between files, avoid re-reading code, codegraph, graphify, acm, hcm, I just joined and need to find my way around the code, where is this handled, what depends on this, give me a tour of the project, how does this part work; mapa del código, entender el repositorio, qué se rompe si cambio, quién llama a esta función, dependencias entre archivos, no releer el código, por dónde empiezo en este proyecto, codegraph, graphify, acm, hcm, acabo de llegar y necesito orientarme en el código, dónde se hace esto, qué depende de esto, enséñame cómo está montado el proyecto, cómo funciona esta parte
+map-code: code map, understand the repository, summarise the architecture of this codebase, analyse this codebase, what breaks if I change, who calls this function, dependencies between files, avoid re-reading code, codegraph, graphify, acm, hcm, I just joined and need to find my way around the code, where is this handled, what depends on this, give me a tour of the project, how does this part work; mapa del código, entender el repositorio, resume la arquitectura de este código, qué se rompe si cambio, quién llama a esta función, dependencias entre archivos, no releer el código, por dónde empiezo en este proyecto, codegraph, graphify, acm, hcm, acabo de llegar y necesito orientarme en el código, dónde se hace esto, qué depende de esto, enséñame cómo está montado el proyecto, cómo funciona esta parte
 repo-overview: how many lines of code, what languages does this repository use, how big is this project, largest files; cuántas líneas de código, qué lenguajes usa este repositorio, cómo de grande es este proyecto, ficheros más grandes
 code-outline: list the functions of this file, classes and methods with line numbers, where is this function defined, structure of a large source file; lista las funciones de este fichero, clases y métodos con su línea, dónde se define esta función, estructura de un fichero de código grande
 
@@ -104,6 +104,7 @@ route-capabilities: which skill to use, what should I load, choose the right ski
 # agents/context
 manage-context: window fills up, context is full, forgets what I said, compact, uses too many tokens, after a while the assistant gets confused, it loses the thread; se llena la ventana, contexto lleno, olvida lo que le dije, compactar, gasta muchos tokens, al cabo de un rato el asistente se lía, pierde el hilo
 hand-off-and-resume: continue tomorrow, continue in another session, handoff, resume work, where did we leave off, I will continue tomorrow and do not want to explain everything again, pass this on to a colleague; seguir mañana, continuar en otra sesión, traspaso, retomar el trabajo, dónde lo dejamos, mañana sigo y no quiero explicarlo todo otra vez, pásale esto a un compañero
+savia-command-context-load: load the context of the last session at the start, load context; cargar contexto al empezar, cargar el contexto de la última sesión
 prune-instructions: huge claude.md, too many rules, very long prompt, ignores instructions, my instructions are so long that it skips some; claude.md enorme, demasiadas reglas, prompt muy largo, ignora las instrucciones, mis instrucciones son tan largas que se salta algunas
 detect-missing-criterion: everyone does it differently, reviewers disagree, a rule is missing; cada uno lo hace distinto, revisores no coinciden, falta una norma
 
@@ -166,6 +167,7 @@ operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, 
 review-infrastructure-change: terraform plan, terraform wants to delete, infrastructure change, drift, bicep, the script is going to destroy servers, is it right to apply this; terraform plan, terraform va a borrar, cambio de infraestructura, deriva, bicep, el script va a destruir servidores, está bien aplicar esto
 
 # operations/delivery
+savia-command-pipeline-run: deploy to production, run the pipeline, put this version live; desplegar en producción, lanzar el pipeline, subir esta versión a producción
 savia-command-pipeline-create: every change should go to production by itself, automatic deployment, continuous integration pipeline; que cada cambio llegue solo a producción, despliegue automático, integración continua
 
 # operations/observability
@@ -256,6 +258,7 @@ blender-core: blender, 3d scene, render, 3d modelling, 3d animation, make a ball
 # design/games
 gamedev-unity-csharp-scripting: unity game, unity script; juego en unity, script de unity
 gamedev-godot-gdscript: godot game, gdscript; juego en godot, gdscript
+sprite-forge-generate2dsprite: draw the sprites, sprite sheet for a character, pixel art for my game; dibujar los sprites, hoja de sprites de un personaje, pixel art para mi juego
 gamedev-prototype-fast: make a video game, game prototype; hacer un videojuego, prototipo de juego
 
 # design/desktop
@@ -492,3 +495,6 @@ distill-documents: summarise this report, what was decided in the meeting, the k
 audit-continuous-integration: the ci pipeline takes forty minutes, github actions minutes are used up, nobody waits for the ci checks any more; el pipeline de ci tarda cuarenta minutos, se nos acaban los minutos de github actions, ya nadie espera a las comprobaciones de ci
 stand-in-for-external-services: test the payment gateway without charging anyone, simulate the webhook, tests without the provider's keys; probar la pasarela de pago sin cobrar a nadie, simular el webhook, pruebas sin las claves del proveedor
 resolve-time-window: which dates is last quarter exactly, from which date to which date is last week; qué fechas son exactamente el trimestre pasado, de qué fecha a qué fecha va la semana pasada
+
+# delivery/collaboration
+savia-command-savia-send: send a message to a colleague, direct message to someone on the team; mandar un mensaje a un compañero, mensaje directo a alguien del equipo

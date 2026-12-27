@@ -1,0 +1,124 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "0x0funky",
+ "id": "sprite-forge-generate2dmap",
+ "version": "1.0.0",
+ "name": "generate2dmap",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/0x0funky/agent-sprite-forge",
+  "commit": "d8a39eb98e0ce78d101f70b383ac660b5221348b",
+  "path": "skills/generate2dmap/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plan and build 2D game maps and scenes - top-down and side-scrolling levels, tilemaps, prop packs, parallax backgrounds, HD-2D plates; living maps from above with wind, water and lamps, side views with real depth and HD-2D battles on a lit stage (pictures, film, a page to play) - with collision and reachability checks, environment motion, a playable HTML preview and export to Tiled, Godot 4 or LDtk. Map art (terrain, tiles, props, plates, parallax layers) is image generation by default, through generate2dmedia route_media.py (the API when a key is configured, else the local Codex, Antigravity or Grok CLI); map data (layout, collision, exits, spawns) is written as data. Use for any map, level, room, scene, background, terrain or prop-kit request. Not for characters, creatures, items or FX (generate2dsprite), character animation (video2dsprite), code-drawn tiles or maps (codeart2d, only on request) or calling an image or video API by itself (generate2dmedia).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for characters, creatures, items or FX (generate2dsprite), character animation (video2dsprite), code-drawn tiles or maps (codeart2d, only on request) or calling an image or video API by itself (generate2dmedia)."
+  ]
+ },
+ "semantics": [
+  "skills/generate2dmap/SKILL.md"
+ ],
+ "procedure": [
+  "skills/generate2dmap/SKILL.md"
+ ],
+ "judgment": [
+  "skills/generate2dmap/SKILL.md",
+  "skills/generate2dmap/references/background-scenes.md",
+  "skills/generate2dmap/references/engine-maps.md",
+  "skills/generate2dmap/references/hd2d-battle.md",
+  "skills/generate2dmap/references/hd2d-game.md",
+  "skills/generate2dmap/references/hd2d-plates.md",
+  "skills/generate2dmap/references/hd2d-presentation.md",
+  "skills/generate2dmap/references/hd2d-stage.md",
+  "skills/generate2dmap/references/layered-map-contract.md",
+  "skills/generate2dmap/references/map-presets.md",
+  "skills/generate2dmap/references/map-strategies.md",
+  "skills/generate2dmap/references/own-look.md",
+  "skills/generate2dmap/references/parallax-backgrounds.md",
+  "skills/generate2dmap/references/prop-pack-contract.md",
+  "skills/generate2dmap/references/scene-preview.md",
+  "skills/generate2dmap/references/side-scroll-scenes.md",
+  "skills/generate2dmap/references/side-view.md",
+  "skills/generate2dmap/references/top-down.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-ark-api-key",
+   "description": "Environment variable `ARK_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-gemini-api-key",
+   "description": "Environment variable `GEMINI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-xai-api-key",
+   "description": "Environment variable `XAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/generate2dmap/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-ark-api-key",
+   "resolved_by": "requirement:env-ark-api-key"
+  },
+  {
+   "concept": "env-gemini-api-key",
+   "resolved_by": "requirement:env-gemini-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  },
+  {
+   "concept": "env-xai-api-key",
+   "resolved_by": "requirement:env-xai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/generate2dmap/SKILL.md"
+ },
+ "related": [
+  "sprite-forge-generate2dsprite",
+  "sprite-forge-video2dsprite"
+ ]
+}

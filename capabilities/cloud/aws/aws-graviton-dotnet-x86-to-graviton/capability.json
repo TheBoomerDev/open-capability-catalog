@@ -1,0 +1,89 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-graviton-dotnet-x86-to-graviton",
+ "version": "1.0.0",
+ "name": "dotnet-x86-to-graviton",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/aws/aws-graviton-getting-started",
+  "commit": "f3bf583f7c63781ea9578cefaf1228cf4eff20dc",
+  "path": "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md"
+ },
+ "family": {
+  "purpose": "Validates .NET application compatibility with AWS Graviton (ARM64) architecture by checking, by content, that every resolved NuGet package (including transitive) ships an aarch64 native file for each target runtime identifier and the target's C library, glibc, libstdc++ and page size, and by checking committed native files, P/Invoke loads, x86 intrinsics, x64 project settings, Dockerfiles, Lambda descriptors and Windows-only APIs. Performs static analysis, applies ARM64-required package, code and build fixes (including the move from Windows or .NET Framework to modern .NET on Linux, after approval), documents Graviton runtime recommendations, and validates builds, publish outputs, tests and startup on ARM64. Supports PackageReference, central package management, lock files, packages.config and Paket. Use whenever a .NET workload is to run on Graviton (arm64), to assess or migrate it, even if the skill is not named; also for diagnosing DllNotFoundException and other native-library failures on arm64.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md"
+ ],
+ "procedure": [
+  "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md"
+ ],
+ "judgment": [
+  "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/agent-scope-boundaries.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/documentation-standards.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/nuget-native-assets.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/package-management-mapping.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/phase1-static-analysis.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/phase2-resolution.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/phase3-validation.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/skill-config.template.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/skill-configuration.md",
+  "tools/skills/migration/dotnet-x86-to-graviton/references/windows-to-linux.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "tools/skills/migration/dotnet-x86-to-graviton/SKILL.md"
+ }
+}

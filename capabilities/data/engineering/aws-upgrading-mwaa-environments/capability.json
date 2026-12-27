@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-upgrading-mwaa-environments",
+ "version": "1.0.0",
+ "name": "upgrading-mwaa-environments",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md"
+ },
+ "family": {
+  "purpose": "Upgrades an MWAA environment to a newer Airflow version — within 2.x, within 3.x, or across the 2.x-to-3.x boundary. Computes the version-jump path, inserting the 2.11.x stepping-stone and Python-transition step when needed. Chooses an approach by whether run history and the same environment (URL/ARN) must be kept: a new-environment upgrade (blue-green), a rehearsed in-place upgrade (test copy first), or a direct in-place upgrade. Runs Ruff scans for 3.x moves and standard-library checks for Python-line changes, plus Docker validation, batched deployment, and switchover. Saves a resumable upgrade plan. Triggers on: upgrade MWAA, upgrade Airflow, migrate to Airflow 3, MWAA Airflow 3, Airflow 2 to 3, preserve Airflow history, keep same MWAA environment, blue-green cutover, validation environment before cutover. Not for authoring new DAGs (authoring-mwaa-workflow), debugging unrelated DAG failures (debugging-mwaa-workflow), or MWAA Serverless YAML workflows (provisioned Python DAGs only).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for authoring new DAGs (authoring-mwaa-workflow), debugging unrelated DAG failures (debugging-mwaa-workflow), or MWAA Serverless YAML workflows (provisioned Python DAGs only)."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/airflow2-to-3-checklist.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/airflow2-to-3-quick-reference.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/discovery-preflight.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/docker-validation.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/mwaa-version-matrix.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/plan-materialization.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/python-stdlib-check.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/strategy-blue-green-fresh.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/strategy-inplace-direct.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/strategy-inplace-green-validated.md",
+  "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/references/upgrade-engine.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-data-analytics/skills/upgrading-mwaa-environments/SKILL.md"
+ }
+}

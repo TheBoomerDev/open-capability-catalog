@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-price-instrument",
+ "version": "1.0.0",
+ "name": "matlab-price-instrument",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md"
+ },
+ "family": {
+  "purpose": "Price financial instruments in MATLAB using the Financial Instruments Toolbox. Route to the appropriate numerical method reference based on the user's request: Monte Carlo simulation (AssetMonteCarlo, IRMonteCarlo, RoughVolMonteCarlo), FFT / Numerical Integration (Vanilla European options), or Interest-Rate Trees (option-embedded bonds with IRTree). Use when the user asks to price financial instruments or compute Greeks using any of these methods. Use one of the following models depending on the pricing method and instrument: Black-Scholes, Bachelier, Heston, Bates, Merton, Hull-White, Black-Karasinski, Black-Derman-Toy, Cox-Ingersoll-Ross, Linear Gaussian 2 Factor (G2PP), Brace-Gatarek-Musiela (BGM), SABR-BGM, RoughBergomi, RoughHeston.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/embedded-bond-tree.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/monte-carlo.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/monte-carlo/asset-monte-carlo.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/monte-carlo/ir-monte-carlo.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/ni-fft.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/ni-fft/bates-legacy-api.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/ni-fft/heston-legacy-api.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/ni-fft/legacy-api-shared.md",
+  "skills-catalog/computational-finance/matlab-price-instrument/references/ni-fft/merton-legacy-api.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/computational-finance/matlab-price-instrument/SKILL.md"
+ }
+}

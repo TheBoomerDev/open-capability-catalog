@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-migrating-hive-tables-to-s3-tables",
+ "version": "1.0.0",
+ "name": "migrating-hive-tables-to-s3-tables",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrates a Glue Data Catalog Hive table (Parquet) into Amazon S3 Tables as managed Iceberg using the native S3 Tables migration API (StartTableMigration, SyncTableMigration, CompleteTableMigration), a managed service call, not a self-run CTAS, Glue, or EMR job. The source is a Hive table; an Iceberg source is never in scope, even when the destination is S3 Tables. Covers plan review, migrate, sync, complete, and validate. Same-account, same-region, Glue Hive Parquet source only. Use when the request asks to migrate or import a Hive table into S3 Tables, or names the native migration API. Not applicable to converting a self-managed or standard Iceberg table into S3 Tables (ingesting-into-data-lake covers that), self-run CTAS/Glue-ETL/Spark migrations (ingesting-into-data-lake), or creating empty tables (creating-data-lake-table).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/api-setup.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/iam-roles.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/lifecycle.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/preflight.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/troubleshooting.md",
+  "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/references/validation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/analytics-skills/migrating-hive-tables-to-s3-tables/SKILL.md"
+ }
+}

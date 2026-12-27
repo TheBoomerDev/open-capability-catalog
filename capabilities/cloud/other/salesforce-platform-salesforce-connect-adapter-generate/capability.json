@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-salesforce-connect-adapter-generate",
+ "version": "1.0.0",
+ "name": "platform-salesforce-connect-adapter-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Custom Apex adapter generation for Salesforce Connect — connects any external REST API to Salesforce as live, queryable External Objects without ETL or copying. TRIGGER when: connecting a non-standard external API, writing a DataSource.Provider/Connection or a `.cls`/`.cls-meta.xml` custom adapter class, adding a `.namedCredential-meta.xml` for the adapter's callout, surfacing external data as records, \"custom adapter\", \"ExternalId field\", \"DataSource namespace\", or whether custom Apex fits. DO NOT TRIGGER when: a standard adapter is already configured (OData, Snowflake), for copy/bulk-sync (use platform-data-manage), or for Apex callouts outside Connect (use platform-apex-generate or integration-connectivity-generate).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: a standard adapter is already configured (OData, Snowflake), for copy/bulk-sync (use platform-data-manage), or for Apex callouts outside Connect (use platform-apex-generate or integration-connectivity-generate)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md",
+  "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/references/official-examples.md",
+  "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/references/scenarios.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/integration/skills/platform-salesforce-connect-adapter-generate/SKILL.md"
+ }
+}

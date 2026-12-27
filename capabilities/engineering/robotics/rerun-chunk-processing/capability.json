@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rerun-io",
+ "id": "rerun-chunk-processing",
+ "version": "1.0.0",
+ "name": "rerun-chunk-processing",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/rerun-io/rerun",
+  "commit": "99ed9a2b53b06d32d2f636f00e59bc7e3ca1614f",
+  "path": "skills/rerun-chunk-processing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Core mechanics of the Rerun Chunk Processing API (rerun.chunk) — LazyChunkStream pipelines, Chunk, lenses (MutateLens/DeriveLens/Selector), RrdReader, writing optimized RRDs. Read BEFORE writing any ingestion/conversion/preprocessing code (convert an MCAP, build a recording from a dataset, preprocess an .rrd, port an old converter): it mandates reader+lens pipelines and steers away from hand-built chunks — no Chunk.from_columns for data a reader/lens can produce, no per-message rr.log, no manual pa.array assembly. Source-specific knowledge lives in the importer skills (rerun-mcap, rerun-robot-model, rerun-parquet, rerun-mp4, rerun-lerobot); read rerun-data-model first to decide what the data should become.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/rerun-chunk-processing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rerun-chunk-processing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rerun-chunk-processing/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rerun-chunk-processing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rerun-chunk-processing/SKILL.md"
+ }
+}

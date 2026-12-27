@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-diagnosing-experiment-health",
+ "version": "1.0.0",
+ "name": "diagnosing-experiment-health",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/experiments/skills/diagnosing-experiment-health/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs diagnostics and a health check on one PostHog experiment: its setup, exposures, results and changes during the run. Covers 0 exposures, sample ratio mismatch, lost or uneven exposures, users in multiple variants, identity faults, who the experiment counts, significance traps (peeking, A/A, 'target reached', Bayesian vs Frequentist, sequential, CUPED), mid-run edits, pause and freeze, and survey follow-up. TRIGGER when: user asks 'is my experiment healthy / set up right / biased?' or 'why 0 exposures?', asks why it counts different people than their insight, mentions the bias or mismatch warning, an uneven split, significance that flips, numbers that disagree with their SQL, results that changed after an edit, or wants user feedback on an experiment. DO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (use configuring-experiment-rollout) or metrics (use configuring-experiment-analytics), or only asking lifecycle questions (use managing-experiment-lifecycle).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (use configuring-experiment-rollout) or metrics (use configuring-experiment-analytics), or only asking lifecycle questions (use managing-experiment-lifecycle)."
+  ]
+ },
+ "semantics": [
+  "products/experiments/skills/diagnosing-experiment-health/SKILL.md"
+ ],
+ "procedure": [
+  "products/experiments/skills/diagnosing-experiment-health/SKILL.md"
+ ],
+ "judgment": [
+  "products/experiments/skills/diagnosing-experiment-health/SKILL.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/bias-and-skew.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/diagnostic-snapshot.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/empty-experiment.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/interpretation.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/mid-run-changes.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/numbers-vs-sql.md",
+  "products/experiments/skills/diagnosing-experiment-health/references/qualitative-feedback.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/experiments/skills/diagnosing-experiment-health/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/experiments/skills/diagnosing-experiment-health/SKILL.md"
+ }
+}

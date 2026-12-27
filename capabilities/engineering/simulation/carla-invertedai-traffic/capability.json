@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-invertedai-traffic",
+ "version": "1.0.0",
+ "name": "invertedai-traffic",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/python-api/invertedai-traffic/SKILL.md"
+ },
+ "family": {
+  "purpose": "Populates a running CARLA server with Inverted AI traffic — NPC vehicles driven by Inverted AI's learned, real-data driving model over its API instead of the rule-based Traffic Manager. Sets up the API key in a git-ignored .env and the SDK in its own venv, verifies the key, runs a compact co-simulation loop (N cars around a point, traffic lights synced by position, optional CARLA recording), or the full shipped invertedai_traffic.py example (walkers, IAI log and birdview GIF). Use when the user asks for \"Inverted AI\", \"IAI\", \"realistic/learned/human-like traffic\", \"NPCs driven by Inverted AI\", or to compare TM traffic with Inverted AI.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/python-api/invertedai-traffic/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/python-api/invertedai-traffic/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/python-api/invertedai-traffic/SKILL.md",
+  "Skills/python-api/invertedai-traffic/references/invertedai.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-iai-api-key",
+   "description": "Environment variable `IAI_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Linux, Python 3.8-3.12 for the invertedai venv (the pinned SDK forces numpy 1.26), an Inverted AI API key, network access to the Inverted AI API, and a reachable, already-running CARLA server. Traffic lights synced in either direction wherever the Inverted AI map has lights. Tested on CARLA 1.0 (UE 5.8, ue58-dev, Town10HD_Opt) with invertedai 0.0.22 on an academic key."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/python-api/invertedai-traffic/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-iai-api-key",
+   "resolved_by": "requirement:env-iai-api-key"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/python-api/invertedai-traffic/SKILL.md"
+ }
+}

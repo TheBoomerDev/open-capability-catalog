@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-experience-lwc-legacy-migrate",
+ "version": "1.0.0",
+ "name": "experience-lwc-legacy-migrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate legacy Salesforce UI stacks onto modern LWC — Aura → LWC conversion completeness verification and Lightning Out Beta → Lightning Out 2.0 host-page migration. TRIGGER on \"verify Aura to LWC migration completeness\", \"migrate Lightning Out Beta to LO 2.0\", \"upgrade $Lightning.use() to <lightning-out-application>\", \"replace hardcoded LO tokens with OAuth PKCE\", \"write an LO 2.0 host page\", or an external Lightning Out page that stopped rendering; also `.cmp`/`.js-meta.xml` files alongside LWC. DO NOT TRIGGER for the initial Aura-to-LWC conversion (use experience-aura-lwc-migrate), a React-to-LWC migration, or building a new LWC (use experience-lwc-design-generate).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for the initial Aura-to-LWC conversion (use experience-aura-lwc-migrate), a React-to-LWC migration, or building a new LWC (use experience-lwc-design-generate)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/references/aura-to-lwc-completeness-checklist.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/references/lightning-out-2-system-reference.md",
+  "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/references/lightning-out-beta-to-2-migration.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/experience-lwc/skills/experience-lwc-legacy-migrate/SKILL.md"
+ }
+}

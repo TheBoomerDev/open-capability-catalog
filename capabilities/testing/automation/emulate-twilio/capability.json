@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-twilio",
+ "version": "1.0.0",
+ "name": "twilio",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/twilio/SKILL.md"
+ },
+ "family": {
+  "purpose": "Emulated Twilio REST APIs for local development and testing. Use when the user needs to test Twilio Messaging, Verify, Voice, phone numbers, available phone number search, webhooks, status callbacks, inbound SMS simulation, or Twilio SDK integrations without hitting the real Twilio service.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/twilio/SKILL.md"
+ ],
+ "procedure": [
+  "skills/twilio/SKILL.md"
+ ],
+ "judgment": [
+  "skills/twilio/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-twilio-api-key",
+   "description": "Environment variable `TWILIO_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/twilio/SKILL.md"
+  },
+  {
+   "concept": "env-twilio-api-key",
+   "resolved_by": "requirement:env-twilio-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/twilio/SKILL.md"
+ }
+}

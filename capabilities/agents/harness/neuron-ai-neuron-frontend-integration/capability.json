@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neuron-core",
+ "id": "neuron-ai-neuron-frontend-integration",
+ "version": "1.0.0",
+ "name": "neuron-frontend-integration",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neuron-core/neuron-ai",
+  "commit": "0d6a0201b5864350ec66f6acafed501fd5f634b3",
+  "path": "skills/neuron-frontend-integration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Connect a Neuron AI agent to a real frontend that executes tools in the browser — declaring deferred (frontend) tools, building the endpoint that serves a new turn or continues a suspended run, translating tool results and approval decisions coming from the Vercel AI SDK (useChat), the official AG-UI client, or CopilotKit (useFrontendTool, useInterrupt, runtime bridge), and handling partial results, retries, reloads, restarts and errors. Use this skill whenever the user mentions frontend tools, client-side tools, browser tools, DeferredTool, tool results from the frontend, AG-UI, CopilotKit, Vercel AI SDK, useChat, addToolOutput, addToolApprovalResponse, sendAutomaticallyWhen, useFrontendTool, useInterrupt, HttpAgent, AGUIInputTranslator, VercelAIInputTranslator, submitToolResults, submitApprovalDecisions, submitInputs with a frontend payload, or asks which versions of these libraries Neuron supports.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/neuron-frontend-integration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/neuron-frontend-integration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/neuron-frontend-integration/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/neuron-frontend-integration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/neuron-frontend-integration/SKILL.md"
+ }
+}

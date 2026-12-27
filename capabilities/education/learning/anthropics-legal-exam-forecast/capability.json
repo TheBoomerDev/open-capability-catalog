@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "anthropics",
+ "id": "anthropics-legal-exam-forecast",
+ "version": "1.0.0",
+ "name": "exam-forecast",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/anthropics/claude-for-legal",
+  "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+  "path": "law-student/skills/exam-forecast/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze past exams from the same professor to surface patterns — subject weighting, recurring issue-spot traps, favored hypo types, policy-vs-doctrine mix — and forecast likely emphases for the upcoming exam. Use when the user says \"what's on the exam\", \"analyze past exams\", \"predict the exam\", or shares past exams.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "law-student/skills/exam-forecast/SKILL.md"
+ ],
+ "procedure": [
+  "law-student/skills/exam-forecast/SKILL.md"
+ ],
+ "judgment": [
+  "law-student/skills/exam-forecast/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the law of the United States. A qualified lawyer answers for the result."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "law-student/skills/exam-forecast/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "law-student/skills/exam-forecast/SKILL.md"
+ }
+}

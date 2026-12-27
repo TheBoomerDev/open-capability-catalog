@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-dx-org-permission-set-assign",
+ "version": "1.0.0",
+ "name": "dx-org-permission-set-assign",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md"
+ },
+ "family": {
+  "purpose": "ALWAYS USE THIS SKILL to assign permission sets to org users. Assign one or more permission sets to org users using the sf org assign permset command. TRIGGER when the user asks to assign, grant, give, add, or apply permission sets to users, admins, specific orgs, or specific users. Supports granting permissions, giving access, and adding permission sets to default admin or specific users via --on-behalf-of. DO NOT TRIGGER for listing permission sets or checking user permissions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for listing permission sets or checking user permissions."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md",
+  "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/references/cli_flags.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/dx-org-lifecycle/skills/dx-org-permission-set-assign/SKILL.md"
+ }
+}

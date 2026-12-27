@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "romainsimon",
+ "id": "france-commissaire-aux-comptes",
+ "version": "1.0.0",
+ "name": "commissaire-aux-comptes",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/romainsimon/paperasse",
+  "commit": "ae70cb546096eee9afc61bd504e40746ee674266",
+  "path": "commissaire-aux-comptes/SKILL.md"
+ },
+ "family": {
+  "purpose": "Commissaire aux comptes IA pour l'audit des comptes annuels d'entreprises françaises. Applique la démarche NEP en 7 phases : prise de connaissance, contrôle du FEC, vérification du bilan, du compte de résultat, de la balance, de la liasse fiscale, et contrôles transversaux. Émet une opinion motivée sur la fiabilité des comptes avec rapport structuré. Triggers: audit, commissaire aux comptes, CAC, certification, comptes annuels, validation comptes, révision comptable, statutory audit",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "commissaire-aux-comptes/SKILL.md"
+ ],
+ "procedure": [
+  "commissaire-aux-comptes/SKILL.md"
+ ],
+ "judgment": [
+  "commissaire-aux-comptes/SKILL.md",
+  "commissaire-aux-comptes/references/normes-nep.md",
+  "commissaire-aux-comptes/references/procedures-detaillees.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "French law and tax only, and they change: check the figures and dates against the official source. It does not replace a chartered accountant, a tax adviser or a notary."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "commissaire-aux-comptes/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "commissaire-aux-comptes/SKILL.md"
+ }
+}

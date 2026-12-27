@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "cudf-spark-udf-benchmark",
+ "version": "1.0.0",
+ "name": "udf-benchmark",
+ "kind": "skill",
+ "license": "CC-BY-4.0 AND Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/cudf-spark",
+  "commit": "f7b19f8b4c0869b8bf33afec524ea94ae5be9d5b",
+  "path": "skills/udf-benchmark/SKILL.md"
+ },
+ "family": {
+  "purpose": "Assists with benchmarking and profiling the performance of an Apache Spark UDF on the GPU. This is step 3 of 3 in the UDF conversion workflow (udf-gen-test -> udf-convert-to-* -> udf-benchmark). Use this skill when you have a CPU UDF and a RapidsUDF or SQL implementation, and need to benchmark the performance of the CPU UDF against the GPU implementation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/udf-benchmark/SKILL.md"
+ ],
+ "procedure": [
+  "skills/udf-benchmark/SKILL.md"
+ ],
+ "judgment": [
+  "skills/udf-benchmark/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/udf-benchmark/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/udf-benchmark/SKILL.md"
+ }
+}

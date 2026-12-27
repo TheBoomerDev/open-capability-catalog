@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-billing-and-cost-management",
+ "version": "1.0.0",
+ "name": "aws-billing-and-cost-management",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyze AWS costs, find savings, manage budgets, evaluate Savings Plans and Reserved Instances, right-size EC2/Lambda/RDS/EBS with Compute Optimizer, look up service pricing, query CUR with Athena, detect cost anomalies, scope costs to billing views, and monitor Free Tier usage. Triggers on: AWS bill, cost analysis, reduce spend, savings plan, reserved instance, right-size, budget alert, cost optimization, pricing, free tier, cost anomaly, CUR, cost audit, billing view, billing view ARN.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/budgets.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/cost-audit.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/cost-explorer.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/cost-optimization-hub.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/cur-athena.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/deterministic-calculations.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/ebs-optimization.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/ec2-rightsizing.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/free-tier.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/lambda-optimization.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/pricing-lookup.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/rds-optimization.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/reserved-instances.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/savings-plans.md",
+  "plugins/aws-core/skills/aws-billing-and-cost-management/references/service-optimization.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-billing-and-cost-management/SKILL.md"
+ }
+}

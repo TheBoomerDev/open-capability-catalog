@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "skforecast",
+ "id": "skforecast-feature-engineering",
+ "version": "1.0.0",
+ "name": "feature-engineering",
+ "kind": "skill",
+ "license": "BSD-3-Clause",
+ "origin": {
+  "repository": "https://github.com/skforecast/skforecast",
+  "commit": "2c13cb1d60529fda7d964e9753435b94f0a681f9",
+  "path": "skills/feature-engineering/SKILL.md"
+ },
+ "family": {
+  "purpose": "Creates features for time series forecasting: calendar features with skforecast's `CalendarFeatures` (cyclical, onehot, or spline encoding) — either delegated to the forecaster via the `calendar_features` parameter or built manually as exog — holiday distance features with `calculate_distance_from_holiday`, rolling statistics with `RollingFeatures`, differencing, and categorical exogenous variables. Use when the user wants to improve model accuracy through feature engineering or asks about exogenous variable creation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/feature-engineering/SKILL.md"
+ ],
+ "procedure": [
+  "skills/feature-engineering/SKILL.md"
+ ],
+ "judgment": [
+  "skills/feature-engineering/SKILL.md",
+  "skills/feature-engineering/references/calendar-features-reference.md",
+  "skills/feature-engineering/references/rolling-stats-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/feature-engineering/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/feature-engineering/SKILL.md"
+ }
+}

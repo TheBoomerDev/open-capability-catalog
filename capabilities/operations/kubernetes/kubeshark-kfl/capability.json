@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "kubeshark",
+ "id": "kubeshark-kfl",
+ "version": "1.0.0",
+ "name": "kfl",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/kubeshark/kubeshark",
+  "commit": "b0543976f3130e73fd72bbf390cc3f7161b77e67",
+  "path": "skills/kfl/SKILL.md"
+ },
+ "family": {
+  "purpose": "KFL2 (Kubeshark Filter Language) reference. This skill MUST be loaded before writing, constructing, or suggesting any KFL filter expression. KFL is statically typed — incorrect field names or syntax will fail silently or error. Do not guess at KFL syntax without this skill loaded. Trigger on any mention of KFL, CEL filters, traffic filtering, display filters, query syntax, filter expressions, write a filter, construct a query, build a KFL, create a filter expression, \"how do I filter\", \"show me only\", \"find traffic where\", protocol-specific queries (HTTP status codes, DNS lookups, Redis commands, Kafka topics), Kubernetes-aware filtering (by namespace, pod, service, label, annotation), L4 connection/flow filters, time-based queries, or any request to slice/search/narrow network traffic in Kubeshark. Also trigger when other skills need to construct filters — KFL is the query language for all Kubeshark traffic analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not guess at KFL syntax without this skill loaded."
+  ]
+ },
+ "semantics": [
+  "skills/kfl/SKILL.md"
+ ],
+ "procedure": [
+  "skills/kfl/SKILL.md"
+ ],
+ "judgment": [
+  "skills/kfl/SKILL.md",
+  "skills/kfl/references/kfl2-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/kfl/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/kfl/SKILL.md"
+ }
+}

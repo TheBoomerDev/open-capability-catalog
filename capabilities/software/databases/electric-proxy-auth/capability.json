@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neondatabase",
+ "id": "electric-proxy-auth",
+ "version": "1.0.0",
+ "name": "electric-proxy-auth",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/neondatabase/electric",
+  "commit": "3f9809fb0bd894cb74470d434749673492ad7acf",
+  "path": "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up a server-side proxy to forward Electric shape requests securely. Covers ELECTRIC_PROTOCOL_QUERY_PARAMS forwarding, server-side shape definition (table, where, params), content-encoding/content-length header cleanup, CORS configuration for electric-offset/electric-handle/ electric-schema/electric-cursor headers, auth token injection, Bun fetch concurrency cap (BUN_CONFIG_MAX_HTTP_REQUESTS default 256), ELECTRIC_SECRET/SOURCE_SECRET server-side only, tenant isolation via WHERE positional params, onError 401 token refresh, and subset security (AND semantics). Load when creating proxy routes, adding auth, or configuring CORS for Electric.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+ ],
+ "procedure": [
+  "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+ ],
+ "judgment": [
+  "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packages/typescript-client/skills/electric-proxy-auth/SKILL.md"
+ }
+}

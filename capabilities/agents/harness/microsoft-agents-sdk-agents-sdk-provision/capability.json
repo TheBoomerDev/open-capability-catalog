@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "microsoft-agents-sdk-agents-sdk-provision",
+ "version": "1.0.0",
+ "name": "agents-sdk-provision",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/Agents",
+  "commit": "eddf5b39b0feb3ccbe4dda62143d3672d017d44d",
+  "path": "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when provisioning Azure resources for a Microsoft Agents SDK application — including creating an Azure Bot Service resource, setting up Entra app registrations, configuring identity credentials (UserManagedIdentity, FederatedCredentials, or ClientSecret), adding a Teams channel, running Bicep deployments for SSO, or setting up OAuth user sign-in connections via az CLI. Trigger even if the user doesn't say \"provision\" — use on requests like \"set up my bot on Azure\", \"deploy my bot\", \"configure Azure for my bot\", or \"get Teams SSO working.\" Applies to all languages (dotnet, Node.js, Python).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md"
+ ],
+ "procedure": [
+  "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md"
+ ],
+ "judgment": [
+  "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md",
+  "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/references/oauth-setup.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-plugins/agents-sdk-common/skills/agents-sdk-provision/SKILL.md"
+ }
+}

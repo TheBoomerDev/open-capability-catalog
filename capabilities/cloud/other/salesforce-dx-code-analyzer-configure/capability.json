@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-dx-code-analyzer-configure",
+ "version": "1.0.0",
+ "name": "dx-code-analyzer-configure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up, configure, and troubleshoot Salesforce Code Analyzer for any project. Handles installation, prerequisite checks, diagnosing broken setups, creating and editing code-analyzer.yml overrides, engine-specific settings, ignore patterns, severity overrides, and CI/CD pipeline setup. TRIGGER when: user says 'set up code analyzer', 'configure code analyzer', 'install code analyzer', 'code analyzer not working', 'fix my setup', 'scan failing', 'check my setup', 'enable/disable engine', 'exclude files', 'change severity', 'set up GitHub Actions', 'set up CI/CD', 'add to pipeline', 'pipeline fail', 'update my workflow', 'quality gate', 'fail on violations', 'scan changed files only', 'add SARIF', 'code-analyzer.yml', 'ESLint config', 'increase SFGE memory', or reports errors running Code Analyzer. DO NOT TRIGGER when: user wants to run a scan (use dx-code-analyzer-run), fix violations, explain rules, create custom rules (use dx-code-analyzer-custom-rule-create), or suppress violations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: user wants to run a scan (use dx-code-analyzer-run), fix violations, explain rules, create custom rules (use dx-code-analyzer-custom-rule-create), or suppress violations."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/ci-cd-templates.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/config-schema.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/diagnostic-flow.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/engine-prerequisites.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/rule-name-resolution.md",
+  "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/salesforce-code-quality/skills/dx-code-analyzer-configure/SKILL.md"
+ }
+}

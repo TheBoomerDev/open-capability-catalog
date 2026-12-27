@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-package-leaderboard-agent",
+ "version": "1.0.0",
+ "name": "package-leaderboard-agent",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/leaderboard/package-leaderboard-agent/SKILL.md"
+ },
+ "family": {
+  "purpose": "Packages an agent for CARLA Leaderboard submission — builds the docker image with make_docker.sh (plain or ROS variant), checks the four required roots and the egg layout it assumes, sets the agent/track/routes environment inside the image, and verifies the image can import the stack and load the agent before submission. Use when the user asks to \"build the leaderboard docker image\", \"submit to the leaderboard\", \"package my agent\", or make_docker.sh fails.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/leaderboard/package-leaderboard-agent/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/leaderboard/package-leaderboard-agent/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/leaderboard/package-leaderboard-agent/SKILL.md",
+  "Skills/leaderboard/package-leaderboard-agent/references/submission.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Linux with docker. Needs CARLA_ROOT, LEADERBOARD_ROOT and TEAM_CODE_ROOT set (plus SCENARIO_RUNNER_ROOT for 1.0/2.0/2.1), plus CARLA_ROS_BRIDGE_ROOT for the ROS image. make_docker.sh requires eggs in $CARLA_ROOT/PythonAPI/carla/dist — a wheel-only CARLA tree fails."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/leaderboard/package-leaderboard-agent/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/leaderboard/package-leaderboard-agent/SKILL.md"
+ }
+}

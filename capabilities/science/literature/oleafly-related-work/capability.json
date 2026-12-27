@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Oleafly",
+ "id": "oleafly-related-work",
+ "version": "1.0.0",
+ "name": "oleafly-related-work",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Oleafly/Oleafly",
+  "commit": "d527f3d613f40817c17f758888db087301b99928",
+  "path": "src-tauri/resources/skills/oleafly-related-work/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draft or revise a related-work, background, or prior-art section in which every citation key already exists in the project bibliography. Use when the user asks to write related work, expand the background, group prior work by theme, position their contribution against existing work, or repair a section full of unresolved citations. Checks project_map unresolvedCites, adds verified entries before writing, and compiles until nothing is left unresolved.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src-tauri/resources/skills/oleafly-related-work/SKILL.md"
+ ],
+ "procedure": [
+  "src-tauri/resources/skills/oleafly-related-work/SKILL.md"
+ ],
+ "judgment": [
+  "src-tauri/resources/skills/oleafly-related-work/SKILL.md",
+  "src-tauri/resources/skills/oleafly-related-work/references/citation-syntax.md",
+  "src-tauri/resources/skills/oleafly-related-work/references/structure.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs a project with a bibliography and an engine that can compile. project_map is offered only when the engine advertises a document index, and this skill falls back to search_project."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src-tauri/resources/skills/oleafly-related-work/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src-tauri/resources/skills/oleafly-related-work/SKILL.md"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confident-ai",
+ "id": "deepeval-tracing",
+ "version": "1.0.0",
+ "name": "deepeval-tracing",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confident-ai/deepeval",
+  "commit": "f8367cc530a3766fae36060bfc708d0af1367c4c",
+  "path": "skills/deepeval-tracing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Instrument an AI application with DeepEval's native tracing so its behavior is visible in Confident AI. TRIGGER when the user wants to add DeepEval tracing or @observe to an LLM app, agent, RAG pipeline, or chatbot; wire a framework, model-provider, or vector-database integration (LangGraph, LangChain, OpenAI Agents, LlamaIndex, Pydantic AI, CrewAI, and others); choose between a native integration and manual instrumentation; set span types, tags, or metadata; or send DeepEval-SDK traces to Confident AI's Observatory. DO NOT TRIGGER for building DeepEval pytest eval suites, datasets, goldens, metrics, or deepeval test run (use the `deepeval` skill), or for raw OpenTelemetry / OTLP export without the deepeval package (use the `deepeval-otel` skill). This skill is purely DeepEval-SDK instrumentation — producing well-formed traces, not running evals.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for building DeepEval pytest eval suites, datasets, goldens, metrics, or deepeval test run (use the `deepeval` skill), or for raw OpenTelemetry / OTLP export without the deepeval package (use the `deepeval-otel` skill)."
+  ]
+ },
+ "semantics": [
+  "skills/deepeval-tracing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/deepeval-tracing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/deepeval-tracing/SKILL.md",
+  "skills/deepeval-tracing/references/integrations.md",
+  "skills/deepeval-tracing/references/tracing.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-confident-api-key",
+   "description": "Environment variable `CONFIDENT_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/deepeval-tracing/SKILL.md"
+  },
+  {
+   "concept": "env-confident-api-key",
+   "resolved_by": "requirement:env-confident-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/deepeval-tracing/SKILL.md"
+ }
+}

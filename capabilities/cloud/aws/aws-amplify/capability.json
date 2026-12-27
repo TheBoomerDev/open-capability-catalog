@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-amplify",
+ "version": "1.0.0",
+ "name": "aws-amplify",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-core/skills/aws-amplify/SKILL.md"
+ },
+ "family": {
+  "purpose": "AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS or Gen 1.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for WordPress (Lightsail), ECS/EKS or Gen 1."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-core/skills/aws-amplify/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-core/skills/aws-amplify/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-core/skills/aws-amplify/SKILL.md",
+  "plugins/aws-core/skills/aws-amplify/references/access-control.md",
+  "plugins/aws-core/skills/aws-amplify/references/agent-workflows.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-add.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-config.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-data-api.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-email-templates.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-grants-rls.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-keys.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-policies.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-signin.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-signup-email.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-auth-users.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-available.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-database-cloud.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-database-connect.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-database-local.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-database-orm.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-deploy.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-endpoint.md",
+  "plugins/aws-core/skills/aws-amplify/references/backend-environments.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-core/skills/aws-amplify/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-core/skills/aws-amplify/SKILL.md"
+ }
+}

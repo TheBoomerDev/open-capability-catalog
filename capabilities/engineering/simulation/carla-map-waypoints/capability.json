@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-map-waypoints",
+ "version": "1.0.0",
+ "name": "map-waypoints",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/python-api/map-waypoints/SKILL.md"
+ },
+ "family": {
+  "purpose": "Explores a CARLA map's road network through the Map/Waypoint API — crosswalk areas (list and draw them), a natural-language rundown of the whole map (\"give me the topology\"), drawing the topology to confirm the modelled map matches the visible one, enumerating junctions to resolve phrases like \"the 4-way junction in the middle\", nearest-waypoint lane facts, next/previous lane navigation, and the OpenDRIVE structure itself (one road's lane sections and lanes, one lane's width and connections, one junction's entry and exit lanes). Use when the user asks about the map's layout, lanes, junctions, topology, or to locate/navigate specific map elements.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/python-api/map-waypoints/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/python-api/map-waypoints/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/python-api/map-waypoints/SKILL.md",
+  "Skills/python-api/map-waypoints/references/waypoints.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with the CARLA PythonAPI installed for the active interpreter and a reachable, already-running CARLA server. Drawing needs a rendered view; text queries work headless. Tested against CARLA 0.9.16."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/python-api/map-waypoints/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/python-api/map-waypoints/SKILL.md"
+ }
+}

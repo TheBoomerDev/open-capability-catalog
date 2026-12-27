@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "scenario-labs",
+ "id": "scenario-unity-expert",
+ "version": "1.0.0",
+ "name": "scenario-unity-expert",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/scenario-labs/skills",
+  "commit": "09fccd7cce77cf9b3e358ea806e593d8a2ee302f",
+  "path": "skills/game-engines/unity/scenario-unity-expert/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when an agent drives Unity 6.3 (6000.3) on a Mac for any task: batch mode and -executeMethod jobs, a running editor (the user's GUI editor or a headless one), the Unity CLI and com.unity.pipeline, MCP servers, the Test Framework, command-line builds; when a batch run fails silently, 'Scripts have compiler errors', a capture comes back black or pink, or a result must be proven with numbers and a frame; or when a Unity brief must go to the right scenario-unity-* specialist.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/game-engines/unity/scenario-unity-expert/SKILL.md"
+ ],
+ "procedure": [
+  "skills/game-engines/unity/scenario-unity-expert/SKILL.md"
+ ],
+ "judgment": [
+  "skills/game-engines/unity/scenario-unity-expert/SKILL.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/gui-paths.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/live-channels.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/procedures.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/routing-handoffs.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/sources.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/toolkit-map.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/unity-6.3-traps.md",
+  "skills/game-engines/unity/scenario-unity-expert/references/writing-jobs.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/game-engines/unity/scenario-unity-expert/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/game-engines/unity/scenario-unity-expert/SKILL.md"
+ }
+}

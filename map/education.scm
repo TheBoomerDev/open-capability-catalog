@@ -1,5 +1,5 @@
 # Education
-> b73929735f78 | 241 Capabilities | entry points only; `map education/<subdomain>` lists the rest
+> d08dbb684338 | 247 Capabilities | entry points only; `map education/<subdomain>` lists the rest
 
 ## education/design (159) — Lesson and course design
 prepare-teaching-material — Creates learning units with an observable goal, diagnosis, practice, assessment and transfer, that work on…
@@ -8,7 +8,7 @@ teach-languages — Designs language lessons by level: communicative goal, real 
 ## education/assessment (25) — Assessment and feedback
 education-retrieval-practice-generator — Generate retrieval practice questions at varied difficulty levels for a topic or concept. Use when creating…
 education-criterion-referenced-rubric-generator — Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for…
-## education/learning (24) — Learning science
+## education/learning (30) — Learning science
 ## education/wellbeing (10) — Inclusion and wellbeing
 protect-student-wellbeing — Guides a school's first response to distress, bullying or suspected harm: listen, record, protect, refer and…
 ## education/platforms (23) — Learning platforms and school management

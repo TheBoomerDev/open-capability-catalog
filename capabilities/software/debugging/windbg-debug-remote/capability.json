@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "svnscha",
+ "id": "windbg-debug-remote",
+ "version": "1.0.0",
+ "name": "debug-remote",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/svnscha/mcp-windbg",
+  "commit": "34adec1ac56af70d12359944940d402d0f9d7502",
+  "path": "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+ },
+ "family": {
+  "purpose": "Attach to a running Windows process through a WinDbg debug server and inspect it live. Use when the user wants to debug a process on another machine, or one already under a .server session, rather than a crash dump.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/mcp-windbg-skills/skills/debug-remote/SKILL.md"
+ }
+}

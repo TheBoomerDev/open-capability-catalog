@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-consuming-endpoints-from-client-code",
+ "version": "1.0.0",
+ "name": "consuming-endpoints-from-client-code",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+ },
+ "family": {
+  "purpose": "Wire a PostHog endpoint into a client app or SDK. Covers fetching the OpenAPI spec, generating a typed client with openapi-generator or @hey-api/openapi-ts, sending the right auth header, shaping the variables payload (HogQL code_name vs insight breakdown property), handling rate-limit and materialised-endpoint error responses. Use when the user says \"how do I call my endpoint\", \"generate a client for this\", or \"what auth header do I use\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+ ],
+ "procedure": [
+  "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+ ],
+ "judgment": [
+  "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-ph-api-key",
+   "description": "Environment variable `PH_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+  },
+  {
+   "concept": "env-ph-api-key",
+   "resolved_by": "requirement:env-ph-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/endpoints/skills/consuming-endpoints-from-client-code/SKILL.md"
+ }
+}

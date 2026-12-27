@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cdxgen",
+ "id": "cdxgen-os-hardware-inventory",
+ "version": "1.0.0",
+ "name": "os-hardware-inventory",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/cdxgen/cdxgen",
+  "commit": "1458e6be8ace0959bbbdd37d0a6438783c4df0f3",
+  "path": "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+ },
+ "family": {
+  "purpose": "Collects live operating-system inventory (OBOM) and host hardware inventory (HBOM) as CycloneDX documents using the cdxgen obom and hbom commands, including osquery-backed runtime artifacts, apk packages on Alpine, Wolfi and Chainguard, Linux hardening snapshots, GTFOBins enrichment, firmware and bus topology, and macOS permission troubleshooting. Use when asked to inventory a live machine or server, list a running host's installed packages, services or listening ports, compare a host's packages with a container scan of the same image, produce a hardware BOM, cover a project and the machine's hardware in one BOM, or check host trust posture. Load it before writing any command that inventories a host, including obom, hbom and cdxgen -t os, even when the user only wants to see the command.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+ ],
+ "procedure": [
+  "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+ ],
+ "judgment": [
+  "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-plugin/skills/os-hardware-inventory/SKILL.md"
+ }
+}

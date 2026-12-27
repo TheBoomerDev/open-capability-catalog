@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "d2lang",
+ "id": "d2-d2",
+ "version": "1.0.0",
+ "name": "d2",
+ "kind": "skill",
+ "license": "MPL-2.0",
+ "origin": {
+  "repository": "https://github.com/d2lang/d2",
+  "commit": "0766ba984d0a186cfb4e7a2131b055789c2b3b83",
+  "path": "skills/d2/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create, edit, review, and animate software diagrams with D2 (architecture, sequence diagrams, SQL/ER schemas, UML classes, grids, multi-board layers/scenarios/steps, and annotated explainers). Also converts Mermaid, PlantUML, or draw.io diagrams into clean, diffable .d2 source.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/d2/SKILL.md"
+ ],
+ "procedure": [
+  "skills/d2/SKILL.md"
+ ],
+ "judgment": [
+  "skills/d2/SKILL.md",
+  "skills/d2/references/animation.md",
+  "skills/d2/references/patterns.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/d2/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/d2/SKILL.md"
+ }
+}

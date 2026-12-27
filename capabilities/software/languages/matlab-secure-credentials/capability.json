@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-secure-credentials",
+ "version": "1.0.0",
+ "name": "matlab-secure-credentials",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+ },
+ "family": {
+  "purpose": "Store, retrieve, and pass credentials securely in MATLAB using the built-in MATLAB Vault (setSecret, getSecret, importSecrets, secretID) instead of hardcoding. Handles connections to any authenticated service: REST APIs, databases, cloud storage (S3/Azure/GCS), SFTP, and others. Covers API keys, tokens, passwords, SSH passphrases, CI/batch/scheduled jobs, and \"keep credentials out of code\" requests. Does NOT cover third-party secret managers (HashiCorp Vault, AWS Secrets Manager), OS-level key management, or the connection/query logic itself.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-my-token",
+   "description": "Environment variable `MY_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+  },
+  {
+   "concept": "env-my-token",
+   "resolved_by": "requirement:env-my-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/matlab-data-import-and-analysis/matlab-secure-credentials/SKILL.md"
+ }
+}

@@ -1,16 +1,16 @@
 # AI models
-> 134b179ad219 | 516 Capabilities | entry points only; `map ai/<subdomain>` lists the rest
+> 69fe0be39065 | 563 Capabilities | entry points only; `map ai/<subdomain>` lists the rest
 
-## ai/training (193) — Training and tuning
+## ai/training (206) — Training and tuning
 train-models — Decides whether training is needed and, if it pays off, prepares data, baseline, tuning and leak-free…
-## ai/inference (104) — Serving, gateways and optimisation
+## ai/inference (109) — Serving, gateways and optimisation
 serve-models — Puts language models into service and controls their access: engine, sizing, quantisation, gateway with…
 ## ai/retrieval (16) — RAG, search and embeddings
 build-rag — Sets up a system that answers from your own documents: ingestion, chunking, vectors, permissions, citations…
 evaluate-knowledge-retrieval — Measures and tunes a system that retrieves documents for a model: quality, latency, context and abstention.…
-## ai/evaluation (38) — Model evaluation
+## ai/evaluation (39) — Model evaluation
 compare-and-validate-models — Evaluates language or predictive models on your cases, controls contamination, cost, bias and robustness,…
-## ai/applications (111) — AI services and applications
+## ai/applications (139) — AI services and applications
 microsoft-foundry — Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agents, models, and resources end…
 ## ai/data (23) — Data for AI
 ## ai/research (31) — AI research

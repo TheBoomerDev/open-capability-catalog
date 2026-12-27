@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-dx-packaging-move-to-2gp-migrate",
+ "version": "1.0.0",
+ "name": "dx-packaging-move-to-2gp-migrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when users want to finalize the irreversible, one-way Move-to-2GP cutover for a converted 1GP managed package — afterward, new major/minor 1GP versions can NEVER be created. Also use when an ISV admin asks to move a 1GP package to 2GP development. TRIGGER when: the user asks to move, finalize, or complete the move of a converted 1GP managed package to 2GP development, asks how to move a package to 2GP, or asks whether their converted package is eligible to move to 2GP. DO NOT TRIGGER for: converting a 1GP package to 2GP in the first place, creating or promoting 2GP package versions, packaging UI bundles (use experience-ui-bundle-2gp-deploy), enabling Dev Hub (use dx-org-devhub-configure), or post-install configuration (use dx-pkg-post-install-configure).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for: converting a 1GP package to 2GP in the first place, creating or promoting 2GP package versions, packaging UI bundles (use experience-ui-bundle-2gp-deploy), enabling Dev Hub (use dx-org-devhub-configure), or post-install configuration (use dx-pkg-post-install-configure)."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md",
+  "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/references/api-operations.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/dx-packaging/skills/dx-packaging-move-to-2gp-migrate/SKILL.md"
+ }
+}

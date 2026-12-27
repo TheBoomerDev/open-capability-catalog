@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws-samples",
+ "id": "aws-samples-migrate-glue-devendpoint-to-interactive-sessions",
+ "version": "1.0.0",
+ "name": "migrate-glue-devendpoint-to-interactive-sessions",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/aws-samples/aws-glue-samples",
+  "commit": "9a0ea5154928302db530cc121577988f0cf3d18a",
+  "path": "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate a legacy AWS Glue development endpoint to a Glue interactive session, following the official AWS migration checklist. Inventories the dev endpoint config, maps it to an equivalent interactive session (runtime role, Glue version, workers, VPC connection, idle timeout), provisions the session, validates by running the developer's Spark/PySpark code, and deletes the dev endpoint after the user confirms. Use when: migrate glue dev endpoint, move off dev endpoints, dev endpoint to interactive sessions, replace glue dev endpoint, glue dev endpoint deprecated, modernize glue dev environment. Do NOT use for: upgrading a Glue ETL job version 0.9/1.0 to 4.0 (use glue-09-10-migration), creating a brand-new interactive session with no source dev endpoint, or migrating dev endpoints to Amazon EMR.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for: upgrading a Glue ETL job version 0.9/1.0 to 4.0 (use glue-09-10-migration), creating a brand-new interactive session with no source dev endpoint, or migrating dev endpoints to Amazon EMR."
+  ]
+ },
+ "semantics": [
+  "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md"
+ ],
+ "procedure": [
+  "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md"
+ ],
+ "judgment": [
+  "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md",
+  "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/references/migration-mapping.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "utilities/skills/migrate-glue-devendpoint-to-interactive-sessions/SKILL.md"
+ }
+}

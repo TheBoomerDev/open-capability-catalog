@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-call-nidaqmx",
+ "version": "1.0.0",
+ "name": "matlab-call-nidaqmx",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md"
+ },
+ "family": {
+  "purpose": "Translate NI-DAQmx C function signatures into correct calldaqlib MATLAB calls. Use when the user mentions calldaqlib, any DAQmx* C function name (DAQmxCfgSampClkTiming, DAQmxExportSignal, DAQmxSetStartTrigRetriggerable, DAQmxGetSampClkRate, etc.), or needs NI-DAQmx functionality not exposed by the daq object. Covers: projection rules (taskHandle implicit, output pointers become return values, buffer-size args, enum-as-string), multi-task semantics, start() clobber, device-level empty-daq workaround, dictionary returns, string getter placeholder, array getter placeholder. Trigger contexts: low-level DAQ, escape hatch, retriggerable acquisition, shared timebase, export signal, connect terminals, external sample clock, trigger configuration, NI driver, C function translation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md",
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/references/common-mistakes.md",
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/references/enum-constants.md",
+  "skills-catalog/test-and-measurement/matlab-call-nidaqmx/references/hot-signatures.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": ">=R2026a"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/test-and-measurement/matlab-call-nidaqmx/SKILL.md"
+ }
+}

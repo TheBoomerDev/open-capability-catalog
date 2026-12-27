@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-sms-voice",
+ "version": "1.0.0",
+ "name": "aws-sms-voice",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md"
+ },
+ "family": {
+  "purpose": "Onboards RCS Business Messaging and Notify OTP via the pinpoint-sms-voice-v2 AWS CLI. Covers creating a branded RCS test agent (logo, banner, rich cards, suggested replies), adding verified testers, and sending/receiving the first RCS message; and configuring AWS End User Messaging Notify to send one-time-passcode (OTP) verification codes through AWS-managed phone numbers without buying a number or completing carrier registration. Also discovers which registration type a country requires from live API definitions and runs the universal registration lifecycle (create, derive fields, fill, submit, recover from denial, resubmit) shared by 10DLC, toll-free, short code, sender ID, RCS country launch, and Notify tier upgrade. Applicable to RCS agent setup, RCS message send/receive, Notify OTP configuration, verification-code delivery, registration requirements by country, and registration submission. Does not cover WhatsApp (see aws-social-messaging).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md",
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/references/customer-go-to-production-guide.md",
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/references/hello-notify-otp.md",
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/references/hello-rcs-test-agent.md",
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/references/registration-core-engine.md",
+  "skills/specialized-skills/customer-communications-skills/aws-sms-voice/references/registration-requirements-by-country.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/customer-communications-skills/aws-sms-voice/SKILL.md"
+ }
+}

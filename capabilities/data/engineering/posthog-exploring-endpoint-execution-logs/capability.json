@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-exploring-endpoint-execution-logs",
+ "version": "1.0.0",
+ "name": "exploring-endpoint-execution-logs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Explore and diagnose a PostHog endpoint's execution logs — error messages, failed runs, cache misses, slow runs, or unexpected row counts during endpoint invocations. Use when the user says \"my endpoint is failing\", \"show me the logs for endpoint X\", \"what error did endpoint Y produce\", \"why did endpoint Z return no rows\", \"is this endpoint hitting cache\", or \"check the last N runs\". Focused on a single named endpoint's runtime log entries, not project-wide auditing or query performance profiling.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+ ],
+ "procedure": [
+  "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+ ],
+ "judgment": [
+  "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/endpoints/skills/exploring-endpoint-execution-logs/SKILL.md"
+ }
+}

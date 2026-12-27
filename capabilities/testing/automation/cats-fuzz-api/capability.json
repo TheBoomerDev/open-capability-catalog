@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Endava",
+ "id": "cats-fuzz-api",
+ "version": "1.0.0",
+ "name": "cats-fuzz-api",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/Endava/cats",
+  "commit": "75fd9d6f67615993ded273c2dfc8e1dd695200d4",
+  "path": "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+ },
+ "family": {
+  "purpose": "Smoke-probe and fuzz live REST APIs with CATS to find 5XX crashes, validation gaps, broken authentication, and security vulnerabilities. Covers cats smoke, cats run (profiles, stateful resource pool, filters), cats random, and spec-less cats template fuzzing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+ ],
+ "procedure": [
+  "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+ ],
+ "judgment": [
+  "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-api-token",
+   "description": "Environment variable `API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+  },
+  {
+   "concept": "env-api-token",
+   "resolved_by": "requirement:env-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src/main/resources/skills/cats-fuzz-api/SKILL.md"
+ }
+}

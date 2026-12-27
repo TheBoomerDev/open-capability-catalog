@@ -1,0 +1,84 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "romainsimon",
+ "id": "france-notaire",
+ "version": "1.0.0",
+ "name": "notaire",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/romainsimon/paperasse",
+  "commit": "ae70cb546096eee9afc61bd504e40746ee674266",
+  "path": "notaire/SKILL.md"
+ },
+ "family": {
+  "purpose": "Notaire IA pour le droit immobilier, les successions, les donations, le droit de la famille et le droit des sociétés en France. Copilote juridique pour la préparation d'actes, le conseil patrimonial, les calculs de frais et la vérification de conformité. Couvre le calcul des frais de notaire (DMTO, émoluments, débours, CSI), la plus-value immobilière, les droits de succession et donation, le démembrement, les contrats de mariage, les PACS, les SCI, et la rédaction de projets d'actes (compromis, statuts, testaments). Triggers: notaire, frais de notaire, acte de vente, compromis, succession, donation, héritage, testament, PACS, contrat de mariage, SCI, plus-value immobilière, droits de mutation, DMTO, usufruit, nue-propriété, partage successoral, réserve héréditaire, viager, donation-partage, PER, plan épargne retraite, assurance-vie succession, diagnostics immobilier, droit de préemption, acte notarié, droit immobilier",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "notaire/SKILL.md"
+ ],
+ "procedure": [
+  "notaire/SKILL.md"
+ ],
+ "judgment": [
+  "notaire/SKILL.md",
+  "notaire/references/cas-speciaux.md",
+  "notaire/references/donation.md",
+  "notaire/references/famille.md",
+  "notaire/references/formats.md",
+  "notaire/references/immobilier.md",
+  "notaire/references/plus-value.md",
+  "notaire/references/societes.md",
+  "notaire/references/succession.md",
+  "notaire/references/tarifs-emoluments.md",
+  "notaire/references/workflow-donation.md",
+  "notaire/references/workflow-succession.md",
+  "notaire/references/workflow-vente.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "French law and tax only, and they change: check the figures and dates against the official source. It does not replace a chartered accountant, a tax adviser or a notary."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "notaire/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "notaire/SKILL.md"
+ }
+}

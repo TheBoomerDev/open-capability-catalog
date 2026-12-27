@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-platform-policy-rule-generate",
+ "version": "1.0.0",
+ "name": "platform-policy-rule-generate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "skills/platform-policy-rule-generate/SKILL.md"
+ },
+ "family": {
+  "purpose": "THE skill for creating a Data Cloud governance policy — authors and deploys a PolicyRuleDefinitionSet + PolicyRuleDefinition pair (CRUD) covering OLS, FLS, RLS, masking/transform, and tag/classification-based access for the DATACLOUD or ALL consumer. TRIGGER when the user wants to create, write, or author a Data Cloud or Data Governance policy, access policy, or policy rule, or to grant access to a Data Cloud object through a policy. A request to create a governance policy, an access policy, or a policy rule routes here. SCOPE: Data Cloud policies only (not Security Center, DSAR, or User Access Policies). DO NOT TRIGGER to create tags, classifications, or taxonomies, or to grant object/dataspace access via a permission set or RBAC grant (use platform-dataspace-access-configure). For a vague object-access ask, surface both skills and ASK the permission-set way vs the policy way; if unsure the object is Data Cloud, ask which first.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER to create tags, classifications, or taxonomies, or to grant object/dataspace access via a permission set or RBAC grant (use platform-dataspace-access-configure)."
+  ]
+ },
+ "semantics": [
+  "skills/platform-policy-rule-generate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/platform-policy-rule-generate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/platform-policy-rule-generate/SKILL.md",
+  "skills/platform-policy-rule-generate/references/condition-model.md",
+  "skills/platform-policy-rule-generate/references/condition-templates.md",
+  "skills/platform-policy-rule-generate/references/conjunction-compiler.md",
+  "skills/platform-policy-rule-generate/references/conjunction-expression.md",
+  "skills/platform-policy-rule-generate/references/consumer-all.md",
+  "skills/platform-policy-rule-generate/references/consumer-datacloud-ui.md",
+  "skills/platform-policy-rule-generate/references/deploy-errors.md",
+  "skills/platform-policy-rule-generate/references/headless-transport.md",
+  "skills/platform-policy-rule-generate/references/policy-schema-full.md",
+  "skills/platform-policy-rule-generate/references/policy-shapes.md",
+  "skills/platform-policy-rule-generate/references/principal-expression.md",
+  "skills/platform-policy-rule-generate/references/reference-resolution.md",
+  "skills/platform-policy-rule-generate/references/resource-expression.md",
+  "skills/platform-policy-rule-generate/references/runtime-context.md",
+  "skills/platform-policy-rule-generate/references/templates-access.md",
+  "skills/platform-policy-rule-generate/references/templates-advanced.md",
+  "skills/platform-policy-rule-generate/references/templates-record.md",
+  "skills/platform-policy-rule-generate/references/templates-transform.md",
+  "skills/platform-policy-rule-generate/references/templates.md",
+  "skills/platform-policy-rule-generate/references/ui-compatibility.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/platform-policy-rule-generate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/platform-policy-rule-generate/SKILL.md"
+ }
+}

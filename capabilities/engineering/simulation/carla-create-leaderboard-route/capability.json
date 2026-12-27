@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-create-leaderboard-route",
+ "version": "1.0.0",
+ "name": "create-leaderboard-route",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/leaderboard/create-leaderboard-route/SKILL.md"
+ },
+ "family": {
+  "purpose": "Creates and edits CARLA Leaderboard route files — placing waypoints and scenario trigger points interactively from the spectator camera (route_creator, scenario_creator), visualising an existing route in the simulator (route_displayer), summarising it as a table (route_summarizer), capturing the current weather in route format (weather_creator), sorting scenarios by route position (scenario_orderer) and converting 1.0-format routes to 2.x (route_bridge). Use when the user asks to \"make a new route\", \"add a scenario to a route\", \"visualise/debug a route\", \"see what's in this route file\", or \"convert old leaderboard routes\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/leaderboard/create-leaderboard-route/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/leaderboard/create-leaderboard-route/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/leaderboard/create-leaderboard-route/SKILL.md",
+  "Skills/leaderboard/create-leaderboard-route/references/authoring.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Needs a leaderboard checkout and a RUNNING CARLA server on the route's town — all of these tools drive the spectator camera and draw debug shapes, so they are interactive and useless headless. route_bridge exists on master only. Requires pygame for the interactive tools."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/leaderboard/create-leaderboard-route/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/leaderboard/create-leaderboard-route/SKILL.md"
+ }
+}

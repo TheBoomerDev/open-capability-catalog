@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-modeling-warehouse-foundations",
+ "version": "1.0.0",
+ "name": "modeling-warehouse-foundations",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md"
+ },
+ "family": {
+  "purpose": "Shared foundations for building reusable data models in PostHog, on either of two stacks: PostHog-native data-warehouse views / materialized views (HogQL, via the view-* MCP tools), or an external dbt project (sources.yml + staging/marts + schema tests) run against your own or PostHog's managed warehouse. Read before authoring any specific business model — covers the PostHog-vs-dbt decision, the view-create → view-materialize → sync_frequency workflow and the HogQL column-aliasing rule, the dbt project skeleton and the \"no native dbt integration\" picture, warehouse joins and star-schema dimensions, currency conversion with convertCurrency(), and checking/registering models in the data catalog for reuse. Companion to modeling-revenue-metrics, modeling-conversion-metrics, modeling-activation-metrics, modeling-product-usage-metrics, and modeling-dimension-tables. Use when the user asks how to build a view, materialized view, or dbt model in PostHog, or which of the two stacks to use.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md"
+ ],
+ "procedure": [
+  "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md"
+ ],
+ "judgment": [
+  "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md",
+  "products/data_modeling/skills/modeling-warehouse-foundations/references/dbt-project.md",
+  "products/data_modeling/skills/modeling-warehouse-foundations/references/governance.md",
+  "products/data_modeling/skills/modeling-warehouse-foundations/references/joins-and-dimensions.md",
+  "products/data_modeling/skills/modeling-warehouse-foundations/references/posthog-views.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/data_modeling/skills/modeling-warehouse-foundations/SKILL.md"
+ }
+}

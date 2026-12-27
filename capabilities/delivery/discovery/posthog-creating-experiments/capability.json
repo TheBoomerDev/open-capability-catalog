@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-creating-experiments",
+ "version": "1.0.0",
+ "name": "creating-experiments",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/experiments/skills/creating-experiments/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guides agents through experiment creation: reading the project's setup, defining the hypothesis, configuring rollout and bucketing, setting up analytics and running time, and reporting which choices are guesses. Delegates rollout decisions to configuring-experiment-rollout and metric setup to configuring-experiment-analytics. TRIGGER when: user asks to create a new experiment or A/B test, OR when you are about to call experiment-create. DO NOT TRIGGER when: user is updating an existing experiment, managing lifecycle, or only browsing experiments.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: user is updating an existing experiment, managing lifecycle, or only browsing experiments."
+  ]
+ },
+ "semantics": [
+  "products/experiments/skills/creating-experiments/SKILL.md"
+ ],
+ "procedure": [
+  "products/experiments/skills/creating-experiments/SKILL.md"
+ ],
+ "judgment": [
+  "products/experiments/skills/creating-experiments/SKILL.md",
+  "products/experiments/skills/creating-experiments/references/setup-decisions.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/experiments/skills/creating-experiments/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/experiments/skills/creating-experiments/SKILL.md"
+ }
+}

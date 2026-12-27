@@ -1,0 +1,84 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Kaggle",
+ "id": "kaggle-cli-kaggle-cli",
+ "version": "1.0.0",
+ "name": "kaggle-cli",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/Kaggle/kaggle-cli",
+  "commit": "241fe47220bd8b960b2055d9bfa1e736104f63f6",
+  "path": "skills/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use the local Kaggle CLI skill for command guidance, workflows, and troubleshooting across competitions, datasets, kernels/notebooks, models, model variations and versions, inbox file uploads, forums/discussions, benchmarks, configuration, OAuth/API-token authentication, and accelerator quota. Activate this skill when the user asks about kaggle CLI commands, examples, flags, metadata files, download/upload flows, submissions, competition hosting, benchmark tasks, or Kaggle CLI behavior.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/SKILL.md"
+ ],
+ "procedure": [
+  "skills/SKILL.md"
+ ],
+ "judgment": [
+  "skills/SKILL.md",
+  "skills/references/auth.md",
+  "skills/references/benchmarks.md",
+  "skills/references/competitions.md",
+  "skills/references/configuration.md",
+  "skills/references/datasets.md",
+  "skills/references/files.md",
+  "skills/references/forums.md",
+  "skills/references/kernels.md",
+  "skills/references/model_variations.md",
+  "skills/references/model_variations_versions.md",
+  "skills/references/models.md",
+  "skills/references/quota.md",
+  "skills/references/search.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-kaggle-api-token",
+   "description": "Environment variable `KAGGLE_API_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/SKILL.md"
+  },
+  {
+   "concept": "env-kaggle-api-token",
+   "resolved_by": "requirement:env-kaggle-api-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/SKILL.md"
+ }
+}

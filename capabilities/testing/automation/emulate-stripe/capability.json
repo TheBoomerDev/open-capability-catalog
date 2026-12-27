@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-stripe",
+ "version": "1.0.0",
+ "name": "stripe",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/stripe/SKILL.md"
+ },
+ "family": {
+  "purpose": "Emulated Stripe API for local development and testing. Use when the user needs to process payments locally, test checkout flows, create customers, manage products and prices, handle payment intents, work with webhooks, or use the Stripe SDK without hitting real Stripe servers. Triggers include \"Stripe API\", \"emulate Stripe\", \"test payments locally\", \"checkout flow\", \"payment intent\", \"Stripe webhook\", \"Stripe SDK\", \"STRIPE_API_KEY\", or any task requiring a local Stripe API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/stripe/SKILL.md"
+ ],
+ "procedure": [
+  "skills/stripe/SKILL.md"
+ ],
+ "judgment": [
+  "skills/stripe/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-stripe-api-key",
+   "description": "Environment variable `STRIPE_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-stripe-secret-key",
+   "description": "Environment variable `STRIPE_SECRET_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/stripe/SKILL.md"
+  },
+  {
+   "concept": "env-stripe-api-key",
+   "resolved_by": "requirement:env-stripe-api-key"
+  },
+  {
+   "concept": "env-stripe-secret-key",
+   "resolved_by": "requirement:env-stripe-secret-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/stripe/SKILL.md"
+ }
+}

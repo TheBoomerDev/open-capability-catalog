@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "rolldown",
+ "id": "tsdown-migrate",
+ "version": "1.0.0",
+ "name": "tsdown-migrate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/rolldown/tsdown",
+  "commit": "59536d67efe08cd51d12c1ec01bc5abb044889c1",
+  "path": "skills/tsdown-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate TypeScript library projects from tsup to tsdown. Provides complete option mappings, config transformation rules, default value differences, and unsupported option alternatives so AI agents can intelligently perform migrations.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/tsdown-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/tsdown-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/tsdown-migrate/SKILL.md",
+  "skills/tsdown-migrate/references/guide-differences-detailed.md",
+  "skills/tsdown-migrate/references/guide-option-mappings.md",
+  "skills/tsdown-migrate/references/guide-package-json.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/tsdown-migrate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/tsdown-migrate/SKILL.md"
+ }
+}

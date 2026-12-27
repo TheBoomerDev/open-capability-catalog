@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bex-co",
+ "id": "beancount-business-metrics",
+ "version": "1.0.0",
+ "name": "beancount-business-metrics",
+ "kind": "skill",
+ "license": "MIT-0",
+ "origin": {
+  "repository": "https://github.com/bex-co/beancount-io",
+  "commit": "b8e0180ee07735bde9501a29efe98587659b256d",
+  "path": "skills/beancount-business-metrics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Answer burn, cash and runway questions from a local Beancount ledger — net operating burn per month, closing cash, and runway as closing cash over a stated average burn — with financing, investing and transfers between cash accounts kept out of burn. Use for \"what's our burn\", \"how many months of runway do we have\". Read-only; refuses ARR, MRR, CAC, LTV, churn, retention and cohort figures the ledger cannot support. Skip one-off spending questions (beancount-ask), period packs (beancount-report-pack), forecasts, and ledgers hosted on Beancount.io.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip one-off spending questions (beancount-ask), period packs (beancount-report-pack), forecasts, and ledgers hosted on Beancount.io."
+  ]
+ },
+ "semantics": [
+  "skills/beancount-business-metrics/SKILL.md"
+ ],
+ "procedure": [
+  "skills/beancount-business-metrics/SKILL.md"
+ ],
+ "judgment": [
+  "skills/beancount-business-metrics/SKILL.md",
+  "skills/beancount-business-metrics/references/metrics-contract.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/beancount-business-metrics/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/beancount-business-metrics/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "jdx",
+ "id": "mise-mise",
+ "version": "1.0.0",
+ "name": "mise",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/jdx/mise",
+  "commit": "863a902f748a9ff83ccd1172b7c11187bc9c2e19",
+  "path": "packaging/agents/mise/skills/mise/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read, change or debug a project's mise setup, including the tools, env, vars, tasks, hooks and settings in mise.toml, and running commands or tasks through mise. Use when a repository has mise.toml, .mise.toml, mise.lock, .tool-versions or a mise-tasks directory, before editing any of them, before adding a version manager, direnv, make or just there, and when a mise command fails.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "packaging/agents/mise/skills/mise/SKILL.md"
+ ],
+ "procedure": [
+  "packaging/agents/mise/skills/mise/SKILL.md"
+ ],
+ "judgment": [
+  "packaging/agents/mise/skills/mise/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "packaging/agents/mise/skills/mise/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "packaging/agents/mise/skills/mise/SKILL.md"
+ }
+}

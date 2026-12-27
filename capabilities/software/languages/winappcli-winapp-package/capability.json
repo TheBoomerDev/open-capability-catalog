@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "winappcli-winapp-package",
+ "version": "1.0.0",
+ "name": "winapp-package",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/winappCli",
+  "commit": "6a0d8fa79f3078ba94ca1ad174d3cb62902508ad",
+  "path": "plugins/winapp/skills/winapp-package/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build an MSIX installer for a desktop, console, or CLI app (Electron, .NET, C++, Rust, Flutter, Tauri) from build output or a project file with winapp package, optionally signed. Use for an installer testers can sideload, app distribution, or MSIX in scripts or CI. Not for signing an existing MSIX.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for signing an existing MSIX."
+  ]
+ },
+ "semantics": [
+  "plugins/winapp/skills/winapp-package/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/winapp/skills/winapp-package/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/winapp/skills/winapp-package/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/winapp/skills/winapp-package/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/winapp/skills/winapp-package/SKILL.md"
+ }
+}

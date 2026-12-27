@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "owasp-dep-scan",
+ "id": "dep-scan-depscan-mobile-app",
+ "version": "1.0.0",
+ "name": "depscan-mobile-app",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/owasp-dep-scan/dep-scan",
+  "commit": "b57422a56754b63c794611882d221123c7afc05e",
+  "path": "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyses an Android APK, AAB or iOS IPA with blint: the deep component inventory, per-architecture native-library review, the JNI join between DEX and native code, entitlements and provisioning on iOS, and behavioural reviews. Use when asked what an app carries, which SDKs or trackers it bundles, whether its native libraries have CVEs, or what its entitlements allow. Manifest-level Android risks (exported components, debuggable, backup, cleartext) are stated as a gap, not guessed.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+ ],
+ "procedure": [
+  "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+ ],
+ "judgment": [
+  "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-plugin/skills/depscan-mobile-app/SKILL.md"
+ }
+}

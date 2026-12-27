@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "espressif",
+ "id": "esp-dl-espdl-operator",
+ "version": "1.0.0",
+ "name": "espdl-operator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/espressif/esp-dl",
+  "commit": "ffd9cbc4ca4cf31e9b3613b817ee06f45fe66c30",
+  "path": "tools/agents/skills/espdl-operator/SKILL.md"
+ },
+ "family": {
+  "purpose": "End-to-end guide for implementing, refactoring, testing, and optimizing neural network operators in the ESP-DL framework. Covers the unified 4-layer architecture (thin Module, Base executor with dual-core splitting, ABI-locked 1-arg self-contained C & PIE SIMD kernels, table-driven kernel selection), compile-time operator/kernel stripping (`spec/` + per-symbol ASM sections + `--gc-sections`), host strip-select parity tests (`tools/host_test/`), esp-ppq quantization integration, Docker-based build/test, and inference alignment between esp-dl and esp-ppq. Use this skill whenever the user wants to add a new operator, refactor an existing operator to the new architecture, implement C or PIE SIMD kernels, wire up compile-time stripping rules, add quantization support, or test/validate operator correctness. Also triggers for \"算子实现\", \"算子重构\", \"添加算子\", \"SIMD优化\", \"编译裁剪\", \"核选择表\", \"量化支持\", \"算子对齐\" and similar phrases.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "tools/agents/skills/espdl-operator/SKILL.md"
+ ],
+ "procedure": [
+  "tools/agents/skills/espdl-operator/SKILL.md"
+ ],
+ "judgment": [
+  "tools/agents/skills/espdl-operator/SKILL.md",
+  "tools/agents/skills/espdl-operator/references/esp-dl-templates.md",
+  "tools/agents/skills/espdl-operator/references/esp-ppq-checklist.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "tools/agents/skills/espdl-operator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "tools/agents/skills/espdl-operator/SKILL.md"
+ }
+}

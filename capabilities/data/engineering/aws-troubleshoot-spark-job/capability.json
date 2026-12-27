@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-troubleshoot-spark-job",
+ "version": "1.0.0",
+ "name": "troubleshoot-spark-job",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnoses and fixes failed or slow Apache Spark workloads on AWS Glue, EMR on EC2, EMR Serverless, and EMR on EKS with the analyze_spark_workload MCP tool, which provides deeper analysis than the AWS job run APIs alone. Analyzes job failures, performance issues, and error stack traces, and generates code fix recommendations as a follow-up only when the diagnosis identifies a code-level fix. Applies to requests such as: spark job failed, glue job error, emr job failing, emr on eks job failed, spark out of memory, spark job slow, debug spark, spark exception, analyze spark failure, spark job stuck, spark job troubleshoot. Not intended for upgrading Spark versions, creating new Spark jobs, or general cluster management.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md",
+  "plugins/aws-data-analytics/skills/troubleshoot-spark-job/references/error-handling.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/aws-data-analytics/skills/troubleshoot-spark-job/SKILL.md"
+ }
+}

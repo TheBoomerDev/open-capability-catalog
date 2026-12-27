@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "forcedotcom",
+ "id": "salesforce-education-cloud-course-catalog-migrate",
+ "version": "1.0.0",
+ "name": "education-cloud-course-catalog-migrate",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/forcedotcom/sf-skills",
+  "commit": "fab973be4785b7f18d776479b74636c62490bb04",
+  "path": "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to migrate course catalog data from external sources (CSV, PDF, website) and bulk-create Learning and LearningCourse records in Education Cloud. Triggers when a user wants to import courses, parse course catalog documents, or set up a course catalog for an academic term. Handles multi-source data ingestion, intelligent interpretation of course structures (lecture+lab linked courses via IsLinkedOnly flag, credit hours, course types), batch creation via sObject REST API, data quality validation, conflict resolution for existing courses, and gap identification. Explains what's missing (descriptions, types) and requests additional sources. Pauses for clarification on multi-component courses and conflicting data. DO NOT TRIGGER for creating individual Learning Course records manually, for creating Learning Programs (different workflow), or for enrollment/registration workflows.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER for creating individual Learning Course records manually, for creating Learning Programs (different workflow), or for enrollment/registration workflows."
+  ]
+ },
+ "semantics": [
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md",
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/references/gotchas-detail.md",
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/references/gotchas.md",
+  "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/references/large-catalog-handling.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/builder/education-cloud/skills/education-cloud-course-catalog-migrate/SKILL.md"
+ }
+}

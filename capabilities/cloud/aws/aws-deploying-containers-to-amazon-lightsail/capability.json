@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-deploying-containers-to-amazon-lightsail",
+ "version": "1.0.0",
+ "name": "deploying-containers-to-amazon-lightsail",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md"
+ },
+ "family": {
+  "purpose": "Deploys, hosts, or runs a container or Docker app on Amazon Lightsail Container Service and returns a live, managed HTTPS URL at a flat monthly price — no cluster, VPC, load balancer, or registry to set up. Used when deploying a container image to Lightsail from a local Docker build, a public registry image, or a GitHub repo, or when a Lightsail container deployment fails or won't serve — including when the request doesn't name Lightsail but asks to run one always-on container behind a public URL at a flat, predictable monthly price. Not for running an app on a Lightsail instance (VM) or Amazon EC2 instead of the container service, and not for workloads needing Kubernetes, autoscaling, scale-to-zero, or per-request pricing (use Amazon ECS/EKS or ECS Express Mode).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for running an app on a Lightsail instance (VM) or Amazon EC2 instead of the container service, and not for workloads needing Kubernetes, autoscaling, scale-to-zero, or per-request pricing (use Amazon ECS/EKS or ECS Express Mode)."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md",
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/references/deployment.md",
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/references/github-source.md",
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/references/local-image.md",
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/references/public-image.md",
+  "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/web-and-mobile-development/deploying-containers-to-amazon-lightsail/SKILL.md"
+ }
+}

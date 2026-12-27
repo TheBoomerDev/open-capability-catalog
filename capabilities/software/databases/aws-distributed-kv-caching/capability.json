@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-distributed-kv-caching",
+ "version": "1.0.0",
+ "name": "distributed-kv-caching",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md"
+ },
+ "family": {
+  "purpose": "Sets up a shared L2 KV cache for self-hosted LLM inference on Amazon ElastiCache for Valkey, so GPU servers load prefill KV state over EFA RDMA instead of recomputing it. Checks fit, estimates savings with KVTrace, builds a business case, creates the cache, connects vLLM or SGLang (also as NVIDIA Dynamo or llm-d workers) through an LMCache server, tunes for cost or latency, and troubleshoots. Use when a builder serves open-weight models on GPUs (for example H100 or B200, on Amazon EC2 or Amazon EKS) for multi-turn chat, agents, RAG, or long contexts and asks about KV cache offloading, prefix cache sharing, prompt caching for self-hosted models, LMCache with Valkey, or lower TTFT or GPU cost. Not for Bedrock prompt caching, LLM response or semantic caching, or general application caching.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Bedrock prompt caching, LLM response or semantic caching, or general application caching."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/client-setup.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/cost-assessment.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/elasticache-setup.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/lmcache-setup.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/optimization.md",
+  "skills/specialized-skills/database-skills/distributed-kv-caching/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/database-skills/distributed-kv-caching/SKILL.md"
+ }
+}

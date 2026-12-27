@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-diagnosing-failed-warehouse-syncs",
+ "version": "1.0.0",
+ "name": "diagnosing-failed-warehouse-syncs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose why a data warehouse sync is failing and recommend the right recovery action. Use when the user asks \"why isn't my Stripe/Postgres/Hubspot sync working?\", \"this table has been stuck for hours\", \"the data in the warehouse looks wrong\", or wants to troubleshoot a specific source or schema. Covers source-level vs schema-level failures, stuck Running states, credential and schema-drift errors, incremental-field misconfig, CDC prerequisite failures, and the cancel / reload / resync / delete-data recovery actions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+ ],
+ "procedure": [
+  "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+ ],
+ "judgment": [
+  "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/warehouse_sources/skills/diagnosing-failed-warehouse-syncs/SKILL.md"
+ }
+}

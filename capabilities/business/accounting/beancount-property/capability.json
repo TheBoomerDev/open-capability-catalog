@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "bex-co",
+ "id": "beancount-property",
+ "version": "1.0.0",
+ "name": "beancount-property",
+ "kind": "skill",
+ "license": "MIT-0",
+ "origin": {
+  "repository": "https://github.com/bex-co/beancount-io",
+  "commit": "b8e0180ee07735bde9501a29efe98587659b256d",
+  "path": "skills/beancount-property/SKILL.md"
+ },
+ "family": {
+  "purpose": "Record buying, holding, and selling a home or rental property in a local Beancount ledger through bea — the property as a priced lot, its mortgage liability, escrow, and closing costs split exactly as the closing statement states; each mortgage payment's split read from the loan statement and tied to its printed new balance; rent and deposits per property; and a sale whose gain the booking produces — proposed first and written only after confirmation. Skip paying rent as a tenant (beancount-add), bank or loan statement files (beancount-import), statement comparison (beancount-reconcile), tax treatment and depreciation advice, and ledgers hosted on Beancount.io.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Skip paying rent as a tenant (beancount-add), bank or loan statement files (beancount-import), statement comparison (beancount-reconcile), tax treatment and depreciation advice, and ledgers hosted on Beancount.io."
+  ]
+ },
+ "semantics": [
+  "skills/beancount-property/SKILL.md"
+ ],
+ "procedure": [
+  "skills/beancount-property/SKILL.md"
+ ],
+ "judgment": [
+  "skills/beancount-property/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/beancount-property/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/beancount-property/SKILL.md"
+ }
+}

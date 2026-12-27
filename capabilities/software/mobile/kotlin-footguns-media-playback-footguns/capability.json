@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "maxrave-dev",
+ "id": "kotlin-footguns-media-playback-footguns",
+ "version": "1.0.0",
+ "name": "media-playback-footguns",
+ "kind": "skill",
+ "license": "GPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/maxrave-dev/kotlin-footguns",
+  "commit": "2c391bc9c9f873580aa855d7a7b1c3a2ed9e68ae",
+  "path": "skills/media-playback-footguns/SKILL.md"
+ },
+ "family": {
+  "purpose": "Media player traps on Media3/ExoPlayer and desktop engines: crossfade, audio focus, fades, loudness, DSP, queues and shuffle, position restore, service lifecycle, group listening. Use when playback state, queue or audio levels go wrong.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/media-playback-footguns/SKILL.md"
+ ],
+ "procedure": [
+  "skills/media-playback-footguns/SKILL.md"
+ ],
+ "judgment": [
+  "skills/media-playback-footguns/SKILL.md",
+  "skills/media-playback-footguns/references/audio-fade-separate-gain-line.md",
+  "skills/media-playback-footguns/references/audio-focus-multiplayer.md",
+  "skills/media-playback-footguns/references/beatmatched-automix.md",
+  "skills/media-playback-footguns/references/crossfade-dual-player.md",
+  "skills/media-playback-footguns/references/crossfade-exclusion-heuristics.md",
+  "skills/media-playback-footguns/references/custom-shuffle-order.md",
+  "skills/media-playback-footguns/references/derive-seek-from-progress-flow.md",
+  "skills/media-playback-footguns/references/dual-source-queue-sync.md",
+  "skills/media-playback-footguns/references/endless-queue-management.md",
+  "skills/media-playback-footguns/references/fgs-state-ended-trap.md",
+  "skills/media-playback-footguns/references/filter-chain-two-owners-one-writer.md",
+  "skills/media-playback-footguns/references/follower-item-built-from-shared-payload.md",
+  "skills/media-playback-footguns/references/follower-transport-stays-local.md",
+  "skills/media-playback-footguns/references/forwarding-player-hot-swap.md",
+  "skills/media-playback-footguns/references/guard-on-every-trigger-path.md",
+  "skills/media-playback-footguns/references/intent-flag-not-observed-state.md",
+  "skills/media-playback-footguns/references/joiner-catches-up-by-asking.md",
+  "skills/media-playback-footguns/references/media3-custom-audio-processor.md",
+  "skills/media-playback-footguns/references/one-setting-two-backends.md",
+  "skills/media-playback-footguns/references/optional-engine-feature-degrade-in-tiers.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/media-playback-footguns/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/media-playback-footguns/SKILL.md"
+ }
+}

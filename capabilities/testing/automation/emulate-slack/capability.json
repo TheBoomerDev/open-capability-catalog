@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "vercel-labs",
+ "id": "emulate-slack",
+ "version": "1.0.0",
+ "name": "slack",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/vercel-labs/emulate",
+  "commit": "26cbc9b30373cec55ddc8bc5d12dd7cd51de9a77",
+  "path": "skills/slack/SKILL.md"
+ },
+ "family": {
+  "purpose": "Emulated Slack API for local development and testing. Use when the user needs to interact with Slack API endpoints locally, test Slack integrations, emulate channels/messages/users/views, set up Slack OAuth flows or Sign in with Slack (OpenID Connect, OIDC), test incoming webhooks, or work with the Slack Web API without hitting the real Slack API. Triggers include \"Slack API\", \"emulate Slack\", \"mock Slack\", \"test Slack OAuth\", \"Sign in with Slack\", \"Slack OpenID Connect\", \"Slack OIDC\", \"login with Slack\", \"Slack bot\", \"Slack views\", \"incoming webhook\", \"local Slack\", or any task requiring a local Slack API.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/slack/SKILL.md"
+ ],
+ "procedure": [
+  "skills/slack/SKILL.md"
+ ],
+ "judgment": [
+  "skills/slack/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/slack/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/slack/SKILL.md"
+ }
+}

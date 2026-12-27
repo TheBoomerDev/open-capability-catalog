@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-run-leaderboard-evaluation",
+ "version": "1.0.0",
+ "name": "run-leaderboard-evaluation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs the CARLA Leaderboard evaluator over a set of routes with your agent — routes/routes-subset/repetitions/track selection, checkpoint and live-results endpoints, resume after a crash, recording, and the debug levels — for leaderboard 1.0, 2.0 or 2.1. Preflights the whole stack (version pairing, maps, ports, agent class, sensor budget) before spending hours, and hands the world back in async mode. Use when the user asks to \"run the leaderboard\", \"evaluate my agent\", \"run routes_training\", \"resume an evaluation\", or \"reproduce my submission locally\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md",
+  "Skills/leaderboard/run-leaderboard-evaluation/references/evaluator.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Linux with a leaderboard checkout (plus a matching scenario_runner for 1.0/2.0/2.1) and a CARLA build for that version (0.9.10.1 for LB 1.0; the leaderboard 0.9.14+large-maps build for 2.x; and, by default, the leaderboard `ue58-dev` branch on CARLA 1.0, which needs no scenario_runner). Town12/Town13 are required for 2.x routes. Long runs: 90 training routes take many hours."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/leaderboard/run-leaderboard-evaluation/SKILL.md"
+ }
+}

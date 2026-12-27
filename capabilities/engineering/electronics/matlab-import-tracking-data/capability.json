@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-import-tracking-data",
+ "version": "1.0.0",
+ "name": "matlab-import-tracking-data",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/radar/matlab-import-tracking-data/SKILL.md"
+ },
+ "family": {
+  "purpose": "Import raw data (CSV, XLSX, TXT, or MATLAB tables) into formats used by Sensor Fusion and Tracking Toolbox. Handles both ground truth trajectories and sensor detection data. For truth: builds trackingScenarioRecording, tuning timetable, truthlog, or converted table. For sensor data: builds task-oriented dataFormat structs (preferred) or objectDetection arrays (legacy). Use when importing flight logs, GPS logs, radar detections, IR measurements, lidar/camera bounding boxes, ADS-B data, AIS ship tracks, or any recorded data for use with trackers, filter tuning, or tracker evaluation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/radar/matlab-import-tracking-data/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/radar/matlab-import-tracking-data/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/radar/matlab-import-tracking-data/SKILL.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/code-patterns.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/coordinate-transforms.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/custom-measurement-models.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/interpreter-categories.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/objectDetection-patterns.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/output-formats.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/sensor-data-formats.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/time-and-units.md",
+  "skills-catalog/radar/matlab-import-tracking-data/references/visualization.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/radar/matlab-import-tracking-data/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/radar/matlab-import-tracking-data/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "microsoft",
+ "id": "flint-chart-flint-board-author",
+ "version": "1.0.0",
+ "name": "flint-board-author",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/microsoft/flint-chart",
+  "commit": "9d795c4aa9eb05796b392ae4af8fbdc12b072788",
+  "path": "agent-skills/flint-board-author/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when: several Flint charts should be read together in one view: a dashboard, KPI tiles over a trend, a side-by-side comparison, an overview with its detail; or a board on screen should change (add, retitle, resize, reconnect a chart). Produce one board spec whose headline, chart choice, layout and connected fields are decided, and put it on screen with show, which checks it and returns any fixes before drawing.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent-skills/flint-board-author/SKILL.md"
+ ],
+ "procedure": [
+  "agent-skills/flint-board-author/SKILL.md"
+ ],
+ "judgment": [
+  "agent-skills/flint-board-author/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent-skills/flint-board-author/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent-skills/flint-board-author/SKILL.md"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws-samples",
+ "id": "aws-samples-migrating-glue-for-ray-jobs-to-amazon-eks",
+ "version": "1.0.0",
+ "name": "migrating-glue-for-ray-jobs-to-amazon-eks",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/aws-samples/aws-glue-samples",
+  "commit": "9a0ea5154928302db530cc121577988f0cf3d18a",
+  "path": "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrate an AWS Glue for Ray job (Command.Name glueray, Runtime Ray2.4) to a Ray job on Amazon EKS with KubeRay, at the same Ray and Python versions (Ray 2.4.0 / Python 3.9) with equivalent functionality. Use when a customer must move Glue for Ray workloads to Ray on EKS before Glue for Ray end of life. Do NOT use for Glue for Spark (glueetl) or Python shell jobs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for Glue for Spark (glueetl) or Python shell jobs."
+  ]
+ },
+ "semantics": [
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md"
+ ],
+ "procedure": [
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md"
+ ],
+ "judgment": [
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/arg-mapping.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/build.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/cluster-setup.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/operator-decisions.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/review-gate.md",
+  "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/references/troubleshooting.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "utilities/skills/migrating-glue-for-ray-jobs-to-amazon-eks/SKILL.md"
+ }
+}

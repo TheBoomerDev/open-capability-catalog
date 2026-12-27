@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-build-industrial-hmi",
+ "version": "1.0.0",
+ "name": "matlab-build-industrial-hmi",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build industrial-grade SCADA/HMI dashboards in MATLAB following industrial-HMI conventions (ISA-101-aligned): gray-field philosophy, alarms at source, write safeguards, fixed-range trends, drill-down layout. Produces a real App Designer app (.mlapp, or plain-text .m+.xml on R2026b+) by handing serialization to the matlab-build-app skill when available, and falls back to a programmatic .m app otherwise. Use when wrapping OPC UA / Modbus / MQTT / OSI PI / PI AF monitoring scripts into a live operator app, building plant overviews, designing operator dashboards, or any time a user asks for a \"SCADA dashboard\", \"HMI\", \"plant dashboard\", \"operator screen\", or \"industrial monitoring app\" in MATLAB. Trigger on: SCADA, HMI, industrial dashboard, plant overview, operator screen, uigauge, uilamp, alarm banner, gray-field, ISA-101, OPC UA dashboard, setpoint, write safeguards, alarm visualization, OSIsoft PI, AVEVA PI, PI Server, PI Data Archive, PI AF, PI Asset Framework, piclient, afclient.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/alarm-patterns.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/app-designer-gotchas.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/app-designer-handoff.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/color-and-layout-rules.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/common-mistakes.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/key-functions.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/known-schema-patterns.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/pi-af-cheatsheet.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/protocol-cheatsheet.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/server-agnostic-discovery.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/trend-config-reference.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/widget-selection-flowchart.md",
+  "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/references/write-safeguards-reference.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/test-and-measurement/matlab-build-industrial-hmi/SKILL.md"
+ }
+}

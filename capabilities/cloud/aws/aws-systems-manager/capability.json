@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "aws",
+ "id": "aws-systems-manager",
+ "version": "1.0.0",
+ "name": "aws-systems-manager",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "commit": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+  "path": "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md"
+ },
+ "family": {
+  "purpose": "Operates AWS Systems Manager (SSM) managed nodes and runs detailed Patch Manager workflows. Covers AWS Systems Manager capabilities for managed nodes: onboarding nodes (SSM Agent, instance profile, Default Host Management Configuration), node status, Session Manager configuration (prerequisites, session preferences, logging and encryption, IAM access control), Run Command, State Manager associations, the VPC endpoints Systems Manager needs, and errors such as TargetNotConnected, plus detailed Patch Manager workflows: patch compliance, baselines, patch policies, installs, failure diagnosis, and remediation. Routes each request to a workflow reference loaded on demand, sequences references for multi-step requests, and clarifies or abstains for work outside Systems Manager fundamentals and patch assessment, configuration, installation, and remediation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md"
+ ],
+ "procedure": [
+  "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md"
+ ],
+ "judgment": [
+  "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/create-patch-baseline.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/create-patch-schedule.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/describe-instance-patches.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/get-compliance-summary.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/get-patch-failures.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/install-patches.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/propose-patch-action.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/quicksetup-iam-roles.md",
+  "skills/specialized-skills/operations-skills/aws-systems-manager/references/systems-manager-fundamentals.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/specialized-skills/operations-skills/aws-systems-manager/SKILL.md"
+ }
+}

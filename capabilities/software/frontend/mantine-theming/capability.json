@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mantinedev",
+ "id": "mantine-theming",
+ "version": "1.0.0",
+ "name": "mantine-theming",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mantinedev/mantine",
+  "commit": "25622f303f15f04abc2a9a26f1fcb9dcd6e622ec",
+  "path": "skills/mantine-theming/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create or apply a Mantine theme with themes.mantine.dev presets, theme editor, colors generator, typography editor and shadows generator: theme object, CSS variables resolver, preset component styles, fonts, palettes and shadows. Use this skill when the user: (1) shares a themes.mantine.dev link (preset page https://themes.mantine.dev/slate/, editor link https://themes.mantine.dev/?preset=slate&primary=..., colors, typography or shadows link), (2) names a preset (\"use the Saltwater Pass theme\"), hands over the theme ZIP or theme.ts, or pastes a prompt copied from the site, (3) asks for a new theme or a restyle from a description (\"brand color #6d28d9, calm and compact\"), (4) wants to change the app's colors, fonts, radius, spacing or shadows, (5) wants a palette from a brand color, or (6) wants pages that follow a preset's look.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/mantine-theming/SKILL.md"
+ ],
+ "procedure": [
+  "skills/mantine-theming/SKILL.md"
+ ],
+ "judgment": [
+  "skills/mantine-theming/SKILL.md",
+  "skills/mantine-theming/references/colors.md",
+  "skills/mantine-theming/references/presets.md",
+  "skills/mantine-theming/references/url-params.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-node",
+   "description": "Run `node` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/mantine-theming/SKILL.md"
+  },
+  {
+   "concept": "program-node",
+   "resolved_by": "requirement:program-node"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/mantine-theming/SKILL.md"
+ }
+}

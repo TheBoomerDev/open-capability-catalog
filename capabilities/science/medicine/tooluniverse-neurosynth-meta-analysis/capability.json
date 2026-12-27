@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mims-harvard",
+ "id": "tooluniverse-neurosynth-meta-analysis",
+ "version": "1.0.0",
+ "name": "tooluniverse-neurosynth-meta-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mims-harvard/ToolUniverse",
+  "commit": "1f37682150018a9afb49db7ee3e93072fec962a4",
+  "path": "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Meta-analytic decoding of human fMRI coordinates using the Neurosynth coordinate database (14,371 studies, ~3,228 cognitive/neuroscience terms) — given an MNI brain coordinate, statistically identify which cognitive terms are over-represented in studies reporting activation there (\"reverse inference\"); given a term, find the studies and coordinates most associated with it (\"forward\" lookup). Use when someone asks \"what does this brain coordinate/region do\", \"decode this fMRI activation peak\", \"what terms are associated with [MNI coordinate]\", \"find studies about [cognitive term] and their activation coordinates\", or \"reverse-infer cognitive function from a brain location\". This is real local analysis on a downloaded, cached coordinate database — not a live API — following ToolUniverse's honesty-contract pattern (real computed statistics, no fabricated term associations).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md",
+  "plugin/skills/tooluniverse-neurosynth-meta-analysis/references/method.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For research. It does not diagnose or decide a treatment: a professional answers for any clinical use."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tooluniverse-neurosynth-meta-analysis/SKILL.md"
+ }
+}

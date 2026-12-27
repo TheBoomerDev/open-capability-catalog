@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-install-scenario-runner",
+ "version": "1.0.0",
+ "name": "install-scenario-runner",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/setup/install-scenario-runner/SKILL.md"
+ },
+ "family": {
+  "purpose": "Installs CARLA's ScenarioRunner (the official scenario engine) and picks the branch that matches the CARLA in use, defaulting to ue58-dev (CARLA on Unreal Engine 5.8, the 1.0 line): master for 0.9.14-0.9.16 (UE4), ue5-master for the 0.10.0 release on UE 5.5, leaderboard-1.0/2.0/2.1 when driving the Leaderboard. Clones or checks out the branch, installs requirements, wires PYTHONPATH (including the `agents` package the carla wheel does not ship), and verifies the import. Use when the user asks to \"install scenario runner\", \"set up SR\", \"run CARLA scenarios\", \"use OpenSCENARIO\", or has a scenario_runner that fails to import.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/setup/install-scenario-runner/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/setup/install-scenario-runner/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/setup/install-scenario-runner/SKILL.md",
+  "Skills/setup/install-scenario-runner/references/versions.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Linux/Windows, Python 3.7-3.10 for master and the leaderboard branches (py_trees 0.8 pins the ceiling); ue58-dev uses py-trees 2.6.0 and ran on Python 3.13. Needs an extracted CARLA release or source checkout for the `agents` package; does NOT need UE4_ROOT. Verified against scenario_runner master @0.9.16, ue5-master @2616d21 and ue58-dev @5fd2880."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/setup/install-scenario-runner/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/setup/install-scenario-runner/SKILL.md"
+ }
+}

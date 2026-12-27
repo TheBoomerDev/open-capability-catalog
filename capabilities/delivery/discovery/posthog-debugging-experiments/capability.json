@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "PostHog",
+ "id": "posthog-debugging-experiments",
+ "version": "1.0.0",
+ "name": "debugging-experiments",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/PostHog/posthog",
+  "commit": "91bf421c3992a75773e7b2a5194978f76b57fa22",
+  "path": "products/experiments/skills/debugging-experiments/SKILL.md"
+ },
+ "family": {
+  "purpose": "Debug PostHog Experiments (A/B tests) when the results look wrong. Use for a results question, most commonly \"why aren't my exposures even?\", \"why is one variant getting no traffic?\", \"why am I missing / seeing too few exposures?\", \"why does the bias banner show?\", or \"why don't PostHog's numbers match my SQL?\". Pulls the experiment's real data read-only, matches it to a known-cause catalog, and gives a plain explanation, the fix, and the numbers that prove it. Loads diagnosing-experiment-health as its deep diagnostic library. DO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (configuring-experiment-rollout) or metrics (configuring-experiment-analytics), asking lifecycle questions (managing-experiment-lifecycle), or the underlying feature flag is what's misbehaving rather than the results (use debugging-feature-flags).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "DO NOT TRIGGER when: creating an experiment (use creating-experiments), only configuring rollout (configuring-experiment-rollout) or metrics (configuring-experiment-analytics), asking lifecycle questions (managing-experiment-lifecycle), or the underlying feature flag is what's misbehaving rather than the results (use debugging-feature-flags)."
+  ]
+ },
+ "semantics": [
+  "products/experiments/skills/debugging-experiments/SKILL.md"
+ ],
+ "procedure": [
+  "products/experiments/skills/debugging-experiments/SKILL.md"
+ ],
+ "judgment": [
+  "products/experiments/skills/debugging-experiments/SKILL.md",
+  "products/experiments/skills/debugging-experiments/references/pulling-the-data.md",
+  "products/experiments/skills/debugging-experiments/references/real-vs-noise.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "products/experiments/skills/debugging-experiments/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "products/experiments/skills/debugging-experiments/SKILL.md"
+ },
+ "related": [
+  "posthog-configuring-experiment-rollout",
+  "posthog-diagnosing-experiment-health",
+  "posthog-managing-experiment-lifecycle"
+ ]
+}

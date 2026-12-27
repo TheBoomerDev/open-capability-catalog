@@ -1,0 +1,88 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "carla-simulator",
+ "id": "carla-walker-pose-keypoints",
+ "version": "1.0.0",
+ "name": "walker-pose-keypoints",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/carla-simulator/carla",
+  "commit": "8bc8bde3b344d993d2bf5d811716fb9ee3fbd057",
+  "path": "Skills/python-api/walker-pose-keypoints/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reads a pedestrian's skeleton on a running CARLA server — every bone's name and world or actor-relative transform — and projects it into a camera as 2D keypoints, writing one JSON per frame (bone, world position, pixel, in-image flag) and an annotated PNG with the skeleton drawn on it, for pose-estimation datasets; also draws the skeleton in the world, and poses a walker by hand (set_bones, blend between the pose and the animation, freeze the current animation frame, release back to the animation). Use when the user asks for \"pedestrian keypoints\", \"2D skeleton annotations\", \"human pose ground truth\", \"list the walker's bones\", \"make the pedestrian raise its arms\", or \"freeze the pedestrian mid-stride\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "Skills/python-api/walker-pose-keypoints/SKILL.md"
+ ],
+ "procedure": [
+  "Skills/python-api/walker-pose-keypoints/SKILL.md"
+ ],
+ "judgment": [
+  "Skills/python-api/walker-pose-keypoints/SKILL.md",
+  "Skills/python-api/walker-pose-keypoints/references/skeleton.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Any OS with the CARLA PythonAPI installed for the active interpreter and a reachable, already-running CARLA server. keypoints needs numpy, and Pillow for the annotated PNG (without it the raw frame is saved). Verified against ue58-dev ccc52d24d (CARLA 1.0) on Town10HD_Opt."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "Skills/python-api/walker-pose-keypoints/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "Skills/python-api/walker-pose-keypoints/SKILL.md"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oxsecurity",
+ "id": "megalinter-setup",
+ "version": "1.0.0",
+ "name": "megalinter-setup",
+ "kind": "skill",
+ "license": "AGPL-3.0-only",
+ "origin": {
+  "repository": "https://github.com/oxsecurity/megalinter",
+  "commit": "f7cb3ac22cb357899d79e7a83983100cce039ac1",
+  "path": "skills/megalinter-setup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Install or upgrade MegaLinter on a repository, in CI, natively on the machine, or both. Use when the user wants to add MegaLinter to a project, set up linting CI, set up fast local checks or pre-commit hooks without Docker (native mode, beta), update MegaLinter configuration or version, change .mega-linter.yml (exclude files or folders from MegaLinter, configure a linter), or says \"install megalinter\", \"setup linting\", \"add code quality checks\", \"exclude this folder from megalinter\", \"update megalinter skills\". Always goes through mega-linter-runner (--install, --upgrade, --native-setup), then refines .mega-linter.yml. In upgrade mode it also refreshes the installed MegaLinter skills and sub-agents. Also sets up a MegaLinter custom flavor repository, or creates a MegaLinter plugin (own linter), when the user explicitly asks for one.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/megalinter-setup/SKILL.md"
+ ],
+ "procedure": [
+  "skills/megalinter-setup/SKILL.md"
+ ],
+ "judgment": [
+  "skills/megalinter-setup/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-dd-api-key",
+   "description": "Environment variable `DD_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-elastic-api-key",
+   "description": "Environment variable `ELASTIC_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-grafana-token",
+   "description": "Environment variable `GRAFANA_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/megalinter-setup/SKILL.md"
+  },
+  {
+   "concept": "env-dd-api-key",
+   "resolved_by": "requirement:env-dd-api-key"
+  },
+  {
+   "concept": "env-elastic-api-key",
+   "resolved_by": "requirement:env-elastic-api-key"
+  },
+  {
+   "concept": "env-grafana-token",
+   "resolved_by": "requirement:env-grafana-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/megalinter-setup/SKILL.md"
+ }
+}

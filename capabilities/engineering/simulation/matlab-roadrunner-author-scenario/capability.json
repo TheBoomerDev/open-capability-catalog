@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "matlab",
+ "id": "matlab-roadrunner-author-scenario",
+ "version": "1.0.0",
+ "name": "roadrunner-author-scenario",
+ "kind": "skill",
+ "license": "BSD-2-Clause",
+ "origin": {
+  "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+  "commit": "691c1d0ef1e775c114896b70669569426c241bef",
+  "path": "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and edit RoadRunner scenarios in MATLAB with roadrunnerAPI: add actors, routes and phase logic, validate and repair a scenario, or recreate an OpenSCENARIO 1.x (.xosc) file as an editable scenario. Use when building a RoadRunner scenario from a description (cut-in, pedestrian crossing, lead-follow and similar), fixing one that fails validation, or rebuilding, recreating or converting a .xosc file in MATLAB. Do NOT use when the user says \"import\" a .xosc file — call importScenario instead. Not for exporting to OpenSCENARIO, simulation (use roadrunner-simulate-scenario), recorded sensor data (use matlab-use-scenario-builder), Euro NCAP protocol tests (use matlab-use-ncap-protocol), drivingScenario/Driving Scenario Designer scenarios, or OpenSCENARIO 2.x (.osc) files. Triggers on: roadrunnerAPI, RoadRunner scenario authoring, add actor, create route, phase logic, cut-in scenario, pedestrian crossing, scenario from MATLAB, OpenSCENARIO, xosc to MATLAB, recreate xosc.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use when the user says \"import\" a .xosc file — call importScenario instead.",
+   "Not for exporting to OpenSCENARIO, simulation (use roadrunner-simulate-scenario), recorded sensor data (use matlab-use-scenario-builder), Euro NCAP protocol tests (use matlab-use-ncap-protocol), drivingScenario/Driving Scenario Designer scenarios, or OpenSCENARIO 2.x (.osc) files."
+  ]
+ },
+ "semantics": [
+  "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md"
+ ],
+ "procedure": [
+  "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md"
+ ],
+ "judgment": [
+  "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/actions-and-conditions.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/api-quick-reference.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/asset-catalog.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/behaviors-and-parameters.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/collision-utility.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/common-mistakes.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/helper-scripts.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/lane-connectivity.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/openscenario-analysis.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/openscenario-mapping.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/physics-first-design.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/routes-and-points.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/scene-awareness.md",
+  "skills-catalog/automotive/roadrunner-author-scenario/references/validation-diagnostics.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills-catalog/automotive/roadrunner-author-scenario/SKILL.md"
+ }
+}
