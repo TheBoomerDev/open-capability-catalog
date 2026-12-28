@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "prepare-a-repository-for-agents",
+ "version": "1.0.0",
+ "name": "Prepare a repository for agents to work in it",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "agent-readiness",
+  "coding-agents",
+  "repository",
+  "ci",
+  "unattended"
+ ],
+ "related": [
+  "write-agent-instructions",
+  "execution-contract",
+  "work-in-loop",
+  "evaluate-agents",
+  "gate-outside-the-model"
+ ],
+ "sources": [
+  {
+   "name": "The OpenFactory standard (AgentlyLabs)",
+   "url": "https://github.com/AgentlyLabs/OpenFactory",
+   "contributes": "The idea of going from finding work to shipping it, rows with a test, answers with a date, and an honest measure of its own effect",
+   "license": "MIT; nothing copied"
+  },
+  {
+   "name": "General professional practice in software delivery",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Preparar un repositorio para que trabajen agentes",
+   "purpose": "Audita si un repositorio está preparado para agentes de programación (instalación limpia, una comprobación que ejecuta el programa, límites, revisión independiente, reglas de fusión, vuelta atrás) y repara lo que falta por orden. Antes de dejar que un agente termine pull requests sin vigilancia."
+  }
+ },
+ "family": {
+  "purpose": "Audits whether a repository is ready for coding agents (clean install, a check that runs the program, limits, independent review, merge rules, rollback) and repairs what is missing in order. Use it for agent readiness or before letting an agent finish pull requests unattended.",
+  "inputs": [
+   "The repository and permission to clone it",
+   "Which agents are used and with what permissions",
+   "Changes that went wrong lately"
+  ],
+  "outputs": [
+   "Table with each row, its proof or what is missing",
+   "Repairs in order, each one in its own change",
+   "What may be left alone, by kind of change, for the person to decide"
+  ],
+  "exclusions": [
+   "Writing the instruction file line by line",
+   "Choosing between agents or models"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "Something needs a secret or production in order to be tested",
+   "The repository belongs to somebody else who has not agreed"
+  ],
+  "prohibitions": [
+   "Giving an agent permission to merge without the person's decision",
+   "Loosening or skipping a check so that it passes"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}
