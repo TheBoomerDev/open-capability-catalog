@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "calculate-nutrition-label",
+  "version": "1.0.0",
+  "name": "Calculate the nutrition declaration of a recipe",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "food-label",
+    "nutrition",
+    "sulphites",
+    "salt",
+    "claims"
+  ],
+  "related": [
+    "label-a-food-product",
+    "reformulate-a-food-product",
+    "cost-a-recipe"
+  ],
+  "tool": {
+    "usage": "RECIPE.csv SPECS.csv [--loss PERCENT] [--water INGREDIENT] [--compare NUTRIENT=G]",
+    "sample": [
+      "recipe.csv",
+      "specs.csv",
+      "--loss",
+      "10",
+      "--water",
+      "water",
+      "--compare",
+      "salt=1.1"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular la información nutricional de una receta",
+      "purpose": "Calcula la información nutricional por 100 g de una receta con las fichas de sus ingredientes: merma en cocción, sal a partir del sodio, energía, redondeo, sulfitos, orden de la lista y si se alcanza un «reducido en». Etiqueta o tabla nutricional."
+    }
+  },
+  "family": {
+    "purpose": "Works out the EU nutrition declaration per 100 g from a recipe and its ingredients' specifications: loss in cooking, salt from sodium, energy, rounding, sulphites, order of the list and whether a “reduced” claim is reached. Use it for a nutrition label or table (food labelling, per 100 g, kJ and kcal, allergen sulphites).",
+    "inputs": [
+      "A CSV of the recipe: ingredient, quantity and unit",
+      "A CSV with each ingredient's values per 100 g"
+    ],
+    "outputs": [
+      "Values per 100 g rounded and unrounded, energy, sulphites, order of ingredients, and the claim against its reference"
+    ],
+    "exclusions": [
+      "Deciding allergens and wording: use label-a-food-product",
+      "The United States panel, which rounds and counts differently"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

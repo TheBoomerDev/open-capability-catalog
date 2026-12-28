@@ -1,0 +1,116 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "label-a-food-product",
+ "version": "1.0.0",
+ "name": "Label a packaged food",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "food-label",
+  "allergens",
+  "nutrition",
+  "claims",
+  "1169-2011"
+ ],
+ "related": [
+  "calculate-nutrition-label",
+  "reformulate-a-food-product"
+ ],
+ "sources": [
+  {
+   "name": "Regulation (EU) 1169/2011 on food information",
+   "url": "https://eur-lex.europa.eu/eli/reg/2011/1169/2026-08-18",
+   "contributes": "What is mandatory, allergens, order and quantity of ingredients, energy factors",
+   "license": "Legal text; cited, nothing copied"
+  },
+  {
+   "name": "Regulation (EC) 1924/2006 on claims",
+   "url": "https://eur-lex.europa.eu/eli/reg/2006/1924/2014-12-13/eng",
+   "contributes": "Conditions of each nutrition claim and of comparisons",
+   "license": "Legal text; cited, nothing copied"
+  },
+  {
+   "name": "Commission guidance on tolerances (2012)",
+   "url": "https://www.FSAI.ie/getmedia/71c87819-77a7-4bf2-b741-2f11cf019c2d/EU-guidance-tolerances.pdf",
+   "contributes": "Tolerances and rounding; it is guidance and does not bind",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in food technology and quality",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Etiquetar un alimento envasado",
+   "purpose": "Prepara o revisa la etiqueta de un alimento envasado en la UE: lista de ingredientes, alérgenos, cantidad de los destacados, información nutricional y alegaciones como reducido en sal, light o fuente de fibra. También al cambiar de proveedor o de receta."
+  }
+ },
+ "family": {
+  "purpose": "Prepares or reviews the label of a packaged food in the EU: list of ingredients, allergens, quantity of the ones highlighted, nutrition declaration, and claims such as reduced salt, light or source of fibre. Use it for food labelling, allergen statements, may contain, or when a supplier or recipe changes.",
+  "inputs": [
+   "Recipe by weight, with yield",
+   "Current specifications of the ingredients",
+   "Line and other products made on it",
+   "Claims and pictures wanted, and countries of sale"
+  ],
+  "outputs": [
+   "Text of the label",
+   "Allergens with the document that proves each",
+   "Nutrition calculation and verdict on each claim",
+   "What is open and who closes it"
+  ],
+  "exclusions": [
+   "Changing the recipe: use reformulate-a-food-product",
+   "Rules of countries outside the EU",
+   "Legal approval of the label"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "An ingredient has no current specification",
+   "The product is on sale with an undeclared allergen",
+   "Its category or country has rules of its own that have not been looked at"
+  ],
+  "prohibitions": [
+   "Giving a food as free from an allergen without proof",
+   "Filling in a missing allergen or value by assumption"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

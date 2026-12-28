@@ -131,6 +131,14 @@ class Evolve(unittest.TestCase):
                 seen += any(j["grades"].get(x["id"]) == 2 for x in options)
         self.assertGreaterEqual(seen, 21)
 
+    def test_a_method_and_its_tool_take_one_place(self):
+        """The method in sight names its tool, and the place it leaves goes to something else."""
+        options, *_ = e.slate("food labelling and allergens", set(), {})
+        ids = [x["id"] for x in options]
+        self.assertEqual(ids[0], "label-a-food-product")
+        self.assertNotIn("calculate-nutrition-label", ids)
+        self.assertIn("with the tool calculate-nutrition-label", e.card(ids[0], {}))
+
     def test_a_job_can_say_its_field(self):
         self.assertEqual(e.placed("education, health: write a care plan"), (("education", "health"), "write a care plan"))
         self.assertEqual(e.placed("fix this: it fails"), ((), "fix this: it fails"))
