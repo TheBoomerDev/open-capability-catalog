@@ -40,7 +40,7 @@ To rehearse one, copy `sample/` to a temporary folder and run the program there 
 
 The folder says what a Capability is about. Where it comes from is metadata, not a shelf.
 
-- `map/taxonomy.json`: domains, subdomains and ordered rules. The first rule that matches an identifier places it; without a match, the importer stops.
+- `map/taxonomy.json`: domains, subdomains and ordered rules. The first rule that matches an identifier places it; without a match, the importer stops. `narrow` lists the words by which a very specialised subdomain is asked for; without any of them it gives way.
 - `map/routes.scm`: entry points and signals, in the words of whoever asks. Edited by hand.
 - `map/INDEX.scm` and `map/<domain>.scm`: generated. Each carries the digest of its content.
 
