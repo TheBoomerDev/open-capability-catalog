@@ -164,6 +164,13 @@ class Evolve(unittest.TestCase):
         self.assertIn(tied, [x["id"] for x in c.search("debug logging in TanStack AI", limit=3)])
         self.assertFalse(any(i.startswith(("media-", "privacy-", "practice-")) for i in c.products()))
 
+    def test_a_narrow_trade_gives_way(self):
+        """Hundreds of methods for whoever structures funds also speak of revenue: they wait to be asked for."""
+        fund = next(i for i, x in c.index().items() if x["subdomain"] == "investment")
+        self.assertTrue(c.foreign(fund, "decompose a revenue drop by channel"))
+        self.assertFalse(c.foreign(fund, "compare two investment funds"))
+        self.assertFalse(c.foreign("review-code", "decompose a revenue drop by channel"))
+
     def test_success_gives_nothing(self):
         job = "debug intermittent error"
         self.assertEqual(e.slate(job, set(), {"debug-root-cause": {"ok": 1000, "fail": 0}}), e.slate(job, set(), {}))

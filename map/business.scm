@@ -1,5 +1,5 @@
 # Business
-> 1a439f79c35a | 1340 Capabilities | entry points only; `map business/<subdomain>` lists the rest
+> c047431581fb | 1340 Capabilities | entry points only; `map business/<subdomain>` lists the rest
 
 ## business/management (168) — Management and strategy
 run-a-business — Helps with management: goals, cash, pricing, operations, people, risks and decisions, with clear figures and…
@@ -15,7 +15,7 @@ keep-accounts — Records, reconciles and closes with the Spanish General Accoun
 anthropics-audit-xls — Audit a spreadsheet for formula accuracy, errors, and common mistakes. Scopes to a selected range, a single…
 anthropics-variance-analysis — Decompose financial variances into drivers with narrative explanations and waterfall analysis. Use when…
 savia-skill-cost-management — Manages timesheets, budgets, invoices and cost forecasting.
-## business/audit (27) — Audit and risk
+## business/audit (11) — Audit and risk
 trace-related-party-payments — Finds in ledgers, bank statements and registers the payments that end up with owners, directors, relatives…
 audit-with-evidence — Plans and runs an audit of accounts, processes, systems or compliance: criterion, risk, sample, test,…
 ## business/sales (220) — Sales and customers
@@ -43,4 +43,4 @@ run-a-kitchen-shift — Organises the production of a kitchen and the opening of
 stripe-best-practices — Guides Stripe integration decisions across development and test environment planning (separate sandboxes vs…
 ## business/procurement (12) — Procurement and sourcing
 ## business/real-estate (23) — Real estate and property
-## business/investment (356) — Investment, funds and capital markets
+## business/investment (372) — Investment, funds and capital markets

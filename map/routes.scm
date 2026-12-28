@@ -287,7 +287,7 @@ anthropics-dcf-model: value a company, discounted cash flow, dcf, is this compan
 # business/accounting
 keep-accounts: journal entry, close the month, chart of accounts, reconcile bank, balance sheet, invoice received, the bank and my books do not match, where do I record this invoice; asiento contable, cerrar el mes, pgc, conciliar banco, balance, factura recibida, el banco y mis cuentas no coinciden, dónde apunto esta factura
 anthropics-audit-xls: check formulas, excel with errors, financial model in excel; revisar fórmulas, excel con errores, modelo financiero en excel
-anthropics-variance-analysis: budget variance, why did we spend more; desviación de presupuesto, por qué gastamos más
+anthropics-variance-analysis: budget variance, why did we spend more, why did sales fall, which channel or segment drags revenue down; desviación de presupuesto, por qué gastamos más, por qué han bajado las ventas, qué canal arrastra los ingresos
 
 # business/audit
 trace-related-party-payments: payments to companies of the director, the supplier belongs to his brother-in-law, follow the money through the accounts, shell company, conflict of interest in purchases; pagos a empresas del administrador, el proveedor es del cuñado, seguir el dinero, sociedad pantalla
