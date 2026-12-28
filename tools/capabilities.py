@@ -8,7 +8,7 @@ Savia's guardrails.
 Capabilities from other repositories are downloaded when loaded, only if the person has confirmed the
 source with `trust`, and are checked byte by byte against the catalogue digests.
 """
-import argparse, contextlib, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, contextlib, functools, hashlib, json, math, os, re, shlex, shutil, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -48,9 +48,18 @@ def index():
     if _cache.get("stamp") != stamp:
         caps = json.loads(f.read_text("utf-8"))["capabilities"]
         routes = taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))
-        _cache.update(stamp=stamp, caps={c["id"]: c for c in caps}, routes=routes, bm=prepare(caps, routes),
-                      signals=[(i, frozenset(terms(s))) for i, ss in routes.items() for s in ss])
+        _cache.update(stamp=stamp, caps={c["id"]: c for c in caps}, routes=routes, listed=caps)
+        _cache.pop("bm", None)
     return _cache["caps"]
+
+
+def words_ready():
+    """The words of every Capability take longer to prepare than anything else, and only a search needs them."""
+    index()
+    if "bm" not in _cache:
+        routes = _cache["routes"]
+        _cache.update(bm=prepare(_cache["listed"], routes), signals=[(i, frozenset(terms(s))) for i, ss in routes.items() for s in ss])
+    return _cache["bm"]
 
 
 STOPWORDS = set("a al con de del el en es la las lo los me mi para por que se su sus un una y o the of to and for in on is my "
@@ -80,11 +89,14 @@ SYNONYMS = {"revisar": "review", "revision": "review", "revisa": "review", "codi
 
 
 def terms(t):
-    t = "".join(c for c in unicodedata.normalize("NFD", t.lower()) if not unicodedata.combining(c))
+    t = t.lower()
+    if not t.isascii():
+        t = "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
     t = t.replace("c#", "dotnet").replace(".net", " dotnet").replace("programar en ", "developer ")
     return [root(p) for p in re.findall(r"[a-z0-9]+", t) if p not in STOPWORDS and (len(p) > 1 or p.isdigit())]
 
 
+@functools.lru_cache(1 << 17)
 def root(p):
     if p.endswith("s") and len(p) > 4:
         p = p[:-1]
@@ -120,7 +132,7 @@ def prepare(caps, routes):
 def by_words(query, kind=None):
     """Identifiers in order, those asked for by name, and how much of the query the first one covers."""
     caps = index()
-    docs, idf, average = _cache["bm"]
+    docs, idf, average = words_ready()
     q = {t: 1.0 for t in terms(query)}
     for t in list(q):
         if t in SYN:
@@ -224,14 +236,28 @@ def fields(names):
     return tuple(names)
 
 
+def reserved():
+    """{identifier: the words that ask for it} of the ones written for others: the users of a product, by its name, or the
+    people of a narrow trade. A desk that structures funds has hundreds of methods that also speak of revenue or stock;
+    `narrow` in the taxonomy says by which words such a place is asked for."""
+    caps = index()
+    if _cache.get("reserved_of") is not caps:
+        named, places = products(), {(d, s): tuple(w) for d, x in taxonomy.DOMAINS.items() for s, w in x.get("narrow", {}).items()}
+        _cache.update(reserved_of=caps, reserved={i: (named.get(i), places.get((c["domain"], c["subdomain"]))) for i, c in caps.items()
+                                                  if i in named or (c["domain"], c["subdomain"]) in places})
+    return _cache["reserved"]
+
+
+def foreigners(text):
+    """The reserved ones that the text does not ask for."""
+    said = set(re.findall(r"\w+", text.lower()))
+    asked = {signs: any(w.startswith(signs) for w in said) for signs in {s for _, s in reserved().values() if s}}
+    return {i for i, (name, signs) in reserved().items() if name and name not in said or signs and not asked[signs]}
+
+
 def foreign(ident, text):
-    """Whether it is written for others: the users of a product, or the people of a narrow trade, that the text does
-    not name. A desk that structures funds has hundreds of methods that also speak of revenue or stock; `narrow` in the
-    taxonomy says by which words such a place is asked for."""
-    said, name = re.findall(r"\w+", text.lower()), products().get(ident)
-    c = index()[ident]
-    signs = taxonomy.DOMAINS[c["domain"]].get("narrow", {}).get(c["subdomain"])
-    return bool(name) and name not in said or bool(signs) and not any(w.startswith(tuple(signs)) for w in said)
+    """Whether it is written for others, whom the text does not name."""
+    return ident in foreigners(text)
 
 
 def search(query, kind=None, limit=8, said=None, beside="", field=()):
@@ -270,8 +296,9 @@ def search(query, kind=None, limit=8, said=None, beside="", field=()):
             if i in scores:
                 scores[i] += DOOR
     # What is written for the users of one product gives way when nobody has named it.
+    others = foreigners(f"{query} {beside}") - _cache["routes"].keys()
     for i in scores:
-        if i not in _cache["routes"] and foreign(i, f"{query} {beside}"):
+        if i in others:
             scores[i] -= TIED
         if field and caps[i]["domain"] not in field:
             scores[i] -= OUTSIDE

@@ -40,21 +40,6 @@ class Tests(unittest.TestCase):
         self.assertIn("in: software/review", self.cli("map", "review-code").stdout)
         self.assertNotEqual(self.cli("map", "nowhere-at-all").returncode, 0)
 
-    def test_search_quality(self):
-        """Floors, not goals: they catch a change that makes search worse."""
-        sys.path.insert(0, str(ROOT / "tools"))
-        import capabilities as c
-        groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
-        floors = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8, "trades": .8}
-        for group, floor in floors.items():
-            asked = [x for x in groups[group] if x[1]]
-            hits = 0
-            for query, expected, *places in asked:
-                places = tuple(places[0]) if places else ()
-                hits += any(x["id"].startswith(tuple(expected)) or (places and f"{x['domain']}/{x['subdomain']}".startswith(places))
-                            for x in c.search(query, limit=3))
-            self.assertGreaterEqual(hits / len(asked), floor, group)
-
     def test_all_load(self):
         sys.path.insert(0, str(ROOT / "tools"))
         os.environ["SAVIA_WORKSPACE"] = str(self.space)
@@ -129,6 +114,34 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.cli("link", "demo", str(p)).returncode, 0)
         self.assertEqual((self.space / "projects/demo").resolve(), p.resolve())
         self.assertNotEqual(self.cli("link", "../outside", str(p)).returncode, 0)
+
+
+QUERIES = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
+FLOORS = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8, "trades": .8}
+
+
+class Quality(unittest.TestCase):
+    """Floors, not goals: they catch a change that makes search worse. One test per group of queries."""
+    apart = True
+
+    def test_search_quality(self):
+        self.assertEqual(set(QUERIES) - {"note"}, set(FLOORS))
+        self.assertTrue(all(hasattr(self, f"test_{group}") for group in FLOORS))
+
+    def holds(self, group):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import capabilities as c
+        asked = [x for x in QUERIES[group] if x[1]]
+        hits = 0
+        for query, expected, *places in asked:
+            places = tuple(places[0]) if places else ()
+            hits += any(x["id"].startswith(tuple(expected)) or (places and f"{x['domain']}/{x['subdomain']}".startswith(places))
+                        for x in c.search(query, limit=3))
+        self.assertGreaterEqual(hits / len(asked), FLOORS[group], group)
+
+
+for name in FLOORS:
+    setattr(Quality, f"test_{name}", lambda self, name=name: self.holds(name))
 
 
 if __name__ == "__main__":

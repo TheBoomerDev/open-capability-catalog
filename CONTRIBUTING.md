@@ -13,7 +13,7 @@ Search first: `python tools/capabilities.py search "what it does"`. If one alrea
 5. Use `not_evaluated` until there are results. With `partial` or `evaluated`, attach the evidence and state its scope.
 6. If it is an entry point, add a line to [`map/routes.scm`](map/routes.scm) with the words people use to ask for it.
 7. Nothing else is needed for search to find it. `python tools/build_vectors.py --model FOLDER` makes it more precise and keeps it fast: each text without a vector adds about 0.15 s to every search. The maintainer can run it later, but the tests stop at 20 pending texts.
-8. Run `python tools/catalog.py index` and `python -m unittest discover -s tests`.
+8. Run `python tools/catalog.py index` and `python tests/run.py`.
 9. Open a pull request.
 
 Review checks whether someone outside the practice can apply it, or at least say precisely what is missing.

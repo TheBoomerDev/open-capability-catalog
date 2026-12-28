@@ -44,5 +44,5 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 ```bash
 pip install -r requirements-build.txt
 python tools/catalog.py index
-python -m unittest discover -s tests
+python tests/run.py
 ```

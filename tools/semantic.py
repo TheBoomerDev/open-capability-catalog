@@ -50,8 +50,11 @@ def level(v):
     return [x / n for x in v]
 
 
-def dot(a, b):
+def _dot(a, b):
     return sum(map(operator.mul, a, b))
+
+
+dot = getattr(math, "sumprod", _dot)  # Python 3.12 has it, twice as fast
 
 
 class Encoder:
