@@ -28,6 +28,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 
 ## Rules
 
+- The person validates the judgement, supervises the execution and answers for the result; you do not replace them. When you hand over something they will act on, tell them in one line, in their language, what to check, and which qualified professional should see it if it touches health, law, money or safety. See [`DISCLAIMER.md`](DISCLAIMER.md).
 - Burning tokens is the last resort: prefer the deterministic route a Capability declares, and declare one when the purpose has it. See [`docs/determinism.md`](docs/determinism.md).
 - Write in English. Translate before searching: search in English too, naming the task as a specialist would, with the person's own words in `--said`: measured, together they find more than either alone.
 - A new module, command or promise goes in `map/self.json`.
