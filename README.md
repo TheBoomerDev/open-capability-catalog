@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,082 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,083 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -20,7 +20,7 @@ Classified by 25 domains and 190 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 183 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 184 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
 | 465 external repositories | 9,966 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,431 of the 11,082 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,432 of the 11,083 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -166,7 +166,7 @@ An agent that forgets and searches in another language is told so before the res
 | What is searched | First | Among three |
 |---|---:|---:|
 | Your words, in Spanish | 38 | 45 |
-| Your words, in English | 46 | 53 |
+| Your words, in English | 46 | 52 |
 | The task as a specialist would name it, in English | 51 | 57 |
 | **That task and your words in Spanish** | 57 | 59 |
 | **That task and your words in English** | 55 | 59 |
@@ -175,7 +175,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,082 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,083 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -201,7 +201,7 @@ Right answer among the first three, by words alone and by words and meaning, ove
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
 | Requests by other authors, first sample (85) | 73 % | 74 % |
 | Intents from Savia, mostly in Spanish (114) | 61 % | 61 % |
 | Symptoms, as whoever has the problem tells them (155) | 75 % | 90 % |
