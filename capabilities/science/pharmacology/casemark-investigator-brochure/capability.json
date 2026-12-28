@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-investigator-brochure",
+ "version": "1.0.0",
+ "name": "investigator-brochure",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/investigator-brochure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts a sponsor's Investigator's Brochure for an IND or clinical trial of a drug or biologic under 21 CFR 312.23(a)(5), 312.55 and ICH E6, from nonclinical study reports or Module 2 summaries, CMC documents, protocols and any human data. Covers the summary, introduction, properties and formulation, nonclinical studies, effects in humans, and the summary of data and guidance for the investigator, including the reference safety information that decides whether an adverse event is expected. Use when preparing, updating or annually revising an investigator brochure, or converting nonclinical summaries into brochure sections. Not for investigator CVs, Form FDA 1572 or investigator agreements. Pilot, pending expert review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for investigator CVs, Form FDA 1572 or investigator agreements."
+  ]
+ },
+ "semantics": [
+  "skills/legal/investigator-brochure/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/investigator-brochure/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/investigator-brochure/SKILL.md",
+  "skills/legal/investigator-brochure/references/guidance-for-the-investigator.md",
+  "skills/legal/investigator-brochure/references/ib-structure-and-content.md",
+  "skills/legal/investigator-brochure/references/output-template.md",
+  "skills/legal/investigator-brochure/references/primary-sources.md",
+  "skills/legal/investigator-brochure/references/reference-safety-information.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/investigator-brochure/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/investigator-brochure/SKILL.md"
+ }
+}

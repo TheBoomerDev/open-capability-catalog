@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-conducting-stark-law-analysis",
+ "version": "1.0.0",
+ "name": "conducting-stark-law-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/conducting-stark-law-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Conducts the provider-side operational review or documentation workflow across an arrangement portfolio: a compliance department's review of physician financial arrangements against Stark Law exceptions, as distinct from counsel's opinion. Builds the arrangement inventory and reconciles the master contract list to AP, payroll, rent rolls and gift logs to find leases, medical directorships, call coverage, free space, staff or services and immediate family arrangements; tracks expirations and holdovers; checks signatures and the 90-day writing and signature rule; confirms FMV documentation on file; compares compensation as written, paid and performed using duty logs, timesheets, call logs and lease space and equipment use; tracks 2026 nonmonetary compensation, incidental benefit and limited remuneration limits by calendar year; reviews group practice productivity bonuses and referral-tracking dashboards; assembles escalation to counsel and CMS SRDP facts. Declines backdating. Draft for compliance review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/conducting-stark-law-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/conducting-stark-law-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/conducting-stark-law-analysis/SKILL.md",
+  "skills/med/conducting-stark-law-analysis/references/arrangement-review-rules.md",
+  "skills/med/conducting-stark-law-analysis/references/limits-and-clocks.md",
+  "skills/med/conducting-stark-law-analysis/references/output-template.md",
+  "skills/med/conducting-stark-law-analysis/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/conducting-stark-law-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/conducting-stark-law-analysis/SKILL.md"
+ }
+}

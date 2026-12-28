@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-managing-tax-controversy",
+ "version": "1.0.0",
+ "name": "managing-tax-controversy",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/finance/managing-tax-controversy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manages federal tax controversies from IRS examination through Appeals, Tax Court and refund litigation, as drafts for professional review. Builds a clocks register, each deadline from its own trigger with the IRC 7503 roll: assessment statute (IRC 6501, Form 872 and 872-A), refund claims and look-back (IRC 6511), the 90- or 150-day deficiency petition (IRC 6213(a)) and its circuit-by-circuit jurisdictional and tolling status after Boechler and Culp, BBA modification and push-out windows, and collection due process (IRC 6320, 6330). Covers IDR responses, protests, Appeals ex parte rules (Rev. Proc. 2012-18), penalty defense (IRC 6662, 6664(c), 6751(b) supervisory approval, first-time abatement), privilege (IRC 7525, Kovel, work product), and competent authority (MAP) and APA requests on transfer pricing adjustments (Rev. Procs. 2015-40, 2015-41). Use for IRS audit, protest, notice of deficiency, Tax Court petition, statute extension, refund claim, penalty abatement, BBA audit, CDP hearing, MAP or APA.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/finance/managing-tax-controversy/SKILL.md"
+ ],
+ "procedure": [
+  "skills/finance/managing-tax-controversy/SKILL.md"
+ ],
+ "judgment": [
+  "skills/finance/managing-tax-controversy/SKILL.md",
+  "skills/finance/managing-tax-controversy/references/clocks-and-deadlines.md",
+  "skills/finance/managing-tax-controversy/references/controversy-rules.md",
+  "skills/finance/managing-tax-controversy/references/output-template.md",
+  "skills/finance/managing-tax-controversy/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/finance/managing-tax-controversy/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/finance/managing-tax-controversy/SKILL.md"
+ }
+}

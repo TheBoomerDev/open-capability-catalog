@@ -1,5 +1,5 @@
 # Testing and quality
-> 631326b04e2e | 326 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
+> bc5b29181b97 | 333 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
 
 ## testing/strategy (65) — Strategy, risk and metrics
 ## testing/design (21) — Test design and cases
@@ -14,7 +14,7 @@ triage-and-prevent-regressions — Sorts incoming failures, removes duplicates, 
 ## testing/exploratory (16) — Exploratory testing
 find-failures-by-diversity — Spreads a testing budget over different combinations to discover classes of failure that repeated sampling…
 exploratory-explore-software — Coordinate adaptive, evidence-producing exploration around a charter. Use for behavioral investigations and…
-## testing/accessibility (12) — Accessibility
+## testing/accessibility (19) — Accessibility
 savia-command-a11y-audit — Full WCAG 2.2 accessibility audit of HTML and components with actionable remediation: alt text, contrast,…
 check-epub-accessibility — Opens an EPUB and separates what is broken in the file, what hinders reading it with a screen reader and…
 ## testing/verification (15) — Evidence and acceptance

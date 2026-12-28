@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-auditing-aml-transactions",
+ "version": "1.0.0",
+ "name": "auditing-aml-transactions",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/finance/auditing-aml-transactions/SKILL.md"
+ },
+ "family": {
+  "purpose": "Performs and reviews transaction-level BSA/AML testing for U.S. banks, money services businesses and broker-dealers: alert and case review and QA sampling, lookbacks, transaction-level testing of monitoring thresholds and below-the-line sampling, structuring and CTR aggregation across branches and linked accounts, 314(a) match follow-up, SAR decisioning support, SAR timeliness, SAR narrative drafting and SAR QA sampling, and reviewer independence. Applies the SAR threshold and clock for the actual institution type (31 C.F.R. 1020.320; 1022.320 with $2,000 and no extension for MSBs), starts the clock at determination, not the alert, treats continuing-activity review and no-SAR documentation as elections under the October 2025 SAR FAQs, and sizes samples to the conclusion drawn. Declines to suppress, reclassify or close alerts to avoid filing, or to tip off a customer. Routes AML program and policy design to aml-compliance-program. Drafts for BSA/AML officer review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/finance/auditing-aml-transactions/SKILL.md"
+ ],
+ "procedure": [
+  "skills/finance/auditing-aml-transactions/SKILL.md"
+ ],
+ "judgment": [
+  "skills/finance/auditing-aml-transactions/SKILL.md",
+  "skills/finance/auditing-aml-transactions/references/aml-reporting-rules.md",
+  "skills/finance/auditing-aml-transactions/references/output-template.md",
+  "skills/finance/auditing-aml-transactions/references/primary-sources.md",
+  "skills/finance/auditing-aml-transactions/references/testing-methods-and-typologies.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/finance/auditing-aml-transactions/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/finance/auditing-aml-transactions/SKILL.md"
+ }
+}

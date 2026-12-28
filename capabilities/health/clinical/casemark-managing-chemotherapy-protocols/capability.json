@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-managing-chemotherapy-protocols",
+ "version": "1.0.0",
+ "name": "managing-chemotherapy-protocols",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/managing-chemotherapy-protocols/SKILL.md"
+ },
+ "family": {
+  "purpose": "Verifies chemotherapy and other antineoplastic orders against the regimen, order set version and product labels, and reviews protocol adherence and safety documentation for pharmacists, oncology nurses and quality reviewers. Recomputes BSA from verified height and weight (Mosteller or the order set's formula), flags stale or estimated weights and BSA capped at 2.0 m² without a documented reason (ASCO obesity dosing guideline), checks carboplatin Calvert dosing and the 125 mL/min GFR cap, builds lifetime anthracycline cumulative-dose ledgers that include outside facilities and earlier lines, confirms cycle day, interval and lab hold parameters, and audits the ASCO-ONS four verifications, oral chemotherapy orders, vincristine and vinca alkaloid minibag and intrathecal safety (ISMP), and USP <800> handling. Use for chemo order verification, double check, dose calculation check, cumulative dose, protocol deviation review or chemotherapy safety audit. Drafts for clinician review; never writes or changes orders.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/managing-chemotherapy-protocols/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/managing-chemotherapy-protocols/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/managing-chemotherapy-protocols/SKILL.md",
+  "skills/med/managing-chemotherapy-protocols/references/dose-verification-rules.md",
+  "skills/med/managing-chemotherapy-protocols/references/output-template.md",
+  "skills/med/managing-chemotherapy-protocols/references/primary-sources.md",
+  "skills/med/managing-chemotherapy-protocols/references/safety-standards.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/managing-chemotherapy-protocols/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/managing-chemotherapy-protocols/SKILL.md"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-aml-compliance-program",
+ "version": "1.0.0",
+ "name": "aml-compliance-program",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/aml-compliance-program/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts and reviews Bank Secrecy Act (BSA) anti-money laundering (AML/CFT) compliance programs and policies for U.S. banks, credit unions, money services businesses, broker-dealers, mutual funds, insurers, loan or finance companies and, from January 1, 2028, investment advisers. Applies the program rule for the actual institution type in 31 C.F.R. Chapter X (1020.210, 1022.210, 1023.210, FINRA Rule 3310) and ties every control to the institution's own risk assessment; tests the BSA officer's authority and resources and the independence of independent testing; sets CIP, KYC, customer due diligence and beneficial ownership procedures under 1010.230 after the Corporate Transparency Act changes; writes SAR, CTR, structuring, SAR confidentiality and recordkeeping procedures with each clock from its own trigger; keeps OFAC sanctions compliance separate. Use for an AML policy, BSA program, gap analysis or board approval package. Routes transaction-level testing and SAR narratives to auditing-aml-transactions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/aml-compliance-program/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/aml-compliance-program/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/aml-compliance-program/SKILL.md",
+  "skills/legal/aml-compliance-program/references/output-template.md",
+  "skills/legal/aml-compliance-program/references/primary-sources.md",
+  "skills/legal/aml-compliance-program/references/program-rules-by-institution.md",
+  "skills/legal/aml-compliance-program/references/sar-ctr-and-sanctions-rules.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/aml-compliance-program/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/aml-compliance-program/SKILL.md"
+ }
+}
