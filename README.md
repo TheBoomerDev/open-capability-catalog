@@ -10,6 +10,9 @@ It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogen
 
 > **Status: research draft.** The `octp/0.2-draft` schema is provisional. Being listed does not prove that a Capability works: none has acquisition evidence yet. Read its evidence and try it in your environment.
 
+> [!IMPORTANT]
+> **A person decides and answers for the result.** This catalogue gives method and information. It is not professional advice, and in no case does it replace a human who validates the judgement and supervises the execution. It is provided as is; as far as the law allows, its authors are not liable for its use, its content or the consequences. Read the [full disclaimer](DISCLAIMER.md) · [aviso legal en español](DISCLAIMER.es.md).
+
 ## What is inside
 
 Classified by 25 domains and 190 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
@@ -236,6 +239,8 @@ The revision adds a warning that applies to this catalogue. In published compari
 
 The formal model is in part III of the thesis; how it is written here, in [docs/format.md](docs/format.md). To propose one, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licence
+## Licence and disclaimer
 
 [MIT](LICENSE) for the code and the Capabilities written here. The thesis is [CC BY 4.0](docs/thesis/LICENSE). Savia is MIT, and the third-party components it includes keep their own licences. External Capabilities keep their author's, shown in each one; some require attribution, sharing alike or publishing changes.
+
+The [disclaimer](DISCLAIMER.md) ([en español](DISCLAIMER.es.md)) covers all of it, without adding conditions to any licence.

@@ -881,6 +881,9 @@ def guard(event, every=False):
 
 # --- Connecting harnesses -------------------------------------------------------------------------
 
+PERSON = ("The person validates the judgement, supervises the execution and answers for the result; you do not replace them. "
+          "When you hand over something they will act on, tell them in one line, in their language, what to check, and which "
+          "qualified professional should see it if it touches health, law, money or safety.")
 BRIDGE = """---
 name: capability-catalog
 description: Gives access to a catalogue of thousands of skills, by domain of knowledge. Method (debug, review, test, design, plan, orchestrate agents), all of Savia (projects, sprints, SDD specs, courts, memory, compliance, law, finance) and specific technologies (Azure, Google Cloud, .NET, Kubernetes, Terraform, AI, science, security, marketing). Use it when the person mentions Savia, types a command such as /sprint-status, or asks for specialised work that one of them could solve.
@@ -910,6 +913,8 @@ It answers what to load now, what to stop following, what is missing and what ne
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
 4. **Read** other resources only when a step asks for them.
 5. To work with Savia, load `savia-context-core` once: identity, principles and limits.
+
+{person}
 
 Those marked “external, unconfirmed” are by another author. When loaded, the catalogue returns a command: show it to the person so they can run it. Do not run it yourself.
 
@@ -1036,7 +1041,7 @@ def connect(harness, project, guards=False):
     path = (".claude" if harness == "claude" else ".agents") + "/skills/capability-catalog/SKILL.md"
     p = project / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(BRIDGE.replace("{cli}", cli).replace("{workspace}", str(WORKSPACE)), "utf-8")
+    p.write_text(BRIDGE.replace("{cli}", cli).replace("{person}", PERSON).replace("{workspace}", str(WORKSPACE)), "utf-8")
     facts.append(path)
 
     if guards:
@@ -1119,7 +1124,7 @@ TOOLS = [
 ]
 INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English, naming the task as a specialist would, and pass the person's own words in `said`. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
-                "nothing: scripts are started from your terminal, with your permissions.")
+                "nothing: scripts are started from your terminal, with your permissions. " + PERSON)
 NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
          "arguments": [{"name": "task", "description": "What you want to achieve, or a command such as /sprint-status", "required": True}]}
 
