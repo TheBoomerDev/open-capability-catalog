@@ -164,7 +164,7 @@ def doubtful(ident, seen):
     return fail >= ENOUGH_FAILURES and (1 + ok) / (2 + ok + fail) < TRUST
 
 
-def cost(cap):
+def whole(cap):
     """Tokens of the method, roughly. The size is known without downloading or preparing anything."""
     if cap.get("remote"):
         size = c.manifest(cap["remote"])["files"][cap["entry"]]["size"]
@@ -172,6 +172,12 @@ def cost(cap):
         f = (c.ROOT / "shared/savia" / cap["entry"]) if cap.get("origin") else c.ROOT / cap["path"] / cap["entry"]
         size = f.stat().st_size if f.is_file() else 4000
     return max(1, size // 4)
+
+
+def cost(cap):
+    """What it takes to start with it: a long one is given by parts."""
+    n = whole(cap)
+    return c.parts.FIRST if n > c.parts.LONG and cap["id"] != c.CORE else n
 
 
 def edition(cap):
@@ -258,7 +264,8 @@ def chosen(pick, gaps):
 def card(ident, seen):
     """One line to choose by: what it is for, what it costs and what to know before loading it."""
     cap = c.index()[ident]
-    marks = [f"~{cost(cap)}"] + (["tool"] if cap["kind"] == "tool" or (cap.get("determinism") or {}).get("tools") else []) \
+    first, all_ = cost(cap), whole(cap)
+    marks = [f"~{first}" + (f" of {all_}, by parts" if first < all_ else "")] + (["tool"] if cap["kind"] == "tool" or (cap.get("determinism") or {}).get("tools") else []) \
         + ([] if ready(cap) else ["unconfirmed source"]) + (["has failed here before"] if doubtful(ident, seen) else [])
     if cap["kind"] != "tool":
         marks += [f"with the tool {x}" for x in cap.get("related", ()) if c.index().get(x, {}).get("kind") == "tool"][:1]

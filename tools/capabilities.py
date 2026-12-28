@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import graph, intent, licences, semantic, taxonomy
+import graph, intent, licences, parts, semantic, taxonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 POOL, MANIFEST = ROOT / "shared/savia", ROOT / "shared/savia.json"
@@ -672,7 +672,7 @@ ROLE = {"skill": "Follow these instructions to carry out the request.",
          "tool": "This is a program that answers without a model. Run it with your own permissions; there is no need to read its code."}
 
 
-def detail(cap, arguments):
+def detail(cap, arguments, ask=""):
     """Self-contained Capabilities: the ones written here and the ones from other repositories."""
     if cap.get("remote"):
         base = fetch(cap["remote"], cap["id"])
@@ -701,7 +701,7 @@ def detail(cap, arguments):
     if rest:
         lines.append("- **Resources:** " + ", ".join(f"`{os.path.relpath(base / e, folder)}`" for e in rest[:40])
                       + (f" and {len(rest) - 40} more" if len(rest) > 40 else ""))
-    return lines + ["", "## Instructions", "", (base / cap["entry"]).read_text("utf-8", "replace")]
+    return lines + ["", "## Instructions", "", shown(cap, (base / cap["entry"]).read_text("utf-8", "replace"), "", ask)]
 
 
 def command(cap):
@@ -715,7 +715,19 @@ def body(text):
     return re.sub(r"\A\ufeff?---\s*\n.*?\n---\s*\n", "", text, count=1, flags=re.S).strip()
 
 
-def load_brief(cap, arguments):
+def shown(cap, text, part, ask):
+    """What is given of a method: whole, or by parts if it is long. The principles of Savia always go whole, and a script has no parts."""
+    if part:
+        try:
+            return parts.pick(text, part)
+        except ValueError as e:
+            raise Failure(f"{cap['id']}: {e}") from None
+    if cap["id"] == CORE or not cap["entry"].endswith(".md") or not parts.splits(body(text)):
+        return text
+    return parts.opening(body(text), ask or f"`load --brief {cap['id']} --part 3,5`")
+
+
+def load_brief(cap, arguments, part="", ask=""):
     """Same as `load`, without what search already showed. Notices and limits are kept."""
     if cap.get("remote"):
         base = fetch(cap["remote"], cap["id"])
@@ -743,12 +755,14 @@ def load_brief(cap, arguments):
     f = missing(cap)
     if f:
         head.append("Missing on this machine: " + " ".join(f))
-    return "\n".join(head) + "\n\n" + text
+    if part:  # what comes with every load was already said the first time
+        head = [f"[{cap['id']} · part {part}" + (f" · {notice}" if notice else "") + "]"]
+    return "\n".join(head) + "\n\n" + shown(cap, text, part, ask)
 
 
-def load(name, arguments="", brief=False, project=None):
+def load(name, arguments="", brief=False, project=None, part="", ask=""):
     """The method, and a note that this project has read it. `project` is resolved as `evolve` does."""
-    text = instructions(name, arguments, brief)
+    text = instructions(name, arguments, brief, part, ask)
     evolution().loaded(resolve_id(name), project)
     return text
 
@@ -760,15 +774,15 @@ def evolution():
     return evolve
 
 
-def instructions(name, arguments="", brief=False):
+def instructions(name, arguments="", brief=False, part="", ask=""):
     cap = index()[resolve_id(name)]
     if cap["status"] != "active":
         raise Failure(f"{cap['id']} is withdrawn: {cap['withdrawal']['reason']}")
-    if brief:
-        return load_brief(cap, arguments)
+    if brief or part:
+        return load_brief(cap, arguments, part, ask)
     lines = [f"# Capability {cap['id']} {cap['version']}", "", cap["purpose"], ""]
     if cap.get("remote") or not cap.get("origin"):
-        return "\n".join(lines + detail(cap, arguments))
+        return "\n".join(lines + detail(cap, arguments, ask))
     better = [c["id"] for c in index().values() if cap["id"] in c.get("improves", [])]
     if better:
         lines += [f"**More complete synthesis:** `{'`, `'.join(better)}`. It gathers this criterion with that of other sources.", ""]
@@ -798,7 +812,7 @@ def instructions(name, arguments="", brief=False):
         lines.append("- **Own resources:** " + ", ".join(f"`{e}`" for e in rest[:40]))
     if st["conflicts"]:
         lines.append(f"- **Notice:** {len(st['conflicts'])} base files have local changes and were not updated.")
-    return "\n".join(lines + ["", "## Instructions", "", text])
+    return "\n".join(lines + ["", "## Instructions", "", shown(cap, text, "", ask)])
 
 
 def route(cap, brief=False):
@@ -911,7 +925,7 @@ It answers what to load now, what to stop following, what is missing and what ne
 
 1. **Search** for the Capability that fits. Translate the task into English and name it the way a specialist in that trade would, and pass the person's own words beside it with `--said` (`said` in MCP): `search --brief "boiler fault finding" --said "la caldera no calienta" --field trades`. Each one finds things the other misses. If they type `/something`, load it directly by that name. A greeting, a pause or a “do nothing” is not a search.
 2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability; if it will come back, or it is a program or device you do not know, load `learn-a-missing-capability` and work one out with the person watching.
-3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
+3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite. A long one gives its opening, its limits and a list of parts: load only those the task needs (`--part 3,5`, or `part` in MCP).
 4. **Read** other resources only when a step asks for them.
 5. To work with Savia, load `savia-context-core` once: identity, principles and limits.
 
@@ -1098,6 +1112,7 @@ TOOLS = [
     {"name": "load_capability", "description": "Returns the instructions, limits and requirements of a Capability so you can follow them. Takes the identifier or the Savia name (/sprint-status, architect).",
      "inputSchema": {"type": "object", "required": ["id"], "properties": {
          "id": TEXT, "arguments": {**TEXT, "description": "Arguments of the command, if any"},
+         "part": {**TEXT, "description": "Of a long method, the numbers of the parts the task needs, as “3,5”; or “all”. Without it, a long one gives its opening, its limits and the list of parts"},
          "project": {**TEXT, "description": "Folder of the project that will follow it. If left out, the one of the last `evolve`, or the current one"}}}, "annotations": READ_ONLY},
     {"name": "read_resource", "description": "Reads a file or lists a folder: Savia workspace paths (docs/RESOLVER.md) or the absolute path of a resource of a loaded Capability.",
      "inputSchema": {"type": "object", "required": ["path"], "properties": {
@@ -1155,7 +1170,8 @@ class Server:
                             avoid=a.get("without", ()), dry=action == "plan", project=project, said=a.get("said"))
         if name == "savia_status":
             return summary()
-        return load(a["id"], a.get("arguments", ""), project=a.get("project") or self.project)
+        return load(a["id"], a.get("arguments", ""), project=a.get("project") or self.project, part=a.get("part", ""),
+                    ask="`load_capability` with `part`, as “3,5”")
 
     def respond(self, m):
         method, p = m.get("method"), m.get("params") or {}
@@ -1218,6 +1234,7 @@ def main():
     a.add_argument("--field", default="", help="where a specialist would look: one or two domains of the map, as in “education, health”")
     a = s.add_parser("load", help="show the instructions of a Capability"); a.add_argument("id"); a.add_argument("--arguments", default="")
     a.add_argument("--brief", action="store_true", help="only the method and its limits, to spend less context")
+    a.add_argument("--part", default="", metavar="N,N", help="of a long method, the parts the task needs, as in “3,5”; or “all”")
     a.add_argument("--project", help="folder of the project that will follow it, if it is not the current one")
     a = s.add_parser("read", help="read a resource of the Savia workspace"); a.add_argument("path"); a.add_argument("--start", type=int, default=0)
     s.add_parser("status", help="version and paths")
@@ -1261,7 +1278,7 @@ def main():
         elif o.cmd == "search":
             print(find(" ".join(o.query), o.kind, o.limit, o.brief, o.said, o.field))
         elif o.cmd == "load":
-            print(load(o.id, o.arguments, o.brief, o.project))
+            print(load(o.id, o.arguments, o.brief, o.project, o.part))
         elif o.cmd == "read":
             print(read(o.path, o.start))
         elif o.cmd == "status":
