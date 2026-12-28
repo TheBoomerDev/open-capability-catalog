@@ -28,7 +28,8 @@ class Tests(unittest.TestCase):
                  "análisis de flujo de caja": "savia-skill-finance-cash-flow-analyst", "programar en C#": "savia-agent-dotnet-developer",
                  "threat model": "savia-command-threat-model"}
         for q, expected in cases.items():
-            self.assertIn(expected, "\n".join(self.cli("search", q).stdout.splitlines()[:3]), q)
+            shown = self.cli("search", q).stdout.split("which find less:\n")[-1]  # after the notice to translate, if any
+            self.assertIn(expected, "\n".join(shown.splitlines()[:3]), q)
 
     def test_map(self):
         top = self.cli("map").stdout
