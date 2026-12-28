@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-xer-data-analyzer",
+ "version": "1.0.0",
+ "name": "xer-data-analyzer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "scheduling/xer-data-analyzer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever the user uploads or references an XER file, P6 XML export, or asks to analyze, parse, or extract data from a Primavera P6 schedule file. Triggers include any mention of \".xer\", \"XER file\", \"XER export\", \"P6 XML\", \"parse the schedule\", \"extract activities from XER\", \"compare two XERs\", \"schedule diff\", \"baseline vs current XER\", \"what's in this XER\", \"schedule data extraction\", or sharing of XER content. Also use when the user wants programmatic analysis of P6 data outside the P6 GUI. Do NOT use for native MPP files (use a different parser path) or for MS Project schedules.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for native MPP files (use a different parser path) or for MS Project schedules."
+  ]
+ },
+ "semantics": [
+  "scheduling/xer-data-analyzer/SKILL.md"
+ ],
+ "procedure": [
+  "scheduling/xer-data-analyzer/SKILL.md"
+ ],
+ "judgment": [
+  "scheduling/xer-data-analyzer/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "scheduling/xer-data-analyzer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "scheduling/xer-data-analyzer/SKILL.md"
+ }
+}

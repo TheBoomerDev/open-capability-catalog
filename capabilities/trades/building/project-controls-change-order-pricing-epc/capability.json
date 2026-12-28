@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-change-order-pricing-epc",
+ "version": "1.0.0",
+ "name": "change-order-pricing-epc",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "project-controls/change-order-pricing-epc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Price and negotiate contractor-side change orders on construction and EPC projects — direct cost buildup, labor productivity impact, equipment standby, cumulative impact, ripple costs, markup per contract, and change order narrative. Use this skill whenever the user mentions change order pricing, CO proposal, PCO (potential change order), COR (change order request), RCO, proposed change, cost proposal, quantum, direct costs buildup, productivity loss pricing, equipment standby, extended general conditions (CO context), cumulative impact, T&M (time and materials), LEM (labor-equipment-materials), or change order markup. Trigger liberally — contractor-side CO pricing is the most frequent high-value controls task and small errors compound fast.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "project-controls/change-order-pricing-epc/SKILL.md"
+ ],
+ "procedure": [
+  "project-controls/change-order-pricing-epc/SKILL.md"
+ ],
+ "judgment": [
+  "project-controls/change-order-pricing-epc/SKILL.md",
+  "project-controls/change-order-pricing-epc/references/co-proposal-template.md",
+  "project-controls/change-order-pricing-epc/references/cumulative-impact-reservation.md",
+  "project-controls/change-order-pricing-epc/references/equipment-rates-and-standby.md",
+  "project-controls/change-order-pricing-epc/references/labor-loading-buildup.md",
+  "project-controls/change-order-pricing-epc/references/productivity-pricing-application.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "project-controls/change-order-pricing-epc/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "project-controls/change-order-pricing-epc/SKILL.md"
+ }
+}

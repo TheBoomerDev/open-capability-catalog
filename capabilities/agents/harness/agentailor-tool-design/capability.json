@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "agentailor",
+ "id": "agentailor-tool-design",
+ "version": "1.0.0",
+ "name": "tool-design",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/agentailor/skills",
+  "commit": "f2845f4a0310897f52bb523a6e5c67b65983d289",
+  "path": "tool-design/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design and verify tools that AI agents can actually use — for any framework or language (MCP servers, LangChain/LangGraph, function-calling, raw JSON schema; TypeScript, Python, or otherwise). Use when writing a new tool for an agent, reviewing or fixing an existing tool definition, deciding how to split capabilities into tools, writing tests or evals for a tool, checking that a tool's output matches what its description promised, or debugging why an agent misuses, mis-selects, misreads the output of, or floods its context with a tool. Applies equally to standalone tools and MCP-server tools — a tool is a tool.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "tool-design/SKILL.md"
+ ],
+ "procedure": [
+  "tool-design/SKILL.md"
+ ],
+ "judgment": [
+  "tool-design/SKILL.md",
+  "tool-design/references/examples.md",
+  "tool-design/references/principles.md",
+  "tool-design/references/testing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "tool-design/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "tool-design/SKILL.md"
+ }
+}

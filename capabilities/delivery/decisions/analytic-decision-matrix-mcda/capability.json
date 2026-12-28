@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-decision-matrix-mcda",
+ "version": "1.0.0",
+ "name": "decision-matrix-mcda",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/decision-matrix-mcda/SKILL.md"
+ },
+ "family": {
+  "purpose": "Ranks several options against weighted criteria with a decision matrix / multi-criteria decision analysis (Heuer & Pherson's Decision Matrix; Saaty's AHP pairwise comparisons for the weights, with a consistency check) and reports how robust the winner is to weight and score changes. Use when a choice has 3+ options and competing criteria — \"which of these vendors/platforms/projects to pick?\", \"build a weighted decision matrix\", \"derive criteria weights with AHP pairwise comparisons\", \"score these options against the criteria\". Not for ranking rival explanations of a cause (use `analysis-of-competing-hypotheses`) or picking the smallest validating test (use `cheapest-experiment`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for ranking rival explanations of a cause (use `analysis-of-competing-hypotheses`) or picking the smallest validating test (use `cheapest-experiment`)."
+  ]
+ },
+ "semantics": [
+  "skills/decision-matrix-mcda/SKILL.md"
+ ],
+ "procedure": [
+  "skills/decision-matrix-mcda/SKILL.md"
+ ],
+ "judgment": [
+  "skills/decision-matrix-mcda/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/decision-matrix-mcda/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/decision-matrix-mcda/SKILL.md"
+ }
+}

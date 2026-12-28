@@ -99,7 +99,8 @@ class State(unittest.TestCase):
     def test_the_right_one_waits_for_its_source(self):
         """Without the tool written here since, the case an outside test found: only the external one costs a recipe."""
         self.withdraw("cost-a-recipe")
-        with mock.patch.object(c, "confirmed", lambda *a: False):
+        # How far ahead of the next one it is changes with what the catalogue holds, and it is not what this looks at.
+        with mock.patch.object(c, "confirmed", lambda *a: False), mock.patch.object(e, "AHEAD", 0):
             text = self.go("Restaurant", jobs=[self.COSTING])
             self.assertEqual(self.state()["active"], [])
             self.assertEqual(self.state()["waiting"][0]["id"], "restaurant-recipe-costing")

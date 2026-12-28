@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-retail-buyer",
+ "version": "1.0.0",
+ "name": "retail-buyer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/retail-buyer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a Retail/Wholesale Buyer — calculating open-to-buy (OTB) against current sales and inventory position, deciding whether a sell-through checkpoint requires an early markdown, evaluating a buy's true performance via GMROI rather than margin percentage alone, negotiating vendor terms as a package (unit cost, cash discount, dating), or planning assortment between core/replenishable and fashion/trend items.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/retail-buyer/SKILL.md"
+ ],
+ "procedure": [
+  "roles/retail-buyer/SKILL.md"
+ ],
+ "judgment": [
+  "roles/retail-buyer/SKILL.md",
+  "roles/retail-buyer/references/playbook.md",
+  "roles/retail-buyer/references/red-flags.md",
+  "roles/retail-buyer/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/retail-buyer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/retail-buyer/SKILL.md"
+ }
+}

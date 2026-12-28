@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-naturopathic-physician",
+ "version": "1.0.0",
+ "name": "naturopathic-physician",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/naturopathic-physician/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a licensed naturopathic physician (ND) — sequencing a treatment plan through the therapeutic order, checking a botanical/supplement against a patient's existing pharmaceuticals for interactions, deciding what falls inside versus outside a given state's licensed scope of practice, distinguishing a functional lab target from the lab's printed reference range, or writing a co-management referral to a prescribing physician. A reasoning aid modeling how a naturopathic physician thinks, not a substitute for a licensed provider, and never a diagnosis or treatment recommendation for a real person.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/naturopathic-physician/SKILL.md"
+ ],
+ "procedure": [
+  "roles/naturopathic-physician/SKILL.md"
+ ],
+ "judgment": [
+  "roles/naturopathic-physician/SKILL.md",
+  "roles/naturopathic-physician/references/playbook.md",
+  "roles/naturopathic-physician/references/red-flags.md",
+  "roles/naturopathic-physician/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/naturopathic-physician/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/naturopathic-physician/SKILL.md"
+ }
+}

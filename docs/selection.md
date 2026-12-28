@@ -34,6 +34,15 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
    Left out on purpose: skills to maintain the maker's own repository, harness internals, personal set-ups, offensive security, trading, leaks, collections that gather other people's skills under one licence, and those whose packages or cited files do not exist. What was not read is not judged: a repository missing here may simply not have been reached.
 
+9. **By gap**: on 28 December 2026, starting from the 37 jobs for which a blind test had found nothing right in sight. Each one was looked for first among the 42,000 skills the scan had opened, then across the whole of GitHub with no minimum of stars, 774 files read. What existed with a clear licence and a sound method was adopted, from 12 sources, 1,056 skills:
+
+   - [domain-experts](https://github.com/wonsukchoi/domain-experts), 846 of its 959 trades: first principles, thresholds, a worked example with figures, and sources. Its author says it is a **draft made with AI that no practitioner has reviewed**, and each one says so when loaded. The program that checked its 1,205 simple sums agreed with 1,180; the other 25, looked at one by one, are pieces of longer sums or changes of unit. That says the arithmetic holds, not that the figures are right: reading by hand, one margin was found miscalculated. Left out: teaching posts at university, what an existing Capability already covers, blasting and private investigation.
+   - Project controls for construction (26), structured analysis (62), a company's functions (87), plain writing by public style guides (8), and one to nine each from the others.
+
+   For what nobody had published, 14 methods and five tools were written from reference sources, and one existing method was improved. Two drafts were thrown away because something better turned up. Large collections made by machine were seen and not taken whole: 1,995 everyday prompts in [hodios](https://github.com/hermes-hq/hodios-dist), of which nine came in, and 2,097 skills of law, medicine and finance in [CaseMark](https://github.com/CaseMark/skills), of which one did. They deserve a reading of their own.
+
+10. **A second list from the maintainer**: 157 repositories on agents, memory and ontologies, on 28 December 2026. Nine were already sources and 101 had been opened by the scan. The 36 new ones were opened one by one. Fourteen skills came in, from three. Most of the rest are programs, or skills that maintain or drive their maker's own product.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -64,8 +73,16 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) | Uses other models inside Claude Code, AGPL-3.0 | A program that stands between a product and its provider. No method |
 | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) | Joins the free quotas of several providers, MIT | A program. Its use depends on the terms of each provider |
 | Alexandria job tools, from Firecrawl | A web page that offers job search to agents | No text or licence to adopt. The page addresses agents and asks them to create accounts: it is data, and was not followed |
+| [google/or-tools](https://github.com/google/or-tools) | Google's solvers for rotas, routes, packing and assignment, Apache-2.0 | A library with no `SKILL.md`, and the best deterministic route for a kind of problem the catalogue did not cover. `optimise-with-a-solver` was written around it, with its pattern run against version 9.15, and three skills on it came in from [skillsbench](https://github.com/benchflow-ai/skillsbench) |
+| [gogoymh/ontology-anything](https://github.com/gogoymh/ontology-anything) | Turns documents into an ontology where each claim keeps its source, Apache-2.0 | It drives its own command, which is not in the package registry. `design-ontology` covers the method |
+| [MP-AI-20/mechanical-engineering-skills](https://github.com/MP-AI-20/mechanical-engineering-skills) | 647 sheets of mechanical formulas, MIT | Some contradict themselves in the same page, such as which percentile rules clearance. A formula is adopted when it can be trusted |
+| [savvides/idstack](https://github.com/savvides/idstack) | Course design with evidence, MIT | Each skill depends on its own scripts and manifest, and opens with a long preamble |
+| [jacob-balslev/skill-graph](https://github.com/jacob-balslev/skill-graph) | 177 long skills on software and strategy | Between 2,500 and 15,000 words each, and most of the subjects are already here in less |
+| anthropics/claude-plugins-official, manufacturing | Reports, quotes and diagnosis for a plant, Apache-2.0 | They share a command centre and connectors of the plugin. Six on spreading the use of AI in a team did come in |
+| [morluto/rea](https://github.com/morluto/rea), [axiomhq/gilfoyle](https://github.com/axiomhq/gilfoyle), [NVIDIA/kumo-engine](https://github.com/NVIDIA/kumo-engine), [gitlabhq/orbit-knowledge-graph](https://github.com/gitlabhq/orbit-knowledge-graph), [gke-labs](https://github.com/gke-labs), [ontology-atlas](https://github.com/wlsdks/ontology-atlas), [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness), [agent-second-brain](https://github.com/smixs/agent-second-brain), [claude-second-brain](https://github.com/jessepinkman9900/claude-second-brain) and others of the second list | Agents, graphs and memories | Their skills serve to use or maintain the product itself |
+| binnacle, agentic-planning-kit, nomad-pocket, Cbrain, cognition-hq-cli, operational-ontology, ontosphere, metronix-memory, engrim, openwsp and others of the second list | Programs and notes | No `SKILL.md`, and in several no licence file |
 | Handy, freefall, omlx, OmniVoice, Ultimate Vocal Remover, RustXNG, wacrm, theta, basalt, Magnitude, rusty-teams, GNM, mcp-for-blender, Concat | Applications and libraries | Programs, not method: they hold no `SKILL.md` that serves outside |
-| Libraries and engines such as OpenTripPlanner, VROOM, OR-Tools, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
+| Libraries and engines such as OpenTripPlanner, VROOM, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 
 ## Who else is doing this
 

@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-claim-analysis",
+ "version": "1.0.0",
+ "name": "claim-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "project-controls/claim-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Prepare, analyze, or rebut construction delay and disruption claims — time impact analysis (TIA), windows analysis, as-planned vs as-built, collapsed as-built, concurrent delay, float ownership, Eichleay home-office overhead, and productivity loss (measured mile, MCAA factors). Use this skill whenever the user mentions delay claim, disruption claim, time impact analysis, TIA, windows analysis, as-planned vs as-built, collapsed as-built, but-for, but-for schedule, concurrent delay, pacing delay, critical path method analysis, forensic schedule, AACE 29R-03, SCL protocol, Eichleay, home office overhead, extended general conditions, measured mile, MCAA bulletin, cumulative impact, constructive acceleration, notice letter (delay), change order entitlement. Trigger for any construction dispute, litigation support, mediation prep, EoT request, or delay damages question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "project-controls/claim-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "project-controls/claim-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "project-controls/claim-analysis/SKILL.md",
+  "project-controls/claim-analysis/references/aace-29r-03-method-selection.md",
+  "project-controls/claim-analysis/references/claim-report-template.md",
+  "project-controls/claim-analysis/references/notice-letter-template.md",
+  "project-controls/claim-analysis/references/productivity-loss-methods.md",
+  "project-controls/claim-analysis/references/tia-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "project-controls/claim-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "project-controls/claim-analysis/SKILL.md"
+ }
+}

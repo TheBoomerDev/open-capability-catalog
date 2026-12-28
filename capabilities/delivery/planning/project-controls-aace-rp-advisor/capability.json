@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-aace-rp-advisor",
+ "version": "1.0.0",
+ "name": "aace-rp-advisor",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "scheduling/aace-rp-advisor/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill whenever the user needs guidance on which AACE International Recommended Practice applies to a scheduling, cost engineering, or project controls question. Triggers include any mention of \"AACE\", \"RP\", \"Recommended Practice\", \"29R-03\", \"37R-06\", \"49R-06\", \"91R-16\", \"DCMA-style citation\", \"what standard applies\", or asks for the right industry reference for a schedule technique, classification, or analysis approach. Also use when preparing schedule basis memos, claim documentation, or any work that needs anchored references. Do NOT use for non-AACE standards (PMI, AACE-adjacent guides, ISO, etc.) unless cross-referenced.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for non-AACE standards (PMI, AACE-adjacent guides, ISO, etc.) unless cross-referenced."
+  ]
+ },
+ "semantics": [
+  "scheduling/aace-rp-advisor/SKILL.md"
+ ],
+ "procedure": [
+  "scheduling/aace-rp-advisor/SKILL.md"
+ ],
+ "judgment": [
+  "scheduling/aace-rp-advisor/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "scheduling/aace-rp-advisor/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "scheduling/aace-rp-advisor/SKILL.md"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-value-intellectual-property",
+ "version": "1.0.0",
+ "name": "value-intellectual-property",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/value-intellectual-property/SKILL.md"
+ },
+ "family": {
+  "purpose": "Values an early-stage patent, software right, know-how bundle or other IP asset with an explicit valuation purpose, base date and evidence set; selects cost, market, income/DCF, probability-adjusted NPV or real-options framing; and returns a defensible range with sensitivities instead of a false-precision price. Use when asked to \"value this patent portfolio\", \"estimate a licensing value\", \"calculate rNPV for this IP\", or \"what is this university invention worth?\". Not for claim scope or patent crowding — use `analyze-patent-claims` or `read-patent-landscape` instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for claim scope or patent crowding — use `analyze-patent-claims` or `read-patent-landscape` instead."
+  ]
+ },
+ "semantics": [
+  "skills/value-intellectual-property/SKILL.md"
+ ],
+ "procedure": [
+  "skills/value-intellectual-property/SKILL.md"
+ ],
+ "judgment": [
+  "skills/value-intellectual-property/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/value-intellectual-property/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/value-intellectual-property/SKILL.md"
+ }
+}

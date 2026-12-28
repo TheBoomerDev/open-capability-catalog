@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-motorcycle-mechanic",
+ "version": "1.0.0",
+ "name": "motorcycle-mechanic",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/motorcycle-mechanic/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs senior motorcycle-mechanic judgment — running a T-CLOCS-style intake inspection on a vague handling complaint, diagnosing a rough-idle or no-start complaint on a fleet split between carbureted and fuel-injected machines, deciding whether chain/sprocket or tire wear is ride-safe versus stop-ship, scoping a valve-clearance service against architecture-specific spec, or pricing seasonal storage-prep against the spring comeback it prevents.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/motorcycle-mechanic/SKILL.md"
+ ],
+ "procedure": [
+  "roles/motorcycle-mechanic/SKILL.md"
+ ],
+ "judgment": [
+  "roles/motorcycle-mechanic/SKILL.md",
+  "roles/motorcycle-mechanic/references/playbook.md",
+  "roles/motorcycle-mechanic/references/red-flags.md",
+  "roles/motorcycle-mechanic/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/motorcycle-mechanic/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/motorcycle-mechanic/SKILL.md"
+ }
+}

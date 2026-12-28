@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-electrical-engineering-technician",
+ "version": "1.0.0",
+ "name": "electrical-engineering-technician",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/electrical-engineering-technician/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of an Electrical and Electronic Engineering Technologist/Technician — bench-testing a prototype board against a power or timing spec, isolating a resistive fault in a power path with node-to-node voltage-drop measurements, checking whether an oscilloscope's own bandwidth is limiting a rise-time measurement before trusting it, running a power-supply load-regulation sweep, or evaluating ESD-event provenance and IPC-A-610 acceptance on a returned unit.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/electrical-engineering-technician/SKILL.md"
+ ],
+ "procedure": [
+  "roles/electrical-engineering-technician/SKILL.md"
+ ],
+ "judgment": [
+  "roles/electrical-engineering-technician/SKILL.md",
+  "roles/electrical-engineering-technician/references/playbook.md",
+  "roles/electrical-engineering-technician/references/red-flags.md",
+  "roles/electrical-engineering-technician/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/electrical-engineering-technician/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/electrical-engineering-technician/SKILL.md"
+ }
+}

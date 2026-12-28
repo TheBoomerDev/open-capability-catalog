@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-critique-report",
+ "version": "1.0.0",
+ "name": "critique-report",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/critique-report/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs a structured self-critique of a finished draft before it is published — ten review points (does it answer the question, is the evidence sourced, is confidence honest, are limitations and counter-evidence stated, are the numbers defensible, is the next action actionable) plus three conditional ones — and returns a pass/fix/block verdict with located, specific fixes. Use when a draft is done but unsent: \"review this brief before it goes out\", \"critique my report\", \"is this ready to publish?\", \"what would a reviewer catch?\". Not for attacking one headline claim adversarially (use `red-team-claim`) or for checking reference identifiers (use `verify-citations`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for attacking one headline claim adversarially (use `red-team-claim`) or for checking reference identifiers (use `verify-citations`)."
+  ]
+ },
+ "semantics": [
+  "skills/critique-report/SKILL.md"
+ ],
+ "procedure": [
+  "skills/critique-report/SKILL.md"
+ ],
+ "judgment": [
+  "skills/critique-report/SKILL.md",
+  "skills/critique-report/references/checklists.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/critique-report/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/critique-report/SKILL.md"
+ }
+}

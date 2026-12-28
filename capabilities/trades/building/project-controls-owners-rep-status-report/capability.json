@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-owners-rep-status-report",
+ "version": "1.0.0",
+ "name": "owners-rep-status-report",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "owners-rep/owners-rep-status-report/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produce executive-grade status reports and owner updates for capital construction projects — monthly exec reports, weekly owner updates, risk registers, budget/contingency tracking, schedule health, and decisions-needed escalation. Use this skill whenever the user mentions owner status reports, executive project updates, monthly project report, weekly owner update, risk register, contingency tracking, budget vs. actual, schedule health, construction project KPIs, or writing for owner executives or boards about a capital project. Absorbs general project-management and technical-writing patterns for the construction owner's-rep domain — covers narrative clarity, visual rollups, risk scoring, and the discipline of separating fact from opinion in executive communications.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "owners-rep/owners-rep-status-report/SKILL.md"
+ ],
+ "procedure": [
+  "owners-rep/owners-rep-status-report/SKILL.md"
+ ],
+ "judgment": [
+  "owners-rep/owners-rep-status-report/SKILL.md",
+  "owners-rep/owners-rep-status-report/references/budget-status-template.md",
+  "owners-rep/owners-rep-status-report/references/monthly-exec-report-template.md",
+  "owners-rep/owners-rep-status-report/references/risk-register-template.md",
+  "owners-rep/owners-rep-status-report/references/weekly-owner-update-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "owners-rep/owners-rep-status-report/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "owners-rep/owners-rep-status-report/SKILL.md"
+ }
+}

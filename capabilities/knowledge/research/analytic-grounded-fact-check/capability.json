@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-grounded-fact-check",
+ "version": "1.0.0",
+ "name": "grounded-fact-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/grounded-fact-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits the load-bearing specifics of a finished draft before it is published — the qubit counts, market figures, benchmark scores, dates and precedence claims a reader would act on — verifying each against live sources with a neutral query and returning a ledger of confirmed, corrected, unverifiable claims. Use when a draft is written and its numbers must hold up — \"fact-check this report before it ships\", \"are these figures right?\", \"check the numbers in this brief\", \"verify the specifics in this draft\". Not for producing a fresh sourced answer (use `grounded-answer`) or recomputing a document's internal arithmetic (use `quantitative-sanity-check`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for producing a fresh sourced answer (use `grounded-answer`) or recomputing a document's internal arithmetic (use `quantitative-sanity-check`)."
+  ]
+ },
+ "semantics": [
+  "skills/grounded-fact-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grounded-fact-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grounded-fact-check/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grounded-fact-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grounded-fact-check/SKILL.md"
+ }
+}

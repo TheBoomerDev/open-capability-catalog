@@ -1,14 +1,14 @@
 # People and teams
-> 7f2f99b4bdc3 | 148 Capabilities | entry points only; `map people/<subdomain>` lists the rest
+> 0801d03cab91 | 165 Capabilities | entry points only; `map people/<subdomain>` lists the rest
 
-## people/hiring (25) — Hiring
+## people/hiring (29) — Hiring
 hr-job-description — Help HR professionals, recruiters, hiring managers, and talent acquisition teams write clear, inclusive, and…
-## people/management (52) — Management and performance
+## people/management (54) — Management and performance
 manage-people — Covers hiring, onboarding, conversations, performance, development, conflict and exit, with fair criteria,…
-## people/operations (17) — HR operations and pay
+## people/operations (22) — HR operations and pay
 hr-compensation-benefits — Help HR managers with compensation and benefits programs. Use when asked to analyze compensation data,…
-## people/teams (30) — Team health and onboarding
-## people/psychology (24) — Psychology, habits and attention
+## people/teams (35) — Team health and onboarding
+## people/psychology (25) — Psychology, habits and attention
 apply-evidence-based-psychology — Uses well-tested psychological knowledge to learn, communicate, change habits, design or research, without…
 declared-attention — Decides when and how to interrupt according to what the person has declared, groups decisions and checks…
 train-the-body — Designs physical training and return after injury: screening before starting, progression of load, exercise…

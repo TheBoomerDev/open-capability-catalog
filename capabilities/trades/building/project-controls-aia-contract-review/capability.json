@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-aia-contract-review",
+ "version": "1.0.0",
+ "name": "aia-contract-review",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "owners-rep/aia-contract-review/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review construction contracts for owner risk — AIA A101/A102/A201, ConsensusDocs, custom owner-contractor agreements, subcontracts, and design agreements. Use this skill whenever the user mentions construction contracts, owner-contractor agreements, general conditions, A101, A102, A201, ConsensusDocs, subcontract review, design-build agreement, AE contract, B101, GMP contract, lump sum contract, cost-plus, or legal review of a construction document. Covers owner's representative pre-signature review for allocation of risk, insurance and bonding adequacy, indemnification, LDs, termination, warranties, and flow-down. This is the construction-specific legal-review skill — use it instead of generic legal review when the document is a construction agreement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "owners-rep/aia-contract-review/SKILL.md"
+ ],
+ "procedure": [
+  "owners-rep/aia-contract-review/SKILL.md"
+ ],
+ "judgment": [
+  "owners-rep/aia-contract-review/SKILL.md",
+  "owners-rep/aia-contract-review/references/12-point-review-checklist.md",
+  "owners-rep/aia-contract-review/references/bond-and-insurance-audit.md",
+  "owners-rep/aia-contract-review/references/owner-amendment-language.md",
+  "owners-rep/aia-contract-review/references/subcontract-flowdown-checklist.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "owners-rep/aia-contract-review/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "owners-rep/aia-contract-review/SKILL.md"
+ }
+}

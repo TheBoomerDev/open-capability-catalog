@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-punch-list-closeout",
+ "version": "1.0.0",
+ "name": "punch-list-closeout",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "owners-rep/punch-list-closeout/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drive substantial completion, punch list, and final project close-out — pre-punch walks, punch list discipline, substantial completion certificates (AIA G704), final completion, close-out deliverables (warranties, O&M manuals, as-builts, attic stock, commissioning reports), final retention release, consent of surety (G707), and contractor's affidavit of payment (G706/G706A). Use this skill whenever the user mentions punch list, substantial completion, final completion, project close-out, turnover, warranty walk, O&M manuals, as-built drawings, attic stock, commissioning, Certificate of Substantial Completion, G704, G706, G707, release of retention, or final pay application. Owner's Rep is the gatekeeper for close-out — warranties, operations handover, and final payment all flow through this stage, and mistakes here create multi-year headaches.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "owners-rep/punch-list-closeout/SKILL.md"
+ ],
+ "procedure": [
+  "owners-rep/punch-list-closeout/SKILL.md"
+ ],
+ "judgment": [
+  "owners-rep/punch-list-closeout/SKILL.md",
+  "owners-rep/punch-list-closeout/references/11-month-warranty-walk.md",
+  "owners-rep/punch-list-closeout/references/closeout-deliverables-checklist.md",
+  "owners-rep/punch-list-closeout/references/final-payment-closeout-package.md",
+  "owners-rep/punch-list-closeout/references/g704-substantial-completion-checklist.md",
+  "owners-rep/punch-list-closeout/references/punch-list-walk-protocol.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "owners-rep/punch-list-closeout/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "owners-rep/punch-list-closeout/SKILL.md"
+ }
+}

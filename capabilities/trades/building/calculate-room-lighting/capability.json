@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "calculate-room-lighting",
+  "version": "1.0.0",
+  "name": "Calculate the lights a room needs",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "lighting",
+    "lux",
+    "lumens",
+    "home-office",
+    "energy"
+  ],
+  "related": [
+    "design-electrical-installation"
+  ],
+  "tool": {
+    "usage": "--room LxW --lux LUX --lumens LUMENS [--watts WATTS] [--height H] [--use U] [--maintenance M]",
+    "sample": [
+      "--room",
+      "4x3",
+      "--lux",
+      "300",
+      "--lumens",
+      "1500",
+      "--watts",
+      "14"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular las luces que necesita una habitación",
+      "purpose": "Calcula por el método de los lúmenes cuántas luminarias necesita una habitación para un nivel de luz, lo que consumen y los vatios por metro cuadrado. Despacho en casa, aula, taller, tienda; lux, lúmenes."
+    }
+  },
+  "family": {
+    "purpose": "Works out by the lumen method how many luminaires a room needs for a level of light, what they draw and the watts per square metre. Use it for a home office, a classroom, a workshop or a shop (lux, lumens, lighting layout, utilisation factor).",
+    "inputs": [
+      "Size of the room, level of light wanted and lumens of one luminaire"
+    ],
+    "outputs": [
+      "Number of luminaires, level reached, power"
+    ],
+    "exclusions": [
+      "Glare, uniformity and daylight",
+      "Emergency lighting"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

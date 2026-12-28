@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-red-team-claim",
+ "version": "1.0.0",
+ "name": "red-team-claim",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/red-team-claim/SKILL.md"
+ },
+ "family": {
+  "purpose": "Attacks a headline claim the way a hostile reviewer would, along seven named vectors — definition, baseline, selection, counter-example, mechanism, base rate, incentive — then returns a survival score, a verdict of ship, hedge, rewrite or retract, and the hedged wording to publish. Use before a conclusion reaches a reader: \"red team this claim\", \"what would a skeptic say about this takeaway?\", \"attack this conclusion before it ships\", \"poke holes in this\". Not for auditing a whole report section by section (use `critique-report`) or for building the opposing case charitably (use `steelman-argument`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for auditing a whole report section by section (use `critique-report`) or for building the opposing case charitably (use `steelman-argument`)."
+  ]
+ },
+ "semantics": [
+  "skills/red-team-claim/SKILL.md"
+ ],
+ "procedure": [
+  "skills/red-team-claim/SKILL.md"
+ ],
+ "judgment": [
+  "skills/red-team-claim/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/red-team-claim/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/red-team-claim/SKILL.md"
+ }
+}

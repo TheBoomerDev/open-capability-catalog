@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-horizon-scanning",
+ "version": "1.0.0",
+ "name": "horizon-scanning",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/horizon-scanning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs a horizon scan — a systematic early-warning sweep of sources outside an organisation's usual reading for weak signals and emerging issues — and delivers a prioritised horizon-scanning report with impact/likelihood ratings, verified sources and next steps (UK Government Office for Science Futures Toolkit; Amanatidou et al.). Use when asked \"what's on the horizon for {domain} over the next ten years?\", \"what should the strategy team be watching?\", \"scan for weak signals\", \"what could blindside us?\" or \"set up horizon scanning\". Not for a dated prediction on one named trend (use `foresight`) or a rated inventory of macro-environment factors (use `steep-pestle-analysis`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for a dated prediction on one named trend (use `foresight`) or a rated inventory of macro-environment factors (use `steep-pestle-analysis`)."
+  ]
+ },
+ "semantics": [
+  "skills/horizon-scanning/SKILL.md"
+ ],
+ "procedure": [
+  "skills/horizon-scanning/SKILL.md"
+ ],
+ "judgment": [
+  "skills/horizon-scanning/SKILL.md",
+  "skills/horizon-scanning/references/sources-and-report.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/horizon-scanning/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/horizon-scanning/SKILL.md"
+ }
+}

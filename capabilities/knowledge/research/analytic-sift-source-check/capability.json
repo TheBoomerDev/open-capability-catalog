@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-sift-source-check",
+ "version": "1.0.0",
+ "name": "sift-source-check",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/sift-source-check/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs the SIFT moves (Caulfield, 2019) — Stop, Investigate the source, Find better coverage, Trace claims to the original context — by lateral reading, leaving the page to see what the wider web says about an unfamiliar site or a viral claim, and returns a verdict of trusted, usable with caveat, unconfirmed or refuted. Use before trusting, citing or sharing anything from a source not already known — \"is this website legit?\", \"can this article be trusted?\", \"run a SIFT check on this link\", \"is this viral post real?\". Not for grading a source already vetted (use `rate-source-admiralty`) or corroborating a claim across sources (use `triangulate-sources`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for grading a source already vetted (use `rate-source-admiralty`) or corroborating a claim across sources (use `triangulate-sources`)."
+  ]
+ },
+ "semantics": [
+  "skills/sift-source-check/SKILL.md"
+ ],
+ "procedure": [
+  "skills/sift-source-check/SKILL.md"
+ ],
+ "judgment": [
+  "skills/sift-source-check/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/sift-source-check/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/sift-source-check/SKILL.md"
+ }
+}

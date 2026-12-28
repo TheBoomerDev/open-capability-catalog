@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-rate-source-admiralty",
+ "version": "1.0.0",
+ "name": "rate-source-admiralty",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/rate-source-admiralty/SKILL.md"
+ },
+ "family": {
+  "purpose": "Grades one source on the NATO Admiralty Code — a letter for source reliability (A–F) and a digit for information credibility (1–6), such as B2 — and returns the code with a one-sentence rationale. Use when a source behind a claim, citation or record needs a defensible trust grade rather than a gut feeling — \"grade this source\", \"how reliable is this outlet?\", \"give it an Admiralty rating\", \"what is the A1–F6 for this?\". Not for corroborating a claim across several sources (use `triangulate-sources`) or vetting an unfamiliar site laterally first (use `sift-source-check`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for corroborating a claim across several sources (use `triangulate-sources`) or vetting an unfamiliar site laterally first (use `sift-source-check`)."
+  ]
+ },
+ "semantics": [
+  "skills/rate-source-admiralty/SKILL.md"
+ ],
+ "procedure": [
+  "skills/rate-source-admiralty/SKILL.md"
+ ],
+ "judgment": [
+  "skills/rate-source-admiralty/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/rate-source-admiralty/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/rate-source-admiralty/SKILL.md"
+ }
+}

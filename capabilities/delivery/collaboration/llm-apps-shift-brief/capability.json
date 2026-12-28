@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-shift-brief",
+ "version": "1.0.0",
+ "name": "shift-brief",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "dfbc3a4a6c962fe43361cfc36385e2812a22cfe4",
+  "path": "agent_skills/shift-brief/SKILL.md"
+ },
+ "family": {
+  "purpose": "Packages a local sub-task for a collaborator (usually someone who also works with an AI coding agent) as a self-contained bundle. Traces every file the task needs, sanitizes secrets and absolute paths, writes BRIEF.md and START_HERE.md with acceptance criteria as runnable commands plus a paste-ready prompt for the receiver's agent, then has a fresh agent cold-start from the bundle alone and fixes whatever it got stuck on before anything is sent. Use when the user wants to delegate, hand off or assign part of their work to another person, labmate, student or coauthor, e.g. \"hand this to my labmate\", \"package this task for X\", \"write a task brief\", \"delegate this\". Not for continuing the user's own work in a new session.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for continuing the user's own work in a new session."
+  ]
+ },
+ "semantics": [
+  "agent_skills/shift-brief/SKILL.md"
+ ],
+ "procedure": [
+  "agent_skills/shift-brief/SKILL.md"
+ ],
+ "judgment": [
+  "agent_skills/shift-brief/SKILL.md",
+  "agent_skills/shift-brief/references/bundle.md",
+  "agent_skills/shift-brief/references/delivery.md",
+  "agent_skills/shift-brief/references/sanitize.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Python 3 stdlib only. scripts/check_bundle.py is offline and only reads the bundle folder. No network access unless the user confirms a delivery step (git push, gh issue or gist create), which uses their own git and gh credentials."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent_skills/shift-brief/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent_skills/shift-brief/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-apply-hype-cycle",
+ "version": "1.0.0",
+ "name": "apply-hype-cycle",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/apply-hype-cycle/SKILL.md"
+ },
+ "family": {
+  "purpose": "Places one discontinuous technology on the five phases of Gartner's Hype Cycle — Innovation Trigger, Peak of Inflated Expectations, Trough of Disillusionment, Slope of Enlightenment, Plateau of Productivity — by counting sourced indicators, then reports the phase, a time-to-plateau range and the stall risk. Use when asked \"is X overhyped?\", \"what hype cycle stage is X at?\", \"has X come out of the trough of disillusionment?\" or \"how long until X is boring infrastructure?\". Not for evidence of technical maturity (use `score-technology-readiness`) or one dated prediction (use `foresight`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for evidence of technical maturity (use `score-technology-readiness`) or one dated prediction (use `foresight`)."
+  ]
+ },
+ "semantics": [
+  "skills/apply-hype-cycle/SKILL.md"
+ ],
+ "procedure": [
+  "skills/apply-hype-cycle/SKILL.md"
+ ],
+ "judgment": [
+  "skills/apply-hype-cycle/SKILL.md",
+  "skills/apply-hype-cycle/references/hype-indicators.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/apply-hype-cycle/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/apply-hype-cycle/SKILL.md"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "brianlee0113",
+ "id": "hire-your-mck-hire-your-mck",
+ "version": "1.0.0",
+ "name": "hire-your-mck",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/brianlee0113/hire-your-mck",
+  "commit": "a246c09152489aaa2f24324f9332f97f16692600",
+  "path": "plugin/skills/hire-your-mck/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build consulting-style PowerPoint decks (McKinsey-style storyline, action titles, one message per slide) with editable native charts and a source workbook where every number is traced to its source. Use when the user asks for a strategy deck, board or steering-committee presentation, an executive summary deck, a storyline or \"ghost deck\", a deep 30–60 slide deck that works a decision through as a problem (issue tree, hypotheses, seven-step problem solving), or a single consulting-style slide from research, notes, data or a key message.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/hire-your-mck/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/hire-your-mck/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/hire-your-mck/SKILL.md",
+  "plugin/skills/hire-your-mck/references/archetypes.md",
+  "plugin/skills/hire-your-mck/references/compile.md",
+  "plugin/skills/hire-your-mck/references/deep-deck.md",
+  "plugin/skills/hire-your-mck/references/principles.md",
+  "plugin/skills/hire-your-mck/references/spec-guide.md",
+  "plugin/skills/hire-your-mck/references/style.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/hire-your-mck/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/hire-your-mck/SKILL.md"
+ }
+}

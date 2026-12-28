@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-cite-ieee",
+ "version": "1.0.0",
+ "name": "cite-ieee",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/cite-ieee/SKILL.md"
+ },
+ "family": {
+  "purpose": "Converts a report's sources into IEEE numbered-bracket citations — inline `[1]`, `[1], [4]`, `[2]–[5]` markers numbered by first appearance, plus an end-of-document References list formatted per source type — and checks that the numbering and the list agree. Use when a document carries three or more sources and must look publishable: \"format these references in IEEE style\", \"add citations to this report\", \"IEEE reference list\", \"renumber my citations\". Not for checking whether a DOI or arXiv ID resolves (use `verify-citations`) and not for author-year styles such as APA.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for checking whether a DOI or arXiv ID resolves (use `verify-citations`) and not for author-year styles such as APA."
+  ]
+ },
+ "semantics": [
+  "skills/cite-ieee/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cite-ieee/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cite-ieee/SKILL.md",
+  "skills/cite-ieee/references/formats.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cite-ieee/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cite-ieee/SKILL.md"
+ }
+}

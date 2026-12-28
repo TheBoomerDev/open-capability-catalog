@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 9,037 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 10,116 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -12,7 +12,7 @@ It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogen
 
 ## What is inside
 
-Classified by 25 domains and 179 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
+Classified by 25 domains and 183 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
 
 | Build | Run | Know | Organise | Make | Work on site |
 |---|---|---|---|---|---|
@@ -20,9 +20,9 @@ Classified by 25 domains and 179 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 163 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 183 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 452 external repositories | 7,941 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 465 external repositories | 9,000 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -40,7 +40,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 419 of the 452 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 7,386 of the 9,037 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 8,465 of the 10,116 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -86,7 +86,7 @@ python3 tools/capabilities.py evolve "fix the payments bug and leave it covered"
 python3 tools/capabilities.py evolve --add --pick 1a --pick 2b
 ```
 
-The program finds and the model that is doing the work chooses. When it is certain, a method enters alone; for the rest it gives up to four candidates per job, a line each, about 170 tokens per job. Over 60 jobs of 20 trades written for the occasion and judged blind, that took the right methods from 9 to 23 and the wrong ones from 10 to none, for fewer tokens. In the other 37 the catalogue had nothing right in sight, and it was left empty. **[How it was measured](docs/evolve.md#what-was-measured)**
+The program finds and the model that is doing the work chooses. When it is certain, a method enters alone; for the rest it gives up to four candidates per job, a line each, about 170 tokens per job. Over 60 jobs of 20 trades written for the occasion and judged blind, that took the right methods from 9 to 23 and the wrong ones from 10 to none, for fewer tokens. In the other 37 the catalogue had nothing right in sight, and it was left empty. Those 37 were then looked for one by one across GitHub, and what nobody had published was [written here](docs/selection.md#what-was-examined). **[How it was measured](docs/evolve.md#what-was-measured)**
 
 It also says what to stop following, what does not fit, what is missing and what needs your permission. `evolve --check` lists before finishing what each method must leave, when to stop and ask you, and what was left undone. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
 
@@ -106,6 +106,12 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
 | Judging by eye how much review a change deserves | [`classify-change-risk`](capabilities/software/review/classify-change-risk/) |
 | Working out how many bars to buy | [`plan-bar-cuts`](capabilities/trades/crafts/plan-bar-cuts/) |
+| Filling in a rota or a delivery round by eye | [`optimise-with-a-solver`](capabilities/science/mathematics/optimise-with-a-solver/), with OR-Tools |
+| Working out attack rates in an outbreak | [`compute-attack-rates`](capabilities/health/research/compute-attack-rates/) |
+| Guessing what a kilometre costs | [`cost-a-vehicle-per-km`](capabilities/transport/road/cost-a-vehicle-per-km/) |
+| Adding up water, food and fuel for a group | [`estimate-field-supplies`](capabilities/business/supply-chain/estimate-field-supplies/) |
+| Choosing lamps by eye | [`calculate-room-lighting`](capabilities/trades/building/calculate-room-lighting/) |
+| Guessing whether the brakes will overheat | [`estimate-brake-heating`](capabilities/engineering/mechanical/estimate-brake-heating/) |
 | Costing a dish by hand | [`cost-a-recipe`](capabilities/hospitality/kitchen/cost-a-recipe/) |
 | Guessing whether there is time to change trains | [`assess-transit-connection`](capabilities/transport/transit/assess-transit-connection/), [`validate-transit-feed`](capabilities/transport/transit/validate-transit-feed/) |
 | Counting free rooms booking by booking | [`reconcile-room-inventory`](capabilities/hospitality/lodging/reconcile-room-inventory/) |
@@ -159,17 +165,17 @@ python3 tools/capabilities.py search --brief "boiler fault finding" --said "la c
 
 | What is searched | First | Among three |
 |---|---:|---:|
-| Your words, in Spanish | 39 | 45 |
+| Your words, in Spanish | 38 | 45 |
 | Your words, in English | 46 | 54 |
-| The task as a specialist would name it, in English | 51 | 58 |
-| **That task and your words in Spanish** | 58 | 59 |
+| The task as a specialist would name it, in English | 51 | 57 |
+| **That task and your words in Spanish** | 57 | 59 |
 | **That task and your words in English** | 55 | 59 |
 
 The weight of each voice was chosen on this same sample, so the last rows are optimistic. A greeting, a pause or a “do nothing” starts nothing. The instruction travels with the catalogue: in the skill a host installs, in the MCP tools and in `AGENTS.md`.
 
 ## How an agent decides what to load
 
-The agent does not read 9,037 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 10,116 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -195,11 +201,11 @@ Right answer among the first three, by words alone and by words and meaning, ove
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
-| Requests by other authors, first sample (85) | 74 % | 73 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
+| Requests by other authors, first sample (85) | 73 % | 74 % |
 | Intents from Savia, mostly in Spanish (114) | 61 % | 61 % |
 | Symptoms, as whoever has the problem tells them (155) | 75 % | 90 % |
-| Everyday words, English and Spanish (56) | 48 % | 79 % |
+| Everyday words, English and Spanish (56) | 48 % | 77 % |
 | Task named as a specialist would (38) | 95 % | 100 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
 

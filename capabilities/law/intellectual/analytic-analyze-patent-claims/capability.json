@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-analyze-patent-claims",
+ "version": "1.0.0",
+ "name": "analyze-patent-claims",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/analyze-patent-claims/SKILL.md"
+ },
+ "family": {
+  "purpose": "Dissects one patent's claim set the way an examiner reads it — independent versus dependent claims, the transitional phrase that fixes the scope (comprising = open, consisting of = closed), the elements of claim 1, the classification codes, and prior-art signals — and returns a structured record of what the filing actually covers. Use when a specific filing is on the table: \"what does US00000000B2 cover?\", \"read this patent application\", \"freedom-to-operate on this claim\", \"is this patent-pending claim broad?\". Not for a cluster of filings — use `read-patent-landscape` instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for a cluster of filings — use `read-patent-landscape` instead."
+  ]
+ },
+ "semantics": [
+  "skills/analyze-patent-claims/SKILL.md"
+ ],
+ "procedure": [
+  "skills/analyze-patent-claims/SKILL.md"
+ ],
+ "judgment": [
+  "skills/analyze-patent-claims/SKILL.md",
+  "skills/analyze-patent-claims/references/kind-codes-and-classes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/analyze-patent-claims/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/analyze-patent-claims/SKILL.md"
+ }
+}

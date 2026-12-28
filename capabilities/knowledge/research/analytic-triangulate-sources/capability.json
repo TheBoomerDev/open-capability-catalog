@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-triangulate-sources",
+ "version": "1.0.0",
+ "name": "triangulate-sources",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/triangulate-sources/SKILL.md"
+ },
+ "family": {
+  "purpose": "Establishes one claim by independent corroboration — gathering candidate sources, grading each, collapsing those that share an author, a first-hand root document, a publication event or an incentive structure, and reporting whether at least two genuinely independent sources agree. Use when one source is not enough to rely on a claim — \"corroborate this claim\", \"find independent confirmation\", \"do these sources really agree or are they all quoting the same press release?\", \"triangulate this figure\". Not for grading a single source (use `rate-source-admiralty`) or vetting an unfamiliar site laterally (use `sift-source-check`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for grading a single source (use `rate-source-admiralty`) or vetting an unfamiliar site laterally (use `sift-source-check`)."
+  ]
+ },
+ "semantics": [
+  "skills/triangulate-sources/SKILL.md"
+ ],
+ "procedure": [
+  "skills/triangulate-sources/SKILL.md"
+ ],
+ "judgment": [
+  "skills/triangulate-sources/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/triangulate-sources/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/triangulate-sources/SKILL.md"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-premortem-analysis",
+ "version": "1.0.0",
+ "name": "premortem-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/premortem-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs Gary Klein's premortem — declare that the plan has already failed, then work backwards to surface the failure modes, pre-emptive mitigations and a kill threshold before the plan is locked in. Use before a strategy, roadmap, launch or investment decision is committed — \"premortem this plan\", \"what could go wrong with this decision?\", \"assume it's a year from now and the project has failed — why?\", \"stress-test this roadmap before committing\". Not for auditing the hidden premises behind a conclusion (use `key-assumptions-check`) or for choosing between rival explanations (use `analysis-of-competing-hypotheses`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for auditing the hidden premises behind a conclusion (use `key-assumptions-check`) or for choosing between rival explanations (use `analysis-of-competing-hypotheses`)."
+  ]
+ },
+ "semantics": [
+  "skills/premortem-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/premortem-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/premortem-analysis/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/premortem-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/premortem-analysis/SKILL.md"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-delphi-method",
+ "version": "1.0.0",
+ "name": "delphi-method",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/delphi-method/SKILL.md"
+ },
+ "family": {
+  "purpose": "Aggregates independent expert judgments into a consensus estimate — or an honest map of where experts split — with the RAND Delphi method: anonymous panel, iterated rounds, controlled feedback of the group median and interquartile range, and a stability stopping rule. Use when data alone cannot answer and structured expert judgment is needed — \"run a Delphi study\", \"expert consensus forecast on X\", \"when will X happen, according to the experts?\", \"expert elicitation of a date or probability\". Not for a single reasoner's dated forecast — use `foresight`; not for branching futures — use `scenario-planning`; not for scoring forecasts afterwards — use `brier-score-calibration`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for a single reasoner's dated forecast — use `foresight`; not for branching futures — use `scenario-planning`; not for scoring forecasts afterwards — use `brier-score-calibration`."
+  ]
+ },
+ "semantics": [
+  "skills/delphi-method/SKILL.md"
+ ],
+ "procedure": [
+  "skills/delphi-method/SKILL.md"
+ ],
+ "judgment": [
+  "skills/delphi-method/SKILL.md",
+  "skills/delphi-method/references/variants-and-evidence.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/delphi-method/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/delphi-method/SKILL.md"
+ }
+}

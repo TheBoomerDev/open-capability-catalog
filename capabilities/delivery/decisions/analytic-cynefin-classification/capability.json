@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-cynefin-classification",
+ "version": "1.0.0",
+ "name": "cynefin-classification",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/cynefin-classification/SKILL.md"
+ },
+ "family": {
+  "purpose": "Classifies a decision situation into one of Cynefin's five contexts — Clear, Complicated, Complex, Chaotic or Disorder — and names the matching decision mode, so recommendations are framed as playbooks, expert analysis, safe-to-fail probes or stabilising action. Use before advising action under uncertainty — \"classify this with Cynefin\", \"is there a best practice here or is this new territory?\", \"what kind of problem is this — known, knowable, or emergent?\", \"nobody agrees which kind of problem this even is\". Not for enumerating a chosen plan's failure modes (use `premortem-analysis`) or designing the probe itself (use `cheapest-experiment`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for enumerating a chosen plan's failure modes (use `premortem-analysis`) or designing the probe itself (use `cheapest-experiment`)."
+  ]
+ },
+ "semantics": [
+  "skills/cynefin-classification/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cynefin-classification/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cynefin-classification/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cynefin-classification/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cynefin-classification/SKILL.md"
+ }
+}
