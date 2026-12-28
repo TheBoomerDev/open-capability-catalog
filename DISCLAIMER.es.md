@@ -1,6 +1,6 @@
 # Aviso legal y exención de responsabilidad
 
-[In English](DISCLAIMER.md) · Versión 1.0, 28 de diciembre de 2026
+[In English](DISCLAIMER.md) · Versión 1.1, 28 de diciembre de 2026
 
 En breve: **este repositorio aporta método e información; las decisiones son de quien lo usa. Una persona con la competencia adecuada debe validar el criterio, supervisar la ejecución y responder del resultado.** Lo usas por tu cuenta y riesgo, hasta donde permita la ley.
 
@@ -36,18 +36,8 @@ En la máxima medida que permita la ley aplicable, el repositorio se ofrece grat
 
 En esa misma medida, los autores no responden del uso que se haga del repositorio, ni de los daños directos, indirectos, incidentales, especiales, punitivos o consecuenciales derivados de él, de su contenido o de no poder usarlo. Se incluyen la pérdida de datos, beneficios, negocio o reputación, las decisiones tomadas por personas o por sistemas automatizados y las reclamaciones de terceros, cualquiera que sea su fundamento jurídico y aunque se conociera la posibilidad.
 
-## 7. Lo que este aviso no excluye
+## 7. Interpretación
 
-Nada de lo anterior excluye ni limita la responsabilidad que la ley aplicable no permita excluir o limitar, ni los derechos irrenunciables de los consumidores. Según el país, eso incluye la responsabilidad por:
-
-- dolo o fraude y, cuando la ley lo disponga, culpa grave;
-- muerte o daños personales;
-- productos defectuosos, cuando ese régimen sea aplicable.
-
-En España se aplican, entre otros, el artículo 1102 del Código Civil y el texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios (Real Decreto Legislativo 1/2007). En la Unión Europea, las Directivas 93/13/CEE y (UE) 2024/2853, según las haya transpuesto cada Estado. Algunos países no admiten ciertas exclusiones; en ellos se aplican solo las que sean válidas.
-
-## 8. Interpretación
-
-Si una parte es inválida o inaplicable, se aplicará en lo que sea válida y el resto se mantiene. Este aviso no elige ley ni tribunal: se aplican los que correspondan en cada caso. Las versiones en español e inglés dicen lo mismo; si difieren, prevalece la más favorable al consumidor y, para los demás, la española.
+Si una parte es inválida o inaplicable, se aplicará en lo que sea válida y el resto se mantiene. Nada de este aviso supone reconocer ni asumir responsabilidad alguna, ni puede interpretarse así: si existe, y su alcance, corresponde decidirlo únicamente al tribunal competente. Este aviso no elige ley ni tribunal. Las versiones en español e inglés dicen lo mismo; si difieren, prevalece la española.
 
 Si no estás de acuerdo con usarlo en estos términos, no uses el repositorio. Para avisar de un error que pueda dañar a alguien, [abre una incidencia](https://github.com/gonzalezpazmonica/open-capability-catalog/issues) sin incluir datos personales ni secretos.
