@@ -67,6 +67,8 @@ It also says what it does not know: your model, how full the context is, your pe
 
 ## How the catalogue itself grows
 
+When a job finds nothing close, or only a weak match, `evolve` offers `learn-a-missing-capability`, with which the agent works one out: neighbours, research, simulation, trial and questions to whoever supervises. The result is a draft in the project of that person.
+
 `evolve --gaps` lists the jobs nobody served on your machine. It is the raw material for new routes and Capabilities. It does not leave your machine, and nothing enters the catalogue without a pull request that a person merges.
 
 ## What was measured

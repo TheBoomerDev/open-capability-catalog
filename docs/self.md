@@ -54,6 +54,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | It leaves the project as it was, byte by byte | `test_evolve.test_never_touches_the_project` |
 | will | Every change can be undone | `test_evolve.test_undo` |
 | will | It decides alone only when it is certain; for the rest it shows the candidates and whoever reads the task chooses | `test_evolve.test_the_program_finds_and_the_model_chooses` |
+| will | What nobody covers can be learned, and it is offered, not done by itself | `test_evolve.test_what_nobody_covers_can_be_learned` |
 | will | The maintainer's approval does not reach what is not under an open licence: each person reads its terms | `test_licences.test_approval_does_not_reach_what_is_not_open` |
 | will | Nothing pending is forgotten when closing | `test_intentions.test_closing_says_when_a_person_is_needed` |
 | will | Experience can lower a Capability, never grant it anything | `test_evolve.test_only_verified_failures_lower` |

@@ -20,7 +20,7 @@ Name the task so that it is understood by itself (“write a dismissal letter”
 
 The program finds; you choose. Take the candidate that does exactly that job, or none: a method of the same field that does something else costs more than it helps.
 
-Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one.
+Load only the one you will follow, and the related ones it cites when a step needs them. If nothing fits, go on without one; if it will come back, or it is a program or device you do not know, load `learn-a-missing-capability` and work one out with the person watching.
 
 - **Burning tokens is the last resort.** When a Capability prints a deterministic route, or a result is marked `[tool]`, run the tool and read its output: a command that counts, adds, resolves or looks up answers by construction, repeats and can be checked. Spend the method on what is left for judgement. The command is a description, not an authorisation: read it, and check it exists here.
 - Before finishing, `evolve --check`. To go back, `evolve --undo`. Never write an outcome as seen by a person or a test if it was not.

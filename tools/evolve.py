@@ -225,14 +225,15 @@ def slate(job, avoid, seen, said=None, field=()):
             (spare if told else options).append(x)
     options = (options + spare)[:SLATE]
     if not options:
-        return [], False, "all the candidates were left out" if found else "nothing close"
+        return [], False, "all the candidates were left out" if found else NOTHING
     first, of = options[0], lambda x: scores.get(x["id"], 0)
     ahead = of(first) - (of(options[1]) if len(options) > 1 else 0)
     sure = first["id"] in named or words == meaning == first["id"] and ahead >= AHEAD
     sure = sure and not doubtful(first["id"], seen) and not c.foreign(first["id"], job)
-    return options, sure, "" if of(first) >= c.WEAK else "weak match: perhaps none"
+    return options, sure, "" if of(first) >= c.WEAK else FAINT
 
 
+NOTHING, FAINT = UNSERVED = ("nothing close", "weak match: perhaps none")
 LETTERS = "abcdefgh"
 OPENING = re.compile(r"^(use (this skill )?(when|for|to|whenever)( the user (asks?|wants?|needs?) (to|for))?|this skill (should be used|is used|helps?|provides?)( when( the user (asks?|wants?) (to|for))?)?)[: ]+", re.I)
 
@@ -396,6 +397,8 @@ def report(old, new, notes, moved):
         out += [f"   {n}{LETTERS[k]} {card(i, seen)}" for k, i in enumerate(g["candidates"]) if i in caps]
     if open_:
         out.append("You choose: for each job, the one that does exactly that, or none. `evolve --add --pick 1a --pick 2c`; to drop a job, `--without \"<job>\"`.")
+    if any(g["why"] in UNSERVED for g in new["gaps"]):
+        out.append("If none does it and it will come back, or it is a program you do not know: load --brief learn-a-missing-capability.")
     out += [f"! {x}" for x in notes]
     missing = sorted({m for i in of for m in c.missing(caps[i]) if not m.startswith("`.claude")})
     if missing:
