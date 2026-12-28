@@ -548,6 +548,8 @@ cost-a-vehicle-per-km: what does each kilometre of my taxi cost, cost per km of 
 calculate-room-lighting: how many lights does this room need, lux for the office, lumens for the workshop, spotlights in the ceiling; cuántas luces necesita la habitación, lux del despacho, lúmenes para el taller, focos en el techo
 # primary/food
 reformulate-a-food-product: less salt in the ham without spoiling it, cut sugar in the recipe, replace an additive, low sodium sausage, clean label; menos sal en el jamón sin que se estropee, quitar azúcar, sustituir un aditivo, embutido bajo en sodio
+label-a-food-product: food label and allergens, may contain, put reduced salt on the label, back label of a jar; etiquetado de alimentos, declarar alérgenos, puede contener trazas, etiqueta de un tarro de salsa
+calculate-nutrition-label: nutrition facts per 100 g from the recipe, nutrition declaration, sulphites in the product; tabla nutricional por 100 g, calcular la información nutricional, valores nutricionales de mi receta
 
 # cloud/cost
 savia-skill-cost-management: the cloud bill went up, project costs by month, budget against spend; la factura de la nube ha subido, costes del proyecto por mes, presupuesto y gasto

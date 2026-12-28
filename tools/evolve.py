@@ -217,7 +217,13 @@ def slate(job, avoid, seen, said=None, field=()):
     c.index()
     found = [x for x in c.search(job, limit=SLATE + 3, said=said, field=field) if x["kind"] not in ("guard", "context")]
     scores, (words, meaning, named) = c._cache.get("scores", {}), c._cache.get("firsts", (None, None, ()))
-    options = [x for x in found if x["id"] not in avoid][:SLATE]
+    options, spare = [], []
+    for x in found:
+        if x["id"] not in avoid:
+            # A method already in sight names its own tool: together they would take two places for one answer.
+            told = x["kind"] == "tool" and any(x["id"] in y.get("related", ()) for y in options)
+            (spare if told else options).append(x)
+    options = (options + spare)[:SLATE]
     if not options:
         return [], False, "all the candidates were left out" if found else "nothing close"
     first, of = options[0], lambda x: scores.get(x["id"], 0)
@@ -253,6 +259,8 @@ def card(ident, seen):
     cap = c.index()[ident]
     marks = [f"~{cost(cap)}"] + (["tool"] if cap["kind"] == "tool" or (cap.get("determinism") or {}).get("tools") else []) \
         + ([] if ready(cap) else ["unconfirmed source"]) + (["has failed here before"] if doubtful(ident, seen) else [])
+    if cap["kind"] != "tool":
+        marks += [f"with the tool {x}" for x in cap.get("related", ()) if c.index().get(x, {}).get("kind") == "tool"][:1]
     return f"{ident} ({', '.join(marks)}): {c.taxonomy.brief(OPENING.sub('', cap['purpose']), 100)}"
 
 

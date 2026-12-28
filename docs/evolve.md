@@ -30,6 +30,8 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **The model names the field.** A method for a brake disc was behind one for Markdown links, because search did not look at the map. Working out the field with the same encoder added nothing: it repeats what the encoder already said. When the model names it, one or two of the 25 domains, the first one found is right in 76 of 100 of the jobs in the repository instead of 67.
 
+**A method and its tool take one place.** The line of the method names the tool, and the place left goes to another candidate.
+
 **A line per candidate is cheap.** It costs about 40 tokens; a method that does not serve, about a thousand, and it also misleads.
 
 **Few things at a time.** Up to four jobs and 6,000 tokens of method. The budget is a limit: a method that does not fit waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
