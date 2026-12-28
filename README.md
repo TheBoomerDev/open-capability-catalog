@@ -97,7 +97,7 @@ It also says what to stop following, what does not fit, what is missing and what
 
 When nothing fits, `search` and `evolve` say so and offer [`learn-a-missing-capability`](capabilities/agents/skills/learn-a-missing-capability/): the agent leans on neighbouring Capabilities, researches, writes its own simulation and predicts, tries it in a safe copy and compares, and asks you what only you know while it goes on. You watch and can turn it at any moment; what cannot be undone, spends, publishes or can injure waits for your yes.
 
-It leaves a **draft** with the proof of each claim, and [`check-what-was-learned`](capabilities/agents/skills/check-what-was-learned/) says which are proven and which are guesses. No draft approves itself: it enters the catalogue only through a pull request that a person merges. It has been tried on one real program, in one run; whether it makes agents learn better has not been measured.
+It leaves a **draft** with the proof of each claim, and [`check-what-was-learned`](capabilities/agents/skills/check-what-was-learned/) says which are proven, in which version or system, and which are guesses. When any of that changes, it names the observations to repeat. No draft approves itself: it enters the catalogue only through a pull request that a person merges. It has been tried on one real program, in one run; whether it makes agents learn better has not been measured.
 
 ## Burning tokens is the last resort
 

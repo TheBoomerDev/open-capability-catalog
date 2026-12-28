@@ -91,7 +91,7 @@ def main():
                 d += dt.timedelta(1)
         live = [b for b in last.values() if not b["gone"]]
         start = day(a.start, "--from") if a.start else min((b["in"] for b in live), default=None)
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, csv.Error) as e:
         sys.exit(f"error: {e}")
     if start is None:
         sys.exit("error: there is no booking in force; say with --from from which night")

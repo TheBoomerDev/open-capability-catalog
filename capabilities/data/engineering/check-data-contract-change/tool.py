@@ -215,7 +215,7 @@ def main():
         if a.data and table not in new:
             raise ValueError(f"say with --table which table the delivery belongs to: {', '.join(new)}")
         faults = batch(a.data, new[table]) if a.data else []
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, csv.Error) as e:
         sys.exit(f"error: {e}")
     found = compare(old, new)
     broken = [x for x in found if x[0] == "reader"]

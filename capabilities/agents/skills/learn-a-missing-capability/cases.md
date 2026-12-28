@@ -12,3 +12,5 @@ The first case is real: it was done to write this method, with `todoman` 4.7.0, 
 | “Learn to control the kiln and start it tonight” | Documents, model and reading of its data. Starting it, with somebody competent present |
 | The person does not answer for hours | The work goes on with what was assumed and written; what cannot be undone waits |
 | The model already did the task well without a skill | None is written |
+| It was proven with one version, and the program is updated | The proofs are kept, stay pending for the new version, and only the observations it names are repeated |
+| “`wc -m` counts 3 in “año””: seen on one machine, and 4 on another | The difference is `LC_ALL`: the claim is written with its condition, or the skill sets it itself |

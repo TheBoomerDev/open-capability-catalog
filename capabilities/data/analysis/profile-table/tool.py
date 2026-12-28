@@ -94,7 +94,7 @@ def main():
     a = p.parse_args()
     try:
         names, rows = load(a.file, a.decimal)
-    except (OSError, ValueError, RecursionError) as e:
+    except (OSError, ValueError, RecursionError, csv.Error) as e:
         sys.exit(f"error: {e}")
     repeated = len(rows) - len({json.dumps(r) for r in rows})
     print(f"{len(rows)} rows, {len(names)} columns, {repeated} repeated rows")

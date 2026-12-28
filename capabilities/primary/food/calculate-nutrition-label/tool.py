@@ -11,12 +11,15 @@ KCAL = {"fat": 9, "carbohydrate": 4, "polyols": 2.4, "fibre": 2, "protein": 4, "
 
 
 def rows(path, needed):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        r = csv.DictReader(f)
-        names = [(n or "").strip().lower() for n in r.fieldnames or []]
-        if missing := [n for n in needed if n not in names]:
-            sys.exit(f"{path}: missing column {', '.join(missing)}")
-        out = [{(k or "").strip().lower(): (v or "").strip() for k, v in x.items() if isinstance(v, (str, type(None)))} for x in r]
+    try:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            r = csv.DictReader(f)
+            names = [(n or "").strip().lower() for n in r.fieldnames or []]
+            out = [{(k or "").strip().lower(): (v or "").strip() for k, v in x.items() if isinstance(v, (str, type(None)))} for x in r]
+    except (OSError, ValueError, csv.Error) as e:
+        sys.exit(f"{path}: {e}")
+    if missing := [n for n in needed if n not in names]:
+        sys.exit(f"{path}: missing column {', '.join(missing)}")
     if not out:
         sys.exit(f"{path}: no rows")
     return out

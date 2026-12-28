@@ -266,7 +266,7 @@ def main():
         write(folder / "shared.json", {"pool": "savia", "entries": sorted({entry, *own_items, "LICENSE"})})
         up = "../../../../shared/savia/"
         (folder / "README.md").write_text(
-            f"# {name}\n\n{decl['family']['purpose']}\n\n- **Kind:** {KIND_LABEL[kind]}{", instructions in Spanish" if "language" in decl else ""}\n- **Instructions:** [`{entry}`]({up}{entry})\n"
+            f"# {name}\n\n{decl['family']['purpose']}\n\n- **Kind:** {KIND_LABEL[kind]}{', instructions in Spanish' if 'language' in decl else ''}\n- **Instructions:** [`{entry}`]({up}{entry})\n"
             f"- **Evidence:** not evaluated outside Savia\n- **Origin:** Savia, commit `{commit[:12]}` (MIT)\n\n"
             f"Load it with `python tools/capabilities.py load {ident}`.\n", "utf-8")
         tally[kind] += 1

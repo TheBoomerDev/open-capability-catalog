@@ -122,7 +122,7 @@ def main():
             raise ValueError("origin and destination are the same place")
         hops, any_day = links(a.feed, when.date(), stops)
         asked = {(r["from_stop_id"], r["to_stop_id"]): int(r["min_transfer_time"]) for r in read(a.feed, "transfers") if r.get("min_transfer_time", "").isdigit()}
-    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile, csv.Error) as e:
         sys.exit(f"error: {e}")
     group = defaultdict(set)
     for s, r in stops.items():
