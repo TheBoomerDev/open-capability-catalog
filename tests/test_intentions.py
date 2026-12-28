@@ -70,6 +70,25 @@ class Finding(unittest.TestCase):
         self.assertGreaterEqual(seen, 57)
 
 
+
+class Language(unittest.TestCase):
+    """The catalogue is in English and the program cannot translate: it has to say so to whoever can."""
+
+    def test_it_is_recognised(self):
+        texts = json.loads((ROOT / "tests/data/intentions.json").read_text("utf-8"))["intentions"]
+        self.assertGreaterEqual(sum(intent.not_english(x["es"]) for x in texts), 57)
+        self.assertEqual([x[k] for x in texts for k in ("en", "task") if intent.not_english(x[k])], [])
+        for text in ("la caldera no calienta", "o meu can non come", "ma chaudière ne marche pas", "meine Heizung ist kaputt", "ボイラーが動かない"):
+            self.assertTrue(intent.not_english(text), text)
+
+    def test_whoever_searches_is_told_before_the_results(self):
+        mine = "la caldera no calienta"
+        self.assertTrue(c.find(mine, limit=2).startswith("TRANSLATE FIRST"))
+        self.assertIn(f'--said "{mine}"', c.find(mine, limit=2))
+        self.assertNotIn("TRANSLATE", c.find("boiler fault finding", limit=2, said=mine))
+        self.assertIn("! TRANSLATE FIRST", e.evolve("Fix it", jobs=[mine], dry=True))
+
+
 class State(unittest.TestCase):
     COSTING = "Calculate restaurant recipe cost per serving with yield loss"
 

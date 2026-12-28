@@ -347,6 +347,9 @@ def plan(project, intention, jobs=(), done_when="", budget=None, add=False, pick
             enter(options[0], job)
         else:
             gaps.append({"job": job, "why": why, "candidates": [x["id"] for x in options]})
+    if foreign := [j for j in todo if intent.not_english(j)]:
+        notes.append(f"TRANSLATE FIRST: {'; '.join(foreign)}. The catalogue is in English: name each job in English as a specialist would and evolve again; "
+                     "with a single job, give the person's own words in --said")
     if add:
         served = {j for a in active for j in jobs_of(a)} | {x["job"] for x in later + waiting + gaps} | dropped
         for x in old["later"]:

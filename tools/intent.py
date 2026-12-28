@@ -52,6 +52,32 @@ def idle(text):
     return bool(parts) and all(any(r.fullmatch(p) for r in IDLE) for p in parts)
 
 
+# Small words that give a language away. Those that are also English (“a”, “no”, “me”, “on”, “die”, “son”, “pour”) are left out.
+OTHERS = set("""el la los las un una unos unas del al que se su sus mi mis tu tus es esta este esto estas estos con sin para por como
+cuando donde cual quien pero muy mas ya hay tengo tiene quiero necesito hacer ha han he y lo le les nos si porque hasta desde sobre entre
+de en o os as um uma do da dos das ao nao non na nas nos meu minha teu seu sua com sem mais ten teño quero preciso facer isto unha
+je tu il elle nous vous le les des du une et est pas ne mon ma mes dans avec sans pourquoi comment quel quelle
+der das und ist nicht ein eine mit ohne wie warum ich mein meine wir sie zu auf fur von
+il gli uno che di non sono mio mia perche dove
+els amb sense meu meva perque com fer""".split()) - {"do", "as", "me", "no", "on", "com", "he", "si", "ha", "o", "y", "ten"}
+ENGLISH = set("""the an of to in on for and or is are was were be my our your his her its their this that these those it i we you she
+they with without from by at not do does did how what why when where which who can should would will has have had if but than then
+into over under after before between about""".split())
+
+
+def not_english(text):
+    """True when it is plainly in another language, so that whoever understands it translates before searching.
+
+    By its small words and by letters English does not have. A label with neither (“factura luz”) is not recognised:
+    better to miss it than to send back somebody who already wrote in English."""
+    if re.search(r"[¿¡ñß]|[^\W\d_a-zA-Z\u00c0-\u024f]", text):
+        return True
+    said = re.findall(r"[a-z'-]+", plain(text))
+    other = sum(w in OTHERS for w in said)
+    accents = len(re.findall(r"\w*[áéíóúàèìòùâêôãõçäöü]\w*", text.lower()))
+    return other + accents > sum(w in ENGLISH for w in said)
+
+
 QUOTE = re.compile(r"«[^»]*»|“[^”]*”|\"[^\"]*\"")
 # Work on the words themselves: what is quoted is the material, not the errand.
 WORDING = re.compile(r"\b(traduc\w*|translat\w*|corrig\w*|corrix\w*|proofread|reescrib\w*|rewrite|rephrase|deletrea|spell|pronuncia\w*|pronounce|titul\w*|como se (dice|escribe|di)|how do you (say|spell)|que significa|what does)\b")
