@@ -1,0 +1,112 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "plan-a-flood-evacuation",
+ "version": "1.0.0",
+ "name": "Plan the evacuation of a flood zone",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "flood",
+  "evacuation",
+  "exposure-map",
+  "civil-protection",
+  "gis"
+ ],
+ "related": [
+  "warn-the-public",
+  "run-a-tabletop-exercise",
+  "prepare-and-survive"
+ ],
+ "sources": [
+  {
+   "name": "Directive 2007/60/EC on floods",
+   "url": "https://eur-lex.europa.eu/eli/dir/2007/60/oj",
+   "contributes": "Hazard and risk maps by probability",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Multi-hazard Early Warning Systems: A Checklist (WMO)",
+   "url": "https://www.preventionweb.net/publications/view/57604",
+   "contributes": "Warning, triggers and response",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "The Sphere Handbook",
+   "url": "https://www.spherestandards.org/handbook/",
+   "contributes": "Minimum water and food per person",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in civil protection",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Planificar la evacuación de una zona inundable",
+   "purpose": "Calcula quién y qué se inunda, con cuánto aviso, y redacta el plan de evacuación de un municipio: mapa de exposición, umbrales, sectores, rutas, personas que necesitan ayuda, albergues y regreso. Plan municipal de inundaciones, población expuesta."
+  }
+ },
+ "family": {
+  "purpose": "Works out who and what floods, with how much warning, and writes the evacuation plan of a municipality: exposure map, triggers, sectors, routes, people who need help, shelters and return. Use it for flood evacuation plan, exposed population map, critical facilities, GIS overlay or municipal emergency plan.",
+  "inputs": [
+   "Official flood maps and gauges",
+   "Population, buildings and critical places",
+   "Roads, transport and shelters"
+  ],
+  "outputs": [
+   "Exposure map with counts by sector",
+   "Times and triggers with numbers",
+   "Sheet per sector and calendar of tests"
+  ],
+  "exclusions": [
+   "Hydraulic modelling",
+   "Directing a real emergency: the authority on duty does that"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "There is a flood under way: call the emergency services and follow their orders"
+  ],
+  "prohibitions": [
+   "Publishing the list of vulnerable people",
+   "Presenting as safe what has not been modelled"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-thinking-out-loud",
+ "version": "1.0.0",
+ "name": "thinking-out-loud",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "dfbc3a4a6c962fe43361cfc36385e2812a22cfe4",
+  "path": "agent_skills/thinking-out-loud/SKILL.md"
+ },
+ "family": {
+  "purpose": "A contract for what the agent does when a long, messy, stream-of-consciousness ramble arrives (usually voice dictation): act on nothing until the echo brief is approved. The echo audits the entire transfer, mission, locked decisions and constraints, open questions, flips and parked tangents, with the model's inferences and guesses quarantined away from the user's own phrasing, so the user verifies what the model believes, not just what it doubts. Use when the user says \"let me think out loud\" or wants to ramble a bit before building anything, when a message opens with a speech-to-text preamble like \"switching to voice, sorry for typos\", when input is a long weakly punctuated stream with restarts and mid-message reversals (\"actually no, wait, scrap that idea entirely\"), or when the user asks to be interviewed about a fuzzy half-formed idea. Includes an optional capture mode for rambles spread across several messages and an optional targeted interview.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "agent_skills/thinking-out-loud/SKILL.md"
+ ],
+ "procedure": [
+  "agent_skills/thinking-out-loud/SKILL.md"
+ ],
+ "judgment": [
+  "agent_skills/thinking-out-loud/SKILL.md",
+  "agent_skills/thinking-out-loud/references/echo-format.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "agent_skills/thinking-out-loud/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "agent_skills/thinking-out-loud/SKILL.md"
+ }
+}

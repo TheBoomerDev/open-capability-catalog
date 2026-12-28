@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-claim-provenance",
+ "version": "1.0.0",
+ "name": "claim-provenance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/claim-provenance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Tags every fact-claim in a document inline as either `[validated, {source}]` or `[assumption, retire-by {milestone}]`, so a reader can see at a glance which sentences rest on evidence and which rest on reasoning, and what would convert each assumption into knowledge. Use when a brief mixes cited facts with reasoned-from-priors numbers — \"mark which claims are sourced and which are assumptions\", \"tag the provenance of these claims\", \"which numbers here are actually validated?\", \"add validated/assumption tags to this draft\". Not for verifying whether a number is correct (use `grounded-fact-check`) or for corroborating one claim across sources (use `triangulate-sources`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for verifying whether a number is correct (use `grounded-fact-check`) or for corroborating one claim across sources (use `triangulate-sources`)."
+  ]
+ },
+ "semantics": [
+  "skills/claim-provenance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/claim-provenance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/claim-provenance/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/claim-provenance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/claim-provenance/SKILL.md"
+ }
+}

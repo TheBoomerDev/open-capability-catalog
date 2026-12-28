@@ -1,18 +1,20 @@
 # Health and care
-> a1e676f7351b | 222 Capabilities | entry points only; `map health/<subdomain>` lists the rest
+> 9544f805fab9 | 331 Capabilities | entry points only; `map health/<subdomain>` lists the rest
 
-## health/clinical (87) — Diagnosis, imaging and clinical practice
+## health/clinical (137) — Diagnosis, imaging and clinical practice
 handover-prehospital-patient — Structures the handover from ambulance to hospital and the first minutes of an incident with several…
 support-eye-care — Prepares an optometry visit: history, red flags to refer, what each test answers, prescription check, frame…
-## health/nursing (4) — Nursing, midwifery and daily care
+## health/nursing (18) — Nursing, midwifery and daily care
 support-midwifery-care — Prepares and records midwifery care: antenatal contacts, birth preferences, labour handover and postnatal…
 care-for-a-dependent-person — Organises the daily care of an older or dependent person: routine, medicines, dementia communication,…
-## health/pharmacy (1) — Medicines and pharmacovigilance
-## health/therapy (2) — Rehabilitation, speech and occupational therapy
+## health/pharmacy (4) — Medicines and pharmacovigilance
+## health/therapy (20) — Rehabilitation, speech and occupational therapy
 adapt-daily-activities — Assesses how a person manages daily activities and proposes changes in the task, the home or the aids so…
 support-speech-therapy — Prepares speech and language therapy: case history, choice of assessment, measurable goals, activities by…
-## health/mental (2) — Mental health and counselling
-## health/research (70) — Trials, epidemiology and evidence
-## health/services (33) — Management, coding and health systems
-## health/veterinary (6) — Animal health
-## health/devices (17) — Medical devices and regulatory affairs
+## health/mental (12) — Mental health and counselling
+## health/research (71) — Trials, epidemiology and evidence
+compute-attack-rates — Computes from a line list the attack rate of those exposed and not exposed, the relative risk with its…
+## health/services (39) — Management, coding and health systems
+investigate-an-outbreak — Investigates a cluster of illness: case definition, case finding, curve, hypothesis, comparison of…
+## health/veterinary (8) — Animal health
+## health/devices (22) — Medical devices and regulatory affairs

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-test-significance",
+ "version": "1.0.0",
+ "name": "test-significance",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/test-significance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Decides whether a reported gap between two groups is a real difference or sampling noise, and reports the p-value, the 95 % confidence interval on the difference and an effect size rather than a bare verdict. Use when a claim rests on a comparison — \"Model A scored 87% vs Model B's 85%\", \"the new variant lifted conversion 12%\", \"is this A/B test result significant?\", \"run a significance test on these two proportions\". Not for pooling several studies into one estimate (use `meta-analysis`) or for planning a test before data exist (use `experimental-design`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for pooling several studies into one estimate (use `meta-analysis`) or for planning a test before data exist (use `experimental-design`)."
+  ]
+ },
+ "semantics": [
+  "skills/test-significance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/test-significance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/test-significance/SKILL.md",
+  "skills/test-significance/references/tests-and-effect-sizes.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/test-significance/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/test-significance/SKILL.md"
+ }
+}

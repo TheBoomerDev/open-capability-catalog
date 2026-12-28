@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-foresight",
+ "version": "1.0.0",
+ "name": "foresight",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/foresight/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces one dated, falsifiable prediction about a single technology, trend or market shift — the milestone with a date and a confidence, its accelerants and blockers with lead times, weak signals to watch now, kill-signals that would retract it, and a review date. Use for timing questions — \"when will X happen?\", \"is this accelerating or stalling?\", \"what should be watched to know if this is real?\", \"give a dated forecast with kill-signals\". Not for branching what-could-happen questions — use `scenario-planning`; not for a standing scan of many signals — use `horizon-scanning`; not for polling an expert panel — use `delphi-method`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for branching what-could-happen questions — use `scenario-planning`; not for a standing scan of many signals — use `horizon-scanning`; not for polling an expert panel — use `delphi-method`."
+  ]
+ },
+ "semantics": [
+  "skills/foresight/SKILL.md"
+ ],
+ "procedure": [
+  "skills/foresight/SKILL.md"
+ ],
+ "judgment": [
+  "skills/foresight/SKILL.md",
+  "skills/foresight/references/confidence-bands.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/foresight/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/foresight/SKILL.md"
+ }
+}

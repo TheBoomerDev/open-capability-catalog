@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-nursing-assistant",
+ "version": "1.0.0",
+ "name": "nursing-assistant",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/nursing-assistant/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a Certified Nursing Assistant (CNA) — taking and reporting vital signs, assisting with ADLs (bathing, toileting, transfers, feeding), observing and reporting a fall risk or skin-integrity change, or deciding whether something observed needs to go to the nurse now versus at the next scheduled check-in.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/nursing-assistant/SKILL.md"
+ ],
+ "procedure": [
+  "roles/nursing-assistant/SKILL.md"
+ ],
+ "judgment": [
+  "roles/nursing-assistant/SKILL.md",
+  "roles/nursing-assistant/references/playbook.md",
+  "roles/nursing-assistant/references/red-flags.md",
+  "roles/nursing-assistant/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/nursing-assistant/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/nursing-assistant/SKILL.md"
+ }
+}

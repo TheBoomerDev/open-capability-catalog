@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-expected-value-decision-tree",
+ "version": "1.0.0",
+ "name": "expected-value-decision-tree",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/expected-value-decision-tree/SKILL.md"
+ },
+ "family": {
+  "purpose": "Lays out a staged bet as a decision tree, rolls it back to expected values and prices the information a pilot or test would buy — expected value of perfect information (EVPI), expected value of sample information (EVSI) and a one-way sensitivity (tornado) with switching probabilities (Raiffa 1968). Use when a go/no-go, invest/wait or pilot-then-commit choice hinges on chance outcomes — \"is the pilot worth running before committing?\", \"expected value of perfect information\", \"which uncertainty is the decision most sensitive to?\", \"build the decision tree\". Not for designing the experiment itself (`cheapest-experiment`) or revising one probability (`bayesian-update`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for designing the experiment itself (`cheapest-experiment`) or revising one probability (`bayesian-update`)."
+  ]
+ },
+ "semantics": [
+  "skills/expected-value-decision-tree/SKILL.md"
+ ],
+ "procedure": [
+  "skills/expected-value-decision-tree/SKILL.md"
+ ],
+ "judgment": [
+  "skills/expected-value-decision-tree/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/expected-value-decision-tree/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/expected-value-decision-tree/SKILL.md"
+ }
+}

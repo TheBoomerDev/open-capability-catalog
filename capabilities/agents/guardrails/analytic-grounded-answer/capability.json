@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-grounded-answer",
+ "version": "1.0.0",
+ "name": "grounded-answer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/grounded-answer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Produces a factual answer in which every claim has been independently checked against a source and cited, using Chain-of-Verification (CoVe — Dhuliawala et al., 2023) — the answer ships only with claims that survived verification, plus a list of what could not be verified. Use when a factual answer will reach a reader or a decision — \"give me a sourced answer\", \"what year did that happen? verify it\", \"run chain-of-verification on this question\", \"answer with citations, no guessing\". Not for auditing the numbers in an already-written draft (use `grounded-fact-check`) or for interpretive questions where several explanations compete (use `analysis-of-competing-hypotheses`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for auditing the numbers in an already-written draft (use `grounded-fact-check`) or for interpretive questions where several explanations compete (use `analysis-of-competing-hypotheses`)."
+  ]
+ },
+ "semantics": [
+  "skills/grounded-answer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/grounded-answer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/grounded-answer/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/grounded-answer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/grounded-answer/SKILL.md"
+ }
+}

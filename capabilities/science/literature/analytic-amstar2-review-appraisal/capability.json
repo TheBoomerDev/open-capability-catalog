@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-amstar2-review-appraisal",
+ "version": "1.0.0",
+ "name": "amstar2-review-appraisal",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/amstar2-review-appraisal/SKILL.md"
+ },
+ "family": {
+  "purpose": "Appraises a systematic review or meta-analysis with AMSTAR 2 (AMSTAR-2; Shea et al., BMJ 2017): answers the 16 checklist items from the review's report, flags flaws in the seven critical domains and derives the overall confidence rating — High, Moderate, Low or Critically low — never a summed score. Use when deciding whether a published review can be relied on, or ranking reviews for an umbrella review: \"appraise this systematic review with AMSTAR 2\", \"how trustworthy is this meta-analysis?\", \"which AMSTAR 2 items are critical?\". Not for one trial (use `assess-study-bias`), a body of evidence per outcome (use `evidence-appraisal`) or conducting a review (use `systematic-review`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for one trial (use `assess-study-bias`), a body of evidence per outcome (use `evidence-appraisal`) or conducting a review (use `systematic-review`)."
+  ]
+ },
+ "semantics": [
+  "skills/amstar2-review-appraisal/SKILL.md"
+ ],
+ "procedure": [
+  "skills/amstar2-review-appraisal/SKILL.md"
+ ],
+ "judgment": [
+  "skills/amstar2-review-appraisal/SKILL.md",
+  "skills/amstar2-review-appraisal/references/items.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/amstar2-review-appraisal/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/amstar2-review-appraisal/SKILL.md"
+ }
+}

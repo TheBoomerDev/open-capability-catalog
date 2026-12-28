@@ -1,0 +1,108 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "estimate-brake-heating",
+  "version": "1.0.0",
+  "name": "Estimate how hot a brake disc gets",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "brakes",
+    "thermal-load",
+    "disc",
+    "fade",
+    "energy"
+  ],
+  "related": [
+    "diagnose-brake-and-wheel-vibration"
+  ],
+  "tool": {
+    "usage": "--mass KG --from KMH --axle-share S --disc KG [--stops N --every S --cooling W/K] [--limit C]",
+    "sample": [
+      "--mass",
+      "1800",
+      "--from",
+      "100",
+      "--axle-share",
+      ".7",
+      "--disc",
+      "7",
+      "--stops",
+      "10",
+      "--every",
+      "45",
+      "--cooling",
+      "400",
+      "--limit",
+      "500"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Estimar cuánto se calienta un disco de freno",
+      "purpose": "Estima la temperatura media de un disco de freno tras una frenada y tras una serie, según masa, velocidad, reparto del eje y masa del disco, y dice en qué frenada pasa un límite. Frenadas repetidas, fading, bajada."
+    }
+  },
+  "family": {
+    "purpose": "Estimates the average temperature of a brake disc after one stop and after a series, from mass, speed, share of the axle and mass of the disc, and says at which stop it passes a limit. Use it for repeated stops, fade test, descent or sizing a disc (thermal load, kinetic energy).",
+    "inputs": [
+      "Mass, speeds, share of the axle and mass of the disc",
+      "For a series: number, interval and cooling"
+    ],
+    "outputs": [
+      "Rise per stop, temperature after each and the stop at which the limit is passed"
+    ],
+    "exclusions": [
+      "Temperature of the surface, which is much higher for moments",
+      "Approving a brake"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

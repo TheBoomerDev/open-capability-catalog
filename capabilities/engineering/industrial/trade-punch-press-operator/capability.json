@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-punch-press-operator",
+ "version": "1.0.0",
+ "name": "punch-press-operator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/punch-press-operator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a Cutting, Punching, or Press Machine Setter, Operator, or Tender — diagnosing whether a progressive die's misalignment traces to feed pitch drift versus tool wear at a specific station, verifying die clearance and press tonnage against the current material rather than a prior job's settings, responding to a die protection sensor alarm, or handling any task requiring hand access near the point of operation.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/punch-press-operator/SKILL.md"
+ ],
+ "procedure": [
+  "roles/punch-press-operator/SKILL.md"
+ ],
+ "judgment": [
+  "roles/punch-press-operator/SKILL.md",
+  "roles/punch-press-operator/references/playbook.md",
+  "roles/punch-press-operator/references/red-flags.md",
+  "roles/punch-press-operator/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/punch-press-operator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/punch-press-operator/SKILL.md"
+ }
+}

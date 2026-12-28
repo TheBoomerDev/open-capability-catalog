@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-workover-rig-operator",
+ "version": "1.0.0",
+ "name": "workover-rig-operator",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/workover-rig-operator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a Workover Rig Operator — deciding whether a \"dead\" well is actually dead before breaking a connection, computing kill-weight fluid for a trapped-pressure well, judging when a stuck tubing/rod string has hit its safe overpull limit versus needs fishing tools, reconciling a tubing tally against expected plug or perforation depth, or sequencing a pulling-unit job (rig-up, BOP test, pull, swab, kill) around well-control and line-of-fire hazards.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/workover-rig-operator/SKILL.md"
+ ],
+ "procedure": [
+  "roles/workover-rig-operator/SKILL.md"
+ ],
+ "judgment": [
+  "roles/workover-rig-operator/SKILL.md",
+  "roles/workover-rig-operator/references/playbook.md",
+  "roles/workover-rig-operator/references/red-flags.md",
+  "roles/workover-rig-operator/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/workover-rig-operator/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/workover-rig-operator/SKILL.md"
+ }
+}

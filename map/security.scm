@@ -1,5 +1,5 @@
 # Security
-> f238a2020a8e | 705 Capabilities | entry points only; `map security/<subdomain>` lists the rest
+> 4cef18f05d1d | 713 Capabilities | entry points only; `map security/<subdomain>` lists the rest
 
 ## security/application (142) — Application and code
 review-security — Looks for exploitable vulnerabilities by following data from whoever can attack them, and discards false…
@@ -7,18 +7,19 @@ defense-threat-modeling — Run a structured threat-modeling session for a new f
 cybersecurity-analyzing-email-headers-for-phishing-investigation — Parse and analyze email headers (Received chain, Return-Path, Message-ID) to trace the true origin of a…
 sentry-skill-scanner — Scan agent skills for security issues. Use when asked to "scan a skill", "audit a skill", "review skill…
 scan-secrets — Looks for keys, tokens, private keys and passwords written in files, and prints where they are with the…
-## security/infrastructure (85) — Cloud, containers and hardening
-## security/identity (84) — Identity and access
+## security/infrastructure (86) — Cloud, containers and hardening
+## security/identity (86) — Identity and access
 control-cloud-identity — Reviews who can do what in AWS, Azure, Google Cloud, Kubernetes and pipelines, replaces long-lived keys with…
-## security/detection (135) — Detection and hunting
+## security/detection (136) — Detection and hunting
 defense-incident-triage — Guide rapid triage and initial response to a live security incident happening right now (ransomware hitting…
-## security/forensics (72) — Forensics and malware
+## security/forensics (74) — Forensics and malware
+examine-a-document-for-tampering — Examines invoices, contracts, certificates or payslips in PDF or image for signs that they were altered, and…
 ## security/intelligence (19) — Threat intelligence
 ## security/industrial (22) — Industrial and IoT
 ## security/supply-chain (30) — Dependencies and supply chain
 defense-dependency-audit — Audit project dependencies, frameworks, languages, and dev tools for known vulnerabilities, CVEs, and…
-## security/cryptography (26) — Cryptography and secrets
+## security/cryptography (27) — Cryptography and secrets
 defense-secrets-audit — Find leaked secrets in source code, Git history, build artifacts, and infrastructure — and audit the…
-## security/governance (68) — Programme, risk and compliance
+## security/governance (69) — Programme, risk and compliance
 ## security/blockchain (13) — Smart contracts
 ## security/ai (9) — Security of AI

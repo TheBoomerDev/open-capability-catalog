@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-metal-pourer-caster",
+ "version": "1.0.0",
+ "name": "metal-pourer-caster",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/metal-pourer-caster/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of a Metal Pourer/Caster — tracking melt treatment fade time separately from pour temperature, verifying ladle/tool dryness before any contact with molten metal, matching pour rate to a specific mold/gating design rather than a generic pace, or inspecting ladle refractory condition before each use rather than assuming prior successful use confirms current adequacy.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/metal-pourer-caster/SKILL.md"
+ ],
+ "procedure": [
+  "roles/metal-pourer-caster/SKILL.md"
+ ],
+ "judgment": [
+  "roles/metal-pourer-caster/SKILL.md",
+  "roles/metal-pourer-caster/references/playbook.md",
+  "roles/metal-pourer-caster/references/red-flags.md",
+  "roles/metal-pourer-caster/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/metal-pourer-caster/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/metal-pourer-caster/SKILL.md"
+ }
+}

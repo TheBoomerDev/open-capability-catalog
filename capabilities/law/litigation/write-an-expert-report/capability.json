@@ -1,0 +1,106 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "write-an-expert-report",
+ "version": "1.0.0",
+ "name": "Write an expert report",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "expert-witness",
+  "forensic-report",
+  "court",
+  "opinion",
+  "evidence"
+ ],
+ "related": [
+  "trace-related-party-payments",
+  "examine-a-document-for-tampering",
+  "audit-with-evidence"
+ ],
+ "sources": [
+  {
+   "name": "Civil Procedure Rules, Part 35 (England and Wales)",
+   "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part35",
+   "contributes": "The expert's duty to the court and contents of the report",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Federal Rules of Evidence, Rule 702 (United States)",
+   "url": "https://www.law.cornell.edu/rules/fre/rule_702",
+   "contributes": "Sufficient data and a reliable method",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in expert practice",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Redactar un informe pericial",
+   "purpose": "Redacta o revisa el informe que un perito firma para un juzgado o un arbitraje: la pregunta, los hechos y quién los aportó, el método, la opinión y su grado de certeza. Informe pericial, dictamen, perito judicial, ratificación."
+  }
+ },
+ "family": {
+  "purpose": "Writes or reviews the report an expert signs for a court or an arbitration: the question asked, the facts and who supplied them, the method, the opinion and how sure it is. Use it for expert witness report, forensic report, technical opinion, party-appointed or court-appointed expert and cross-examination.",
+  "inputs": [
+   "The question and who asks it",
+   "Documents, data and how they arrived",
+   "The procedural rules that apply"
+  ],
+  "outputs": [
+   "Report with answers, facts by kind, method, opinion and limits",
+   "List of assumptions and what each one changes"
+  ],
+  "exclusions": [
+   "Legal advice",
+   "Signing: that is done by the expert, who answers for it"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "Whoever signs lacks competence in the question",
+   "A result agreed beforehand is asked for"
+  ],
+  "prohibitions": [
+   "Hiding facts that go against the client",
+   "Inventing qualifications, tests or sources"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

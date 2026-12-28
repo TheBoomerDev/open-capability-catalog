@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-cost-controls",
+ "version": "1.0.0",
+ "name": "cost-controls",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "project-controls/cost-controls/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manage project cost control for construction or EPC projects — budget setup, commitment tracking, actuals vs forecast, VAC, contingency drawdown, cash flow, and monthly cost reports. Use this skill whenever the user mentions cost controls, cost report, cost-loaded schedule, commitment, purchase order tracking, ETC, EAC, VAC (from cost side), forecast, contingency drawdown, WBS/CBS, change log, cost code, or control account. Trigger for monthly cost reporting, budget transfers, forecast-to-complete, or any cost-position question.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "project-controls/cost-controls/SKILL.md"
+ ],
+ "procedure": [
+  "project-controls/cost-controls/SKILL.md"
+ ],
+ "judgment": [
+  "project-controls/cost-controls/SKILL.md",
+  "project-controls/cost-controls/references/commitment-ledger-template.md",
+  "project-controls/cost-controls/references/contingency-log-template.md",
+  "project-controls/cost-controls/references/etc-forecasting-methods.md",
+  "project-controls/cost-controls/references/monthly-cost-report-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "project-controls/cost-controls/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "project-controls/cost-controls/SKILL.md"
+ }
+}

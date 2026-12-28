@@ -55,6 +55,7 @@ audit-tests-with-mutants: tests do not catch bugs, test quality, misleading cove
 finish-with-evidence: is it done, check it works, prove it works, validate before delivery, how do I know it is really finished, prove that what you delivered works, did you actually check it; está terminado, comprobar que funciona, dar por hecho, demuestra que va, validar antes de entregar, cómo sé que está terminado de verdad, demuéstrame que lo entregado funciona, lo has comprobado de verdad
 
 # delivery/discovery
+test-a-prototype-with-people: try the prototype with real users, test the mock-up of the appliance, people try the first model, usability session; probar el prototipo con gente, que prueben el primer modelo, prueba de usabilidad
 clarify-before-building: not sure what I want, help me think the idea through, ask me questions, unclear requirements, my partners and I imagine different things, grill me on the requirements, help me make this idea concrete; no tengo claro, no sé qué quiero, ayúdame a pensar la idea, hazme preguntas, requisitos confusos, mis socios y yo imaginamos cosas distintas, pregúntame hasta que quede claro, ayúdame a concretar esta idea
 discover-product: talk to users, validate an idea, what customers need, user research, product opportunity, would anybody pay for this, what do my customers complain about, themes in survey answers; hablar con usuarios, validar una idea, qué necesita el cliente, investigación de usuarios, oportunidad de producto, pagaría alguien por esto, de qué se quejan mis clientes, temas en las respuestas de una encuesta
 savia-skill-product-discovery: jobs to be done, prd; jobs to be done, prd
@@ -66,6 +67,7 @@ choose-specification-standard: which spec method, sdd, spec kit or openspec, bma
 run-software-lifecycle: sdlc, life cycle, team development process, project phases, tdlc; sdlc, ciclo de vida, proceso de desarrollo del equipo, fases del proyecto, tdlc
 
 # delivery/planning
+project-controls-schedule-recovery-planner: recover the delay, speed up the works, acceleration with the subcontractor, we are six weeks behind on site; recuperar el retraso de la obra, acelerar los trabajos, acuerdo de aceleración con la subcontrata
 savia-command-backlog-prioritize: too much to do and no idea where to start, which task goes first, order the pending work by value; demasiado que hacer y no sé por dónde empezar, qué tarea va primero, ordenar lo pendiente por valor
 savia-command-sprint-status: how is the sprint going, sprint status, burndown; cómo va el sprint, estado del sprint, burndown
 savia-command-sprint-plan: plan the sprint, sprint planning; planificar el sprint, sprint planning
@@ -76,6 +78,7 @@ savia-skill-azure-devops-queries: query azure devops, wiql, work items; consulta
 count-working-days: working days between two dates, what date is ten business days from now; días laborables entre dos fechas, qué día es dentro de diez días laborables
 
 # delivery/tracking
+savia-skill-time-tracking-report: hours by person and project, timesheet report, hours sheet for the client; parte de horas, horas por persona y proyecto, hoja de horas para el cliente
 savia-command-kpi-dashboard: a screen with the important numbers, dashboard of indicators; una pantalla con los números importantes, cuadro de mando
 savia-skill-weekly-report: weekly report, week summary; informe semanal, resumen de la semana
 savia-skill-executive-reporting: report for management, executive report, the director wants to know how we are doing, summary for the board; informe para dirección, informe ejecutivo, la dirección quiere saber cómo vamos, resumen para el consejo
@@ -190,6 +193,9 @@ n8n-workflow-patterns: n8n flow, n8n automation; flujo en n8n, automatización n
 # cloud/google
 google-cloud-run-basics: deploy to cloud run, container on google cloud; desplegar en cloud run, contenedor en google cloud
 
+# security/forensics
+examine-a-document-for-tampering: is this invoice fake, the PDF has been edited, they changed the bank account on the invoice, false payslip, photoshopped certificate; documento falsificado, han modificado el pdf, nómina falsa, certificado retocado
+
 # security/application
 review-security: is it secure, vulnerability, sql injection, xss, security review of the api, security audit, how could somebody get into my website, can one user see the data of another, one customer can see the data of another; es seguro, vulnerabilidad, inyección sql, xss, revisar seguridad de la api, auditoría de seguridad, por dónde podrían colarse en mi web, puede un usuario ver los datos de otro, un cliente puede ver los datos de otro
 defense-threat-modeling: threat model, stride, how would they attack us; modelar amenazas, stride, cómo nos atacarían
@@ -229,6 +235,7 @@ publish-digital-heritage: digitise an archive, manuscripts, museum, historical c
 write-with-voice: sounds like ai, in my style, rewrite text, blog post, article, improve writing, letter, this message sounds cold, less stiff, it looks written by a machine, rewrite it as I would say it; suena a ia, con mi estilo, reescribir texto, post, artículo, mejorar redacción, carta, este mensaje suena frío, menos acartonado, se nota que lo escribió una máquina, reescríbelo como lo diría yo
 
 # content/presentations
+analytic-pyramid-principle: explain the analysis to the board, present findings to people who are not technical, conclusion first, tell management what the data say; explicar los resultados a dirección, presentar el análisis a quien no es técnico, la conclusión primero
 make-presentations: slides, powerpoint, pptx, deck, present to the board, talk, ten minutes to convince the committee, slides for my thesis defence; diapositivas, powerpoint, pptx, slides, exponer ante la junta, ponencia, diez minutos para convencer al comité, transparencias para defender mi tesis
 
 # content/diagrams
@@ -281,6 +288,7 @@ anthropics-audit-xls: check formulas, excel with errors, financial model in exce
 anthropics-variance-analysis: budget variance, why did we spend more; desviación de presupuesto, por qué gastamos más
 
 # business/audit
+trace-related-party-payments: payments to companies of the director, the supplier belongs to his brother-in-law, follow the money through the accounts, shell company, conflict of interest in purchases; pagos a empresas del administrador, el proveedor es del cuñado, seguir el dinero, sociedad pantalla
 audit-with-evidence: audit, internal controls, sampling, finding, iso, audit a supplier, an inspector is coming, they will check our paperwork; auditoría, controles internos, muestreo, hallazgo, iso, auditar un proveedor, viene un inspector, van a revisar nuestros papeles
 
 # business/sales
@@ -300,10 +308,14 @@ coreyhaines-ads: ads, paid campaign, google ads; anuncios, campaña de pago, goo
 startup-pitch-deck: investor pitch, raise funding, I need money from investors; pitch para inversores, buscar inversión, necesito dinero de inversores
 
 # business/supply-chain
+estimate-field-supplies: supplies for the camp, provisions for ten days, lorry loads for the relief operation, days of supply; suministros del campamento, víveres para diez días, viajes de camión para la ayuda
 trace-supply-chain: traceability, recall a batch, where does the product come from, logistics, a bad batch went out and we must know which shops got it; trazabilidad, retirar un lote, de dónde viene el producto, logística, salió un lote malo y hay que saber a qué tiendas llegó
 
 # business/payments
 stripe-best-practices: charge by card, stripe, payment gateway; cobrar con tarjeta, stripe, pasarela de pago
+
+# law/litigation
+write-an-expert-report: expert witness report, the court has appointed me as an expert, expert opinion for the trial, reply to the other side's expert; informe pericial, me han nombrado perito, dictamen para el juicio, contestar al perito contrario
 
 # law/general
 check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline, how long do I have to appeal, am I allowed to do this; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal, cuánto tiempo tengo para recurrir, puedo hacer esto legalmente
@@ -360,6 +372,7 @@ declared-attention: too many notifications, interruptions, disconnect, my phone 
 prepare-teaching-material: lesson plan, prepare a class, course, exercises for students, workshop, explain to children, I teach tomorrow and have nothing ready, a game so children learn; unidad didáctica, preparar clase, curso, ejercicios para alumnos, taller, explicar a niños, mañana doy clase y no tengo nada, un juego para que aprendan los niños
 
 # education/assessment
+hodios-design-branching-scenario: scenario-based assessment, realistic decisions with consequences, practical test of what they would do, branching case; evaluar con un caso práctico, decisiones con consecuencias, escenario ramificado
 education-retrieval-practice-generator: review questions, prepare an exam, self-assessment, flashcards, so that students do not forget what we saw; preguntas de repaso, preparar examen, autoevaluación, flashcards, que el alumnado no olvide lo que vimos
 education-criterion-referenced-rubric-generator: rubric, grading criteria, grade assignments, mark a group project fairly; rúbrica, criterios de evaluación, corregir trabajos, poner nota a un trabajo en grupo con justicia
 
@@ -367,12 +380,14 @@ education-criterion-referenced-rubric-generator: rubric, grading criteria, grade
 integrate-digital-learning: moodle, scorm, course platform, lti, h5p, accessible course, students take the test at home online; moodle, scorm, plataforma de cursos, lti, h5p, curso accesible, que hagan el examen desde casa por internet
 
 # science/mathematics
+optimise-with-a-solver: make the shift rota fair, best route for the vans, deliveries within their time slots, timetable for the school, who does which job, load the pallets, best production plan, there is no way to fit everybody in; cuadrar los turnos, mejor ruta de reparto, entregas en su franja, horario del instituto, repartir tareas, cargar los palés, plan de producción óptimo, no hay forma de encajar a todos
 solve-mathematics: equation, prove, theorem, integral, maths problem, optimisation, probability, walk me through this exercise step by step, prove this inequality; ecuación, demostrar, teorema, integral, problema de matemáticas, optimización, probabilidad, explícame este ejercicio paso a paso, demuestra esta desigualdad
 
 # science/method
 preregister-experiments: design an experiment, hypothesis, sample size, is it significant, could this result be chance, how many patients does the study need; diseñar un experimento, hipótesis, tamaño de muestra, es significativo, puede ser casualidad este resultado, cuántos pacientes necesita el estudio
 
 # science/literature
+analytic-evidence-appraisal: does this treatment work, how good is the evidence, what do the studies say; funciona este tratamiento, qué calidad tiene la evidencia, qué dicen los estudios
 deepmind-pubmed-database: medical papers, pubmed, studies on a disease; artículos médicos, pubmed, estudios sobre una enfermedad
 deepmind-literature-search-arxiv: papers, arxiv, scientific papers; papers, arxiv, artículos científicos
 k-dense-literature-review: literature review, systematic review; revisión bibliográfica, revisión sistemática
@@ -386,6 +401,10 @@ deepmind-pubchem-database: chemical compound, molecule, chemical properties; com
 
 # science/earth
 model-water-and-crops: water my garden, vegetable garden, irrigation, crop, drought, evapotranspiration, my tomatoes are drying out, how often do I water in summer; regar, huerta, riego, cultivo, sequía, evapotranspiración, se me secan los tomates, cada cuánto riego en verano
+
+# engineering/industrial
+troubleshoot-a-process-unit: the column has lost purity, product off specification, the tower floods, high pressure drop, the mass balance does not close; la columna ha perdido pureza, producto fuera de especificación, la torre se inunda, no cierra el balance
+write-a-maintenance-procedure: maintenance procedure for a pump, hold points and signatures, work instruction with torque values, check the maintenance records, a signature is missing in the records; procedimiento de mantenimiento de una bomba, puntos de espera, revisar los registros, falta una firma
 
 # engineering/electronics
 design-electronic-circuit: circuit, schematic, pcb, sensor, resistor, board, arduino, a little light that turns on when the door opens; circuito, esquema electrónico, pcb, sensor, resistencia, placa, arduino, una lucecita que se encienda al abrir la puerta
@@ -404,6 +423,9 @@ simulate-grid-and-solar: solar panels, roof, self-consumption, how much would it
 measure-energy-savings: energy savings, electricity bill, carbon footprint, emissions, efficiency; ahorro de energía, factura de la luz, huella de carbono, emisiones, eficiencia
 
 # engineering/mechanical
+design-a-handheld-product: handle that does not hurt the hand, grip of a tool, ergonomic handle, shape of an appliance; mango que no haga daño, empuñadura, asa ergonómica
+diagnose-brake-and-wheel-vibration: the steering wheel shakes when braking, the pedal pulses, the car vibrates at 110, warped discs, brake judder; tiembla el volante al frenar, el pedal late, el coche vibra a 110, discos alabeados
+estimate-brake-heating: how hot does the disc get, repeated stops, brakes going down a mountain pass, brake thermal load; cuánto se calienta el disco, frenadas seguidas, frenos bajando un puerto
 cli-anything-freecad: part to print, 3d printing, cad, drawing of a part, a bracket for a shelf, replacement part for an appliance; pieza para imprimir, impresión 3d, cad, plano de una pieza, un soporte para una balda, pieza de recambio para un electrodoméstico
 
 # engineering/robotics
@@ -430,6 +452,12 @@ work-the-trades: the boiler makes a noise and gives no heat, no hot water, the r
 keep-machines-running: the machine has stopped, it vibrates and is noisy, it leaks oil, the line is down, preventive maintenance plan, lockout tagout, the same breakdown every month, hydraulics lose pressure; la máquina se ha parado, vibra y hace ruido, pierde aceite, la línea está parada, plan de mantenimiento preventivo, bloqueo y etiquetado, la misma avería cada mes, el circuito hidráulico pierde presión
 machine-and-fabricate-metal: what feed and speed for this material, the part is out of tolerance, porosity in the weld, which filler for stainless, read this drawing, cut and bend list, g-code for this part; qué avance y velocidad para este material, la pieza no entra en tolerancia, porosidad en la soldadura, qué material de aporte para inoxidable, leer este plano, lista de corte y plegado, código g para esta pieza
 
+# health/research
+compute-attack-rates: which dish made them ill, attack rate by food, relative risk of those who ate it, two by two table; qué plato les sentó mal, tasa de ataque, riesgo relativo de quien lo comió
+
+# health/services
+investigate-an-outbreak: twenty people ill after the wedding meal, cluster of cases at school, food poisoning at work, outbreak investigation, line list; veinte personas enfermas tras el banquete, brote en el colegio, intoxicación en el comedor
+
 # health — care and first contact
 handover-prehospital-patient: hand over the patient to the hospital, the patient arrives unconscious, pre-alert the hospital, ATMIST, accident with several casualties, triage at the scene, ambulance report; pasar el parte al hospital, el paciente llega inconsciente, prealerta al hospital, accidente con varios heridos, triaje en la escena, informe de la ambulancia
 support-midwifery-care: she is in labour and there is no obstetrician, the waters broke, the baby will not latch, bleeding after the birth, birth plan, antenatal visit, postnatal check; está de parto y no hay obstetra, ha roto aguas, el bebé no se coge al pecho, sangra después del parto, plan de parto, consulta del embarazo, revisión posparto
@@ -450,7 +478,7 @@ clear-goods-through-customs: customs paperwork to ship goods abroad, they are ho
 run-a-kitchen-shift: dinner for eighty people, what do I prep the day before, how many in the kitchen tonight, par levels for the week, opening a restaurant; cena para ochenta personas, qué dejo preparado la víspera, cuánta gente pongo esta noche, stock para la semana, abrir un restaurante
 keep-the-place-clean: how long does it take to clean this, what do I charge for the cleaning, how do I get this stain out, can I mix these products, a cleaning rota for the office; cuánto se tarda en limpiar esto, qué cobro por la limpieza, con qué quito esta mancha, puedo mezclar estos productos, un cuadrante de limpieza para la oficina
 serve-customers-at-a-counter: a customer is shouting, he wants his money back, they have filed a complaint, how do I handle an angry client; un cliente está gritando, quiere que le devuelva el dinero, me han puesto una hoja de reclamaciones, cómo trato a un cliente enfadado
-sell-and-serve-at-the-counter: people do not turn up to their appointment, what price do I set, how do I lay out the shop, bookings for the salon, stock for a small shop; se me van las citas sin avisar, qué precio pongo, cómo coloco la tienda, reservas de la peluquería, stock para una tienda pequeña
+sell-and-serve-at-the-counter: fill the quiet hours, tell clients the price goes up, people do not turn up to their appointment, what price do I set, how do I lay out the shop, bookings for the salon, stock for a small shop; se me van las citas sin avisar, llenar las horas flojas, avisar a los clientes de que suben los precios, qué precio pongo, cómo coloco la tienda, reservas de la peluquería, stock para una tienda pequeña
 advise-on-money: how do I split the household budget, where do I put my savings, how much do I need to retire, is this investment risky, pay the mortgage or invest; cómo reparto el presupuesto familiar, dónde meto mis ahorros, cuánto necesito para jubilarme, es arriesgada esta inversión, amortizo hipoteca o invierto
 run-a-financial-institution-check: an alert has come up on a customer, who is the beneficial owner, odd movements in the account, sanctions screening, do I report this; ha saltado una alerta de un cliente, quién es el titular real, movimientos raros en la cuenta, cribado de sanciones, lo comunico o no
 organise-an-office: my inbox is overflowing, I cannot find the files, the travel expenses do not add up, process these invoices, prepare the board pack; tengo la bandeja desbordada, no encuentro los archivos, los gastos del viaje no cuadran, tramitar estas facturas, preparar la documentación del consejo
@@ -498,3 +526,19 @@ resolve-time-window: which dates is last quarter exactly, from which date to whi
 
 # delivery/collaboration
 savia-command-savia-send: send a message to a colleague, direct message to someone on the team; mandar un mensaje a un compañero, mensaje directo a alguien del equipo
+# public/defence
+sustain-a-field-exercise: supplies for 600 soldiers, convoy with rest halts, march table, brief the commander on supplies, logistics of the field exercise; víveres para el batallón, convoy con altos, cuadro de marcha, exponer al mando la logística del ejercicio
+
+# public/safety
+warn-the-public: tell the neighbours there is danger, notice about contaminated water, letter to worried parents about meningitis, evacuation message, recall notice, public health alert; avisar a la población, aviso de agua contaminada, carta a los padres por un caso de meningitis, mensaje de evacuación
+plan-a-flood-evacuation: which streets flood, how many people live in the flood zone, evacuation plan for the town, where does the shelter go, when do we order people out, map of exposed residents; qué calles se inundan, cuánta gente vive en zona inundable, plan de evacuación del pueblo, dónde ponemos el albergue
+run-a-tabletop-exercise: tabletop exercise, test the emergency plan round a table, scenario and injects, practise the response without moving anyone; ejercicio de mesa, probar el plan de emergencia hablando, simulacro sobre el papel
+# transport/road
+cost-a-vehicle-per-km: what does each kilometre of my taxi cost, cost per km of the van, is it worth driving empty; cuánto me cuesta el kilómetro del taxi, coste por km de la furgoneta, kilómetros en vacío
+# trades/building
+calculate-room-lighting: how many lights does this room need, lux for the office, lumens for the workshop, spotlights in the ceiling; cuántas luces necesita la habitación, lux del despacho, lúmenes para el taller, focos en el techo
+# primary/food
+reformulate-a-food-product: less salt in the ham without spoiling it, cut sugar in the recipe, replace an additive, low sodium sausage, clean label; menos sal en el jamón sin que se estropee, quitar azúcar, sustituir un aditivo, embutido bajo en sodio
+
+# cloud/cost
+savia-skill-cost-management: the cloud bill went up, project costs by month, budget against spend; la factura de la nube ha subido, costes del proyecto por mes, presupuesto y gasto

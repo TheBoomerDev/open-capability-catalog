@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-analyze-release-notes",
+ "version": "1.0.0",
+ "name": "analyze-release-notes",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/analyze-release-notes/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns a release note or changelog into a structured record — version and prior version, the SemVer bump, breaking changes and deprecations quoted verbatim, bug-fix count, CVE/GHSA advisories — and rates how much the release should worry a consumer. Use when a version delta is on the table: \"what changed in v2.4?\", \"read this changelog\", \"any breaking changes before upgrading?\", \"what deprecations land in the next release?\". Not for repository-level maintenance health — use `oss-project-health` instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for repository-level maintenance health — use `oss-project-health` instead."
+  ]
+ },
+ "semantics": [
+  "skills/analyze-release-notes/SKILL.md"
+ ],
+ "procedure": [
+  "skills/analyze-release-notes/SKILL.md"
+ ],
+ "judgment": [
+  "skills/analyze-release-notes/SKILL.md",
+  "skills/analyze-release-notes/references/cue-vocabulary.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/analyze-release-notes/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/analyze-release-notes/SKILL.md"
+ }
+}

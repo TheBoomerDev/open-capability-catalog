@@ -1,0 +1,105 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "diagnose-brake-and-wheel-vibration",
+ "version": "1.0.0",
+ "name": "Find what makes a vehicle vibrate",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "brake-judder",
+  "vibration",
+  "wheel-order",
+  "runout",
+  "diagnosis"
+ ],
+ "related": [
+  "estimate-brake-heating",
+  "keep-machines-running",
+  "trade-auto-service-technician"
+ ],
+ "sources": [
+  {
+   "name": "Brake judder, workshop guide (ZF Aftermarket)",
+   "url": "https://aftermarket.zf.com/en/aftermarket-portal/for-workshops/useful-tips/brakes/brake-judder/",
+   "contributes": "Cold and hot judder, thickness variation and its causes",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Thermal Brake Judder Investigations Using a High Speed Dynamometer, SAE 2008-01-0818",
+   "url": "https://eprints.hud.ac.uk/id/eprint/3878/",
+   "contributes": "Low orders when cold, high orders when hot",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in vehicle repair and testing",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Averiguar qué hace vibrar un vehículo",
+   "purpose": "Averigua el origen de una vibración en un vehículo por cuándo aparece, su frecuencia y medidas sencillas: temblor al frenar, variación de espesor del disco, alabeo, equilibrado, neumáticos, bujes o transmisión. Volante que tiembla, pedal que late."
+  }
+ },
+ "family": {
+  "purpose": "Finds the origin of a vibration in a vehicle from when it appears, its frequency and simple measurements: brake judder, disc thickness variation, runout, unbalanced wheels, tyres, hubs or transmission. Use it for brake judder, steering wheel shake, pulsating pedal, wheel order, vibration spectrum or test report.",
+  "inputs": [
+   "When, where and at what speed it is felt",
+   "Recording of vibration and speed, if there is one",
+   "Runout, thickness and limits of the manufacturer"
+  ],
+  "outputs": [
+   "Order of the vibration and part that turns like that",
+   "Measurements against limit, cause and what was ruled out",
+   "Repair and test that confirms it"
+  ],
+  "exclusions": [
+   "Approving a vehicle for the road",
+   "Design of brakes"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The pedal sinks, there is play, or a crack: the vehicle is not driven"
+  ],
+  "prohibitions": [
+   "Machining a disc below its minimum thickness"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

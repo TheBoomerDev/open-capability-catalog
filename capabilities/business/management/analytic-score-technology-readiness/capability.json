@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-score-technology-readiness",
+ "version": "1.0.0",
+ "name": "score-technology-readiness",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/score-technology-readiness/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scores how mature a specific technology is on the NASA Technology Readiness Level scale (TRL 1–9, read through a software/AI evidence checklist) and reports the highest level the evidence defends, the gap to any vendor claim, and the single piece of evidence needed to advance one level. Use when asked \"what TRL is X?\", \"is this production-ready or still a prototype?\", \"how mature is this model, library or platform?\", or \"score the technology readiness of X\". Not for market perception or hype (use `apply-hype-cycle`), open-source project vitality (use `oss-project-health`) or strategic build-vs-buy stage (use `evolution-stage`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for market perception or hype (use `apply-hype-cycle`), open-source project vitality (use `oss-project-health`) or strategic build-vs-buy stage (use `evolution-stage`)."
+  ]
+ },
+ "semantics": [
+  "skills/score-technology-readiness/SKILL.md"
+ ],
+ "procedure": [
+  "skills/score-technology-readiness/SKILL.md"
+ ],
+ "judgment": [
+  "skills/score-technology-readiness/SKILL.md",
+  "skills/score-technology-readiness/references/trl-scales.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/score-technology-readiness/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/score-technology-readiness/SKILL.md"
+ }
+}

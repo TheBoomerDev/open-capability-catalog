@@ -1,0 +1,104 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "estimate-field-supplies",
+  "version": "1.0.0",
+  "name": "Estimate supplies for a group in the field",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "supplies",
+    "consumption",
+    "resupply",
+    "camp",
+    "logistics"
+  ],
+  "related": [
+    "sustain-a-field-exercise",
+    "plan-a-flood-evacuation"
+  ],
+  "tool": {
+    "usage": "RATES.csv --people N --days N [--reserve DAYS] [--vehicle-km KM] [--load KG] [--resupply DAYS]",
+    "sample": [
+      "rates.csv",
+      "--people",
+      "600",
+      "--days",
+      "10",
+      "--reserve",
+      "2",
+      "--vehicle-km",
+      "9000",
+      "--load",
+      "5000",
+      "--resupply",
+      "3"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Estimar suministros para un grupo en el campo",
+      "purpose": "Suma agua, comida, combustible y otros suministros para un número de personas y días con reserva, su peso, los viajes de vehículo y lo que debe traer cada reabastecimiento. Campamento, ejercicio, ayuda humanitaria, expedición."
+    }
+  },
+  "family": {
+    "purpose": "Adds up water, food, fuel and other supplies for a number of people and days with reserve, their weight, vehicle loads and what each resupply has to bring. Use it for a camp, an exercise, a relief operation or an expedition (consumption rates, days of supply, resupply).",
+    "inputs": [
+      "A CSV of rates: item, rate, unit, by what it is consumed, and weight if known"
+    ],
+    "outputs": [
+      "Totals with reserve, weight, loads and quantity per resupply"
+    ],
+    "exclusions": [
+      "Deciding the rates: those come from your tables, the heat and the effort"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

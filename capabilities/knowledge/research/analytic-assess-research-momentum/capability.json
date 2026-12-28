@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-assess-research-momentum",
+ "version": "1.0.0",
+ "name": "assess-research-momentum",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/assess-research-momentum/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reads a scholarly result set for one research area — publication S-curve phase, citation velocity and acceleration, author and institution concentration — and reports a research-front or maturing verdict with the observation that would flip it. Use when asked \"is research on X heating up?\", \"is this a hot area or has it plateaued?\", \"what does the publication trend for X look like?\" or \"how much academic attention is X getting?\". Not for market perception of a technology (use `apply-hype-cycle`) or for synthesising what the papers actually found (use `systematic-review`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for market perception of a technology (use `apply-hype-cycle`) or for synthesising what the papers actually found (use `systematic-review`)."
+  ]
+ },
+ "semantics": [
+  "skills/assess-research-momentum/SKILL.md"
+ ],
+ "procedure": [
+  "skills/assess-research-momentum/SKILL.md"
+ ],
+ "judgment": [
+  "skills/assess-research-momentum/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/assess-research-momentum/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/assess-research-momentum/SKILL.md"
+ }
+}

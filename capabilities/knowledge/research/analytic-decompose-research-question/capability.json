@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-decompose-research-question",
+ "version": "1.0.0",
+ "name": "decompose-research-question",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/decompose-research-question/SKILL.md"
+ },
+ "family": {
+  "purpose": "Breaks a question too large, vague or multi-part to answer directly into a MECE issue tree of atomic sub-questions — each mapped to the skill or research step that answers it, ordered by dependency, with a named method for recombining the answers. Use when a request would otherwise sprawl — \"help me understand the whole X landscape\", \"what's the future of Y and is it worth investing in?\", \"decompose this research question\", \"break this big question into parts before researching\". Not for structuring an answer already in hand — use `pyramid-principle`; not for a single factual lookup — use `grounded-answer`.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for structuring an answer already in hand — use `pyramid-principle`; not for a single factual lookup — use `grounded-answer`."
+  ]
+ },
+ "semantics": [
+  "skills/decompose-research-question/SKILL.md"
+ ],
+ "procedure": [
+  "skills/decompose-research-question/SKILL.md"
+ ],
+ "judgment": [
+  "skills/decompose-research-question/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/decompose-research-question/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/decompose-research-question/SKILL.md"
+ }
+}

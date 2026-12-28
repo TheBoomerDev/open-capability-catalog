@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "wonsukchoi",
+ "id": "trade-exercise-trainer",
+ "version": "1.0.0",
+ "name": "exercise-trainer",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/wonsukchoi/domain-experts",
+  "commit": "f6788b2bdd91d5577d4b2fbaa2b0310ea14ee558",
+  "path": "roles/exercise-trainer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when a task needs the judgment of an Exercise Trainer or Group Fitness Instructor — screening a new client before programming intensity, running a movement assessment and picking a corrective substitution, progressing (or holding) a client's training load across weeks, distinguishing normal post-exercise soreness from an injury signal, or writing a session/program card a client can actually follow.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "roles/exercise-trainer/SKILL.md"
+ ],
+ "procedure": [
+  "roles/exercise-trainer/SKILL.md"
+ ],
+ "judgment": [
+  "roles/exercise-trainer/SKILL.md",
+  "roles/exercise-trainer/references/playbook.md",
+  "roles/exercise-trainer/references/red-flags.md",
+  "roles/exercise-trainer/references/vocabulary.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Reasoning aid for a trade, drafted with AI: its author states that no practitioner has reviewed it yet. Figures, limits and rules are mostly from the United States; check them against your own before acting. It gives no licence or authority."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "roles/exercise-trainer/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "roles/exercise-trainer/SKILL.md"
+ }
+}

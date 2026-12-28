@@ -1,24 +1,26 @@
 # Science
-> 08a9bf515ee3 | 815 Capabilities | entry points only; `map science/<subdomain>` lists the rest
+> ef0c2375ddbd | 856 Capabilities | entry points only; `map science/<subdomain>` lists the rest
 
-## science/mathematics (37) — Mathematics and optimisation
+## science/mathematics (41) — Mathematics and optimisation
+optimise-with-a-solver — Turns a rota, a delivery round, a timetable, a cutting or production plan or any choice under rules into a…
 solve-mathematics — Solves problems, models and proves with exact computer calculation, independent checks and, if needed,…
-## science/method (12) — Method and experiments
+## science/method (19) — Method and experiments
 preregister-experiments — Fixes hypothesis, measure, threshold and analysis before seeing data, and avoids declaring confirmed what…
-## science/literature (84) — Literature and scientific writing
+## science/literature (87) — Literature and scientific writing
+analytic-evidence-appraisal — Rates how much certainty a body of evidence deserves, outcome by outcome, on the GRADE scale (Grading of…
 deepmind-pubmed-database — Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text.…
 deepmind-literature-search-arxiv — Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and…
 k-dense-literature-review — Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic…
-## science/biology (278) — Biology and genomics
+## science/biology (282) — Biology and genomics
 k-dense-scanpy — Performs Scanpy single-cell RNA-seq QC, normalization, HVG selection, PCA/UMAP/t-SNE, clustering,…
 deepmind-alphafold-database-fetch-and-analyze — Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific…
-## science/chemistry (84) — Chemistry and materials
+## science/chemistry (87) — Chemistry and materials
 deepmind-pubchem-database — Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches,…
-## science/medicine (46) — Medicine and health data
-## science/physics (104) — Physics and astronomy
+## science/medicine (47) — Medicine and health data
+## science/physics (105) — Physics and astronomy
 ## science/quantum (8) — Quantum computing
-## science/earth (61) — Earth, climate and water
+## science/earth (67) — Earth, climate and water
 model-water-and-crops — Calculates water needs and estimates harvests with climate, soil and satellite data, minding units and…
 ## science/computing (44) — Scientific computing
-## science/laboratory (13) — Laboratory
+## science/laboratory (25) — Laboratory
 ## science/pharmacology (44) — Pharmacology and drug discovery

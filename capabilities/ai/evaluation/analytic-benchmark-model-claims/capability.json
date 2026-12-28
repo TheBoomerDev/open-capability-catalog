@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-benchmark-model-claims",
+ "version": "1.0.0",
+ "name": "benchmark-model-claims",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/benchmark-model-claims/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits a claim about model or system performance against six integrity domains — test-set contamination, baseline pinning, seed and run variance, evaluator independence, metric selection, and whether the test set is large enough for the reported gap — and emits a 0–5 reliability score with named risk tags and a replication test. Use when a vendor post, paper or release note asserts a benchmark number: \"91% on GSM8K\", \"outperforms GPT-4o\", \"SOTA on MMLU\", \"audit this benchmark claim\". Not for grading a clinical or social-science trial (use `assess-study-bias`) and not for qualitative claims such as \"better reasoning\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for grading a clinical or social-science trial (use `assess-study-bias`) and not for qualitative claims such as \"better reasoning\"."
+  ]
+ },
+ "semantics": [
+  "skills/benchmark-model-claims/SKILL.md"
+ ],
+ "procedure": [
+  "skills/benchmark-model-claims/SKILL.md"
+ ],
+ "judgment": [
+  "skills/benchmark-model-claims/SKILL.md",
+  "skills/benchmark-model-claims/references/domains-and-tags.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/benchmark-model-claims/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/benchmark-model-claims/SKILL.md"
+ }
+}

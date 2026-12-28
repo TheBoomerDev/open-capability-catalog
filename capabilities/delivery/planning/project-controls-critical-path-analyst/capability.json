@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-critical-path-analyst",
+ "version": "1.0.0",
+ "name": "critical-path-analyst",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "scheduling/critical-path-analyst/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user needs to identify, validate, or trace the critical path of a project schedule, analyze near-critical paths, evaluate float behavior, or determine which activities truly drive the project finish date. Triggers include any mention of \"critical path\", \"longest path\", \"near-critical\", \"driving path\", \"float analysis\", \"path analysis\", \"what's driving the finish\", \"schedule criticality\", or \"true vs. apparent critical path\". Also use when reviewing why the critical path changed between updates or when the software-reported critical path looks suspect. Do NOT use for forensic delay analysis (causation) or for full DCMA assessments (use dcma-14-point-checker).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT use for forensic delay analysis (causation) or for full DCMA assessments (use dcma-14-point-checker)."
+  ]
+ },
+ "semantics": [
+  "scheduling/critical-path-analyst/SKILL.md"
+ ],
+ "procedure": [
+  "scheduling/critical-path-analyst/SKILL.md"
+ ],
+ "judgment": [
+  "scheduling/critical-path-analyst/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "scheduling/critical-path-analyst/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "scheduling/critical-path-analyst/SKILL.md"
+ }
+}

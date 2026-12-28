@@ -1,0 +1,103 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "investigate-an-outbreak",
+ "version": "1.0.0",
+ "name": "Investigate an outbreak",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "epidemiology",
+  "outbreak",
+  "food-safety",
+  "public-health",
+  "surveillance"
+ ],
+ "related": [
+  "compute-attack-rates",
+  "warn-the-public",
+  "calibrate-and-defer"
+ ],
+ "sources": [
+  {
+   "name": "CDC Field Epidemiology Manual: Conducting a Field Investigation",
+   "url": "https://www.cdc.gov/field-epi-manual/php/chapters/field-investigation.html",
+   "contributes": "The steps of a field investigation",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "CDC Field Epidemiology Manual: Acute Enteric Disease Outbreaks",
+   "url": "https://www.cdc.gov/field-epi-manual/php/chapters/acute-enteric-disease.html",
+   "contributes": "Generating and testing hypotheses, and closing",
+   "license": "Cited, nothing copied"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Investigar un brote",
+   "purpose": "Investiga una agrupación de enfermos: definición de caso, búsqueda, curva, hipótesis, comparación de exposiciones, muestras y medidas desde el primer día. Toxiinfección alimentaria, gastroenteritis en un colegio o residencia, curva epidémica, tasa de ataque."
+  }
+ },
+ "family": {
+  "purpose": "Investigates a cluster of illness: case definition, case finding, curve, hypothesis, comparison of exposures, sampling and control measures from the first day. Use it for foodborne outbreak, gastroenteritis in a school or a care home, epidemic curve, line list, attack rate or cohort study.",
+  "inputs": [
+   "What is known of the cases, the place and the meals",
+   "Who leads and which protocol is in force"
+  ],
+  "outputs": [
+   "Case definition, line list, curve and rates",
+   "Measures with who and when, hypothesis with its proof, and report"
+  ],
+  "exclusions": [
+   "Diagnosing or treating a person",
+   "Naming a business or a person as the cause before the authority does",
+   "Publishing data that identify somebody"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "There are serious cases, blood in the stools, young children or older people getting worse: urgent care first",
+   "The public health authority has not been told"
+  ],
+  "prohibitions": [
+   "Diagnosing or treating a person",
+   "Naming a business or a person as the cause before the authority does",
+   "Publishing data that identify somebody"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

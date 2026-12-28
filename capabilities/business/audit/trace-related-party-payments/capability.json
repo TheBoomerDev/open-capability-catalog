@@ -1,0 +1,100 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "trace-related-party-payments",
+ "version": "1.0.0",
+ "name": "Trace payments to related parties",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "related-parties",
+  "forensic-accounting",
+  "vendor-matching",
+  "fund-tracing",
+  "conflict-of-interest"
+ ],
+ "related": [
+  "audit-with-evidence",
+  "examine-a-document-for-tampering",
+  "write-an-expert-report"
+ ],
+ "sources": [
+  {
+   "name": "IAS 24 Related Party Disclosures (IFRS Foundation)",
+   "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+   "contributes": "Who counts as a related party and what is declared",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in forensic accounting",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Rastrear pagos a partes vinculadas",
+   "purpose": "Encuentra en libros, extractos y registros los pagos que acaban en socios, administradores, familiares o empresas que controlan, y separa lo declarado de lo oculto. Partes vinculadas, conflicto de interés, sociedad pantalla, contabilidad forense."
+  }
+ },
+ "family": {
+  "purpose": "Finds in ledgers, bank statements and registers the payments that end up with owners, directors, relatives or companies they control, and separates what was declared from what was hidden. Use it for related-party transactions, vendor matching, shell company, conflict of interest, fund tracing or forensic accounting.",
+  "inputs": [
+   "Bank statements and ledger of the period",
+   "Supplier and employee masters",
+   "Registers and declarations that prove the links"
+  ],
+  "outputs": [
+   "List of related parties with document and dates",
+   "Table of payments with what is missing in each",
+   "Flow of the money and what could not be seen"
+  ],
+  "exclusions": [
+   "Declaring a crime or an intention",
+   "Getting at accounts or data without authority"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The data come from somebody without the right to hand them over",
+   "There are signs that evidence is being destroyed: preserve and turn to the lawyer"
+  ],
+  "prohibitions": [
+   "Accusing before hearing whoever is concerned"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

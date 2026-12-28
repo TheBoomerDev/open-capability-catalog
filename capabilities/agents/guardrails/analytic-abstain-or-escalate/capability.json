@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-abstain-or-escalate",
+ "version": "1.0.0",
+ "name": "abstain-or-escalate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/abstain-or-escalate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Decides what to do with a claim that verification could not confirm — drop it, refuse it in plain words, escalate it as a named open question, or report the disagreement between conflicting sources — instead of shipping a hedged guess. Use when verification has already failed: \"there is no source for this\", \"the sources contradict each other\", \"should this claim be dropped or flagged?\", \"abstain rather than guess\". Not for running the verification pass itself (use `grounded-answer`) or for checking published numbers against live sources (use `grounded-fact-check`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for running the verification pass itself (use `grounded-answer`) or for checking published numbers against live sources (use `grounded-fact-check`)."
+  ]
+ },
+ "semantics": [
+  "skills/abstain-or-escalate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/abstain-or-escalate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/abstain-or-escalate/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/abstain-or-escalate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/abstain-or-escalate/SKILL.md"
+ }
+}

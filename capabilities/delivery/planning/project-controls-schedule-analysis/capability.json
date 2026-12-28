@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "csfarrell3",
+ "id": "project-controls-schedule-analysis",
+ "version": "1.0.0",
+ "name": "schedule-analysis",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/csfarrell3/claude-skills",
+  "commit": "ebfeb782c9238dab9e5e672c9ce262cb18cd1b56",
+  "path": "project-controls/schedule-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Review, diagnose, and improve CPM construction schedules. Use this skill whenever the user mentions a P6 or MS Project schedule, XER file, critical path, float, schedule health, DCMA 14-point assessment, schedule narrative, schedule quality review, logic check, baseline review, or schedule update review. Trigger liberally — if a construction schedule is the subject, this skill is the right tool.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "project-controls/schedule-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "project-controls/schedule-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "project-controls/schedule-analysis/SKILL.md",
+  "project-controls/schedule-analysis/references/constraint-audit-template.md",
+  "project-controls/schedule-analysis/references/critical-path-audit-checklist.md",
+  "project-controls/schedule-analysis/references/dcma-14-point.md",
+  "project-controls/schedule-analysis/references/schedule-narrative-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for construction projects in North America: contract forms, notice periods and case law of yours need their own source."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "project-controls/schedule-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "project-controls/schedule-analysis/SKILL.md"
+ }
+}

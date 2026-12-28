@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "radarist",
+ "id": "analytic-steelman-argument",
+ "version": "1.0.0",
+ "name": "steelman-argument",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/radarist/structured-analytic-skills",
+  "commit": "d503ff5b164a6bed567a9c48214fd0517cad64dd",
+  "path": "skills/steelman-argument/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reconstructs an opposing argument at its strongest, in its proponents' own terms and to the standard they would endorse, then names where even that version is exposed — so any rebuttal lands on the real position rather than a caricature. Use before refuting or dismissing a view: \"steelman this argument\", \"what is the strongest case for the other side?\", \"is this a strawman?\", \"ideological Turing test\". Not for attacking one's own conclusion (use `red-team-claim`) or for verifying a single factual claim (use `grounded-fact-check`).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for attacking one's own conclusion (use `red-team-claim`) or for verifying a single factual claim (use `grounded-fact-check`)."
+  ]
+ },
+ "semantics": [
+  "skills/steelman-argument/SKILL.md"
+ ],
+ "procedure": [
+  "skills/steelman-argument/SKILL.md"
+ ],
+ "judgment": [
+  "skills/steelman-argument/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/steelman-argument/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/steelman-argument/SKILL.md"
+ }
+}

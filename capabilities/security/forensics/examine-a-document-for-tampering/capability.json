@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "examine-a-document-for-tampering",
+ "version": "1.0.0",
+ "name": "Examine a document for signs of tampering",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "document-forensics",
+  "pdf",
+  "invoice-fraud",
+  "metadata",
+  "authenticity"
+ ],
+ "related": [
+  "trace-related-party-payments",
+  "write-an-expert-report",
+  "audit-with-evidence"
+ ],
+ "sources": [
+  {
+   "name": "General professional practice in document examination and invoice control",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Examinar un documento en busca de manipulación",
+   "purpose": "Examina facturas, contratos, certificados o nóminas en PDF o imagen en busca de señales de alteración, y dice qué prueba cada una y qué no. Factura falsa, PDF editado, cambio de cuenta bancaria, autenticidad, metadatos, firma digital."
+  }
+ },
+ "family": {
+  "purpose": "Examines invoices, contracts, certificates or payslips in PDF or image for signs that they were altered, and says what each sign proves and what it does not. Use it for forged invoice, edited PDF, changed bank account, document authenticity, metadata, digital signature or invoice fraud.",
+  "inputs": [
+   "The original file and how it arrived",
+   "Authentic documents from the same issuer",
+   "Order, delivery note, entry and payment"
+  ],
+  "outputs": [
+   "Signs with how they were seen, innocent explanations and what would settle it",
+   "Conclusion by levels, without attributing it"
+  ],
+  "exclusions": [
+   "Accusing a person or a business",
+   "Altering the original or explaining how to make an alteration go unnoticed"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "There may be a crime: preserve, stop the payment and turn to a lawyer or the police"
+  ],
+  "prohibitions": [
+   "Accusing a person or a business",
+   "Altering the original or explaining how to make an alteration go unnoticed"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}
