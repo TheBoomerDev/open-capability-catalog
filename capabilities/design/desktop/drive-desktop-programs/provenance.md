@@ -10,3 +10,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Video editing with FFmpeg | MIT |
 | [xDarkzx/Audacity-MCP](https://github.com/xDarkzx/Audacity-MCP/blob/2835f96c18934fe93b0b0673ba18fc88d884a12b/README.md) | Controlling Audacity through its script channel | Apache-2.0 |
 | [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop/blob/433a9ca3624e44ebdd56827e9b5017fb19803a32/skills/agent-desktop/SKILL.md) | Driving windows through the accessibility tree | Apache-2.0 |
+| [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/agent_skills/noca-cli/SKILL.md) | Actions tied to the screen that was observed, and a separate machine to try in | Apache-2.0 |

@@ -18,7 +18,7 @@ For each action: is there a permission in force?, is it within scope?, is the co
 - Reject chained commands, redirections and substitutions instead of trying to understand them all.
 - Analysing the text of a command does not say what the process will do. That needs **isolation by the operating system**: files, network and processes.
 - The agent cannot write to the gate, its configuration or the evidence.
-- Approving requires a gesture by the person in a channel outside the agent, tied to the exact content and single use.
+- Approving requires a gesture by the person in a channel outside the agent, tied to the exact call, its arguments and what was in view when it was approved. Single use: if any of that changes, it is asked again.
 - **Reading must remain possible.** A control that prevents looking disables the agent and protects nothing.
 - **The rejection explains the cause and the way out.** That text is the next thing the model will read; a vague one provokes detours.
 - One receipt per effect, chained to detect changes.
@@ -32,4 +32,4 @@ For each action: is there a permission in force?, is it within scope?, is the co
 
 ## Declare what it does not cover
 
-What the harness does not show it, what an allowed command does inside, the network if not isolated, and the actions of another program with the same user. A written limit avoids false confidence.
+**The same effect by another way:** with the terminal closed, a click opens one; what cannot leave by the network leaves by the clipboard or the browser. Whoever drives a screen has every permission of that account, so give it one without real data. Also what the harness does not show it, what an allowed command does inside, the network if not isolated, and the actions of another program with the same user. A written limit avoids false confidence.

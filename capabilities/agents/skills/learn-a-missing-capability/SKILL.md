@@ -46,7 +46,7 @@ A simulation that always agrees with you has tested nothing. If you wrote both t
 3. The real thing, one item, that can be undone, with the previous state saved and the person told.
 4. The rest.
 
-Compare the state before and after with a tool, not only the message: “done” is what the program says, not what it did. An unknown program is installed apart from the rest (`isolate-third-party-tool`).
+Compare the state before and after with a tool, not only the message: “done” is what the program says, not what it did. An unknown program is installed apart from the rest (`isolate-third-party-tool`); one with windows, in a separate machine with an account without real data (`nvidia-noca-cli`, experimental).
 
 ## 5. Ask without stopping
 
