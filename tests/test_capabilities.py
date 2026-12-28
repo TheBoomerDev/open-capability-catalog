@@ -104,6 +104,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(set(json.loads((p / ".mcp.json").read_text())["mcpServers"]), {"other", "capability-catalog"})
         self.assertEqual((p / ".codex/config.toml").read_text().count("[mcp_servers.capability-catalog]"), 1)
         self.assertEqual(len(json.loads((p / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]), 1)
+        sys.path.insert(0, str(ROOT / "tools"))
         import capabilities as c
         # However the agent arrives, it is told that a person validates and answers.
         for f in (p / ".claude/skills/capability-catalog/SKILL.md", ROOT / ".claude/skills/capability-catalog/SKILL.md",
