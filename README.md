@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,087 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,088 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -25,7 +25,7 @@ Classified by 25 domains and 190 subdomains of knowledge, and reachable by [prof
 |---|---:|---|
 | This catalogue | 188 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 465 external repositories | 9,966 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 466 external repositories | 9,967 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -43,7 +43,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,436 of the 11,087 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 433 of the 466 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,437 of the 11,088 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -185,7 +185,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,087 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,088 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

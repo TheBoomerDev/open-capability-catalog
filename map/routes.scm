@@ -128,7 +128,7 @@ delegate-to-another-harness: second opinion, use codex from claude, split betwee
 # agents/governance
 execution-contract: which permissions for the agent, limit what it can do, authorise autonomous work, how far can I let it act on its own; qué permisos doy al agente, limitar lo que puede hacer, autorizar trabajo autónomo, hasta dónde le dejo actuar solo
 gate-outside-the-model: stop the agent from deleting, guardrails, security hooks, block dangerous actions, make sure it can never delete anything, forbid some commands; impedir que el agente borre, guardarraíles, hooks de seguridad, bloquear acciones peligrosas, que no pueda borrar nada nunca, prohibir algunos comandos
-build-execution-kernel: agent kernel, agent operating system, aeos, aek, control plane for agents, agent governance; kernel agéntico, sistema operativo de agentes, plano de control de agentes, gobernanza de agentes, núcleo de ejecución
+build-execution-kernel: agent kernel, agent operating system, aeos, aek, control plane for agents, agent governance, resume an agent after a crash without repeating actions, avoid sending twice when the agent is interrupted; kernel agéntico, sistema operativo de agentes, plano de control de agentes, gobernanza de agentes, núcleo de ejecución, retomar un agente tras un corte sin repetir acciones
 
 # agents/evaluation
 evaluate-agents: measure whether the agent improves, evals, test a prompt, compare two versions of a skill, has my assistant got better or worse, compare two prompts; medir si el agente mejora, evals, probar un prompt, comparar dos versiones de una skill, ha mejorado o empeorado mi asistente, comparar dos prompts

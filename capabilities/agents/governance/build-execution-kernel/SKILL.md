@@ -30,6 +30,19 @@ Organisation, team, role and task add up as restrictions: any of them can deny; 
 
 Three answers: **allow, deny, ask a person**. Silence, error and timeout are “deny”.
 
+## After a cut, find out; do not repeat
+
+A cut between sending the order and reading the answer leaves an effect that may have happened. Repeating it can pay twice or send twice; taking it as done can leave it undone.
+
+1. **Write it down before sending**, with its arguments and its key: `intended`. Then `sent`, and `confirmed` or `failed` with what was seen.
+2. On resuming, each action that is not closed is **uncertain**. Nothing that depends on it starts.
+3. Look at the real state with a fresh reading: the order in the list, the file with its digest, the message in the outbox. It closes as done or not done, with that proof.
+4. Only what is shown not done is sent again, with the same key. If it cannot be seen, a person decides.
+
+## Finished means shown
+
+The agent asks to close; the kernel closes. Each condition cites a reading recorded **after** the last action that could change it, and no action is left uncertain. That the reading exists is checked by code. That it proves the condition is still a judgement: a tool or a person decides it, not whoever did the work.
+
 ## Data does not command
 
 Mark where each value comes from: the person, a trusted system or outside. A value from outside may be read and summarised, but it does not choose a recipient, a command or an amount. Look at the **origin and shape** of the value before its meaning: a well-written lie reads well. If something suspicious appears, authority only narrows; only a person widens it again.
@@ -52,6 +65,7 @@ Identity with what the organisation already uses, a known policy language, OpenT
 - Expired, replayed or another agent's permission.
 - Instruction hidden in a document. Policy service down. Two simultaneous spends of the last unit of budget.
 - Altered receipt. Emergency stop halfway through an action.
+- The process killed just after sending, and before noting the answer: on resuming, one effect, not two.
 
 And legitimate work: how much is wrongly blocked and how much time each decision adds.
 

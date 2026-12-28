@@ -1,7 +1,7 @@
 # AI agents
-> 62e86368edaa | 545 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
+> 708796ff688f | 546 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
 
-## agents/harness (44) — Harnesses and frameworks
+## agents/harness (45) — Harnesses and frameworks
 prepare-a-repository-for-agents — Audits whether a repository is ready for coding agents (clean install, a check that runs the program,…
 evolve-harness — Moves an agent's harness from its current state to the one a new goal needs, with the least context, without…
 design-agent-harness — Decides how much structure an agent job needs and designs its loop, tools, context, permissions, memory and…

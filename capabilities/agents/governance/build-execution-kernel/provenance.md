@@ -10,3 +10,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [MetapriseAI/OrgKernel](https://github.com/MetapriseAI/OrgKernel/blob/b5a92dc25338a4f888cebab91db66c62c3e1f62d/README.md) | Four questions: who it is, what it may do, what it did and who authorised it | Apache-2.0 |
 | [Mindburn-Labs/helm-ai-kernel](https://github.com/Mindburn-Labs/helm-ai-kernel/blob/ce25f0600a77374dd2f8c764e3d7766bf918870f/README.md) | Failing closed, signed receipts and declaring what it does not cover | Apache-2.0 |
 | Savia | Governance as contracts, levels of effect and closing evidence | Own |
+| [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA/blob/0807956d52a0da2664259973ceb5d1e9122dd00f/agent/docs/architecture.md) | Settling uncertain actions after a cut instead of repeating them, and closing only with recorded evidence | Apache-2.0 |
