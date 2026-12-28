@@ -1,6 +1,6 @@
 # Disclaimer
 
-[En español](DISCLAIMER.es.md) · Version 1.0, 28 December 2026
+[En español](DISCLAIMER.es.md) · Version 1.1, 28 December 2026
 
 In short: **this repository gives method and information, not decisions. A person with the right competence must validate the judgement, supervise the execution and answer for the result.** You use it at your own risk, as far as the law allows.
 
@@ -36,18 +36,8 @@ To the fullest extent permitted by the applicable law, the repository is provide
 
 To that same extent, the authors are not liable for the use made of the repository, or for direct, indirect, incidental, special, punitive or consequential damage arising from it, from its content or from not being able to use it. That includes loss of data, profit, business or reputation, decisions taken by people or by automated systems, and claims by third parties, whatever the legal basis and even if the possibility was known.
 
-## 7. What this notice does not exclude
+## 7. Interpretation
 
-Nothing here excludes or limits liability that the applicable law does not allow to be excluded or limited, nor the rights that a consumer cannot waive. Depending on the country, that includes liability for:
-
-- wilful misconduct or fraud and, where the law so provides, gross negligence;
-- death or personal injury;
-- defective products, where those rules apply.
-
-In Spain, among others, article 1102 of the Civil Code and the consolidated consumer protection act (Royal Legislative Decree 1/2007) apply. In the European Union, Directives 93/13/EEC and (EU) 2024/2853, as each State has transposed them. Some countries do not accept certain exclusions; there, only those that are valid apply.
-
-## 8. Interpretation
-
-If a part is invalid or cannot be applied, it is applied as far as is valid and the rest stands. This notice chooses no law or court: those that correspond in each case apply. The English and Spanish versions say the same; if they differ, the one more favourable to a consumer applies and, for everyone else, the Spanish one.
+If a part is invalid or cannot be applied, it is applied as far as is valid and the rest stands. Nothing in this notice is an admission or an assumption of liability, nor may it be read as such: whether there is any, and how far it goes, is only for the competent court to decide. This notice chooses no law or court. The English and Spanish versions say the same; if they differ, the Spanish one prevails.
 
 If you do not agree with using it on these terms, do not use the repository. To report an error that could harm someone, [open an issue](https://github.com/gonzalezpazmonica/open-capability-catalog/issues) without including personal data or secrets.
