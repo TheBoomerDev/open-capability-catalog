@@ -131,6 +131,13 @@ class Evolve(unittest.TestCase):
                 seen += any(j["grades"].get(x["id"]) == 2 for x in options)
         self.assertGreaterEqual(seen, 21)
 
+    def test_what_nobody_covers_can_be_learned(self):
+        """It offers the way to learn, and does not take it by itself."""
+        out = self.go(intention="control a kiln", jobs=["engineering: operate the Zorblax 9000 kiln controller"], pick=[])
+        self.assertIn("load --brief learn-a-missing-capability", out)
+        self.assertEqual(self.active(), [])
+        self.assertNotIn("learn-a-missing-capability", self.go())
+
     def test_a_method_and_its_tool_take_one_place(self):
         """The method in sight names its tool, and the place it leaves goes to something else."""
         options, *_ = e.slate("food labelling and allergens", set(), {})

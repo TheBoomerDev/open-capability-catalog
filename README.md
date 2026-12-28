@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,085 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,087 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -23,7 +23,7 @@ Classified by 25 domains and 190 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 186 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 188 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
 | 465 external repositories | 9,966 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
@@ -43,7 +43,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,434 of the 11,085 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 432 of the 465 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,436 of the 11,087 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
@@ -92,6 +92,12 @@ python3 tools/capabilities.py evolve --add --pick 1a --pick 2b
 The program finds and the model that is doing the work chooses. When it is certain, a method enters alone; for the rest it gives up to four candidates per job, a line each, about 170 tokens per job. Over 60 jobs of 20 trades written for the occasion and judged blind, that took the right methods from 9 to 23 and the wrong ones from 10 to none, for fewer tokens. In the other 37 the catalogue had nothing right in sight, and it was left empty. Those 37 were then looked for one by one across GitHub, and what nobody had published was [written here](docs/selection.md#what-was-examined). **[How it was measured](docs/evolve.md#what-was-measured)**
 
 It also says what to stop following, what does not fit, what is missing and what needs your permission. `evolve --check` lists before finishing what each method must leave, when to stop and ask you, and what was left undone. `evolve --undo` goes back. `self` says what it is, where it is and what it cannot see. **[How it evolves](docs/evolve.md)** · [How it sees itself](docs/self.md)
+
+## It learns what it does not have
+
+When nothing fits, `search` and `evolve` say so and offer [`learn-a-missing-capability`](capabilities/agents/skills/learn-a-missing-capability/): the agent leans on neighbouring Capabilities, researches, writes its own simulation and predicts, tries it in a safe copy and compares, and asks you what only you know while it goes on. You watch and can turn it at any moment; what cannot be undone, spends, publishes or can injure waits for your yes.
+
+It leaves a **draft** with the proof of each claim, and [`check-what-was-learned`](capabilities/agents/skills/check-what-was-learned/) says which are proven and which are guesses. No draft approves itself: it enters the catalogue only through a pull request that a person merges. It has been tried on one real program, in one run; whether it makes agents learn better has not been measured.
 
 ## Burning tokens is the last resort
 
@@ -179,7 +185,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,085 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,087 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|

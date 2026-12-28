@@ -353,7 +353,8 @@ def show_map(where="", depth=1):
     return "\n".join(lines)
 
 
-NOTICE_WEAK = "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
+NOTICE_WEAK = ("\n(Weak match. If none fits, search again naming the task in technical words, or look at the map. "
+               "If it is new to you and will come back, or is a program you do not know: load learn-a-missing-capability.)")
 
 
 def translate_first(query, said=None):
@@ -909,7 +910,7 @@ It answers what to load now, what to stop following, what is missing and what ne
 **A single thing:** search and load.
 
 1. **Search** for the Capability that fits. Translate the task into English and name it the way a specialist in that trade would, and pass the person's own words beside it with `--said` (`said` in MCP): `search --brief "boiler fault finding" --said "la caldera no calienta" --field trades`. Each one finds things the other misses. If they type `/something`, load it directly by that name. A greeting, a pause or a “do nothing” is not a search.
-2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability.
+2. If search does not settle it, look at the **map**: domains first, then one of them. If nothing fits, go on without a Capability; if it will come back, or it is a program or device you do not know, load `learn-a-missing-capability` and work one out with the person watching.
 3. **Load** the chosen one and follow its instructions. Also load the related ones those instructions cite.
 4. **Read** other resources only when a step asks for them.
 5. To work with Savia, load `savia-context-core` once: identity, principles and limits.

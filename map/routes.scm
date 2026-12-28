@@ -101,6 +101,8 @@ savia2: basic harness for claude code, install a harness, download a harness, my
 
 # agents/skills
 write-capabilities: create a skill, write a capability, turn a process into a skill, make a skill from what we just did, let the assistant repeat this procedure by itself; crear una skill, escribir una capability, convertir un proceso en skill, haz una skill con lo que acabamos de hacer, que el asistente repita este procedimiento solo
+learn-a-missing-capability: learn to use a program nobody has a skill for, learn unknown software by itself, there is no skill for this so work one out; aprende a manejar este programa nuevo, no hay ninguna skill para esto, averigua tú cómo se usa
+check-what-was-learned: which claims of this draft skill are proven, is this draft skill ready to propose; qué está probado de este borrador de skill
 adopt-external-skill: install a skill from the internet, can I trust this skill, third party skill, is it safe to use this skill someone published, check a server before installing it; instalar una skill de internet, me fío de esta skill, skill de terceros, es seguro usar esta skill que alguien publicó, revisa un servidor antes de instalarlo
 isolate-third-party-tool: try a plugin safely, install someone else's agent, sandbox for a tool; probar un plugin sin riesgo, instalar un agente ajeno, sandbox para una herramienta
 route-capabilities: which skill to use, what should I load, choose the right skill, route skills, skill index; qué skill uso, qué debo cargar, elegir la habilidad adecuada, enrutar skills, índice de capacidades

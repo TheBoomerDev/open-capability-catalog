@@ -1,0 +1,96 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-what-was-learned",
+  "version": "1.0.0",
+  "name": "Check what an agent has learned",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "skills",
+    "evidence",
+    "claims",
+    "simulation",
+    "gate"
+  ],
+  "related": [
+    "learn-a-missing-capability",
+    "write-capabilities",
+    "evaluate-agents"
+  ],
+  "tool": {
+    "usage": "CLAIMS.csv [--predictions FILE] [--cases FILE] [--gate]",
+    "sample": [
+      "claims.csv",
+      "--predictions",
+      "predictions.csv"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar lo que ha aprendido un agente",
+      "purpose": "Dice qué afirmaciones de una skill en borrador están probadas, cuáles son suposiciones y cuáles se contradicen, cuánto acertó la simulación frente a la realidad y si se puede proponer. Tras aprender un programa nuevo o escribir una skill."
+    }
+  },
+  "family": {
+    "purpose": "Says which claims of a draft skill are proven, which are guesses and which are contradicted, how often the simulation was right against the real thing, and whether the skill can be proposed. Use it after learning a new program or writing a skill, before relying on it.",
+    "inputs": [
+      "A CSV with one row per proof: claim, kind, source, reference, for or against",
+      "Optional: predictions with what was observed, and cases with and without the skill"
+    ],
+    "outputs": [
+      "State of each claim, hits of the simulation, comparison with and without, and a verdict"
+    ],
+    "exclusions": [
+      "Finding the proofs: use learn-a-missing-capability"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}
