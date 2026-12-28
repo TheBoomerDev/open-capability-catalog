@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-hsr-filing",
+ "version": "1.0.0",
+ "name": "hsr-filing",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/hsr-filing/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates whether a merger, acquisition, joint venture, LLC interest or minority stake requires a Hart-Scott-Rodino premerger notification under 15 U.S.C. 18a and 16 C.F.R. Parts 801-803, and prepares the filing workplan for attorney review. Values the deal (acquisition price, fair market value, assumed liabilities, deferred payments, previously held shares), applies the annually adjusted size-of-transaction and size-of-person thresholds and filing fee tiers with their effective date, identifies the ultimate parent entity and control, tests exemptions (ordinary course, investment-only, real property, foreign) against every condition, computes the 30-day or 15-day waiting period, screens interim covenants and integration plans for gun-jumping, and indexes Item 4(c) and 4(d) documents. Use for HSR filing, HSR threshold, premerger notification, filing fee, early termination, gun jumping, or Item 4(c) review. Routes deal terms to merger-agreement and tax to analyzing-m-and-a-tax-implications.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/hsr-filing/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/hsr-filing/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/hsr-filing/SKILL.md",
+  "skills/legal/hsr-filing/references/output-template.md",
+  "skills/legal/hsr-filing/references/primary-sources.md",
+  "skills/legal/hsr-filing/references/thresholds-valuation-and-exemptions.md",
+  "skills/legal/hsr-filing/references/waiting-period-and-conduct.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/hsr-filing/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/hsr-filing/SKILL.md"
+ }
+}

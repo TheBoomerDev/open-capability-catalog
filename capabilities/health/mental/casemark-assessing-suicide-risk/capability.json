@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-assessing-suicide-risk",
+ "version": "1.0.0",
+ "name": "assessing-suicide-risk",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/assessing-suicide-risk/SKILL.md"
+ },
+ "family": {
+  "purpose": "Supports clinicians and chart or quality reviewers with suicide risk screening, assessment documentation and safety planning. Checks the screen against the tool's own instructions and population (ASQ, C-SSRS screener, PHQ-9 item 9 limits, age 12 and youth rules), builds a SAFE-T structured assessment record (ideation, plan, intent, behavior, risk and protective factors, firearm and lethal means access, collateral), drafts a formulation scaffold for the clinician's own risk determination, reviews a collaborative Stanley-Brown safety plan, lethal means counseling, discharge follow-up and 988 crisis resources, and maps documentation to Joint Commission NPG.08.01.01 (hospitals, 2026) or NPSG.15.01.01 (behavioral health). Flags copied-forward assessments, score-only risk levels and negative screens read as no risk. Use for suicide risk assessment notes, C-SSRS or ASQ review, safety plans, or suicide prevention chart audits. Drafts only; never a final risk level, an order, or a record of care that did not occur.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/assessing-suicide-risk/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/assessing-suicide-risk/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/assessing-suicide-risk/SKILL.md",
+  "skills/med/assessing-suicide-risk/references/assessment-and-safety-planning.md",
+  "skills/med/assessing-suicide-risk/references/output-template.md",
+  "skills/med/assessing-suicide-risk/references/primary-sources.md",
+  "skills/med/assessing-suicide-risk/references/standards-and-tools.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/assessing-suicide-risk/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/assessing-suicide-risk/SKILL.md"
+ }
+}

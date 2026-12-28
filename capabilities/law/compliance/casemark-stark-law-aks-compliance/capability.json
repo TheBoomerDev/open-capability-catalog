@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-stark-law-aks-compliance",
+ "version": "1.0.0",
+ "name": "stark-law-aks-compliance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/stark-law-aks-compliance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts counsel's compliance memos and opinions on physician financial relationships under the Stark Law (physician self-referral, 42 U.S.C. 1395nn, 42 C.F.R. 411.350-.389) and the federal Anti-Kickback Statute (42 U.S.C. 1320a-7b(b), 42 C.F.R. 1001.952 safe harbors). Screens for a physician, a designated health services referral and a financial relationship first; tests fair market value, commercial reasonableness and volume or value separately; checks set-in-advance rate changes, 90-day signature rules, holdovers, indirect compensation and stand in the shoes; runs the AKS one-purpose and safe harbor analysis apart from Stark; flags state self-referral and all-payor kickback laws, EKRA, advisory opinion reliance, FCA exposure, the 60-day overpayment rule, and CMS SRDP versus OIG Self-Disclosure Protocol. Covers directorships, employment, leases, co-management and marketing. Routes provider-side operational reviews to conducting-stark-law-analysis and FCA exposure to conducting-false-claims-analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/stark-law-aks-compliance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/stark-law-aks-compliance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/stark-law-aks-compliance/SKILL.md",
+  "skills/legal/stark-law-aks-compliance/references/aks-state-and-disclosure.md",
+  "skills/legal/stark-law-aks-compliance/references/output-template.md",
+  "skills/legal/stark-law-aks-compliance/references/primary-sources.md",
+  "skills/legal/stark-law-aks-compliance/references/stark-rules-and-clocks.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/stark-law-aks-compliance/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/stark-law-aks-compliance/SKILL.md"
+ }
+}

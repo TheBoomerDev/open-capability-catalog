@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-ind-nonclinical-summary",
+ "version": "1.0.0",
+ "name": "ind-nonclinical-summary",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/ind-nonclinical-summary/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts the nonclinical sections of an FDA IND in Common Technical Document format from primary study reports, namely the Module 2.4 Nonclinical Overview and the Module 2.6 Written and Tabulated Summaries for pharmacology, pharmacokinetics and toxicology. Builds a study inventory, reconciles conflicting values, tabulates NOAELs and exposure multiples, and supports first-in-human starting-dose selection for small molecules and therapeutic proteins, with a source citation for every value. Use when asked to summarize nonclinical, preclinical, pharmacology, ADME, PK or toxicology reports, write CTD 2.4 or 2.6, prepare an IND pharmacology/toxicology section, or calculate HED, MRSD or safety margins. Draft for qualified expert review. Pilot, pending expert review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/ind-nonclinical-summary/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/ind-nonclinical-summary/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/ind-nonclinical-summary/SKILL.md",
+  "skills/legal/ind-nonclinical-summary/references/ctd-module-2-structure.md",
+  "skills/legal/ind-nonclinical-summary/references/exposure-and-starting-dose.md",
+  "skills/legal/ind-nonclinical-summary/references/modality-pathways.md",
+  "skills/legal/ind-nonclinical-summary/references/output-template.md",
+  "skills/legal/ind-nonclinical-summary/references/primary-sources.md",
+  "skills/legal/ind-nonclinical-summary/references/study-inventory-and-extraction.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/ind-nonclinical-summary/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/ind-nonclinical-summary/SKILL.md"
+ }
+}

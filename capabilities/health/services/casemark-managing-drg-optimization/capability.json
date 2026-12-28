@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-managing-drg-optimization",
+ "version": "1.0.0",
+ "name": "managing-drg-optimization",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/managing-drg-optimization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reviews MS-DRG assignment on one inpatient claim so the DRG is accurate and supported by provider documentation; DRG optimization here means correcting errors in both directions, never upcoding. Validates principal diagnosis selection under UHDDS and ICD-10-CM Official Guidelines Section II, secondary diagnoses and CC/MCC capture under Section III, CC exclusion list checks, MS-DRG Grouper V44 for FY 2027 discharges, POA and HAC impact, symptom codes as principal, sepsis coded to the provider's statement rather than Sepsis-2 or Sepsis-3 criteria, discharge and transfer rules, the 3-day payment window, procedure O.R. status and the inpatient order. Drafts non-leading CDI and clinical validation query candidates under the ACDIS/AHIMA 2026 compliant query guidelines. Use for DRG validation, DRG optimization review, CC/MCC capture, case mix index (CMI) accuracy, CDI second-level review or pre-bill audit. Declines adding unsupported diagnoses or leading providers. Drafts for coder, CDI and compliance review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/managing-drg-optimization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/managing-drg-optimization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/managing-drg-optimization/SKILL.md",
+  "skills/med/managing-drg-optimization/references/drg-coding-rules.md",
+  "skills/med/managing-drg-optimization/references/output-template.md",
+  "skills/med/managing-drg-optimization/references/primary-sources.md",
+  "skills/med/managing-drg-optimization/references/query-compliance.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/managing-drg-optimization/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/managing-drg-optimization/SKILL.md"
+ }
+}

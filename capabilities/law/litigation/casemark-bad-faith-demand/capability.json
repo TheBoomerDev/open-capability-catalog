@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-bad-faith-demand",
+ "version": "1.0.0",
+ "name": "bad-faith-demand",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/bad-faith-demand/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts time-limited policy-limits demands, with a readiness memo, that give the insurer a genuine, statute-compliant opportunity to settle within limits. Handles any offer to a liability insurer to settle within limits, and any pre-answer attorney offer on a Georgia motor-vehicle injury claim under O.C.G.A. 9-11-67.1(b). Separates third-party failure-to-settle from first-party claims, tests demands against Georgia 9-11-67.1 (Holt), California CCP 999-999.5, Missouri RSMo 537.058, Florida 624.155 and Texas Stowers, computes the deadline from the correct trigger, builds limits, lien and multiple-claimant matrices, and drafts measurable acceptance, release and payment terms. Use for time-limited, policy limits, Stowers or Holt demands, failure to settle, civil remedy notice, UM/UIM notice, or demand compliance review. Declines bad faith setup letters. Routes general pre-suit demands to demand-letter, liability coverage questions to coverage-opinion, and first-party coverage questions to legal-research.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/bad-faith-demand/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/bad-faith-demand/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/bad-faith-demand/SKILL.md",
+  "skills/legal/bad-faith-demand/references/governing-law-and-statutes.md",
+  "skills/legal/bad-faith-demand/references/liens-and-multiple-claimants.md",
+  "skills/legal/bad-faith-demand/references/output-template.md",
+  "skills/legal/bad-faith-demand/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/bad-faith-demand/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/bad-faith-demand/SKILL.md"
+ }
+}

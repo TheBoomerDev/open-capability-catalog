@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-managing-sepsis-bundles",
+ "version": "1.0.0",
+ "name": "managing-sepsis-bundles",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/managing-sepsis-bundles/SKILL.md"
+ },
+ "family": {
+  "purpose": "Tracks and abstracts sepsis bundle compliance for one encounter against CMS SEP-1 (Severe Sepsis and Septic Shock Management Bundle) and, on request, the Surviving Sepsis Campaign hour-1 bundle and SSC 2026 guidelines, keeping each framework separate. Builds a timestamp ledger from the MAR, labs, flowsheets and provider notes; computes time zero (severe sepsis presentation time and septic shock presentation time) instead of copying sepsis alert or triage times; scores initial and repeat lactate, blood cultures before antibiotics, antibiotic timing, 30 mL/kg crystalloid for hypotension or lactate of 4 or more, vasopressors for persistent hypotension, and reassessment documentation; screens SEP-1 exclusions by manual version and discharge date; separates SIRS-based SEP-1 criteria from Sepsis-3, SOFA and qSOFA. Use for SEP-1 abstraction, sepsis core measure review, sepsis bundle audit, time zero disputes, or sepsis documentation gaps. Drafts for clinician and quality-abstractor review; no patient orders.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/managing-sepsis-bundles/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/managing-sepsis-bundles/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/managing-sepsis-bundles/SKILL.md",
+  "skills/med/managing-sepsis-bundles/references/clinical-criteria-and-ssc.md",
+  "skills/med/managing-sepsis-bundles/references/output-template.md",
+  "skills/med/managing-sepsis-bundles/references/primary-sources.md",
+  "skills/med/managing-sepsis-bundles/references/sep1-abstraction-rules.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/managing-sepsis-bundles/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/managing-sepsis-bundles/SKILL.md"
+ }
+}

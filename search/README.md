@@ -11,7 +11,7 @@
 1. The query goes through the small encoder. `tools/semantic.py` does it with the standard library alone.
 2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
 3. `score = 0.5 × purpose + best(need, purpose) + 0.3 / position by words`, plus 0.02 for an entry point. A low best score returns nothing; a middling one adds a notice.
-4. What is written for the users of one product loses 0.1 when nobody has named the product: asked for “debug an intermittent error”, the general method goes before the one of a library. The product is recognised because the name in front of the identifier is a proper name in its own purpose.
+4. What is written for the users of one product loses 0.1 when nobody has named the product: asked for “debug an intermittent error”, the general method goes before the one of a library. The product is recognised because the name in front of the identifier is a proper name in its own purpose. The same goes for a narrow trade, such as structuring funds: `narrow` in `map/taxonomy.json` lists by which words it is asked for.
 5. With `--said`, the person's own words are searched too: `score = 0.4 × their words + 0.6 × the task`. Each one finds things the other misses.
 6. With `--field`, what is out of the domains named loses 0.2. Any value from 0.1 to 0.5 gave the same.
 7. A greeting, a pause, a cancellation or a request that only says what not to do returns nothing. `tools/intent.py` recognises them by rule, in English and Spanish.

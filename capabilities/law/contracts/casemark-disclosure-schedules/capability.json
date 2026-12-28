@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-disclosure-schedules",
+ "version": "1.0.0",
+ "name": "disclosure-schedules",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/disclosure-schedules/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts and reviews M&A disclosure schedules and letters qualifying the reps, warranties and interim covenants in merger, stock purchase and asset purchase agreements. Maps every rep in the newest agreement draft to a correctly numbered schedule; checks lead-ins, list versus exception reps, thresholds, lookbacks and entity scope; drafts specific factual disclosures with express cross-references rather than a reasonably apparent clause; keeps knowledge and materiality qualifiers out of the schedules; strips admissions and privileged advice; and handles governmental consents and approvals schedules, SEC reports carve-outs and Item 601 omitted schedules. Classifies schedule supplements between signing and closing for closing conditions, indemnity and termination, and applies sandbagging defaults and reservation of rights. Use for disclosure schedules, schedule of exceptions, schedule supplements, or rep exceptions. Routes agreement changes to merger-agreement and diligence gaps to due-diligence-report.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/disclosure-schedules/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/disclosure-schedules/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/disclosure-schedules/SKILL.md",
+  "skills/legal/disclosure-schedules/references/output-template.md",
+  "skills/legal/disclosure-schedules/references/primary-sources.md",
+  "skills/legal/disclosure-schedules/references/schedule-drafting-rules.md",
+  "skills/legal/disclosure-schedules/references/updates-and-sandbagging.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/disclosure-schedules/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/disclosure-schedules/SKILL.md"
+ }
+}

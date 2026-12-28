@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-conducting-false-claims-analysis",
+ "version": "1.0.0",
+ "name": "conducting-false-claims-analysis",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/conducting-false-claims-analysis/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates provider-side False Claims Act (31 U.S.C. 3729-3733) and Medicare and Medicaid overpayment exposure. Tests falsity, scienter, Escobar materiality and causation; computes the 401.305 60-day deadline (180-day suspension, 6-year lookback); quantifies from claims or a valid sample; models treble damages, penalties, OIG SDP, CMS SRDP and refunds. Covers FCA exposure, qui tam risk, overpayment quantification and settlement modeling once stark-law-aks-compliance finds noncompliance (1320a-7b(g) causation, Stark-tainted DHS claims); exposure and overpayment quantification for arrangements escalated by conducting-stark-law-analysis; MA risk-adjustment overpayments under 422.326; patterns of unsupported codes; one-sided or add-only chart reviews, raise-only CDI query policies, capture-count incentives; altered or backdated records in appeals and overpayments found during appeal review; subpoena, CID or unsealed qui tam response; 3730(h) retaliation. Counsel's opinion stays in stark-law-aks-compliance.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/conducting-false-claims-analysis/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/conducting-false-claims-analysis/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/conducting-false-claims-analysis/SKILL.md",
+  "skills/med/conducting-false-claims-analysis/references/fca-liability-and-damages.md",
+  "skills/med/conducting-false-claims-analysis/references/output-template.md",
+  "skills/med/conducting-false-claims-analysis/references/overpayment-clock-and-disclosure.md",
+  "skills/med/conducting-false-claims-analysis/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/conducting-false-claims-analysis/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/conducting-false-claims-analysis/SKILL.md"
+ }
+}

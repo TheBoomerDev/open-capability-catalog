@@ -39,9 +39,20 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
    - [domain-experts](https://github.com/wonsukchoi/domain-experts), 846 of its 959 trades: first principles, thresholds, a worked example with figures, and sources. Its author says it is a **draft made with AI that no practitioner has reviewed**, and each one says so when loaded. The program that checked its 1,205 simple sums agreed with 1,180; the other 25, looked at one by one, are pieces of longer sums or changes of unit. That says the arithmetic holds, not that the figures are right: reading by hand, one margin was found miscalculated. Left out: teaching posts at university, what an existing Capability already covers, blasting and private investigation.
    - Project controls for construction (26), structured analysis (62), a company's functions (87), plain writing by public style guides (8), and one to nine each from the others.
 
-   For what nobody had published, 14 methods and five tools were written from reference sources, and one existing method was improved. Two drafts were thrown away because something better turned up. Large collections made by machine were seen and not taken whole: 1,995 everyday prompts in [hodios](https://github.com/hermes-hq/hodios-dist), of which nine came in, and 2,097 skills of law, medicine and finance in [CaseMark](https://github.com/CaseMark/skills), of which one did. They deserve a reading of their own.
+   For what nobody had published, 14 methods and five tools were written from reference sources, and one existing method was improved. Two drafts were thrown away because something better turned up. Large collections made by machine were seen and not taken whole: 1,995 everyday prompts in [hodios](https://github.com/hermes-hq/hodios-dist), of which nine came in, and 2,097 skills of law, medicine and finance in [CaseMark](https://github.com/CaseMark/skills), of which one did. Both had their own reading afterwards (11).
 
 10. **A second list from the maintainer**: 157 repositories on agents, memory and ontologies, on 28 December 2026. Nine were already sources and 101 had been opened by the scan. The 36 new ones were opened one by one. Fourteen skills came in, from three. Most of the rest are programs, or skills that maintain or drive their maker's own product.
+
+11. **Two large collections, read by kind.**
+
+    [CaseMark](https://github.com/CaseMark/skills) holds two qualities under one name. 48 of its skills carry primary sources and test cases: all came in. The other 2,000 are short templates that mark with [VERIFY] the figures nobody has checked. Of those:
+    - **Finance and capital**: 489, on what the catalogue did not have — funds, debt, mergers, restructuring, real assets, insurance, investor relations. Left out: trading, quantitative strategies and derivatives, insider data, what resembled something already here, and 81 that repeated another of the same collection.
+    - **Clinical care**: none. They give doses and thresholds with no source.
+    - **Law**: none. Forms and motions for courts of the United States.
+
+    [Hodios](https://github.com/hermes-hq/hodios-dist) is 1,995 everyday templates made by machine. 430 more came in, 439 in all, on study, languages, work, money, travel, family, home, cooking, hobbies and personal organisation, which the catalogue hardly covered. Left out: personas, output styles and rules; mental health, diet and medicine; and what is already here for software, sales or marketing.
+
+    To place them, `life` gained money, travel, family, leisure and organisation, and `business` gained investment.
 
 ## Examined and not adopted
 

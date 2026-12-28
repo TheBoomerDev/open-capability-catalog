@@ -225,9 +225,13 @@ def fields(names):
 
 
 def foreign(ident, text):
-    """Whether it is written for the users of a product that the text does not name."""
-    name = products().get(ident)
-    return bool(name) and name not in re.findall(r"\w+", text.lower())
+    """Whether it is written for others: the users of a product, or the people of a narrow trade, that the text does
+    not name. A desk that structures funds has hundreds of methods that also speak of revenue or stock; `narrow` in the
+    taxonomy says by which words such a place is asked for."""
+    said, name = re.findall(r"\w+", text.lower()), products().get(ident)
+    c = index()[ident]
+    signs = taxonomy.DOMAINS[c["domain"]].get("narrow", {}).get(c["subdomain"])
+    return bool(name) and name not in said or bool(signs) and not any(w.startswith(tuple(signs)) for w in said)
 
 
 def search(query, kind=None, limit=8, said=None, beside="", field=()):

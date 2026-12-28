@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-form-d-exempt-offering-notice",
+ "version": "1.0.0",
+ "name": "form-d-exempt-offering-notice",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/form-d-exempt-offering-notice/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts SEC Form D notices of exempt offering and Form D/A amendments for operating companies and pooled investment funds, mapped one-to-one to the form's 16 items. Runs a source-review gate over the matter inventory, builds an evidence-to-field worksheet for every item, reconciles subscription documents, governing documents and administrator ledgers issuer by issuer, determines the date of first sale and the filing deadline, identifies amendment triggers, records EDGAR and BrokerCheck lookup outcomes precisely, and plans EDGAR access (Form ID, EDGAR Next) for new issuers. On request, builds the filing package: draft Form D XML for an EDGAR test submission, an Online Forms keying sheet and a pre-submission checklist for the person who files. Use for Form D, Form D/A, Reg D notice, notice of exempt offering, fund closing filings, parallel fund, feeder fund, or EDGAR filing for a private placement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/form-d-exempt-offering-notice/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/form-d-exempt-offering-notice/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/form-d-exempt-offering-notice/SKILL.md",
+  "skills/legal/form-d-exempt-offering-notice/references/amendments-and-deadlines.md",
+  "skills/legal/form-d-exempt-offering-notice/references/edgar-access.md",
+  "skills/legal/form-d-exempt-offering-notice/references/filing-package.md",
+  "skills/legal/form-d-exempt-offering-notice/references/form-d-items.md",
+  "skills/legal/form-d-exempt-offering-notice/references/fund-structures.md",
+  "skills/legal/form-d-exempt-offering-notice/references/output-template.md",
+  "skills/legal/form-d-exempt-offering-notice/references/primary-sources.md",
+  "skills/legal/form-d-exempt-offering-notice/references/source-reconciliation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/form-d-exempt-offering-notice/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/form-d-exempt-offering-notice/SKILL.md"
+ }
+}

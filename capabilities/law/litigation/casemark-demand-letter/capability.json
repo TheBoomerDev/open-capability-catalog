@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-demand-letter",
+ "version": "1.0.0",
+ "name": "demand-letter",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/demand-letter/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts U.S. pre-suit demand letters that work as settlement instruments and as defensible future exhibits: notices of breach and demands for cure, payment demands, cease and desist demands, statutory pre-suit notices (Massachusetts Chapter 93A, Texas DTPA 60-day notice, California CLRA 1782, Florida Chapter 558 and medical-malpractice notice of intent, defamation retraction demands, Magnuson-Moss opportunity to cure) and FDCPA collection demands. Builds an element-driven fact narrative with a source for every assertion, verifies or flags each authority, quantifies damages with methodology (multipliers, interest, mitigation, fees), computes each deadline from its own trigger, and applies ethics guardrails (represented parties, no criminal-threat leverage, FRE 408). Use for demand letter, pre-suit demand, settlement demand, 93A letter, DTPA notice, notice of intent, or pre-litigation correspondence. Routes any offer to settle within policy limits to bad-faith-demand and coverage questions to coverage-opinion.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/demand-letter/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/demand-letter/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/demand-letter/SKILL.md",
+  "skills/legal/demand-letter/references/ARCHETYPE-INDEX.md",
+  "skills/legal/demand-letter/references/DAMAGES-METHODOLOGY.md",
+  "skills/legal/demand-letter/references/ETHICS-AND-PRIVILEGE.md",
+  "skills/legal/demand-letter/references/JURISDICTION-PRESUIT.md",
+  "skills/legal/demand-letter/references/TEMPLATE.md",
+  "skills/legal/demand-letter/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/demand-letter/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/demand-letter/SKILL.md"
+ }
+}

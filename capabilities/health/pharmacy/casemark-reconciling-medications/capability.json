@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-reconciling-medications",
+ "version": "1.0.0",
+ "name": "reconciling-medications",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/reconciling-medications/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts a medication reconciliation worksheet and prescriber discrepancy list across care settings: admission, external transfer in or out, discharge hand-off, and outpatient or ED encounters. Builds a best possible medication history (BPMH) from two or more sources (interview, bottles, fill history, outside MAR) and compares it with orders, the discharge list and summary. Flags single-source lists, fill data taken as proof of use, omitted OTC drugs, supplements, inhalers, patches and PRN drugs, dose, route and frequency mismatches, duplication after formulary substitution, holds not resumed, renal dose cuts not revisited, the patient's own supply, allergy conflicts, list versus summary conflicts, look-alike/sound-alike names, and high-alert anticoagulants, insulin and opioids. Applies NPG.14.05.01 (hospitals, 2026; NPSG.03.06.01 elsewhere), WHO High 5s, AHRQ MATCH and 42 CFR 482.43(b). In-stay order continuity goes to reconciling-inpatient-medications. Draft for prescriber review; writes no orders.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/reconciling-medications/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/reconciling-medications/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/reconciling-medications/SKILL.md",
+  "skills/med/reconciling-medications/references/output-template.md",
+  "skills/med/reconciling-medications/references/primary-sources.md",
+  "skills/med/reconciling-medications/references/reconciliation-rules.md",
+  "skills/med/reconciling-medications/references/transition-requirements.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/reconciling-medications/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/reconciling-medications/SKILL.md"
+ }
+}

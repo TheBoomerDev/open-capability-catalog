@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-interpreting-fetal-monitoring",
+ "version": "1.0.0",
+ "name": "interpreting-fetal-monitoring",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/interpreting-fetal-monitoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Interprets intrapartum electronic fetal monitoring (EFM, fetal heart rate tracing, CTG strip) and reviews its charting using the 2008 NICHD definitions and the three-tier Category I, II and III system, applying the ACOG guidance in force on the date of care (Clinical Practice Guideline No. 10, October 2025, which replaced Practice Bulletins 106 and 116). Measures baseline and variability over 10-minute windows, accelerations by gestational age (15 x 15 at 32 weeks or later, 10 x 10 before 32 weeks), early, late, variable and prolonged decelerations by the 30-second rule and nadir timing, recurrence against contractions in 20-minute windows, and tachysystole averaged over 30 minutes. Flags maternal heart rate recorded as fetal, paper speed and clock mismatches, and Category II risk features. Supports concurrent documentation, quality and peer review, and retrospective medical-legal strip review with an outcome-blind first pass. Drafts for clinician review; no orders, standard-of-care or causation opinions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/interpreting-fetal-monitoring/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/interpreting-fetal-monitoring/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/interpreting-fetal-monitoring/SKILL.md",
+  "skills/med/interpreting-fetal-monitoring/references/nichd-definitions-and-categories.md",
+  "skills/med/interpreting-fetal-monitoring/references/output-template.md",
+  "skills/med/interpreting-fetal-monitoring/references/primary-sources.md",
+  "skills/med/interpreting-fetal-monitoring/references/retrospective-review-rules.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/interpreting-fetal-monitoring/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/interpreting-fetal-monitoring/SKILL.md"
+ }
+}

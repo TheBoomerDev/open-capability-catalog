@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-coverage-opinion",
+ "version": "1.0.0",
+ "name": "coverage-opinion",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/legal/coverage-opinion/SKILL.md"
+ },
+ "family": {
+  "purpose": "Drafts insurance coverage opinion letters and memos on the duty to defend and the duty to indemnify under liability policies, primarily commercial general liability (CGL), for an insurer or a policyholder. Reconciles the declarations, forms schedule, edition dates and endorsements actually issued; settles choice of law; applies the governing four-corners, eight-corners or extrinsic-evidence rule; works the insuring agreement before exclusions with the burden at each step; tests occurrence and claims-made triggers, retroactive dates, known-loss and continuous injury; analyzes late notice and prejudice, reservation of rights and disclaimer timing, waiver and estoppel, Cumis and independent counsel conflicts, other insurance and allocation across policies. Use for a coverage opinion, coverage position, duty to defend analysis, reservation of rights review, disclaimer, tender response or additional insured question. Routes policy-limits demands to bad-faith-demand and general demands to demand-letter.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/legal/coverage-opinion/SKILL.md"
+ ],
+ "procedure": [
+  "skills/legal/coverage-opinion/SKILL.md"
+ ],
+ "judgment": [
+  "skills/legal/coverage-opinion/SKILL.md",
+  "skills/legal/coverage-opinion/references/defense-and-indemnity-rules.md",
+  "skills/legal/coverage-opinion/references/notice-reservation-and-allocation.md",
+  "skills/legal/coverage-opinion/references/output-template.md",
+  "skills/legal/coverage-opinion/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/legal/coverage-opinion/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/legal/coverage-opinion/SKILL.md"
+ }
+}

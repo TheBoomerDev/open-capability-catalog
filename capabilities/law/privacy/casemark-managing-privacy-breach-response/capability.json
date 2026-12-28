@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-managing-privacy-breach-response",
+ "version": "1.0.0",
+ "name": "managing-privacy-breach-response",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/med/managing-privacy-breach-response/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates healthcare privacy incidents and drafts the breach determination and notice plan for HIPAA covered entities, business associates, 42 CFR Part 2 programs and non-HIPAA health apps. Places discovery from the record (first workforce or agent knowledge, imputed vendor knowledge), tests the encryption safe harbor and the three breach exceptions, runs the four-factor low-probability risk assessment, treats ransomware as a presumed breach, counts affected individuals by state for HHS and media thresholds, and builds a clocks table giving each notice its own trigger and a script-computed deadline: individual, HHS, media, vendor, BAA, law enforcement delay, Part 2, FTC Health Breach Notification Rule and state attorney general notices. Use for HIPAA breach risk assessment, 60-day clock, misdirected PHI, stolen laptop, ransomware, vendor breach, Part 2 breach or state breach notice. Declines to backdate discovery or write a fixed no-breach conclusion. Drafts for privacy officer and counsel review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/med/managing-privacy-breach-response/SKILL.md"
+ ],
+ "procedure": [
+  "skills/med/managing-privacy-breach-response/SKILL.md"
+ ],
+ "judgment": [
+  "skills/med/managing-privacy-breach-response/SKILL.md",
+  "skills/med/managing-privacy-breach-response/references/breach-determination-rules.md",
+  "skills/med/managing-privacy-breach-response/references/notification-clocks.md",
+  "skills/med/managing-privacy-breach-response/references/output-template.md",
+  "skills/med/managing-privacy-breach-response/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/med/managing-privacy-breach-response/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/med/managing-privacy-breach-response/SKILL.md"
+ }
+}

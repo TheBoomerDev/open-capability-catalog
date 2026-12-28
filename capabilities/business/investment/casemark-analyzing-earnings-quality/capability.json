@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CaseMark",
+ "id": "casemark-analyzing-earnings-quality",
+ "version": "1.0.0",
+ "name": "analyzing-earnings-quality",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/CaseMark/skills",
+  "commit": "e59de9fef1d36bb567b616ab38daf82833631599",
+  "path": "skills/finance/analyzing-earnings-quality/SKILL.md"
+ },
+ "family": {
+  "purpose": "Evaluates earnings quality for diligence, lenders, investment committees and equity research: tests quality of earnings (QoE) reports and management adjusted EBITDA, including addbacks or accruals that the QoE report or statements do not support and EBITDA addbacks and QoE adjustments an IC memo relies on; labels each adjustment supported, recurring, pro forma only, tailored or unsupported; flags \"non-recurring\" charges that recur, run-rate synergies, capitalized software costs, reserve releases (bad debt, warranty, inventory), related-party revenue and one-time gains in operating income; measures Sloan accruals, cash conversion (CFO to EBITDA), DSO and DIO, channel stuffing and bill-and-hold signals; computes the Beneish M-score with the 1999 coefficients and -1.78 cutoff; and reviews non-GAAP measures under Regulation G, S-K Item 10(e) and SEC staff interpretations. Use for QoE review, normalized EBITDA, earnings manipulation screen, accrual ratio or non-GAAP review. Drafts for review.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/finance/analyzing-earnings-quality/SKILL.md"
+ ],
+ "procedure": [
+  "skills/finance/analyzing-earnings-quality/SKILL.md"
+ ],
+ "judgment": [
+  "skills/finance/analyzing-earnings-quality/SKILL.md",
+  "skills/finance/analyzing-earnings-quality/references/adjustment-and-non-gaap-rules.md",
+  "skills/finance/analyzing-earnings-quality/references/metrics-and-formulas.md",
+  "skills/finance/analyzing-earnings-quality/references/output-template.md",
+  "skills/finance/analyzing-earnings-quality/references/primary-sources.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for the United States: law, accounting rules, filings and thresholds are its own. Figures marked [VERIFY] have not been checked. The qualified professional (lawyer, clinician, accountant, adviser) answers for the result, and nothing here is a recommendation to invest."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/finance/analyzing-earnings-quality/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/finance/analyzing-earnings-quality/SKILL.md"
+ }
+}

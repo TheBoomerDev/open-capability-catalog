@@ -204,6 +204,8 @@ sentry-skill-scanner: scan a skill, malicious skill; escanear una skill, skill m
 scan-secrets: did I leave a password in the code, find leaked api keys, check for credentials before publishing; me he dejado una contraseña en el código, buscar claves filtradas, mirar si hay credenciales antes de publicar
 
 # security/identity
+hodios-recover-hacked-account: they have taken over my account; me han robado la cuenta, me han hackeado
+hodios-protect-relative-from-scams: my father was nearly swindled by phone; casi estafan a mi padre por teléfono
 control-cloud-identity: who has access, aws permissions, iam, rotate keys, employee leaves with access, oidc, someone left the company and may still get in, who can see this; quién tiene acceso, permisos en aws, iam, rotar claves, se va un empleado con accesos, oidc, alguien dejó la empresa y quizá aún puede entrar, quién puede ver esto
 
 # security/detection
@@ -285,7 +287,7 @@ anthropics-dcf-model: value a company, discounted cash flow, dcf, is this compan
 # business/accounting
 keep-accounts: journal entry, close the month, chart of accounts, reconcile bank, balance sheet, invoice received, the bank and my books do not match, where do I record this invoice; asiento contable, cerrar el mes, pgc, conciliar banco, balance, factura recibida, el banco y mis cuentas no coinciden, dónde apunto esta factura
 anthropics-audit-xls: check formulas, excel with errors, financial model in excel; revisar fórmulas, excel con errores, modelo financiero en excel
-anthropics-variance-analysis: budget variance, why did we spend more; desviación de presupuesto, por qué gastamos más
+anthropics-variance-analysis: budget variance, why did we spend more, why did sales fall, which channel or segment drags revenue down; desviación de presupuesto, por qué gastamos más, por qué han bajado las ventas, qué canal arrastra los ingresos
 
 # business/audit
 trace-related-party-payments: payments to companies of the director, the supplier belongs to his brother-in-law, follow the money through the accounts, shell company, conflict of interest in purchases; pagos a empresas del administrador, el proveedor es del cuñado, seguir el dinero, sociedad pantalla
@@ -356,6 +358,8 @@ openaccountants-es-autonomous-worker: self-employed in Spain, register as self-e
 openaccountants-spain-payroll: spanish payroll, social security, net salary; nómina, seguridad social, sueldo neto
 
 # people/hiring
+hodios-ask-for-raise: ask for a pay rise; pedir un aumento de sueldo
+hodios-plan-job-search: I am looking for work; busco trabajo, organizar la búsqueda de empleo
 hr-job-description: job offer, job description, I need someone for the front desk; oferta de empleo, descripción de puesto, necesito a alguien para la recepción
 
 # people/management
@@ -439,6 +443,10 @@ first-aid: fainted, unconscious, not waking up, not breathing, choking, heavy bl
 prepare-and-survive: emergency bag, 72 hour kit, blackout, flood, earthquake, fire, lost in the mountains, drinking water, evacuate, storm, days without water or power, the river is about to overflow; mochila de emergencia, kit de 72 horas, apagón, inundación, terremoto, incendio, perdido en el monte, agua potable, evacuar, tormenta, días sin agua ni luz, el río se va a desbordar
 
 # life/home
+hodios-diagnose-plant-problem: my plant has yellow leaves; mi planta tiene las hojas amarillas
+hodios-moving-house-track: we are moving house; nos mudamos de casa, organizar la mudanza
+hodios-childproof-home: make the house safe for a baby; hacer la casa segura para un bebé
+hodios-check-used-device: buy a second-hand phone; comprar un móvil de segunda mano
 home-assistant-best-practices: home automation, home lights, home assistant, smart home; domótica, luces de casa, home assistant, casa inteligente
 
 # software/documentation
@@ -542,3 +550,33 @@ reformulate-a-food-product: less salt in the ham without spoiling it, cut sugar 
 
 # cloud/cost
 savia-skill-cost-management: the cloud bill went up, project costs by month, budget against spend; la factura de la nube ha subido, costes del proyecto por mes, presupuesto y gasto
+
+# life/travel
+hodios-choose-destination: where shall we go on holiday; adónde vamos de vacaciones, elegir destino
+hodios-plan-multi-city-route: trip through several cities, itinerary; viaje por varias ciudades, itinerario, organizar el viaje
+hodios-plan-trip-budget: how much will the trip cost; cuánto costará el viaje, presupuesto de las vacaciones
+
+# life/money
+hodios-budget-for-holidays-and-gifts: pay for Christmas without debt; pagar la Navidad sin endeudarse, presupuesto de regalos
+hodios-cut-monthly-costs: we spend too much each month; gastamos demasiado cada mes, recortar gastos de casa
+hodios-negotiate-with-creditor: I cannot pay the loan; no puedo pagar el préstamo, negociar la deuda con el banco
+hodios-compare-rent-vs-buy: rent or buy a flat; alquilar o comprar piso
+hodios-compare-mortgage-options: which mortgage suits us; qué hipoteca nos conviene
+hodios-explain-payslip: I do not understand my payslip; no entiendo mi nómina
+
+# life/family
+hodios-handle-picky-eating: my child will not eat vegetables; mi hijo no come verdura, es muy delicado con la comida
+hodios-handle-sibling-conflict: the children fight all day; los hermanos se pelean todo el día
+hodios-choose-childcare: nursery or childminder; guardería o canguro
+hodios-plan-puppy-socialisation: we have a new puppy; tenemos un cachorro nuevo
+hodios-plan-rainy-day-activities: what do we do with the children when it rains; qué hacemos con los niños si llueve
+
+# life/organisation
+hodios-beat-procrastination: I keep putting it off; no hago más que aplazarlo, procrastinar
+hodios-set-boundary: say no without a quarrel; decir que no sin discutir, poner límites
+hodios-difficult-conversation-track: a conversation I have been avoiding; una conversación que llevo tiempo evitando
+hodios-make-life-decision: a decision that changes my life; una decisión importante en mi vida
+
+# education/learning
+hodios-prepare-driving-theory-test: theory test for the driving licence; examen teórico de conducir, sacarse el carné
+hodios-prepare-oral-exam: oral exam; preparar un examen oral
