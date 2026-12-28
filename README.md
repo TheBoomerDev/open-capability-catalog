@@ -161,7 +161,7 @@ The agent names the task in the English of a specialist and passes your own word
 python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta" --field trades
 ```
 
-`--field` says where a specialist would look: one or two of the 25 domains. Each voice finds things the other misses. Over [60 intentions](tests/data/intentions.json) written by somebody outside the catalogue, with the accepted answers set beforehand:
+An agent that forgets and searches in another language is told so before the results, with the command to search again. `--field` says where a specialist would look: one or two of the 25 domains. Each voice finds things the other misses. Over [60 intentions](tests/data/intentions.json) written by somebody outside the catalogue, with the accepted answers set beforehand:
 
 | What is searched | First | Among three |
 |---|---:|---:|

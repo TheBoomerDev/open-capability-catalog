@@ -329,10 +329,20 @@ def show_map(where="", depth=1):
 NOTICE_WEAK = "\n(Weak match. If none fits, search again naming the task in technical words, or look at the map.)"
 
 
+def translate_first(query, said=None):
+    """Said before the results, because an agent that reads a plausible list does not go back to translate."""
+    if not intent.not_english(query):
+        return ""
+    return ("TRANSLATE FIRST: this is not in English, and the catalogue is. Name the task in English as a specialist would, "
+            "and search again with these words beside it:\n"
+            f"  search --brief \"<the task in English>\" --said {json.dumps(said or query, ensure_ascii=False)}\n"
+            "Meanwhile, with the original words alone, which find less:\n")
+
+
 def hint(query, limit=3):
     """What may help with a task, for a harness to put beside it. Empty when nothing is close or there is nothing to start."""
     found = search(query, limit=limit)
-    return listing(found, brief=True) + (NOTICE_WEAK if _cache["confidence"] < WEAK else "") if found else ""
+    return translate_first(query) + listing(found, brief=True) + (NOTICE_WEAK if _cache["confidence"] < WEAK else "") if found else ""
 
 
 def find(query, kind=None, limit=8, brief=False, said=None, field=()):
@@ -341,13 +351,13 @@ def find(query, kind=None, limit=8, brief=False, said=None, field=()):
         return "Nothing to start: a greeting, a pause or only what not to do. If there is a job, say what has to be done."
     if not found:
         # Silence is the contract of `search`; saying nothing at all would read as a broken command.
-        return ("Nothing close enough to offer. Say the task as a specialist in that trade would say it, in English, "
+        return (translate_first(query, said) + "Nothing close enough to offer. Say the task as a specialist in that trade would say it, in English, "
                 "or look at the map: `python3 tools/capabilities.py map`."
                 + (f" There is no Capability of kind `{kind}` for this." if kind else ""))
     text = listing(found, brief)
     if SILENT <= _cache["confidence"] < WEAK:
         text += NOTICE_WEAK
-    return text
+    return translate_first(query, said) + text
 
 
 def resolve_id(name):
