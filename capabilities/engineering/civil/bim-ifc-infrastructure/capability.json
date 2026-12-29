@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-ifc-infrastructure",
+ "version": "1.0.0",
+ "name": "ifc-infrastructure",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/civil/skills/ifc-infrastructure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Works with IFC 4.3 (ISO 16739-1:2024, schema IFC4X3_ADD2) for infrastructure - facilities and facility parts (IfcRoad, IfcRailway, IfcBridge, IfcMarineFacility), alignments with horizontal, vertical and cant layouts, stationing with IfcReferent and Pset_Stationing, linear placement, and how to test what an exporter writes. A script summarises facilities and checks alignments offline against the buildingSMART ALB/ALS validation rules (aggregation to the project, layout combinations, zero-length end segments, tangency and gaps, vertical radius, business logic vs geometry) with issues@1 output. Use when the user exports, receives or validates IFC 4.3 road, rail or bridge models, or asks how alignments and stationing work in IFC. Not for general IFC querying (ifc), LandXML alignments (alignment-corridor), georeferencing (gis-bim), modelling a bridge (bridge-bim) or writing IDS (ids-authoring).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for general IFC querying (ifc), LandXML alignments (alignment-corridor), georeferencing (gis-bim), modelling a bridge (bridge-bim) or writing IDS (ids-authoring)."
+  ]
+ },
+ "semantics": [
+  "plugins/civil/skills/ifc-infrastructure/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/civil/skills/ifc-infrastructure/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/civil/skills/ifc-infrastructure/SKILL.md",
+  "plugins/civil/skills/ifc-infrastructure/references/alignment-rules.md",
+  "plugins/civil/skills/ifc-infrastructure/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/civil/skills/ifc-infrastructure/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/civil/skills/ifc-infrastructure/SKILL.md"
+ }
+}

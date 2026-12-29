@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-llm-bim-agents",
+ "version": "1.0.0",
+ "name": "llm-bim-agents",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/digital/skills/llm-bim-agents/SKILL.md"
+ },
+ "family": {
+  "purpose": "Designs and tests LLM agents that read and change BIM data safely - MCP servers for Revit (Autodesk Revit Public MCP Server, pyRevit Agent Runtime), IFC (ifcnext, IFClite) and Rhino, tool design (narrow tools, read before write, dry-run, confirmation, paging, server-side aggregation), MCP 2026-07-28 changes (stateless, handles, multi round-trip input, deprecated logging and sampling), tool annotations and structured output, grounding answers in model queries, a copyable evaluation set with a scoring script (pass rate, pass^k, wrong-but-confident answers), logging and BIM-specific safety rules. Use when the user builds, configures or reviews an AI agent or MCP server for Revit, IFC or Rhino models, compares Revit MCP servers or Autodesk Assistant, designs agent tools, or tests whether its answers are correct. Not for the Revit, Rhino or IFC APIs themselves (revit-api, rhino-api, ifc), choosing AI use cases (ai-in-aec) or organisation-wide AI security controls (ai-security).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for the Revit, Rhino or IFC APIs themselves (revit-api, rhino-api, ifc), choosing AI use cases (ai-in-aec) or organisation-wide AI security controls (ai-security)."
+  ]
+ },
+ "semantics": [
+  "plugins/digital/skills/llm-bim-agents/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/digital/skills/llm-bim-agents/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/digital/skills/llm-bim-agents/SKILL.md",
+  "plugins/digital/skills/llm-bim-agents/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "The eval script needs uv and Python 3.10+ (standard library only)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/digital/skills/llm-bim-agents/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/digital/skills/llm-bim-agents/SKILL.md"
+ }
+}

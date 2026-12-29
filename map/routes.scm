@@ -289,6 +289,9 @@ cli-anything-libreoffice: convert document to pdf, odt document, ods sheet; conv
 
 # design/maps
 cli-anything-qgis: map, geographic layers, gis, coordinates; mapa, capas geográficas, sig, coordenadas
+bim-point-cloud-processing: clean a point cloud, join several laser scans; limpiar una nube de puntos, unir varios escaneos láser
+bim-shared-coordinates: the models do not line up, the model is far from the origin; los modelos no coinciden al federarlos, el modelo está lejos del origen, coordenadas compartidas
+bim-gis-bim: place the building on the map, coordinates of the project; situar el edificio en el mapa, georreferenciar un modelo
 
 # business/management
 run-a-business: running out of money, business plan, strategy, company goals, cash, profitability, partners, I sell a lot but there is no money left, will the company last three months; no llegamos a fin de mes, plan de negocio, estrategia, objetivos de la empresa, caja, rentabilidad, socios, vendo mucho pero no queda dinero, aguantará la empresa tres meses
@@ -426,6 +429,8 @@ model-water-and-crops: water my garden, vegetable garden, irrigation, crop, drou
 # engineering/industrial
 troubleshoot-a-process-unit: the column has lost purity, product off specification, the tower floods, high pressure drop, the mass balance does not close; la columna ha perdido pureza, producto fuera de especificación, la torre se inunda, no cierra el balance
 write-a-maintenance-procedure: maintenance procedure for a pump, hold points and signatures, work instruction with torque values, check the maintenance records, a signature is missing in the records; procedimiento de mantenimiento de una bomba, puntos de espera, revisar los registros, falta una firma
+plc-develop: program a conveyor belt, write a program for a siemens plc, automate a machine; programar un autómata, programar una cinta transportadora, programa para un plc siemens, automatizar una máquina, diagrama de contactos
+plc-debug: the machine stops and the plc gives no error, an output of the plc does not switch on; la máquina se para y el autómata no da error, una salida del plc no se activa, el temporizador no termina
 
 # engineering/electronics
 design-electronic-circuit: circuit, schematic, pcb, sensor, resistor, board, arduino, a little light that turns on when the door opens; circuito, esquema electrónico, pcb, sensor, resistencia, placa, arduino, una lucecita que se encienda al abrir la puerta
@@ -576,6 +581,20 @@ lay-tiles: tile the bathroom floor, where do I start tiling, tiles are coming up
 calculate-tiles: how many tiles do I need, how many boxes of tiles, will I be left with a small cut; cuántas baldosas necesito, cuántas cajas de azulejos, me quedará un corte pequeño, cuánta borada compro
 diagnose-damp-and-cracks: there is mould in the corner of the bedroom, a crack has appeared in the wall, is this crack dangerous, the wall is wet at the bottom, white powder on the wall, water stain on the ceiling, paint keeps peeling; ha salido moho en la esquina del dormitorio, ha aparecido una grieta en la pared, es peligrosa esta grieta, la pared está húmeda por abajo, polvo blanco en la pared, mancha de agua en el techo, la pintura se desconcha
 check-condensation: windows are wet in the morning, is it condensation or a leak, does opening the window dry the house; las ventanas amanecen mojadas, es condensación o una fuga, abrir la ventana seca la casa, a qué humedad sale moho
+bim-quantity-takeoff: quantities from the model, bill of quantities from Revit, how many cubic metres of concrete does the model have; mediciones del modelo, sacar mediciones de un ifc, cuántos metros cúbicos de hormigón hay en el modelo, estado de mediciones desde revit
+bim-cost-estimation: budget the building from the model, 5d; presupuesto de obra desde el modelo, 5d, enlazar mediciones con precios
+bim-clash-detection: pipes go through the beams, clashes between structure and services; las tuberías atraviesan las vigas, choques entre estructura e instalaciones, interferencias en el ifc
+bim-ids-validation: check the ifc against what the client asked for, does the model carry the data required; comprobar que el ifc cumple lo que pide el cliente, validar un ifc contra los requisitos, le faltan datos al modelo
+bim-4d-scheduling: simulate the construction sequence, link the schedule to the model; simular la secuencia de la obra, enlazar la planificación con el modelo, planificación 4d
+bim-as-built-verification: what was built does not match the drawings, as-built model; lo construido no coincide con los planos, modelo as built, comprobar la obra con escáner
+bim-site-logistics: where do I put the crane, layout of the construction site; dónde pongo la grúa, implantación de obra, acopios y accesos de la obra
+bim-cobie-handover: hand over the building data to maintenance, cobie spreadsheet; entregar los datos del edificio a mantenimiento, documentación de fin de obra para explotación, cobie
+bim-space-management: who occupies each room, area of each department; quién ocupa cada sala, superficie de cada departamento, inventario de espacios del edificio
+bim-scan-to-bim: model an existing building from a scan; modelar un edificio existente desde un escaneado, levantamiento de un edificio antiguo en bim
+bim-mep-calculations: check the ventilation and heating loads of the building; comprobar cargas térmicas y ventilación del edificio, dimensionar conductos con el modelo
+bim-area-calculation: gross and net area of a building; superficie construida y útil, cuadro de superficies de un edificio
+bim-naming-convention: how do I name the project files, iso 19650 file name; cómo nombro los archivos del proyecto, nombre de archivo iso 19650
+bim-green-certification: leed or breeam certificate for a building; certificado leed o breeam de un edificio, edificio sostenible certificado
 
 # cloud/cost
 savia-skill-cost-management: the cloud bill went up, project costs by month, budget against spend; la factura de la nube ha subido, costes del proyecto por mes, presupuesto y gasto
@@ -639,3 +658,12 @@ work-across-cultures: meeting with a Japanese delegation, my colleague from abro
 
 # health/clinical
 write-an-operative-note: write up the operation I have just finished, dictate the surgery report, what goes in the theatre note; redactar la operación que acabo de terminar, dictar el informe de la cirugía, qué lleva la hoja de quirófano
+
+# engineering/civil
+bim-earthworks: cut and fill, how much earth do I have to move; desmonte y terraplén, movimiento de tierras, cuánta tierra tengo que mover
+bim-alignment-corridor: design the axis of a road, longitudinal profile; trazado de una carretera, eje en planta y perfil longitudinal, clotoide
+bim-civil3d: civil 3d surfaces and corridors; superficies y obras lineales en civil 3d
+bim-revit-modeling: start a project in Revit, model a building in Revit; empezar un proyecto en revit, modelar un edificio en revit
+bim-revit-model-health: the Revit file is slow, too many warnings in Revit; el archivo de revit va lentísimo, demasiados avisos en revit, limpiar un modelo de revit
+bim-revit-api: write an add-in for Revit, automate Revit with c#; hacer un complemento para revit, automatizar revit con c#
+bim-tekla-structures: detail a steel structure in Tekla; detallar una estructura metálica en tekla

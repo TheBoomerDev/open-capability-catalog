@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-archicad",
+ "version": "1.0.0",
+ "name": "archicad",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/modeling/skills/archicad/SKILL.md"
+ },
+ "family": {
+  "purpose": "Models, documents and exports projects in Graphisoft Archicad. Use when the user sets up an Archicad template or attributes (layer combinations, building materials, intersection priority), works with Teamwork, renovation filters or Design Options, writes a GDL object, scripts Archicad through the JSON API or Tapir, or exports IFC with translators and georeferencing. Not for Revit (revit-modeling), Vectorworks (vectorworks) or IFC checks after export (model-health-check, ids-validation).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Revit (revit-modeling), Vectorworks (vectorworks) or IFC checks after export (model-health-check, ids-validation)."
+  ]
+ },
+ "semantics": [
+  "plugins/modeling/skills/archicad/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modeling/skills/archicad/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modeling/skills/archicad/SKILL.md",
+  "plugins/modeling/skills/archicad/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs Graphisoft Archicad."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modeling/skills/archicad/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modeling/skills/archicad/SKILL.md"
+ }
+}

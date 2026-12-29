@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-area-calculation",
+ "version": "1.0.0",
+ "name": "area-calculation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/design/skills/area-calculation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Calculates and reports building areas to a named measurement standard - IPMS, RICS Code of Measuring Practice, BOMA or the local rule - gross versus net versus usable versus saleable area, rules for walls, columns, voids, balconies and shafts, Revit area schemes, area boundary lines, rooms versus areas, computation height, schedules, checks and area reports, plus area_check.py to total, compare and check IfcSpace areas per storey and type in an IFC file (issues@1 output for BCF). Use when the user sets up area plans or room schedules, calculates GFA, GIA, NIA or saleable area, checks area figures between issues, or prepares an area report for a client or authority. Not for code compliance as a whole (building-codes), space inventory and occupancy for FM (space-management) or general sheet setup (revit-documentation).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for code compliance as a whole (building-codes), space inventory and occupancy for FM (space-management) or general sheet setup (revit-documentation)."
+  ]
+ },
+ "semantics": [
+  "plugins/design/skills/area-calculation/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/design/skills/area-calculation/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/design/skills/area-calculation/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/design/skills/area-calculation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/design/skills/area-calculation/SKILL.md"
+ }
+}

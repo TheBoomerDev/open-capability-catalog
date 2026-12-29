@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-ms-project",
+ "version": "1.0.0",
+ "name": "ms-project",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/planning/skills/ms-project/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds and maintains construction schedules in Microsoft Project desktop (.mpp) - auto-scheduled tasks, project, task and resource calendars, summary tasks and outline as WBS, links and lags, constraints, honor-constraint and auto Start-No-Earlier-Than traps, deadlines, durations, task types and effort-driven scheduling, baselines, tracking against a status date, split in-progress tasks, total slack and driving-path views, reports, MSPDI XML export for exchange and checking, differences from Planner and the retired Project Online, and common errors. Use when the user creates, reviews, updates or exports a schedule in MS Project (.mpp or XML), or asks about slack, status date or tasks that do not move. Not for CPM theory (scheduling-fundamentals), DCMA-style checks (schedule-quality-check) or Primavera (primavera-p6).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for CPM theory (scheduling-fundamentals), DCMA-style checks (schedule-quality-check) or Primavera (primavera-p6)."
+  ]
+ },
+ "semantics": [
+  "plugins/planning/skills/ms-project/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/planning/skills/ms-project/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/planning/skills/ms-project/SKILL.md",
+  "plugins/planning/skills/ms-project/references/constraint-audit.md",
+  "plugins/planning/skills/ms-project/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs Microsoft Project desktop (Windows)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/planning/skills/ms-project/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/planning/skills/ms-project/SKILL.md"
+ }
+}

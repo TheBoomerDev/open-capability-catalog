@@ -69,6 +69,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
 13. **The jobs with nothing**: on 29 December 2026, once the candidates of the 1,070 jobs had been read, 35 had none. They were looked for by their words in the code of GitHub (947 skills), in the whole of the 19 repositories that came up (2,965 different ones) and in what had been scanned before. Nine jobs were solved that way, with 26 skills from five sources, three of them new: PLC programming (`SmailG/plc-programming`), building information (`chuongmep/bim-skills`) and the risks of a DeFi protocol (`Maxrall-Inc/nexrall-skills`).
 
+    The one on building information turned out to be a find: 144 skills, with programs that check models, and editions of the standards with the date on which each was looked up. Another 64 came from it the same day: measuring, clashes, earthworks, roads and bridges, point clouds, handover and maintenance, and the programs of the trade (Revit, Archicad, Civil 3D, Tekla…). What it says of office work, marketing or hiring was left, and so was what another source here already did.
+
     For the other 26 a method was written, from planning a drone flight to deploying AI at a customer, with official sources wherever there are rules or figures. Where something could be calculated, a program does it: setting out tiles, condensation on a wall, a survey with a drone, events of unknown hour, delivery metrics and Spanish phonetics.
 
     Two skills were left out at the last moment, for writing the report of an operation and the instructions on leaving hospital: when nobody had said it, they filled in “no complications” and “minimal bleeding”. `write-an-operative-note` was written with the opposite rule: what has not been said is asked.

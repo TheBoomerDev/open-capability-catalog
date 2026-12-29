@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-dynamo",
+ "version": "1.0.0",
+ "name": "dynamo",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/programming/skills/dynamo/SKILL.md"
+ },
+ "family": {
+  "purpose": "Dynamo for Revit visual programming - graph structure and naming groups, inputs for Dynamo Player, list levels and lacing (@L1, @L2, shortest, longest, cross product), replication, Python nodes (PythonNet3, CPython3, IronPython) with the engine per Revit/Dynamo version and RevitAPI boilerplate, creating elements from Python, transactions and UnwrapElement, units, packages and version pinning, element binding, performance with Freeze, common errors and debugging, a graph inspection script that checks engines, packages and Revit 2027 readiness, and when to move to pyRevit or C#. Use when the user builds, reviews, debugs, upgrades or hands over a Dynamo graph (.dyn) or a Python node inside Dynamo. Not for pyRevit buttons (pyrevit), compiled add-ins (revit-api), Dynamo for Civil 3D nodes and API (civil3d-api) or Grasshopper (grasshopper).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for pyRevit buttons (pyrevit), compiled add-ins (revit-api), Dynamo for Civil 3D nodes and API (civil3d-api) or Grasshopper (grasshopper)."
+  ]
+ },
+ "semantics": [
+  "plugins/programming/skills/dynamo/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/programming/skills/dynamo/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/programming/skills/dynamo/SKILL.md",
+  "plugins/programming/skills/dynamo/references/python-engines.md",
+  "plugins/programming/skills/dynamo/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Needs Autodesk Revit with Dynamo to run graphs; dyn_inspect.py needs uv and Python 3.10+ only."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/programming/skills/dynamo/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/programming/skills/dynamo/SKILL.md"
+ }
+}

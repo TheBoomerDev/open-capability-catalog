@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-progress-tracking",
+ "version": "1.0.0",
+ "name": "progress-tracking",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/construction/skills/progress-tracking/SKILL.md"
+ },
+ "family": {
+  "purpose": "Tracks construction progress against the model and schedule - defining what \"done\" means per element and task, capturing progress (site updates on tablets, photos, 360 capture, drones, laser scans), writing status and dates back to model elements (a script that writes a progress CSV into an IFC property set with date checks against the data date, and a script that turns status into percent complete with a rule of credit weighted by model quantities), rules of credit, planned vs actual in 4D, earned value (SPI, CPI) and earned schedule (SPI(t)), and progress dashboards and reports. Use when the user measures or reports site progress with BIM, compares planned and actual progress, builds a progress dashboard, or sets up reality capture for progress. Not for building the 4D model (see 4d-scheduling), updating the schedule in P6 or MS Project (see schedule-updating) or checking geometry deviations (see as-built-verification).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for building the 4D model (see 4d-scheduling), updating the schedule in P6 or MS Project (see schedule-updating) or checking geometry deviations (see as-built-verification)."
+  ]
+ },
+ "semantics": [
+  "plugins/construction/skills/progress-tracking/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/construction/skills/progress-tracking/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/construction/skills/progress-tracking/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/construction/skills/progress-tracking/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/construction/skills/progress-tracking/SKILL.md"
+ }
+}

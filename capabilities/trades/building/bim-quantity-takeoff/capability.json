@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-quantity-takeoff",
+ "version": "1.0.0",
+ "name": "quantity-takeoff",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/construction/skills/quantity-takeoff/SKILL.md"
+ },
+ "family": {
+  "purpose": "Takes off quantities from BIM models in a way that can be traced and checked - agreeing the measurement rules first (NRM 2, CESMM4, the contract's method), what the model can and cannot give (net vs gross, exporter deductions, joins, openings, items not modelled such as rebar and formwork), exporting base quantities, a takeoff script that groups IFC quantities by class, type and storey in SI units without double counting aggregates and counts elements missing the quantities you price, a script that compares two takeoff revisions item by item, reconciliation against manual or 2D takeoff, and a takeoff report with assumptions. Use when the user needs quantities or a bill of quantities from Revit or IFC models, checks model quantities, compares quantities between model revisions, or prepares quantities for cost estimating. Not for pricing (see cost-estimation), 4D links (see 4d-scheduling) or embodied carbon (see embodied-carbon).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for pricing (see cost-estimation), 4D links (see 4d-scheduling) or embodied carbon (see embodied-carbon)."
+  ]
+ },
+ "semantics": [
+  "plugins/construction/skills/quantity-takeoff/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/construction/skills/quantity-takeoff/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/construction/skills/quantity-takeoff/SKILL.md",
+  "plugins/construction/skills/quantity-takeoff/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/construction/skills/quantity-takeoff/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/construction/skills/quantity-takeoff/SKILL.md"
+ }
+}

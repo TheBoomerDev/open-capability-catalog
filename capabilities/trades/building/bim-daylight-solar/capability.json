@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-daylight-solar",
+ "version": "1.0.0",
+ "name": "daylight-solar",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/analysis/skills/daylight-solar/SKILL.md"
+ },
+ "family": {
+  "purpose": "Runs and checks daylight, glare, sun-hours and solar radiation studies from BIM and Rhino models - choosing metrics (daylight factor, sDA and ASE to IES LM-83, UDI, EN 17037, DGP glare), LEED v4.1 and v5 daylight scoring, model and material inputs (reflectance, glazing VT), sensor grids, tools (Radiance-based Ladybug Tools and Honeybee, ClimateStudio, Revit Lighting Analysis, IES VE), a script that turns grid results into area passing per space and an area-weighted total, shadow studies, and radiation maps for PV and shading. Use when the user analyses daylight or glare, checks a design against a daylight standard or LEED daylight credit, studies shadows on neighbours, or estimates PV potential from solar radiation. Not for energy simulation (energy-modeling), electric lighting design (DIALux and similar tools) or credit tracking (green-certification).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for energy simulation (energy-modeling), electric lighting design (DIALux and similar tools) or credit tracking (green-certification)."
+  ]
+ },
+ "semantics": [
+  "plugins/analysis/skills/daylight-solar/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/analysis/skills/daylight-solar/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/analysis/skills/daylight-solar/SKILL.md",
+  "plugins/analysis/skills/daylight-solar/references/metric-settings.md",
+  "plugins/analysis/skills/daylight-solar/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/analysis/skills/daylight-solar/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/analysis/skills/daylight-solar/SKILL.md"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-sketchup",
+ "version": "1.0.0",
+ "name": "sketchup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/modeling/skills/sketchup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Models cleanly in SketchUp and LayOut for design, presentation and BIM exchange. Use when the user sets up a SketchUp template or units, cleans a messy or heavy model (loose geometry, tags, purge), chooses groups or components, prepares scenes and styles for LayOut, classifies objects for IFC export, or sends SketchUp to Revit, Archicad or 3ds Max. Not for Revit or Archicad modelling (revit-modeling, archicad), FormIt (formit) or render settings (render-engines).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Revit or Archicad modelling (revit-modeling, archicad), FormIt (formit) or render settings (render-engines)."
+  ]
+ },
+ "semantics": [
+  "plugins/modeling/skills/sketchup/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modeling/skills/sketchup/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modeling/skills/sketchup/SKILL.md",
+  "plugins/modeling/skills/sketchup/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Needs SketchUp (LayOut comes with SketchUp Pro)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modeling/skills/sketchup/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modeling/skills/sketchup/SKILL.md"
+ }
+}

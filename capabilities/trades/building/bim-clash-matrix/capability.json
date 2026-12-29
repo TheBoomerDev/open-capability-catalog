@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-clash-matrix",
+ "version": "1.0.0",
+ "name": "clash-matrix",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/coordination/skills/clash-matrix/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design a clash matrix for a project - which discipline pairs to test, hard vs clearance tests, tolerances per element pair, exclusions and priorities - and turn it into a runnable config for ifc_clash.py or a Navisworks test plan. Use when the user asks to plan clash tests, set clash tolerances, define a clash matrix or coordination strategy, write the clash section of a BEP, or reduce false positives and noisy clash reports. Not for running the tests (clash-detection, navisworks-clash) or grouping and assigning results (clash-triage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for running the tests (clash-detection, navisworks-clash) or grouping and assigning results (clash-triage)."
+  ]
+ },
+ "semantics": [
+  "plugins/coordination/skills/clash-matrix/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/coordination/skills/clash-matrix/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/coordination/skills/clash-matrix/SKILL.md",
+  "plugins/coordination/skills/clash-matrix/references/discipline-matrix.md",
+  "plugins/coordination/skills/clash-matrix/references/tolerances.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "matrix_to_table.py needs uv and Python 3.10+ (standard library only)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/coordination/skills/clash-matrix/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/coordination/skills/clash-matrix/SKILL.md"
+ }
+}
