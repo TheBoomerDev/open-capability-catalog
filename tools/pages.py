@@ -92,7 +92,7 @@ def engine(caps, at):
         reserved[at[i]] = [name, signs.index(words) if words else None]
     source = lambda patterns: [x.pattern for x in patterns]
     return {"stop": sorted(c.STOPWORDS), "syn": c.SYN, "route": c.ROUTE, "signal": c.SIGNAL, "purpose": c.PURPOSE, "words": c.WORDS, "silent": c.SILENT,
-            "weak": c.WEAK, "door": c.DOOR, "job": [c.JOB, c.CROWD, c.LEVEL], "urgent": [c.URGENT, [n for n, x in enumerate(caps) if (x["domain"], x["subdomain"]) == ("life", "emergencies")]], "tied": c.TIED, "said": c.SAID, "idle": source(intent.IDLE), "bans": source(intent.BANS), "quote": intent.QUOTE.pattern,
+            "weak": c.WEAK, "door": c.DOOR, "job": [c.JOB, c.CROWD, c.LEVEL], "urgent": [c.URGENT, [n for n, x in enumerate(caps) if c.urgent(x)]], "tied": c.TIED, "said": c.SAID, "idle": source(intent.IDLE), "bans": source(intent.BANS), "quote": intent.QUOTE.pattern,
             "wording": intent.WORDING.pattern, "apart": intent.APART.pattern, "longest": semantic.LONGEST,
             "glossary": glossary(), "others": sorted(intent.OTHERS), "english": sorted(intent.ENGLISH),
             "extra": {n: [" ".join(x.get("tags", [])), x.get("summary", ""), [[v["name"], v["purpose"]] for v in x.get("locales", {}).values()]]

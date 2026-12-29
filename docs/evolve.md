@@ -89,7 +89,7 @@ The hypothesis, the measure, the threshold and the cost allowed were written and
 - “Before” leaves ten more jobs waiting for a person to confirm the source. Counting them, it has 12 right and 12 wrong.
 - The tokens are with the budget of 6,000. Five of the methods chosen do not fit in it and wait: 18 of the 23 enter.
 - The model takes every right one there is in sight. In 37 of the 60 there was none among the four, and that is now the limit: what the catalogue holds, not how it chooses. Those 37 have since been looked for and, where nobody had published them, written ([how](selection.md#what-was-examined)). Measuring again over the same jobs would only show that the shopping list was bought, so the table stays as it was.
-- The table is of that day. With two thousand more Capabilities, on 28 December 2026, 21 of those 23 were still in sight. One of the other two now shows a method that seems to cover it, but nobody has judged it. A day later, once the search knew [how people ask for each job](professions.md#how-people-ask-for-it), they were 22.
+- The table is of that day. With two thousand more Capabilities, on 28 December 2026, 21 of those 23 were still in sight. One of the other two now shows a method that seems to cover it, but nobody has judged it. Since the search knows [how people ask for each job](professions.md#how-people-ask-for-it) they are 21 or 22, as other methods come in.
 - The third column was measured over the same 60 jobs, once the first result was known. It is weaker evidence than the second.
 - The host and the judge are models of the same family. A person may grade differently.
 

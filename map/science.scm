@@ -1,5 +1,5 @@
 # Science
-> 4b09ca323032 | 865 Capabilities | entry points only; `map science/<subdomain>` lists the rest
+> 34b2ef17c0f2 | 867 Capabilities | entry points only; `map science/<subdomain>` lists the rest
 
 ## science/mathematics (41) — Mathematics and optimisation
 optimise-with-a-solver — Turns a rota, a delivery round, a timetable, a cutting or production plan or any choice under rules into a…
@@ -22,5 +22,5 @@ deepmind-pubchem-database — Query PubChem, search by name/CID/SMILES, retrieve
 ## science/earth (74) — Earth, climate and water
 model-water-and-crops — Calculates water needs and estimates harvests with climate, soil and satellite data, minding units and…
 ## science/computing (44) — Scientific computing
-## science/laboratory (25) — Laboratory
+## science/laboratory (27) — Laboratory
 ## science/pharmacology (46) — Pharmacology and drug discovery

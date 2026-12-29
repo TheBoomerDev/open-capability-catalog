@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "SmailG",
+ "id": "plc-exchange-formats",
+ "version": "1.0.0",
+ "name": "exchange-formats",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/SmailG/plc-programming",
+  "commit": "78e9326f484c5c97a696aac21541a8e2a827b9fe",
+  "path": "skills/exchange-formats/SKILL.md"
+ },
+ "family": {
+  "purpose": "Read, write, convert and validate vendor-neutral PLC and engineering exchange files. Covers PLCopen XML (TC6 v2.0 tc6_0200 and v2.01 tc6_0201: project/fileHeader/ contentHeader/types/pous/instances, interface variables, ST/IL bodies in XHTML, LD/FBD/SFC graphs with localId/connection/refLocalId, and vendor addData), IEC 61131-10:2019 (which is a different schema, not v2.01 renamed), AutomationML IEC 62714 and CAEX IEC 62424 (InstanceHierarchy, PLCopenXMLInterface refURI links, logic via Part 4), and DEXPI P&ID data (Proteus 1.x PlantModel, DEXPI 2.0, ISO 15926) for deriving I/O lists and control modules. Use when a file is .xml/.aml/.amlx from PLCopen, CODESYS, TwinCAT, Machine Expert, AutomationML or DEXPI, or when moving logic between PLC tools.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/exchange-formats/SKILL.md"
+ ],
+ "procedure": [
+  "skills/exchange-formats/SKILL.md"
+ ],
+ "judgment": [
+  "skills/exchange-formats/SKILL.md",
+  "skills/exchange-formats/references/automationml.md",
+  "skills/exchange-formats/references/dexpi.md",
+  "skills/exchange-formats/references/plcopen-xml.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A PLC moves machines. Nothing goes to one without a simulation and somebody qualified beside it, and safety functions belong in certified hardware and programs."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/exchange-formats/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/exchange-formats/SKILL.md"
+ }
+}

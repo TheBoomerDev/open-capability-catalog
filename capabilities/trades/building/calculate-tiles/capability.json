@@ -1,0 +1,99 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "calculate-tiles",
+  "version": "1.0.0",
+  "name": "Set out and count tiles",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "tiles",
+    "setting-out",
+    "quantities",
+    "grout",
+    "floor"
+  ],
+  "related": [
+    "lay-tiles"
+  ],
+  "tool": {
+    "usage": "--room LxW --tile LxW [--joint MM] [--edge MM] [--box M2] [--spare %]",
+    "sample": [
+      "--room",
+      "3.6x2.45",
+      "--tile",
+      "60x30",
+      "--box",
+      "1.44"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Replantear y contar baldosas",
+      "purpose": "Compara tres formas de replantear las baldosas de una habitación, dice cuál no deja cortes finos y calcula piezas, cajas, lechada y adhesivo. Antes de comprar o colocar baldosas en un suelo o una pared; cuántas baldosas necesito, cortes, junta."
+    }
+  },
+  "family": {
+    "purpose": "Compares three ways of setting out the tiles of a room, says which one leaves no thin cuts, and works out pieces, boxes, grout and adhesive. Use it before buying or laying tiles on a floor or a wall (tile layout, cuts, how many tiles, grout quantity).",
+    "inputs": [
+      "Size of the room in metres and of the tile in centimetres",
+      "Width of the joint, and square metres in a box"
+    ],
+    "outputs": [
+      "Cuts of each way of setting out, with the best one marked",
+      "Pieces, boxes, grout and adhesive"
+    ],
+    "exclusions": [
+      "Rooms that are not rectangular: divide them",
+      "Diagonal or herringbone patterns"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

@@ -253,7 +253,7 @@ class Building(unittest.TestCase):
         self.assertIn(f"{c.SAID} × their words + {1 - c.SAID:.1f} × the task", search)
 
     def test_a_domain_that_cannot_travel_says_why(self):
-        for where in ("data", "trades"):
+        for where in ("data", "cloud"):
             r = subprocess.run([sys.executable, str(ROOT / "tools/catalog.py"), "plugin", where, "--output", tempfile.gettempdir()], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1)
             self.assertNotIn("Traceback", r.stderr)

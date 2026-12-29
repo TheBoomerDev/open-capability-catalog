@@ -6,7 +6,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 - [Home, garden and car](#home-garden-and-car): 54
 - [Personal and family money](#personal-and-family-money): 28
 - [Trips and travel](#trips-and-travel): 23
-- [Children, partner, relatives and pets](#children-partner-relatives-and-pets): 33
+- [Children, partner, relatives and pets](#children-partner-relatives-and-pets): 34
 - [Games, hobbies and art for pleasure](#games-hobbies-and-art-for-pleasure): 31
 - [Habits, paperwork, decisions and difficult conversations](#habits-paperwork-decisions-and-difficult-conversations): 64
 
@@ -167,6 +167,7 @@ Someone is in danger, or it is about home, family, money, travel or free time. G
 | [hodios-plan-relationship-check-in](../capabilities/life/family/hodios-plan-relationship-check-in/) | Guides a couple through a structured, low-pressure weekly or monthly relationship check-in with a timed agenda, questions tailored to their focus and ways to pause when it gets tense. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-plan-science-fair-project](../capabilities/life/family/hodios-plan-science-fair-project/) | Plans a science fair project by age, from a testable question to variables, a method with repeated trials, a data table, a display board and a week-by-week timeline. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-plan-separation-anxiety-training](../capabilities/life/family/hodios-plan-separation-anxiety-training/) | Plans gradual training for a dog with separation distress using short absences, departure cues and tracking, and says when to involve a vet or behaviourist. Use when a dog panics alone. | hermes-hq/hodios-dist | CC0-1.0 |
+| [hodios-set-screen-time-plan](../capabilities/life/family/hodios-set-screen-time-plan/) | Builds a family screen time plan by child age, with clear rules, device-free zones and times, content choices, parental controls and a family agreement the children help write. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-solve-cat-behavior-problem](../capabilities/life/family/hodios-solve-cat-behavior-problem/) | Plans how to solve a cat behaviour problem such as litter avoidance, scratching or night waking, starting with a vet check for medical causes. Use when a cat does something hard to live with. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-streamline-school-mornings](../capabilities/life/family/hodios-streamline-school-mornings/) | Streamlines school-day mornings with a backwards timed schedule, a night-before routine, picture or word checklists per child and specific fixes for the household's bottlenecks. | hermes-hq/hodios-dist | CC0-1.0 |
 | [hodios-support-anxious-child](../capabilities/life/family/hodios-support-anxious-child/) | Helps a parent support an anxious child with validation, a ladder of gradual brave steps, scripts for hard moments, cutting back on accommodation, and signs it is time for professional help. | hermes-hq/hodios-dist | CC0-1.0 |

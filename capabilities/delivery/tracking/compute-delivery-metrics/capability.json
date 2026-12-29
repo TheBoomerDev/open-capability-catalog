@@ -1,0 +1,92 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "compute-delivery-metrics",
+  "version": "1.0.0",
+  "name": "Compute delivery metrics from a list of deployments",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "dora",
+    "deployments",
+    "lead-time",
+    "failure-rate",
+    "metrics"
+  ],
+  "related": [
+    "measure-an-engineering-team"
+  ],
+  "tool": {
+    "usage": "DEPLOYMENTS.csv [--service COLUMN]",
+    "sample": [
+      "deployments.csv"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular métricas de entrega de una lista de despliegues",
+      "purpose": "Calcula las cinco métricas DORA de cada servicio a partir de un CSV de despliegues: plazo, frecuencia, tasa de fallos, recuperación y retrabajo, con cuántos casos hay detrás. Métricas de ingeniería sin comprar una plataforma, comparar antes y después de un cambio."
+    }
+  },
+  "family": {
+    "purpose": "Computes the five DORA metrics of each service from a CSV of deployments: lead time, frequency, change fail rate, recovery and rework, with how many cases there are behind each. Use it for engineering metrics with no platform to buy, or before and after a change (DORA metrics, change failure rate).",
+    "inputs": [
+      "A CSV with a row per deployment: committed, deployed, failed, restored, unplanned and service"
+    ],
+    "outputs": [
+      "Per service: frequency, lead time, failures, recovery and rework"
+    ],
+    "exclusions": [
+      "Figures by person",
+      "Comparing teams with each other"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

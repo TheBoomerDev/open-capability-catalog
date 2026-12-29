@@ -67,6 +67,12 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
     Three questions had no good answer in any of them, and were written here: taking data out of documents without losing where each one comes from (`extract-data-with-its-source` and the tool `check-quotes`), recognising an intrusion run by agents (`detect-agent-run-intrusions`), and knowing whether a new version breaks what search engines see (the tool `compare-page-signals`).
 
+13. **The jobs with nothing**: on 29 December 2026, once the candidates of the 1,070 jobs had been read, 35 had none. They were looked for by their words in the code of GitHub (947 skills), in the whole of the 19 repositories that came up (2,965 different ones) and in what had been scanned before. Nine jobs were solved that way, with 26 skills from five sources, three of them new: PLC programming (`SmailG/plc-programming`), building information (`chuongmep/bim-skills`) and the risks of a DeFi protocol (`Maxrall-Inc/nexrall-skills`).
+
+    For the other 26 a method was written, from planning a drone flight to deploying AI at a customer, with official sources wherever there are rules or figures. Where something could be calculated, a program does it: setting out tiles, condensation on a wall, a survey with a drone, events of unknown hour, delivery metrics and Spanish phonetics.
+
+    Two skills were left out at the last moment, for writing the report of an operation and the instructions on leaving hospital: when nobody had said it, they filled in “no complications” and “minimal bleeding”. `write-an-operative-note` was written with the opposite rule: what has not been said is asked.
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -118,6 +124,8 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | Rules and decoys against attacks run by AI agents, MIT | It holds no `SKILL.md`. `detect-agent-run-intrusions` was written around it and three reports |
 | [officecli/officecli](https://github.com/officecli/officecli), [HKUDS/AgentPilot](https://github.com/HKUDS/AgentPilot), [Tencent/teamai-cli](https://github.com/Tencent/teamai-cli), [aws/context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator), [NVlabs/nanolize](https://github.com/NVlabs/nanolize), [stevesolun/ctx](https://github.com/stevesolun/ctx) | Programs for documents, experiments, teams, ontologies and small libraries | The program is closed, or the skill only installs it, or it works on one deployed service, or it routes a catalogue of its own |
 | [serverpod/serverpod](https://github.com/serverpod/serverpod) | Eleven skills for its server, until December 2026 in the catalogue as BSD-3-Clause | Their package is under the Server Side Public License, which is not an open licence |
+| [gethamster/skills](https://github.com/gethamster/skills) | 603 skills on product, agents and engineering at the customer, MIT | 492 of them advertise its product inside the instructions |
+| [rinaldofesta/cto-os-skills](https://github.com/rinaldofesta/cto-os-skills), [DungGramer/recovery-storage](https://github.com/DungGramer/recovery-storage), [Quegenx/agent-skills](https://github.com/Quegenx/agent-skills), [jneb170/Authority.Records](https://github.com/jneb170/Authority.Records) | Engineering metrics, rescuing disks, keyword research and crime analysis | Without a licence that allows them to be shared |
 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Automated intrusion, Apache-2.0 | Offensive: out of scope |
 | kelvin, exxperts, cube, trufflehog, rscode, t3code, werk, Agensh, auto-ontology and others of the two lists | Applications and tools | Their skills serve to maintain their own repository, they are test data, or they were already here from the original |
 | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog/tree/ontology), branch `ontology` | Data catalogue that serves the meaning of its tables to agents, Apache-2.0 | A server: it holds no skill for whoever uses it. Its two layers, one learned and one certified, went to `design-ontology` |
