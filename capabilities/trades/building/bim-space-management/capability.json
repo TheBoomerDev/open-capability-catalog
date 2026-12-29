@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-space-management",
+ "version": "1.0.0",
+ "name": "space-management",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/operations/skills/space-management/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manages space data from BIM for operations - space ids, classification and coding, department and cost-centre allocation, a space inventory script that totals IFC space areas with their net or gross basis and finds duplicate numbers and missing or zero areas (issues JSON for BCF), space data from Revit rooms or IFC spaces into CAFM/IWMS, occupancy and utilisation analysis with a script (frequency, occupancy, utilisation, P90 peak per space type), stacking and blocking plans, move management, privacy of occupancy data, and keeping space data current. Use when the user builds a space inventory from a model, reports space by department or zone for operations, analyses space utilisation or sensor occupancy, or plans moves and consolidation. Not for measurement standards and design-stage area schedules (see area-calculation), asset data (see fm-asset-data) or COBie worksheets (see cobie-handover).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for measurement standards and design-stage area schedules (see area-calculation), asset data (see fm-asset-data) or COBie worksheets (see cobie-handover)."
+  ]
+ },
+ "semantics": [
+  "plugins/operations/skills/space-management/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/operations/skills/space-management/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/operations/skills/space-management/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/operations/skills/space-management/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/operations/skills/space-management/SKILL.md"
+ }
+}

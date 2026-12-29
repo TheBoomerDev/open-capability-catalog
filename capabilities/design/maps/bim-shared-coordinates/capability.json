@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-shared-coordinates",
+ "version": "1.0.0",
+ "name": "shared-coordinates",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/modeling/skills/shared-coordinates/SKILL.md"
+ },
+ "family": {
+  "purpose": "Sets up and checks one coordinate system across all models and tools. Use when federated models do not line up, a model sits far from the origin, the user writes the BEP coordinate strategy (EPSG, survey point, project base point, true north, height datum), acquires or publishes coordinates in Revit, writes IfcMapConversion on export, or makes a coordination marker model. Not for unit or scale errors in one exchange (cad-interop), CRS transforms and GIS (gis-bim) or Revit API coordinate code (revit-api).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for unit or scale errors in one exchange (cad-interop), CRS transforms and GIS (gis-bim) or Revit API coordinate code (revit-api)."
+  ]
+ },
+ "semantics": [
+  "plugins/modeling/skills/shared-coordinates/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modeling/skills/shared-coordinates/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modeling/skills/shared-coordinates/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modeling/skills/shared-coordinates/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modeling/skills/shared-coordinates/SKILL.md"
+ }
+}

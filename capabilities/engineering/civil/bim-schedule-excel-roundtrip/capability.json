@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-schedule-excel-roundtrip",
+ "version": "1.0.0",
+ "name": "schedule-excel-roundtrip",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/data/skills/schedule-excel-roundtrip/SKILL.md"
+ },
+ "family": {
+  "purpose": "Export Revit schedules and element data to Excel and import edits back safely - approaches (schedule export to TXT, Dynamo, pyRevit, commercial tools, Revit MCP tools), UniqueId or ElementId as the key column, type vs instance parameters, read-only and calculated fields, units and number formats, Yes/No and empty values, data validation lists, locked key columns, change log, dry run with diff before writing, transactions per batch and re-export to verify. Use when the user wants to edit Revit parameters in Excel and bring the values back, or builds such a tool. Not for workbook design in general (spreadsheet-builder) or schedule layout inside Revit (revit-documentation).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for workbook design in general (spreadsheet-builder) or schedule layout inside Revit (revit-documentation)."
+  ]
+ },
+ "semantics": [
+  "plugins/data/skills/schedule-excel-roundtrip/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/data/skills/schedule-excel-roundtrip/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/data/skills/schedule-excel-roundtrip/SKILL.md",
+  "plugins/data/skills/schedule-excel-roundtrip/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run. Export and import steps need Autodesk Revit (with Dynamo, pyRevit or a Revit MCP server)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/data/skills/schedule-excel-roundtrip/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/data/skills/schedule-excel-roundtrip/SKILL.md"
+ }
+}

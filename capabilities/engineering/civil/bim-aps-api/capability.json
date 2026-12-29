@@ -1,0 +1,96 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-aps-api",
+ "version": "1.0.0",
+ "name": "aps-api",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/programming/skills/aps-api/SKILL.md"
+ },
+ "family": {
+  "purpose": "Programs Autodesk Platform Services (APS, formerly Forge): OAuth tokens (2-legged, 3-legged, Secure Service Accounts), Developer Hub and Free/Paid tier limits, Data Management and OSS uploads, Model Derivative (SVF2, manifest, properties), the Viewer, Forma (ACC) and BIM 360 APIs, the AEC Data Model GraphQL API, the Automation API (Design Automation) for Revit and AutoCAD, and webhooks. Includes aps.py, a dependency-free CLI for tokens, hubs, uploads, translations, properties, issues, work items and webhooks. Use when the user mentions APS, Forge, developer.api.autodesk.com, a URN, SVF2, the Viewer, Forma or ACC API, BIM 360 API, Design Automation or Automation API, or gets 401, 403, 429 or \"client credentials are invalid\" from Autodesk cloud APIs. Not for desktop Revit add-ins (see revit-api) or Navisworks plug-ins (see navisworks-api).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for desktop Revit add-ins (see revit-api) or Navisworks plug-ins (see navisworks-api)."
+  ]
+ },
+ "semantics": [
+  "plugins/programming/skills/aps-api/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/programming/skills/aps-api/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/programming/skills/aps-api/SKILL.md",
+  "plugins/programming/skills/aps-api/references/aec-data-model.md",
+  "plugins/programming/skills/aps-api/references/auth.md",
+  "plugins/programming/skills/aps-api/references/data-management.md",
+  "plugins/programming/skills/aps-api/references/design-automation.md",
+  "plugins/programming/skills/aps-api/references/forma-acc.md",
+  "plugins/programming/skills/aps-api/references/model-derivative.md",
+  "plugins/programming/skills/aps-api/references/resources.md",
+  "plugins/programming/skills/aps-api/references/viewer.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "env-aps-token",
+   "description": "Environment variable `APS_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run. Needs an APS app (client ID and secret) and network access to Autodesk Platform Services."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/programming/skills/aps-api/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "env-aps-token",
+   "resolved_by": "requirement:env-aps-token"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/programming/skills/aps-api/SKILL.md"
+ }
+}

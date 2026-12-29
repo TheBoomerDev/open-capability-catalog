@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-clash-detection",
+ "version": "1.0.0",
+ "name": "clash-detection",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/coordination/skills/clash-detection/SKILL.md"
+ },
+ "family": {
+  "purpose": "Run clash detection on IFC models with IfcOpenShell - hard (intersection) clashes, clearance (soft) clashes and duplicate elements, within one model or across federated discipline models, plus a federation check that the models share one origin, map conversion and storey levels. Outputs a table, raw JSON or bim-skills issues JSON for triage and BCF. Use when the user asks to find clashes, collisions, interferences, overlaps or duplicates in .ifc files, to check MEP against structure, to federate or align models, or to run a clash matrix without Navisworks. Not for Navisworks Clash Detective or NWD/NWC files (navisworks-clash), ACC Model Coordination clashes (aps-api), planning which tests and tolerances to use (clash-matrix), or grouping and assigning results (clash-triage).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Navisworks Clash Detective or NWD/NWC files (navisworks-clash), ACC Model Coordination clashes (aps-api), planning which tests and tolerances to use (clash-matrix), or grouping and assigning results (clash-triage)."
+  ]
+ },
+ "semantics": [
+  "plugins/coordination/skills/clash-detection/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/coordination/skills/clash-detection/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/coordination/skills/clash-detection/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/coordination/skills/clash-detection/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/coordination/skills/clash-detection/SKILL.md"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-ids-authoring",
+ "version": "1.0.0",
+ "name": "ids-authoring",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/data/skills/ids-authoring/SKILL.md"
+ },
+ "family": {
+  "purpose": "Writes buildingSMART IDS (Information Delivery Specification, .ids) files that define machine-checkable information requirements - applicability and requirement facets for entity, attribute, property, classification, material and partOf, with value restrictions (pattern, enumeration, range), and lints an IDS for unknown entities, non-standard Psets and wrong datatypes. Use when the user wants to turn EIR/LOIN requirements or a property checklist into an IDS, edit, review or fix an IDS file, or explain what an IDS specification checks. Not for running an IDS against a model (ids-validation) or JSON property checklists (parameter-completeness).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for running an IDS against a model (ids-validation) or JSON property checklists (parameter-completeness)."
+  ]
+ },
+ "semantics": [
+  "plugins/data/skills/ids-authoring/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/data/skills/ids-authoring/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/data/skills/ids-authoring/SKILL.md",
+  "plugins/data/skills/ids-authoring/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/data/skills/ids-authoring/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/data/skills/ids-authoring/SKILL.md"
+ }
+}

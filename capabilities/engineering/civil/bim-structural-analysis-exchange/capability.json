@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-structural-analysis-exchange",
+ "version": "1.0.0",
+ "name": "structural-analysis-exchange",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/analysis/skills/structural-analysis-exchange/SKILL.md"
+ },
+ "family": {
+  "purpose": "Exchanges structural models between BIM and analysis software without losing or corrupting data - physical vs analytical model, preparing the Revit analytical model (nodes, alignment, releases, supports, loads), routes (Robot, ETABS, SAP2000 and SAFE via CSiXRevit, midas, Dlubal RFEM, Tekla Structural Designer, SCIA, SAF, IFC structural analysis entities, Speckle), what each route loses, section and material mapping, round-tripping changes, and a script that counts and compares IFC analysis models (members, supports, loads, sections, materials, node positions). Use when the user sends a structural model to analysis software, brings analysis changes back to Revit or Tekla, fixes a broken analytical model, or checks an exchange. Not for structural design checks, detailing (tekla-structures) or Speckle setup (speckle).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for structural design checks, detailing (tekla-structures) or Speckle setup (speckle)."
+  ]
+ },
+ "semantics": [
+  "plugins/analysis/skills/structural-analysis-exchange/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/analysis/skills/structural-analysis-exchange/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/analysis/skills/structural-analysis-exchange/SKILL.md",
+  "plugins/analysis/skills/structural-analysis-exchange/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/analysis/skills/structural-analysis-exchange/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/analysis/skills/structural-analysis-exchange/SKILL.md"
+ }
+}

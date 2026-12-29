@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-cost-estimation",
+ "version": "1.0.0",
+ "name": "cost-estimation",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/construction/skills/cost-estimation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Builds BIM-based cost estimates (5D) that can be traced and updated - estimate classes by project maturity, linking model quantities to cost items and unit rates, rate build-up (labour, material, plant, overheads, profit), currency and price base date, escalation by index, risk-based contingency (P50/P80), a script that prices a takeoff CSV with a rates CSV (ambiguous numbers, zero and stale rates, mixed currencies flagged), adds percentage lines and compares estimate revisions, and a cost report with assumptions. Use when the user prepares or reviews a cost estimate from model quantities, sets up 5D, compares design options by cost, or tracks cost changes between model revisions. Not for extracting quantities (see quantity-takeoff), lifecycle or maintenance costs (see maintenance-planning), cost dashboards (see powerbi-bim) or investment or financial advice.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for extracting quantities (see quantity-takeoff), lifecycle or maintenance costs (see maintenance-planning), cost dashboards (see powerbi-bim) or investment or financial advice."
+  ]
+ },
+ "semantics": [
+  "plugins/construction/skills/cost-estimation/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/construction/skills/cost-estimation/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/construction/skills/cost-estimation/SKILL.md",
+  "plugins/construction/skills/cost-estimation/references/resources.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/construction/skills/cost-estimation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/construction/skills/cost-estimation/SKILL.md"
+ }
+}

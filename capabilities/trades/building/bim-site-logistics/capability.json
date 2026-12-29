@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-site-logistics",
+ "version": "1.0.0",
+ "name": "site-logistics",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/construction/skills/site-logistics/SKILL.md"
+ },
+ "family": {
+  "purpose": "Plans construction site logistics with a site model - site layout by phase (hoarding, gates, access roads, laydown, site offices, welfare), tower and mobile crane selection, a script that checks each element's lift radius, weight and hook height against the crane load chart (minimum radius, luffing and mobile charts, critical-lift threshold, per-material density, BCF-ready issues), wind and sail-area limits, hoists, deliveries and just-in-time staging, temporary works, safety zones and pedestrian routes, and checking the plan in 3D and 4D. Use when the user prepares a site logistics plan, places cranes or laydown areas, checks crane reach and lifting loads against the model, compares tower, luffing or mobile crane options, or reviews site layout changes by phase. Not for permanent design (see the modeling plugin), the construction schedule logic (see 4d-scheduling) or designing lifting plans and crane foundations (competent engineers).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for permanent design (see the modeling plugin), the construction schedule logic (see 4d-scheduling) or designing lifting plans and crane foundations (competent engineers)."
+  ]
+ },
+ "semantics": [
+  "plugins/construction/skills/site-logistics/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/construction/skills/site-logistics/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/construction/skills/site-logistics/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/construction/skills/site-logistics/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/construction/skills/site-logistics/SKILL.md"
+ }
+}

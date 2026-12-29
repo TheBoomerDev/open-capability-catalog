@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-revit-model-health",
+ "version": "1.0.0",
+ "name": "revit-model-health",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/modeling/skills/revit-model-health/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audits, scores and cleans Revit models, with a script that summarises the warnings HTML export. Use when a Revit model is slow, large, crashes or syncs badly, before a milestone or handover, when the user asks for a Revit model audit, compares warnings before and after a clean-up, finds imported CAD or in-place families, or maintains the central model (audit, compact, purge). Not for IFC model checks (model-health-check), modelling rules (revit-modeling) or template content (template-setup).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for IFC model checks (model-health-check), modelling rules (revit-modeling) or template content (template-setup)."
+  ]
+ },
+ "semantics": [
+  "plugins/modeling/skills/revit-model-health/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modeling/skills/revit-model-health/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modeling/skills/revit-model-health/SKILL.md",
+  "plugins/modeling/skills/revit-model-health/references/resources.md",
+  "plugins/modeling/skills/revit-model-health/references/thresholds.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "Scripts need uv and Python 3.10+; dependencies install on first run. Audit steps need Autodesk Revit; the script reads exported warnings without it."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modeling/skills/revit-model-health/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modeling/skills/revit-model-health/SKILL.md"
+ }
+}
