@@ -33,7 +33,6 @@ PREFIX = {"Agents365-ai": "agents365", "K-Dense-AI": "k-dense", "Orchestra-Resea
              "alchaincyf": "huashu", "honeycombio": "honeycomb", "ollygarden": "otel", "sybil-solutions": "sybil", "tt-a1i": "tt"}
 MAX_FILES, MAX_FILE, MAX_TOTAL = 450, 10 * 2**20, 20 * 2**20
 ENV_VAR = re.compile(r"\b([A-Z][A-Z0-9]*_(?:API_KEY|API_TOKEN|TOKEN|SECRET_KEY|ACCESS_KEY))\b")
-NAMED = re.compile(r"(?<![\w./-])(?:skills/)?([\w.-]+)/SKILL\.md|`/?([a-z0-9]+(?:-[a-z0-9]+)+)`")  # a single word in quotes is often just a word
 REFERENCE = re.compile(r"\]\(<?([^)>\s#]+)|`((?:\.\./)+[\w./-]+)`|\$\{?CLAUDE_PLUGIN_ROOT\}?/([\w./-]+)|\s((?:\.\./)+[\w./-]+\.\w+)")
 BINARY = (".exe", ".dll", ".so", ".dylib", ".pyc", ".jar")
 TEXT = (".md", ".txt", ".sh", ".py", ".js", ".ts", ".mjs", ".json", ".yaml", ".yml", ".toml", ".ps1")
@@ -178,19 +177,6 @@ def nearest_licence(repo, path):
         folder = posixpath.dirname(folder)
 
 
-def siblings_named(head, text):
-    """The names in a text that can be those of other skills it sends to without a link: `other/SKILL.md`, the name in quotes (`fix-a-leak`)
-    or `related_skills` in its frontmatter. Whoever calls keeps the ones that exist in the same source."""
-    found, queue = {a or b for a, b in NAMED.findall(text)}, [head]
-    while queue:
-        for k, v in queue.pop().items():
-            if isinstance(v, dict):
-                queue.append(v)
-            elif k in ("related_skills", "related-skills") and isinstance(v, list):
-                found |= {str(x) for x in v}
-    return found
-
-
 def exclusions(desc):
     sentences = re.split(r"(?<=[.!?])\s+", desc)
     return [f.strip() for f in sentences if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
@@ -252,7 +238,7 @@ def build(repo_name, s, folder, reviewed):
     prov = s.get("prefix") or PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
     repo = Repository(folder, s["commit"])
     m = {"repository": f"https://github.com/{repo_name}", "commit": s["commit"], "files": {}, "skills": {}}
-    ids, cited, by_name, sends = {}, {}, {}, {}
+    ids, cited, by_name = {}, {}, {}
     for name, path in s["skills"].items():
         try:
             if path not in repo.tree:
@@ -311,14 +297,11 @@ def build(repo_name, s, folder, reviewed):
             rejections.append(f"{repo_name} {name}: {e}")
             continue
         ids[path] = by_name[name] = cid
-        sends[cid] = siblings_named(head, texts[path])
         m["files"].update(files)
         m["skills"][cid] = {"license": lic, "basis": basis, **({"declared": declared[:160]} if declared and declared != license_ else {}), "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
-    called = {**{posixpath.basename(posixpath.dirname(p)): cid for p, cid in ids.items()}, **by_name}
     for cid, e in m["skills"].items():
         own_name = decls[cid]["name"]
         rel = {ids[p] for p in e["files"] if p in ids} | {by_name[n] for n in cited[own_name] if n in by_name}
-        rel |= {called[x] for x in sends[cid] if x in called}
         rel -= {cid}
         if rel:
             decls[cid]["related"] = sorted(rel)

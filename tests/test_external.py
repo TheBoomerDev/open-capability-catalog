@@ -177,21 +177,13 @@ class Filter(unittest.TestCase):
             self.assertEqual(imp.nearest_licence(r, skill + "/SKILL.md"), licence)
         self.assertIsNone(imp.nearest_licence(self.repo({"s/SKILL.md": "x"}), "s/SKILL.md"))
 
-    def test_a_sibling_named_without_a_link_is_related(self):
-        skill = "---\nname: %s\ndescription: Does one thing, described with enough words to pass.\n%s---\n%s"
+    def test_a_notice_can_be_of_one_skill(self):
         mit = (imp.ROOT / "LICENSE").read_text("utf-8").split("\nEND OF TERMS")[0]
-        r = self.repo({"LICENSE": mit,
-                       "skills/a/SKILL.md": skill % ("a", "metadata:\n  kit:\n    related_skills: [c, absent]\n", "Resolve it as in `base/SKILL.md`, not as in x/base/SKILL.md.bak"),
-                       "skills/base/SKILL.md": skill % ("base", "", "x"), "skills/c/SKILL.md": skill % ("c", "", "Measure it with `take-size`, on `base` and `no-such`"),
-                       "skills/take-size/SKILL.md": skill % ("take-size", "", "x")})
-        s = {"commit": "HEAD", "license": "MIT", "prefix": "kit", "notices": {"c": "It writes outside the project."},
-             "skills": {n: f"skills/{n}/SKILL.md" for n in ("a", "base", "c", "take-size")}}
+        r = self.repo({"LICENSE": mit, **{f"skills/{n}/SKILL.md": f"---\nname: {n}\ndescription: Does one thing, described with enough words to pass.\n---\nx" for n in "ab"}})
+        s = {"commit": "HEAD", "license": "MIT", "prefix": "kit", "notices": {"b": "It writes outside the project."}, "skills": {n: f"skills/{n}/SKILL.md" for n in "ab"}}
         _, decls, no = imp.build("who/kit", s, r.git[2], set())
         self.assertEqual(no, [])
-        self.assertEqual(decls["kit-a"]["related"], ["kit-base", "kit-c"])
-        self.assertNotIn("related", decls["kit-base"])
-        self.assertEqual(decls["kit-c"]["related"], ["kit-take-size"])
-        self.assertIn("It writes outside the project.", decls["kit-c"]["limits"]["effects"])
+        self.assertIn("It writes outside the project.", decls["kit-b"]["limits"]["effects"])
         self.assertNotIn("It writes outside the project.", decls["kit-a"]["limits"]["effects"])
 
     def test_signals(self):

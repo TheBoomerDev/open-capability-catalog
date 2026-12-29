@@ -21,8 +21,9 @@ KEEP = {**dict.fromkeys(("server/discover", "tools/list", "prompts/list", "resou
         **dict.fromkeys(("resources/list", "skills/list"), {"ttlMs": 0, "cacheScope": "private"})}
 
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
-# Not read-only: they copy the Savia base to the workspace and, on a new version, replace or remove the files nobody changed.
-PREPARES = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False}
+# Not read-only: they copy the Savia base to the workspace, the first time and after an update. Nothing of the person is lost: what
+# they replace or remove there came with the base and nobody has changed it.
+PREPARES = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 LOADS = {**PREPARES, "openWorldHint": True}  # and download external Capabilities from GitHub
 TEXT = {"type": "string"}
 TOOLS = [

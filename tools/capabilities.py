@@ -959,7 +959,7 @@ def summary():
     for c in index().values():
         tally[c.get("kind", "skill")] = tally.get(c.get("kind", "skill"), 0) + 1
     sources = sorted({c["remote"] for c in index().values() if c.get("remote")})
-    return "\n".join([f"Catalogue: {ROOT}", f"Confirmed external sources: {sum(map(confirmed, sources))} de {len(sources)}", f"Capabilities: {sum(tally.values())} ({', '.join(f'{k} {v}' for k, v in sorted(tally.items()))})",
+    return "\n".join([f"Catalogue: {ROOT}", f"Confirmed external sources: {sum(map(confirmed, sources))} of {len(sources)}", f"Capabilities: {sum(tally.values())} ({', '.join(f'{k} {v}' for k, v in sorted(tally.items()))})",
                       f"With a deterministic route written down: {sum(1 for c in index().values() if (c.get('determinism') or {}).get('tools'))}",
                       f"Savia: commit {st['commit'][:12]}", f"Workspace: {WORKSPACE}",
                       f"Files with local changes, not updated: {len(st['conflicts'])}", *[f"  {c}" for c in st["conflicts"][:20]]])
@@ -1169,10 +1169,15 @@ def connect(harness, project, guards=False):
 
     if guards:
         path = ".claude/settings.json" if harness == "claude" else ".codex/hooks.json"
+        # Without this, Claude Code lets the action through when the check hangs or cannot start. From its version 2.1.295.
+        strict = {"onFailure": "block"} if harness == "claude" else {}
         def add(d):
             groups = d.setdefault("hooks", {}).setdefault("PreToolUse", [])
             if "capabilities.py" not in json.dumps(groups):
                 groups.append({"matcher": "Bash", "hooks": [{"type": "command", "command": f"{cli} guard", "timeout": 60}]})
+            for h in (h for g in groups for h in g.get("hooks", []) if re.search(r"capabilities\.py\S* guard", h.get("command", ""))):
+                for k, v in strict.items():
+                    h.setdefault(k, v)  # one installed before gets it too; what the person has chosen stays
         write_json(project / path, add)
         facts.append(path)
     prepare_workspace()
@@ -1305,10 +1310,12 @@ def main():
                     sys.exit(2)
             try:
                 allowed, messages = guard(ev, o.every)
-            except (Failure, OSError, KeyError, EOFError):
+            except Failure:
                 raise
             except Exception as e:  # any code but 2 lets the action through, so a guardrail that cannot be read blocks
-                print(f"Error: the guardrails could not be evaluated: {e}", file=sys.stderr)
+                rules = Path(".claude/settings.json")
+                print(f"Error: the guardrails could not be evaluated, so nothing runs until a person repairs them: {type(e).__name__}: {e}\n"
+                      f"They are read from {WORKSPACE / rules}. The original is {POOL / rules}", file=sys.stderr)
                 sys.exit(2)
             if messages:
                 print("\n".join(messages), file=sys.stderr)
