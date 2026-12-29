@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "chuongmep",
+ "id": "bim-lod-loin-guide",
+ "version": "1.0.0",
+ "name": "lod-loin-guide",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/chuongmep/bim-skills",
+  "commit": "812aa405ef8714cc17eda793acc14ae312b0af58",
+  "path": "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+ },
+ "family": {
+  "purpose": "Explains Level of Development (VDCForum, formerly BIMForum, LOD 100-500 including LOD 250) and ISO 7817-1 Level of Information Need, and builds and checks element-by-stage LOD/LOIN matrices (CSV). Use when the user asks what a LOD number means (350 vs 300, whether 500 is more detail), compares LOD, LOI and LOG, sets geometry, property and document requirements per milestone, or writes a LOD/LOIN matrix for an EIR or BEP. Not for writing the EIR or BEP (eir-air-oir, bep-builder), IDS files (ids-authoring) or scan accuracy LOA (point-cloud-processing).",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for writing the EIR or BEP (eir-air-oir, bep-builder), IDS files (ids-authoring) or scan accuracy LOA (point-cloud-processing)."
+  ]
+ },
+ "semantics": [
+  "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "The matrix check script needs uv and Python 3.10+ (standard library only)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Standards and contracts decide: check the edition in force in your country and what the client asks for."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/modeling/skills/lod-loin-guide/SKILL.md"
+ }
+}

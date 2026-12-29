@@ -1,0 +1,96 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "estimate-when-events-happened",
+  "version": "1.0.0",
+  "name": "Estimate when events of unknown hour happened",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "aoristic",
+    "time-patterns",
+    "incidents",
+    "crime-analysis",
+    "weekly"
+  ],
+  "related": [
+    "analyse-crime-patterns",
+    "profile-table"
+  ],
+  "tool": {
+    "usage": "EVENTS.csv [--start COLUMN] [--end COLUMN] [--place COLUMN]",
+    "sample": [
+      "events.csv",
+      "--place",
+      "place"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Estimar cuándo ocurrieron hechos de hora desconocida",
+      "purpose": "Reparte robos, daños o averías que se descubren después por el intervalo en que pudieron ocurrir, y muestra los días y horas probables y los lugares que concentran más. Robos por horas, análisis aorístico, franjas horarias, vandalismo, averías que se encuentran por la mañana."
+    }
+  },
+  "family": {
+    "purpose": "Shares out thefts, damage or faults discovered later over the interval in which they may have happened, and shows the likely days and hours and the places that hold most. Use it for thefts by hour, aoristic analysis, hot times, vandalism, or breakdowns found in the morning.",
+    "inputs": [
+      "A CSV with the last moment at which all was well and the moment of discovery of each event"
+    ],
+    "outputs": [
+      "Table by day of the week and three-hour block, and the likeliest ones",
+      "How many are in the first three places"
+    ],
+    "exclusions": [
+      "Saying when one event happened: it only speaks of the whole",
+      "Naming suspects"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

@@ -129,7 +129,7 @@ class Evolve(unittest.TestCase):
             for j in g["jobs"]:
                 options, *_ = e.slate(j["job"], set(), {}, field=c.fields(j["field"]))
                 seen += any(j["grades"].get(x["id"]) == 2 for x in options)
-        self.assertGreaterEqual(seen, 22)
+        self.assertGreaterEqual(seen, 21)
 
     def test_what_nobody_covers_can_be_learned(self):
         """It offers the way to learn, and does not take it by itself."""

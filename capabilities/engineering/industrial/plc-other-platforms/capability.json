@@ -1,0 +1,70 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "SmailG",
+ "id": "plc-other-platforms",
+ "version": "1.0.0",
+ "name": "other-platforms",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/SmailG/plc-programming",
+  "commit": "78e9326f484c5c97a696aac21541a8e2a827b9fe",
+  "path": "skills/other-platforms/SKILL.md"
+ },
+ "family": {
+  "purpose": "Platform knowledge for Beckhoff TwinCAT 3 (.TcPOU/.TcDUT/.TcGVL/.TcIO XML with CDATA, pragmas/attributes, FB_init, __NEW, PLC++), CODESYS V3.5 (SP22, PLCopenXML and .export, File-Based Storage, Static Analysis SA/NC rules, scriptengine), ABB Freelance (DCS: .prt block export, whole-project Unicode .csv, .plc/.ple, Bulk Data Manager) plus ABB Automation Builder (AC500) and 800xA Control Builder M, and Rockwell Studio 5000 Logix Designer (L5X/L5K, RLL neutral text XIC/XIO/OTE/TON, v36 IEC mnemonic renames, AOIs, FBD_TIMER in ST). Also reading a CODESYS/Machine Expert binary `.project` without the IDE (ST text, object inventory, build identity with `info`, comparing two versions with `diff`, where a name is used with `xref`). Also decoding the fast-archive blocks of a Siemens WinCC Tag Logging segment (`TagCompressed.BinValues`) to CSV without WinCC, and reading a current WinCC Runtime tag without a second OPC session. Use when working with any of these tools or files. For Siemens PLCs (TIA Portal, S7) and Schneider use their dedicated skills.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/other-platforms/SKILL.md"
+ ],
+ "procedure": [
+  "skills/other-platforms/SKILL.md"
+ ],
+ "judgment": [
+  "skills/other-platforms/SKILL.md",
+  "skills/other-platforms/references/abb.md",
+  "skills/other-platforms/references/beckhoff-twincat.md",
+  "skills/other-platforms/references/codesys-project-files.md",
+  "skills/other-platforms/references/codesys.md",
+  "skills/other-platforms/references/rockwell-logix.md",
+  "skills/other-platforms/references/wincc-runtime-tags.md",
+  "skills/other-platforms/references/wincc-tag-logging-archive.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A PLC moves machines. Nothing goes to one without a simulation and somebody qualified beside it, and safety functions belong in certified hardware and programs."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/other-platforms/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/other-platforms/SKILL.md"
+ }
+}

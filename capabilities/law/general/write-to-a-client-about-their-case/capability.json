@@ -1,0 +1,107 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "write-to-a-client-about-their-case",
+ "version": "1.0.0",
+ "name": "Write to a client about their case",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "client-letter",
+  "advice",
+  "plain-language",
+  "lawyer",
+  "communication"
+ ],
+ "related": [
+  "check-law-in-force",
+  "count-working-days",
+  "mediate-a-dispute"
+ ],
+ "sources": [
+  {
+   "name": "ISO 24495-1:2023, Plain language",
+   "url": "https://www.iso.org/standard/78907.html",
+   "contributes": "The reader finds, understands and uses what they need",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Consejo General de la Abogacía Española",
+   "url": "https://www.abogacia.es/",
+   "contributes": "Duty to inform the client about viability, cost and progress",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in legal practice",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Escribir al cliente sobre su asunto",
+   "purpose": "Escribe la carta o el correo en que un abogado, asesor o gestor explica un asunto a su cliente para que pueda decidir: cómo está, opciones con coste, plazo y riesgo, qué se recomienda y qué hacer y cuándo. Carta al cliente, hoja de encargo, informe de situación, mala noticia, lenguaje claro."
+  }
+ },
+ "family": {
+  "purpose": "Writes the letter or email in which a lawyer, adviser or agent explains a matter to a client so that they can decide: where it stands, options with cost, time and risk, what is recommended, and what to do by when. Use it for a client letter, advice letter, case update, engagement or closing letter, bad news or plain legal language.",
+  "inputs": [
+   "The matter, with its papers and dates",
+   "Who the client is and what they already know",
+   "What the professional in charge recommends"
+  ],
+  "outputs": [
+   "Letter ready to be reviewed and signed",
+   "Table of options with total cost, time and risk",
+   "List of deadlines, with how they were worked out"
+  ],
+  "exclusions": [
+   "Giving legal advice instead of the professional",
+   "Letters to the other side"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "A deadline runs out before it can be reviewed: call first",
+   "The professional in charge has not decided what is recommended"
+  ],
+  "prohibitions": [
+   "Promising a result",
+   "Inventing facts, cases or figures"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

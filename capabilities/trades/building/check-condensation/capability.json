@@ -1,0 +1,101 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-condensation",
+  "version": "1.0.0",
+  "name": "Check whether damp is condensation",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "condensation",
+    "dew-point",
+    "mould",
+    "humidity",
+    "ventilation"
+  ],
+  "related": [
+    "diagnose-damp-and-cracks"
+  ],
+  "tool": {
+    "usage": "--air C --humidity % --surface C [--outside C %]",
+    "sample": [
+      "--air",
+      "20",
+      "--humidity",
+      "65",
+      "--surface",
+      "14",
+      "--outside",
+      "6",
+      "80"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar si una humedad es condensación",
+      "purpose": "Calcula el punto de rocío y la humedad pegada a una pared con tres lecturas, dice si ahí puede haber condensación o moho, cómo evitarlo y si abrir la ventana seca. Moho en las esquinas, ventanas mojadas, puente térmico, ventilar."
+    }
+  },
+  "family": {
+    "purpose": "Works out the dew point and the humidity right at a wall from three readings, says whether condensation or mould can form there, how to avoid it and whether opening the window dries. Use it for mould in corners, wet windows, cold bridges or ventilation (dew point, relative humidity).",
+    "inputs": [
+      "Temperature and humidity of the room, and temperature of the wall"
+    ],
+    "outputs": [
+      "Dew point, humidity at the wall and what it means",
+      "Limit of humidity or of temperature so that mould does not grow"
+    ],
+    "exclusions": [
+      "Leaks and rising damp: it only confirms or rules out condensation",
+      "Moisture inside the wall"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

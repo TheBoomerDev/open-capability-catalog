@@ -1,0 +1,102 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "plan-a-drone-survey",
+  "version": "1.0.0",
+  "name": "Work out a drone survey",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "drone",
+    "photogrammetry",
+    "gsd",
+    "overlap",
+    "mapping"
+  ],
+  "related": [
+    "plan-a-drone-flight"
+  ],
+  "tool": {
+    "usage": "--area LxW --sensor WxH --image WxH --focal MM (--gsd CM | --height M) [--front %] [--side %] [--speed M/S]",
+    "sample": [
+      "--area",
+      "300x180",
+      "--sensor",
+      "13.2x8.8",
+      "--image",
+      "5472x3648",
+      "--focal",
+      "8.8",
+      "--gsd",
+      "2"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Calcular un vuelo fotográfico con dron",
+      "purpose": "Calcula altura, pasadas, fotos, tiempo y baterías para fotografiar una zona desde un dron con el detalle y el solape que se quieren. Cartografía, ortofoto, fotogrametría, medir un terreno; GSD, solape longitudinal y lateral."
+    }
+  },
+  "family": {
+    "purpose": "Works out height, passes, photos, time and batteries to photograph an area from a drone with the detail and overlap wanted. Use it for mapping, orthophotos, photogrammetry or measuring a site (ground sampling distance, GSD, front and side overlap).",
+    "inputs": [
+      "Size of the area, and sensor, image and focal length of the camera",
+      "Detail wanted in cm per pixel, or height"
+    ],
+    "outputs": [
+      "Height or detail, passes, photos, minutes and batteries"
+    ],
+    "exclusions": [
+      "Whether the flight is allowed: `plan-a-drone-flight`",
+      "Terrain with much slope"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

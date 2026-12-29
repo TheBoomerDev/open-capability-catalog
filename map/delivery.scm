@@ -1,5 +1,5 @@
 # Product and delivery
-> bac9ce33d56f | 395 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
+> 42b7751d580f | 397 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
 
 ## delivery/discovery (65) — Discovery and research with users
 test-a-prototype-with-people — Plans, runs and reads a usability test with a physical or digital prototype: what is to be decided, who…
@@ -22,11 +22,13 @@ savia-command-sprint-retro — Generates the retrospective template with the spr
 savia-skill-pbi-decomposition — Breaks a PBI or user story down into tasks and estimates the hours.
 savia-skill-azure-devops-queries — WIQL queries, work item updates and sprint data in Azure DevOps.
 count-working-days — Counts the working days between two dates, or finds the date a number of working days away, leaving out…
-## delivery/tracking (25) — Status, metrics and reports
+## delivery/tracking (27) — Status, metrics and reports
 savia-skill-time-tracking-report — Generates hours reports in Excel or Word.
 savia-command-kpi-dashboard — Shows the full dashboard with every KPI defined for the team.
 savia-skill-weekly-report — Generates the project's weekly status report.
 savia-skill-executive-reporting — Generates a multi-project executive report for management.
+measure-an-engineering-team — Chooses and reads the measures of a software team: DORA delivery metrics, flow, a survey and business…
+compute-delivery-metrics — Computes the five DORA metrics of each service from a CSV of deployments: lead time, frequency, change fail…
 ## delivery/portfolio (28) — Projects, portfolio and risk
 savia-skill-capacity-planning — Calculates team capacity for a sprint or period.
 savia-command-risk-log — Structured project risk register with likelihood, impact, mitigation and risk burndown.

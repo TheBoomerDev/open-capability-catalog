@@ -1,0 +1,107 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "analyse-crime-patterns",
+ "version": "1.0.0",
+ "name": "Analyse where and when incidents repeat",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "crime-analysis",
+  "hot-spots",
+  "problem-oriented",
+  "prevention",
+  "police"
+ ],
+ "related": [
+  "estimate-when-events-happened",
+  "profile-table",
+  "run-a-police-procedure"
+ ],
+ "sources": [
+  {
+   "name": "Crime Analysis for Problem Solvers in 60 Small Steps (Clarke and Eck)",
+   "url": "https://popcenter.asu.edu/sites/g/files/litvpz3631/files/crime_analysis_for_problem_solvers_in_60_small_steps_2016_revision.pdf",
+   "contributes": "Concentration, repetition, triangle, response and assessment",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Ratcliffe, Aoristic analysis, 2000",
+   "url": "https://doi.org/10.1080/136588100424963",
+   "contributes": "Sharing out an event of unknown hour over its interval",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in crime prevention",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Analizar dónde y cuándo se repiten los delitos",
+   "purpose": "Estudia los incidentes denunciados en un municipio, un campus o una cadena de tiendas para encontrar qué se repite (lugar, hora, víctima, objeto), por qué ahí y una respuesta que quite la oportunidad, comprobando si funcionó. Análisis delictivo, puntos calientes, robos por horas, plan de seguridad."
+  }
+ },
+ "family": {
+  "purpose": "Studies the incidents reported in a town, a campus or a chain of shops to find what repeats (place, time, victim, object), why there, and a response that removes the opportunity, checking whether it worked. Use it for crime analysis, hot spots, repeat victimisation, problem-oriented policing, SARA, thefts by hour or a security plan. It does not predict who.",
+  "inputs": [
+   "Incidents with place, start, end and type, without names",
+   "Changes in patrols, codes or timetables",
+   "Who runs the places"
+  ],
+  "outputs": [
+   "The problem, narrow, with how many cases",
+   "Repeated places, hours and victims, with their limits",
+   "Response, measure and comparison"
+  ],
+  "exclusions": [
+   "Investigating a crime or a person",
+   "Predicting who will offend"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The data name people and nobody has authorised it",
+   "Somebody is in danger now: the emergency services"
+  ],
+  "prohibitions": [
+   "Using origin, religion or profile",
+   "Publishing data that point to a home"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

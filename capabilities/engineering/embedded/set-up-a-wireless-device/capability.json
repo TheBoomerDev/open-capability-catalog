@@ -1,0 +1,106 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "set-up-a-wireless-device",
+ "version": "1.0.0",
+ "name": "Set up Bluetooth or Wi-Fi on a device",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "ble",
+  "wifi",
+  "provisioning",
+  "firmware",
+  "iot"
+ ],
+ "related": [
+  "esp32-security-and-provisioning",
+  "build-reproducible-firmware",
+  "design-electronic-circuit"
+ ],
+ "sources": [
+  {
+   "name": "ESP-IDF: Unified Provisioning",
+   "url": "https://docs.espressif.com/projects/esp-idf/en/v5.3.6/esp32c6/api-reference/provisioning/provisioning.html",
+   "contributes": "Transports, their price in memory and experience, and security schemes",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "ETSI EN 303 645",
+   "url": "https://www.etsi.org/deliver/etsi_en/303600_303699/303645/",
+   "contributes": "No universal default passwords, and secrets stored securely",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in embedded engineering",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Configurar Bluetooth o wifi en un dispositivo",
+   "purpose": "Elige entre Bluetooth de bajo consumo, wifi y otros para un dispositivo, y diseña cómo recibe la clave de la red, se empareja, se reconecta, ahorra batería y se prueba su alcance. BLE, GATT, aprovisionamiento, SoftAP, ESP32, nRF52, producto conectado que no se deja configurar."
+  }
+ },
+ "family": {
+  "purpose": "Chooses between Bluetooth Low Energy, Wi-Fi and others for a device, and designs how it receives the network key, pairs, reconnects, saves battery and is tested for range. Use it for BLE, GATT, provisioning, pairing, SoftAP, ESP32, nRF52, advertising interval, RSSI or a connected product that customers cannot set up.",
+  "inputs": [
+   "What it sends, how often and how far",
+   "Power source and life expected",
+   "Who sets it up and with what phone"
+  ],
+  "outputs": [
+   "Radio chosen, with its energy sum",
+   "Provisioning flow with its errors",
+   "Plan of tests with what each one must meet"
+  ],
+  "exclusions": [
+   "Designing the antenna or certifying the radio",
+   "Attacking devices of others"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It opens or stops something that can hurt: a safety channel that does not depend on the radio"
+  ],
+  "prohibitions": [
+   "A default password common to all units",
+   "Keys or tokens in the log"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

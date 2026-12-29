@@ -1,0 +1,112 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "plan-a-drone-flight",
+ "version": "1.0.0",
+ "name": "Plan a drone flight",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "drone",
+  "uas",
+  "easa",
+  "airspace",
+  "checklist"
+ ],
+ "related": [
+  "plan-a-drone-survey",
+  "trade-remote-sensing-technician"
+ ],
+ "sources": [
+  {
+   "name": "Open category (EASA)",
+   "url": "https://www.easa.europa.eu/en/the-agency/faqs/open-category",
+   "contributes": "Subcategories, classes and limits",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Regulation (EU) 2019/947",
+   "url": "https://eur-lex.europa.eu/eli/reg_impl/2019/947/oj",
+   "contributes": "Rules and procedures for unmanned aircraft",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "UAS geographical zones (AESA)",
+   "url": "https://www.seguridadaerea.gob.es/es/ambitos/drones/zonas-geograficas-de-uas",
+   "contributes": "Conditions in Spain and where to look them up",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in drone operations",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Planificar un vuelo de dron",
+   "purpose": "Prepara un vuelo de dron: si cabe en la categoría abierta, espacio aéreo y permisos, personas en tierra, tiempo, batería, equipo y qué hacer si algo falla. Operar con drones, EASA A1, A2 y A3, zonas geográficas de UAS, AESA, ENAIRE, fotos aéreas, inspección, lista previa."
+  }
+ },
+ "family": {
+  "purpose": "Prepares a drone flight: whether it fits the open category, airspace and permissions, people on the ground, weather, battery, crew and what to do when something fails. Use it for drone operations, EASA A1, A2 and A3, UAS geographical zones, aerial photos, inspection, mapping or a pre-flight checklist.",
+  "inputs": [
+   "Drone, with its class and weight",
+   "Place, date, what is to be recorded and who will be there",
+   "Certificates of the pilot"
+  ],
+  "outputs": [
+   "Category and what is missing to comply",
+   "Plan with limits in numbers",
+   "Card for failures and list before take-off"
+  ],
+  "exclusions": [
+   "Authorising a flight: the authority does",
+   "Combat drones, or following people"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The zone does not allow it, or it could not be checked",
+   "There are people below who cannot be moved away"
+  ],
+  "prohibitions": [
+   "Recommending a flight outside the rules",
+   "Recording private people without grounds"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

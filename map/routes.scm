@@ -82,6 +82,8 @@ savia-skill-time-tracking-report: hours by person and project, timesheet report,
 savia-command-kpi-dashboard: a screen with the important numbers, dashboard of indicators; una pantalla con los números importantes, cuadro de mando
 savia-skill-weekly-report: weekly report, week summary; informe semanal, resumen de la semana
 savia-skill-executive-reporting: report for management, executive report, the director wants to know how we are doing, summary for the board; informe para dirección, informe ejecutivo, la dirección quiere saber cómo vamos, resumen para el consejo
+measure-an-engineering-team: is my development team slow, which metrics should a CTO look at, the board wants to know whether engineering is productive, does AI make our developers faster, how do we know whether we deliver well, metrics without spying on people; mi equipo de desarrollo es lento, qué métricas mira un cto, el consejo quiere saber si ingeniería es productiva, la IA acelera a nuestros desarrolladores, cómo sabemos si entregamos bien, métricas sin espiar a nadie
+compute-delivery-metrics: deployment frequency from a csv, compute lead time and failure rate from this list of deployments; frecuencia de despliegue desde un csv, calcula el plazo y la tasa de fallos de esta lista de despliegues
 
 # delivery/portfolio
 savia-skill-capacity-planning: team capacity, available hours, team holidays, how many people do we need to finish on time, will we make the date; capacidad del equipo, horas disponibles, vacaciones del equipo, cuánta gente hace falta para acabar a tiempo, llegamos a la fecha
@@ -157,6 +159,7 @@ compare-and-validate-models: which model is better, compare models, benchmark, c
 
 # ai/applications
 microsoft-foundry: azure foundry, agent on azure; azure foundry, agente en azure
+deploy-ai-at-a-customer: the pilot worked and nobody uses it, take this proof of concept into production, first week at a client who wants AI, they want an agent for the whole company, how do I hand the system over to their team, roll out an assistant in a department, the demo went well and now what; el piloto funcionó y nadie lo usa, pasar esta prueba de concepto a producción, primera semana en un cliente que quiere IA, quieren un agente para toda la empresa, cómo traspaso el sistema a su equipo, implantar un asistente en un departamento, la demo gustó y ahora qué
 
 # data/analysis
 savia-skill-tabular-intelligence: predict from a table, tabular data, classify rows; predecir con una tabla, datos tabulares, clasificar filas
@@ -210,6 +213,7 @@ scan-secrets: did I leave a password in the code, find leaked api keys, check fo
 hodios-recover-hacked-account: they have taken over my account; me han robado la cuenta, me han hackeado
 hodios-protect-relative-from-scams: my father was nearly swindled by phone; casi estafan a mi padre por teléfono
 control-cloud-identity: who has access, aws permissions, iam, rotate keys, employee leaves with access, oidc, someone left the company and may still get in, who can see this; quién tiene acceso, permisos en aws, iam, rotar claves, se va un empleado con accesos, oidc, alguien dejó la empresa y quizá aún puede entrar, quién puede ver esto
+restore-an-account-safely: someone calls saying they forgot their password, an employee lost the phone with the authenticator, reset the second factor of a manager, how do we check that the caller is who they say; llama alguien diciendo que ha olvidado la contraseña, un empleado ha perdido el móvil del autenticador, resetear el segundo factor de un directivo, cómo comprobamos que quien llama es quien dice
 
 # security/detection
 defense-incident-triage: we have been hacked, security incident, compromised account, suspicious activity, somebody has got into my account, our files are encrypted and they ask for money, an employee clicked on a bad link; nos han hackeado, incidente de seguridad, cuenta comprometida, actividad sospechosa, alguien ha entrado en mi cuenta, nos han cifrado los archivos y piden dinero, un empleado pinchó en un enlace malo
@@ -225,6 +229,7 @@ defense-secrets-audit: key pushed to the repo, leaked secret, token in git, I pu
 research-with-sources: research a topic, find reliable information, report with sources, state of the art, I was told something and want to check it, what is known about this; investigar un tema, buscar información fiable, informe con fuentes, estado del arte, me han contado algo y quiero comprobarlo, qué se sabe de esto
 source-independence: several sources say the same, is this news true, confirm a claim, two reports give different figures, everybody copies the same number; varias fuentes dicen lo mismo, es verdad esta noticia, confirmar una afirmación, dos informes dan cifras distintas, todos copian el mismo dato
 certify-what-is-unknown: not enough data, I do not know, what is still unknown; no hay datos suficientes, no lo sé, qué falta por saber
+investigate-with-open-sources: is this video real and where was it filmed, find out what is behind a company with public records, follow what is happening in a conflict from public sources, locate where a photo was taken; es real este vídeo y dónde se grabó, averiguar qué hay detrás de una empresa con registros públicos, seguir lo que pasa en un conflicto con fuentes públicas, localizar dónde se hizo una foto
 
 # knowledge/bases
 build-knowledge-dome: organise notes, second brain, knowledge base, digital brain, personal wiki, obsidian, document what we know, I have notes everywhere and never find anything, put all I know in one place; organizar notas, segundo cerebro, base de conocimiento, digital brain, wiki personal, obsidian, documentar lo que sabemos, tengo apuntes por todas partes y nunca encuentro nada, juntar lo que sé en un solo sitio
@@ -236,9 +241,11 @@ design-ontology: shared vocabulary, taxonomy, model concepts, knowledge graph, d
 
 # knowledge/heritage
 publish-digital-heritage: digitise an archive, manuscripts, museum, historical collection, old photographs of the village to show online; digitalizar archivo, manuscritos, museo, colección histórica, fotos antiguas del pueblo para enseñarlas en internet
+document-a-language: record the last speakers of a language, make a dictionary with the elders of the village, transcribe and translate field recordings, my grandparents' language is being lost; grabar a los últimos hablantes de una lengua, hacer un diccionario con los mayores del pueblo, transcribir y traducir grabaciones de campo, se está perdiendo la lengua de mis abuelos
 
 # content/writing
 write-with-voice: sounds like ai, in my style, rewrite text, blog post, article, improve writing, letter, this message sounds cold, less stiff, it looks written by a machine, rewrite it as I would say it; suena a ia, con mi estilo, reescribir texto, post, artículo, mejorar redacción, carta, este mensaje suena frío, menos acartonado, se nota que lo escribió una máquina, reescríbelo como lo diría yo
+prepare-book-metadata: which categories do I choose for my book on Amazon, nobody finds my book, keywords for my novel, do I need an isbn for the ebook, data sheet of a book for bookshops; qué categorías elijo para mi libro en amazon, nadie encuentra mi libro, palabras clave para mi novela, necesito isbn para el ebook, ficha de un libro para las librerías
 
 # content/presentations
 analytic-pyramid-principle: explain the analysis to the board, present findings to people who are not technical, conclusion first, tell management what the data say; explicar los resultados a dirección, presentar el análisis a quien no es técnico, la conclusión primero
@@ -251,6 +258,7 @@ draw-diagrams: diagram, draw the architecture, flowchart, sequence, mermaid, sys
 create-vector-graphics: icon, svg, vector, logo, vector illustration, a simple drawing that does not get blurry when enlarged; icono, svg, vectorial, logotipo, ilustración vectorial, un dibujo sencillo que no se vea borroso al ampliarlo
 cli-anything-gimp: retouch a photo, crop image, edit image; retocar foto, recortar imagen, editar imagen
 comfyui-core: generate images locally, comfyui, stable diffusion; generar imágenes en local, comfyui, stable diffusion
+commission-an-illustration: hire someone to draw the cover, how much does an illustration cost, what rights do I buy with a drawing, the illustrator does not understand what we want; contratar a alguien que dibuje la portada, cuánto cuesta una ilustración, qué derechos compro con un dibujo, el ilustrador no entiende lo que queremos, encargar un mural
 
 # content/audio
 create-podcast: podcast, notebooklm, audio of this document, voice over, audio summary, listen to this report while I drive, turn this text into a conversation; podcast, notebooklm, audio de este documento, locución, resumen en audio, escuchar este informe mientras conduzco, convierte este texto en una conversación
@@ -261,6 +269,7 @@ owoevan-dev-music-production: compose music, melody, soundtrack; componer músic
 # content/video
 kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio, join clips and add captions, remove the beginning of the video; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio, junta clips y pon rótulos, quita el principio del vídeo
 cli-anything-obs-studio: obs scenes, set up streaming, record screen with obs; escenas de obs, configurar directo, grabar pantalla con obs
+break-down-a-script-to-act-it: I have an audition on Friday and two pages, how do I play this scene, my character is angry the whole time, learn a monologue, record a self-tape; tengo un casting el viernes y dos páginas, cómo interpreto esta escena, mi personaje está enfadado todo el rato, aprenderme un monólogo, grabar un self-tape
 
 # design/interface
 design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout, people get lost filling in the form, the page looks crowded, what is wrong with this screen; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar, la gente se pierde rellenando el formulario, la página está recargada, qué falla en esta pantalla
@@ -326,6 +335,7 @@ write-an-expert-report: expert witness report, the court has appointed me as an 
 
 # law/general
 check-law-in-force: which law, is it still in force, is it legal, official gazette, applicable regulation, legal deadline, how long do I have to appeal, am I allowed to do this; qué ley, sigue vigente, es legal, boe, artículo, normativa aplicable, plazo legal, cuánto tiempo tengo para recurrir, puedo hacer esto legalmente
+write-to-a-client-about-their-case: tell my client that we lost, explain to a client what they can do, the client does not understand my letters, write the engagement letter, tell a client the risks of going to court; decirle a mi cliente que hemos perdido, explicar a un cliente qué puede hacer, el cliente no entiende mis cartas, redactar la hoja de encargo, contar a un cliente los riesgos de ir a juicio
 
 # law/contracts
 spanish-law-mercantil-revision: review a supplier contract, clauses, commercial contract; revisar contrato con proveedor, cláusulas, contrato mercantil
@@ -387,6 +397,8 @@ education-criterion-referenced-rubric-generator: rubric, grading criteria, grade
 
 # education/platforms
 integrate-digital-learning: moodle, scorm, course platform, lti, h5p, accessible course, students take the test at home online; moodle, scorm, plataforma de cursos, lti, h5p, curso accesible, que hagan el examen desde casa por internet
+evaluate-educational-technology: should our school buy this app, choose an app for my class, is this learning platform worth it, does this AI tutor really teach, renew the licence of the platform; compramos esta aplicación para el colegio, elegir una app para mi clase, merece la pena esta plataforma, este tutor con ia enseña de verdad, renovar la licencia de la plataforma educativa
+improve-a-school: results at my school are falling, priorities for the school year as a head, what do we do after the inspection, the staff are tired of new projects; los resultados de mi centro bajan, prioridades del curso como directora, qué hacemos después de la inspección, el claustro está cansado de proyectos nuevos, plan de mejora del instituto
 
 # science/mathematics
 optimise-with-a-solver: make the shift rota fair, best route for the vans, deliveries within their time slots, timetable for the school, who does which job, load the pallets, best production plan, there is no way to fit everybody in; cuadrar los turnos, mejor ruta de reparto, entregas en su franja, horario del instituto, repartir tareas, cargar los palés, plan de producción óptimo, no hay forma de encajar a todos
@@ -423,6 +435,7 @@ kistack-kicad-schematic: kicad; kicad
 build-reproducible-firmware: firmware, compile for a microcontroller, zephyr; firmware, compilar para microcontrolador, zephyr
 verify-fpga: fpga, verilog, vhdl; fpga, verilog, vhdl
 esp32-build-and-sdkconfig: esp32, esp-idf; esp32, esp-idf
+set-up-a-wireless-device: customers cannot connect the device to their wifi, the gadget does not pair with the phone, bluetooth or wifi for my product, the sensor's battery lasts two days, how does the device get the wifi password, it loses the connection when I walk away; los clientes no consiguen conectar el aparato a su wifi, el cacharro no se empareja con el móvil, bluetooth o wifi para mi producto, la batería del sensor dura dos días, cómo recibe el aparato la clave del wifi, pierde la conexión al alejarme
 
 # engineering/electrical
 design-electrical-installation: breaker trips, electrical panel, socket, spark, rewiring, car charger, the lights go out when I plug in the oven, the kitchen sockets do not work; salta el diferencial, cuadro eléctrico, enchufe, chispazo, automático, reforma eléctrica, cargador del coche, se va la luz al enchufar el horno, no funcionan los enchufes de la cocina
@@ -543,6 +556,7 @@ resolve-time-window: which dates is last quarter exactly, from which date to whi
 savia-command-savia-send: send a message to a colleague, direct message to someone on the team; mandar un mensaje a un compañero, mensaje directo a alguien del equipo
 # public/defence
 sustain-a-field-exercise: supplies for 600 soldiers, convoy with rest halts, march table, brief the commander on supplies, logistics of the field exercise; víveres para el batallón, convoy con altos, cuadro de marcha, exponer al mando la logística del ejercicio
+plan-an-operation: write an operation order, prepare a staff exercise, compare courses of action, wargame a plan before carrying it out, organise the evacuation of three villages with volunteers; escribir una orden de operaciones, preparar un ejercicio de plana mayor, comparar líneas de acción, jugar un plan antes de ejecutarlo, organizar la evacuación de tres pueblos con voluntarios
 
 # public/safety
 warn-the-public: tell the neighbours there is danger, notice about contaminated water, letter to worried parents about meningitis, evacuation message, recall notice, public health alert; avisar a la población, aviso de agua contaminada, carta a los padres por un caso de meningitis, mensaje de evacuación
@@ -556,6 +570,12 @@ calculate-room-lighting: how many lights does this room need, lux for the office
 reformulate-a-food-product: less salt in the ham without spoiling it, cut sugar in the recipe, replace an additive, low sodium sausage, clean label; menos sal en el jamón sin que se estropee, quitar azúcar, sustituir un aditivo, embutido bajo en sodio
 label-a-food-product: food label and allergens, may contain, put reduced salt on the label, back label of a jar; etiquetado de alimentos, declarar alérgenos, puede contener trazas, etiqueta de un tarro de salsa
 calculate-nutrition-label: nutrition facts per 100 g from the recipe, nutrition declaration, sulphites in the product; tabla nutricional por 100 g, calcular la información nutricional, valores nutricionales de mi receta
+analyse-crime-patterns: thefts are going up in our shops, where do bicycles get stolen most, at what time are cars broken into, the same house has been burgled twice; suben los robos en nuestras tiendas, dónde roban más bicicletas, a qué hora abren los coches, han robado dos veces en la misma casa, mapa de delitos del municipio
+estimate-when-events-happened: we found it broken in the morning and do not know when it happened, thefts discovered after the weekend; lo encontramos roto por la mañana y no sabemos cuándo fue, robos que se descubren después del fin de semana
+lay-tiles: tile the bathroom floor, where do I start tiling, tiles are coming up in the middle, which adhesive for large tiles, thin strip left at the wall, waterproof a shower before tiling; alicatar el baño, por dónde empiezo a poner las baldosas, se levanta el suelo por el centro, qué cemento cola para baldosa grande, me queda una tira estrecha en la pared, impermeabilizar una ducha antes de alicatar, solar la terraza
+calculate-tiles: how many tiles do I need, how many boxes of tiles, will I be left with a small cut; cuántas baldosas necesito, cuántas cajas de azulejos, me quedará un corte pequeño, cuánta borada compro
+diagnose-damp-and-cracks: there is mould in the corner of the bedroom, a crack has appeared in the wall, is this crack dangerous, the wall is wet at the bottom, white powder on the wall, water stain on the ceiling, paint keeps peeling; ha salido moho en la esquina del dormitorio, ha aparecido una grieta en la pared, es peligrosa esta grieta, la pared está húmeda por abajo, polvo blanco en la pared, mancha de agua en el techo, la pintura se desconcha
+check-condensation: windows are wet in the morning, is it condensation or a leak, does opening the window dry the house; las ventanas amanecen mojadas, es condensación o una fuga, abrir la ventana seca la casa, a qué humedad sale moho
 
 # cloud/cost
 savia-skill-cost-management: the cloud bill went up, project costs by month, budget against spend; la factura de la nube ha subido, costes del proyecto por mes, presupuesto y gasto
@@ -589,3 +609,33 @@ hodios-make-life-decision: a decision that changes my life; una decisión import
 # education/learning
 hodios-prepare-driving-theory-test: theory test for the driving licence; examen teórico de conducir, sacarse el carné
 hodios-prepare-oral-exam: oral exam; preparar un examen oral
+supervise-a-thesis: my phd student is not writing, give feedback on a dissertation chapter, prepare a student for the viva, first meeting with a thesis student, a master's student is behind; mi doctorando no escribe, comentar un capítulo de tesis, preparar a un alumno para la defensa, primera reunión con una tesista, un alumno de tfm va retrasado, cómo dirijo un tfg
+
+# education/languages
+transcribe-in-ipa: write how this word is pronounced with phonetic symbols, transcribe this recording phonetically, phonetic symbols for my students, difference between slashes and brackets; escribe cómo se pronuncia con símbolos fonéticos, transcribe esta grabación en fonética, símbolos fonéticos para mis alumnos, diferencia entre barras y corchetes
+transcribe-spanish-to-ipa: split Spanish words into syllables with stress, pronunciation of a Spanish text in symbols; separar palabras en sílabas con su acento, pasa este texto a transcripción fonética, cómo se transcribe esta frase en afi
+
+# trades/maintenance
+rescue-data-from-a-failing-drive: my hard drive makes noises, the usb stick asks to be formatted, the external disk does not open, I dropped the disk with the photos, the memory card cannot be read, the computer does not see the drive; mi disco duro hace ruidos, el pendrive me pide formatear, el disco externo no se abre, se me cayó el disco con las fotos, la tarjeta de memoria no se lee, el ordenador no ve el disco, recuperar las fotos de un disco roto
+
+# transport/air
+plan-a-drone-flight: can I fly my drone here, fly a drone over a town, photos of a wedding with a drone, permission to fly a drone, checklist before taking off, inspect a roof with a drone; puedo volar mi dron aquí, volar un dron en un pueblo, fotos de una boda con dron, permiso para volar un dron, lista antes de despegar, revisar un tejado con dron
+plan-a-drone-survey: how high do I fly to get 2 cm per pixel, how many photos and batteries to map a field; a qué altura vuelo para 2 cm por píxel, cuántas fotos y baterías para mapear una finca
+
+# hospitality/personal
+design-a-warm-up: warm up before a match, exercises before running, how do I warm up my team, stretch before or after training, my players keep getting injured; calentar antes de un partido, ejercicios antes de correr, cómo caliento con mi equipo, estirar antes o después de entrenar, mis jugadores se lesionan mucho
+
+# hospitality/events
+write-down-a-choreography: write the steps of a dance so that others learn it, draw the formations of the dancers, school show with a dance and I forget the steps; escribir los pasos de un baile para que otros lo aprendan, dibujar las posiciones de los bailarines, baile de fin de curso y se me olvidan los pasos, apuntar una coreografía
+
+# public/administration
+listen-to-a-community: ask the neighbours before building the square, nobody comes to the meetings, a consultation with residents that is not a farce, go door to door asking, the neighbours are angry about the works; preguntar a los vecinos antes de hacer la plaza, nadie viene a las reuniones, una consulta a los vecinos que no sea un paripé, ir puerta a puerta preguntando, los vecinos están enfadados por las obras
+
+# public/social
+write-a-support-plan: plan with a woman who has just lost her home, help a disabled man live on his own, individual plan for a resident, goals with a family in social services; plan con una mujer que acaba de perder su casa, ayudar a un hombre con discapacidad a vivir solo, plan individual de un residente, objetivos con una familia de servicios sociales, programa individual de atención
+
+# people/teams
+work-across-cultures: meeting with a Japanese delegation, my colleague from abroad took it badly, negotiate with people from another country, they said yes and did nothing, protocol for a foreign visit; reunión con una delegación japonesa, un compañero extranjero se lo tomó a mal, negociar con gente de otro país, dijeron que sí y no hicieron nada, protocolo para una visita extranjera
+
+# health/clinical
+write-an-operative-note: write up the operation I have just finished, dictate the surgery report, what goes in the theatre note; redactar la operación que acabo de terminar, dictar el informe de la cirugía, qué lleva la hoja de quirófano

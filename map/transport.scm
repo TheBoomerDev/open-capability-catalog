@@ -1,9 +1,11 @@
 # Transport and logistics
-> 886071d07d1c | 85 Capabilities | entry points only; `map transport/<subdomain>` lists the rest
+> fa02f7c5eafe | 87 Capabilities | entry points only; `map transport/<subdomain>` lists the rest
 
 ## transport/road (23) — Driving, fleet and road safety
 cost-a-vehicle-per-km — Works out what a taxi, van or lorry costs per kilometre and per occupied kilometre, and what each hour has…
-## transport/air (20) — Aviation and drones
+## transport/air (22) — Aviation and drones
+plan-a-drone-flight — Prepares a drone flight: whether it fits the open category, airspace and permissions, people on the ground,…
+plan-a-drone-survey — Works out height, passes, photos, time and batteries to photograph an area from a drone with the detail and…
 ## transport/sea (13) — Shipping and ports
 ## transport/rail (11) — Rail
 ## transport/transit (9) — Public transport

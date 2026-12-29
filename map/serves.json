@@ -13,7 +13,7 @@
    "plan a surgical procedure": ["openmedica-surgical-procedure-planner"],
    "run a surgical safety checklist": ["openmedica-surgical-safety-checklist"],
    "design a surgical outcomes study": ["k-dense-experimental-design"],
-   "write an operative note": [],
+   "write an operative note": ["write-an-operative-note"],
    "obtain informed consent": ["openmed-consent-form-drafter"]
   },
   "emergency-physician": {
@@ -198,7 +198,7 @@
   "professor": {
    "design a university course": ["teaching-course-designer"],
    "write learning outcomes": ["practice-learning-outcome-spec"],
-   "supervise a thesis": [],
+   "supervise a thesis": ["supervise-a-thesis", "hodios-thesis-track"],
    "write a grant proposal": ["media-grant-proposal-writer"],
    "respond to peer reviewers": ["practice-reviewer-rebuttal-letter"],
    "academic integrity and ai policy": ["education-ai-learning-boundary-mapper"]
@@ -215,7 +215,7 @@
    "design cognitive load aware instruction": ["education-cognitive-load-analyser", "hodios-design-elearning-module"],
    "design assessments": ["education-formative-assessment-loop-designer", "education-dispositional-knowledge-assessment-designer"],
    "storyboard an online course": ["hodios-convert-course-to-online", "hodios-design-elearning-module"],
-   "evaluate educational technology": []
+   "evaluate educational technology": ["evaluate-educational-technology"]
   },
   "language-teacher": {
    "plan a communicative language lesson": ["teach-languages", "practice-teaching-lesson-plan"],
@@ -230,7 +230,7 @@
    "university application advice": ["trade-school-career-counselor", "hodios-plan-university-application", "hodios-plan-scholarship-applications"]
   },
   "head-teacher": {
-   "lead school improvement": [],
+   "lead school improvement": ["improve-a-school"],
    "timetable planning": ["optimise-with-a-solver"],
    "teacher observation and coaching": ["education-lesson-observation-protocol-designer", "education-instructional-coaching-conversation-guide"],
    "school emergency plan": ["hse-emergency-response-plan"]
@@ -346,7 +346,7 @@
   },
   "lab-manager": {
    "laboratory notebook": ["practice-lab-notebook-entry"],
-   "manage samples and reagents": [],
+   "manage samples and reagents": ["practice-sample-inventory-map", "hodios-lab-manager"],
    "reproducible research": ["kalaris-reproducibility-statement"],
    "experimental design": ["k-dense-experimental-design", "preregister-experiments", "analytic-experimental-design"],
    "technology scouting": ["analytic-score-technology-readiness"]
@@ -378,13 +378,13 @@
    "real-time operating system": ["expert-embedded-systems-engineer", "build-reproducible-firmware"],
    "low power design": ["expert-embedded-systems-engineer"],
    "debug embedded hardware": ["esp32-field-gotchas", "esp32-guru-meditation-backtrace-symbolication"],
-   "bluetooth or wifi provisioning": []
+   "bluetooth or wifi provisioning": ["set-up-a-wireless-device", "esp32-security-and-provisioning"]
   },
   "robotics-engineer": {
    "ros2 development": ["dbwls99706-ros2-engineering-skills", "robotics-docker-ros2-development", "robotics-robot-bringup"],
    "robot navigation": ["program-robots", "robotics-design-patterns"],
    "robot manipulation": ["program-robots", "robotics-design-patterns"],
-   "plc programming": [],
+   "plc programming": ["plc-develop", "plc-iec-61131-3", "plc-debug"],
    "robot safety": ["robotics-physical-safety-protocol", "robotics-security"]
   },
   "civil-engineer": {
@@ -500,7 +500,7 @@
   "bim-specialist": {
    "ifc data extraction": ["construction-ifc-data-extraction-script", "extract-data-with-its-source"],
    "clash detection": ["construction-mep-coordination-clash-triage"],
-   "bim execution plan": [],
+   "bim execution plan": ["bim-bep-builder", "bim-iso-19650", "bim-eir-air-oir"],
    "drawing revision check": ["construction-drawing-revision-check", "architect-drawing-register-qa"],
    "cad automation": ["gridline-cad-bim-automation", "cli-anything-freecad"]
   },
@@ -530,8 +530,8 @@
   },
   "bricklayer": {
    "masonry construction": ["trade-brickmason-blockmason"],
-   "tile layout and quantities": [],
-   "diagnose damp and cracks": [],
+   "tile layout and quantities": ["lay-tiles", "calculate-tiles", "trade-tile-stone-setter"],
+   "diagnose damp and cracks": ["diagnose-damp-and-cracks", "check-condensation"],
    "mix and pour concrete": ["trade-cement-mason-concrete-finisher"],
    "waterproof a roof": ["building-roofing-waterproofing", "trade-roofer"]
   },
@@ -618,7 +618,7 @@
   "electronics-repairer": {
    "diagnose a household appliance": ["trade-home-appliance-repairer"],
    "repair a circuit board": ["job-eirep-board-repair", "trade-commercial-industrial-electronics-repairer", "design-electronic-circuit"],
-   "recover data from a device": [],
+   "recover data from a device": ["rescue-data-from-a-failing-drive", "hodios-recover-deleted-files"],
    "repair or replace decision": ["trade-home-appliance-repairer"]
   },
   "printer-3d": {
@@ -721,7 +721,7 @@
   "pilot": {
    "pre-flight checklist and go no-go": ["trade-airline-pilot"],
    "aviation safety report": ["practice-aviation-safety-report-writeup"],
-   "drone flight plan": [],
+   "drone flight plan": ["plan-a-drone-flight", "plan-a-drone-survey"],
    "weather briefing": ["trade-airline-pilot"],
    "flight crew resource management": ["trade-airline-pilot"]
   },
@@ -930,7 +930,7 @@
   },
   "seo-specialist": {
    "technical seo audit": ["coreyhaines-seo-audit"],
-   "keyword research": [],
+   "keyword research": ["hodios-research-keywords", "practice-keyword-cluster-map"],
    "content cluster": ["coreyhaines-content-strategy"],
    "schema markup": ["coreyhaines-schema"],
    "ai search optimisation": ["headcount-ai-search-optimization", "anthropics-seo-ai-visibility", "coreyhaines-ai-seo"]
@@ -962,14 +962,14 @@
    "stock control in a shop": ["sell-and-serve-at-the-counter", "anthropics-restock"],
    "shop staff rota": ["optimise-with-a-solver", "restaurant-staff-rota-check"],
    "customer complaint": ["practice-service-complaint-recovery"],
-   "seasonal promotion": [],
+   "seasonal promotion": ["practice-promotion-plan"],
    "cash book": ["practice-daily-cash-book"]
   },
   "ecommerce-manager": {
    "product page optimisation": ["coreyhaines-cro", "practice-marketplace-listing-optimizer"],
    "marketplace listing": ["practice-marketplace-listing-optimizer"],
    "checkout conversion": ["coreyhaines-cro"],
-   "returns management": [],
+   "returns management": ["hodios-design-returns-process"],
    "pricing for online store": ["coreyhaines-pricing", "practice-pricing-strategy"]
   },
   "customer-support": {
@@ -1045,7 +1045,7 @@
    "screen a client before exercise": ["practice-pt-client-intake-summary", "trade-exercise-trainer", "train-the-body"],
    "progressive overload": ["train-the-body"],
    "exercise substitution for an injury": ["trade-exercise-trainer", "train-the-body", "trade-athletic-trainer"],
-   "warm-up": []
+   "warm-up": ["design-a-warm-up"]
   },
   "sports-coach": {
    "season plan for a team": ["practice-coaching-season-plan"],
@@ -1070,7 +1070,7 @@
    "talk to a child about a hard topic": ["hodios-explain-hard-topic-to-child", "hodios-support-anxious-child", "hodios-difficult-conversation-track"],
    "homework help": ["hodios-help-with-homework"],
    "family emergency plan": ["practice-family-emergency-plan", "prepare-and-survive"],
-   "screen time agreement": []
+   "screen time agreement": ["hodios-set-screen-time-plan"]
   },
   "homemaker": {
    "household budget": ["practice-budget-builder"],
@@ -1086,7 +1086,7 @@
    "litigation chronology": ["spanish-law-procesal-cronologia", "annona-case-timeline", "media-event-chronology-builder"],
    "due diligence review": ["casemark-due-diligence-report", "spanish-law-societario-revision-tabular-dd", "trade-lawyer-contracts"],
    "negotiate clauses": ["trade-lawyer-contracts", "practice-clause-explainer"],
-   "client letter": []
+   "client letter": ["write-to-a-client-about-their-case"]
   },
   "judge-clerk": {
    "summarise a case file": ["distill-documents", "media-document-analysis-summary"],
@@ -1131,12 +1131,12 @@
   "politician": {
    "speech writing": ["media-speech-writer"],
    "policy options paper": ["practice-policy-memo", "nonprofit-policy-analysis"],
-   "community engagement": [],
+   "community engagement": ["listen-to-a-community"],
    "fact-check a claim": ["practice-fact-check-pass", "journalism-fact-check-workflow"]
   },
   "diplomat": {
    "international negotiation brief": ["headcount-deal-negotiation"],
-   "intercultural communication": [],
+   "intercultural communication": ["work-across-cultures"],
    "humanitarian needs assessment": ["nonprofit-needs-assessment"]
   },
   "police-officer": {
@@ -1144,7 +1144,7 @@
    "interview a witness": ["run-a-police-procedure", "trade-detective-criminal-investigator", "practice-witness-statement-writer"],
    "chain of custody": ["run-a-police-procedure"],
    "digital evidence acquisition": ["run-a-police-procedure", "cybersecurity-performing-cloud-storage-forensic-acquisition", "cybersecurity-performing-endpoint-forensics-investigation"],
-   "crime data analysis": []
+   "crime data analysis": ["analyse-crime-patterns", "estimate-when-events-happened"]
   },
   "firefighter": {
    "incident command": ["trade-firefighter", "trade-fire-captain"],
@@ -1153,10 +1153,10 @@
    "emergency drill": ["run-a-tabletop-exercise", "trade-emergency-management-director"]
   },
   "military": {
-   "operational planning": [],
+   "operational planning": ["plan-an-operation"],
    "after action review": ["hodios-run-retrospective"],
    "logistics in the field": ["sustain-a-field-exercise", "estimate-field-supplies", "trade-logistics-engineer"],
-   "open source intelligence": []
+   "open source intelligence": ["investigate-with-open-sources"]
   },
   "security-guard": {
    "patrol and incident log": ["trade-security-guard"],
@@ -1175,7 +1175,7 @@
    "case notes": ["practice-social-work-case-note"],
    "safeguarding referral": ["trade-child-family-social-worker"],
    "benefits eligibility": ["trade-eligibility-interviewer", "trade-healthcare-social-worker", "trade-child-family-social-worker"],
-   "support plan": [],
+   "support plan": ["write-a-support-plan"],
    "motivational interviewing": ["counsel-mi"],
    "community resource map": ["trade-community-health-worker"]
   },
@@ -1206,7 +1206,7 @@
    "develop characters": ["fiction-character-card-builder", "fiction-developmental-editor", "media-character-profile-writer"],
    "edit prose": ["fiction-line-editor", "media-copy-editor"],
    "overcome generic ai style": ["journalism-ai-writing-detox"],
-   "query letter": [],
+   "query letter": ["hodios-write-query-letter"],
    "worldbuilding": ["write-fiction-worlds"]
   },
   "technical-writer": {
@@ -1226,14 +1226,14 @@
   "editor-publisher": {
    "developmental edit": ["fiction-developmental-editor", "trade-editor"],
    "proofread": ["trade-proofreader-copy-marker", "media-copy-editor"],
-   "book metadata and blurb": [],
+   "book metadata and blurb": ["prepare-book-metadata", "hodios-write-book-blurb"],
    "copy-edit to a style guide": ["media-copy-editor", "media-style-guide-formatter", "fiction-copy-editor"]
   },
   "graphic-designer": {
    "brand guidelines": ["practice-brand-guidelines", "design-a-visual-identity"],
    "poster or flyer design": ["anthropics-canvas-design", "trade-graphic-designer"],
    "logo design": ["design-a-visual-identity", "create-vector-graphics", "trade-graphic-designer"],
-   "illustration brief": [],
+   "illustration brief": ["commission-an-illustration"],
    "image generation": ["comfy-generate-image", "orchestra-stable-diffusion-image-generation", "coreyhaines-image"],
    "typography and layout": ["trade-graphic-designer"]
   },
@@ -1296,10 +1296,10 @@
    "text to speech": ["meng-elevenlabs-tts", "create-podcast"]
   },
   "performing-artist": {
-   "script analysis for actors": [],
+   "script analysis for actors": ["break-down-a-script-to-act-it"],
    "stage production plan": ["trade-producer-director"],
    "audition preparation": ["trade-actor"],
-   "choreography notes": []
+   "choreography notes": ["write-down-a-choreography"]
   },
   "visual-artist": {
    "artist statement": ["trade-fine-artist"],
@@ -1309,9 +1309,9 @@
   },
   "linguist": {
    "corpus analysis": ["expert-computational-linguist"],
-   "phonetic transcription": [],
+   "phonetic transcription": ["transcribe-in-ipa", "transcribe-spanish-to-ipa"],
    "psycholinguistic experiment": ["expert-psycholinguist"],
-   "language documentation": []
+   "language documentation": ["document-a-language"]
   },
   "software-developer": {
    "debug code": ["debug-root-cause"],
@@ -1373,7 +1373,7 @@
   },
   "it-support": {
    "diagnose a computer problem": ["trade-computer-user-support-specialist", "diagnose-network"],
-   "reset access safely": [],
+   "reset access safely": ["restore-an-account-safely"],
    "write a support article": ["practice-help-center-article", "trade-technical-writer"],
    "hardware repair": ["trade-computer-atm-office-machine-repairer"],
    "ticket triage": ["anthropics-ticket-triage"]
@@ -1421,7 +1421,7 @@
    "agent evaluation": ["evaluate-agents"],
    "agent guardrails": ["gate-outside-the-model", "cybersecurity-implementing-llm-guardrails-for-security", "llmobs-add-llm-guardrails"],
    "multi-agent orchestration": ["orchestrate-agents", "orchestra-crewai-multi-agent"],
-   "deploy ai at a customer": []
+   "deploy ai at a customer": ["deploy-ai-at-a-customer"]
   },
   "qa-engineer": {
    "test strategy": ["qa-test-strategy", "qa-risk-based-testing"],
@@ -1480,7 +1480,7 @@
   },
   "cto": {
    "technology strategy": ["analytic-wardley-map-drafting"],
-   "engineering team metrics": [],
+   "engineering team metrics": ["measure-an-engineering-team", "compute-delivery-metrics"],
    "technical debt": ["practice-technical-debt-register", "savia-command-debt-prioritize", "savia-command-debt-analyze"],
    "hire engineers": ["practice-engineering-hiring-rubric", "hr-interviewing"],
    "one-on-one meetings": ["hodios-prepare-for-one-on-one", "manage-people"],
@@ -1489,7 +1489,7 @@
   "blockchain-developer": {
    "smart contract audit": ["cybersecurity-auditing-foundry-smart-contract-security", "cybersecurity-analyzing-ethereum-smart-contract-vulnerabilities"],
    "solidity development": ["cybersecurity-auditing-foundry-smart-contract-security"],
-   "defi risk": []
+   "defi risk": ["nexrall-defi-risk-assessment"]
   },
   "erp-consultant": {
    "requirements elicitation": ["clarify-before-building"],

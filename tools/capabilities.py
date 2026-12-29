@@ -191,6 +191,11 @@ URGENT = .08  # given to what is done in an emergency: offered in vain it costs 
 OUTSIDE = .2  # taken from what is out of the fields named for the task; anything from .1 to .5 gave the same
 
 
+def urgent(cap):
+    """What is done while the ambulance comes. Preparing for a power cut can wait."""
+    return "first-aid" in cap.get("tags", ())
+
+
 def by_meaning(query, kind=None):
     """{identifier: likeness}. A Capability is compared by its purpose and by its closest need, and its own purpose counts
     as one more need: otherwise the few entry points with needs written down would cover the rest. Its needs are the ones
@@ -203,7 +208,7 @@ def by_meaning(query, kind=None):
         _cache.update(compared=caps, meanings={i: ([of(semantic.purpose_text(c)), *map(of, semantic.local_texts(c))],
                                                    [of(s) for s in routes.get(i, [])]) for i, c in caps.items()},
                       asked=[([of(t) for t in texts], serve) for texts, serve in _cache["jobs"]],
-                      urgent={i for i, c in caps.items() if (c["domain"], c["subdomain"]) == ("life", "emergencies")})
+                      urgent={i for i, c in caps.items() if urgent(c)})
     q = _cache["vectors"].encoder.encode(query)
     if q is None:
         return {}

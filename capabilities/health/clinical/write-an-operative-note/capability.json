@@ -1,0 +1,112 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "write-an-operative-note",
+ "version": "1.0.0",
+ "name": "Write the note of an operation",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "operative-note",
+  "surgery",
+  "clinical-record",
+  "dictation",
+  "patient-safety"
+ ],
+ "related": [
+  "handover-prehospital-patient",
+  "openmedica-surgical-safety-checklist"
+ ],
+ "sources": [
+  {
+   "name": "Good Surgical Practice (Royal College of Surgeons of England)",
+   "url": "https://www.rcseng.ac.uk/standards-and-research/gsp/",
+   "contributes": "What the record of an operation contains",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Surgical Safety Checklist (WHO)",
+   "url": "https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources",
+   "contributes": "Counts, labelling of specimens and concerns before leaving the theatre",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Ley 41/2002 (Spain), article 15",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188",
+   "contributes": "The operating theatre report is part of the clinical record",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in surgery and clinical records",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Escribir la hoja quirúrgica",
+   "purpose": "Convierte lo que dicta un cirujano en una hoja quirúrgica completa: hallazgos, técnica quirúrgica, piezas, implantes, recuentos, sangrado, incidencias y órdenes para la planta, marcando lo que no se ha dicho en lugar de rellenarlo. Informe de quirófano, protocolo operatorio, nota quirúrgica, dictado tras una operación."
+  }
+ },
+ "family": {
+  "purpose": "Turns what a surgeon dictates into a complete operative note: findings, surgical technique, specimens, implants, counts, blood loss, incidents and orders for the ward, marking what was not said instead of filling it in. Use it for an operative report, surgical note, dictation after an operation or reviewing one before it is signed.",
+  "inputs": [
+   "Dictation or notes of whoever operated",
+   "Consent, anaesthesia record, labels of implants and specimen requests"
+  ],
+  "outputs": [
+   "Operative note complete by blocks",
+   "List of what is missing or does not match, to be asked",
+   "Orders for afterwards, apart"
+  ],
+  "exclusions": [
+   "Coding for billing",
+   "Deciding on the treatment"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "The side, the patient or a count do not match: tell the surgeon at once",
+   "Whoever operated cannot confirm what is missing"
+  ],
+  "prohibitions": [
+   "Filling in by default complications, bleeding, counts or specimens",
+   "Signing for the surgeon",
+   "Taking patient data out of the authorised system"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

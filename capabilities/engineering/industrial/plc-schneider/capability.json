@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "SmailG",
+ "id": "plc-schneider",
+ "version": "1.0.0",
+ "name": "schneider",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/SmailG/plc-programming",
+  "commit": "78e9326f484c5c97a696aac21541a8e2a827b9fe",
+  "path": "skills/schneider/SKILL.md"
+ },
+ "family": {
+  "purpose": "Schneider Electric PLC programming: EcoStruxure Machine Expert (CODESYS-based; Modicon M241/M251/M262 logic and motion; V2.5/V2.6 platform changes), EcoStruxure Control Expert 16.x (ex-Unity Pro; M340/M580 incl. HSBY and Safety; MAST/FAST/AUX, DFB/DDT, %MW/%S/%SW), Machine Expert – Basic (M221) and Automation Expert (IEC 61499). Covers tasks and watchdogs, retain/persistent behaviour on download, online change, OPC UA server/client and Symbol Configuration, Modbus TCP/RTU (READ_VAR/WRITE_VAR, ADDM, unit IDs, 4x↔%MW), EtherNet/IP, MQTT, TCP/UDP, PLC_R diagnostics, cybersecurity defaults and exchange files (XEF/XSY/PLCopenXML). Use whenever the target is a Schneider/Modicon controller or Machine Expert/Control Expert/SoMachine/Unity Pro is mentioned.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/schneider/SKILL.md"
+ ],
+ "procedure": [
+  "skills/schneider/SKILL.md"
+ ],
+ "judgment": [
+  "skills/schneider/SKILL.md",
+  "skills/schneider/references/control-expert.md",
+  "skills/schneider/references/exchange-files.md",
+  "skills/schneider/references/machine-expert-communication.md",
+  "skills/schneider/references/machine-expert-diagnostics.md",
+  "skills/schneider/references/machine-expert-platform.md",
+  "skills/schneider/references/modbus.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A PLC moves machines. Nothing goes to one without a simulation and somebody qualified beside it, and safety functions belong in certified hardware and programs."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/schneider/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/schneider/SKILL.md"
+ }
+}

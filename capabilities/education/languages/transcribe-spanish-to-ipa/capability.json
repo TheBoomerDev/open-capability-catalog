@@ -1,0 +1,95 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "transcribe-spanish-to-ipa",
+  "version": "1.0.0",
+  "name": "Transcribe Spanish into the phonetic alphabet",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "ipa",
+    "spanish",
+    "phonetics",
+    "syllables",
+    "stress"
+  ],
+  "related": [
+    "transcribe-in-ipa",
+    "teach-languages"
+  ],
+  "tool": {
+    "usage": "TEXT|FILE [--variety es|la] [--elle] [--narrow]",
+    "sample": [
+      "text.txt",
+      "--narrow"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Transcribir español al alfabeto fonético",
+      "purpose": "Transcribe texto en español al Alfabeto Fonético Internacional por reglas, con sílabas y acento, para el centro de España o América, ancha o estrecha, y lista las palabras que hay que mirar a mano. AFI, pronunciación, clase de español, canto, material de logopedia, separar en sílabas."
+    }
+  },
+  "family": {
+    "purpose": "Transcribes Spanish text into the International Phonetic Alphabet by rule, with syllables and stress, for central Spain or Latin America, broad or narrow, and lists the words to be checked by hand. Use it for IPA, pronunciation guides, Spanish classes, singing or speech therapy materials.",
+    "inputs": [
+      "Text in Spanish, with its written accents"
+    ],
+    "outputs": [
+      "Transcription by phrases, with syllables and stress",
+      "Words to be checked by hand"
+    ],
+    "exclusions": [
+      "Accents of a region: it gives the general rule of each variety",
+      "Foreign words, initials and numbers"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

@@ -1,0 +1,102 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "restore-an-account-safely",
+ "version": "1.0.0",
+ "name": "Restore access to an account safely",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "password-reset",
+  "mfa",
+  "help-desk",
+  "impersonation",
+  "recovery"
+ ],
+ "related": [
+  "hodios-recover-hacked-account",
+  "control-cloud-identity",
+  "job-itsup-ticket-reply"
+ ],
+ "sources": [
+  {
+   "name": "NIST SP 800-63B-4: account recovery",
+   "url": "https://pages.nist.gov/800-63-4-Implementation-Resources/account-recovery/index.html",
+   "contributes": "Recovery codes, contacts, repeated proofing and notice to the holder",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "General professional practice in service desk and identity",
+   "contributes": "Criterion of the trade, written here"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Restablecer el acceso a una cuenta con seguridad",
+   "purpose": "Atiende una petición de cambiar una contraseña, desbloquear una cuenta o sustituir un segundo factor sin entregársela a un impostor: verificar por un canal que quien llama no controla, dar lo mínimo, registrar y vigilar. Restablecer contraseña, resetear MFA, centro de soporte, móvil perdido, cuenta bloqueada, suplantación."
+  }
+ },
+ "family": {
+  "purpose": "Handles a request to reset a password, unlock an account or replace a second factor without handing it to an impostor: verifying through a channel that whoever calls does not control, giving the least, recording and watching. Use it for a password reset, MFA reset, help desk, lost phone, locked account, impersonation call or a recovery procedure.",
+  "inputs": [
+   "What is asked for and for which account",
+   "What channels and factors are on record",
+   "Log of the last sign-ins"
+  ],
+  "outputs": [
+   "Decision with its two proofs, or the alternative",
+   "Steps done and notice to the holder",
+   "Record without secrets, and what to watch"
+  ],
+  "exclusions": [
+   "Getting into an account of one's own that a service has closed: `hodios-recover-hacked-account`",
+   "Investigating the intrusion"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [],
+  "stop_conditions": [
+   "It cannot be verified by two valid ways",
+   "Somebody presses you to skip a step"
+  ],
+  "prohibitions": [
+   "Saying which datum failed",
+   "Sending the access by the channel that asks for it",
+   "Keeping passwords in the ticket"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}
