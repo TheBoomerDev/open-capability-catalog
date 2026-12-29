@@ -31,7 +31,7 @@ and the reason federation is worth designing rather than assuming.
 | Alibaba | ModelScope's `agentskills` work, the Qwen plugin families, and skills as a first-class object in Model Studio's managed agents | Thousands published under `modelscope.cn` on skills.sh | Platform-side |
 | Z.ai | GLM skills, distributed through community repositories | Dozens | None of its own |
 | Others | ClawHub, Hermes Skillhub, Tessl, PulseMCP, Hugging Face as a distribution path; and the curated counter-bet of the tech-leads-club Agent Skills Registry, about 80 skills each passing static analysis and a vulnerability scan | | Varies from nothing to human curation |
-| MCP | The [official MCP Registry](https://registry.modelcontextprotocol.io) with `server.json` under verified reverse-DNS namespaces, and a Registry API specification any private registry can implement | Servers, not skills | Deliberately unopinionated; it states that it does not verify server code and does not serve private servers |
+| MCP | The [official MCP Registry](https://registry.modelcontextprotocol.io) with `server.json` under verified reverse-DNS namespaces, and a Registry API specification any private registry can implement | Servers. Since late 2026 a server can also deliver skills, with an [official extension](https://modelcontextprotocol.io/extensions/skills/overview) that [this catalogue speaks](connect.md#skills-your-client-shows-as-its-own) | Deliberately unopinionated; it states that it does not verify server code and does not serve private servers |
 
 DeepSeek and xAI publish no catalogue of their own that this survey found; their models are consumed by the harnesses
 above. NVIDIA Research also published **Skill2Env**, built by crawling about 3,400 public Agent Skills — the first

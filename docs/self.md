@@ -48,6 +48,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | map | Every relation follows the ontology | `test_semantic.test_catalogue_follows_the_ontology` |
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
 | hands | A long method is given by parts, and what limits it is there or marked | `test_parts.test_what_limits_is_never_hidden` |
+| hands | What a client takes as a skill is the text of its author, byte by byte, from a confirmed source | `test_server.test_one_from_another_repository` |
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
 | hands | Bringing the linked harness never overwrites what is there | `test_harness.test_never_overwrites` |
 | hands | Every tool gives its expected output, twice, and leaves its folder as it was | `test_tools.test_each_tool_keeps_its_word` |

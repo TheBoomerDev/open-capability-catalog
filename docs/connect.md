@@ -12,7 +12,7 @@ Replace `claude` with your harness. The command adds the connection, leaves the 
 
 | Harness | Value | Connection it writes in the project | Checked |
 |---|---|---|---|
-| Claude Code | `claude` | `.mcp.json` | The CLI connects to the server |
+| Claude Code | `claude` | `.mcp.json` | The CLI (2.1.358) connects to the server, with protocol 2026-07-28 |
 | OpenAI Codex | `codex` | `.codex/config.toml` | The CLI recognises the configuration |
 | GitHub Copilot (CLI and VS Code) | `copilot` | `.github/mcp.json` and `.vscode/mcp.json` | The CLI recognises the configuration; VS Code, untested |
 | Google Antigravity | `antigravity` | `.agents/mcp_config.json` | From its documentation; untested |
@@ -21,7 +21,7 @@ Replace `claude` with your harness. The command adds the connection, leaves the 
 | Cursor | `cursor` | `.cursor/mcp.json` | Untested |
 | Any other | `other` | Only the bridge skill; uses the terminal | — |
 
-These checks were made on the previous edition, whose server had another name, and only cover the connection. How well each model works with the Capabilities is still to be measured.
+The check of Claude Code is of 29 December 2026. The others were made on the previous edition, whose server had another name. All of them only cover the connection. How well each model works with the Capabilities is still to be measured.
 
 The skill goes to `.claude/skills/capability-catalog/` for Claude and `.agents/skills/capability-catalog/` for the rest. The configuration contains paths of your machine, so keep it out of shared repositories.
 
@@ -32,6 +32,20 @@ The skill goes to `.claude/skills/capability-catalog/` for Claude and `.agents/s
 ```bash
 freehand mcp add capability-catalog -- python3 ~/open-capability-catalog/tools/capabilities.py mcp
 ```
+
+## Skills your client shows as its own
+
+Claude Code, VS Code, OpenCode and others can take skills from an MCP server, with the [official extension](https://modelcontextprotocol.io/extensions/skills/overview). The server of the catalogue speaks it, and there is nothing to configure:
+
+- **It lists what `evolve` left active in the project**, and nothing else, because a client keeps in context the name and description of each skill it is shown. In Claude Code they appear as `/capability-catalog:<name>`. The list is asked for when connecting, so what becomes active now is seen the next time you open the project.
+- Any other is given to whoever asks for its address: `skill://<identifier>/SKILL.md`, or `skill://<identifier>/<name>/SKILL.md` if its author gave it another name.
+- The client asks you before loading each version, and checks every file against its digest. The source still has to be approved or confirmed.
+- What would not work from its folder alone is not served this way, and the error says to use `load_capability`: Savia methods, which need their workspace; programs; and skills that use files of their neighbours or whose name is not a valid one.
+- The client loads the whole text. For a long method, `load_capability` gives it by parts and costs less.
+
+**Checked on 29 December 2026.** The [official conformance suite](https://github.com/modelcontextprotocol/conformance) (0.2.0) passes its 38 checks on skills. The official TypeScript client (2.6.0) accepts the 160 methods written here and 176 of 250 external ones taken at random. Of the other 74, 26 are not served and 48 are refused by that client, which does not take numbers inside `metadata` or quotes over several lines. Claude Code connects with the version of the protocol that the extension needs, but seeing the skills inside it takes a session with an account, and that has not been tried.
+
+Clients of earlier versions of the protocol are served as before, with the tools.
 
 ## Working inside this repository
 
@@ -82,7 +96,7 @@ It reads freely inside the project and asks before editing or running anything; 
 
 A third party wrote their text and your agent will follow it, so each source has to be trusted for a specific commit. There are two ways.
 
-**Approved for everyone.** The maintainer approves a source in [`sources/approved.json`](../sources/approved.json) by merging the change. Whoever clones the catalogue accepts that list, which also serves cloud sessions, where there is no terminal to confirm at. Today it holds the 106 sources. To leave one out, delete its line in your copy; `update` may then ask you to resolve the difference.
+**Approved for everyone.** The maintainer approves a source in [`sources/approved.json`](../sources/approved.json) by merging the change. Whoever clones the catalogue accepts that list, which also serves cloud sessions, where there is no terminal to confirm at. The [README](../README.md#third-party-text-read-this-before-connecting) says how many there are. To leave one out, delete its line in your copy; `update` may then ask you to resolve the difference.
 
 **Confirmed by you.** The rest appear in results as “unconfirmed source” until you confirm them:
 

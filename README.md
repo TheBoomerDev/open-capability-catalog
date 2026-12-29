@@ -39,7 +39,7 @@ cd /path/to/your/project
 python3 ~/open-capability-catalog/tools/capabilities.py connect claude   # codex, copilot, antigravity, freehand…
 ```
 
-You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**.
+You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type a Savia command such as `/sprint-status`. Your agent searches the catalogue and loads one Capability at a time: **[connect a harness](docs/connect.md)**. Clients that take skills from an MCP server, such as Claude Code or VS Code, also [show as their own](docs/connect.md#skills-your-client-shows-as-its-own) the ones chosen for the project.
 
 ### Third-party text: read this before connecting
 

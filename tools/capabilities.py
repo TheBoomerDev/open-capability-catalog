@@ -1096,132 +1096,6 @@ def update():
     return f"Catalogue up to date. Savia: commit {st['commit'][:12]}; {len(st['conflicts'])} files with local changes kept." + harness.refresh()
 
 
-# --- MCP server ------------------------------------------------------------------------------------
-
-PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
-READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
-TEXT = {"type": "string"}
-TOOLS = [
-    {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Ask in English, whatever language the person speaks: translate the task first and name it as a specialist in that trade would, which is measured to find the right one far more often. Returns identifiers for load_capability. If nothing fits, call capability_map.",
-     "inputSchema": {"type": "object", "required": ["query"], "properties": {
-         "query": {**TEXT, "description": "The task named as a specialist would, preferably in English (“debug intermittent error”, not the person's own words), or the name of a command, skill or agent"},
-         "said": {**TEXT, "description": "The person's own words, untranslated. Together with `query` they find more than either alone"},
-         "field": {**TEXT, "description": "Where a specialist would look: one or two domains of the map, separated by a comma"},
-         "kind": {**TEXT, "enum": list(KINDS), "description": "Optional"},
-         "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 8}}}, "annotations": READ_ONLY},
-    {"name": "load_capability", "description": "Returns the instructions, limits and requirements of a Capability so you can follow them. Takes the identifier or the Savia name (/sprint-status, architect).",
-     "inputSchema": {"type": "object", "required": ["id"], "properties": {
-         "id": TEXT, "arguments": {**TEXT, "description": "Arguments of the command, if any"},
-         "part": {**TEXT, "description": "Of a long method, the numbers of the parts the task needs, as “3,5”; or “all”. Without it, a long one gives its opening, its limits and the list of parts"},
-         "project": {**TEXT, "description": "Folder of the project that will follow it. If left out, the one of the last `evolve`, or the current one"}}}, "annotations": READ_ONLY},
-    {"name": "read_resource", "description": "Reads a file or lists a folder: Savia workspace paths (docs/RESOLVER.md) or the absolute path of a resource of a loaded Capability.",
-     "inputSchema": {"type": "object", "required": ["path"], "properties": {
-         "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
-    {"name": "capability_map", "description": "What the catalogue holds, by levels. Without arguments, the domains; with `software`, the entry points of each subdomain; with `software/review`, everything in it; with an identifier, how it relates to others.",
-     "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "With an identifier, how many relations away"}}}, "annotations": READ_ONLY},
-    {"name": "evolve", "description": "Call it when a task of several steps starts and whenever the goal changes. Computes which Capabilities the intention needs, compares them with the active ones and moves to the new state: what to load and what to stop following. Where it is not certain, which is most of the time, it shows up to four candidates per job and you choose with `add` and `pick`. Changes nothing in the project and can be undone. Also: `check` before finishing, `self` to know where you are.",
-     "inputSchema": {"type": "object", "properties": {
-         "action": {**TEXT, "enum": ["evolve", "plan", "check", "undo", "self"], "default": "evolve", "description": "`plan` shows it without moving"},
-         "intention": {**TEXT, "description": "What the person wants, in one sentence"},
-         "said": {**TEXT, "description": "With a single job, the person's own words for it, untranslated: together they find more"},
-         "jobs": {"type": "array", "items": TEXT, "maxItems": 4, "description": "The jobs it takes, in English, named as a specialist would, understandable without the intention and with their field in front: `law: write a dismissal letter`"},
-         "done_when": {**TEXT, "description": "Observable finish line"},
-         "add": {"type": "boolean", "description": "Keep what is active and add to it"},
-         "pick": {"type": "array", "items": TEXT, "description": "Candidates to take: `1a`, `2c`, or identifiers"}, "without": {"type": "array", "items": TEXT, "description": "Identifiers to leave out"},
-         "budget": {"type": "integer", "minimum": 1, "description": "Tokens of method that fit; 6000 if left out, or the current limit with `add`"},
-         "project": {**TEXT, "description": "Folder of the project, if it is not the current one"}}},
-     "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}},
-    {"name": "profession_capabilities", "description": "The Capabilities that serve a trade, ranked, with the jobs that trade asks for. Call it when you learn what the person does for a living, or when they ask what there is for their profession. It takes the name of the trade or their own words about their work, in English or Spanish.",
-     "inputSchema": {"type": "object", "required": ["work"], "properties": {
-         "work": {**TEXT, "description": "Trade, or how the person describes their work (“soy matrona”, “I fix air conditioners”)"},
-         "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 12}}}, "annotations": READ_ONLY},
-    {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
-     "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
-]
-INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English, naming the task as a specialist would, and pass the person's own words in `said`. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
-                "instructions with your own tools. If the person types /command, load it by that name. The server runs "
-                "nothing: scripts are started from your terminal, with your permissions. " + PERSON)
-NOTICE = {"name": "use", "description": "Carry out a task with the catalogue",
-         "arguments": [{"name": "task", "description": "What you want to achieve, or a command such as /sprint-status", "required": True}]}
-
-
-class Server:
-    project = None  # the one the last `evolve` named, so that what is loaded next counts for it
-
-    def call(self, name, a):
-        if name == "search_capabilities":
-            return find(a["query"], a.get("kind"), a.get("limit", 8), said=a.get("said"), field=a.get("field", ""))
-        if name == "read_resource":
-            return read(a["path"], int(a.get("start", 0)))
-        if name == "profession_capabilities":
-            return profession(a["work"], limit=int(a.get("limit", 12)))
-        if name == "capability_map":
-            return show_map(a.get("where", ""), a.get("depth", 1))
-        if name == "evolve":
-            e, action, project = evolution(), a.get("action", "evolve"), a.get("project") or self.project
-            self.project = project
-            if action == "check":
-                return e.check(project)
-            if action == "undo":
-                return e.undo(project)
-            if action == "self":
-                return e.myself(project=project)
-            return e.evolve(a.get("intention", ""), a.get("jobs", ()), a.get("done_when", ""), a.get("budget"), add=a.get("add", False), pick=a.get("pick", ()),
-                            avoid=a.get("without", ()), dry=action == "plan", project=project, said=a.get("said"))
-        if name == "savia_status":
-            return summary()
-        return load(a["id"], a.get("arguments", ""), project=a.get("project") or self.project, part=a.get("part", ""),
-                    ask="`load_capability` with `part`, as “3,5”")
-
-    def respond(self, m):
-        method, p = m.get("method"), m.get("params") or {}
-        if method == "initialize":
-            v = p.get("protocolVersion")
-            return {"protocolVersion": v if v in PROTOCOLS else PROTOCOLS[0], "capabilities": {"tools": {}, "prompts": {}},
-                    "serverInfo": {"name": "capability-catalog", "version": "0.4.0"}, "instructions": INSTRUCTIONS}
-        if method == "ping":
-            return {}
-        if method == "tools/list":
-            return {"tools": TOOLS}
-        if method == "prompts/list":
-            return {"prompts": [NOTICE]}
-        if method == "prompts/get" and p.get("name") == "use":
-            task = (p.get("arguments") or {}).get("task", "")
-            return {"messages": [{"role": "user", "content": {"type": "text", "text":
-                    f"Carry out this task with the catalogue. Find the right Capability, load it and follow its instructions.\n\nTask: {task}"}}]}
-        if method == "tools/call" and p.get("name") in {h["name"] for h in TOOLS}:
-            try:
-                return {"content": [{"type": "text", "text": self.call(p["name"], p.get("arguments") or {})}]}
-            except KeyError as e:
-                return {"content": [{"type": "text", "text": f"Error: missing argument {e}"}], "isError": True}
-            except (Failure, OSError, ValueError, TypeError) as e:
-                return {"content": [{"type": "text", "text": f"Error: {e}"}], "isError": True}
-        raise LookupError(method)
-
-    def serve(self):
-        entry, output = sys.stdin.buffer, sys.stdout.buffer
-        for line in entry:
-            if not line.strip():
-                continue
-            try:
-                m = json.loads(line)
-                if not isinstance(m, dict):
-                    raise ValueError
-            except ValueError:
-                r = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "invalid JSON"}}
-            else:
-                if "id" not in m:
-                    continue
-                try:
-                    r = {"jsonrpc": "2.0", "id": m["id"], "result": self.respond(m)}
-                except LookupError:
-                    r = {"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32601, "message": f"Method not available: {m.get('method')}"}}
-                except Exception as e:  # a faulty request must not bring the session down
-                    r = {"jsonrpc": "2.0", "id": m["id"], "error": {"code": -32603, "message": str(e)}}
-            output.write(json.dumps(r, ensure_ascii=False).encode("utf-8") + b"\n")
-            output.flush()
-
-
 def main():
     for f in (sys.stdout, sys.stderr):
         f.reconfigure(encoding="utf-8")
@@ -1274,7 +1148,9 @@ def main():
     o = p.parse_args()
     try:
         if o.cmd == "mcp":
-            Server().serve()
+            evolution()  # leaves this module at hand for the ones that need it
+            import server
+            server.serve()
         elif o.cmd == "search":
             print(find(" ".join(o.query), o.kind, o.limit, o.brief, o.said, o.field))
         elif o.cmd == "load":

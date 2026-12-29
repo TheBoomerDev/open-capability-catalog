@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import capabilities, professions
+import capabilities, professions, server
 
 
 class Data(unittest.TestCase):
@@ -112,7 +112,6 @@ class Client(unittest.TestCase):
     def test_command_and_mcp_answer_the_same(self):
         text = capabilities.profession("nurse")
         self.assertIn("registered nurse", text)
-        server = capabilities.Server()
         answer = server.call("profession_capabilities", {"work": "enfermera", "limit": 3})
         self.assertIn("registered nurse", answer)
         self.assertEqual(answer.count("\n| `"), 3)

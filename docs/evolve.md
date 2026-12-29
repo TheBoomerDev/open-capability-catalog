@@ -96,6 +96,6 @@ The hypothesis, the measure, the threshold and the cost allowed were written and
 ## Not yet
 
 - It has not been measured with real agents: whether they call `evolve` when they should and finish better work. That is the test that matters. A [pilot on the catalogue as a whole](trials/2026-12-28/) showed that the tasks chosen were too easy to tell.
-- Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it; what is loaded next counts for that project.
+- Two sessions in the same project share the state. An MCP server started elsewhere serves a project when `evolve` names it. The server does not remember it, so what is loaded next has to name it too, and `evolve` says how.
 - An agent could write a failure or a success as seen by a test. The worst it achieves is changing the order of the candidates, and `--forget experience` undoes it.
 - It does not adjust the rest of the harness: tools, model or memory. It says what is missing and leaves it to you.

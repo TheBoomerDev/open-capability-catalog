@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import capabilities as c, evolve as e, parts
+import capabilities as c, evolve as e, parts, server
 
 FILL = "Some advice that takes its place and says little. " * 90  # about 1,100 tokens
 LONG = f"""# Run the machine
@@ -89,9 +89,9 @@ class Parts(unittest.TestCase):
         self.assertLess(parts.tokens(first), 1500)
         for whole in (short, c.CORE, script):  # it is short, they are principles, and a comment is not a heading
             self.assertNotIn("Long text (~", c.instructions(whole, brief=True), whole)
-        served = c.Server().call("load_capability", {"id": long_, "part": "1"})
+        served = server.call("load_capability", {"id": long_, "part": "1"})
         self.assertIn("part 1", served.splitlines()[0])
-        self.assertIn("with `part`", c.Server().call("load_capability", {"id": long_}))
+        self.assertIn("with `part`", server.call("load_capability", {"id": long_}))
         with self.assertRaises(c.Failure):
             c.instructions(long_, part="99")
 
