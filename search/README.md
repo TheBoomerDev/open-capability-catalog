@@ -41,6 +41,6 @@ The small encoder learned to give 312,458 texts the vector the full model gives 
 ## Limits
 
 - Trained for English and Spanish. Other languages may work worse; they were not measured.
-- One person labelled the queries. A search that offers a valid Capability nobody had foreseen counts as a miss.
+- One person labelled the queries. A valid Capability nobody had foreseen counts as a miss, unless it falls under an expected prefix. In the requests by other authors the reverse also happens: any Capability in the expected domain or subdomain counts as a hit, valid or not.
 - The queries kept apart wear out as the catalogue grows. On 29 December 2026 the description of an adopted skill, `hermes-meeting-action-items`, turned out to be one of the 68 word for word: finding it proves nothing. Without that one, 54 of 67.
 - It does not always keep quiet. Plain greetings, pauses and cancellations are recognised; an odd question (“which drawer did I leave the keys in?”) may still get a weak suggestion, marked as such.
