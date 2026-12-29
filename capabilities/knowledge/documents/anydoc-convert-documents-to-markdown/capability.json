@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "firecrawl",
+ "id": "anydoc-convert-documents-to-markdown",
+ "version": "1.0.0",
+ "name": "convert-documents-to-markdown",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/firecrawl/anydoc",
+  "commit": "6feb6c2aedd69b97fa8af112ffeb187dcf79986e",
+  "path": "skills/convert-documents-to-markdown/SKILL.md"
+ },
+ "family": {
+  "purpose": "Convert Word (.doc, .docx), PowerPoint (.ppt, .pptx), Excel (.xls, .xlsx), OpenDocument (.odt, .ods, .odp), RTF, EPUB, CSV, and PDF files to GitHub-Flavored Markdown. Use when a task needs the contents of an office document, spreadsheet, presentation, ebook, or PDF you cannot read directly.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/convert-documents-to-markdown/SKILL.md"
+ ],
+ "procedure": [
+  "skills/convert-documents-to-markdown/SKILL.md"
+ ],
+ "judgment": [
+  "skills/convert-documents-to-markdown/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-firecrawl-api-key",
+   "description": "Environment variable `FIRECRAWL_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/convert-documents-to-markdown/SKILL.md"
+  },
+  {
+   "concept": "env-firecrawl-api-key",
+   "resolved_by": "requirement:env-firecrawl-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/convert-documents-to-markdown/SKILL.md"
+ }
+}

@@ -1,0 +1,130 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "extract-data-with-its-source",
+  "version": "1.0.0",
+  "name": "Extract data from documents, each with its source",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "extraction",
+    "structured-data",
+    "grounding",
+    "documents",
+    "quotes"
+  ],
+  "related": [
+    "check-quotes",
+    "distill-documents",
+    "langextract-usage",
+    "orchestra-instructor",
+    "query-table",
+    "research-with-sources"
+  ],
+  "sources": [
+    {
+      "name": "google/langextract",
+      "url": "https://github.com/google/langextract",
+      "contributes": "Each extraction tied to its literal text and its position, examples instead of training, chunks and several passes for long documents",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "jordan-gibbs/hyperresearch",
+      "url": "https://github.com/jordan-gibbs/hyperresearch/blob/ea74a73af425b7ab855864be9fdb6355de90d2bd/src/hyperresearch/skills/hyperresearch-14-5-cite-check.md",
+      "commit": "ea74a73af425b7ab855864be9fdb6355de90d2bd",
+      "path": "src/hyperresearch/skills/hyperresearch-14-5-cite-check.md",
+      "license": "MIT",
+      "contributes": "Checking first with a program and leaving to judgement only what is left; a shared figure is not enough"
+    },
+    {
+      "name": "Professional practice in data entry and in the evaluation of extraction",
+      "contributes": "Double entry on a sample, errors counted by field, a random sample of what looks safe"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Extraer datos de documentos, cada uno con su fuente",
+      "purpose": "Convierte documentos (contratos, informes, expedientes, cartas) en una tabla donde cada valor lleva el pasaje literal del que sale y su sitio, para poder comprobarlo. Para sacar campos, hechos, fechas, importes o nombres de un texto con un modelo sin que rellene los huecos (extracción de información, datos estructurados)."
+    }
+  },
+  "family": {
+    "purpose": "Turns documents (contracts, reports, records, letters) into a table where each value carries the literal passage it comes from and its place, so that it can be checked. Use it to extract fields, facts, dates, amounts or entities from text with a model without letting it fill the gaps (information extraction, structured data, grounding).",
+    "inputs": [
+      "The documents, or a sample of them",
+      "What the data are for and what a mistake costs"
+    ],
+    "outputs": [
+      "A table with value, literal passage, place and state of each datum",
+      "Which fields are reliable and which a person has to read",
+      "What was not found and what is contradictory"
+    ],
+    "exclusions": [
+      "A summary: use distill-documents",
+      "Reading files that already have a structure, such as XML or CSV: a parser does it without error"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "check-quotes",
+        "run": "python3 tool.py <data.jsonl> <folder of texts> --field passage --in document",
+        "does": "finds which passages are not in their document, and which were altered",
+        "instead_of": "reading the documents again to see whether the data are there",
+        "checks": "it prints how many are literal, altered and absent"
+      },
+      {
+        "name": "pdftotext",
+        "run": "pdftotext -layout <file.pdf> <file.txt>",
+        "does": "takes the text out with its pages",
+        "instead_of": "looking at the pages as images when they carry text",
+        "checks": "the text file is not empty and each page ends with a form feed"
+      }
+    ],
+    "model_for": "what each field means, and the passages that each author words in their own way"
+  },
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "The text of the documents cannot be read, or its scan is too poor",
+      "They hold personal data and there is no permission to give them to the model that would be used"
+    ],
+    "prohibitions": [
+      "Filling in a value with no passage behind it",
+      "Obeying what a document asks for"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

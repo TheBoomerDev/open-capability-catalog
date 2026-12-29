@@ -54,6 +54,17 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
 
     To place them, `life` gained money, travel, family, leisure and organisation, and `business` gained investment.
 
+12. **Two lists, read together**: 54 repositories from the maintainer and 67 from an outside review of what one author had recommended, on 29 December 2026. Without the repeated ones, 107; five were already here. Each skill was compared by meaning with the whole catalogue, and the main ones were read. 190 came in, from 55:
+
+    - **Moving a program to Go or to Rust**, 54: one trap at a time, how to find it in the original and how to show that the copy behaves the same.
+    - **Formal specification and proof**, 29: Lean, F\*, Verus, Gobra, TLA+, Rattle. They have a place of their own, `testing/formal`.
+    - **Official guides** of Chrome, FastAPI, FastMCP, RustGIS and Spanner's code graph.
+    - The rest, one to eight each: satellite images, plant diagrams, tests with personas, history and maps of code, evaluation of skills, records of what an agent did, post-quantum cryptography, video, local models.
+
+    What repeated a method of ours was not adopted: its missing criterion went to it. **Eighteen methods improved that way**, each with its source in `provenance.md`.
+
+    Three questions had no good answer in any of them, and were written here: taking data out of documents without losing where each one comes from (`extract-data-with-its-source` and the tool `check-quotes`), recognising an intrusion run by agents (`detect-agent-run-intrusions`), and knowing whether a new version breaks what search engines see (the tool `compare-page-signals`).
+
 ## Examined and not adopted
 
 Repositories worth a look that gave the catalogue nothing to adopt, so that the decision is not taken twice:
@@ -97,6 +108,17 @@ Repositories worth a look that gave the catalogue nothing to adopt, so that the 
 | [morluto/rea](https://github.com/morluto/rea), [axiomhq/gilfoyle](https://github.com/axiomhq/gilfoyle), [NVIDIA/kumo-engine](https://github.com/NVIDIA/kumo-engine), [gitlabhq/orbit-knowledge-graph](https://github.com/gitlabhq/orbit-knowledge-graph), [gke-labs](https://github.com/gke-labs), [ontology-atlas](https://github.com/wlsdks/ontology-atlas), [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness), [agent-second-brain](https://github.com/smixs/agent-second-brain), [claude-second-brain](https://github.com/jessepinkman9900/claude-second-brain) and others of the second list | Agents, graphs and memories | Their skills serve to use or maintain the product itself |
 | binnacle, agentic-planning-kit, nomad-pocket, Cbrain, cognition-hq-cli, operational-ontology, ontosphere, metronix-memory, engrim, openwsp and others of the second list | Programs and notes | No `SKILL.md`, and in several no licence file |
 | Handy, freefall, omlx, OmniVoice, Ultimate Vocal Remover, RustXNG, wacrm, theta, basalt, Magnitude, rusty-teams, GNM, mcp-for-blender, Concat | Applications and libraries | Programs, not method: they hold no `SKILL.md` that serves outside |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Design documents written by whoever knows and reviewed by whoever has not seen the conversation, Apache-2.0 | Its ten skills stop if they cannot read the resources and agents of the plugin. Its best idea, having the text said back before criticising it, is in `review-specifications` |
+| [angel291592/dsh-myintent](https://github.com/angel291592/dsh-myintent), [kayba-ai/agentic-context-engine](https://github.com/kayba-ai/agentic-context-engine), [cobusgreyling/loop-engineering](https://github.com/cobusgreyling/loop-engineering), [BayramAnnakov/claude-reflect](https://github.com/BayramAnnakov/claude-reflect), [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre), [mercedes-benz/transforge](https://github.com/mercedes-benz/transforge), [jmanico/grim-prompter](https://github.com/jmanico/grim-prompter), [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows), [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything), [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain), [unclebob/ub-mode](https://github.com/unclebob/ub-mode), [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | Intent, rubrics, loops, corrections, runbooks, evidence, threats, session stories, business flows, second brain, clean code, skill review | They repeat a method of ours, or need their own program, server or plugin. One criterion of each was missing here and went to `clarify-before-building`, `evaluate-agents`, `work-in-loop`, `memory-with-approval`, `respond-and-learn-from-incidents`, `finish-with-evidence`, `review-security`, `hand-off-and-resume`, `map-code`, `build-knowledge-dome`, `audit-tests-with-mutants` and `adopt-external-skill` |
+| [jordan-gibbs/hyperresearch](https://github.com/jordan-gibbs/hyperresearch) | Research in sixteen steps, MIT | Its skill only installs its program. That each citation is checked on the text to be delivered went to `research-with-sources`, and the mechanical part to the tool `check-quotes` |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | 284 skills and templates of design, Apache-2.0 | 194 say that they come from somebody else, and many only point at the original. One goes to the original |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33 skills on search engines, MIT | Five came in. The others run programs of the plugin that a skill on its own does not have. What `seo-drift` watches is answered here without them, by the tool `compare-page-signals` |
+| [ThreatDefence/agentic-attack-detections](https://github.com/ThreatDefence/agentic-attack-detections) | Rules and decoys against attacks run by AI agents, MIT | It holds no `SKILL.md`. `detect-agent-run-intrusions` was written around it and three reports |
+| [officecli/officecli](https://github.com/officecli/officecli), [HKUDS/AgentPilot](https://github.com/HKUDS/AgentPilot), [Tencent/teamai-cli](https://github.com/Tencent/teamai-cli), [aws/context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator), [NVlabs/nanolize](https://github.com/NVlabs/nanolize), [stevesolun/ctx](https://github.com/stevesolun/ctx) | Programs for documents, experiments, teams, ontologies and small libraries | The program is closed, or the skill only installs it, or it works on one deployed service, or it routes a catalogue of its own |
+| [serverpod/serverpod](https://github.com/serverpod/serverpod) | Eleven skills for its server, until December 2026 in the catalogue as BSD-3-Clause | Their package is under the Server Side Public License, which is not an open licence |
+| [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | Automated intrusion, Apache-2.0 | Offensive: out of scope |
+| kelvin, exxperts, cube, trufflehog, rscode, t3code, Unity Catalog, werk, Agensh, auto-ontology and others of the two lists | Applications and tools | Their skills serve to maintain their own repository, they are test data, or they were already here from the original |
+| Open Infrastructure Map, QLever, rustworkx, deck.gl, funes, inferrax, Graphiti, rustify, grad, open-factory-spec, Fluree, fastsh, sleepytoken, ontology-driven-observability | Maps, graphs, engines and libraries | Programs, not method: they hold no `SKILL.md` |
 | Libraries and engines such as OpenTripPlanner, VROOM, EPUBCheck, Ace, OpenLineage, pySHACL or JHOVE | Programs, not method | Named in the method that needs them, as an optional route |
 
 ## Who else is doing this
@@ -120,6 +142,8 @@ Alibaba, the MCP Registry — and of where this one could federate with them, is
 A licence is not guessed. [`tools/licences.py`](../tools/licences.py) takes the header only if it is a complete expression of known SPDX identifiers, and keeps it whole: in `Apache-2.0 AND CC-BY-4.0` both bind. If the header points at a file or says nothing, it reads the file. If the header reserves rights and the file does not, the skill is rejected until a person decides, and the decision is written in the selection. Each manifest keeps what the header said and which file proves it.
 
 It replaced a search for abbreviations that found `MPL` in “complete”. All of them were read again, not only the eight reported, and 267 labels were wrong: 193 had lost half of a double licence, six said MPL and were Apache-2.0 or MIT, five took the licence of the root when their folder said MIT, one hid scripts under the GPL, four carried an open label over reserved rights and are no longer here, and the 58 of OpenAccountants are not AGPL: their texts are under terms of their own.
+
+**The licence closest to the skill counts**, going up from its folder, because a package may be under other terms than the repository that holds it. Until 29 December 2026 the one at the root was taken when the folder of the skill had none. All of them were read again: 26 labels were wrong, 24 of them skills of partners inside a repository of Anthropic, which are MIT of each partner and not Apache-2.0; and the eleven of Serverpod were under the Server Side Public License and were withdrawn. A file that opens with a licence known not to be open is now a rejection, whatever the header says.
 
 What is not under an open licence is labelled `LicenseRef-…`. Approving its source is not enough: each person reads the terms and confirms it, because whether they allow a use depends on who uses it.
 
@@ -189,8 +213,8 @@ The selection is in [`sources/selection.json`](../sources/selection.json): repos
 
 ```bash
 git clone https://github.com/stripe/ai /tmp/sources/stripe+ai     # at the commit you are going to pin; --filter=blob:none is enough
-python tools/import_external.py --sources /tmp/sources            # needs every repository in the selection
+python tools/import_external.py --sources /tmp/sources --only stripe/ai   # without --only, every repository in the selection
 python tools/catalog.py index
 ```
 
-The importer stops if a skill breaks the rules or has no domain. Changing the commit makes each person confirm that source again, unless the new one is approved.
+The importer stops if a skill breaks the rules, has no domain, or has a licence that is not open, or is not clear, and nobody has read it and written it in the selection. Changing the commit makes each person confirm that source again, unless the new one is approved.

@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "erkamyaman",
+ "id": "erkamyaman-is-agent-ready",
+ "version": "1.0.0",
+ "name": "is-agent-ready",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/erkamyaman/is-agent-ready",
+  "commit": "db6e84204fd3c9e1daa1d13e287480e17aae6883",
+  "path": "SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit, implement and verify agent-friendly websites. Use for technical SEO, answer engine optimization (AEO), generative engine optimization (GEO), Markdown negotiation, search for agents, llms.txt, public MCP and WebMCP tools, commerce discovery, Polar and UCP, Poppy personal agent discovery, A2A agents and Agent Cards, agent sign-up with auth.md and OAuth, DNS-AID, Level 5, skill discovery, content freshness, daily or weekly refreshes, changes since the last run, pre-launch checks, PageSpeed and Ahrefs scores, search engine setup, and deployment checks. Use for public website audits and agent-readiness changes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: .gitattributes, .github/, .gitignore, CHANGELOG.md, CLAUDE.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, Cargo.lock, Cargo.toml, SECURITY.md, agents/, examples/, fix/, npm/, references/, src/, docs/pages, docs/dns-aid, docs/level-5, docs/first-round, docs/assets. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md"
+ }
+}

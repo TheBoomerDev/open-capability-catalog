@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "backnotprop",
+ "id": "plannotator-plannotator",
+ "version": "1.0.0",
+ "name": "plannotator",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/backnotprop/plannotator",
+  "commit": "6bbcd13509d98563561d84a79ad0fcfe4c59f1ca",
+  "path": "apps/skills/core/plannotator/SKILL.md"
+ },
+ "family": {
+  "purpose": "Reference for using Plannotator (its `plannotator` tool when you have one, otherwise the CLI): plan review, code review, annotating files, URLs, folders, and running local apps, annotating the last assistant message, browsing archived plan decisions, exporting or sharing Guided Reviews, and the Plannotator Inbox (messages and questions the person answers later, without blocking you). Invoke when asked to use Plannotator for anything not covered by a more specific plannotator-* skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/plannotator/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/plannotator/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/plannotator/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "The instructions cite paths that are not in their repository (examples or secondary links): mock.html."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/plannotator/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/plannotator/SKILL.md"
+ }
+}

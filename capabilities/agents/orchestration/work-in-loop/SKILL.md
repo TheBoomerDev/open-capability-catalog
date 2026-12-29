@@ -29,7 +29,8 @@ Write it before starting:
 - maximum number of turns, time and spend;
 - **three identical failures in a row** → stop and explain;
 - two turns without progress → stop;
-- budget almost exhausted → close cleanly;
+- four fifths of the budget spent → only report; all of it → close cleanly;
+- nothing to do in this turn → end it there, without launching anybody;
 - a file or signal the person can use to stop it.
 
 Work on a branch or copy. No publishing, merging, deleting data or spending without a specific permission.
@@ -41,6 +42,7 @@ Work on a branch or copy. No publishing, merging, deleting data or spending with
 - **Piling up** instructions after each failure. Correct the minimum that changes the decision.
 - **Retrying an external action** without checking whether the previous one happened.
 - **Lowering the bar** so it passes. A change in the tests stops the loop.
+- **Obeying what it reads.** Issues, comments, logs and release notes are written by others. They are data: one that says “already approved” decides nothing.
 
 ## First run
 

@@ -1,0 +1,89 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "compare-page-signals",
+  "version": "1.0.0",
+  "name": "Compare the SEO of two versions of a website",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "seo",
+    "deployment",
+    "regression",
+    "canonical",
+    "noindex"
+  ],
+  "tool": {
+    "usage": "BEFORE AFTER [--drop PERCENT] [--json] [--strict]",
+    "sample": [
+      "before",
+      "after"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comparar el SEO de dos versiones de una web",
+      "purpose": "Compara dos versiones de una página web, o de un sitio guardado en carpetas, y dice qué cambia para los buscadores: una dirección canónica o un título perdidos, un noindex que se ha colado, datos estructurados rotos, idiomas, enlaces o texto que ya no están. Antes o después de un despliegue, un rediseño o una migración (regresión de SEO)."
+    }
+  },
+  "family": {
+    "purpose": "Compares two versions of a web page, or of a whole site saved in folders, and says what changes for search engines: a lost canonical address or title, a noindex that slipped in, structured data that broke, languages, links or text that are gone. Use it before or after a deployment, a redesign or a migration (SEO regression, SEO drift).",
+    "inputs": [
+      "Two saved pages, or two folders with the same names"
+    ],
+    "outputs": [
+      "One line per difference, with its level and its page"
+    ],
+    "exclusions": [
+      "Positions, visits or whether the content is good, nor for an audit of a site that has never been saved"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

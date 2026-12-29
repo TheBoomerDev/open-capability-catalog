@@ -17,7 +17,7 @@ Search by name, by string, by configuration and by usage data. A search with no 
 
 1. **Expand.** The new lives alongside the old. Nothing breaks.
 2. **Migrate** its users, in batches that can be undone. Automate the mechanical part and review a sample.
-3. **Compare.** Run both with the same input and look at the differences. Decide which are errors and which were the old error.
+3. **Compare.** Record what the old one answers to real inputs, errors included, before writing the new one. Then run both side by side, **answering still from the old one**, and look at the differences. Decide which are errors and which were the old error. Check that the new one really ran and did not fall back in silence.
 4. **Cut.** Prevent new uses of the old.
 5. **Retire** code, tests, documentation, permissions, jobs and alerts.
 

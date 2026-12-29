@@ -36,6 +36,10 @@ Whoever comes later should be able to redo one: data, code, versions and the com
 
 If two sources disagree, show both and explain which weighs more. Finding nothing does not prove it does not exist: say where you looked.
 
+## Before delivering
+
+Go through it sentence by sentence: does the cited page say **this**? A figure in common is not enough, since it may be of something else. Literal quotes are checked with a program, not by eye: `check-quotes`. For a paper, look whether it was corrected or retracted.
+
 ## Deliver
 
 1. Answer in two or three lines, with its confidence and the reason.

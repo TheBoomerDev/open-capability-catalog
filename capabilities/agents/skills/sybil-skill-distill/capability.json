@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sybil-solutions",
+ "id": "sybil-skill-distill",
+ "version": "1.0.0",
+ "name": "skill-distill",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/sybil-solutions/skill-distill",
+  "commit": "4c3b307096aea36ecd6cffddf52d1b415cf63d68",
+  "path": "skills/skill-distill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a good coding-agent session (Claude Code, Codex, omp) into a skill that lets a chosen open-weight model in a chosen harness reproduce the same task, by looping: write the skill, run the student in tmux on a fresh copy of the starting state, compare its result with the reference, fix the skill, run again, until the student matches and the user accepts it. Use when the user says \"distill this session\", \"make a skill so DeepSeek/GLM/Qwen can do what you just did\", \"teach <model> in <harness> to reproduce this\", or \"skill-distill\". Not for writing a general-purpose skill from scratch with no reference session, and not for fine-tuning.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for writing a general-purpose skill from scratch with no reference session, and not for fine-tuning."
+  ]
+ },
+ "semantics": [
+  "skills/skill-distill/SKILL.md"
+ ],
+ "procedure": [
+  "skills/skill-distill/SKILL.md"
+ ],
+ "judgment": [
+  "skills/skill-distill/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its trials run the other model with the permission prompts of its harness turned off: do it in a container or a machine that can be thrown away, without keys or private data."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/skill-distill/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/skill-distill/SKILL.md"
+ }
+}

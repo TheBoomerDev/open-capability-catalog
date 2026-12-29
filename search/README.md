@@ -31,7 +31,7 @@ The small encoder learned to give 312,458 texts the vector the full model gives 
 
 - **Expanding results through the graph made them worse** or left them the same, so relations only serve to navigate.
 - **Needs alone did harm.** With a bonus only for the entry points that have needs written down, hits on Savia's intents fell from 58 % to 29 %. Counting each purpose as one more need fixed it.
-- **Said only in Spanish**, over the 60 intentions of `tests/data/intentions.json`, the right one came first 43 times and among the first three 49; before the glossary, 38 and 45. With the task in English beside it, 57 and 59: translating still finds more. A dictionary learned from the translated jobs gave the same as the one written by hand, and a table of phrases never helped.
+- **Said only in Spanish**, over the 60 intentions of `tests/data/intentions.json`, the right one came first 43 times and among the first three 48; before the glossary, 38 and 45. With the task in English beside it, 57 and 59: translating still finds more. A dictionary learned from the translated jobs gave the same as the one written by hand, and a table of phrases never helped.
 - **It loses little to the full model**: 86 % against 91 % on the everyday queries.
 
 ## Limits

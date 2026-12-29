@@ -19,6 +19,10 @@ description: "Leaves work so that another session, agent or person can go on wit
 
 One page. No secrets or personal data. Update it in parts at each milestone. A document rewritten whole every turn loses details.
 
+## Telling it to whoever was not there
+
+What was decided, in what order and why. The figures —how many steps, how long, how many approved— come from the record, with a program, and not from memory. A phase with no trace is named: that nobody objected is not that somebody approved.
+
 ## During long work
 
 Save what you find in files and consult it in pieces. Reread the goal before each important decision: after many calls, it is the first thing to blur. Bulky results go to disk with a summary and their path.

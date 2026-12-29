@@ -1,0 +1,90 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "check-quotes",
+  "version": "1.0.0",
+  "name": "Check that quotes are literal",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "quotes",
+    "citation",
+    "verbatim",
+    "grounding",
+    "documents"
+  ],
+  "tool": {
+    "usage": "QUOTES SOURCE… [--field NAME] [--in NAME] [--all] [--json] [--strict]",
+    "sample": [
+      "report.md",
+      "contract.txt"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Comprobar que las citas son literales",
+      "purpose": "Comprueba que cada cita de un informe, o de datos sacados de documentos, está literalmente en su fuente, y dice dónde. En las que no, enseña qué se cambió y avisa si es un número o una negación. Antes de entregar un informe con citas, o después de extraer datos con un modelo (citas textuales, citas inventadas)."
+    }
+  },
+  "family": {
+    "purpose": "Checks that each quote of a report, or of data taken from documents, is literally in its source, and says where. Shows what was changed in the ones that are not, and warns if it is a number or a negation. Use it before delivering a report with quotes, or after extracting data with a model (citation check, verbatim, grounding, hallucinated quote).",
+    "inputs": [
+      "A report in text or Markdown, or data in JSON, JSON lines or CSV",
+      "The sources, as text or web pages"
+    ],
+    "outputs": [
+      "Each quote with its state, its place and what was changed"
+    ],
+    "exclusions": [
+      "Saying whether the source supports what the report concludes, or whether the source is right"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

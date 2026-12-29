@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "boracomet",
+ "id": "go-anything-verify-async-writes",
+ "version": "1.0.0",
+ "name": "verify-async-writes",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/boracomet/go-anything",
+  "commit": "7c8b43bf9d5e3b49cd72fa9dc382ad7918b9c5b0",
+  "path": "skills/verify-async-writes/SKILL.md"
+ },
+ "family": {
+  "purpose": "Port and verify code that writes in the background - order of writes, flush and fsync, backpressure and errors that arrive after the call returned. Use when migrating loggers, journals, exporters, Node write streams or Python writer threads to Go goroutines and bufio.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/verify-async-writes/SKILL.md"
+ ],
+ "procedure": [
+  "skills/verify-async-writes/SKILL.md"
+ ],
+ "judgment": [
+  "skills/verify-async-writes/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its program, `go-anything`, had no published version in December 2026: it is built from its repository. What each skill says about Go holds without it."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/verify-async-writes/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/verify-async-writes/SKILL.md"
+ },
+ "related": [
+  "go-anything-port-streams",
+  "go-anything-verify-file-state"
+ ]
+}

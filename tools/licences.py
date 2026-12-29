@@ -17,6 +17,8 @@ KNOWN.update({"agpl-3.0": "AGPL-3.0-only", "gpl-2.0": "GPL-2.0-only", "gpl-3.0":
               "apache 2.0": "Apache-2.0", "apache license 2.0": "Apache-2.0", "apache license, version 2.0": "Apache-2.0", "apache license version 2.0": "Apache-2.0",
               "cc by 4.0": "CC-BY-4.0", "cc by-sa 4.0": "CC-BY-SA-4.0", "cc-0": "CC0-1.0", "cc0": "CC0-1.0", "cc0 1.0": "CC0-1.0", "the mit license": "MIT"})
 RESERVED = re.compile(r"proprietary|all rights reserved|non-?commercial|\bNC\b|\bND\b|MITNC|source.available|confidential|commercial licen[cs]e", re.I)
+# Published source, but not an open licence. Their texts open like this, and what the rest of the repository says does not cover them.
+CLOSED = re.compile(r"server side public license|business source license|elastic license|polyform|commons clause|attribution-noncommercial|noderivatives", re.I)
 HEADS = (("Apache-2.0", r"apache license,? version 2\.0, january 2004|^apache license,? (?:version )?2\.0\b|licensed under the apache license, version 2\.0"),
          ("AGPL-3.0-only", r"gnu affero general public license version 3"), ("LGPL-3.0-only", r"gnu lesser general public license version 3"),
          ("LGPL-2.1-only", r"gnu lesser general public license version 2\.1"),
@@ -86,6 +88,8 @@ def resolve(declared, file_text, default=None):
     reserves = RESERVED.search(declared)
     if (reserves or restricted(said)) and not restricted(file):
         raise Conflict(f"its header says “{declared[:80]}” and its licence file says {file or 'something else'}")
+    if closed := CLOSED.search(str(file_text or "")[:1500]):
+        raise Conflict(f"its licence file is not an open one: “{closed[0]}”")
     if said:
         return said, "header"
     if file:

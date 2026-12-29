@@ -10,3 +10,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [glincker/stacklit](https://github.com/glincker/stacklit/blob/a0e4e1aac1101cf6b36a79a71aef350328470291/skills/stacklit/SKILL.md) | Small module index: purpose, dependants and what not to touch | MIT |
 | [CodeGraphContext/CodeGraphContext](https://github.com/CodeGraphContext/CodeGraphContext/blob/4884fc0918c9643d1195a1b5c7231c65c41d5133/.cursor/skills/codegraphcontext/SKILL.md) | Structure queries over a local graph | MIT |
 | Savia | Definition of the map formats for agents and people | Own |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything/blob/c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a/understand-anything-plugin/skills/understand-domain/SKILL.md) | Business flows from their entry points, tied to the code that supports each step | MIT |

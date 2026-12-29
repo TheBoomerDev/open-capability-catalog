@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mikehasa",
+ "id": "agentacct-workflow",
+ "version": "1.0.0",
+ "name": "agentacct-workflow",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/mikehasa/agentacct",
+  "commit": "03f1dd803662bddef90e811c36e43ae98fd7c779",
+  "path": "integrations/hermes/agentacct-workflow/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when working in a repo with agentacct MCP configured, or when asked to track coding-agent work, smoke-test agentacct integrations, or report objective AI-agent task evidence.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "integrations/hermes/agentacct-workflow/SKILL.md"
+ ],
+ "procedure": [
+  "integrations/hermes/agentacct-workflow/SKILL.md"
+ ],
+ "judgment": [
+  "integrations/hermes/agentacct-workflow/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "integrations/hermes/agentacct-workflow/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "integrations/hermes/agentacct-workflow/SKILL.md"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "githubnext",
+ "id": "pdd-gobra",
+ "version": "1.0.0",
+ "name": "gobra",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/githubnext/pdd-kit",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "path": "apps/skills/core/gobra/SKILL.md"
+ },
+ "family": {
+  "purpose": "Specify, prove and review Go functions and methods in place with Gobra. Use for //@ and /*@ ... @*/ contracts, gobra_specs.gobra, permissions and loop invariants, // TRUSTED: assumptions, pdd_spot tests and their refuted twins, or checking which Go bodies a proof covered. Use pdd-setup for tools.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/gobra/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/gobra/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/gobra/SKILL.md",
+  "apps/skills/core/gobra/references/annotations.md",
+  "apps/skills/core/gobra/references/attacking.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A proof is about the specification that was written, not about what was meant. Have the specification read by whoever knows the problem."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/gobra/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/gobra/SKILL.md"
+ },
+ "related": [
+  "pdd-plan",
+  "pdd-prove",
+  "pdd-setup",
+  "pdd-ship",
+  "pdd-tla"
+ ]
+}

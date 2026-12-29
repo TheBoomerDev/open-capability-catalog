@@ -18,6 +18,8 @@ First stop the harm, then understand it. Everything noted with its time.
 
 Go back, switch off the feature, divert, add capacity, limit. Prefer what is **reversible and known** to a brilliant fix. One change at a time, announced, with what is expected to happen; look, and undo it if it does not help. Before restarting or cleaning, save logs and state: you will need them.
 
+**Is there a written procedure for this alarm?** Match it by the exact name of the alarm and of the service. One that only resembles it is not it; if there are several, ask which. Say apart what the procedure says and what you have seen. If there is none, do not say that one was followed.
+
 An agent can gather data, propose hypotheses with their evidence and prepare the command. What touches production, a person authorises.
 
 ## 3. Communicate

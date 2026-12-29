@@ -27,6 +27,8 @@ Three levels, loaded from top to bottom and only as far as needed:
 
 Add a table **“if you want to… start at…”** with the real tasks of the project: it saves more than any list of files. Next to it, for people: why it is built this way, what surprises and where it hurts. That part is written by someone who knows it; the rest is generated.
 
+For whoever knows the business and not the code, one line per **flow**: an order, a return, a payment. From each place where it enters to the last thing it changes, with the file behind each step. Two ways in to the same flow, or a step that no file supports, are usually the finding.
+
 ## 3. A symbol graph
 
 Tools such as CodeGraph, CodeGraphContext, Graphify, Gortex or codebase-memory index symbols, calls and imports, and answer through a terminal or MCP. When choosing: languages it really analyses, whether it runs locally, how it updates, licence and what it writes in your configuration (`isolate-third-party-tool`).

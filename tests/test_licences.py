@@ -30,6 +30,15 @@ class Tests(unittest.TestCase):
         with self.assertRaises(l.Conflict):
             l.resolve("see the website", "Ask us.", "MIT")
 
+    def test_a_file_that_is_not_open_is_never_taken_for_open(self):
+        """An open header next to a closed licence is a contradiction for a person to settle."""
+        for text in ("Server Side Public License\nVERSION 1, OCTOBER 16, 2018", "Business Source License 1.1", "Elastic License 2.0", "PolyForm Noncommercial License 1.0.0",
+                     '"Commons Clause" License Condition v1.0', "Creative Commons Attribution-NonCommercial 4.0 International", "Creative Commons Attribution-NoDerivatives 4.0"):
+            for header in ("", "MIT", "BSD-3-Clause"):
+                with self.assertRaisesRegex(l.Conflict, "not an open one", msg=text):
+                    l.resolve(header, text, "MIT")
+        self.assertEqual(l.resolve("", MIT + " and associated documentation. Not under the Elastic License.".rjust(1600), "MIT"), ("MIT", "file"))
+
     def test_approval_does_not_reach_what_is_not_open(self):
         closed = next(x for x in c.index().values() if l.restricted(x["license"]) and x.get("remote"))
         commit = c.manifest(closed["remote"])["commit"]

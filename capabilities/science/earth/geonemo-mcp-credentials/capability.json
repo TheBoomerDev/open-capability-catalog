@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "geonemo-mcp-credentials",
+ "version": "1.0.0",
+ "name": "geonemo-mcp-credentials",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/GeoNeMo",
+  "commit": "d7d7f93cc6d8f9fb28ed6e3d832c229bd32e9d81",
+  "path": "skills/skills/geonemo-mcp-credentials/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up or troubleshoot authenticated GeoNeMo HTTP MCP connections in Codex, Cursor, or another MCP client. Use for MCP OAuth, existing MCP personal-token reuse, secret-reference configuration, TLS trust, token-audience diagnosis, and independent MCP verification, including requests to configure both MCP and API. Do not use for ordinary tool execution, provider API keys, or deploying MCP servers.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use for ordinary tool execution, provider API keys, or deploying MCP servers."
+  ]
+ },
+ "semantics": [
+  "skills/skills/geonemo-mcp-credentials/SKILL.md"
+ ],
+ "procedure": [
+  "skills/skills/geonemo-mcp-credentials/SKILL.md"
+ ],
+ "judgment": [
+  "skills/skills/geonemo-mcp-credentials/SKILL.md",
+  "skills/skills/geonemo-mcp-credentials/references/examples.md",
+  "skills/skills/geonemo-mcp-credentials/references/setup.md",
+  "skills/skills/geonemo-mcp-credentials/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It works on NVIDIA's GeoNeMo services, which ask for an account and keys. A change seen from above is a measurement, not its cause."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/skills/geonemo-mcp-credentials/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/skills/geonemo-mcp-credentials/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/skills/geonemo-mcp-credentials/SKILL.md"
+ }
+}

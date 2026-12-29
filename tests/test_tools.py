@@ -123,6 +123,33 @@ class Tests(unittest.TestCase):
         self.assertEqual(cost("l.csv")[0], 1)
         self.assertIn("density", cost("l.csv")[1])
 
+    def test_one_changed_word_is_not_a_literal_quote(self):
+        self.write(source__txt="1. The tenant may not sublet the flat with-\nout permission.\n\n2. The deposit is 1.5 months of rent.\n",
+                   good__md="It says “The tenant may not sublet the flat without permission”, and “the deposit is 1.5 months of rent”.\n",
+                   bad__md="It says “The tenant may sublet the flat without permission”, and “the deposit is 15 months of rent”.\n",
+                   made_up__md="It says “the owner pays for every repair within ten days”.\n")
+        code, out = self.run_tool("check-quotes", "good.md", "source.txt", "--strict")
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 literal, 1 near", out)  # the second one only changes a capital
+        code, out = self.run_tool("check-quotes", "bad.md", "source.txt", "--strict")
+        self.assertEqual(code, 1, out)
+        self.assertIn("it changes a negation", out)
+        self.assertIn("“1.5” became “15”", out)
+        code, out = self.run_tool("check-quotes", "made_up.md", "source.txt", "--strict")
+        self.assertEqual(code, 1, out)
+        self.assertIn("1 absent", out)
+
+    def test_a_page_hidden_from_search_engines_is_critical_and_a_new_date_is_not(self):
+        page = '<html lang="en"><head><title>Chair</title>{}<link rel="canonical" href="https://a.example/chair"></head><body><h1>Chair</h1><p>Updated on {}.</p></body></html>'
+        self.write(before__html=page.format("", "3 March"), dated__html=page.format("", "29 December"),
+                   hidden__html=page.format('<meta name="robots" content="noindex">', "3 March"))
+        code, out = self.run_tool("compare-page-signals", "before.html", "dated.html", "--strict")
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 critical", out)
+        code, out = self.run_tool("compare-page-signals", "before.html", "hidden.html", "--strict")
+        self.assertEqual(code, 1, out)
+        self.assertRegex(out, "critical .*noindex")
+
     def test_what_is_not_a_tool_is_refused(self):
         def broken(change):
             box = self.tmp / "count-working-days"

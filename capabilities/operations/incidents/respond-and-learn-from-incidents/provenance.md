@@ -11,3 +11,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [bouob/sysadmin-skills](https://github.com/bouob/sysadmin-skills/blob/7993010feb2d56747b9f65b34934026ce6f34d79/skills/problem/SKILL.md) | Incident, problem, change and communication as separate records | MIT |
 | Savia | Prevention measured by recurrence | Own |
 | [petrkindlmann/qa-skills](https://github.com/petrkindlmann/qa-skills/blob/8dc687df5fe2507a76600999e46a823b2198fcc7/skills/quality-postmortem/SKILL.md) | Escaped defects and their patterns | MIT |
+| [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre/blob/efbfb501feedddccc342fd3985980f2babd7a40b/core/agent_harness/prompts/skills/investigating-incidents-with-runbooks/SKILL.md) | The runbook by exact identity, never by resemblance, and its guidance apart from what is observed | Apache-2.0 |

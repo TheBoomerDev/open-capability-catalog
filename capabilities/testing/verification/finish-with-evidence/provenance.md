@@ -8,3 +8,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [backnotprop/pstack](https://github.com/backnotprop/pstack/blob/8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7/skills/principle-prove-it-works/SKILL.md) | Demonstrate the result on the real artefact | MIT |
 | [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md) | Writing is not finishing; postconditions carry a command | MIT |
 | Savia Labs | Measurement of judges against deterministic checkers | Own |
+| [mercedes-benz/transforge](https://github.com/mercedes-benz/transforge/blob/3704629aebae93a81fca0749b78b88f9d72490e7/skills/verification-evidence/SKILL.md) | If the install fails before the scan, the scan was not run | EPL-2.0 |

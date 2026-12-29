@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "NVIDIA",
+ "id": "geonemo-report-generation",
+ "version": "1.0.0",
+ "name": "geonemo-report-generation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/NVIDIA/GeoNeMo",
+  "commit": "d7d7f93cc6d8f9fb28ed6e3d832c229bd32e9d81",
+  "path": "skills/skills/geonemo-report-generation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Render an exact, bounded GeoNeMo result into deterministic Markdown and standalone HTML while preserving evidence hashes, provenance, limitations, warnings, uncertainty, and status. Use for general analysis reports or an explicitly requested generic format. Route default single-scene Sentinel-2 vessel reports to the sensor skill's local image-overlay workflow. Do not rerun analysis, fetch evidence, publish knowledge, or invent missing fields.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not rerun analysis, fetch evidence, publish knowledge, or invent missing fields."
+  ]
+ },
+ "semantics": [
+  "skills/skills/geonemo-report-generation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/skills/geonemo-report-generation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/skills/geonemo-report-generation/SKILL.md",
+  "skills/skills/geonemo-report-generation/references/examples.md",
+  "skills/skills/geonemo-report-generation/references/rendering-policy.md",
+  "skills/skills/geonemo-report-generation/references/tool-contracts.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It works on NVIDIA's GeoNeMo services, which ask for an account and keys. A change seen from above is a measurement, not its cause."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [
+   "skills/skills/geonemo-report-generation/skill-card.md"
+  ],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured. The publisher ships a card of its own with the owner, the licence, the dependencies and the known risks: skill-card.md."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/skills/geonemo-report-generation/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/skills/geonemo-report-generation/SKILL.md"
+ }
+}

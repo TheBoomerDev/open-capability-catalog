@@ -14,6 +14,7 @@ The agent writes a **proposal**, not a memory:
 - exact text that would be stored;
 - declared origin and date of the fact;
 - why it will be useful later;
+- **where it applies**: this time, this project or always. If in doubt, the narrowest: a correction made once is not a rule;
 - until when it holds;
 - whether it replaces another, which one and which version.
 

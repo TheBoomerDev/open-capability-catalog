@@ -9,3 +9,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md) | Resumption test and literal sentences | MIT |
 | Savia Labs | A lost acknowledgement is not a rejection | Own |
 | [temporalio/skill-temporal-developer](https://github.com/temporalio/skill-temporal-developer/blob/db4cbca5e5d278b99631d522ad7f93c14f20ec8f/SKILL.md) | Decision recorded apart from its effect | MIT |
+| [awslabs/aidlc-workflows](https://github.com/awslabs/aidlc-workflows/blob/4ca179d6ead54da0b79954b9533f276732427f89/core/skills/aidlc-replay/SKILL.md) | The narrative is written, the counts come from the tool | MIT-0 |

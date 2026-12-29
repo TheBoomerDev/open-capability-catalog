@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "petergyang",
+ "id": "human-review-docs",
+ "version": "1.0.0",
+ "name": "human-review-docs",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/petergyang/human-review",
+  "commit": "23a9c6ce102adae2c0f8c96411481c33c1e19741",
+  "path": "src/skills/review-docs/SKILL.md"
+ },
+ "family": {
+  "purpose": "Open an HTML file, Markdown file, or localhost page in the browser so the user can edit text directly and leave anchored comments, talk each one through with their agent, and have all the changes made at once. Use when the user asks to review, edit, or comment on a doc, HTML page, Markdown file, or localhost app.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src/skills/review-docs/SKILL.md"
+ ],
+ "procedure": [
+  "src/skills/review-docs/SKILL.md"
+ ],
+ "judgment": [
+  "src/skills/review-docs/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src/skills/review-docs/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src/skills/review-docs/SKILL.md"
+ }
+}

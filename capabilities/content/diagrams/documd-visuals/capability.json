@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "markdown-viewer",
+ "id": "documd-visuals",
+ "version": "1.0.0",
+ "name": "documd-visuals",
+ "kind": "skill",
+ "license": "CC-BY-4.0",
+ "origin": {
+  "repository": "https://github.com/markdown-viewer/skills",
+  "commit": "25078049ce043b0e5890c605b98e56bd5f925e79",
+  "path": "documd-visuals/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create text-driven visuals in Markdown: charts, diagrams, cards, architecture, layouts and interface demos. Charts (bar, line, pie, heatmap, correlation); reliability, operations (latency, incident, throughput, cycle time, OKR, standup, on-call); finance (funnel, retention, revenue, budget); process and workflow (approval, BPMN); software design (class, state machine, sequence, C4); dependencies (dependency graph, ER, causality); system architecture as HTML (layers, wings, zones, topology, catalogue); interface demos as HTML (wireframe, mockup, prototype, screens, overview, walkthrough, phases, roles, before/after, states); infrastructure (cloud, Kubernetes, ETL, network, security, IAM); people (ArchiMate, org chart, hiring); planning (mind map, roadmap, Gantt, migration); documents (comparison, SWOT, memo, policy, catalogue, case study). Use when a document needs a diagram, chart, card or screen. Figures render live. Not for slide decks or math notation. Not recommended: mermaid / canvas / drawio / dot.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for slide decks or math notation."
+  ]
+ },
+ "semantics": [
+  "documd-visuals/SKILL.md"
+ ],
+ "procedure": [
+  "documd-visuals/SKILL.md"
+ ],
+ "judgment": [
+  "documd-visuals/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Figures are text in the Markdown — fenced blocks or bare HTML — and the host viewer renders them live: nothing to pre-render, build or install. Export to html / epub / docx / pdf is optional and needs Node 18+ and Chrome/Chromium, via `npx @markdown-viewer/documd`."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "documd-visuals/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "documd-visuals/SKILL.md"
+ }
+}

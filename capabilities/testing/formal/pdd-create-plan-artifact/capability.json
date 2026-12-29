@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "githubnext",
+ "id": "pdd-create-plan-artifact",
+ "version": "1.0.0",
+ "name": "create-plan-artifact",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/githubnext/pdd-kit",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "path": "apps/skills/core/create-plan-artifact/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write, revise, migrate or validate modular specification plans and supporting research. Use for system diagrams, guided intent reviews, reorganizing docs or explaining a contract, a proof's guarantees, a term like TCB or why something is trusted, in any backend.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/create-plan-artifact/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/create-plan-artifact/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/create-plan-artifact/SKILL.md",
+  "apps/skills/core/create-plan-artifact/references/concurrency.md",
+  "apps/skills/core/create-plan-artifact/references/layout.md",
+  "apps/skills/core/create-plan-artifact/references/sections.md",
+  "apps/skills/core/create-plan-artifact/references/template.md",
+  "apps/skills/core/create-plan-artifact/references/writing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A proof is about the specification that was written, not about what was meant. Have the specification read by whoever knows the problem."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/create-plan-artifact/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/create-plan-artifact/SKILL.md"
+ },
+ "related": [
+  "pdd-lean4",
+  "pdd-pl-research",
+  "pdd-plan",
+  "pdd-prove",
+  "pdd-voice"
+ ]
+}

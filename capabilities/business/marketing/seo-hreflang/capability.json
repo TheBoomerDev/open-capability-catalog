@@ -1,0 +1,66 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "AgriciDaniel",
+ "id": "seo-hreflang",
+ "version": "1.0.0",
+ "name": "seo-hreflang",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/AgriciDaniel/claude-seo",
+  "commit": "63e1a5905c709e2149f0143d6c29b67892baa140",
+  "path": "skills/seo-hreflang/SKILL.md"
+ },
+ "family": {
+  "purpose": "Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/region codes, and generates correct hreflang implementations. Use when user says \"hreflang\", \"i18n SEO\", \"international SEO\", \"multi-language\", \"multi-region\", or \"language tags\".",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/seo-hreflang/SKILL.md"
+ ],
+ "procedure": [
+  "skills/seo-hreflang/SKILL.md"
+ ],
+ "judgment": [
+  "skills/seo-hreflang/SKILL.md",
+  "skills/seo-hreflang/references/content-parity.md",
+  "skills/seo-hreflang/references/cultural-profiles.md",
+  "skills/seo-hreflang/references/locale-formats.md",
+  "skills/seo-hreflang/references/machine-translation-qa.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/seo-hreflang/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/seo-hreflang/SKILL.md"
+ }
+}

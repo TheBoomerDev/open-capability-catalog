@@ -12,6 +12,7 @@ description: "Compares agents, models, prompts or skills with real tasks, hidden
 3. **Criteria, threshold and analysis in writing** before seeing results. Keep their digest.
 4. **The same conditions as real use.** If one lacks tools, you will be measuring the setup.
 5. Include the simple alternative: no skill, or the same information in prose.
+6. **Three kinds of measure, named apart:** what the change moves directly, the result you want in the end, and what must not get worse. If only the first one rises, nothing has been shown yet. Two measures counted over the same cases, where one never moves without the other, are one.
 
 ## Build the set
 

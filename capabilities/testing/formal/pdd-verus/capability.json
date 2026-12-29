@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "githubnext",
+ "id": "pdd-verus",
+ "version": "1.0.0",
+ "name": "verus",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/githubnext/pdd-kit",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "path": "apps/skills/core/verus/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write, prove, repair and audit Verus contracts and proofs on a project's own Rust, in place: requires/ensures on the real functions, the crate's spec module, // TRUSTED: comments, pdd_spot proof tests and cargo verus verify. Use for Verus errors, what Verus supports, and what a Verus term means.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/verus/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/verus/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/verus/SKILL.md",
+  "apps/skills/core/verus/references/async.md",
+  "apps/skills/core/verus/references/attacking.md",
+  "apps/skills/core/verus/references/entrypoints.md",
+  "apps/skills/core/verus/references/in-place.md",
+  "apps/skills/core/verus/references/trusted-testing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A proof is about the specification that was written, not about what was meant. Have the specification read by whoever knows the problem."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/verus/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/verus/SKILL.md"
+ },
+ "related": [
+  "pdd-setup",
+  "pdd-voice"
+ ]
+}
