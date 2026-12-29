@@ -1243,7 +1243,13 @@ def main():
                 except ValueError:
                     print("Invalid event; it cannot be evaluated.", file=sys.stderr)
                     sys.exit(2)
-            allowed, messages = guard(ev, o.every)
+            try:
+                allowed, messages = guard(ev, o.every)
+            except (Failure, OSError, KeyError, EOFError):
+                raise
+            except Exception as e:  # any code but 2 lets the action through, so a guardrail that cannot be read blocks
+                print(f"Error: the guardrails could not be evaluated: {e}", file=sys.stderr)
+                sys.exit(2)
             if messages:
                 print("\n".join(messages), file=sys.stderr)
             sys.exit(0 if allowed else 2)

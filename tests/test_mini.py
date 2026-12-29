@@ -179,6 +179,13 @@ class Mini(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout)["answer"], "ready", r.stderr)
         self.assertNotIn("authorization", {k.lower() for k in Script.seen[0][1]})
 
+    def test_cli_without_json(self):
+        Script.steps, Script.seen = ["ready"], []
+        r = subprocess.run([sys.executable, str(ROOT / "tools/capabilities.py"), "mini", "--url", self.url, "--model", "m", "hello"],
+                           cwd=self.p, text=True, capture_output=True, encoding="utf-8", stdin=subprocess.DEVNULL)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "ready"), r.stderr)
+        self.assertIn("input tokens", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

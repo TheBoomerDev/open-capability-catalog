@@ -62,6 +62,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(r[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual(r[1]["error"]["code"], -32700)
         self.assertEqual(len(r[2]["result"]["tools"]), 7)
+        hints = {t["name"]: t["annotations"] for t in r[2]["result"]["tools"]}
+        # They write under ~/.capability-catalog; loading also downloads. A client may approve read-only tools unasked.
+        self.assertEqual([n for n in ("load_capability", "read_resource", "savia_status") if hints[n]["readOnlyHint"]], [])
+        self.assertTrue(hints["load_capability"]["openWorldHint"])
         self.assertIn("alpha", r[3]["result"]["content"][0]["text"])
         self.assertTrue(r[4]["result"]["isError"])
         self.assertEqual(r[5]["error"]["code"], -32601)
@@ -93,6 +97,17 @@ class Tests(unittest.TestCase):
         for cmd, code in (("ls -la", 0), ("git status", 0), ("git push --force origin main", 2), ("rm -rf /", 2)):
             self.assertEqual(self.cli("guard", "--command", cmd).returncode, code, cmd)
         self.assertEqual(self.cli("guard", entry="not json").returncode, 2)
+
+    def test_unreadable_guards_block(self):
+        other = self.tmp / "broken guards"
+        env = {**self.env, "SAVIA_WORKSPACE": str(other)}
+        subprocess.run([*CLI, "status"], env=env, capture_output=True)
+        # Any code but 2 lets the action through in Claude Code.
+        for broken in ("not json", "[]", '{"hooks": []}', '{"hooks": {"PreToolUse": [{"matcher": "(", "hooks": []}]}}'):
+            (other / ".claude/settings.json").write_text(broken)
+            r = subprocess.run([*CLI, "guard", "--command", "ls -la"], env=env, text=True, capture_output=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 2, broken)
+            self.assertNotIn("Traceback", r.stderr, broken)
 
     def test_connect_keeps_existing_config(self):
         p = self.tmp / "project"
