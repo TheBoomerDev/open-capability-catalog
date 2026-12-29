@@ -278,7 +278,7 @@ def search(query, kind=None, limit=8, said=None, field=()):
     """Best first. If a request that is not in English finds little by itself, it is tried again with its words in
     English beside it. A task named by whoever understands it still finds more: that is what `said` is for."""
     found = answers(query, kind, limit, said, field=field)
-    if said or _cache["confidence"] >= WEAK or not intent.not_english(query):
+    if said or _cache["confidence"] >= WEAK or intent.idle(query) or not intent.not_english(query):
         return found
     before, rough = {k: _cache.get(k) for k in ("scores", "confidence", "firsts")}, glossed(query)
     better = rough and answers(rough, kind, limit, said=query, field=field)

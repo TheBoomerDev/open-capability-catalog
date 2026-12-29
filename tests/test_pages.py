@@ -88,7 +88,7 @@ class Site(unittest.TestCase):
         asked = json.loads((ROOT / "tests/data/intentions.json").read_text("utf-8"))["intentions"]
         groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
         queries = [x["es"] for x in asked[::3]] + [[x["task"], x["es"]] for x in asked[1::4]] + [x[0] for x in groups["symptoms"][::40]]
-        queries += ["hola", "", "no borres nada", "/debug root cause", "C# microservices", "traduce «coste por ración», sin calcular", "日本語で書類を整理する",
+        queries += ["hola", "Buenos días, ¿qué tal?", "", "no borres nada", "/debug root cause", "C# microservices", "traduce «coste por ración», sin calcular", "日本語で書類を整理する",
                     "la caldera hace un ruido raro", "redija uma carta de demissão", "xyzzy"]
         found = json.loads(self.node([ROOT / "tests/search_page.mjs"], self.out, stdin=json.dumps(queries)))["both"]
         for q, theirs in zip(queries, found):

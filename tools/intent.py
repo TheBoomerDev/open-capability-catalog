@@ -13,6 +13,8 @@ IDLE = [re.compile(x) for x in (
     r"((hoy )?(solo|only|just|i just|i only) )?(queria|wanted to) (saludarte|saludar|say (hi|hello))",
     r"(muchas |mil )?(gracias|grazas)( por (todo|la ayuda|tu ayuda))?|(many |ok |okay )?(thanks|thank you|cheers)( a lot| so much| for everything)?",
     r"(con (esto|eso) )?(ya )?(me (vale|basta|sirve)|es suficiente|esta bien asi)( asi| con (esto|eso))?|(that'?s|that is) (all|enough|it)( i needed| for now| for today)?",
+    # Taking leave
+    r"(adios|chao|ciao|bye( bye)?|goodbye|farewell|hasta (luego|pronto|manana|la vista|la proxima|otra)|nos vemos|ata logo|see (you|ya)( (later|soon|tomorrow|around))?)( a todos| all| everyone)?",
     # Pause
     r"(por favor )?(no hagas|no toques|no cambies|do not do|don'?t do|do not touch|don'?t touch|do) (nada|nothing|anything)( mas| more| else)?( (hasta|until|por ahora|for now|yet|de momento).*)?",
     r"(espera|esperate|para|wait|stop|pause|hold on)( (un (momento|segundo)|a moment|a second|here|there|now|ahora|ahi|a que .*|hasta .*|for (my|me) .*|until .*))?( please| por favor)?",

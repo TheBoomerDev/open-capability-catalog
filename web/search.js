@@ -221,7 +221,7 @@ export class Engine {
   // If a request that is not in English finds little by itself, it is tried again with its words in English beside it.
   search(text, said = '', limit = 50) {
     const first = this.answers(text, said, limit);
-    if (said || !first.meaning || first.confidence >= this.e.weak || !this.notEnglish(text)) return first;
+    if (said || first.idle || !first.meaning || first.confidence >= this.e.weak || !this.notEnglish(text)) return first;
     const rough = this.glossed(text);
     const better = rough ? this.answers(rough, text, limit) : first;
     return better.found.length ? better : first;

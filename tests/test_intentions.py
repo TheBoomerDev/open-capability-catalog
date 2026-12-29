@@ -18,6 +18,11 @@ class Reading(unittest.TestCase):
             self.assertEqual(e.slate(text, set(), {})[0], [], text)
             self.assertEqual(c.hint(text), "", text)
 
+    def test_a_farewell_starts_nothing(self):
+        for text in ("Adiós", "hasta luego, gracias", "Goodbye!", "see you tomorrow", "Nos vemos"):
+            self.assertEqual(c.search(text), [], text)
+        self.assertFalse(intent.idle("write a farewell message for a colleague"))
+
     def test_a_real_request_is_never_taken_for_silence(self):
         groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
         asked = [x[0] for k, v in groups.items() if k != "note" for x in v if x[1]]

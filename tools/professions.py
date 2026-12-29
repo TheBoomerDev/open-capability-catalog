@@ -188,7 +188,7 @@ def read():
 
 def read_jobs():
     """{profession: for each of its jobs, the Capabilities that fit it best}, from the generated map."""
-    lines = (line.partition("/jobs: ") for line in MAP.read_text("utf-8").splitlines())
+    lines = (line.partition("/jobs: ") for line in MAP.read_text("utf-8").splitlines() if not line.startswith(";"))
     return {name: [x.split() for x in rest.split("|")] for name, mark, rest in lines if mark}
 
 
