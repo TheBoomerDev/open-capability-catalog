@@ -50,7 +50,7 @@ def main():
             people.append(seen)
         if not people or not exposures:
             raise ValueError("there are no people or no exposures")
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, csv.Error) as e:
         sys.exit(f"error: {e}")
     sick = sum(x[a.ill] for x in people)
     print(f"{sick} ill of {len(people)}: overall attack rate {sick / len(people):.1%}")

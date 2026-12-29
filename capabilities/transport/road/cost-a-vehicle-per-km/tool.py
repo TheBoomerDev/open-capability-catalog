@@ -44,7 +44,7 @@ def main():
             lines.append((r["concept"], v * km if per == "km" else v * km / 100 if per == "100km" else v * (PER[per] or 1), "km" in per))
         if not lines:
             raise ValueError("there are no costs")
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, csv.Error) as e:
         sys.exit(f"error: {e}")
     c = lambda v, to="0.01": v.quantize(Decimal(to), ROUND_HALF_UP)
     total, moving = sum(x[1] for x in lines), sum(x[1] for x in lines if x[2])

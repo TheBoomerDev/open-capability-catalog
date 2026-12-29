@@ -188,7 +188,7 @@ def main():
             raise ValueError("there are no GTFS files there")
         warnings = []
         runs, trips = check(tables, errors, warnings)
-    except (OSError, ValueError, zipfile.BadZipFile) as e:
+    except (OSError, ValueError, csv.Error, zipfile.BadZipFile) as e:
         sys.exit(f"error: {e}")
     days = sorted(set().union(*runs.values())) if runs else []
     count = lambda t: len(tables.get(t, ([], []))[1])

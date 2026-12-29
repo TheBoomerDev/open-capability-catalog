@@ -94,7 +94,7 @@ def main():
         if not lines:
             raise ValueError(f"{a.recipe}: it has no ingredients")
         sale = number(a.menu_price, "--menu-price") if a.menu_price else None
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, csv.Error) as e:
         sys.exit(f"error: {e}")
     cents = lambda v, to="0.01": v.quantize(Decimal(to), ROUND_HALF_UP)
     each = total / a.portions

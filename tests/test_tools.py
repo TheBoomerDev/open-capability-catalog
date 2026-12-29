@@ -227,6 +227,72 @@ class Tests(unittest.TestCase):
             self.assertEqual(self.run_tool("count-working-days", *args)[0], 1)
         self.assertIn("2025-12-31", self.run_tool("count-working-days", "2026-01-01", "-1")[1])
 
+    def test_a_damaged_table_is_an_error_not_a_crash(self):
+        """A quote that nobody closes makes one huge field of the rest; a zero byte, a file that is not text."""
+        tried = 0
+        for tool in sorted(ROOT.glob("capabilities/*/*/*/tool.py")):
+            sample = tool.parent / "sample"
+            if "csv." not in tool.read_text("utf-8") or not sample.is_dir():
+                continue
+            args = json.loads((tool.parent / "capability.json").read_text("utf-8"))["tool"]["sample"]
+            for name in [f.relative_to(sample) for f in sorted(sample.rglob("*")) if f.suffix in (".csv", ".txt")][:3]:
+                for damage in (lambda b: b[:-2] + b"\0" + b[-2:], lambda b: b.rstrip() + b"x" * 200000 + b"\n"):
+                    with tempfile.TemporaryDirectory() as t:
+                        copy = Path(t) / "sample"
+                        shutil.copytree(sample, copy)
+                        (copy / name).write_bytes(damage((copy / name).read_bytes()))
+                        done = subprocess.run([sys.executable, str(tool), *args], cwd=copy, capture_output=True)
+                        self.assertNotIn(b"Traceback", done.stderr, f"{tool.parent.name}, {name}")
+                        tried += 1
+        self.assertGreater(tried, 20)
+
+    def test_a_proof_counts_where_it_was_made(self):
+        """`wc -m` counts 3 in “año” with LC_ALL=C.UTF-8, and 4 with LC_ALL=C."""
+        there, here = "LC_ALL=C.UTF-8", "LC_ALL=C"
+        claim = f"id,replaces,claim,kind,source,ref,result,where\ncount,,it counts 3,fact,tried,first run,for,{there}\n"
+        seen = "case,claim,predicted,expected,observed,where\ncounting,count,3,3,{},{}\n"
+        cases = lambda where, last="pass": "case,held,without,with,where\n" + "".join(f"{n},yes,{a},{b},{where}\n" for n, a, b in (("a", "pass", "pass"), ("b", "fail", last), ("c", "fail", last)))
+
+        def run(where, claims=claim, predictions=None, compared=cases(there)):
+            self.write(claims__csv=claims, cases__csv=compared, predictions__csv=predictions or "")
+            return self.run_tool("check-what-was-learned", "claims.csv", "--cases", "cases.csv", "--gate",
+                                 *(["--predictions", "predictions.csv"] if predictions else []), *(["--where", where] if where else []))
+
+        # Seen 4 where 3 is demanded: it does not pass there, and the first proof is kept for where it was made.
+        code, out = run(here, predictions=seen.format(4, here))
+        self.assertEqual(code, 1)
+        self.assertIn("demands “3” and “4” was seen", out)
+        self.assertIn("1 proof kept for other conditions", out)
+        self.assertEqual(run(there, predictions=seen.format(4, here))[0], 0)
+        # The same mistake without writing any condition does not pass either.
+        self.assertEqual(run("", claim.replace(there, ""), seen.format(4, ""), cases(""))[0], 1)
+        # Corrected, it passes with its own proofs, and the old claim stays as history.
+        fixed = claim + "count-2,count,with LC_ALL=C.UTF-8 set it counts 3,fact,tried,second run,for,any\n"
+        code, out = run(here, fixed, seen.format(4, here), cases(here, "fail") + cases(here).split("\n", 1)[1])
+        self.assertEqual(code, 0)
+        self.assertIn("it counts 3 [fact]: replaced, kept as history", out)
+        # A mistake of the simulation with the right result stops nothing.
+        code, out = run(there, predictions=seen.format(3, there).replace("count,3,3", "count,4,3"))
+        self.assertEqual(code, 0)
+        self.assertIn("wrong in counting", out)
+        # Something that nobody named: it stands, and it says that nobody looked.
+        code, out = run(there + "; OS=Debian")
+        self.assertEqual(code, 0)
+        self.assertIn("nobody wrote whether OS matters", out)
+        # What is missing, what was never written and two results in one place leave it pending.
+        for args, why in ((("OS=Debian",), "it depends on LC_ALL"), ((here, claim.replace(there, "")), "nobody wrote down its conditions"),
+                          ((there, claim, seen.format(4, there)), "same conditions and two results")):
+            code, out = run(*args)
+            self.assertEqual(code, 1, why)
+            self.assertIn(why, out)
+        # If it holds here, what was compared there stands.
+        code, out = run(here, claim + f"count,,it counts 3,fact,tried,repeated here,for,{here}\n")
+        self.assertEqual(code, 0)
+        self.assertIn("compared under other conditions", out)
+        for bad in (claim + "count,,another thing,fact,tried,x,for,any\n", claim + "n,nobody,another thing,fact,tried,x,for,any\n",
+                    claim + "n,n,another thing,fact,tried,x,for,any\n", claim.replace(there, "LC_ALL")):
+            self.assertEqual(run(here, bad)[0], 1)
+
     def test_an_incomplete_report_is_not_a_pass(self):
         self.write(one__trx='<TestRun><Results><UnitTestResult testName="pay" /></Results></TestRun>')
         code, out = self.run_tool("summarise-test-results", "one.trx")

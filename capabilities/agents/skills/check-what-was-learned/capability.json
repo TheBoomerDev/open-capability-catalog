@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "check-what-was-learned",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Check what an agent has learned",
   "kind": "tool",
   "license": "MIT",
@@ -19,27 +19,30 @@
     "evaluate-agents"
   ],
   "tool": {
-    "usage": "CLAIMS.csv [--predictions FILE] [--cases FILE] [--gate]",
+    "usage": "CLAIMS.csv [--predictions FILE] [--cases FILE] [--where CONDITIONS] [--gate]",
     "sample": [
       "claims.csv",
       "--predictions",
-      "predictions.csv"
+      "predictions.csv",
+      "--where",
+      "todoman=4.7.0"
     ]
   },
   "locales": {
     "es": {
       "name": "Comprobar lo que ha aprendido un agente",
-      "purpose": "Dice qué afirmaciones de una skill en borrador están probadas, cuáles son suposiciones y cuáles se contradicen, cuánto acertó la simulación frente a la realidad y si se puede proponer. Tras aprender un programa nuevo o escribir una skill."
+      "purpose": "Dice qué afirmaciones de una skill en borrador están probadas, cuáles son suposiciones y cuáles se contradicen, en qué versión, sistema o configuración vale cada prueba, cuánto acertó la simulación frente a la realidad y si se puede proponer. Tras aprender un programa nuevo o escribir una skill, y otra vez cuando cambia de versión o de entorno."
     }
   },
   "family": {
-    "purpose": "Says which claims of a draft skill are proven, which are guesses and which are contradicted, how often the simulation was right against the real thing, and whether the skill can be proposed. Use it after learning a new program or writing a skill, before relying on it.",
+    "purpose": "Says which claims of a draft skill are proven, which are guesses and which are contradicted, in which version, system or configuration each proof holds, how often the simulation was right against the real thing, and whether the skill can be proposed. Use it after learning a new program or writing a skill, and again when its version or environment changes.",
     "inputs": [
-      "A CSV with one row per proof: claim, kind, source, reference, for or against",
-      "Optional: predictions with what was observed, and cases with and without the skill"
+      "A CSV with one row per proof: claim, kind, source, reference, for or against, and the conditions that mattered",
+      "Optional: predictions with what the claim demands and what was observed, and cases with and without the skill",
+      "Optional: the conditions in which it will be used"
     ],
     "outputs": [
-      "State of each claim, hits of the simulation, comparison with and without, and a verdict"
+      "State of each claim under those conditions, what to repeat, hits of the simulation, comparison with and without, and a verdict"
     ],
     "exclusions": [
       "Finding the proofs: use learn-a-missing-capability"

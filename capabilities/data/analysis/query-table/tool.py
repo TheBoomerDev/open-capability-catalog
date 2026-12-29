@@ -112,7 +112,7 @@ def main():
         print(f"({n} rows" + (f", {a.limit} shown)" if n > a.limit else ")"))
         if written:
             print(f"note: {', '.join(dict.fromkeys(written))} kept as text, with a decimal comma. --decimal , reads them as numbers")
-    except (sqlite3.Error, OSError, ValueError, OverflowError, RecursionError) as e:
+    except (sqlite3.Error, OSError, ValueError, OverflowError, RecursionError, csv.Error) as e:
         shown = "; ".join(f"{t}({', '.join(c[:30])})" for t, c in tables.items())
         sys.exit(f"error: {e}" + (f"\ntables: {shown}" if shown else ""))
 

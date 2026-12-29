@@ -48,7 +48,7 @@ def main():
             lines.append((r["item"], rate * times(a.days + reserve), r["unit"], weight, rate * times(a.resupply) if a.resupply and "day" in by else None))
         if not lines:
             raise ValueError("there are no items")
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError, csv.Error) as e:
         sys.exit(f"error: {e}")
     print(f"{a.people} people, {a.days} days" + (f" and {reserve:g} of reserve" if reserve else ""))
     for item, q, unit, kg, each in lines:
