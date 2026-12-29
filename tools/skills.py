@@ -36,13 +36,12 @@ def files(cap):
         return folder, {f: (c.digest(folder / f), (folder / f).stat().st_size) for f in cap["entries"]}
     if not c.usable(cap):
         c.fetch(cap["remote"], cap["id"])  # says who confirms the source, and how
-    m, top = c.manifest(cap["remote"]), os.path.dirname(cap["entry"])
-    every = m["skills"][cap["id"]]["files"]
-    inside = {os.path.relpath(f, top or "."): (m["files"][f]["sha256"], m["files"][f]["size"]) for f in every if not top or f.startswith(top + "/")}
+    every, top = c.contents(cap), os.path.dirname(cap["entry"])
+    inside = {os.path.relpath(f, top or "."): (d["sha256"], d["size"]) for f, d in every.items() if not top or f.startswith(top + "/")}
     outside = [f for f in every if top and not f.startswith(top + "/") and not LEGAL.search(f)]
     if outside:
         raise c.Failure(f"{cap['id']} uses files outside its folder, such as {outside[0]}: use load_capability, which brings them")
-    return c.EXTERNAL / cap["remote"] / m["commit"] / top, inside
+    return c.place(cap) / top, inside
 
 
 def entry(cap, network=True):

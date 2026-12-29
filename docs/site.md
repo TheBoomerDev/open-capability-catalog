@@ -14,6 +14,8 @@
 
 Only what could be loaded without asking: methods of approved sources, at their approved commit, and with a licence for everybody. The rest is shown on request, with the reason: programs and Savia's methods need a terminal, and what waits for approval is linked at its origin. A method that uses files of its neighbours can be copied but not downloaded, since the folder would not work alone.
 
+If this catalogue [corrects](amendments.md) something in a text, the page says what and why, with its source, and what you copy or download is already corrected and marked. If a text asks to download a program and run it, the page warns you beside the buttons.
+
 Where a mistake does harm (health, emergencies, law, money, electricity, machines, security) the page says it before the button.
 
 If what is typed sounds like an emergency, first aid comes first and the page says to call. If somebody speaks of harming themselves, there is no list of methods: there are the numbers to call, and a button for the professional who was after a method. Both are recognised by their words, in Spanish and English, so something may escape them.

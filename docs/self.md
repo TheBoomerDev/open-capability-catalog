@@ -52,6 +52,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
 | hands | A long method is given by parts, and what limits it is there or marked | `test_parts.test_what_limits_is_never_hidden` |
 | hands | What a client takes as a skill is the text of its author, byte by byte, from a confirmed source | `test_server.test_one_from_another_repository` |
+| hands | What this catalogue corrects in a text of others is marked, says why and where it can be checked, and is what was reviewed or is not loaded | `test_amendments.test_it_is_the_reviewed_text_or_nothing` |
+| hands | A skill that runs a program as it is that day asks each person, however approved its source is | `test_external.test_what_runs_an_unread_program_asks_each_person` |
 | hands | Connecting respects the configuration already there | `test_capabilities.test_connect_keeps_existing_config` |
 | hands | Bringing the linked harness never overwrites what is there | `test_harness.test_never_overwrites` |
 | hands | Every tool gives its expected output, twice, and leaves its folder as it was | `test_tools.test_each_tool_keeps_its_word` |

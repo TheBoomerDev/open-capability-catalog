@@ -25,7 +25,7 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 |---|---:|---|
 | This catalogue | 224 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 523 external repositories | 10,236 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 523 external repositories | 10,236 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -47,7 +47,9 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 486 of the 523 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,737 of the 11,393 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 486 of the 523 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,669 of the 11,393 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+
+**A wrong text is corrected here, and its author's repository is left alone.** 24 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
 
 Every Monday the pinned commits are compared with what their authors have published since. What changed arrives [as a proposal](docs/selection.md#keep-the-sources-up-to-date), with what deserves a look first, and only a person approves it.
 

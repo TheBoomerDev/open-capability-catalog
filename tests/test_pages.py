@@ -1,10 +1,10 @@
 """The site: that it says what the catalogue says, finds what the client finds and offers nothing that is not approved."""
-import base64, io, json, re, shutil, subprocess, sys, tempfile, unittest, zipfile
+import base64, hashlib, io, json, re, shutil, subprocess, sys, tempfile, unittest, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import capabilities as c, frontmatter, pages, professions, taxonomy
+import amendments, capabilities as c, frontmatter, licences, pages, professions, taxonomy
 
 NODE = shutil.which("node")
 COMMIT = "0" * 40
@@ -35,7 +35,7 @@ class Site(unittest.TestCase):
             if how not in (pages.TAKE, pages.COPY):
                 continue
             offered.add(name)
-            self.assertFalse(c.licences.restricted(licence), name)
+            self.assertFalse(licences.restricted(licence), name)
             self.assertFalse(known[name].get("origin") and not known[name].get("remote"), f"{name}: a copy of Savia needs its folder")
             if source >= 0:
                 repository, commit = self.data["catalog"]["sources"][source]
@@ -147,6 +147,28 @@ class Site(unittest.TestCase):
         self.assertIn("# Changed for this copy: without version, tags", copy)
         self.assertTrue(copy.endswith("# Demo\n"))
         self.assertEqual((made["name"], made["said"]), ("demo", "refused name"))
+
+    @unittest.skipUnless(NODE, "needs Node")
+    def test_the_page_corrects_the_same_text(self):
+        """The browser applies the amendments by itself. The seal says whether the result is the one that was reviewed."""
+        entry, notes, where = "kit/SKILL.md", "kit/notes.md", "https://example.org/original"
+        said = {"why": "It cost $& more than it said.", "source": "https://example.org/law", "checked": "2026-12-29"}
+        a = {"id": "x", "changes": [{"find": "| plazo | 10 días |", "put": "| plazo | $1 «20» días [*] |", **said}, {"find": "No añadas.", "put": "", **said}, {"file": notes, "find": "agosto", "put": "enero", **said}, said]}
+        texts = {entry: "\ufeff---\nname: demo\n---\n\n# Título\n\nUno.\r\n\n| plazo | 10 días |\n\nNo añadas.\n", notes: "Cuenta agosto.\n"}
+        want = {f: amendments.correct(a, entry, f, text, where) for f, text in texts.items()}
+        seal = {f: hashlib.sha256(x.encode()).hexdigest() for f, x in want.items()}
+        code = f"""import {{ correct }} from {json.dumps((self.out / 'take.js').as_uri())};
+const {{ a, texts, entry, where }} = JSON.parse(await new Response(process.stdin).text());
+const out = {{}};
+for (const [f, x] of Object.entries(texts)) out[f] = new TextDecoder('utf-8', {{ ignoreBOM: true }}).decode(await correct(a, entry, f, new TextEncoder().encode(x), where));
+const odd = await correct({{ ...a, is: {{ [entry]: 'other' }} }}, entry, entry, new TextEncoder().encode(texts[entry]), where).catch((e) => e.message);
+console.log(JSON.stringify({{ out, odd }}));"""
+        got = json.loads(self.node(["--input-type=module", "-e", code], stdin=json.dumps({"a": {"changes": a["changes"], "is": seal}, "texts": texts, "entry": entry, "where": where})))
+        self.assertEqual(got, {"out": want, "odd": f"digest {entry}"})
+        # What the site holds is what the client applies, and the page knows which ones to look for.
+        held, caps = json.loads((self.out / "data/corrected.json").read_text("utf-8")), self.data["catalog"]
+        self.assertEqual(set(held), {i for i, x in c.index().items() if x.get("amended")})
+        self.assertEqual({caps["caps"][n][0] for n in caps["corrected"]}, set(held))
 
 
 class Names(unittest.TestCase):

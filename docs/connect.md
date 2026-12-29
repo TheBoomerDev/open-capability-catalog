@@ -107,6 +107,7 @@ python3 $C trust --all
 python3 $C trust trailofbits/skills --remove   # only undoes your own confirmation
 ```
 
+- What approval cannot cover always asks you: a text under a licence that is not open, and a skill that downloads a program and runs it as it is that day.
 - Confirmation is typed at a terminal; it cannot be given over MCP. It holds for one commit: if the catalogue changes it, you are asked again.
 - Files are downloaded from GitHub when the Capability is loaded, compared with the digests in the catalogue and kept in `~/.capability-catalog/sources`. If one does not match, nothing is loaded.
 - Those written here and Savia's come with the catalogue and need neither confirmation nor network.

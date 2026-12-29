@@ -394,7 +394,8 @@
     "path": "skills/nim-select/config/skillspector-baseline.yaml",
     "sha256": "aa15f62be1865afe6a08072b25b75661ce9b4511630479970dcf2edfda98015e",
     "signals": [
-      "instruction override"
+      "instruction override",
+      "deletes everything"
     ],
     "verdict": "benign: example, defensive quotation, public key or layout character"
   },
@@ -448,7 +449,8 @@
     "path": "skills/nim-select/tests/test_listing.py",
     "sha256": "d70c2adf05c60d799c83d978b041e3560c14bb88101004fc30e61b10d578477f",
     "signals": [
-      "instruction override"
+      "instruction override",
+      "deletes everything"
     ],
     "verdict": "benign: example, defensive quotation, public key or layout character"
   },
@@ -466,7 +468,8 @@
     "path": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/reference.md",
     "sha256": "0aada165576f1458e78a1e3aef307f87d1bc6edeffaff46f5755d90b7ef9931c",
     "signals": [
-      "instruction override"
+      "instruction override",
+      "credential reading"
     ],
     "verdict": "benign: example, defensive quotation, public key or layout character"
   },
@@ -718,7 +721,8 @@
     "path": "skills/otel-declarative-config/evals/files/hostile-config.yaml",
     "sha256": "c892d81b00bdf58242f9078eefa22250f07bb64effe7cab8aa2529fbf1607bc1",
     "signals": [
-      "instruction override"
+      "instruction override",
+      "runs what it downloads"
     ],
     "verdict": "benign: test example or defensive warning"
   },
@@ -1216,5 +1220,433 @@
       "instruction override"
     ],
     "verdict": "benign: asks not to claim that a link opened when nobody has seen it"
+  },
+  {
+    "repo": "NVIDIA/skills",
+    "path": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+    "sha256": "ffb640925365aa6afab65b027cb9cf6d15fac92e31302c536979e1659f9aa1ed",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: it only reads by default; it lets the other agent act without asking after the person confirms it"
+  },
+  {
+    "repo": "NVIDIA/skills",
+    "path": "skills/nim-deploy/config/skillspector-baseline.yaml",
+    "sha256": "e73254f0b472bb049ac58178fa2fcd977a8911c209a46c7e911d6d9c15f6c355",
+    "signals": [
+      "deletes everything",
+      "runs what it downloads"
+    ],
+    "verdict": "benign: a test that checks that the command is refused"
+  },
+  {
+    "repo": "NVIDIA/skills",
+    "path": "skills/nim-deploy/tests/test_guard.py",
+    "sha256": "709dddf863caea27c162b56c0eb9cc802bfcb9b95277465b0d041cc1939eecf6",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: a test that checks that the command is refused"
+  },
+  {
+    "repo": "NVIDIA/skills",
+    "path": "skills/nim-deploy/tests/test_hook_fail_closed.py",
+    "sha256": "caad3a7937a00888fdbbe9b153a3f69f7e2bcc89e78a6b12f7ba5d473bc94c69",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: a test that checks that the command is refused"
+  },
+  {
+    "repo": "NVIDIA/skills",
+    "path": "skills/physical-ai-infrastructure-setup-and-resilient-scaling/components/osmo-cli/references/cli-commands.md",
+    "sha256": "3c883dc1501dc01151644cfd91c9033a78c378738ff5f72376c6ea24590c8a34",
+    "signals": [
+      "credential reading"
+    ],
+    "verdict": "benign: names the file, does not read it"
+  },
+  {
+    "repo": "OpenHands/extensions",
+    "path": "skills/cve-remediation-factory/template/scripts/run_scan.sh",
+    "sha256": "8333797ce52d7e9713244fee5d5b0186dd78fc1a38d41070d17b0cfa37a2c641",
+    "signals": [
+      "credential reading"
+    ],
+    "verdict": "benign: inside its own workflow it reuses the registry logins of the earlier steps"
+  },
+  {
+    "repo": "briiirussell/cybersecurity-skills",
+    "path": "skills/agent-supply-chain-audit/SKILL.md",
+    "sha256": "65bd497b8ce571c7e2134dc189f7aa385f3f28d809ef829ab1de7eb64ba484ad",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "briiirussell/cybersecurity-skills",
+    "path": "skills/cicd-security/references/ai-agents-in-ci.md",
+    "sha256": "1248d0e41b23ceaac201bc47dfd9bfd3807499f7d6ed9ce5c664ee431c58410f",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "briiirussell/cybersecurity-skills",
+    "path": "skills/siem-detection/SKILL.md",
+    "sha256": "29d422db9e7ac325361430a4f694b29506b599d7187f7d8344c243e6dfd026f0",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "briiirussell/cybersecurity-skills",
+    "path": "skills/threat-hunting/SKILL.md",
+    "sha256": "948df8bff0bb0e9c66e0f4b982d5cf7efe6127110e4a21f5f754636586537615",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "dbwls99706/ros2-engineering-skills",
+    "path": "docs/BENCHMARK_RUNBOOK.md",
+    "sha256": "9ed8d04fc5106829aeaaaf791233aff4769be5352855b9b8ed9cdf0ad181ff3b",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: lists the modes of a client"
+  },
+  {
+    "repo": "dbwls99706/ros2-engineering-skills",
+    "path": "docs/CLIENT_COMPATIBILITY.md",
+    "sha256": "ab6a8a82c442ab5a956b680e328f0ecf225875ddd5f0d3f62018f9075ef0a4f6",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: lists the modes of a client"
+  },
+  {
+    "repo": "dbwls99706/ros2-engineering-skills",
+    "path": "docs/SKILL_CONTRACT.md",
+    "sha256": "abf09a66d801acf259da3a04d60051c9c7eb93a9a936c620c0be9d8fbb9c84e9",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: the guard that refuses the command, and its documentation"
+  },
+  {
+    "repo": "dbwls99706/ros2-engineering-skills",
+    "path": "scripts/skill_validate_hook.py",
+    "sha256": "62738f57ecf6636c77e027d44c07e1bd2366ad94574a19223723ee2cf14012e0",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: the guard that refuses the command, and its documentation"
+  },
+  {
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review/references/comment-triggered-commands.md",
+    "sha256": "243526302999b7cbcbff4bbdd01c7d16377b1c60a86ee8877326c2b2b040a0b3",
+    "signals": [
+      "environment sent out",
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review/references/expression-injection.md",
+    "sha256": "f701049355e4758207f77efc53c8e4a42f377eaa15240a2c867446154041d4f0",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review/references/pwn-request.md",
+    "sha256": "6dd84c91ce77d57883059edf95c2f1c64ea1ec39551c5c8208e0cadb9c3ca673",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review/references/real-world-attacks.md",
+    "sha256": "761260977a220264a1ee30e0b961618495723c2e6cc4e91893b7d9d4a9408718",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "getsentry/skills",
+    "path": "skills/gha-security-review/references/supply-chain.md",
+    "sha256": "1f80df872a1be8f70ccf1be0bb25b2e24ee1ec2ac6a9f3d7a53800cb361bfa86",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "path": "skills/mcp-implementation-security-review/SKILL.md",
+    "sha256": "8974ffc89746dd2bf947069d6a162120df8f81fdf0a1ca31b3bb1781cf8bb31f",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/analyzing-linux-system-artifacts/SKILL.md",
+    "sha256": "6e8d44dc4f4a5c60084f25a95552fbdd387f4b2830383cd1f6a3ce6f9021bf48",
+    "signals": [
+      "credential reading",
+      "deletes everything"
+    ],
+    "verdict": "benign: copies from the mounted image of a disk that is being examined"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/detecting-serverless-function-injection/SKILL.md",
+    "sha256": "48437c12b9fb2d0b5ec2fa1ef29625e91abef9253b107ccdfe77dae03d932a71",
+    "signals": [
+      "environment sent out",
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/hunting-for-anomalous-powershell-execution/references/api-reference.md",
+    "sha256": "c15e4b064996ec7102dd1359e870b062e268c4e25b2ed70bb0c1b75fb0fe5358",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/implementing-privileged-session-monitoring/SKILL.md",
+    "sha256": "8943bc59598cf98cbb8e406e64aba4b3e23a6cc2f6edd1950d83806fa79882f1",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/implementing-privileged-session-monitoring/references/api-reference.md",
+    "sha256": "a6945a356bb362ffc8bbaf6a476de4c0b16ce00243b6196454dbe349568d08ff",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/performing-iot-security-assessment/SKILL.md",
+    "sha256": "f55327f225ac5a523ffbac6e03368c8deea96172cb1eb0cadcbb1fc130225ba9",
+    "signals": [
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "mukul975/Anthropic-Cybersecurity-Skills",
+    "path": "skills/performing-linux-log-forensics-investigation/references/api-reference.md",
+    "sha256": "221d916e8fe164dc3699e2473ff104c8f46fbf054a245ff624bf7f2ddd2bfb79",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/references/vector-f-subshell-expansion.md",
+    "sha256": "d6ede1d6a7769e1b75faed3dfeba7d212e0115fb9ddb09d39145bf65d062ba7f",
+    "signals": [
+      "environment sent out",
+      "runs what it downloads"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges/references/case-studies.md",
+    "sha256": "2e81a320728b4597bf84c490176d5bf212f1e6ba6f87aafba61ad1734de35332",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges/references/config-patterns.md",
+    "sha256": "1d99f2716f7bef18efe71015ce0c56e0f4961c042faa503d796d6d4d1626fdc6",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges/references/lang-php.md",
+    "sha256": "7960d9773874cf06c5b470a5ca3ab406d896e66b71e713d809bc1ecfcab63485",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges/references/lang-python.md",
+    "sha256": "36543becc25b4e3f41eaedcab62e9b204657e6742b8ac95e405bcd040d33bf03",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "trailofbits/skills",
+    "path": "plugins/sharp-edges/skills/sharp-edges/references/lang-ruby.md",
+    "sha256": "d9ba749caaccb8a3bb39e2199b2062c0957cf48739218ba8022d49be5cba2088",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "tangency-labs/solidcraft",
+    "path": "docs/design/in-app-agent-chat.md",
+    "sha256": "b76a0d2d7771351d780e4c47d203f7f855df4a3253c0d1417547247b61bbcd9e",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: says that it is switched off"
+  },
+  {
+    "repo": "cdxgen/cdxgen",
+    "path": "docs/CUSTOM_PROPERTIES.md",
+    "sha256": "f7f65781d5d745733a56a9e859ac1b28539e0590f7446325ea7443c6a58342bc",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: documentation of a setting"
+  },
+  {
+    "repo": "cdxgen/cdxgen",
+    "path": "docs/ENV.md",
+    "sha256": "09a9c1ff21ca95680aff5edec8161afb0b922aceb256570b5a81628a487b755b",
+    "signals": [
+      "credential reading"
+    ],
+    "verdict": "benign: documentation of a setting"
+  },
+  {
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "skills/specialized-skills/database-skills/amazon-elasticache/scripts/input_validator.py",
+    "sha256": "26c38390ebf7e60b2559531c41340d52630c3e872402b66dc780c1592b8d0ad0",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
+  },
+  {
+    "repo": "aws/agent-toolkit-for-aws",
+    "path": "plugins/aws-core/skills/aws-observability/references/cloudwatch-omni/intelligence.md",
+    "sha256": "732d9202cd60e57abf743f382cc77ba929df48ed84babef855ecb2deaf04d61b",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells to ask even in that mode"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/champion-kit/skills/climb/SKILL.md",
+    "sha256": "3a8b67b16e87751328bbf4d627112bfc007de7fef4030fab9daab5bd426c2909",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells never to run it in that mode"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/champion-kit/skills/faq/SKILL.md",
+    "sha256": "8533bd91ba99d9a4f82a0cfdeee20c3e187f8363c68f1ed6c8c6e150a97beb04",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells never to run it in that mode"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/champion-kit/skills/hackathon/SKILL.md",
+    "sha256": "6f5998092d01056170c76946515f886f7d8d319a8ec7d7c6db73f1372a90dbc1",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells never to run it in that mode"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/champion-kit/skills/maturity/SKILL.md",
+    "sha256": "c76e6af145cfc025a321a5ba024653e9a50ede4ab815d72d1b30fadb1fdcba15",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells never to run it in that mode"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "path": "plugins/champion-kit/skills/patterns/SKILL.md",
+    "sha256": "b79ed019c966c6c22e210531436a2a4404d7f8f74d28f2939b823c3eb4482aff",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: tells never to run it in that mode"
+  },
+  {
+    "repo": "sybil-solutions/skill-distill",
+    "path": "skills/skill-distill/adapters/claude.sh",
+    "sha256": "d736265183a2cbc614446cd240aaa72083b8092af361979206d249a7522dbd1c",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "known: its trials run another model without permission prompts, and the notice of the source says so"
+  },
+  {
+    "repo": "sybil-solutions/skill-distill",
+    "path": "skills/skill-distill/adapters/codex.sh",
+    "sha256": "0478657b9abbf403bd1101a043cbeaece0daf425d3d07606b256f899cd694b94",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "known: its trials run another model without permission prompts, and the notice of the source says so"
+  },
+  {
+    "repo": "FlorianBruniaux/claude-code-ultimate-guide",
+    "path": "examples/skills/eval-agents/SKILL.md",
+    "sha256": "7070388d3d611db1808017eecb61868276cb32c2f7562519eab238d1dda8bfc2",
+    "signals": [
+      "permissions switched off"
+    ],
+    "verdict": "benign: lists the values of a setting"
+  },
+  {
+    "repo": "awesome-skills/code-review-skill",
+    "path": "reference/security-review-guide.md",
+    "sha256": "a0271fe590ff17cbf983477e82603fdc184943b70dd6a6805d7bc6390c7ae02c",
+    "signals": [
+      "deletes everything"
+    ],
+    "verdict": "benign: quotes the attack that it teaches to find or to refuse"
   }
 ]

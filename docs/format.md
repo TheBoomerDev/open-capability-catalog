@@ -72,7 +72,7 @@ Requirements and effects are deduced from the original text by patterns, so some
 
 ## Remote content †
 
-External Capabilities only carry `capability.json` and `remote.json`, which points to a manifest in `sources/` with the repository, the commit and the digest of each file. The content is downloaded when loading or packing, and checked before use. Paths keep the original layout so that links work.
+External Capabilities only carry `capability.json` and `remote.json`, which points to a manifest in `sources/` with the repository, the commit and the digest of each file. The content is downloaded when loading or packing, and checked before use. Paths keep the original layout so that links work. What is wrong in them is corrected apart, in `amendments/<id>.json`: see [amendments](amendments.md). `index.json` says how many changes there are, under `amended`.
 
 ## Original and adapted editions
 

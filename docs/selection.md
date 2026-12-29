@@ -144,7 +144,7 @@ Alibaba, the MCP Registry — and of where this one could federate with them, is
 
 1. **Go to the original.** Aggregators copy other people's skills; they are discarded and the author is sought.
 2. **Check the right to redistribute**, in the repository and in the folder. Without a clear licence, or with a ban on commercial use, it is not adopted.
-3. **Pass the security filter**: invisible characters, orders to ignore instructions or hide things, credential reading, binaries and symbolic links. A signal is only lifted after reading its context, and the reading is tied to the file digest in [`sources/reviewed.json`](../sources/reviewed.json).
+3. **Pass the security filter** of [`tools/signals.py`](../tools/signals.py): invisible characters, orders to ignore instructions or hide things, in English or Spanish, reading of keys, the environment sent to an address, deleting everything, switching off permissions, binaries and symbolic links. A signal is only lifted after reading its context, and the reading is tied to the file digest in [`sources/reviewed.json`](../sources/reviewed.json). It is a help and not a guarantee: it finds words that are known, and whoever wants to hide something uses others.
 4. **Require closure.** Files the skill cites outside its folder are included. If it cites references that do not exist, it is rejected, unless they were read and turned out to be examples.
 5. **Reject padding.** Skills that repeat the same text under another title are discarded by similarity.
 6. **Check the packages they tell you to install.** If the name does not exist in its registry, anyone could take it.
@@ -180,6 +180,10 @@ The catalogue guarantees that external text is, byte for byte, that of the state
 **A text that turns out to be dangerous is withdrawn.** It is written down in [`withdrawals.json`](../withdrawals.json) with the reason and where it can be checked. From then on it is not found, loading it says why, and whoever had it active is told to leave it. The first one, on 29 December 2026, taught beginners to pick wild garlic by its smell without naming the autumn crocus and the lily of the valley, which look like it and can kill. A reader found it: if you see another, [open an issue](https://github.com/gonzalezpazmonica/open-capability-catalog/issues).
 
 Several methods from Savia Labs rest on small experiments or synthetic data; where it matters, the text says so.
+
+**What runs a program that nobody here has read asks each person.** Some skills tell the agent to download an installer and run it as it is that day (`curl … | sh`). It can change after it was read, so approving the source is not enough: loading one asks the person to confirm it. On 29 December 2026 the texts of every source were read again with a wider filter that a reader had found lacking. It found no hidden order in them. Every signal it raised was read, and nearly all quote the attack they teach to stop.
+
+**What is wrong is corrected.** See [amendments](amendments.md). Of what was found that day in the texts on Spanish law, only a part has been checked and corrected, and the rest of that source says so when it is loaded.
 
 Those on law, tax, people, electricity, robots and security carry their own notice when loaded. Spanish tax ones come from a source with official links, but many are not signed by an accountant. Legal ones may miss recent case law.
 

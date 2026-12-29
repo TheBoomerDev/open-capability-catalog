@@ -5,7 +5,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import import_external as bring, refresh
+import amendments, import_external as bring, refresh
 
 MIT = (ROOT / "LICENSE").read_text("utf-8").split("END OF TERMS")[0]
 SKILL = "---\nname: {0}\ndescription: Checks the {0} of a workshop before it opens and says what is missing.\n---\n\n# {0}\n\n{1}\n"
@@ -93,6 +93,23 @@ class Sources(unittest.TestCase):
         self.assertIn("instruction override in skills/tools/SKILL.md", refresh.take(found, self.choice, self.before, set())["stays"][0])
         text = refresh.summary([found], {"acme/shop": refresh.take(found, self.choice, self.before, set())}, {}, "today")
         self.assertIn("### They stay at their commit", text)
+
+    def test_an_amendment_follows_its_text_or_holds_the_source(self):
+        """The seal is renewed by itself while the passage is there. If the author changed it, the source waits for somebody to read it."""
+        where = self.tmp / "catalogue"
+        (where / amendments.FOLDER).mkdir(parents=True)
+        change = {"find": "Look at them one by one.", "put": "Look at them in pairs.", "why": "Two people have to look at each of them.", "source": "https://example.org/rule", "checked": "2026-12-29"}
+        (where / amendments.FOLDER / "acme-tools.json").write_text(json.dumps({"id": "acme-tools", "changes": [change]}), "utf-8")
+        with mock.patch.object(refresh, "ROOT", where):
+            self.put("skills/tools/SKILL.md", SKILL.format("tools", "Look at them one by one. And write it down."))
+            new = self.commit()
+            taken = refresh.take(self.look(), self.choice, self.before, set())
+            seal, path = taken["renewed"]["acme-tools"]["seal"], "skills/tools/SKILL.md"
+            self.assertEqual((seal["commit"], seal["files"][path]["was"]), (new, taken["manifest"]["files"][path]["sha256"]))
+            self.assertEqual(taken["report"]["acme-tools"]["why"]["corrected here"], ["1 changes still find their passage"])
+            self.put("skills/tools/SKILL.md", SKILL.format("tools", "Look at them in pairs."))
+            self.commit()
+            self.assertIn("has changed, so somebody has to read it again: acme-tools, correction 1: its passage is not in the text", refresh.take(self.look(), self.choice, self.before, set())["stays"][0])
 
     def test_one_that_no_longer_exists(self):
         found = self.look("acme/closed")

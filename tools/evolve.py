@@ -168,7 +168,7 @@ def doubtful(ident, seen):
 def whole(cap):
     """Tokens of the method, roughly. The size is known without downloading or preparing anything."""
     if cap.get("remote"):
-        size = c.manifest(cap["remote"])["files"][cap["entry"]]["size"]
+        size = c.contents(cap)[cap["entry"]]["size"]
     else:
         f = (c.ROOT / "shared/savia" / cap["entry"]) if cap.get("origin") else c.ROOT / cap["path"] / cap["entry"]
         size = f.stat().st_size if f.is_file() else 4000
@@ -184,7 +184,7 @@ def cost(cap):
 def edition(cap):
     """What tells one edition of a method from another: its version and the digest of its text."""
     if cap.get("remote"):
-        mark = c.manifest(cap["remote"])["files"][cap["entry"]]["sha256"]
+        mark = c.contents(cap)[cap["entry"]]["sha256"]
     else:
         f = (c.ROOT / "shared/savia" / cap["entry"]) if cap.get("origin") else c.ROOT / cap["path"] / cap["entry"]
         mark = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else ""
@@ -267,7 +267,8 @@ def card(ident, seen):
     cap = c.index()[ident]
     first, all_ = cost(cap), whole(cap)
     marks = [f"~{first}" + (f" of {all_}, by parts" if first < all_ else "")] + (["tool"] if cap["kind"] == "tool" or (cap.get("determinism") or {}).get("tools") else []) \
-        + ([] if ready(cap) else ["unconfirmed source"]) + (["has failed here before"] if doubtful(ident, seen) else [])
+        + ([] if ready(cap) else ["unconfirmed source"]) + (["has failed here before"] if doubtful(ident, seen) else []) \
+        + ([c.amended(cap).strip(" ()")] if cap.get("amended") else [])
     if cap["kind"] != "tool":
         marks += [f"with the tool {x}" for x in cap.get("related", ()) if c.index().get(x, {}).get("kind") == "tool"][:1]
     return f"{ident} ({', '.join(marks)}): {c.taxonomy.brief(OPENING.sub('', cap['purpose']), 100)}"

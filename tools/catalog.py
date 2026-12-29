@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key, l
 from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import discovery, evolve, graph, licences, plugins, professions, taxonomy
+import amendments, discovery, evolve, graph, plugins, professions, signals, taxonomy
 from closure import Pool
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -280,6 +280,7 @@ def build_index(root=ROOT):
             "withdrawal": withdrawals.get(key), "path": f.parent.relative_to(root).as_posix()})
     ids = {e["id"] for e in entries}
     require(len(ids) == len(entries), "repeated identifiers")
+    amend(root, {e["id"]: e for e in entries})
     dangling = {(e["id"], r) for e in entries for r in [*e["related"], *e.get("improves", [])] if r not in ids}
     require(not dangling, f"relations to Capabilities that do not exist: {sorted(dangling)[:5]}")
     orphans = set(withdrawals) - seen_all
@@ -293,6 +294,17 @@ def build_index(root=ROOT):
             require(not bad, f"map/{file}.json: " + "; ".join(bad[:5]))
     pages = render_catalogue(entries)
     return {"index.json": index, **pages, **render_map(root, entries), **(render_self() if root == ROOT else {})}
+
+
+def amend(root, by_id):
+    """Note in the index what this catalogue corrects in the texts of others, once checked against what their authors published."""
+    found = sorted((root / amendments.FOLDER).glob("*.json"))  # what is refused in the text of others is refused here too
+    for f in found:
+        a, e = read_json(f.read_bytes(), f.name), by_id.get(f.stem)
+        m = external(e["remote"]) if e and "remote" in e else {"files": {}, "skills": {f.stem: {"files": []}}}
+        wrong = amendments.problems(f.stem, a, e, {p: m["files"][p]["sha256"] for p in m["skills"][f.stem]["files"]}, signals.SIGNALS)
+        require(not wrong, f"amendments/{f.name}: " + "; ".join(wrong[:4]))
+        e["amended"] = amendments.card(a)
 
 
 def anchor(title):
@@ -315,7 +327,7 @@ def render_catalogue(entries):
             placed += len(es)
             md += ["", f"## {title}", "", "| Capability | Purpose | Origin | Licence |", "|---|---|---|---|"]
             for e in sorted(es, key=lambda e: (origin_rank(e), e["id"])):
-                gone = " **(withdrawn)**" if e["status"] == "withdrawn" else ""
+                gone = " **(withdrawn)**" if e["status"] == "withdrawn" else f" [(corrected here)](../amendments/{e['id']}.json)" if "amended" in e else ""
                 md.append(f"| [{e['id']}](../{e['path']}/){gone} | {cell(short(e['purpose']))} | {origin_label(e)} | {e['license']} |")
         output[f"catalog/{d}.md"] = "\n".join(md) + "\n"
     require(placed == len(entries), "a Capability is missing from the catalogue, or appears twice")
@@ -347,13 +359,15 @@ def check_readme(entries, profs):
     sources = {e["remote"] for e in entries if "remote" in e}
     approved = json.loads((ROOT / "sources/approved.json").read_text("utf-8"))["sources"]
     ready = [x for x in sources if approved.get(x.replace("+", "/")) == external(x)["commit"]]
-    loads = sum("remote" not in e or (e["remote"] in ready and not licences.restricted(e["license"])) for e in entries)
+    loads = sum("remote" not in e or (e["remote"] in ready and not signals.personal(e)) for e in entries)
     for said in (f"| This catalogue | {number(sum('remote' not in e and 'origin' not in e for e in entries))} |",
                  f"| {number(sum('origin' in e and 'remote' not in e for e in entries))} | Faithful conversion",
                  f"| {len(sources)} external repositories | {number(sum('remote' in e for e in entries))} |",
                  f"approved {len(ready)} of the {len(sources)} external sources",
                  f"{number(loads)} of the {number(len(entries))} Capabilities load"):
         require(said in text, f"README has to say “{said}”: update it")
+    said, n = re.search(r"([\d,]+) external Capabilities carry an \[amendment\]", text), sum("amended" in e for e in entries)
+    require(said and int(said[1].replace(",", "")) == n, f"README has to say “{number(n)} external Capabilities carry an [amendment]”: update it")
     said = {int(x.replace(",", "")) for x in re.findall(r"does not read ([\d,]+) descriptions", text)}
     if said and said != {len(entries)}:
         require(False, f"README says the agent does not read {sorted(said)[0]:,} descriptions and there are {len(entries):,}")
@@ -382,7 +396,7 @@ def render_professions(entries):
         require(p["jobs"], f"{p['id']} has no jobs")
         require(all(re.fullmatch(r"\d{4}", c) for c in p["isco"]), f"{p['id']}: ISCO-08 codes have four digits")
     approved = json.loads((ROOT / "sources/approved.json").read_text("utf-8"))["sources"]
-    usable = lambda e: "remote" not in e or (not licences.restricted(e["license"]) and approved.get(e["remote"].replace("+", "/")) == external(e["remote"])["commit"])
+    usable = lambda e: "remote" not in e or (not signals.personal(e) and approved.get(e["remote"].replace("+", "/")) == external(e["remote"])["commit"])
     order, caps, picked = professions.rank(entries, profs), {e["id"]: e for e in entries}, professions.chosen()
     scm = professions.text(order, profs)
     rows = []

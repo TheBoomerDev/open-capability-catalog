@@ -2,7 +2,7 @@
 // what the person types stays on their device, and the only outside address is the repository of each author.
 import { ICONS } from './icons.js?v=EDITION';
 import { crisis } from './search.js?v=EDITION';
-import { bring, pack, split } from './take.js?v=EDITION';
+import { bring, correct, pack, split } from './take.js?v=EDITION';
 
 const [TAKE, COPY, TERMINAL, WAITS] = [0, 1, 2, 3];
 const [ID, NAME, PURPOSE, FIELD, PLACE, HOW, SOURCE, LICENCE] = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -71,12 +71,17 @@ const TEXTS = {
     terminal: 'Este necesita un ordenador con el catálogo instalado.',
     howTerminal: 'Cómo instalarlo',
     waits: 'Nadie del catálogo ha aprobado todavía esta fuente. Léelo en su origen y decide tú si te fías.',
+    unread: 'Pide bajar un programa de Internet y ejecutarlo tal como esté ese día. Nadie aquí puede haber leído lo que trae hoy: decide si te fías antes de usarlo.',
+    corrected: 'Corregido por este catálogo',
+    noted: 'Aviso de este catálogo',
+    marked: 'El texto que copias o descargas ya lleva estas correcciones, cada una con su marca. Su autor no las ha revisado.',
+    source: 'Fuente',
     not: 'Para qué no sirve',
     needs: 'Qué necesita',
     touches: 'Qué puede tocar',
     whose: 'De quién es',
     own: 'Escrito para este catálogo. Licencia MIT.',
-    theirs: (r, l) => `Lo escribió ${r}, con licencia ${l}. Aquí se enlaza sin cambiar nada; pasó un filtro automático, pero nadie del catálogo lo ha leído entero.`,
+    theirs: (r, l, fixed) => `Lo escribió ${r}, con licencia ${l}. Aquí se enlaza ${fixed ? 'y se corrige lo que se dice arriba, sin tocar su original' : 'sin cambiar nada'}; pasó un filtro automático, pero nadie del catálogo lo ha leído entero.`,
     origin: 'Ver el original',
     read: 'Leer el método',
     person: 'El método ayuda, no decide. Tú validas el criterio, supervisas lo que se hace y respondes del resultado.',
@@ -147,12 +152,17 @@ const TEXTS = {
     terminal: 'This one needs a computer with the catalogue installed.',
     howTerminal: 'How to install it',
     waits: 'Nobody in the catalogue has approved this source yet. Read it at its origin and decide whether you trust it.',
+    unread: 'It asks to download a program from the Internet and run it as it is that day. Nobody here can have read what it holds today: decide whether you trust it before using it.',
+    corrected: 'Corrected by this catalogue',
+    noted: 'Note of this catalogue',
+    marked: 'The text you copy or download already has these corrections, each one marked. Its author has not reviewed them.',
+    source: 'Source',
     not: 'What it is not for',
     needs: 'What it needs',
     touches: 'What it may touch',
     whose: 'Whose it is',
     own: 'Written for this catalogue. MIT licence.',
-    theirs: (r, l) => `Written by ${r}, under the ${l} licence. It is linked here unchanged; it went through an automatic filter, but nobody in the catalogue has read all of it.`,
+    theirs: (r, l, fixed) => `Written by ${r}, under the ${l} licence. It is linked here ${fixed ? 'and corrected as said above, without touching the original' : 'unchanged'}; it went through an automatic filter, but nobody in the catalogue has read all of it.`,
     origin: 'See the original',
     read: 'Read the method',
     person: 'The method helps, it does not decide. You validate the judgement, supervise what is done and answer for the result.',
@@ -452,7 +462,7 @@ async function field(id) {
 }
 
 async function method(id) {
-  const { caps, sources, licences } = await load('catalog.json');
+  const { caps, sources, licences, corrected, unread } = await load('catalog.json');
   const n = caps.findIndex((x) => x[ID] === id);
   if (n < 0) return lost();
   const cap = caps[n];
@@ -465,8 +475,12 @@ async function method(id) {
   const files = can ? (await load(`files/${cap[SOURCE] < 0 ? 'own' : repository.replace('/', '+')}.json`))[id] : null;
   const original = files ? `${GITHUB}/${repository}/blob/${commit}/${files[0]}` : `${GITHUB}/${cap[SOURCE] < 0 ? home.repository : repository}`;
   const others = files ? files[1].map(([p]) => p).filter((p) => p !== files[0] && !/(^|\/)(LICEN[SC]E|COPYING|NOTICE|README|provenance|cases)[^/]*$/i.test(p)) : [];
+  const fixes = corrected.includes(n) ? (await load('corrected.json'))[id] : null;
+  const changed = fixes?.changes.some((x) => 'find' in x);
+  const at = (path) => `${GITHUB}/${repository}/blob/${commit}/${path.split('/').map(encodeURIComponent).join('/')}`;
   const said = h('p', { class: 'said', role: 'status' });
-  const text = () => bring({ repository, commit }, files[1].find(([p]) => p === files[0])).then((d) => split(new TextDecoder().decode(d)).body);
+  const get = (file) => bring({ repository, commit }, file).then((d) => (fixes ? correct(fixes, files[0], file[0], d, at(file[0])) : d));
+  const text = () => get(files[1].find(([p]) => p === files[0])).then((d) => split(new TextDecoder().decode(d)).body);
   const failure = (e) => {
     said.textContent = /^refused/.test(e.message) ? t.refused : /^digest/.test(e.message) ? t.changed : e.name === 'NotAllowedError' ? t.noClipboard : t.unreachable;
   };
@@ -489,7 +503,7 @@ async function method(id) {
     setTimeout(label, 2500, 'copy', t.copy);
   });
   const save = busy(async () => {
-    const found = await Promise.all(files[1].map(async (f) => [f[0], await bring({ repository, commit }, f)]));
+    const found = await Promise.all(files[1].map(async (f) => [f[0], await get(f)]));
     const made = pack(new Map(found), files[0], original);
     const url = URL.createObjectURL(new Blob([made.data], { type: 'application/zip' }));
     h('a', { href: url, download: `${made.name}.zip` }).click();
@@ -511,6 +525,9 @@ async function method(id) {
     h('p', { class: 'lead', lang: own ? lang : 'en' }, purpose),
     can && !own && t.english ? h('p', { class: 'note' }, t.english) : null,
     warning(caution(fieldId, placeId)),
+    unread.includes(n) ? h('p', { class: 'caution' }, icon('alert'), h('span', {}, t.unread)) : null,
+    fixes ? [h('h2', {}, changed ? t.corrected : t.noted), h('ul', { class: 'group' }, fixes.changes.map((x) => h('li', {}, (lang === 'es' && x.es) || x.why, ' ', link(x.source, t.source)))),
+      changed ? h('p', { class: 'note' }, t.marked) : null] : null,
     can ? h('div', { class: 'actions' }, said, h('div', {}, copying,
       cap[HOW] === TAKE ? h('button', { onclick: save, 'aria-label': t.zip }, icon('download'), h('span', { class: 'long' }, t.zip), h('span', { class: 'short' }, t.short)) : null))
       : h('p', { class: 'caution' }, icon('alert'), h('span', {}, cap[HOW] === TERMINAL ? [t.terminal, ' ', link(`${GITHUB}/${home.repository}/blob/main/docs/connect.md`, t.howTerminal)] : [t.waits, ' ', link(original, t.origin)])),
@@ -518,7 +535,7 @@ async function method(id) {
       h('ul', { class: 'group' }, t.steps.slice(0, cap[HOW] === TAKE ? 3 : 1).map(([who, what, help]) => h('li', {}, h('b', {}, who), what, help ? [' ', link(help, t.help)] : null))),
       others.length || cap[HOW] === COPY ? h('p', { class: 'note' }, cap[HOW] === COPY ? t.textOnly : t.withFiles(others.length)) : null] : null,
     part(t.not, details[0]), part(t.needs, details[1]), part(t.touches, details[2]),
-    h('h2', {}, t.whose), h('div', { class: 'group' }, h('p', {}, cap[SOURCE] < 0 ? t.own : t.theirs(repository, licences[cap[LICENCE]]), ' ', link(original, t.origin)),
+    h('h2', {}, t.whose), h('div', { class: 'group' }, h('p', {}, cap[SOURCE] < 0 ? t.own : t.theirs(repository, licences[cap[LICENCE]], changed), ' ', link(original, t.origin)),
       h('p', { class: 'note' }, fieldName(cap[FIELD]), ', ', placeName(cap[FIELD], cap[PLACE]).toLowerCase(), '. ', cap[ID])),
     can ? h('div', { class: 'folds' }, read) : null)];
 }
