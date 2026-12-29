@@ -78,9 +78,11 @@ class Site(unittest.TestCase):
         shown = {t[0]: t[4] for t in self.data["home"]["trades"]}
         self.assertEqual({i: [j.lower() for j, _ in jobs] for i, jobs in shown.items()},
                          {i: [pages.proper(j).lower() for j in jobs] for i, jobs in said.items()})
-        self.assertTrue(all(caps[n][5] in (pages.TAKE, pages.COPY) for jobs in shown.values() for _, found in jobs for n in found))
-        empty = sum(not found for jobs in shown.values() for _, found in jobs)
-        self.assertLessEqual(empty, 40)  # of more than a thousand: the page says that there is nothing yet
+        # Of each job, the ones that can be taken; if there is none, the ones there are, so that the page says why.
+        ready = [[caps[n][5] in (pages.TAKE, pages.COPY) for n in found] for jobs in shown.values() for _, found in jobs]
+        self.assertTrue(all(all(x) or not any(x) for x in ready))
+        self.assertLessEqual(sum(not x for x in ready), 40)  # of more than a thousand: the page says that there is nothing yet
+        self.assertGreater(sum(any(x) for x in ready) / len(ready), .85)
 
     @unittest.skipUnless(NODE, "it needs node")
     def test_it_finds_what_the_client_finds(self):

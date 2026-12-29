@@ -25,7 +25,7 @@ TAKE, COPY, TERMINAL, WAITS = range(4)  # with all its files; only its text; nee
 LEGAL = re.compile(r"(^|/)(LICEN[SC]E|COPYING|NOTICE|README|THIRD[_-]PARTY)[^/]*$", re.I)
 GENERIC = ("Requests outside the declared purpose. The original sets no exclusions in its description.",
            "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.")
-PER_JOB = 3
+PER_JOB = 2  # shown of those that cannot be taken from the page
 # How the names inside a job are written: map/professions.json has them all in lower case.
 PROPER = """SBAR DICOM AI IA ICD-10 CIE-10 FHIR ISO IEC NIS2 SCORM CEFR RNA-seq CRISPR PCR FITS NetCDF CAD Bluetooth Wi-Fi HAZOP 8D BIM IFC CNC G-code 3D
 HACCP APPCC GIS SIG OKR VAT IVA HS Incoterms Unity Godot Blender Android iOS Swift React Kubernetes Azure AWS Google Linux Windows Postgres SQL MCP Playwright Sigma
@@ -69,13 +69,14 @@ def catalogue(caps, state):
 
 
 def home(caps, state, at):
-    """What the first screen needs: the fields and the trades, with what serves each of their jobs."""
-    best, held = professions.read_jobs(), {}
+    """What the first screen needs: the fields and the trades, with what serves each of their jobs. If none can be taken
+    from here, the ones there are, so that the page can say why."""
+    best, held, ready = professions.chosen(), {}, lambda i: state[i] in (TAKE, COPY)
     for x in caps:
         if state[x["id"]] in (TAKE, COPY):
             held.setdefault(x["domain"], {}).setdefault(x["subdomain"], []).append(at[x["id"]])
     trades = [[p["id"], p["name"], p["sector"], p["aliases"]["en"] + p["aliases"]["es"],
-               [[proper(job), [at[i] for i in serves if state[i] in (TAKE, COPY)][:PER_JOB]] for job, serves in zip(p["jobs"], best[p["id"]])]]
+               [[proper(job), [at[i] for i in list(filter(ready, serves)) or serves[:PER_JOB]]] for job, serves in zip(p["jobs"], best[p["id"]])]]
               for p in professions.professions()]
     return {"domains": [[d, v["title"], v["when"], [[s, t, len(held.get(d, {}).get(s, []))] for s, t in v["subdomains"].items()]] for d, v in taxonomy.DOMAINS.items()],
             "trades": trades, "all": len(caps), "take": sum(s in (TAKE, COPY) for s in state.values())}

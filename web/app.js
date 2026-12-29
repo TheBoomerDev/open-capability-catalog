@@ -34,7 +34,8 @@ const TEXTS = {
     translate: 'Buscar mejor: que mi navegador lo traduzca aquí (descarga el idioma una vez)',
     more: 'Ver más',
     hidden: (n) => `Mostrar ${n} que ${n === 1 ? 'necesita' : 'necesitan'} un ordenador preparado o ${n === 1 ? 'espera' : 'esperan'} aprobación`,
-    jobs: 'Lo que se le pide a este oficio y el método que más se parece a cada encargo.',
+    jobs: 'Lo que se le pide a este oficio y los métodos que sirven para cada cosa, elegidos uno a uno.',
+    notFromHere: (n) => (n === 1 ? 'Hay uno, pero no para llevártelo de aquí:' : 'Los que hay no se pueden llevar de aquí:'),
     noJob: 'Todavía no hay un método para esto.',
     tryIt: 'Buscar lo más parecido',
     notHere: '¿No está lo tuyo? Cuéntalo en el buscador, con tus palabras.',
@@ -101,7 +102,8 @@ const TEXTS = {
     translate: 'Search better: let my browser translate it here (it downloads the language once)',
     more: 'Show more',
     hidden: (n) => `Show ${n} that ${n === 1 ? 'needs' : 'need'} a computer set up for it or ${n === 1 ? 'waits' : 'wait'} for approval`,
-    jobs: 'What this trade is asked for, and the method that resembles each job most.',
+    jobs: 'What this trade is asked for, and the methods that serve each job, chosen one by one.',
+    notFromHere: (n) => (n === 1 ? 'There is one, but not to take from here:' : 'None of these can be taken from here:'),
     noJob: 'There is no method for this yet.',
     tryIt: 'Search for the closest',
     notHere: 'Not there? Tell the search what you need, in your own words.',
@@ -383,8 +385,10 @@ async function trade(id) {
   const { caps, sources } = await load('catalog.json');
   const jobs = x[4].map(([name, found], n) => {
     const job = lang === 'es' ? es.trades[id].jobs[n] : name;
-    return h('li', {}, h('h2', {}, pretty(job)), found.length ? h('ul', { class: 'found' }, found.map((k) => item(caps, k, sources, false)))
-      : h('p', { class: 'note' }, t.noJob, ' ', h('a', { href: go('buscar', job) }, t.tryIt), '.'));
+    if (!found.length) return h('li', {}, h('h2', {}, pretty(job)), h('p', { class: 'note' }, t.noJob, ' ', h('a', { href: go('buscar', job) }, t.tryIt), '.'));
+    const ready = found.some(able(caps));
+    return h('li', {}, h('h2', {}, pretty(job)), ready ? null : h('p', { class: 'note' }, t.notFromHere(found.length)),
+      h('ul', { class: 'found' }, found.map((k) => item(caps, k, sources, !ready))));
   });
   return [h('section', { class: 'page' }, h('h1', { class: 'condensed' }, tradeName(x)), h('p', { class: 'note' }, t.jobs), h('ul', { class: 'jobs' }, jobs), h('p', {}, t.notHere))];
 }

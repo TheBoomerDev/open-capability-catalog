@@ -4,7 +4,7 @@
 
 | What you can do | How |
 |---|---|
-| Look by trade | The trades in alphabetical order; each one with the jobs it is asked for and the methods that fit each job best |
+| Look by trade | The trades in alphabetical order; each one with the jobs it is asked for and the [methods chosen for each](professions.md#what-serves-each-job) |
 | Search | The same search as the client, on your device |
 | Copy a method | It copies the text with a few lines before it: answer in my language, ask before assuming, do nothing that cannot be undone, and say at the end what I have to check |
 | Download it as a skill | A `.zip` with all its files, to upload in Claude or in ChatGPT |

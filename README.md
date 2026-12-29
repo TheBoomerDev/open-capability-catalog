@@ -83,7 +83,7 @@ python3 tools/capabilities.py profession nurse
 python3 tools/capabilities.py profession "soy fontanero"
 ```
 
-216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve it ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
+216 professions and 1,070 jobs, from a midwife to a welder, each with the Capabilities that serve its jobs, chosen by reading and ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
 ## It adapts to what you want
 
