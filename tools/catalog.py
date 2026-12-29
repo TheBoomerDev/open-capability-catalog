@@ -383,12 +383,12 @@ def render_professions(entries):
         # are, so a build without numpy validates the data and reports no false drift.
         kept = {f: (ROOT / f).read_text("utf-8") for f in ("map/professions.scm", "catalog/professions.md") if (ROOT / f).exists()}
         return kept
-    order, caps = professions.rank(entries, profs)
     approved = json.loads((ROOT / "sources/approved.json").read_text("utf-8"))["sources"]
     usable = lambda e: "remote" not in e or (not licences.restricted(e["license"]) and approved.get(e["remote"].replace("+", "/")) == external(e["remote"])["commit"])
+    order, caps, serves = professions.rank(entries, profs, usable=usable)
     missing = [i for v in order.values() for _, i, *_ in v if i not in caps]
     require(not missing, f"ranking points at Capabilities that do not exist: {missing[:5]}")
-    scm = professions.text(order, profs)
+    scm = professions.text(order, profs, serves)
     rows = []
     for p in profs:
         top = order.get(p["id"], [])[:3]

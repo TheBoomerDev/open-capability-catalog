@@ -1,0 +1,133 @@
+"""The site: that it says what the catalogue says, finds what the client finds and offers nothing that is not approved."""
+import base64, io, json, re, shutil, subprocess, sys, tempfile, unittest, zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import capabilities as c, frontmatter, pages, professions, taxonomy
+
+NODE = shutil.which("node")
+COMMIT = "0" * 40
+HOSTS = {"github.com", "raw.githubusercontent.com", "support.claude.com", "help.openai.com"}
+
+
+class Site(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.folder.name) / "site"
+        cls.counts = pages.build(cls.out, COMMIT)
+        cls.data = {n: json.loads((cls.out / "data" / f"{n}.json").read_text("utf-8")) for n in ("home", "catalog", "es")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def node(self, code, *args, stdin=""):
+        done = subprocess.run([NODE, *code, *map(str, args)], input=stdin, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(done.returncode, 0, done.stderr[-2000:])
+        return done.stdout
+
+    def test_only_what_is_approved_can_be_taken(self):
+        approved, known, offered = c.approved(), {x["id"]: x for x in c.index().values()}, set()
+        for row in self.data["catalog"]["caps"]:
+            name, how, source, licence = row[0], row[5], row[6], self.data["catalog"]["licences"][row[7]]
+            if how not in (pages.TAKE, pages.COPY):
+                continue
+            offered.add(name)
+            self.assertFalse(c.licences.restricted(licence), name)
+            self.assertFalse(known[name].get("origin") and not known[name].get("remote"), f"{name}: a copy of Savia needs its folder")
+            if source >= 0:
+                repository, commit = self.data["catalog"]["sources"][source]
+                self.assertEqual(approved.get(repository.replace("/", "+")), commit, name)
+        # What the browser may ask for is that and nothing else, each file with the digest it has to have.
+        listed = {}
+        for p in (self.out / "data/files").glob("*.json"):
+            listed.update(json.loads(p.read_text("utf-8")))
+        self.assertEqual(set(listed), offered)
+        for name, (entry, files) in listed.items():
+            self.assertIn(entry, [f for f, _, _ in files], name)
+            self.assertTrue(all(re.fullmatch(r"[0-9a-f]{64}", digest) for _, _, digest in files), name)
+        self.assertEqual(self.data["home"]["take"], len(offered))
+        self.assertGreater(len(offered), 8000)
+
+    def test_it_talks_to_no_other_site(self):
+        text = "".join(p.read_text("utf-8") for p in (ROOT / "web").rglob("*") if p.suffix in (".js", ".html", ".css", ".svg"))
+        found = set(re.findall(r"https?://([^/'\"`\s$)<>;]+)", text)) - {"www.w3.org"}  # the name of the SVG format, not an address
+        self.assertEqual(found, HOSTS)
+        policy = re.search(r'Content-Security-Policy" content="([^"]+)"', (self.out / "index.html").read_text("utf-8"))[1]
+        self.assertIn("default-src 'none'", policy)
+        self.assertIn("connect-src 'self' https://raw.githubusercontent.com;", policy)
+        self.assertNotIn("unsafe", policy)
+        for p in ("index.html", "app.js", "worker.js"):
+            self.assertNotIn("EDITION", (self.out / p).read_text("utf-8"), p)
+
+    def test_spanish_is_complete(self):
+        es = json.loads((ROOT / "web/es.json").read_text("utf-8"))
+        self.assertEqual({d: set(v["subdomains"]) for d, v in es["domains"].items()}, {d: set(v["subdomains"]) for d, v in taxonomy.DOMAINS.items()})
+        self.assertEqual({i: len(x["jobs"]) for i, x in es["trades"].items()}, {p["id"]: len(p["jobs"]) for p in professions.professions()})
+        app = (ROOT / "web/app.js").read_text("utf-8")
+        texts = re.search(r"const TEXTS = \{\n(.*?)\n\};", app, re.S)[1]
+        spanish, english = [re.findall(r"^    (\w+):", part, re.M) for part in re.split(r"^  en: \{$", texts, flags=re.M)]
+        self.assertEqual(spanish, english)
+        self.assertGreater(len(spanish), 50)
+
+    def test_every_job_of_every_trade_is_there(self):
+        said = {p["id"]: p["jobs"] for p in professions.professions()}
+        caps = self.data["catalog"]["caps"]
+        shown = {t[0]: t[4] for t in self.data["home"]["trades"]}
+        self.assertEqual({i: [j.lower() for j, _ in jobs] for i, jobs in shown.items()},
+                         {i: [pages.proper(j).lower() for j in jobs] for i, jobs in said.items()})
+        self.assertTrue(all(caps[n][5] in (pages.TAKE, pages.COPY) for jobs in shown.values() for _, found in jobs for n in found))
+        empty = sum(not found for jobs in shown.values() for _, found in jobs)
+        self.assertLessEqual(empty, 40)  # of more than a thousand: the page says that there is nothing yet
+
+    @unittest.skipUnless(NODE, "it needs node")
+    def test_it_finds_what_the_client_finds(self):
+        """The search is written twice, once for each side: the same words have to give the same answer."""
+        asked = json.loads((ROOT / "tests/data/intentions.json").read_text("utf-8"))["intentions"]
+        groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
+        queries = [x["es"] for x in asked[::3]] + [[x["task"], x["es"]] for x in asked[1::4]] + [x[0] for x in groups["symptoms"][::40]]
+        queries += ["hola", "Buenos días, ¿qué tal?", "", "no borres nada", "/debug root cause", "C# microservices", "traduce «coste por ración», sin calcular", "日本語で書類を整理する",
+                    "la caldera hace un ruido raro", "redija uma carta de demissão", "xyzzy"]
+        found = json.loads(self.node([ROOT / "tests/search_page.mjs"], self.out, stdin=json.dumps(queries)))["both"]
+        for q, theirs in zip(queries, found):
+            task, said = q if isinstance(q, list) else (q, None)
+            ours = [x["id"] for x in c.search(task, limit=8, said=said)]
+            self.assertEqual(theirs["found"], ours, q)
+            if ours:
+                self.assertAlmostEqual(theirs["confidence"], c._cache["confidence"], 5, q)
+
+    @unittest.skipUnless(NODE, "it needs node")
+    def test_the_zip_is_a_skill_that_claude_accepts(self):
+        """In a folder with its name, with no other field than those of the format, and saying what was changed."""
+        text = "---\nname: demo\nversion: 1.0\ndescription: >-\n  Shows\n  it: well\ntags:\n- a\nmetadata:\n  author: eva\n---\n# Demo\n"
+        files = {"kit/skills/demo/SKILL.md": text, "kit/skills/demo/añadido/x y.txt": "hola ñ", "LICENSE": "MIT"}
+        code = """import { pack } from %s;
+        const files = new Map(Object.entries(%s).map(([k, v]) => [k, new TextEncoder().encode(v)]));
+        const made = pack(files, 'kit/skills/demo/SKILL.md', 'https://github.com/eva/kit');
+        let said = '';
+        try { pack(new Map([['SKILL.md', new TextEncoder().encode('---\\nname: Demo One\\ndescription: x\\n---\\n')]]), 'SKILL.md', ''); } catch (e) { said = e.message; }
+        console.log(JSON.stringify({ name: made.name, zip: Buffer.from(made.data).toString('base64'), said }));
+        """ % (json.dumps((self.out / "take.js").as_uri()), json.dumps(files))
+        made = json.loads(self.node(["--input-type=module", "-e", code]))
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(made["zip"]))) as z:
+            self.assertIsNone(z.testzip())
+            self.assertEqual(sorted(z.namelist()), ["demo/LICENSE", "demo/SKILL.md", "demo/añadido/x y.txt"])
+            self.assertEqual(z.read("demo/añadido/x y.txt").decode(), "hola ñ")
+            copy = z.read("demo/SKILL.md").decode()
+        self.assertEqual(frontmatter.read(copy), {"name": "demo", "description": "Shows it: well", "metadata": {"author": "eva"}})
+        self.assertIn("# Changed for this copy: without version, tags", copy)
+        self.assertTrue(copy.endswith("# Demo\n"))
+        self.assertEqual((made["name"], made["said"]), ("demo", "refused name"))
+
+
+class Names(unittest.TestCase):
+    def test_jobs_are_written_as_their_trade_does(self):
+        for said, want in {"shift handover with sbar": "shift handover with SBAR", "ci cd pipeline": "CI/CD pipeline", "ros2 development": "ROS 2 development",
+                           "maintain a wall": "maintain a wall", "six sigma statistics": "Six Sigma statistics", "vat return": "VAT return"}.items():
+            self.assertEqual(pages.proper(said), want)
+
+
+if __name__ == "__main__":
+    unittest.main()

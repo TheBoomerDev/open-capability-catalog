@@ -18,6 +18,11 @@ class Reading(unittest.TestCase):
             self.assertEqual(e.slate(text, set(), {})[0], [], text)
             self.assertEqual(c.hint(text), "", text)
 
+    def test_a_farewell_starts_nothing(self):
+        for text in ("Adiós", "hasta luego, gracias", "Goodbye!", "see you tomorrow", "Nos vemos"):
+            self.assertEqual(c.search(text), [], text)
+        self.assertFalse(intent.idle("write a farewell message for a colleague"))
+
     def test_a_real_request_is_never_taken_for_silence(self):
         groups = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
         asked = [x[0] for k, v in groups.items() if k != "note" for x in v if x[1]]
@@ -73,6 +78,13 @@ class Finding(unittest.TestCase):
 
 class Language(unittest.TestCase):
     """The catalogue is in English and the program cannot translate: it has to say so to whoever can."""
+
+    def test_without_a_translator_it_still_finds(self):
+        """The everyday words of map/glossary.json, only when what was said finds little. A floor, not a goal."""
+        found = [([x["id"] for x in c.search(i["es"], limit=3)], i["right"]) for i in DATA["intentions"]]
+        self.assertGreaterEqual(sum(f[0] in right for f, right in found if f), 42)
+        self.assertGreaterEqual(sum(bool({*f} & {*right}) for f, right in found), 48)
+        self.assertEqual([c.glossed(t) for t in ("arreglar una tubería", "limpiar xyzzy", "xyzzy")], ["fix pipe", "clean xyzzy", ""])
 
     def test_it_is_recognised(self):
         texts = json.loads((ROOT / "tests/data/intentions.json").read_text("utf-8"))["intentions"]
