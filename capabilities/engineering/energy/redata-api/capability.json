@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "fpachecoibz",
+ "id": "redata-api",
+ "version": "1.0.0",
+ "name": "redata-api",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/fpachecoibz/redata-mcp",
+  "commit": "efc1edf746de6c85c07be82cb3f9def4ac152751",
+  "path": ".claude/skills/redata-api/SKILL.md"
+ },
+ "family": {
+  "purpose": "Manual of the REData API (apidatos.ree.es, Red Eléctrica / REE). Use before writing, changing or testing anything that requests or parses REData, when choosing which widget holds a piece of Spanish electricity data, when planning how many requests to send and how long they take, and when a REData response is an error, empty or unexpected.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".claude/skills/redata-api/SKILL.md"
+ ],
+ "procedure": [
+  ".claude/skills/redata-api/SKILL.md"
+ ],
+ "judgment": [
+  ".claude/skills/redata-api/SKILL.md",
+  ".claude/skills/redata-api/references/balance.md",
+  ".claude/skills/redata-api/references/demand.md",
+  ".claude/skills/redata-api/references/exchanges.md",
+  ".claude/skills/redata-api/references/generation.md",
+  ".claude/skills/redata-api/references/markets.md",
+  ".claude/skills/redata-api/references/transmission.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its author also publishes a server ready to use, `npx -y redata-mcp`: it is optional, the manual is enough. The data belong to Red Eléctrica: name it when you publish them."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".claude/skills/redata-api/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".claude/skills/redata-api/SKILL.md"
+ }
+}

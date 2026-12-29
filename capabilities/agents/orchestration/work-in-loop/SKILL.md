@@ -1,18 +1,19 @@
 ---
 name: work-in-loop
-description: "Designs a cycle in which an agent repeats work by itself with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work (agent loop, ralph, unattended, autoresearch)."
+description: "Designs a loop in which an agent repeats work by itself, or watches something and speaks only when it changes, with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work and for alerts (agent loop, ralph, unattended, autoresearch, monitor, watch)."
 ---
 
 # Work in a loop
 
 A loop multiplies what already works. If one turn done by hand does not come out well, automating it produces errors faster.
 
-## Two kinds
+## Three kinds
 
 | Kind | Advances when | Ends when |
 |---|---|---|
 | **List** | A task passes its check | No tasks remain |
 | **Improvement** | The measure rises without breaking the rest | The goal is reached or it stops improving |
+| **Watch** | Something changed since the last turn | The person stops it, or the date set arrives |
 
 ## Pieces
 
@@ -21,6 +22,16 @@ A loop multiplies what already works. If one turn done by hand does not come out
 3. **A check the agent cannot edit**: tests, types, measure, visual review.
 4. **One change per turn**, saved if it passes and undone if not.
 5. **Log**: what it tried, result and reason, discarded attempts too.
+
+## If it only watches
+
+Most turns find nothing, so a program looks and wakes the model only when there is something new.
+
+- Write what counts as news and check it with made-up examples before scheduling: “below 900 €, delivery included, new”.
+- Keep on disk what was already seen. The first turn notes how things are and announces nothing.
+- **A failed reading is not a change.** Keep the last good value and say that it could not look.
+- Nothing new: silence. Something new: one message with what changed, when it was read and the link. The same thing is not announced twice.
+- Read only. What it finds is proposed; fixing it takes a yes.
 
 ## Brake
 

@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,393 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,468 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 **[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -23,9 +23,9 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 224 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 225 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 523 external repositories | 10,236 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
+| 529 external repositories | 10,310 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -47,9 +47,9 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 486 of the 523 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,669 of the 11,393 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 492 of the 529 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,742 of the 11,468 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
-**A wrong text is corrected here, and its author's repository is left alone.** 24 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
+**A wrong text is corrected here, and its author's repository is left alone.** 25 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
 
 Every Monday the pinned commits are compared with what their authors have published since. What changed arrives [as a proposal](docs/selection.md#keep-the-sources-up-to-date), with what deserves a look first, and only a person approves it.
 
@@ -195,7 +195,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,393 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,468 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -222,12 +222,12 @@ Right answer among the first three, by words alone and by words and meaning, ove
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
-| Requests by other authors, first sample (85) | 72 % | 73 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
+| Requests by other authors, first sample (85) | 72 % | 72 % |
 | Intents from Savia, mostly in Spanish (114) | 60 % | 60 % |
-| Symptoms, as whoever has the problem tells them (155) | 72 % | 89 % |
+| Symptoms, as whoever has the problem tells them (155) | 71 % | 90 % |
 | Everyday words, English and Spanish (56) | 50 % | 77 % |
-| Task named as a specialist would (38) | 92 % | 100 % |
+| Task named as a specialist would (38) | 92 % | 97 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
 | Errands of 72 jobs drawn by lot, in everyday Spanish (72) | 92 % | 82 % |
 

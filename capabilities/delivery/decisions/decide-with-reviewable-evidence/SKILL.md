@@ -20,6 +20,8 @@ Decision · Why · Alternatives · Evidence for · Against · Assumptions · Val
 
 One page. It is corrected with a new entry linking the previous one; history is not rewritten.
 
+Write only what was decided. A requirement, a reason or a consequence that nobody approved does not go in as if they had, and what you suggested goes as a suggestion. Go through it sentence by sentence against what the person said, and show it whole.
+
 ## When the evidence changes
 
 Find the decisions that depended on it. Is enough support left? If not, suspend it and propose another. Whoever proposes the change neither evaluates it alone nor approves it.

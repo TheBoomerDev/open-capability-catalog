@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Ar9av",
+ "id": "obsidian-vault-skill-factory",
+ "version": "1.0.0",
+ "name": "vault-skill-factory",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Ar9av/obsidian-wiki",
+  "commit": "773fc55a79a2cd639e4472fcde6653ea82d90ddf",
+  "path": "skills/vault-skill-factory/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create a reviewable Agent Skill package from mature curated wiki pages, or from one recorded walkthrough of a job (a narrated screen recording, a call, a voice note: \"turn this recording into a skill\", \"I did it once out loud, make it a skill\"). Use when turning verified vault knowledge or a recorded workflow into a reusable skill. Reads the vault and writes only to a review directory; it does not install skills.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/vault-skill-factory/SKILL.md"
+ ],
+ "procedure": [
+  "skills/vault-skill-factory/SKILL.md"
+ ],
+ "judgment": [
+  "skills/vault-skill-factory/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-stripe-api-key",
+   "description": "Environment variable `STRIPE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its program (`pip install obsidian-wiki`) is optional and does the mechanical part cheaper. Its `setup` registers two session hooks and writes rules into the global instructions of every agent on the machine, unless told `--no-hooks --no-rules`. What reads an agent's history copies it into notes: review them before sharing the vault."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/vault-skill-factory/SKILL.md"
+  },
+  {
+   "concept": "env-stripe-api-key",
+   "resolved_by": "requirement:env-stripe-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/vault-skill-factory/SKILL.md"
+ },
+ "related": [
+  "obsidian-llm-wiki",
+  "obsidian-wiki-capture",
+  "obsidian-wiki-query"
+ ]
+}

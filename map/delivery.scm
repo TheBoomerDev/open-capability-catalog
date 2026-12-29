@@ -1,5 +1,5 @@
 # Product and delivery
-> 1b5d9499f18c | 398 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
+> 23d24437db02 | 402 Capabilities | entry points only; `map delivery/<subdomain>` lists the rest
 
 ## delivery/discovery (65) — Discovery and research with users
 test-a-prototype-with-people — Plans, runs and reads a usability test with a physical or digital prototype: what is to be decided, who…
@@ -22,13 +22,15 @@ savia-command-sprint-retro — Generates the retrospective template with the spr
 savia-skill-pbi-decomposition — Breaks a PBI or user story down into tasks and estimates the hours.
 savia-skill-azure-devops-queries — WIQL queries, work item updates and sprint data in Azure DevOps.
 count-working-days — Counts the working days between two dates, or finds the date a number of working days away, leaving out…
-## delivery/tracking (27) — Status, metrics and reports
+## delivery/tracking (29) — Status, metrics and reports
 savia-skill-time-tracking-report — Generates hours reports in Excel or Word.
 savia-command-kpi-dashboard — Shows the full dashboard with every KPI defined for the team.
 savia-skill-weekly-report — Generates the project's weekly status report.
 savia-skill-executive-reporting — Generates a multi-project executive report for management.
 measure-an-engineering-team — Chooses and reads the measures of a software team: DORA delivery metrics, flow, a survey and business…
 compute-delivery-metrics — Computes the five DORA metrics of each service from a CSV of deployments: lead time, frequency, change fail…
+hermes-meeting-action-items — Turn meeting notes into cited decisions, owners, tickets.
+hermes-document-to-action-items — Extract cited obligations, deadlines, tasks from documents.
 ## delivery/portfolio (28) — Projects, portfolio and risk
 savia-skill-capacity-planning — Calculates team capacity for a sprint or period.
 savia-command-risk-log — Structured project risk register with likelihood, impact, mitigation and risk burndown.
@@ -36,6 +38,8 @@ savia-command-risk-log — Structured project risk register with likelihood, imp
 ask-for-a-decision — Presents a pending decision so it can be resolved in a minute and with knowledge. Use it when an agent or…
 savia-command-adr-create — Creates an Architecture Decision Record for an important architectural decision, with sequential numbering…
 decide-with-reviewable-evidence — Records a decision with its evidence for and against, its validity and what would change it. Use it for…
-## delivery/collaboration (101) — Meetings, messages and calendars
+## delivery/collaboration (103) — Meetings, messages and calendars
 organise-an-office — Organises everyday administration: inbox and calendar, file naming, invoice processing, expense reports,…
 savia-command-savia-send — Sends a direct message in Company Savia, with end-to-end encryption and priority.
+cloudroom-setup-help — Guide setup one step at a time and show what remains. Use only when the user explicitly asks for it by name.
+hermes-himalaya — Himalaya CLI: IMAP/SMTP email from terminal.

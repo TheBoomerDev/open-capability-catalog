@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CopilotKit",
+ "id": "copilotkit-cli",
+ "version": "1.0.0",
+ "name": "copilotkit-cli",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/CopilotKit/CopilotKit",
+  "commit": "b828c0336d1e498fe1407e1ad78489e079b46d75",
+  "path": "skills/copilotkit-cli/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for the CopilotKit CLI — `npx copilotkit@latest`. Covers proving a project's wiring with `verify` before debugging anything by hand, scaffolding with `create`, signing in and selecting a hosted Intelligence project, agent-assisted onboarding of an existing app, generating type-safe agent ids, and importing thread history. Reach for `verify` first whenever a CopilotKit app is not working.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/copilotkit-cli/SKILL.md"
+ ],
+ "procedure": [
+  "skills/copilotkit-cli/SKILL.md"
+ ],
+ "judgment": [
+  "skills/copilotkit-cli/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its program (`npx copilotkit@latest`) reports its use to CopilotKit; `DO_NOT_TRACK=1` turns that off. A chat inside your own application needs no account; hosted Intelligence and its channels do."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/copilotkit-cli/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/copilotkit-cli/SKILL.md"
+ }
+}

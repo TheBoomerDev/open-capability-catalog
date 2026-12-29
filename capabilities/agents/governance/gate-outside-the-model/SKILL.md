@@ -19,6 +19,7 @@ For each action: is there a permission in force?, is it within scope?, is the co
 - Analysing the text of a command does not say what the process will do. That needs **isolation by the operating system**: files, network and processes.
 - The agent cannot write to the gate, its configuration or the evidence.
 - Approving requires a gesture by the person in a channel outside the agent, tied to the exact call, its arguments and what was in view when it was approved. Single use: if any of that changes, it is asked again.
+- **Taking back control is one gesture, always the same, that works in any state.** And effects go out no faster than whoever watches can react: so many per minute, and a wait before what cannot be undone. An attentive person is necessary and is not enough.
 - **Reading must remain possible.** A control that prevents looking disables the agent and protects nothing.
 - **The rejection explains the cause and the way out.** That text is the next thing the model will read; a vague one provokes detours.
 - One receipt per effect, chained to detect changes.

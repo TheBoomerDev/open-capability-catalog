@@ -14,6 +14,8 @@ Start with one agent. Split when one of these holds:
 - you need a judgement that has not seen how it was done;
 - two parts require incompatible instructions.
 
+**Each agent added yields less than the one before.** On five hard programming tasks, with six hours, one agent passed 19 % of the tests and 128 passed 29 %. The same authors report that 16 agents during 6 hours beat one during 96. A team pays when the work is big, splits cleanly and there is a hurry.
+
 Split by **needed context**, not by profession. A chain of specialists passing summaries loses information at each step. If a pair of agents always goes together, merge them.
 
 ## The brief
@@ -37,7 +39,9 @@ Do not give away the conclusion you expect.
 4. **While they work, move on with something else.** Do not invent their result.
 5. When they return, review the diff and run the tests. First whether it meets the brief, then the quality.
 6. If it fails, give one repair round with the concrete failure. If it repeats, the brief was wrong or the task too big.
-7. Integrate one at a time and review the whole at the end.
+7. Integrate one at a time and review the whole at the end. If two changes collide, neither author decides: a third one does, knowing what each was after.
+
+Without anybody coordinating, a shared board does it: each one claims its piece there before starting, and says what it found when it ends.
 
 ## Deciding without stopping the work
 

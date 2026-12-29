@@ -1,0 +1,97 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "find-cheap-power-hours",
+  "version": "1.0.0",
+  "name": "Find the cheapest hours of electricity",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "electricity",
+    "price",
+    "pvpc",
+    "hours",
+    "saving"
+  ],
+  "related": [
+    "redata-api"
+  ],
+  "tool": {
+    "usage": "FILE|- [--hours N] [--between HH-HH] [--after YYYY-MM-DDTHH:MM] [--kwh X] [--per-mwh]",
+    "sample": [
+      "pvpc.json",
+      "--hours",
+      "2",
+      "--kwh",
+      "1.2"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Buscar las horas baratas de la luz",
+      "purpose": "Busca las horas seguidas más baratas entre los precios de la luz de un día, y cuánto se ahorra al poner entonces la lavadora, el horno o la carga del coche. Lee lo que publica Red Eléctrica (PVPC, precio de mercado) o un CSV de cualquier sitio. Para elegir cuándo enchufar algo; precio de la luz por horas, horas baratas, luz mañana, tarifa regulada."
+    }
+  },
+  "family": {
+    "purpose": "Finds the cheapest hours in a row among the electricity prices of a day, and what it saves to run the washing machine, the oven or the charge of the car then. It reads what Red Eléctrica publishes for Spain (PVPC, spot price) or a CSV from anywhere. Use it to choose when to plug something in (electricity price by hour, cheapest hours, off-peak, EV charging).",
+    "inputs": [
+      "The prices by hour: the answer of REData in JSON, or a CSV with time and price"
+    ],
+    "outputs": [
+      "The cheapest stretch, the next one and the dearest, with their average price",
+      "What a consumption costs in each"
+    ],
+    "exclusions": [
+      "Contracts with a fixed price: their hours are the ones they say",
+      "Choosing a tariff: it compares hours, not contracts"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. Whether it saves work has not been measured.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  }
+}

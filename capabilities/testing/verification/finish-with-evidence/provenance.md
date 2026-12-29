@@ -9,3 +9,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/criterio.md) | Writing is not finishing; postconditions carry a command | MIT |
 | Savia Labs | Measurement of judges against deterministic checkers | Own |
 | [mercedes-benz/transforge](https://github.com/mercedes-benz/transforge/blob/3704629aebae93a81fca0749b78b88f9d72490e7/skills/verification-evidence/SKILL.md) | If the install fails before the scan, the scan was not run | EPL-2.0 |
+| [davidondrej/cloudroom](https://github.com/davidondrej/cloudroom/blob/7e0617837b030e991210b1b2b210bcdf81a3d929/skills/decisions/SKILL.md) | Listing only the decisions one is unsure of | Apache-2.0 |

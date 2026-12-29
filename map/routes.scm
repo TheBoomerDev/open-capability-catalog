@@ -17,9 +17,13 @@ savia-agent-terraform-developer: write terraform, create a terraform module; esc
 # software/review
 review-code: review pr, pull request, review my branch, before merging, code review, feedback on this code, look at what my colleague changed, is this change good enough, second pair of eyes on my code, check it before we accept it; revisar pr, pull request, revisar rama, antes de fusionar, merge, qué opinas de este código, code review, mira lo que ha cambiado mi compañero, está bien este cambio, otro par de ojos para mi código, comprueba esto antes de aceptarlo
 classify-change-risk: how risky is this change, does this pull request need a human review, risk level of a branch before merging; cómo de arriesgado es este cambio, necesita revisión humana este pull request, nivel de riesgo de una rama antes de fusionar
+cloudroom-risky-changes: change the price or the limits our customers have, change the default value of a public api, what do we check before touching billing, can this change hurt customers; cambiar los precios o los límites de los clientes, cambiar el valor por defecto de una api pública, qué comprobamos antes de tocar la facturación, este cambio puede perjudicar a los clientes
 
 # software/debugging
 debug-root-cause: bug, broken, compiler errors, it does not compile, the build fails, not working, weird error, fails sometimes, crash, exception, hangs, stopped working, flaky, it closes by itself, it used to work and now it does not, only fails on some computers, it gives an error and I do not know why, the numbers come out wrong, find out why this fails; bug, falla, errores de compilación, no compila, no funciona, error raro, a veces peta, se cuelga, excepción, regresión, crash, dejó de funcionar, se cierra solo, antes iba y ahora no, solo falla en algunos ordenadores, da error y no sé por qué, los números salen mal, averigua por qué falla esto
+hermes-python-debugpy: breakpoint in python, run a python program step by step, see what a variable holds halfway through, attach to a python process already running; punto de parada en python, ejecutar un programa de python paso a paso, ver cuánto vale una variable a mitad de la ejecución, conectarse a un proceso de python en marcha
+hermes-node-inspect-debugger: breakpoint in node, debug server javascript step by step, node hangs, memory of a node process; punto de parada en node, depurar javascript paso a paso, node se queda colgado, memoria de un proceso de node
+hermes-rest-graphql-debug: the api returns 401, the api gives a 500 error, it works in postman and not in my code, the webhook does not arrive, graphql says 200 and there is an error; la api me devuelve 401, la api da error 500, en postman funciona y en mi código no, no me llega el webhook, graphql dice 200 y hay un error
 
 # software/maintenance
 simplify-code: messy code, hard to read, refactor, duplicated code, clean up code, too complicated, the same code is repeated in many places, a huge file nobody wants to touch, make this easier to understand, tidy this up without changing what it does; código complicado, enrevesado, difícil de leer, refactorizar, duplicado, limpiar código, el mismo código repetido en muchos sitios, un archivo enorme que nadie quiere tocar, haz esto más fácil de entender, ordena esto sin cambiar lo que hace
@@ -84,6 +88,8 @@ savia-skill-weekly-report: weekly report, week summary; informe semanal, resumen
 savia-skill-executive-reporting: report for management, executive report, the director wants to know how we are doing, summary for the board; informe para dirección, informe ejecutivo, la dirección quiere saber cómo vamos, resumen para el consejo
 measure-an-engineering-team: is my development team slow, which metrics should a CTO look at, the board wants to know whether engineering is productive, does AI make our developers faster, how do we know whether we deliver well, metrics without spying on people; mi equipo de desarrollo es lento, qué métricas mira un cto, el consejo quiere saber si ingeniería es productiva, la IA acelera a nuestros desarrolladores, cómo sabemos si entregamos bien, métricas sin espiar a nadie
 compute-delivery-metrics: deployment frequency from a csv, compute lead time and failure rate from this list of deployments; frecuencia de despliegue desde un csv, calcula el plazo y la tasa de fallos de esta lista de despliegues
+hermes-meeting-action-items: get the tasks out of this meeting, minutes with who does what, what did we agree in the meeting, turn the transcript into decisions and owners; saca las tareas de esta reunión, acta con quién hace qué, qué acordamos en la reunión, pasa la transcripción a decisiones y responsables
+hermes-document-to-action-items: deadlines and tasks in this document, what do I have to do according to this letter, turn this report into tasks; qué plazos y tareas hay en este documento, qué tengo que hacer según esta carta, pasa este informe a tareas
 
 # delivery/portfolio
 savia-skill-capacity-planning: team capacity, available hours, team holidays, how many people do we need to finish on time, will we make the date; capacidad del equipo, horas disponibles, vacaciones del equipo, cuánta gente hace falta para acabar a tiempo, llegamos a la fecha
@@ -124,8 +130,9 @@ savia-command-memory-save: save a decision in savia memory; guardar decisión en
 
 # agents/orchestration
 orchestrate-agents: split work between agents, subagents, parallelise, several agents at once, have several helpers working on this together, share the job between assistants; repartir trabajo entre agentes, subagentes, paralelizar, varios agentes a la vez, que varios ayudantes trabajen en esto a la vez, repartir la tarea entre asistentes
-work-in-loop: work on its own, all night, iterate until it passes, ralph, autonomous loop, unattended, leave it working while I sleep, keep going until it is done, do not stop until it passes; que trabaje solo, toda la noche, iterar hasta que pase, ralph, bucle autónomo, sin supervisión, déjalo trabajando mientras duermo, sigue hasta que esté hecho, no pares hasta que funcione
+work-in-loop: work on its own, all night, iterate until it passes, ralph, autonomous loop, unattended, leave it working while I sleep, keep going until it is done, do not stop until it passes, keep an eye on it and speak only if it changes; que trabaje solo, toda la noche, iterar hasta que pase, ralph, bucle autónomo, sin supervisión, déjalo trabajando mientras duermo, sigue hasta que esté hecho, no pares hasta que funcione, vigílalo y avisa solo si cambia
 delegate-to-another-harness: second opinion, use codex from claude, split between providers, ask another model; segunda opinión, usar codex desde claude, repartir entre proveedores, preguntar a otro modelo
+hermes-agent-merge-conflict-arbiter: merge conflict between two branches, two agents changed the same thing, which of the two changes stays; conflicto al fusionar dos ramas, dos agentes han tocado lo mismo, con cuál de los dos cambios me quedo
 
 # agents/governance
 execution-contract: which permissions for the agent, limit what it can do, authorise autonomous work, how far can I let it act on its own; qué permisos doy al agente, limitar lo que puede hacer, autorizar trabajo autónomo, hasta dónde le dejo actuar solo
@@ -160,6 +167,9 @@ compare-and-validate-models: which model is better, compare models, benchmark, c
 # ai/applications
 microsoft-foundry: azure foundry, agent on azure; azure foundry, agente en azure
 deploy-ai-at-a-customer: the pilot worked and nobody uses it, take this proof of concept into production, first week at a client who wants AI, they want an agent for the whole company, how do I hand the system over to their team, roll out an assistant in a department, the demo went well and now what; el piloto funcionó y nadie lo usa, pasar esta prueba de concepto a producción, primera semana en un cliente que quiere IA, quieren un agente para toda la empresa, cómo traspaso el sistema a su equipo, implantar un asistente en un departamento, la demo gustó y ahora qué
+copilotkit-copilotkit: put a chat with an agent inside my react app, an assistant that fills in the forms of my application, let the agent draw buttons and cards; meter un chat con un agente en mi aplicación de react, un asistente que rellene los formularios de mi aplicación, que el agente muestre botones y tarjetas
+copilotkit-setup-slack-channel: I want my agent to answer in slack, make a slack bot for my agent; quiero que mi agente conteste en slack, hacer un bot de slack para mi agente
+copilotkit-channels: I want my agent to answer in teams; quiero que mi agente conteste en teams
 
 # data/analysis
 savia-skill-tabular-intelligence: predict from a table, tabular data, classify rows; predecir con una tabla, datos tabulares, clasificar filas
@@ -178,6 +188,7 @@ review-infrastructure-change: terraform plan, terraform wants to delete, infrast
 # operations/delivery
 savia-command-pipeline-run: deploy to production, run the pipeline, put this version live; desplegar en producción, lanzar el pipeline, subir esta versión a producción
 savia-command-pipeline-create: every change should go to production by itself, automatic deployment, continuous integration pipeline; que cada cambio llegue solo a producción, despliegue automático, integración continua
+experiential-ci-runners-migration: github actions costs us too much, our own runners on aws; github actions nos sale carísimo, runners propios en aws
 
 # operations/observability
 observability-driven-development: odd, observe before changing, traces in development, measure whether it helped; odd, observar antes de cambiar, trazas en desarrollo, medir si sirvió
@@ -195,6 +206,7 @@ diagnose-network: does not connect, dns, expired certificate, vpn, connection ti
 
 # operations/automation
 n8n-workflow-patterns: n8n flow, n8n automation; flujo en n8n, automatización n8n
+hermes-watchers: tell me when they publish something new, watch the new issues of this repository, alert me to what is new in an api; avísame cuando publiquen algo nuevo, vigila las incidencias nuevas de este repositorio, avísame de lo nuevo de una api
 
 # cloud/google
 google-cloud-run-basics: deploy to cloud run, container on google cloud; desplegar en cloud run, contenedor en google cloud
@@ -218,9 +230,11 @@ restore-an-account-safely: someone calls saying they forgot their password, an e
 # security/detection
 defense-incident-triage: we have been hacked, security incident, compromised account, suspicious activity, somebody has got into my account, our files are encrypted and they ask for money, an employee clicked on a bad link; nos han hackeado, incidente de seguridad, cuenta comprometida, actividad sospechosa, alguien ha entrado en mi cuenta, nos han cifrado los archivos y piden dinero, un empleado pinchó en un enlace malo
 detect-agent-run-intrusions: is an ai attacker inside our network, an intrusion run by ai agents, somebody is trying every password and endpoint at machine speed, tell a scanner from an ai attacker, plant decoys for attackers, honey accounts; nos está atacando una ia, una intrusión hecha por agentes de ia, alguien prueba todas las contraseñas y rutas a velocidad de máquina, distinguir un escáner de un atacante con ia, poner señuelos para atacantes, cuentas trampa
+cloudroom-malware-scan: my computer has a virus, windows open by themselves, somebody got into my computer, I installed something strange; mi ordenador tiene un virus, se abren ventanas solas, alguien se ha metido en mi ordenador, he instalado algo raro
 
 # security/supply-chain
 defense-dependency-audit: vulnerable dependencies, library with a cve, npm audit; dependencias vulnerables, librería con cve, npm audit
+hermes-oss-forensics: has this repository been compromised, a strange commit has appeared, somebody rewrote the history; han comprometido este repositorio, ha aparecido un commit raro, alguien ha reescrito el historial
 
 # security/cryptography
 defense-secrets-audit: key pushed to the repo, leaked secret, token in git, I published a password by mistake, the key is written in the code; clave subida al repo, secreto filtrado, token en git, he publicado una contraseña por error, la clave está escrita en el código
@@ -230,11 +244,29 @@ research-with-sources: research a topic, find reliable information, report with 
 source-independence: several sources say the same, is this news true, confirm a claim, two reports give different figures, everybody copies the same number; varias fuentes dicen lo mismo, es verdad esta noticia, confirmar una afirmación, dos informes dan cifras distintas, todos copian el mismo dato
 certify-what-is-unknown: not enough data, I do not know, what is still unknown; no hay datos suficientes, no lo sé, qué falta por saber
 investigate-with-open-sources: is this video real and where was it filmed, find out what is behind a company with public records, follow what is happening in a conflict from public sources, locate where a photo was taken; es real este vídeo y dónde se grabó, averiguar qué hay detrás de una empresa con registros públicos, seguir lo que pasa en un conflicto con fuentes públicas, localizar dónde se hizo una foto
+hermes-rss-feeds: latest posts of this blog, does this site have a feed, latest versions of a repository; últimas entradas de este blog, tiene rss esta web, últimas versiones de un repositorio
 
 # knowledge/bases
 build-knowledge-dome: organise notes, second brain, knowledge base, digital brain, personal wiki, obsidian, document what we know, I have notes everywhere and never find anything, put all I know in one place; organizar notas, segundo cerebro, base de conocimiento, digital brain, wiki personal, obsidian, documentar lo que sabemos, tengo apuntes por todas partes y nunca encuentro nada, juntar lo que sé en un solo sitio
 withdraw-a-source: delete a document from the knowledge base, right to be forgotten, retracted document; borrar un documento de la base, derecho al olvido, documento retractado
 obsidian-markdown: obsidian note; nota de obsidian
+obsidian-defuddle: clean text of a web page, read an article without ads or menus; el texto limpio de esta página, leer un artículo sin publicidad ni menús
+obsidian-wiki-setup: set up in obsidian a wiki kept by an agent, start a second brain in obsidian from scratch; montar en obsidian una wiki que mantenga un agente, empezar un segundo cerebro en obsidian desde cero
+obsidian-wiki-ingest: put this article in my vault, add these pdf to my wiki; mete este artículo en mi bóveda, añade estos pdf a mi wiki
+obsidian-wiki-query: what do I have written down about this, look it up in my notes, use my own notes against my plan; qué tengo apuntado sobre esto, búscalo en mis notas, usa mis propias notas contra mi plan
+obsidian-wiki-capture: save this conversation in my notes, write down what we have found out; guarda esta conversación en mis notas, apunta lo que hemos descubierto
+obsidian-wiki-dedup: I have repeated notes, two notes about the same thing, join duplicate notes; tengo notas repetidas, dos notas de lo mismo, junta las notas duplicadas
+obsidian-cross-linker: link my notes to each other, loose notes without links; enlaza mis notas entre sí, notas sueltas sin enlaces
+obsidian-wiki-lint: broken links in my vault, check what state my notes are in, notes that contradict each other; enlaces rotos en mi bóveda, revisa en qué estado están mis notas, notas que se contradicen
+obsidian-wiki-digest: what have I learned this week, summary of this month's notes; qué he aprendido esta semana, resumen de las notas de este mes
+obsidian-wiki-synthesize: ideas that keep coming up together in my notes and nobody has joined; ideas que aparecen juntas en mis notas y nadie ha unido
+obsidian-wiki-playbook-review: bring our procedures up to date with what happened this week, what should we stop doing; pon al día nuestros procedimientos con lo que ha pasado esta semana, qué deberíamos dejar de hacer
+obsidian-wiki-context-pack: give another agent only the part of my notes that it needs; pásale a otro agente solo lo que necesita de mis notas
+obsidian-wiki-history-ingest: put into my wiki what I talked about with other agents, import my chats with claude or codex; mete en mi wiki lo que hablé con otros agentes, importa mis conversaciones con claude o codex
+obsidian-session-search: in which session did I fix that, find the chat where we talked about this; en qué sesión arreglé aquello, encuentra la conversación donde hablamos de esto
+obsidian-vault-skill-factory: turn this recording into a skill, make a skill out of my notes; convierte esta grabación en una skill, haz una skill con mis notas
+obsidian-graph-colorize: colours in the obsidian graph; colores en el grafo de obsidian
+obsidian-layout-adjustment: change how obsidian looks; cambiar el aspecto de obsidian
 
 # knowledge/ontology
 design-ontology: shared vocabulary, taxonomy, model concepts, knowledge graph, domain glossary, every department uses a different word for the same thing; vocabulario común, taxonomía, modelar conceptos, grafo de conocimiento, glosario del dominio, cada departamento usa una palabra distinta para lo mismo
@@ -259,6 +291,8 @@ create-vector-graphics: icon, svg, vector, logo, vector illustration, a simple d
 cli-anything-gimp: retouch a photo, crop image, edit image; retocar foto, recortar imagen, editar imagen
 comfyui-core: generate images locally, comfyui, stable diffusion; generar imágenes en local, comfyui, stable diffusion
 commission-an-illustration: hire someone to draw the cover, how much does an illustration cost, what rights do I buy with a drawing, the illustrator does not understand what we want; contratar a alguien que dibuje la portada, cuánto cuesta una ilustración, qué derechos compro con un dibujo, el ilustrador no entiende lo que queremos, encargar un mural
+hermes-draw-your-font: turn my handwriting into a font, a font with my own letters; convierte mi letra en una tipografía, una fuente con mi propia letra
+hermes-pixel-art: a photo as pixel art, make it look like a game boy game; una foto en pixel art, que parezca un juego de game boy
 
 # content/audio
 create-podcast: podcast, notebooklm, audio of this document, voice over, audio summary, listen to this report while I drive, turn this text into a conversation; podcast, notebooklm, audio de este documento, locución, resumen en audio, escuchar este informe mientras conduzco, convierte este texto en una conversación
@@ -273,6 +307,14 @@ break-down-a-script-to-act-it: I have an audition on Friday and two pages, how d
 
 # design/interface
 design-interface: landing page, improve the screen, confusing button, web design, ux, nice looking app, layout, people get lost filling in the form, the page looks crowded, what is wrong with this screen; landing, mejorar la pantalla, botón confuso, diseño web, ux, app bonita, maquetar, la gente se pierde rellenando el formulario, la página está recargada, qué falla en esta pantalla
+jakubkrehel-better-interface: review my whole interface and tell me what to fix first, my app looks amateur; revisa toda mi interfaz y dime qué arreglo primero, mi aplicación parece de aficionado
+jakubkrehel-viewport-audit: my website looks bad on a phone, it breaks on a tablet, check the app at every screen size; mi web se ve mal en el móvil, se descuadra en la tableta, revisa la aplicación en todos los tamaños de pantalla
+jakubkrehel-better-writing: nobody understands our error messages, what should this button say, what do I put on an empty screen; nadie entiende nuestros mensajes de error, qué pongo en este botón, qué texto va en una pantalla vacía
+jakubkrehel-better-accessibility: use my website with the keyboard alone, the screen reader does not read my form; usar mi web solo con el teclado, el lector de pantalla no lee mi formulario
+jakubkrehel-interface-review: has this change spoiled how the screen looks, what did we break in the interface; este cambio ha estropeado la pantalla, qué hemos roto en la interfaz
+jakubkrehel-build-design: turn this figma into code, build this screen exactly like the picture; pasa este figma a código, haz esta pantalla igual que en la imagen
+jakubkrehel-explain-interface: how did they make the effect on that website, how is this page built; cómo han hecho el efecto de esa web, cómo está hecha esta página
+jakubkrehel-state-machine: see all the states of a component at once, how it looks while loading, empty or with an error; ver todos los estados de un componente, cómo queda cargando, vacío o con un error
 
 # design/3d
 blender-core: blender, 3d scene, render, 3d modelling, 3d animation, make a ball bounce realistically, animate an object; blender, escena 3d, renderizar, modelar en 3d, animación 3d, que una pelota rebote de forma realista, animar un objeto
@@ -448,6 +490,7 @@ design-electrical-installation: breaker trips, electrical panel, socket, spark, 
 # engineering/energy
 simulate-grid-and-solar: solar panels, roof, self-consumption, how much would it produce, battery, load flow, pay less for electricity using the sun; placas solares, tejado, autoconsumo, cuánto produciría, batería, flujo de cargas, pagar menos electricidad con el sol
 measure-energy-savings: energy savings, electricity bill, carbon footprint, emissions, efficiency; ahorro de energía, factura de la luz, huella de carbono, emisiones, eficiencia
+redata-api: data of red eléctrica, how much electricity spain used yesterday, how much of it was renewable; datos de red eléctrica, cuánta luz se gastó ayer en españa, cuánta electricidad fue renovable, api de ree
 
 # engineering/mechanical
 design-a-handheld-product: handle that does not hurt the hand, grip of a tool, ergonomic handle, shape of an appliance; mango que no haga daño, empuñadura, asa ergonómica
@@ -471,6 +514,7 @@ hodios-moving-house-track: we are moving house; nos mudamos de casa, organizar l
 hodios-childproof-home: make the house safe for a baby; hacer la casa segura para un bebé
 hodios-check-used-device: buy a second-hand phone; comprar un móvil de segunda mano
 home-assistant-best-practices: home automation, home lights, home assistant, smart home; domótica, luces de casa, home assistant, casa inteligente
+find-cheap-power-hours: when is electricity cheapest, what time do I run the washing machine, price of electricity by the hour, when do I charge the car; a qué hora está más barata la luz, a qué hora pongo la lavadora, precio de la luz por horas, cuándo cargo el coche eléctrico
 
 # software/documentation
 check-markdown-links: broken links in the docs, dead links in markdown, does any link in the readme fail; enlaces rotos en la documentación, enlaces muertos en markdown, falla algún enlace del readme
@@ -562,6 +606,8 @@ savia-command-savia-send: send a message to a colleague, direct message to someo
 # public/defence
 sustain-a-field-exercise: supplies for 600 soldiers, convoy with rest halts, march table, brief the commander on supplies, logistics of the field exercise; víveres para el batallón, convoy con altos, cuadro de marcha, exponer al mando la logística del ejercicio
 plan-an-operation: write an operation order, prepare a staff exercise, compare courses of action, wargame a plan before carrying it out, organise the evacuation of three villages with volunteers; escribir una orden de operaciones, preparar un ejercicio de plana mayor, comparar líneas de acción, jugar un plan antes de ejecutarlo, organizar la evacuación de tres pueblos con voluntarios
+cloudroom-setup-help: guide me one step at a time to set it up, I get lost with these instructions, help me configure it and tell me what is left; guíame de uno en uno para configurarlo, me pierdo con estas instrucciones, ayúdame a instalarlo y dime qué queda
+hermes-himalaya: read my mail that is not gmail, imap from the terminal, look at the mailbox of my own domain; léeme el correo que no es de gmail, correo imap desde la terminal, mirar el buzón de mi dominio
 
 # public/safety
 warn-the-public: tell the neighbours there is danger, notice about contaminated water, letter to worried parents about meningitis, evacuation message, recall notice, public health alert; avisar a la población, aviso de agua contaminada, carta a los padres por un caso de meningitis, mensaje de evacuación
@@ -603,6 +649,7 @@ savia-skill-cost-management: the cloud bill went up, project costs by month, bud
 hodios-choose-destination: where shall we go on holiday; adónde vamos de vacaciones, elegir destino
 hodios-plan-multi-city-route: trip through several cities, itinerary; viaje por varias ciudades, itinerario, organizar el viaje
 hodios-plan-trip-budget: how much will the trip cost; cuánto costará el viaje, presupuesto de las vacaciones
+hermes-maps: which pharmacies are nearby, how long does it take from here to there, distance between two addresses, restaurants near the hotel; qué farmacias hay cerca, cuánto se tarda de aquí a allí, distancia entre dos direcciones, restaurantes cerca del hotel
 
 # life/money
 hodios-budget-for-holidays-and-gifts: pay for Christmas without debt; pagar la Navidad sin endeudarse, presupuesto de regalos
@@ -611,6 +658,7 @@ hodios-negotiate-with-creditor: I cannot pay the loan; no puedo pagar el présta
 hodios-compare-rent-vs-buy: rent or buy a flat; alquilar o comprar piso
 hodios-compare-mortgage-options: which mortgage suits us; qué hipoteca nos conviene
 hodios-explain-payslip: I do not understand my payslip; no entiendo mi nómina
+hermes-product-price-monitor: tell me when the price drops, watch this flight, let me know when it is back in stock; avísame cuando baje de precio, vigila este vuelo, dime cuándo vuelve a haber existencias
 
 # life/family
 hodios-handle-picky-eating: my child will not eat vegetables; mi hijo no come verdura, es muy delicado con la comida
@@ -624,11 +672,15 @@ hodios-beat-procrastination: I keep putting it off; no hago más que aplazarlo, 
 hodios-set-boundary: say no without a quarrel; decir que no sin discutir, poner límites
 hodios-difficult-conversation-track: a conversation I have been avoiding; una conversación que llevo tiempo evitando
 hodios-make-life-decision: a decision that changes my life; una decisión importante en mi vida
+hermes-weekly-review-planning: plan my week, what was left over from last week, weekly review; planifica mi semana, qué me quedó pendiente la semana pasada, revisión semanal
+hermes-apple-reminders: put a reminder on my iphone, reminders of the mac; ponme un recordatorio en el iphone, recordatorios del mac
+hermes-apple-notes: write it down in the notes app of my mac; apúntalo en las notas del mac
 
 # education/learning
 hodios-prepare-driving-theory-test: theory test for the driving licence; examen teórico de conducir, sacarse el carné
 hodios-prepare-oral-exam: oral exam; preparar un examen oral
 supervise-a-thesis: my phd student is not writing, give feedback on a dissertation chapter, prepare a student for the viva, first meeting with a thesis student, a master's student is behind; mi doctorando no escribe, comentar un capítulo de tesis, preparar a un alumno para la defensa, primera reunión con una tesista, un alumno de tfm va retrasado, cómo dirijo un tfg
+hermes-memento-flashcards: ask me my cards every day, study cards that know when to ask me again; pregúntame las tarjetas cada día, tarjetas de estudio que sepan cuándo volver a preguntarme
 
 # education/languages
 transcribe-in-ipa: write how this word is pronounced with phonetic symbols, transcribe this recording phonetically, phonetic symbols for my students, difference between slashes and brackets; escribe cómo se pronuncia con símbolos fonéticos, transcribe esta grabación en fonética, símbolos fonéticos para mis alumnos, diferencia entre barras y corchetes
@@ -667,3 +719,11 @@ bim-revit-modeling: start a project in Revit, model a building in Revit; empezar
 bim-revit-model-health: the Revit file is slow, too many warnings in Revit; el archivo de revit va lentísimo, demasiados avisos en revit, limpiar un modelo de revit
 bim-revit-api: write an add-in for Revit, automate Revit with c#; hacer un complemento para revit, automatizar revit con c#
 bim-tekla-structures: detail a steel structure in Tekla; detallar una estructura metálica en tekla
+
+# content/documents
+hermes-microsoft-office: make me a word document, an excel with formulas, fill in this word template, accept the changes in the document, change this excel; hazme un documento de word, un excel con fórmulas, rellena esta plantilla de word, acepta los cambios del documento, cambia este excel
+hermes-pdf: make me a pdf, join these pdf, split a pdf, fill in this pdf form, put a password on a pdf, watermark; hazme un pdf, junta estos pdf, parte este pdf, rellena este formulario en pdf, ponle contraseña al pdf, marca de agua
+
+# data/visualization
+experiential-charts: make a chart with these data, bar chart, line chart, plot how it has gone; hazme una gráfica con estos datos, gráfico de barras, gráfico de líneas, dibuja cómo ha evolucionado
+hermes-live-dashboard: a board that updates by itself, a page with how everything is going; un panel que se actualice solo, una página con cómo va todo

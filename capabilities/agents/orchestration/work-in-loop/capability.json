@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "work-in-loop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "Work in a loop",
   "kind": "skill",
   "license": "MIT",
@@ -10,14 +10,18 @@
     "loop",
     "ralph",
     "autonomous",
-    "iteration"
+    "iteration",
+    "monitoring",
+    "alerts"
   ],
   "related": [
     "execution-contract",
     "finish-with-evidence",
     "savia-skill-overnight-sprint",
     "savia-skill-code-improvement-loop",
-    "hand-off-and-resume"
+    "hand-off-and-resume",
+    "hermes-watchers",
+    "hermes-product-price-monitor"
   ],
   "sources": [
     {
@@ -63,16 +67,40 @@
       "path": "skills/loop-verifier/SKILL.md",
       "license": "MIT",
       "contributes": "Text that comes from outside the loop never makes the decision"
+    },
+    {
+      "name": "davidondrej/cloudroom",
+      "url": "https://github.com/davidondrej/cloudroom/blob/7e0617837b030e991210b1b2b210bcdf81a3d929/skills/create-loop/SKILL.md",
+      "commit": "7e0617837b030e991210b1b2b210bcdf81a3d929",
+      "path": "skills/create-loop/SKILL.md",
+      "license": "Apache-2.0",
+      "contributes": "Recurring checks that only look, stay silent when all is well and do not repeat what was said"
+    },
+    {
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/blob/5335ba2224341c88d6093eefc648f946ef55cdd1/optional-skills/devops/watchers/SKILL.md",
+      "commit": "5335ba2224341c88d6093eefc648f946ef55cdd1",
+      "path": "optional-skills/devops/watchers/SKILL.md",
+      "license": "MIT",
+      "contributes": "A program with a mark of what was seen, and a first turn that announces nothing"
+    },
+    {
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent/blob/5335ba2224341c88d6093eefc648f946ef55cdd1/skills/productivity/product-price-monitor/SKILL.md",
+      "commit": "5335ba2224341c88d6093eefc648f946ef55cdd1",
+      "path": "skills/productivity/product-price-monitor/SKILL.md",
+      "license": "MIT",
+      "contributes": "A condition that can be decided beforehand, and a failed reading that never replaces the last good one"
     }
   ],
   "locales": {
     "es": {
       "name": "Trabajar en bucle",
-      "purpose": "Diseña un ciclo en el que un agente repite trabajo por sí mismo con tareas pequeñas, estado en disco, comprobación externa y condiciones de parada. Úsala para trabajo autónomo largo, nocturno o de mejora continua (agent loop, ralph, looping, autonomous, overnight, autoresearch)."
+      "purpose": "Diseña un bucle en el que un agente repite trabajo por sí solo, o vigila algo y solo avisa cuando cambia, con tareas pequeñas, estado en disco, comprobaciones externas y condiciones de parada. Úsala para trabajo autónomo largo, nocturno o de mejora continua y para avisos (agent loop, ralph, unattended, autoresearch, monitor, watch)."
     }
   },
   "family": {
-    "purpose": "Designs a cycle in which an agent repeats work by itself with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work (agent loop, ralph, unattended, autoresearch).",
+    "purpose": "Designs a loop in which an agent repeats work by itself, or watches something and speaks only when it changes, with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work and for alerts (agent loop, ralph, unattended, autoresearch, monitor, watch).",
     "inputs": [
       "List of tasks or a measure to improve",
       "Permissions and budget"

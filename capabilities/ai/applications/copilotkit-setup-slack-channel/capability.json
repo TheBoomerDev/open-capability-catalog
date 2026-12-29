@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "CopilotKit",
+ "id": "copilotkit-setup-slack-channel",
+ "version": "1.0.0",
+ "name": "setup-slack-channel",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/CopilotKit/CopilotKit",
+  "commit": "b828c0336d1e498fe1407e1ad78489e079b46d75",
+  "path": "skills/setup-slack-channel/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use for the PROVIDER half of getting a locally running CopilotKit Channels agent to answer in Slack, when no Slack app exists yet — setting up a Channels bot in Slack for the first time, creating the Slack app and its tokens, attaching it to a managed Intelligence Channel, or when a Channel reports setup_required, sits at \"Waiting for runtime\", the Channel is Online but a Slack mention gets no reply, or a Slack app was built with Socket Mode instead of an Intelligence Request URL. Scoped to an OpenTag checkout, or the OpenTag example inside a channels-sdk clone — the phases assume those conventions (app/channel.tsx, app/env.ts, INTELLIGENCE_CHANNEL_NAME, a local agent on port 8123) and do not describe a project scaffolded by copilotkit init, which already ships its own channel host. If the Slack app and Channel already exist and the question is about declaring or customising the Channel in code, use the copilotkit-channels skill instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/setup-slack-channel/SKILL.md"
+ ],
+ "procedure": [
+  "skills/setup-slack-channel/SKILL.md"
+ ],
+ "judgment": [
+  "skills/setup-slack-channel/SKILL.md",
+  "skills/setup-slack-channel/references/intelligence-channel.md",
+  "skills/setup-slack-channel/references/local-runtime.md",
+  "skills/setup-slack-channel/references/optional-e2e.md",
+  "skills/setup-slack-channel/references/secrets-and-credentials.md",
+  "skills/setup-slack-channel/references/slack-workspace-and-app.md",
+  "skills/setup-slack-channel/references/troubleshooting.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its program (`npx copilotkit@latest`) reports its use to CopilotKit; `DO_NOT_TRACK=1` turns that off. A chat inside your own application needs no account; hosted Intelligence and its channels do. It drives the person's own browser in Slack and CopilotKit after a single yes: before asking for it, list what will be created and in which workspace. The person types the tokens."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/setup-slack-channel/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/setup-slack-channel/SKILL.md"
+ }
+}

@@ -123,6 +123,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(cost("l.csv")[0], 1)
         self.assertIn("density", cost("l.csv")[1])
 
+    def test_two_oclock_comes_twice_when_the_clock_goes_back(self):
+        hours = ["00:00:00.000+02:00", "01:00:00.000+02:00", "02:00:00.000+02:00", "02:00:00.000+01:00", "03:00:00.000+01:00", "04:00:00.000+01:00"]
+        values = [{"datetime": f"2026-10-25T{h}", "value": 10 if h.startswith("02") else 100} for h in hours]
+        self.write(day__json=json.dumps({"included": [{"id": "600", "attributes": {"values": values}}]}))
+        code, out = self.run_tool("find-cheap-power-hours", "day.json", "--hours", "2", "--kwh", "2")
+        self.assertEqual(code, 0, out)
+        self.assertIn("Cheapest 2 h in a row: Sun 25 Oct, 02:00 to 03:00, 0.0100 €/kWh", out)
+        self.assertIn("The PVPC is not in the file", out)  # only the spot price: it is said, because the bill does not use it as it is
+        self.assertIn("0.02 € in the cheapest, 0.20 € in the dearest", out)
+        self.assertEqual(self.run_tool("find-cheap-power-hours", "day.json", "--hours", "2", "--between", "22-24")[0], 1)
+
     def test_one_changed_word_is_not_a_literal_quote(self):
         self.write(source__txt="1. The tenant may not sublet the flat with-\nout permission.\n\n2. The deposit is 1.5 months of rent.\n",
                    good__md="It says “The tenant may not sublet the flat without permission”, and “the deposit is 1.5 months of rent”.\n",

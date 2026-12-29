@@ -9,7 +9,7 @@ description: "Researches a question, contrasts sources it has actually opened an
 2. **Look first at what you already have:** documents, memory, code.
 3. **Protect what is private.** No names of clients, people, projects or addresses in searches.
 4. **Search from several entries:** in another language, with the technical term, and also for those who hold the opposite. A few well-thought searches yield more than many similar ones.
-5. **Open what you are going to cite.** A search engine's summary is not a source. An unopened citation is marked as such and supports no claim.
+5. **Open what you are going to cite.** A search engine's summary is not a source. An unopened citation is marked as such and supports no claim. If what you get is raw HTML, `npx defuddle parse URL --markdown` leaves the text without menus or ads, in about a fifth of the size.
 6. **Prefer the origin:** specification, repository, paper, data or manufacturer's notice.
 7. **Count origins, not pages.** Five news items copying a press release are one source. Follow each one back to where it is born.
 8. **Note date and version.** What is true for one version may be false for another.
