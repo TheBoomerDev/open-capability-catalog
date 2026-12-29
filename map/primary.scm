@@ -1,7 +1,7 @@
 # Land and sea
-> f327ac120999 | 134 Capabilities | entry points only; `map primary/<subdomain>` lists the rest
+> 6c1b20b49ff9 | 133 Capabilities | entry points only; `map primary/<subdomain>` lists the rest
 
-## primary/agronomy (92) — Crops, soil and precision agriculture
+## primary/agronomy (91) — Crops, soil and precision agriculture
 ## primary/livestock (10) — Animals, dairy and beekeeping
 ## primary/forestry (18) — Forests and wildfire
 ## primary/fishing (2) — Fishing and aquaculture
