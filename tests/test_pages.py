@@ -66,11 +66,24 @@ class Site(unittest.TestCase):
         es = json.loads((ROOT / "web/es.json").read_text("utf-8"))
         self.assertEqual({d: set(v["subdomains"]) for d, v in es["domains"].items()}, {d: set(v["subdomains"]) for d, v in taxonomy.DOMAINS.items()})
         self.assertEqual({i: len(x["jobs"]) for i, x in es["trades"].items()}, {p["id"]: len(p["jobs"]) for p in professions.professions()})
+        self.assertEqual(set(es["sectors"]), {p["sector"] for p in professions.professions()})
         app = (ROOT / "web/app.js").read_text("utf-8")
         texts = re.search(r"const TEXTS = \{\n(.*?)\n\};", app, re.S)[1]
         spanish, english = [re.findall(r"^    (\w+):", part, re.M) for part in re.split(r"^  en: \{$", texts, flags=re.M)]
         self.assertEqual(spanish, english)
         self.assertGreater(len(spanish), 50)
+
+    def test_the_first_screen_leads_somewhere(self):
+        """Its examples are jobs with something to take, and every sector has its sign."""
+        app, icons = [(ROOT / "web" / f).read_text("utf-8") for f in ("app.js", "icons.js")]
+        caps, trades = self.data["catalog"]["caps"], {t[0]: t[4] for t in self.data["home"]["trades"]}
+        examples = re.findall(r"\['([\w-]+)', (\d)\]", re.search(r"const EXAMPLES = \[(.*)\];", app)[1])
+        self.assertGreater(len(examples), 3)
+        for trade, n in examples:
+            found = trades[trade][int(n)][1]
+            self.assertTrue(found and all(caps[i][5] in (pages.TAKE, pages.COPY) for i in found), (trade, n))
+        signs = {a or b for a, b in re.findall(r"^  (?:'([^']+)'|(\w+)): \[", icons, re.M)}
+        self.assertLessEqual({t[2] for t in self.data["home"]["trades"]}, signs)
 
     def test_every_job_of_every_trade_is_there(self):
         said = {p["id"]: p["jobs"] for p in professions.professions()}

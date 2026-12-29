@@ -171,7 +171,7 @@ def build(out, commit):
     save("pieces.gz", (semantic.FOLDER / "pieces.tsv").read_bytes(), packed=True)
     save("meanings.gz", vectors, packed=True)
     es = json.loads((WEB / "es.json").read_text("utf-8"))
-    save("es.json", {"domains": es["domains"], "trades": {i: {**x, "jobs": [proper(j) for j in x["jobs"]]} for i, x in es["trades"].items()},
+    save("es.json", {"domains": es["domains"], "sectors": es["sectors"], "trades": {i: {**x, "jobs": [proper(j) for j in x["jobs"]]} for i, x in es["trades"].items()},
                      "caps": {n: [x["locales"]["es"]["name"], x["locales"]["es"]["purpose"]] for n, x in enumerate(caps) if "es" in x.get("locales", {})}})
     for source, rows in files(caps, state).items():
         save(f"files/{source}.json", rows)

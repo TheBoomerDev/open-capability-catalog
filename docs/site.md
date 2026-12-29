@@ -4,7 +4,8 @@
 
 | What you can do | How |
 |---|---|
-| Look by trade | The trades in alphabetical order; each one with the jobs it is asked for and the [methods chosen for each](professions.md#what-serves-each-job) |
+| Look by trade | The trades by sector, or typing yours; each one with the jobs it is asked for and the [methods chosen for each](professions.md#what-serves-each-job) |
+| Look by field | The domains of the catalogue and, inside, all the methods that can be taken |
 | Search | The same search as the client, on your device |
 | Copy a method | It copies the text with a few lines before it: answer in my language, ask before assuming, do nothing that cannot be undone, and say at the end what I have to check |
 | Download it as a skill | A `.zip` with all its files, to upload in Claude or in ChatGPT |
@@ -25,7 +26,7 @@ Claude rejects a skill whose header has a field outside the format, and one of e
 
 ## In Spanish
 
-Trades, jobs and fields are translated by hand in [`web/es.json`](../web/es.json). The methods stay in English: an assistant understands them and answers in Spanish, and the copied text asks for it.
+Sectors, trades, jobs and fields are translated by hand in [`web/es.json`](../web/es.json). The methods stay in English: an assistant understands them and answers in Spanish, and the copied text asks for it.
 
 What you type in Spanish is searched as it is, and if it finds little, again with its everyday words in English ([`map/glossary.json`](../map/glossary.json)). If the browser has a translator of its own that works on the device, as Chrome does, the task goes in English beside your words, which finds more. The search never waits for it. [What each way finds](../search/README.md#what-was-measured).
 
@@ -35,7 +36,7 @@ What you type in Spanish is searched as it is, and if it finds little, again wit
 python tools/pages.py --out site && python -m http.server -d site
 ```
 
-`web/` is written by hand and `tools/pages.py` adds the data. There is no framework, no dependency and no server. The search is the one of the client carried to JavaScript, with its weights and word lists taken from the client when building, and a test compares the answers of both. [`pages.yml`](../.github/workflows/pages.yml) publishes it on every change of `main`, once a person turns it on in *Settings → Pages → Source: GitHub Actions*.
+`web/` is written by hand and `tools/pages.py` adds the data. There is no framework, no dependency and no server. The typeface is [Inter](https://rsms.me/inter/), and on Apple's devices their own; the icons are from [Lucide](https://lucide.dev). Their licences are in [`web/fonts/OFL.txt`](../web/fonts/OFL.txt) and [`web/icons-LICENSE.txt`](../web/icons-LICENSE.txt). It follows the light or dark mode of the device, and nothing moves if the person has asked for less motion. The search is the one of the client carried to JavaScript, with its weights and word lists taken from the client when building, and a test compares the answers of both. [`pages.yml`](../.github/workflows/pages.yml) publishes it on every change of `main`, once a person turns it on in *Settings → Pages → Source: GitHub Actions*.
 
 ## Limits
 
