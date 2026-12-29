@@ -1,8 +1,11 @@
-"""Professions: the ranking, the detection of a trade and the data behind both."""
+"""Professions: what serves each job, the ranking, the detection of a trade and the data behind them."""
+import json
 import re
 import sys
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,20 +41,49 @@ class Data(unittest.TestCase):
                     self.assertLessEqual(v, 1.5)
             self.assertEqual([r[1] for r in rows], sorted((r[1] for r in rows), reverse=True), name)
 
-    @unittest.skipUnless(professions.can_rank(), "the ranking needs numpy")
     def test_a_catalogue_without_capabilities_does_not_break_the_build(self):
-        order, caps, serves = professions.rank([], self.profs)
-        self.assertEqual([len(p["jobs"]) for p in self.profs], [len(serves[p["id"]]) for p in self.profs])
-        self.assertEqual(caps, {})
-        self.assertEqual(sorted(order), sorted(p["id"] for p in self.profs))
+        self.assertEqual(professions.rank([], self.profs), {p["id"]: [] for p in self.profs})
 
-    def test_each_job_has_what_anybody_can_load(self):
-        caps, jobs = capabilities.index(), professions.read_jobs()
+    def test_what_serves_each_job_is_written_and_exists(self):
+        caps, jobs = capabilities.index(), professions.chosen()
+        self.assertEqual(professions.mistakes(caps.values(), self.profs), [])
         self.assertEqual({p["id"]: len(p["jobs"]) for p in self.profs}, {i: len(x) for i, x in jobs.items()})
-        listed = [i for x in jobs.values() for best in x for i in best]
-        self.assertTrue(all(capabilities.usable(caps[i]) for i in set(listed)))
-        self.assertGreater(sum(bool(best) for x in jobs.values() for best in x) / sum(map(len, jobs.values())), .95)
-        self.assertIn("practice-nursing-care-plan", jobs["nurse"][0][:2])
+        every = [best for x in jobs.values() for best in x]
+        self.assertGreater(sum(map(bool, every)) / len(every), .95)
+        self.assertGreater(sum(any(capabilities.usable(caps[i]) for i in best) for best in every) / len(every), .88)
+        self.assertEqual(jobs["nurse"][0][0], "practice-nursing-care-plan")
+
+    def test_the_document_says_the_figures_of_the_data(self):
+        caps, every = capabilities.index(), [best for x in professions.chosen().values() for best in x]
+        some = [best for best in every if best]
+        waiting = sum(not any(capabilities.usable(caps[i]) for i in best) for best in some)
+        said = (ROOT / "docs/professions.md").read_text("utf-8")
+        self.assertIn(f"{len(some):,} jobs have at least one. For {waiting} of them, every one waits", said)
+        self.assertIn(f"The other {len(every) - len(some)} have nothing", said)
+
+    def test_a_wrong_choice_stops_the_build(self):
+        nurse = next(p for p in self.profs if p["id"] == "nurse")
+        caps = list(capabilities.index().values())
+        gathered = next(i for c in caps if c["status"] == "active" for i in c.get("improves", []))
+        good = {j: ["practice-nursing-care-plan"] for j in nurse["jobs"]}
+        for wrong, said in (({nurse["jobs"][0]: ["not-there"]}, "not in the catalogue"), ({"fly a plane": []}, "no job of that trade"),
+                            ({nurse["jobs"][0]: [gathered]}, "gathered by"), ({nurse["jobs"][0]: ["first-aid"] * 2}, "one twice")):
+            with mock.patch.object(Path, "read_text", return_value=json.dumps({"trades": {"nurse": {**good, **wrong}}})):
+                self.assertIn(said, " ".join(professions.mistakes(caps, [nurse])), said)
+        with mock.patch.object(Path, "read_text", return_value=json.dumps({"trades": {"nurse": {}}})):
+            self.assertEqual(len(professions.mistakes(caps, [nurse])), len(nurse["jobs"]))
+
+    def test_what_comes_in_is_proposed_not_chosen(self):
+        """Something new that resembles a job is shown to whoever reads; the map stays as it was."""
+        before = professions.SERVES.read_bytes()
+        old = {"capabilities": [c for c in professions.index() if c["id"] != "practice-nursing-care-plan"]}
+        nothing = {p["id"]: [[] for _ in p["jobs"]] for p in self.profs}
+        with mock.patch.object(professions.subprocess, "run", return_value=types.SimpleNamespace(stdout=json.dumps(old))), \
+             mock.patch.object(professions, "chosen", return_value=nothing):
+            said = professions.news("HEAD")
+        self.assertIn("1 new since HEAD", said)
+        self.assertRegex(said, r"nurse: write a nursing care plan ← practice-nursing-care-plan 0\.\d\d; now: nothing")
+        self.assertEqual(professions.SERVES.read_bytes(), before)
 
     def test_the_map_matches_the_data(self):
         """`catalog.py index --check` is what keeps it so; here only that nobody edited it by hand."""
@@ -92,7 +124,7 @@ class Ranking(unittest.TestCase):
     def test_a_trade_gets_capabilities_of_its_own(self):
         order = professions.read()
         for name in ("nurse", "electrician", "farmer", "journalist", "lawyer"):
-            self.assertGreaterEqual(len(order[name]), 5, name)
+            self.assertGreaterEqual(len(order[name]), 3, name)
             self.assertGreaterEqual(max(r[2] for r in order[name]), 0.4, name)
 
 

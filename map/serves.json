@@ -1,0 +1,1507 @@
+{
+ "note": "The methods that serve each job of map/professions.json, best first, chosen by reading what each candidate is for. Edited by hand. An empty list: nobody covers it yet.",
+ "trades": {
+  "physician": {
+   "work through a differential diagnosis": ["trade-physician-clinical-reasoning", "openmedica-clinical-differential-diagnosis"],
+   "write a clinical note or discharge summary": ["practice-discharge-summary"],
+   "check drug interactions": ["trade-pharmacist", "openmedica-drug-interaction-checker", "tooluniverse-drug-drug-interaction"],
+   "interpret laboratory results": ["openmedica-lab-result-interpreter", "trade-physician-clinical-reasoning"],
+   "find clinical guidelines for a condition": ["openmedica-clinical-guideline-navigator", "deepmind-pubmed-database"],
+   "explain a diagnosis in plain language": ["practice-explain-simply"]
+  },
+  "surgeon": {
+   "plan a surgical procedure": ["openmedica-surgical-procedure-planner"],
+   "run a surgical safety checklist": ["openmedica-surgical-safety-checklist"],
+   "design a surgical outcomes study": ["k-dense-experimental-design"],
+   "write an operative note": [],
+   "obtain informed consent": ["openmed-consent-form-drafter"]
+  },
+  "emergency-physician": {
+   "triage emergency patients": ["trade-emergency-medicine-physician", "openmedica-emergency-triage-protocols"],
+   "manage trauma": ["trade-emergency-medicine-physician"],
+   "cardiac arrest algorithm": ["trade-emergency-medicine-physician"],
+   "critical care research": ["expert-emergency-medicine-researcher", "expert-critical-care-researcher"],
+   "sepsis early warning": ["casemark-managing-sepsis-bundles", "trade-emergency-medicine-physician"]
+  },
+  "radiologist": {
+   "write a structured radiology report": ["openmed-structured-radiology-report-drafter", "imaging-radiology-report-analysis"],
+   "read dicom metadata": ["nvidia-dicom-metadata-extract", "k-dense-pydicom", "tooluniverse-medical-imaging-radiology"],
+   "evaluate a diagnostic imaging ai": ["compare-and-validate-models"],
+   "track radiation exposure": ["openmedica-radiation-exposure-tracker", "trade-radiologic-technologist"],
+   "segment medical images": ["totalsegmentator-totalsegmentator"]
+  },
+  "nurse": {
+   "write a nursing care plan": ["practice-nursing-care-plan", "trade-registered-nurse"],
+   "shift handover with sbar": ["practice-nursing-shift-handover"],
+   "administer medication safely": ["openmedica-medication-administration-safety", "trade-registered-nurse"],
+   "assess a patient and detect deterioration": ["trade-registered-nurse", "trade-acute-care-nurse"],
+   "teach a patient with teach-back": ["trade-registered-nurse"],
+   "assess falls and pressure ulcer risk": ["trade-registered-nurse", "trade-clinical-nurse-specialist"]
+  },
+  "midwife": {
+   "antenatal care visit": ["support-midwifery-care", "trade-nurse-midwife"],
+   "labour progress and escalation": ["support-midwifery-care", "trade-nurse-midwife"],
+   "postnatal and breastfeeding support": ["support-midwifery-care"],
+   "birth plan": ["support-midwifery-care", "trade-nurse-midwife"]
+  },
+  "paramedic": {
+   "first aid and prehospital triage": ["trade-paramedic", "first-aid", "handover-prehospital-patient"],
+   "handover to the emergency department": ["handover-prehospital-patient"],
+   "mass casualty triage": ["trade-paramedic", "handover-prehospital-patient"],
+   "emergency care protocol": ["trade-paramedic", "openmedica-emergency-triage-protocols"]
+  },
+  "pharmacist": {
+   "check drug interactions": ["trade-pharmacist", "openmedica-drug-interaction-checker", "tooluniverse-drug-drug-interaction"],
+   "reconcile medication": ["casemark-reconciling-medications", "trade-pharmacist"],
+   "counsel a patient on a medicine": ["practice-pharmacy-counselling-script", "trade-pharmacist"],
+   "pharmacovigilance case report": ["openmed-pharmacovigilance-narrative-writer", "expert-pharmacovigilance-scientist", "trade-pharmacist"],
+   "formulate a dosage form": ["expert-pharmaceutical-formulation-scientist", "trade-pharmacist"],
+   "controlled drugs register audit": ["practice-controlled-substance-audit", "trade-pharmacist"]
+  },
+  "dentist": {
+   "write a dental clinical note": ["practice-dental-clinical-note"],
+   "triage a dental emergency": ["practice-dental-emergency-triage"],
+   "explain a dental treatment plan": ["practice-treatment-plan-presentation"],
+   "dental referral letter": ["practice-dental-referral-letter"],
+   "oral health research": ["dental-research-critic", "research-with-sources"]
+  },
+  "physiotherapist": {
+   "design a rehabilitation exercise programme": ["practice-rehab-programme-design"],
+   "assess musculoskeletal function and red flags": ["trade-physical-therapist"],
+   "measure rehabilitation outcomes": ["practice-physio-discharge-summary", "trade-physical-therapist"],
+   "adapt exercise to an injury": ["trade-physical-therapist"]
+  },
+  "occupational-therapist": {
+   "functional assessment of daily activities": ["adapt-daily-activities", "trade-occupational-therapist", "practice-functional-assessment-prep"],
+   "adapt the home for independent living": ["adapt-daily-activities", "trade-occupational-therapist"],
+   "assistive technology selection": ["trade-occupational-therapist"],
+   "goal setting in rehabilitation": ["trade-occupational-therapist"]
+  },
+  "speech-therapist": {
+   "assess speech and language": ["support-speech-therapy", "trade-speech-language-pathologist"],
+   "design language therapy activities": ["support-speech-therapy", "trade-speech-language-pathologist"],
+   "augmentative and alternative communication": ["support-speech-therapy", "trade-speech-language-pathologist"],
+   "assess hearing": ["support-speech-therapy", "trade-hearing-aid-specialist", "expert-audiologist"]
+  },
+  "dietitian": {
+   "nutrition assessment": ["trade-dietitian-nutritionist", "job-diet-nutrition-assessment"],
+   "plan therapeutic menus": ["trade-dietitian-nutritionist"],
+   "analyse nutrient intake": ["trade-dietitian-nutritionist", "job-diet-nutrition-assessment"],
+   "explain nutrition evidence to a patient": ["trade-dietitian-nutritionist"]
+  },
+  "psychologist": {
+   "structure a therapy case formulation": ["trade-clinical-counseling-psychologist"],
+   "score a validated depression or anxiety questionnaire": ["trade-clinical-counseling-psychologist", "openmedica-phq9-depression-screening"],
+   "prepare clinical supervision": ["practice-clinical-supervision-prep"],
+   "design a psychology study": ["k-dense-experimental-design", "apply-evidence-based-psychology"],
+   "crisis safety and referral": ["trade-clinical-counseling-psychologist"]
+  },
+  "psychiatrist": {
+   "psychiatric case formulation": ["trade-psychiatrist", "trade-psychiatric-nurse-practitioner"],
+   "depression screening": ["trade-psychiatrist", "openmedica-phq9-depression-screening"],
+   "psychopharmacology": ["trade-psychiatrist", "expert-neuropharmacologist"],
+   "neuropharmacology evidence": ["expert-neuropharmacologist", "analytic-evidence-appraisal", "trade-psychiatrist"]
+  },
+  "veterinarian": {
+   "triage an animal emergency": ["expert-veterinarian"],
+   "herd health plan": ["expert-veterinarian"],
+   "explain an estimate to a pet owner": ["practice-treatment-plan-estimate"],
+   "controlled drug log in a veterinary practice": ["field-practice-ops-controlled-drug-log", "practice-controlled-substance-audit"],
+   "veterinary diagnosis": ["expert-veterinarian"],
+   "zoonosis surveillance": ["expert-veterinary-epidemiologist"]
+  },
+  "optometrist": {
+   "eye examination and red flags": ["support-eye-care", "trade-optometrist"],
+   "ophthalmology evidence": ["analytic-evidence-appraisal"],
+   "choose lenses and frames": ["support-eye-care"]
+  },
+  "public-health": {
+   "investigate an outbreak": ["investigate-an-outbreak", "openmedica-outbreak-investigation", "expert-clinical-epidemiologist"],
+   "build a surveillance case definition": ["investigate-an-outbreak"],
+   "model disease transmission": ["expert-epidemiologist"],
+   "health equity impact assessment": ["openmed-health-equity-impact-checklist"],
+   "public health campaign": ["stylebook-cdc-clear-communication", "warn-the-public"],
+   "design a cohort study": ["expert-clinical-epidemiologist", "k-dense-experimental-design"]
+  },
+  "clinical-researcher": {
+   "write a clinical trial protocol": ["practice-clinical-trial-protocol", "trade-clinical-research-coordinator"],
+   "calculate sample size": ["k-dense-statistical-power"],
+   "statistical analysis plan": ["k-dense-statistical-analysis", "anthropics-statistical-analysis", "practice-clinical-trial-protocol"],
+   "systematic review and meta-analysis": ["analytic-meta-analysis", "k-dense-literature-review"],
+   "informed consent form": ["trade-clinical-research-coordinator"],
+   "clinical data management": ["expert-clinical-data-manager", "trade-clinical-research-coordinator"],
+   "pharmacovigilance narrative": ["openmed-pharmacovigilance-narrative-writer"]
+  },
+  "hospital-manager": {
+   "plan beds and patient flow": ["trade-medical-health-services-manager", "headcount-capacity-and-demand-planning"],
+   "analyse claim denials": ["casemark-managing-coding-denials", "casemark-managing-claims-analysis"],
+   "hospital quality improvement cycle": ["savia-command-pdca-cycle", "headcount-quality-management"],
+   "accreditation survey readiness": ["savia-command-accreditation-track"],
+   "healthcare staffing plan": ["trade-medical-health-services-manager", "hr-workforce-scheduling"]
+  },
+  "medical-coder": {
+   "assign icd-10 diagnosis codes": ["trade-medical-records-specialist", "openmedica-icd10-code-lookup", "openmed-clinical-coding-helper"],
+   "audit medical coding": ["trade-medical-records-specialist", "casemark-managing-risk-adjustment-coding", "audit-with-evidence"],
+   "prior authorisation appeal": ["practice-prior-authorization-letter"],
+   "standardise clinical terminology": ["openmed-clinical-coding-helper"],
+   "exchange fhir data": ["openmedica-fhir-data-access"]
+  },
+  "medical-lab-technician": {
+   "laboratory quality control": ["trade-medical-laboratory-scientist", "expert-clinical-laboratory-scientist"],
+   "write a laboratory standard operating procedure": ["practice-lab-sop-from-practice", "practice-sop-writer"],
+   "digital pathology analysis": ["k-dense-pathml", "expert-digital-pathology-scientist"],
+   "investigate a laboratory deviation": ["practice-lab-deviation-record", "trade-medical-laboratory-scientist"],
+   "calibrate equipment": ["practice-equipment-calibration-record", "trade-medical-laboratory-scientist"]
+  },
+  "caregiver": {
+   "plan daily care of an older person": ["care-for-a-dependent-person"],
+   "organise a medication schedule": ["practice-medication-management-system", "care-for-a-dependent-person"],
+   "prevent carer burnout": ["care-for-a-dependent-person"],
+   "home safety for older people": ["care-for-a-dependent-person"],
+   "dementia communication": ["care-for-a-dependent-person"],
+   "hold a family care meeting": ["practice-care-decision-family-meeting", "care-for-a-dependent-person"]
+  },
+  "medical-device-engineer": {
+   "medical device regulatory submission": ["trade-regulatory-affairs-specialist"],
+   "medical device risk management iso 14971": ["quality-risk-management-iso-14971", "expert-biomedical-engineer"],
+   "medical device software lifecycle iec 62304": ["openmedica-iec-62304-compliance"],
+   "design controls": ["expert-biomedical-engineer"],
+   "biomaterials selection": ["mechanical-material-selection", "expert-biomaterials-scientist", "trade-materials-engineer"]
+  },
+  "traditional-therapist": {
+   "client intake and contraindications": ["practice-pt-client-intake-summary", "trade-massage-therapist", "trade-acupuncturist"],
+   "herb and supplement interactions": ["trade-acupuncturist"],
+   "client progress notes": ["practice-client-progress-review"]
+  },
+  "teacher": {
+   "plan a lesson": ["practice-teaching-lesson-plan", "practice-lesson-plan-builder", "prepare-teaching-material"],
+   "design a rubric": ["education-criterion-referenced-rubric-generator", "education-single-point-rubric-designer", "education-coherent-rubric-logic-builder"],
+   "give formative feedback": ["practice-student-feedback", "education-feedback-quality-analyser"],
+   "differentiate for mixed abilities": ["education-differentiation-adapter"],
+   "manage classroom behaviour": ["practice-behavior-intervention-plan"],
+   "communicate with families": ["practice-parent-communication", "practice-parent-conference-prep"],
+   "generate quiz questions": ["practice-quiz-generator", "education-retrieval-practice-generator", "education-hinge-question-designer"]
+  },
+  "early-childhood-educator": {
+   "plan play-based learning": ["plan-early-childhood", "trade-preschool-teacher"],
+   "observe child development": ["plan-early-childhood", "trade-kindergarten-teacher"],
+   "handle a safety incident with a child": ["trade-childcare-worker", "trade-kindergarten-teacher"],
+   "communicate with parents": ["practice-parent-communication"],
+   "early literacy activities": ["plan-early-childhood", "trade-kindergarten-teacher", "trade-preschool-teacher"]
+  },
+  "special-education-teacher": {
+   "write an individual education plan": ["practice-iep-goal-writer", "trade-special-education-teacher"],
+   "behaviour intervention plan": ["practice-behavior-intervention-plan", "trade-special-education-teacher"],
+   "adapt materials for learning disabilities": ["education-differentiation-adapter", "hodios-adapt-text-reading-level", "education-scaffolded-task-modifier"],
+   "universal design for learning": ["education-udl-options-designer"]
+  },
+  "professor": {
+   "design a university course": ["teaching-course-designer"],
+   "write learning outcomes": ["practice-learning-outcome-spec"],
+   "supervise a thesis": [],
+   "write a grant proposal": ["media-grant-proposal-writer"],
+   "respond to peer reviewers": ["practice-reviewer-rebuttal-letter"],
+   "academic integrity and ai policy": ["education-ai-learning-boundary-mapper"]
+  },
+  "vocational-trainer": {
+   "design corporate training": ["education-professional-development-session-designer", "trade-training-development-specialist"],
+   "analyse training needs": ["hodios-run-training-needs-analysis", "trade-training-development-specialist"],
+   "write a practical workshop": ["hodios-write-instructor-guide", "prepare-teaching-material"],
+   "evaluate training impact": ["hodios-evaluate-training-effectiveness"],
+   "create scorm or e-learning content": ["integrate-digital-learning", "hodios-design-elearning-module"]
+  },
+  "instructional-designer": {
+   "map a curriculum": ["education-curriculum-knowledge-architecture-designer", "education-kud-knowledge-type-mapper"],
+   "design cognitive load aware instruction": ["education-cognitive-load-analyser", "hodios-design-elearning-module"],
+   "design assessments": ["education-formative-assessment-loop-designer", "education-dispositional-knowledge-assessment-designer"],
+   "storyboard an online course": ["hodios-convert-course-to-online", "hodios-design-elearning-module"],
+   "evaluate educational technology": []
+  },
+  "language-teacher": {
+   "plan a communicative language lesson": ["teach-languages", "practice-teaching-lesson-plan"],
+   "create language exercises by cefr level": ["teach-languages", "education-academic-language-sentence-frame-generator"],
+   "correct a learner's writing": ["teach-languages", "hodios-diagnose-recurring-errors"],
+   "vocabulary with spaced repetition": ["practice-spaced-repetition-setup", "education-spaced-practice-scheduler", "teach-languages"]
+  },
+  "school-counsellor": {
+   "career guidance interview": ["trade-school-career-counselor", "hr-career-development"],
+   "student wellbeing support": ["protect-student-wellbeing", "trade-school-career-counselor"],
+   "prevent bullying": ["protect-student-wellbeing"],
+   "university application advice": ["trade-school-career-counselor", "hodios-plan-university-application", "hodios-plan-scholarship-applications"]
+  },
+  "head-teacher": {
+   "lead school improvement": [],
+   "timetable planning": ["optimise-with-a-solver"],
+   "teacher observation and coaching": ["education-lesson-observation-protocol-designer", "education-instructional-coaching-conversation-guide"],
+   "school emergency plan": ["hse-emergency-response-plan"]
+  },
+  "student": {
+   "make a study plan": ["practice-exam-study-plan"],
+   "practise with flashcards and spaced repetition": ["practice-spaced-repetition-setup", "hodios-make-flashcards", "education-retrieval-practice-generator"],
+   "write an essay": ["hodios-essay-writing-track", "education-disciplinary-writing-scaffold"],
+   "solve maths problems step by step": ["solve-mathematics", "hodios-explain-worked-solution", "hodios-set-up-word-problem"],
+   "prepare an exam": ["practice-exam-study-plan"],
+   "take notes from a lecture": ["hodios-convert-lecture-notes-to-cornell", "practice-study-notes-synthesizer"]
+  },
+  "librarian": {
+   "search strategy for literature": ["k-dense-literature-review", "oleafly-literature-sweep"],
+   "catalogue with metadata": ["trade-librarian"],
+   "weed a collection": ["practice-collection-weeding-rationale", "trade-librarian"],
+   "teach information literacy": ["trade-librarian"],
+   "manage references": ["k-dense-pyzotero"]
+  },
+  "archivist": {
+   "write an archival finding aid": ["practice-archival-finding-aid"],
+   "exhibition label": ["practice-exhibition-label-writer"],
+   "plan a digitisation project": ["practice-digitisation-project-brief", "publish-digital-heritage"],
+   "preserve heritage objects": ["publish-digital-heritage", "archive-digital-preservation", "trade-archivist"],
+   "provenance research": ["research-with-sources"]
+  },
+  "biologist": {
+   "analyse rna-seq data": ["k-dense-pydeseq2", "anthropics-nextflow-development"],
+   "design crispr guides": ["expert-genome-engineering-crispr-scientist"],
+   "design a pcr experiment": ["k-dense-primer-design", "k-dense-experimental-design"],
+   "protein structure prediction": ["nvidia-bionemo-openfold3-nim", "nvidia-bionemo-msa-structure-prediction-pipeline", "deepmind-alphafold-database-fetch-and-analyze"],
+   "single-cell analysis": ["k-dense-scanpy", "bioinformatics-single-cell-rnaseq", "anthropics-single-cell-rna-qc"],
+   "ecology survey design": ["trade-zoologist-wildlife-biologist", "k-dense-experimental-design"]
+  },
+  "bioinformatician": {
+   "call variants from sequencing data": ["anthropics-nextflow-development", "field-bioinformatics-variant-calling-sop"],
+   "run a genomics pipeline": ["anthropics-nextflow-development", "matlab-build-biopipeline", "nvidia-genomics-workflow-acceleration"],
+   "query biological databases": ["k-dense-database-lookup", "k-dense-gget", "deepmind-chembl-database"],
+   "single-cell analysis": ["k-dense-scanpy", "bioinformatics-single-cell-rnaseq", "anthropics-single-cell-rna-qc"],
+   "phylogenetics": ["k-dense-scikit-bio", "tooluniverse-phylogenetics", "expert-phylogeneticist"]
+  },
+  "chemist": {
+   "plan a synthesis route": ["drug-discovery-retrosynthesis"],
+   "validate an analytical method": ["k-dense-analytical-method-validation"],
+   "interpret spectra": ["trade-chemist"],
+   "cheminformatics": ["k-dense-rdkit", "deepmind-pubchem-database"],
+   "chemical safety assessment": ["tooluniverse-chemical-safety", "deepmind-pubchem-database"]
+  },
+  "physicist": {
+   "simulate a physical system": ["k-dense-fluidsim", "nvidia-newton-usage", "k-dense-qutip"],
+   "propagate measurement uncertainty": ["k-dense-uncertainty-and-units", "nvidia-cuphoton-propagate-uncertainty"],
+   "fit experimental data": ["trade-physicist"],
+   "quantum mechanics calculation": ["k-dense-qutip", "expert-quantum-physicist"]
+  },
+  "astronomer": {
+   "process astronomical images fits": ["k-dense-astropy", "nvidia-cuphoton-read-fits", "nvidia-cuphoton-align-fits"],
+   "query astronomical catalogues": ["k-dense-astropy"],
+   "plan telescope observations": ["expert-astronomer"],
+   "model a light curve": ["k-dense-astropy"]
+  },
+  "geologist": {
+   "make a geological map": ["cli-anything-qgis", "trade-geoscientist"],
+   "assess geological hazard": ["trade-geoscientist", "trade-mining-geological-engineer"],
+   "interpret seismic data": ["trade-geoscientist"],
+   "estimate a mineral resource": ["trade-geoscientist", "trade-mining-geological-engineer", "casemark-conducting-reserve-and-resource-analysis"]
+  },
+  "meteorologist": {
+   "analyse climate data": ["nvidia-earth2studio-data-fetch", "k-dense-exploratory-data-analysis"],
+   "verify a weather forecast": ["expert-meteorologist"],
+   "assess climate risk": ["practice-climate-risk-assessment"],
+   "read reanalysis netcdf data": ["nvidia-earth2studio-data-fetch"]
+  },
+  "environmental-scientist": {
+   "environmental impact assessment": ["expert-environmental-scientist"],
+   "air quality analysis": ["trade-environmental-engineering-technician"],
+   "life cycle assessment": ["expert-life-cycle-assessment-analyst"],
+   "species distribution model": ["expert-ecologist"],
+   "pollution control": ["trade-environmental-compliance-inspector", "trade-environmental-engineering-technician"],
+   "biodiversity survey": ["s4ag-biodiversity", "trade-zoologist-wildlife-biologist"]
+  },
+  "statistician": {
+   "choose a statistical test": ["asgard-stat-hypothesis-testing", "k-dense-statistical-analysis"],
+   "bayesian modelling": ["k-dense-pymc"],
+   "design a survey sample": ["trade-survey-researcher", "phuryn-survey-design"],
+   "prove a theorem": ["solve-mathematics"],
+   "time series forecasting": ["skforecast-forecasting-multiple-series", "k-dense-timesfm-forecasting", "skforecast-prediction-intervals"]
+  },
+  "social-scientist": {
+   "design a questionnaire": ["phuryn-survey-design", "trade-survey-researcher"],
+   "code qualitative interviews": ["trade-sociologist"],
+   "ethnographic fieldwork": ["asgard-grad-ethnography", "trade-anthropologist-archeologist"],
+   "causal inference with observational data": ["asgard-stat-causal-inference", "causalpy-choosing-causalpy-methods", "expert-causal-inference-scientist"],
+   "write a research paper": ["k-dense-scientific-writing"]
+  },
+  "economist": {
+   "run an econometric model": ["k-dense-statsmodels", "trade-economist"],
+   "difference in differences": ["asgard-stat-causal-inference", "causalpy-choosing-causalpy-methods"],
+   "cost-benefit analysis": ["hodios-run-cost-benefit-analysis", "trade-economist"],
+   "query macroeconomic data": ["k-dense-usfiscaldata"],
+   "write a policy brief": ["practice-policy-memo", "practice-briefing-note", "nonprofit-policy-analysis"]
+  },
+  "historian": {
+   "evaluate a historical source": ["trade-historian", "research-with-sources"],
+   "archival research": ["media-archive-institution-finder", "research-with-sources"],
+   "reconstruct a timeline": ["media-event-chronology-builder", "media-event-timeline-compiler"],
+   "structure a philosophical argument": ["hodios-map-argument-structure", "education-argument-structure-scaffold-generator"]
+  },
+  "materials-scientist": {
+   "materials simulation": ["k-dense-pymatgen", "expert-materials-scientist"],
+   "select a material": ["mechanical-material-selection", "trade-materials-engineer"],
+   "analyse a fracture or corrosion failure": ["trade-materials-engineer"],
+   "electron microscopy analysis": ["tooluniverse-electron-microscopy"]
+  },
+  "lab-manager": {
+   "laboratory notebook": ["practice-lab-notebook-entry"],
+   "manage samples and reagents": [],
+   "reproducible research": ["kalaris-reproducibility-statement"],
+   "experimental design": ["k-dense-experimental-design", "preregister-experiments", "analytic-experimental-design"],
+   "technology scouting": ["analytic-score-technology-readiness"]
+  },
+  "mechanical-engineer": {
+   "cad part design": ["mechanical-parametric-part-cad", "cli-anything-freecad", "text-to-cad-engineering-drawing"],
+   "finite element analysis": ["mechanical-quick-fea", "matlab-solve-pde", "expert-finite-element-analyst"],
+   "tolerance analysis": ["mechanical-tolerance-stackup"],
+   "mechanism design": ["expert-mechanical-engineer", "expert-mechanical-design-engineer"],
+   "design for manufacturing": ["mechanical-dfm-review", "expert-mechanical-design-engineer"],
+   "failure mode and effects analysis": ["manufacturing-pfmea-generation"]
+  },
+  "electrical-engineer": {
+   "design an electrical installation": ["design-electrical-installation"],
+   "power system study": ["simulate-grid-and-solar", "expert-power-systems-engineer"],
+   "select a motor and drive": ["expert-electric-machines-engineer", "expert-electrical-engineer"],
+   "protection coordination": ["expert-power-systems-engineer"],
+   "electrical schematics": ["design-electronic-circuit", "design-electrical-installation", "trade-electrical-electronics-drafter"]
+  },
+  "electronics-engineer": {
+   "design a pcb": ["design-electronic-circuit"],
+   "review a schematic": ["design-electronic-circuit", "kistack-kicad-schematic", "pcba-design-and-review-circuit"],
+   "select electronic components": ["design-electronic-circuit", "pcba-plan-electronic-product"],
+   "signal integrity": ["matlab-model-via"],
+   "debug a circuit": ["design-electronic-circuit", "pcba-design-and-review-circuit"]
+  },
+  "embedded-engineer": {
+   "write firmware for a microcontroller": ["build-reproducible-firmware"],
+   "real-time operating system": ["expert-embedded-systems-engineer", "build-reproducible-firmware"],
+   "low power design": ["expert-embedded-systems-engineer"],
+   "debug embedded hardware": ["esp32-field-gotchas", "esp32-guru-meditation-backtrace-symbolication"],
+   "bluetooth or wifi provisioning": []
+  },
+  "robotics-engineer": {
+   "ros2 development": ["dbwls99706-ros2-engineering-skills", "robotics-docker-ros2-development", "robotics-robot-bringup"],
+   "robot navigation": ["program-robots", "robotics-design-patterns"],
+   "robot manipulation": ["program-robots", "robotics-design-patterns"],
+   "plc programming": [],
+   "robot safety": ["robotics-physical-safety-protocol", "robotics-security"]
+  },
+  "civil-engineer": {
+   "structural analysis": ["expert-structural-engineer"],
+   "design a concrete structure": ["expert-structural-engineer"],
+   "geotechnical foundation": ["building-geotechnics-foundations"],
+   "hydraulic design": ["expert-hydraulic-engineer"],
+   "construction schedule": ["project-controls-schedule-analysis", "headcount-schedule-development-and-analysis"],
+   "road pavement design": ["expert-pavement-engineer"]
+  },
+  "chemical-engineer": {
+   "process design and mass balance": ["troubleshoot-a-process-unit"],
+   "process hazard analysis hazop": ["trade-health-safety-engineer"],
+   "scale up a reactor": ["tooluniverse-reaction-engineering"],
+   "process control": ["expert-control-systems-engineer", "expert-process-engineer"],
+   "separation process": ["expert-separation-processes-engineer"]
+  },
+  "industrial-engineer": {
+   "value stream map": ["savia-command-value-stream-map"],
+   "reduce changeover time": ["manufacturing-idle-time-reduction"],
+   "capacity planning of a cell": ["practice-cell-capacity-planning-note"],
+   "six sigma statistical process control": ["asgard-algo-mfg-spc", "expert-quality-six-sigma-engineer"],
+   "operations research optimisation": ["optimise-with-a-solver", "trade-operations-research-analyst"]
+  },
+  "aerospace-engineer": {
+   "aerodynamic design": ["expert-aerodynamicist"],
+   "orbital mechanics": ["expert-aerospace-engineer"],
+   "airworthiness certification": ["trade-aviation-inspector"],
+   "propulsion analysis": ["expert-propulsion-engineer"]
+  },
+  "automotive-engineer": {
+   "vehicle dynamics": ["expert-automotive-engineer"],
+   "functional safety iso 26262": ["expert-automotive-engineer"],
+   "battery electric vehicle design": ["automotive-ev-assistant"],
+   "automotive diagnostics": ["trade-auto-service-technician", "trade-automotive-engineering-technician"]
+  },
+  "naval-engineer": {
+   "ship stability": ["trade-marine-engineer-naval-architect", "expert-naval-architect"],
+   "marine propulsion": ["trade-marine-engineer-naval-architect", "expert-naval-architect"],
+   "ship machinery maintenance": ["trade-ship-engineer", "trade-marine-engineer-naval-architect"]
+  },
+  "telecom-engineer": {
+   "antenna design": ["matlab-analyze-antenna-structures", "expert-antenna-engineer"],
+   "radio link budget": ["expert-telecommunications-engineer"],
+   "network capacity planning": ["expert-telecommunications-engineer"],
+   "signal processing": ["expert-signal-processing-engineer"]
+  },
+  "energy-engineer": {
+   "solar site feasibility": ["trade-solar-energy-systems-engineer", "field-solar-site-feasibility"],
+   "size a photovoltaic system": ["trade-solar-energy-systems-engineer", "simulate-grid-and-solar"],
+   "battery storage": ["simulate-grid-and-solar", "k-dense-pybamm", "expert-energy-storage-battery-scientist"],
+   "energy efficiency audit": ["measure-energy-savings", "trade-energy-auditor", "trade-energy-engineer"],
+   "grid connection application": ["practice-grid-connection-application-summary"]
+  },
+  "nuclear-engineer": {
+   "radiation shielding": ["expert-nuclear-engineer"],
+   "nuclear safety analysis": ["expert-nuclear-engineer", "sre-safety-engineering-stpa-cast"],
+   "dose assessment": ["trade-nuclear-monitoring-technician"]
+  },
+  "mining-engineer": {
+   "mine planning and safety": ["trade-mining-geological-engineer"],
+   "reservoir engineering": ["trade-petroleum-engineer"],
+   "ore resource estimation": ["trade-mining-geological-engineer", "trade-geoscientist"],
+   "ventilation": ["trade-mining-geological-engineer"]
+  },
+  "water-engineer": {
+   "water treatment process": ["trade-water-wastewater-engineer", "trade-water-wastewater-treatment-operator"],
+   "hydrological model": ["model-water-and-crops", "expert-water-resources-engineer"],
+   "wastewater compliance": ["trade-water-wastewater-engineer", "trade-water-wastewater-treatment-operator"],
+   "pump and pipe network": ["trade-water-wastewater-engineer", "expert-hydraulic-engineer"]
+  },
+  "quality-engineer": {
+   "root cause and corrective action 8d": ["annona-eight-d", "headcount-quality-management"],
+   "statistical process control": ["asgard-algo-mfg-spc"],
+   "iso 9001 internal audit": ["audit-with-evidence"],
+   "first article inspection": ["practice-first-article-inspection-summary", "manufacturing-cert-and-inspection-check"],
+   "measurement system analysis": ["manufacturing-measurement-system-analysis"],
+   "non-conformance report": ["practice-non-conformance-report-draft"]
+  },
+  "safety-engineer": {
+   "job safety analysis": ["hse-job-safety-analysis", "trade-occupational-health-safety-specialist"],
+   "workplace risk assessment": ["trade-occupational-health-safety-specialist", "hse-health-risk-assessment"],
+   "investigate a workplace accident": ["trade-occupational-health-safety-specialist"],
+   "toolbox talk": ["hse-toolbox-talk"],
+   "fire protection": ["building-fire-protection-building", "expert-fire-protection-engineer"],
+   "ergonomics assessment": ["trade-occupational-health-safety-specialist", "trade-human-factors-engineer"]
+  },
+  "architect": {
+   "architectural brief": ["practice-architectural-programme-brief", "construction-design-brief-from-conversation"],
+   "building regulations and accessibility check": ["construction-code-and-accessibility-checklist", "architect-regulation-navigator", "architect-area-check"],
+   "bim model": ["architect-ifc-query", "gridline-cad-bim-automation", "building-construction-freecad-bim"],
+   "building physics": ["expert-building-science-engineer"],
+   "render critique": ["construction-render-critique-before-client"],
+   "passive design": ["expert-building-science-engineer"],
+   "concept design presentation": ["architect-presentation-deck", "architect-concept-narrative", "practice-architecture-client-presentation"]
+  },
+  "quantity-surveyor": {
+   "construction cost estimate": ["trade-cost-estimator", "project-controls-estimating-workflow", "architect-cost-check"],
+   "takeoff review": ["construction-takeoff-review-checklist"],
+   "bid comparison": ["project-controls-bid-evaluation"],
+   "progress payment application": ["practice-site-payment-application-check", "project-controls-pay-app-review"],
+   "change order pricing": ["construction-change-order-pricing-narrative", "project-controls-change-order-pricing-epc"]
+  },
+  "construction-manager": {
+   "site daily report": ["practice-site-daily-record", "construction-weekly-progress-report"],
+   "request for information": ["architect-rfi"],
+   "construction schedule and lookahead": ["construction-lookahead-constraint-sweep", "project-controls-schedule-analysis"],
+   "site safety inspection": ["construction-site-safety-inspection-report"],
+   "delay claim": ["practice-delay-claim-letter", "project-controls-claim-analysis"],
+   "subcontractor prequalification": ["construction-subcontractor-prequalification", "hse-contractor-prequalification"],
+   "punch list": ["practice-punch-list-builder", "construction-punch-list-from-photos", "architect-snag-list"]
+  },
+  "bim-specialist": {
+   "ifc data extraction": ["construction-ifc-data-extraction-script", "extract-data-with-its-source"],
+   "clash detection": ["construction-mep-coordination-clash-triage"],
+   "bim execution plan": [],
+   "drawing revision check": ["construction-drawing-revision-check", "architect-drawing-register-qa"],
+   "cad automation": ["gridline-cad-bim-automation", "cli-anything-freecad"]
+  },
+  "electrician": {
+   "diagnose an electrical fault safely": ["trade-electrician"],
+   "design a domestic electrical installation": ["design-electrical-installation"],
+   "test and certify an installation": ["design-electrical-installation"],
+   "quote an electrical job": ["work-the-trades", "trade-electrician"]
+  },
+  "plumber": {
+   "diagnose a leak or low pressure": ["trade-plumber-pipefitter-steamfitter"],
+   "size pipes and water heater": ["trade-plumber-pipefitter-steamfitter", "mechanical-thermal-fluids-calc"],
+   "install and commission heating": ["trade-plumber-pipefitter-steamfitter"],
+   "quote a plumbing job": ["work-the-trades"]
+  },
+  "hvac-technician": {
+   "heating and cooling load calculation": ["mechanical-thermal-fluids-calc", "trade-hvac-technician"],
+   "diagnose an air conditioner": ["trade-hvac-technician"],
+   "refrigerant handling": ["trade-hvac-technician"],
+   "commission an hvac system": ["trade-hvac-technician"]
+  },
+  "carpenter": {
+   "make a cut list": ["plan-bar-cuts", "craft-and-make-by-hand", "job-carp-cut-list"],
+   "design a piece of furniture": ["craft-and-make-by-hand", "trade-cabinetmaker"],
+   "timber frame construction": ["trade-carpenter"],
+   "woodworking joints": ["trade-carpenter", "trade-cabinetmaker"]
+  },
+  "bricklayer": {
+   "masonry construction": ["trade-brickmason-blockmason"],
+   "tile layout and quantities": [],
+   "diagnose damp and cracks": [],
+   "mix and pour concrete": ["trade-cement-mason-concrete-finisher"],
+   "waterproof a roof": ["building-roofing-waterproofing", "trade-roofer"]
+  },
+  "painter": {
+   "estimate paint quantities": ["trade-construction-painter"],
+   "prepare surfaces and choose coating": ["trade-construction-painter"],
+   "colour scheme": ["media-color-palette-brief"]
+  },
+  "interior-designer": {
+   "interior concept statement": ["practice-interior-concept-statement"],
+   "finishes and furniture schedule": ["practice-ffe-schedule-builder", "practice-finishes-schedule"],
+   "space planning": ["interior-residential-space-designer", "trade-interior-designer"],
+   "moodboard": ["media-mood-board-brief"],
+   "lighting design": ["calculate-room-lighting"]
+  },
+  "landscape-architect": {
+   "planting plan": ["trade-landscape-architect"],
+   "garden maintenance calendar": ["trade-landscape-architect", "practice-home-maintenance-calendar"],
+   "soil and drainage": ["trade-landscape-architect"],
+   "tree risk assessment": ["trade-landscape-architect"],
+   "irrigation design": ["trade-landscape-architect"]
+  },
+  "urban-planner": {
+   "land use analysis": ["trade-urban-regional-planner"],
+   "traffic study": ["expert-traffic-engineer", "casemark-conducting-traffic-and-demand-studies"],
+   "public consultation": ["run-a-public-procedure"],
+   "zoning compliance": ["trade-urban-regional-planner"],
+   "urban mobility": ["trade-urban-regional-planner"]
+  },
+  "surveyor": {
+   "spatial analysis in gis": ["k-dense-geopandas", "expert-geographic-information-scientist-gis"],
+   "process survey data": ["trade-land-surveyor"],
+   "remote sensing analysis": ["geoai-detect-objects", "trade-remote-sensing-technician", "expert-remote-sensing-scientist"],
+   "make a map": ["cli-anything-qgis"],
+   "coordinate reference systems": ["cli-anything-qgis", "expert-geographic-information-scientist-gis"]
+  },
+  "facility-manager": {
+   "preventive maintenance plan": ["keep-machines-running", "write-a-maintenance-procedure"],
+   "building inspection": ["trade-facilities-manager"],
+   "manage a contractor": ["trade-facilities-manager", "headcount-vendor-management"],
+   "energy saving in buildings": ["measure-energy-savings", "trade-facilities-manager"],
+   "home repair": ["trade-facilities-manager"]
+  },
+  "real-estate-agent": {
+   "property valuation with comparables": ["practice-comparative-market-analysis"],
+   "property listing copy": ["practice-property-listing"],
+   "lease review": ["cre-leasing", "spanish-law-inmobiliario-arrendamiento"],
+   "tenant communication": ["property-maintenance-coordinator", "trade-property-real-estate-manager"],
+   "homeowners association meeting": ["spanish-law-inmobiliario-comunidad", "trade-property-real-estate-manager", "practice-annual-meeting-pack"],
+   "property investment analysis": ["practice-property-investment-analysis"]
+  },
+  "machinist": {
+   "cnc machining parameters": ["machine-and-fabricate-metal", "trade-cnc-programmer"],
+   "read an engineering drawing": ["machine-and-fabricate-metal"],
+   "g-code generation": ["machine-and-fabricate-metal", "mechanical-image2gcode"],
+   "inspect a machined part": ["machine-and-fabricate-metal", "trade-cnc-tool-operator"]
+  },
+  "welder": {
+   "welding procedure specification": ["trade-welding-engineer", "machine-and-fabricate-metal"],
+   "inspect a weld": ["machine-and-fabricate-metal", "trade-welder"],
+   "weld defects": ["trade-welder", "trade-welding-engineer"],
+   "metal cutting and bending plan": ["machine-and-fabricate-metal", "plan-bar-cuts"]
+  },
+  "industrial-maintenance": {
+   "troubleshoot a machine": ["keep-machines-running"],
+   "preventive maintenance schedule": ["keep-machines-running", "write-a-maintenance-procedure"],
+   "lockout tagout": ["keep-machines-running"],
+   "vibration and reliability analysis": ["keep-machines-running", "matlab-analyze-reliability"],
+   "hydraulics and pneumatics": ["keep-machines-running"]
+  },
+  "production-manager": {
+   "production schedule": ["asgard-mfg-production-planning", "trade-industrial-production-manager"],
+   "shift handover": ["practice-production-shift-handover"],
+   "overall equipment effectiveness": ["asgard-mfg-oee-analysis"],
+   "production planning with material requirements": ["asgard-mfg-production-planning", "trade-industrial-production-manager"],
+   "gemba walk": ["practice-gemba-walk-to-actions", "hse-safety-walk-gemba"]
+  },
+  "car-mechanic": {
+   "diagnose a car fault code": ["automotive-mechanic-assistant", "trade-auto-service-technician"],
+   "repair estimate": ["automotive-repair-estimate-reviewer", "automotive-mechanic-assistant"],
+   "vehicle maintenance schedule": ["practice-vehicle-maintenance-schedule", "automotive-vehicle-maintenance-planner"],
+   "electric vehicle high voltage safety": ["automotive-ev-assistant"]
+  },
+  "electronics-repairer": {
+   "diagnose a household appliance": ["trade-home-appliance-repairer"],
+   "repair a circuit board": ["job-eirep-board-repair", "trade-commercial-industrial-electronics-repairer", "design-electronic-circuit"],
+   "recover data from a device": [],
+   "repair or replace decision": ["trade-home-appliance-repairer"]
+  },
+  "printer-3d": {
+   "design a 3d printable part": ["printing-3d-print-designer", "text-to-cad-print3d"],
+   "slicer settings and print defects": ["text-to-cad-print3d"],
+   "additive manufacturing": ["mechanical-agentscad-fdm-dfam", "printing-3d-print-designer"]
+  },
+  "textile-worker": {
+   "draft a sewing pattern": ["craft-and-make-by-hand", "trade-tailor-dressmaker"],
+   "fashion tech pack": ["trade-fashion-designer"],
+   "collection design": ["trade-fashion-designer"],
+   "fabric selection": ["trade-tailor-dressmaker", "trade-fabric-apparel-patternmaker"]
+  },
+  "jeweller": {
+   "price handmade work": ["craft-and-make-by-hand", "trade-jeweler"],
+   "ceramic glaze and firing": ["craft-and-make-by-hand", "trade-manufacturing-potter"],
+   "design jewellery": ["trade-jeweler"],
+   "sell crafts online": ["craft-and-make-by-hand"]
+  },
+  "food-technologist": {
+   "haccp plan": ["job-chef-haccp-plan"],
+   "shelf life study": ["reformulate-a-food-product"],
+   "food labelling and allergens": ["label-a-food-product", "calculate-nutrition-label"],
+   "food microbiology": ["expert-food-microbiologist", "trade-food-science-technician"],
+   "product development in food": ["reformulate-a-food-product", "trade-food-science-technician"]
+  },
+  "energy-operator": {
+   "control room shift handover": ["practice-control-centre-shift-handover"],
+   "alarm management": ["trade-power-plant-operator"],
+   "permit to work": ["trade-power-plant-operator", "trade-refinery-operator"],
+   "process safety event": ["trade-power-plant-operator"]
+  },
+  "farmer": {
+   "crop rotation plan": ["field-crop-planning-rotation-plan-design", "practice-crop-season-plan"],
+   "soil test and fertiliser": ["s4ag-soil", "trade-soil-plant-scientist"],
+   "irrigation schedule": ["model-water-and-crops", "s4ag-water"],
+   "pest and disease management": ["s4ag-pests", "agrostack-08-crop-protection-ipm"],
+   "farm records": ["practice-farm-records-book"],
+   "farm subsidy application": ["practice-farm-subsidy-application"],
+   "farm budget": ["s4ag-finance"]
+  },
+  "agronomist": {
+   "nutrient management plan": ["agrostack-02-soil-biogeochem-nutrition", "trade-soil-plant-scientist"],
+   "field trial design": ["claw-trial-design", "claw-fieldbook", "claw-trial-analysis"],
+   "precision agriculture": ["expert-precision-agriculture-specialist", "expert-agronomist"],
+   "integrated pest management": ["agrostack-08-crop-protection-ipm", "s4ag-pests"],
+   "crop yield prediction": ["claw-yield-prediction", "model-water-and-crops", "expert-agronomist"]
+  },
+  "livestock-farmer": {
+   "herd health and records": ["field-livestock-systems-herd-record-discipline", "practice-farm-records-book"],
+   "animal nutrition ration": ["expert-animal-scientist"],
+   "dairy production": ["expert-dairy-scientist"],
+   "animal welfare": ["s4ag-livestock"],
+   "beekeeping calendar": ["s4ag-bees"]
+  },
+  "winemaker": {
+   "fermentation control": ["expert-viticulturist-enologist", "trade-brewmaster"],
+   "vineyard management": ["expert-viticulturist-enologist"],
+   "sensory evaluation": ["expert-viticulturist-enologist"],
+   "wine or beer programme": ["wine-house-somm", "wine-list-audit"]
+  },
+  "forester": {
+   "forest inventory": ["trade-forester", "trade-forest-conservation-technician"],
+   "wildfire risk": ["trade-forest-fire-prevention-specialist", "practice-hazard-risk-map"],
+   "silviculture plan": ["trade-forester", "s4ag-agroforestry"],
+   "tree risk assessment": ["trade-forester"]
+  },
+  "fisher": {
+   "fish stock assessment": ["expert-fisheries-scientist"],
+   "aquaculture water quality": ["s4ag-aquaculture"],
+   "fishing regulations and logbook": ["job-fishwk-catch-log"]
+  },
+  "supply-chain-manager": {
+   "demand forecast": ["practice-demand-forecast-review", "headcount-capacity-and-demand-planning"],
+   "safety stock policy": ["practice-inventory-policy"],
+   "supplier scorecard": ["practice-supplier-scorecard", "asgard-mfg-supplier-scorecard"],
+   "freight cost audit": ["field-suppliers-freight-freight-cost-audit", "controller-freight-audit", "audit-with-evidence"],
+   "supply disruption plan": ["trade-supply-chain-manager", "headcount-supply-chain-and-logistics"],
+   "warehouse layout": ["trade-transportation-storage-distribution-manager", "headcount-supply-chain-and-logistics"]
+  },
+  "warehouse-worker": {
+   "inventory cycle count": ["trade-shipping-receiving-inventory-clerk"],
+   "picking and packing": ["trade-shipping-receiving-inventory-clerk", "supply-chain-picker-routing-optimization"],
+   "forklift safety": ["hse-warehouse-racking-mhe-safety", "trade-industrial-truck-operator"],
+   "receive and inspect goods": ["trade-shipping-receiving-inventory-clerk"]
+  },
+  "truck-driver": {
+   "driver hours check": ["practice-hours-of-service-check"],
+   "load securing": ["trade-heavy-truck-driver", "automotive-commercial-vehicle-assistant"],
+   "fleet maintenance": ["practice-fleet-maintenance-programme", "automotive-fleet-manager"],
+   "route planning": ["optimise-with-a-solver", "skillsbench-ortools-routing-modeling"],
+   "cargo damage claim": ["practice-cargo-damage-notice", "job-frtfwd-claims-handling"]
+  },
+  "bus-taxi-driver": {
+   "passenger incident report": ["practice-driver-incident-investigation", "trade-transit-bus-driver"],
+   "vehicle pre-trip check": ["trade-transit-bus-driver", "automotive-commercial-vehicle-assistant"],
+   "fatigue management": ["hse-driver-fatigue-management", "automotive-fleet-manager"],
+   "earnings and expenses record": ["keep-accounts"]
+  },
+  "pilot": {
+   "pre-flight checklist and go no-go": ["trade-airline-pilot"],
+   "aviation safety report": ["practice-aviation-safety-report-writeup"],
+   "drone flight plan": [],
+   "weather briefing": ["trade-airline-pilot"],
+   "flight crew resource management": ["trade-airline-pilot"]
+  },
+  "air-traffic": {
+   "irregular operations recovery": ["practice-irregular-ops-recovery-brief"],
+   "aviation occurrence report": ["practice-aviation-safety-report-writeup", "trade-air-traffic-controller"],
+   "airport operations plan": ["trade-airfield-operations-specialist"],
+   "shift handover": ["practice-control-centre-shift-handover"]
+  },
+  "seafarer": {
+   "passage plan": ["plan-a-sea-passage"],
+   "charter party and laytime": ["practice-charter-party-clause-decoder", "practice-laytime-statement-check"],
+   "ship safety management": ["trade-ship-captain"],
+   "marine weather": ["plan-a-sea-passage", "trade-ship-captain"]
+  },
+  "customs-agent": {
+   "classify goods hs code": ["clear-goods-through-customs", "trade-customs-broker"],
+   "incoterms": ["clear-goods-through-customs"],
+   "customs valuation": ["trade-customs-broker"],
+   "export control screening": ["clear-goods-through-customs", "trade-customs-broker"],
+   "letter of credit check": ["clear-goods-through-customs"],
+   "customs documents": ["clear-goods-through-customs", "trade-customs-broker"]
+  },
+  "ceo": {
+   "business strategy": ["run-a-business", "phuryn-product-strategy"],
+   "board meeting pack": ["practice-meeting-prep-pack", "practice-annual-meeting-pack"],
+   "company objectives okr": ["practice-okr-builder", "savia-command-okr-align"],
+   "organisation design": ["hr-organizational-design"],
+   "crisis decision": ["trade-chief-executive", "hr-crisis-management"],
+   "annual plan": ["headcount-budgeting-and-forecasting", "run-a-business"]
+  },
+  "entrepreneur": {
+   "validate a business idea": ["practice-business-idea-validator", "discover-product", "casemark-evaluating-startup-business-models"],
+   "business model": ["phuryn-business-model", "casemark-evaluating-startup-business-models"],
+   "pitch deck": ["startup-pitch-deck", "anthropics-pitch-deck"],
+   "cash flow forecast": ["savia-skill-finance-cash-flow-analyst", "anthropics-cash-flow-snapshot"],
+   "first hire": ["practice-first-hire-plan"],
+   "pricing strategy": ["practice-pricing-strategy", "coreyhaines-pricing", "phuryn-monetization-strategy"],
+   "company legal form": ["spanish-law-startups-constitucion"]
+  },
+  "freelancer": {
+   "scope and quote a project": ["practice-consulting-proposal", "hodios-write-scope-change-email"],
+   "freelance contract": ["practice-first-client-contract", "anthropics-contract-review"],
+   "chase an unpaid invoice": ["practice-late-invoice-chaser", "anthropics-invoice-chase"],
+   "set a rate": ["practice-rate-card", "practice-pricing-your-services"],
+   "quarterly tax for self-employed": ["practice-quarterly-tax-rhythm", "spanish-law-fiscal-calendario", "openaccountants-es-estimated-tax"]
+  },
+  "consultant": {
+   "structure a business problem": ["strategy-issue-tree-builder", "analytic-pyramid-principle"],
+   "consulting proposal": ["practice-consulting-proposal"],
+   "stakeholder interviews": ["designer-interview-script"],
+   "process mapping": ["headcount-process-design"],
+   "business case": ["casemark-managing-business-case-development"],
+   "executive presentation": ["hire-your-mck-hire-your-mck", "make-presentations"]
+  },
+  "accountant": {
+   "record double-entry bookkeeping": ["anthropics-journal-entry", "trade-bookkeeping-accounting-clerk", "keep-accounts"],
+   "close the month": ["anthropics-close-management", "anthropics-month-end-prep", "headcount-financial-reporting-and-close"],
+   "bank reconciliation": ["anthropics-reconciliation", "trade-bookkeeping-accounting-clerk"],
+   "prepare financial statements": ["anthropics-financial-statements", "controller-financial-statements"],
+   "vat return": ["trade-tax-preparer", "openaccountants-es-vat-return", "casemark-managing-indirect-tax-analysis"],
+   "accounts receivable": ["trade-bookkeeping-accounting-clerk", "trade-accountant-controller"]
+  },
+  "auditor": {
+   "plan an audit": ["audit-with-evidence"],
+   "test internal controls": ["anthropics-sox-testing", "headcount-internal-controls-and-audit", "cx-control-testing"],
+   "write an audit finding": ["audit-with-evidence", "practice-audit-finding-response", "privacy-audit-report-writing"],
+   "sampling in audit": ["privacy-audit-sampling-methods", "anthropics-audit-support", "audit-with-evidence"],
+   "fraud red flags": ["casemark-managing-fraud-operations-banking", "casemark-managing-insurance-fraud-detection"]
+  },
+  "tax-adviser": {
+   "prepare an income tax return": ["trade-tax-preparer", "openaccountants-es-income-tax"],
+   "corporate tax": ["headcount-tax", "casemark-analyzing-corporate-tax-structures", "openaccountants-es-corporate-tax"],
+   "vat rules": ["casemark-managing-indirect-tax-analysis", "openaccountants-es-vat-return"],
+   "international taxation": ["casemark-analyzing-international-tax-planning", "casemark-managing-international-withholding-tax", "openaccountants-es-non-resident-income-tax-irnr-and"],
+   "respond to a tax authority notice": ["spanish-law-fiscal-procedimiento", "trade-tax-preparer"]
+  },
+  "financial-analyst": {
+   "discounted cash flow valuation": ["anthropics-dcf-model", "casemark-conducting-cost-of-capital-analysis"],
+   "comparable companies": ["anthropics-comps-analysis"],
+   "financial statement analysis": ["headcount-financial-statement-analysis", "asgard-data-financial-analysis"],
+   "earnings review": ["anthropics-earnings-analysis", "casemark-conducting-quality-of-earnings-analysis"],
+   "financial model": ["headcount-financial-modeling", "casemark-building-financial-projections"],
+   "investment memo": ["anthropics-ic-memo", "casemark-writing-investment-committee-memos", "savia-skill-finance-investment-analyst"]
+  },
+  "financial-adviser": {
+   "client financial plan": ["advise-on-money", "trade-personal-financial-advisor"],
+   "portfolio rebalancing": ["casemark-managing-portfolio-rebalancing"],
+   "explain investment risk": ["advise-on-money"],
+   "retirement planning": ["advise-on-money", "casemark-managing-retirement-planning", "trade-personal-financial-advisor"],
+   "client review meeting": ["anthropics-client-review"]
+  },
+  "trader": {
+   "backtest a trading strategy": ["work-in-markets"],
+   "market risk measure": ["work-in-markets", "casemark-managing-market-risk-limits"],
+   "order book analysis": ["work-in-markets"],
+   "options pricing": ["work-in-markets"]
+  },
+  "actuary": {
+   "price an insurance risk": ["trade-insurance-underwriter"],
+   "claims reserving": ["casemark-analyzing-loss-reserves", "trade-actuary"],
+   "mortality model": ["expert-actuarial-scientist"],
+   "underwriting checklist": ["casemark-managing-underwriting-analysis", "practice-underwriting-narrative"]
+  },
+  "insurance-agent": {
+   "handle an insurance claim": ["trade-insurance-claims-processing-clerk", "practice-claims-triage"],
+   "explain policy coverage": ["practice-insurance-policy-decoder", "trade-insurance-sales-agent"],
+   "detect claim fraud": ["casemark-managing-insurance-fraud-detection"],
+   "coverage gap analysis": ["practice-coverage-gap-analysis"],
+   "first notice of loss": ["practice-claims-triage"]
+  },
+  "banker": {
+   "assess credit risk": ["trade-credit-analyst", "asgard-algo-risk-credit"],
+   "know your customer check": ["run-a-financial-institution-check", "casemark-reviewing-kyc-documentation"],
+   "loan covenant review": ["practice-loan-covenant-review", "casemark-managing-debt-covenant-compliance"],
+   "anti money laundering alert": ["run-a-financial-institution-check", "casemark-managing-fraud-operations-banking", "casemark-aml-compliance-program"]
+  },
+  "buyer": {
+   "request for proposal": ["headcount-procurement-and-sourcing"],
+   "compare supplier bids": ["headcount-procurement-and-sourcing", "practice-supplier-scorecard"],
+   "negotiate with a supplier": ["hodios-prepare-supplier-negotiation", "headcount-procurement-and-sourcing"],
+   "supplier risk assessment": ["headcount-vendor-management", "headcount-procurement-and-sourcing"],
+   "total cost of ownership": ["headcount-procurement-and-sourcing"]
+  },
+  "project-manager": {
+   "project plan": ["specify-and-plan", "headcount-project-delivery", "trade-project-management-specialist"],
+   "risk register": ["practice-risk-register", "savia-command-risk-log"],
+   "status report": ["anthropics-status-report", "savia-skill-weekly-report"],
+   "sprint planning": ["savia-command-sprint-plan", "savia-skill-sprint-management"],
+   "retrospective": ["hodios-run-retrospective", "savia-command-sprint-retro", "journalism-project-retrospective"],
+   "earned value": ["project-controls-evm"],
+   "stakeholder map": ["anthropics-stakeholder-map", "savia-skill-org-stakeholder-mapper", "practice-stakeholder-influence-mapper"],
+   "change request": ["anthropics-change-request", "itil-change-request"]
+  },
+  "product-manager": {
+   "write a product requirements document": ["phuryn-create-prd", "headcount-product-requirements", "savia-command-pbi-prd"],
+   "prioritise a roadmap": ["phuryn-prioritize-features", "anthropics-roadmap-update"],
+   "user interviews": ["designer-interview-script", "practice-user-interview-synthesis"],
+   "product metrics": ["phuryn-metrics-dashboard"],
+   "ab test": ["phuryn-ab-test-analysis", "coreyhaines-ab-testing"],
+   "launch plan": ["coreyhaines-launch", "phuryn-gtm-strategy"],
+   "competitive analysis": ["casemark-analyzing-competitive-landscapes", "practice-competitor-signal-tracker"]
+  },
+  "operations-manager": {
+   "standard operating procedure": ["practice-sop-writer"],
+   "process improvement": ["anthropics-process-optimization"],
+   "capacity planning": ["practice-capacity-planning", "headcount-capacity-and-demand-planning", "anthropics-capacity-plan"],
+   "vendor management": ["headcount-vendor-management", "anthropics-vendor-check"],
+   "business continuity plan": ["trade-business-continuity-planner"]
+  },
+  "administrative": {
+   "write meeting minutes": ["practice-board-minutes", "practice-multi-agency-meeting-minutes"],
+   "manage a calendar": ["trade-executive-administrative-assistant", "organise-an-office"],
+   "draft a formal letter": ["trade-executive-administrative-assistant"],
+   "triage an inbox": ["practice-email-triage", "organise-an-office"],
+   "organise files": ["organise-an-office", "hodios-organize-digital-files"],
+   "process invoices": ["organise-an-office", "trade-executive-administrative-assistant"],
+   "data entry quality": ["practice-data-quality-audit", "trade-data-entry-keyer"]
+  },
+  "executive-assistant": {
+   "prepare a briefing": ["practice-briefing-note"],
+   "plan executive travel": ["trade-executive-administrative-assistant"],
+   "follow up actions": ["trade-executive-administrative-assistant"],
+   "board materials": ["practice-meeting-prep-pack", "practice-annual-meeting-pack"],
+   "expense report": ["trade-executive-administrative-assistant"]
+  },
+  "hr-manager": {
+   "performance review": ["anthropics-performance-review", "hr-performance-review", "hr-performance-management"],
+   "employee onboarding": ["hr-onboarding"],
+   "workplace policy": ["hr-policy-management", "spanish-law-laboral-politica"],
+   "compensation analysis": ["hr-compensation-benefits", "hr-salary-benchmarking", "trade-compensation-benefits-specialist"],
+   "employee engagement survey": ["hr-employee-engagement", "hr-employee-listening"],
+   "workplace investigation": ["hr-conflict-resolution"],
+   "payroll check": ["practice-payroll-eve-check", "anthropics-payroll-prep", "trade-payroll-timekeeping-clerk"]
+  },
+  "recruiter": {
+   "write a job description": ["hr-job-description"],
+   "structured interview": ["hr-interviewing", "talent-interview-pack-builder", "startup-interview-kit"],
+   "source candidates": ["hr-candidate-sourcing", "anthropics-recruiting-pipeline"],
+   "candidate scorecard": ["practice-candidate-scorecard", "hr-candidate-assessment"],
+   "offer negotiation": ["hr-offer-management", "anthropics-draft-offer"]
+  },
+  "job-seeker": {
+   "tailor a cv": ["practice-company-tailored-cv", "practice-career-changer-cv"],
+   "cover letter": ["practice-cover-letter"],
+   "prepare a job interview": ["practice-interview-prep", "practice-informational-interview-prep"],
+   "negotiate salary": ["practice-salary-negotiation"],
+   "career change": ["practice-career-changer-cv", "hr-career-development"]
+  },
+  "sales-representative": {
+   "prepare a sales call": ["practice-discovery-call-prep", "anthropics-call-prep"],
+   "prospect outreach": ["coreyhaines-prospecting", "anthropics-draft-outreach"],
+   "handle objections": ["anthropics-handle-objection", "savia-skill-sales-objection-analyzer"],
+   "sales proposal": ["savia-skill-sales-proposal-writer", "practice-consulting-proposal"],
+   "pipeline review": ["anthropics-pipeline-review", "savia-skill-sales-pipeline-analyst"],
+   "account plan": ["practice-account-plan"]
+  },
+  "marketer": {
+   "marketing plan": ["coreyhaines-marketing-plan"],
+   "campaign brief": ["job-mkt-campaign-brief"],
+   "landing page conversion": ["coreyhaines-cro", "media-landing-page-copy-writer"],
+   "email marketing sequence": ["anthropics-email-sequence", "coreyhaines-emails", "practice-email-campaign"],
+   "analytics and attribution": ["coreyhaines-attribution", "headcount-marketing-analytics", "coreyhaines-analytics"],
+   "customer segmentation": ["phuryn-market-segments", "phuryn-user-segmentation", "asgard-ecom-rfm-analysis"],
+   "brand positioning": ["headcount-positioning-and-messaging", "phuryn-positioning-ideas"]
+  },
+  "seo-specialist": {
+   "technical seo audit": ["coreyhaines-seo-audit"],
+   "keyword research": [],
+   "content cluster": ["coreyhaines-content-strategy"],
+   "schema markup": ["coreyhaines-schema"],
+   "ai search optimisation": ["headcount-ai-search-optimization", "anthropics-seo-ai-visibility", "coreyhaines-ai-seo"]
+  },
+  "social-media-manager": {
+   "social media calendar": ["practice-content-calendar", "anthropics-social-content-engine"],
+   "write social posts": ["coreyhaines-social", "asgard-pr-social-copywriting"],
+   "short video script": ["practice-short-form-script", "media-shorts-script-adapter"],
+   "respond to a community crisis": ["practice-pr-crisis-response"],
+   "influencer brief": ["practice-influencer-brief", "coreyhaines-influencer-marketing"],
+   "analyse social metrics": ["coreyhaines-social"]
+  },
+  "public-relations": {
+   "press release": ["practice-press-release", "coreyhaines-public-relations"],
+   "media crisis statement": ["media-crisis-statement-writer", "journalism-crisis-communications"],
+   "media pitch": ["practice-media-pitch", "coreyhaines-public-relations"],
+   "internal communications": ["media-internal-memo-writer", "savia-skill-company-messaging"],
+   "spokesperson briefing": ["media-spokesperson-briefing-note"]
+  },
+  "market-researcher": {
+   "market sizing": ["phuryn-market-sizing", "k-dense-market-research-reports"],
+   "survey design": ["phuryn-survey-design", "trade-survey-researcher"],
+   "customer interviews synthesis": ["practice-user-interview-synthesis", "anthropics-synthesize-research"],
+   "competitor analysis": ["anthropics-competitive-brief", "coreyhaines-competitor-profiling", "practice-competitor-signal-tracker"],
+   "persona from data": ["phuryn-user-personas"]
+  },
+  "shopkeeper": {
+   "retail merchandising": ["trade-merchandise-displayer"],
+   "stock control in a shop": ["sell-and-serve-at-the-counter", "anthropics-restock"],
+   "shop staff rota": ["optimise-with-a-solver", "restaurant-staff-rota-check"],
+   "customer complaint": ["practice-service-complaint-recovery"],
+   "seasonal promotion": [],
+   "cash book": ["practice-daily-cash-book"]
+  },
+  "ecommerce-manager": {
+   "product page optimisation": ["coreyhaines-cro", "practice-marketplace-listing-optimizer"],
+   "marketplace listing": ["practice-marketplace-listing-optimizer"],
+   "checkout conversion": ["coreyhaines-cro"],
+   "returns management": [],
+   "pricing for online store": ["coreyhaines-pricing", "practice-pricing-strategy"]
+  },
+  "customer-support": {
+   "reply to a customer ticket": ["job-itsup-ticket-reply", "anthropics-ticket-deflector", "trade-customer-service-representative"],
+   "escalate a customer issue": ["anthropics-customer-escalation", "headcount-escalation-management"],
+   "support knowledge base article": ["practice-help-center-article", "anthropics-kb-article"],
+   "support quality scorecard": ["cx-qa-scorecard-design"],
+   "calm an angry customer": ["serve-customers-at-a-counter", "trade-customer-service-representative", "hodios-roleplay-difficult-customer"]
+  },
+  "chef": {
+   "standardise a recipe": ["field-kitchen-consistency-recipe-standardization", "hodios-develop-original-recipe"],
+   "menu engineering": ["restaurant-menu-engineering"],
+   "food cost": ["cost-a-recipe", "restaurant-recipe-costing"],
+   "kitchen food safety log": ["restaurant-food-safety-temperature-logs", "hodios-check-food-safety"],
+   "allergen communication": ["field-service-flow-allergen-communication", "label-a-food-product"],
+   "mise en place plan": ["run-a-kitchen-shift"]
+  },
+  "restaurant-manager": {
+   "open a restaurant": ["run-a-kitchen-shift"],
+   "shift briefing": ["run-a-kitchen-shift"],
+   "restaurant staff schedule": ["restaurant-staff-rota-check"],
+   "menu pricing": ["restaurant-menu-engineering", "cost-a-recipe"],
+   "respond to restaurant reviews": ["restaurant-guest-review-replies", "practice-review-response"],
+   "health inspection preparation": ["practice-health-inspection-prep"]
+  },
+  "bartender": {
+   "cocktail specification": ["trade-bartender", "field-bar-program-cocktail-spec-cards"],
+   "bar inventory": ["trade-bartender"],
+   "responsible alcohol service": ["trade-bartender"],
+   "wine list": ["wine-house-somm", "wine-list-audit"]
+  },
+  "baker": {
+   "baker's percentage and dough formula": ["trade-baker"],
+   "scale a recipe": ["trade-baker", "hodios-convert-recipe-for-appliance"],
+   "sourdough fermentation": ["trade-baker", "hodios-plan-bread-bake-schedule"],
+   "bakery production plan": ["hodios-plan-bread-bake-schedule", "trade-baker"]
+  },
+  "hotel-manager": {
+   "guest journey and service recovery": ["trade-lodging-manager"],
+   "hotel revenue management": ["trade-lodging-manager", "supply-chain-hotel-inventory-management"],
+   "housekeeping plan": ["trade-lodging-manager", "vacationrental-housekeeping-maintenance"],
+   "respond to guest reviews": ["restaurant-guest-review-replies", "practice-review-response"],
+   "hotel operations handover": ["trade-lodging-manager"]
+  },
+  "travel-agent": {
+   "plan a travel itinerary": ["practice-trip-planner", "hodios-plan-multi-city-route", "trade-travel-agent"],
+   "group trip logistics": ["media-travel-logistics-brief", "practice-group-trip-negotiator", "trade-travel-agent"],
+   "flight disruption rights": ["practice-flight-disruption-passenger-notice"],
+   "guided tour script": ["trade-tour-guide"],
+   "accessible travel": ["practice-accessible-travel-planner"]
+  },
+  "event-planner": {
+   "event budget": ["practice-event-budget-plan"],
+   "event run of show": ["practice-event-run-of-show", "practice-company-event-ops"],
+   "event safety plan": ["practice-event-safety-plan"],
+   "vendor brief for an event": ["practice-event-vendor-brief"]
+  },
+  "hairdresser": {
+   "client consultation and patch test": ["trade-hairdresser-cosmetologist", "sell-and-serve-at-the-counter"],
+   "salon booking and no-shows": ["sell-and-serve-at-the-counter"],
+   "hair colour formulation": ["trade-hairdresser-cosmetologist"],
+   "salon hygiene": ["trade-hairdresser-cosmetologist", "sell-and-serve-at-the-counter"],
+   "price salon services": ["sell-and-serve-at-the-counter", "practice-pricing-your-services"]
+  },
+  "cleaner": {
+   "cleaning schedule": ["keep-the-place-clean", "trade-janitor-cleaner"],
+   "chemical safety when cleaning": ["keep-the-place-clean", "job-hkps-chemical-safety-sheet"],
+   "stain removal": ["hodios-remove-stain", "keep-the-place-clean"],
+   "quote a cleaning contract": ["keep-the-place-clean"]
+  },
+  "fitness-trainer": {
+   "design a strength programme": ["train-the-body"],
+   "screen a client before exercise": ["practice-pt-client-intake-summary", "trade-exercise-trainer", "train-the-body"],
+   "progressive overload": ["train-the-body"],
+   "exercise substitution for an injury": ["trade-exercise-trainer", "train-the-body", "trade-athletic-trainer"],
+   "warm-up": []
+  },
+  "sports-coach": {
+   "season plan for a team": ["practice-coaching-season-plan"],
+   "match analysis": ["field-match-intelligence-match-analysis-workflow", "trade-sports-coach"],
+   "sports performance data": ["trade-sports-coach"],
+   "training load": ["train-the-body", "trade-sports-coach"],
+   "coaching cues": ["trade-sports-coach"]
+  },
+  "funeral-director": {
+   "support a bereaved family": ["trade-funeral-home-manager", "trade-funeral-attendant"],
+   "write a eulogy or obituary": ["practice-eulogy-and-obituary-writer", "media-obituary-writer"],
+   "funeral arrangement checklist": ["job-funeral-arrangement-checklist", "trade-funeral-home-manager"]
+  },
+  "pet-care": {
+   "dog training plan": ["care-for-animals", "trade-animal-trainer"],
+   "animal behaviour": ["care-for-animals", "trade-animal-trainer"],
+   "pet care instructions": ["care-for-animals"],
+   "pet first aid": ["care-for-animals"]
+  },
+  "childcare-parent": {
+   "family routine": ["hodios-design-daily-routine", "hodios-coordinate-family-calendar"],
+   "talk to a child about a hard topic": ["hodios-explain-hard-topic-to-child", "hodios-support-anxious-child", "hodios-difficult-conversation-track"],
+   "homework help": ["hodios-help-with-homework"],
+   "family emergency plan": ["practice-family-emergency-plan", "prepare-and-survive"],
+   "screen time agreement": []
+  },
+  "homemaker": {
+   "household budget": ["practice-budget-builder"],
+   "home maintenance calendar": ["practice-home-maintenance-calendar"],
+   "weekly meal plan and groceries": ["hodios-plan-meals-from-grocery-deals", "practice-meal-prep-os", "hodios-plan-mixed-diet-household-meals"],
+   "declutter a home": ["practice-declutter-by-room"],
+   "home safety": ["hodios-childproof-home"]
+  },
+  "lawyer": {
+   "review a contract": ["anthropics-contract-review", "spanish-law-mercantil-revision", "savia-skill-legal-contract-reviewer", "trade-lawyer-contracts"],
+   "legal research memo": ["legal-scholar-legal-research-memo", "legal-scholar-legal-research", "research-with-sources"],
+   "draft a claim": ["spanish-law-procesal-borrador-demanda", "savia-skill-legal-document-drafter", "practice-delay-claim-letter"],
+   "litigation chronology": ["spanish-law-procesal-cronologia", "annona-case-timeline", "media-event-chronology-builder"],
+   "due diligence review": ["casemark-due-diligence-report", "spanish-law-societario-revision-tabular-dd", "trade-lawyer-contracts"],
+   "negotiate clauses": ["trade-lawyer-contracts", "practice-clause-explainer"],
+   "client letter": []
+  },
+  "judge-clerk": {
+   "summarise a case file": ["distill-documents", "media-document-analysis-summary"],
+   "structure a judicial reasoning": ["draft-reasoned-decision", "trade-judicial-law-clerk", "trade-judge"],
+   "evaluate evidence": ["draft-reasoned-decision"],
+   "chronology of facts": ["media-event-chronology-builder", "spanish-law-procesal-cronologia"]
+  },
+  "notary": {
+   "check a deed": ["prepare-a-notarial-act", "spanish-law-inmobiliario-compraventa"],
+   "property registration": ["prepare-a-notarial-act", "spanish-law-inmobiliario-compraventa"],
+   "wills and estates": ["prepare-a-notarial-act"],
+   "verify identity and capacity": ["prepare-a-notarial-act"]
+  },
+  "paralegal": {
+   "organise case documents": ["trade-paralegal", "annona-case-timeline", "spanish-law-procesal-intake-asunto"],
+   "cite legal sources": ["check-law-in-force", "trade-paralegal", "media-source-bibliography-writer"],
+   "contract obligations register": ["practice-counsel-obligations-register", "spanish-law-mercantil-renovaciones"],
+   "document review protocol": ["trade-paralegal"]
+  },
+  "compliance-officer": {
+   "data protection impact assessment": ["spanish-law-privacidad-eipd", "cybersecurity-performing-privacy-impact-assessment", "privacy-gdpr-compliance-audit"],
+   "records of processing": ["spanish-law-proteccion-datos-rat", "privacy-automated-ropa-generation", "privacy-ropa-completeness-audit", "trade-compliance-officer"],
+   "anti money laundering": ["casemark-aml-compliance-program", "run-a-financial-institution-check"],
+   "compliance gap analysis": ["practice-compliance-checklist", "spanish-law-regulatorio-gaps", "savia-command-compliance-matrix"],
+   "whistleblowing": ["casemark-managing-whistleblower-programs", "trade-compliance-officer"],
+   "ai act classification": ["apply-eu-ai-act", "spanish-law-gobernanza-ia-triaje"]
+  },
+  "mediator": {
+   "mediation session": ["mediate-a-dispute", "trade-mediator"],
+   "conflict de-escalation": ["practice-conflict-deescalation", "mediate-a-dispute", "trade-mediator"],
+   "settlement options": ["mediate-a-dispute", "trade-mediator"],
+   "arbitration procedure": ["trade-mediator"]
+  },
+  "public-official": {
+   "write a briefing note": ["practice-briefing-note"],
+   "public procurement": ["run-a-public-procedure", "spanish-law-administrativo-contratacion", "headcount-procurement-and-sourcing"],
+   "administrative resolution": ["run-a-public-procedure", "spanish-law-administrativo-procedimiento", "draft-reasoned-decision"],
+   "plain language in government": ["civic-plain-language-notice-rewriter", "stylebook-govuk", "run-a-public-procedure"],
+   "freedom of information request": ["run-a-public-procedure", "media-foi-data-request"],
+   "public consultation analysis": ["run-a-public-procedure"]
+  },
+  "politician": {
+   "speech writing": ["media-speech-writer"],
+   "policy options paper": ["practice-policy-memo", "nonprofit-policy-analysis"],
+   "community engagement": [],
+   "fact-check a claim": ["practice-fact-check-pass", "journalism-fact-check-workflow"]
+  },
+  "diplomat": {
+   "international negotiation brief": ["headcount-deal-negotiation"],
+   "intercultural communication": [],
+   "humanitarian needs assessment": ["nonprofit-needs-assessment"]
+  },
+  "police-officer": {
+   "incident report": ["run-a-police-procedure", "trade-police-patrol-officer"],
+   "interview a witness": ["run-a-police-procedure", "trade-detective-criminal-investigator", "practice-witness-statement-writer"],
+   "chain of custody": ["run-a-police-procedure"],
+   "digital evidence acquisition": ["run-a-police-procedure", "cybersecurity-performing-cloud-storage-forensic-acquisition", "cybersecurity-performing-endpoint-forensics-investigation"],
+   "crime data analysis": []
+  },
+  "firefighter": {
+   "incident command": ["trade-firefighter", "trade-fire-captain"],
+   "fire risk inspection": ["trade-fire-inspector-investigator"],
+   "wildfire behaviour": ["trade-forest-fire-prevention-specialist", "trade-firefighter"],
+   "emergency drill": ["run-a-tabletop-exercise", "trade-emergency-management-director"]
+  },
+  "military": {
+   "operational planning": [],
+   "after action review": ["hodios-run-retrospective"],
+   "logistics in the field": ["sustain-a-field-exercise", "estimate-field-supplies", "trade-logistics-engineer"],
+   "open source intelligence": []
+  },
+  "security-guard": {
+   "patrol and incident log": ["trade-security-guard"],
+   "access control procedure": ["trade-security-manager"],
+   "conflict de-escalation": ["practice-conflict-deescalation", "trade-security-guard"],
+   "emergency evacuation": ["trade-security-guard", "plan-a-flood-evacuation"]
+  },
+  "emergency-manager": {
+   "hazard and vulnerability assessment": ["trade-emergency-management-director", "practice-hazard-risk-map"],
+   "emergency operations plan": ["trade-emergency-management-director", "run-a-tabletop-exercise", "plan-a-flood-evacuation"],
+   "crisis communication": ["warn-the-public", "journalism-crisis-communications", "media-crisis-statement-writer"],
+   "after action review": ["hodios-run-retrospective"]
+  },
+  "social-worker": {
+   "social assessment": ["practice-social-work-assessment-writeup", "trade-child-family-social-worker", "trade-healthcare-social-worker"],
+   "case notes": ["practice-social-work-case-note"],
+   "safeguarding referral": ["trade-child-family-social-worker"],
+   "benefits eligibility": ["trade-eligibility-interviewer", "trade-healthcare-social-worker", "trade-child-family-social-worker"],
+   "support plan": [],
+   "motivational interviewing": ["counsel-mi"],
+   "community resource map": ["trade-community-health-worker"]
+  },
+  "nonprofit-manager": {
+   "grant application": ["nonprofit-grant-writing", "nonprofit-grant-research", "nonprofit-arts-grant-writing"],
+   "theory of change": ["nonprofit-program-design"],
+   "donor stewardship": ["nonprofit-donor-pipeline", "nonprofit-donor-crm", "practice-donor-update"],
+   "volunteer programme": ["nonprofit-volunteer-management", "savia-command-volunteer-manage"],
+   "impact report": ["practice-impact-report"]
+  },
+  "clergy": {
+   "prepare a sermon": ["prepare-a-ceremony"],
+   "pastoral visit": ["practice-pastoral-visit-notes", "trade-clergy"],
+   "plan a ceremony": ["prepare-a-ceremony"],
+   "volunteer rota": ["practice-volunteer-rota-and-role"]
+  },
+  "journalist": {
+   "investigate a story": ["run-a-newsroom-investigation", "trade-news-journalist"],
+   "fact-check": ["journalism-fact-check-workflow", "practice-fact-check-pass", "media-statistics-fact-checker"],
+   "interview questions": ["media-interview-question-generator", "practice-documentary-interview-plan", "media-interview-question-builder"],
+   "open source verification": ["media-source-verification", "run-a-newsroom-investigation"],
+   "write a news article": ["media-news-article-writer", "trade-news-journalist"],
+   "data journalism": ["journalism-data-journalism", "media-data-story-finder"],
+   "public records request": ["journalism-foia-requests", "media-foi-data-request"]
+  },
+  "writer": {
+   "outline a novel": ["fiction-scene-architecture"],
+   "develop characters": ["fiction-character-card-builder", "fiction-developmental-editor", "media-character-profile-writer"],
+   "edit prose": ["fiction-line-editor", "media-copy-editor"],
+   "overcome generic ai style": ["journalism-ai-writing-detox"],
+   "query letter": [],
+   "worldbuilding": ["write-fiction-worlds"]
+  },
+  "technical-writer": {
+   "api documentation": ["practice-api-docs-writer", "trade-technical-writer"],
+   "user manual": ["ai-course-write-manual", "trade-technical-writer"],
+   "style guide": ["practice-content-style-guide", "media-style-guide-formatter"],
+   "docs information architecture": ["designer-information-architecture", "trade-technical-writer"],
+   "release notes": ["savia-command-sprint-release-notes", "paperclip-release-announcement"]
+  },
+  "translator": {
+   "translate with terminology": ["media-translation-glossary-builder", "trade-translator-interpreter"],
+   "linguistic quality review": ["media-translation-reviewer"],
+   "localise software": ["i18next-localization", "check-localization-coverage"],
+   "subtitle a video": ["practice-subtitle-caption", "media-subtitle-translator"],
+   "interpreting preparation": ["trade-translator-interpreter"]
+  },
+  "editor-publisher": {
+   "developmental edit": ["fiction-developmental-editor", "trade-editor"],
+   "proofread": ["trade-proofreader-copy-marker", "media-copy-editor"],
+   "book metadata and blurb": [],
+   "copy-edit to a style guide": ["media-copy-editor", "media-style-guide-formatter", "fiction-copy-editor"]
+  },
+  "graphic-designer": {
+   "brand guidelines": ["practice-brand-guidelines", "design-a-visual-identity"],
+   "poster or flyer design": ["anthropics-canvas-design", "trade-graphic-designer"],
+   "logo design": ["design-a-visual-identity", "create-vector-graphics", "trade-graphic-designer"],
+   "illustration brief": [],
+   "image generation": ["comfy-generate-image", "orchestra-stable-diffusion-image-generation", "coreyhaines-image"],
+   "typography and layout": ["trade-graphic-designer"]
+  },
+  "ux-designer": {
+   "design a user interface": ["design-interface"],
+   "design system": ["anthropics-design-system", "practice-design-system-generate"],
+   "usability test": ["hodios-write-usability-test-plan", "test-a-prototype-with-people"],
+   "accessibility audit": ["savia-command-a11y-audit", "hodios-audit-mobile-accessibility", "figma-console-accessibility-review"],
+   "wireframe": ["paperclip-wireframe"],
+   "design critique": ["practice-design-critique", "designer-critique-color"]
+  },
+  "industrial-designer": {
+   "design a physical product": ["design-a-handheld-product", "trade-commercial-industrial-designer"],
+   "ergonomics": ["trade-human-factors-engineer", "trade-commercial-industrial-designer"],
+   "design for manufacturing": ["mechanical-dfm-review", "design-a-handheld-product"],
+   "product render": ["blender-rendering", "blender-core"],
+   "prototype": ["design-a-handheld-product", "test-a-prototype-with-people"]
+  },
+  "photographer": {
+   "plan a photo shoot": ["hodios-plan-portrait-shoot", "practice-photo-shot-list"],
+   "photo editing": ["hodios-edit-photo-step-by-step", "cli-anything-gimp"],
+   "photography contract and licence": ["practice-photography-quote-and-licence"],
+   "lighting setup": ["hodios-plan-portrait-shoot"],
+   "organise a photo library": ["practice-photo-library-rescue"]
+  },
+  "video-maker": {
+   "edit a video": ["trade-film-video-editor", "kajisho5-ffmpeg-skill", "blender-video-editing"],
+   "write a screenplay": ["media-scene-writer"],
+   "shot list": ["media-b-roll-shot-list", "practice-photo-shot-list"],
+   "documentary interview": ["practice-documentary-interview-plan", "media-interview-question-generator"],
+   "motion graphics": ["haidrrrry-remotion-motion-graphics", "motion-art-direction", "meng-design-motion-for-shot-transitions"],
+   "colour grading": ["trade-film-video-editor"]
+  },
+  "animator": {
+   "blender modelling": ["blender-hardsurface-modeling", "blender-core"],
+   "character animation": ["gamedev-unity-animation", "scenario-blender-animation", "trade-animator"],
+   "render a 3d scene": ["blender-rendering", "blender-core"],
+   "visual effects": ["trade-special-effects-animator", "meng-create-game-vfx"]
+  },
+  "game-developer": {
+   "game design document": ["plan-a-game"],
+   "game mechanics balance": ["plan-a-game"],
+   "unity or godot programming": ["gamedev-godot-gdscript", "gamedev-godot-animation", "gamedev-godot-csharp"],
+   "level design": ["gamedev-level-design", "plan-a-game"],
+   "game playtest": ["gamedev-web-game-playtest", "meng-test-playable-web-games", "plan-a-game"]
+  },
+  "musician": {
+   "compose music": ["owoevan-dev-music-production", "make-and-produce-music", "trade-music-director-composer"],
+   "mix and master": ["make-and-produce-music", "vocaler-mixing-feedback"],
+   "sheet music notation": ["cli-anything-musescore", "make-and-produce-music"],
+   "music theory": ["vocaler-music-theory-tutor"],
+   "music business and royalties": ["make-and-produce-music", "casemark-structuring-royalty-and-streaming-deals", "trade-musician"],
+   "practice plan": ["practice-deliberate-practice-plan"]
+  },
+  "podcaster": {
+   "produce a podcast": ["create-podcast", "practice-podcast-season-plan"],
+   "edit audio": ["openclaudia-podcast-edit", "cli-anything-audacity", "create-podcast"],
+   "podcast interview": ["media-interview-question-builder", "practice-podcast-episode-outline"],
+   "show notes": ["media-podcast-show-notes-writer"],
+   "text to speech": ["meng-elevenlabs-tts", "create-podcast"]
+  },
+  "performing-artist": {
+   "script analysis for actors": [],
+   "stage production plan": ["trade-producer-director"],
+   "audition preparation": ["trade-actor"],
+   "choreography notes": []
+  },
+  "visual-artist": {
+   "artist statement": ["trade-fine-artist"],
+   "exhibition proposal": ["hodios-plan-art-exhibition"],
+   "art history analysis": ["art-history-researcher"],
+   "price artwork": ["craft-and-make-by-hand", "trade-fine-artist", "trade-craft-artist"]
+  },
+  "linguist": {
+   "corpus analysis": ["expert-computational-linguist"],
+   "phonetic transcription": [],
+   "psycholinguistic experiment": ["expert-psycholinguist"],
+   "language documentation": []
+  },
+  "software-developer": {
+   "debug code": ["debug-root-cause"],
+   "write tests": ["test-first"],
+   "review code": ["review-code", "code-review-skill"],
+   "refactor safely": ["simplify-code", "dzhng-refactor-change"],
+   "design an api": ["design-modules-and-apis"],
+   "write a specification": ["specify-and-plan", "savia-skill-spec-driven-development"],
+   "document code": ["practice-api-docs-writer", "savia-agent-tech-writer"]
+  },
+  "frontend-developer": {
+   "react component": ["savia-agent-frontend-developer", "react-doctor-performance"],
+   "web performance": ["addyosmani-performance-optimization", "copilot-web-performance-investigation"],
+   "responsive layout": ["savia-agent-frontend-developer", "design-interface"],
+   "web accessibility": ["savia-command-a11y-audit", "figma-console-accessibility-review", "savia-agent-frontend-developer"],
+   "frontend testing": ["savia-agent-frontend-test-runner"]
+  },
+  "backend-developer": {
+   "rest api design": ["design-modules-and-apis", "field-api-design-rest-resource-modeling-rpc"],
+   "database schema": ["practice-database-schema-design"],
+   "microservices": ["practice-microservices-decomposition"],
+   "message queues": ["microsoft-azure-servicebus-py"],
+   "authentication": ["cybersecurity-configuring-oauth2-authorization-flow", "cybersecurity-implementing-passwordless-authentication-with-fido2"]
+  },
+  "mobile-developer": {
+   "android app": ["savia-agent-mobile-developer"],
+   "ios swift app": ["savia-agent-mobile-developer"],
+   "mobile testing": ["qa-mobile-testing", "agent-testers-test-mobile-app"],
+   "app store submission": ["practice-app-store-submission-guard", "rork-asc-submission-health"]
+  },
+  "software-architect": {
+   "architecture decision record": ["savia-command-adr-create", "anthropics-architecture"],
+   "domain-driven design": ["design-modules-and-apis"],
+   "system design trade-offs": ["anthropics-architecture", "design-modules-and-apis"],
+   "architecture diagram": ["draw-diagrams", "d2-d2", "savia-agent-diagram-architect"],
+   "legacy migration": ["migrate-and-retire"]
+  },
+  "devops-engineer": {
+   "ci cd pipeline": ["addyosmani-ci-cd-and-automation", "qa-ci-cd-integration", "google-cicd-pipeline-design"],
+   "kubernetes": ["operate-kubernetes", "k8s-cluster-review"],
+   "infrastructure as code": ["hashicorp-terraform-style-guide", "savia-agent-terraform-developer", "hashicorp-terraform-test"],
+   "incident response": ["respond-and-learn-from-incidents", "itil-incident", "sre-security-incident-response"],
+   "service level objectives": ["sre-sli-slo-design", "sre-alerting-on-slos", "google-cloud-slo-alert-configuration"],
+   "observability": ["instrument-and-operate", "sre-monitoring-observability"]
+  },
+  "cloud-engineer": {
+   "azure architecture": ["microsoft-cloud-solution-architect", "copilot-azure-well-architected-review", "copilot-azure-architecture-autopilot"],
+   "aws architecture": ["copilot-aws-well-architected-review", "aws-cdk"],
+   "google cloud": ["google-cloud-operator"],
+   "cloud cost optimisation": ["google-cloud-waf-cost-optimization", "microsoft-cost-optimization"],
+   "cloud security": ["cybersecurity-implementing-cloud-security-posture-management", "defense-cloud-audit", "google-cloud-waf-security"]
+  },
+  "sysadmin": {
+   "linux server administration": ["headcount-systems-administration", "trade-network-systems-administrator"],
+   "network troubleshooting": ["diagnose-network", "headcount-network-administration", "trade-network-systems-administrator"],
+   "backup and restore": ["recover-service", "headcount-backup-and-recovery"],
+   "windows active directory": ["cybersecurity-configuring-active-directory-tiered-model", "cybersecurity-auditing-azure-active-directory-configuration", "cybersecurity-performing-active-directory-vulnerability-assessment"],
+   "patch management": ["cybersecurity-implementing-patch-management-workflow", "headcount-systems-administration"]
+  },
+  "it-support": {
+   "diagnose a computer problem": ["trade-computer-user-support-specialist", "diagnose-network"],
+   "reset access safely": [],
+   "write a support article": ["practice-help-center-article", "trade-technical-writer"],
+   "hardware repair": ["trade-computer-atm-office-machine-repairer"],
+   "ticket triage": ["anthropics-ticket-triage"]
+  },
+  "database-administrator": {
+   "query optimisation": ["practice-sql-optimizer", "copilot-postgresql-optimization", "trade-database-administrator"],
+   "database migration": ["practice-database-migration-plan", "headcount-data-migration", "trade-database-administrator"],
+   "postgres tuning": ["copilot-postgresql-optimization", "supabase-postgres-best-practices"],
+   "database backup": ["recover-service", "trade-database-administrator"]
+  },
+  "data-analyst": {
+   "sql query": ["anthropics-sql-queries", "phuryn-sql-queries", "query-table"],
+   "clean data": ["practice-data-cleaning-pass", "anthropics-clean-data-xls"],
+   "dashboard": ["phuryn-metrics-dashboard"],
+   "exploratory data analysis": ["anthropics-explore-data", "k-dense-exploratory-data-analysis"],
+   "explain data to executives": ["savia-skill-executive-reporting", "anthropics-analyze"],
+   "spreadsheet analysis": ["anthropics-audit-xls", "k-dense-exploratory-data-analysis"]
+  },
+  "data-scientist": {
+   "machine learning model": ["k-dense-scikit-learn"],
+   "feature engineering": ["skforecast-feature-engineering", "matlab-engineer-tabular-features"],
+   "experiment design": ["practice-experiment-designer", "k-dense-experimental-design"],
+   "causal inference": ["asgard-stat-causal-inference", "causalpy-choosing-causalpy-methods"],
+   "model evaluation": ["compare-and-validate-models", "orchestra-evaluating-code-models"]
+  },
+  "data-engineer": {
+   "data pipeline": ["headcount-data-engineering", "sre-data-pipelines"],
+   "dbt model": ["practice-dbt-model-spec", "testland-dbt-testing"],
+   "streaming data": ["headcount-data-engineering", "aws-managing-amazon-kinesis-data-streams"],
+   "data quality tests": ["practice-data-quality-checks", "headcount-data-engineering"],
+   "data lakehouse": ["copilot-fabric-lakehouse", "headcount-data-engineering"]
+  },
+  "ml-engineer": {
+   "fine-tune a language model": ["train-models", "microsoft-finetuning"],
+   "serve model inference": ["serve-models", "google-gke-inference"],
+   "retrieval augmented generation": ["evaluate-knowledge-retrieval", "neuron-ai-neuron-rag"],
+   "evaluate llm": ["compare-and-validate-models", "orchestra-evaluating-llms-harness", "llmobs-compare-llm-models"],
+   "prompt engineering": ["agentailor-agent-prompt-engineering"],
+   "agent design": ["design-agent-harness", "build-execution-kernel"]
+  },
+  "agent-engineer": {
+   "design an agent harness": ["design-agent-harness", "mini-harness", "evolve-harness"],
+   "agent memory": ["build-agent-memory", "memory-with-approval"],
+   "mcp server": ["fastmcp-server", "savia-command-mcp-server"],
+   "agent evaluation": ["evaluate-agents"],
+   "agent guardrails": ["gate-outside-the-model", "cybersecurity-implementing-llm-guardrails-for-security", "llmobs-add-llm-guardrails"],
+   "multi-agent orchestration": ["orchestrate-agents", "orchestra-crewai-multi-agent"],
+   "deploy ai at a customer": []
+  },
+  "qa-engineer": {
+   "test strategy": ["qa-test-strategy", "qa-risk-based-testing"],
+   "exploratory testing": ["qa-exploratory-testing", "exploratory-explore-software", "find-failures-by-diversity"],
+   "test automation with playwright": ["qa-playwright-automation", "microsoft-playwright-cli", "agent-testers-test-site"],
+   "performance testing": ["qa-performance-testing"],
+   "regression selection": ["savia-command-qa-regression-plan", "agile-v-regression-selection-agent", "triage-and-prevent-regressions"],
+   "bug report": ["qa-bug-reproduction", "exploratory-report-bugs"]
+  },
+  "security-analyst": {
+   "triage a security alert": ["cybersecurity-triaging-security-incident", "google-secops-triage", "cybersecurity-triaging-security-alerts-in-splunk"],
+   "hunt for threats": ["defense-threat-hunting", "google-secops-hunt"],
+   "write a sigma rule": ["defense-siem-detection"],
+   "investigate phishing": ["cybersecurity-investigating-phishing-email-incident", "cybersecurity-analyzing-email-headers-for-phishing-investigation"],
+   "respond to ransomware": ["defense-incident-triage", "cybersecurity-detecting-ransomware-encryption-behavior"],
+   "analyse logs in a siem": ["cybersecurity-implementing-siem-use-cases-for-detection", "cybersecurity-analyzing-windows-event-logs-in-splunk"],
+   "threat intelligence report": ["cybersecurity-analyzing-threat-intelligence-feeds", "cybersecurity-analyzing-threat-landscape-with-misp", "cybersecurity-analyzing-threat-actor-ttps-with-mitre-attack"]
+  },
+  "penetration-tester": {
+   "web application penetration test": ["savia-skill-pentesting", "usap-web-app-pentest", "trade-penetration-tester"],
+   "active directory assessment": ["cybersecurity-performing-active-directory-vulnerability-assessment"],
+   "api security test": ["cybersecurity-implementing-api-security-testing-with-42crunch", "usap-web-app-pentest", "savia-skill-pentesting"],
+   "cloud penetration test": ["savia-skill-pentesting", "trade-penetration-tester"],
+   "write a pentest report": ["practice-pentest-report"],
+   "scope and rules of engagement": ["trade-penetration-tester"]
+  },
+  "security-engineer": {
+   "threat model": ["defense-threat-modeling", "savia-command-threat-model", "cybersecurity-implementing-threat-modeling-with-mitre-attack"],
+   "secure code review": ["review-security"],
+   "cloud hardening": ["cybersecurity-auditing-cloud-with-cis-benchmarks", "google-cloud-waf-security"],
+   "secrets management": ["varlock-varlock", "cybersecurity-implementing-delinea-secret-server-for-pam"],
+   "zero trust": ["cybersecurity-implementing-identity-verification-for-zero-trust", "cybersecurity-configuring-microsegmentation-for-zero-trust"],
+   "software supply chain security": ["cybersecurity-analyzing-sbom-for-supply-chain-vulnerabilities", "cybersecurity-implementing-supply-chain-security-with-in-toto", "defense-agent-supply-chain-audit"],
+   "post-quantum cryptography migration": ["factory-migrate-post-quantum", "dep-scan-depscan-crypto"]
+  },
+  "forensic-analyst": {
+   "memory forensics": ["cybersecurity-analyzing-memory-dumps-with-volatility", "cybersecurity-performing-memory-forensics-with-volatility3"],
+   "disk forensics": ["cybersecurity-performing-disk-forensics-investigation", "cybersecurity-analyzing-disk-image-with-autopsy", "defense-disk-forensics"],
+   "reverse engineer malware": ["cybersecurity-analyzing-golang-malware-with-ghidra", "cybersecurity-analyzing-linux-elf-malware"],
+   "mobile forensics": ["cybersecurity-performing-mobile-device-forensics-with-cellebrite", "cybersecurity-performing-sqlite-database-forensics"],
+   "timeline reconstruction": ["defense-disk-forensics", "cybersecurity-performing-disk-forensics-investigation"]
+  },
+  "security-manager": {
+   "iso 27001 implementation": ["cybersecurity-implementing-iso-27001-information-security-management"],
+   "security risk register": ["practice-risk-register", "savia-command-risk-log"],
+   "nis2 compliance": ["grc-nis2", "savia-command-compliance-matrix"],
+   "security awareness programme": ["cybersecurity-implementing-anti-phishing-training-program"],
+   "tabletop exercise": ["run-a-tabletop-exercise"],
+   "vendor security assessment": ["practice-vendor-security-review", "anthropics-vendor-review"]
+  },
+  "industrial-security": {
+   "ics scada security": ["cybersecurity-detecting-attacks-on-scada-systems", "cybersecurity-performing-scada-hmi-security-assessment", "cybersecurity-performing-ot-network-security-assessment"],
+   "ot network segmentation": ["cybersecurity-implementing-network-segmentation-for-ot", "cybersecurity-implementing-purdue-model-network-segmentation", "cybersecurity-performing-ot-network-security-assessment"],
+   "iec 62443": ["cybersecurity-implementing-iec-62443-security-zones", "cybersecurity-implementing-conduit-security-for-ot-remote-access"],
+   "plc security": ["cybersecurity-performing-ot-network-security-assessment", "cybersecurity-performing-ot-vulnerability-assessment-with-claroty"]
+  },
+  "cto": {
+   "technology strategy": ["analytic-wardley-map-drafting"],
+   "engineering team metrics": [],
+   "technical debt": ["practice-technical-debt-register", "savia-command-debt-prioritize", "savia-command-debt-analyze"],
+   "hire engineers": ["practice-engineering-hiring-rubric", "hr-interviewing"],
+   "one-on-one meetings": ["hodios-prepare-for-one-on-one", "manage-people"],
+   "build versus buy": ["analytic-wardley-map-drafting", "analytic-evolution-stage"]
+  },
+  "blockchain-developer": {
+   "smart contract audit": ["cybersecurity-auditing-foundry-smart-contract-security", "cybersecurity-analyzing-ethereum-smart-contract-vulnerabilities"],
+   "solidity development": ["cybersecurity-auditing-foundry-smart-contract-security"],
+   "defi risk": []
+  },
+  "erp-consultant": {
+   "requirements elicitation": ["clarify-before-building"],
+   "process mapping": ["headcount-process-design"],
+   "crm configuration": ["frappe-crm-crm-setup"],
+   "low-code automation": ["n8n-architect"],
+   "data migration": ["headcount-data-migration", "practice-database-migration-plan"]
+  },
+  "quantum-engineer": {
+   "quantum circuit": ["k-dense-qiskit", "k-dense-cirq", "k-dense-pennylane"],
+   "quantum error correction": ["k-dense-qiskit"],
+   "quantum algorithm": ["k-dense-qiskit", "k-dense-pennylane", "nvidia-cudaq-algorithms"]
+  }
+ }
+}

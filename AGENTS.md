@@ -14,7 +14,8 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `capabilities/…/tool.py` | Programs that answer without a model. `search --kind tool`; prefer them to reading and reasoning |
 | `map/taxonomy.json` | Domains, subdomains and the rules that place each identifier |
 | `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
-| `map/professions.json` | Trades, their names in English and Spanish and the jobs they ask for. Edited by hand; the ranking is generated |
+| `map/professions.json` | Trades, their names in English and Spanish and the jobs they ask for. Edited by hand |
+| `map/serves.json` | What serves each of those jobs, chosen by reading the candidates. Edited by hand; the ranking is generated |
 | `map/ontology.json` | Node types and allowed relations of the graph |
 | `map/self.json` | Portrait of the catalogue: organs, uses and promises, each with its test. The build fails if it no longer matches the code |
 | `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |
@@ -43,7 +44,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 ## Before finishing
 
 ```bash
-pip install -r requirements-build.txt
+pip install -r requirements.txt
 python tools/catalog.py index
 python tests/run.py
 ```
