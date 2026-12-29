@@ -177,6 +177,8 @@ What is not under an open licence is labelled `LicenseRef-…`. Approving its so
 
 The catalogue guarantees that external text is, byte for byte, that of the stated commit. **It does not guarantee that it is correct or safe.** It went through an automatic filter, and nobody has read all of it. The Capabilities written here have not been measured either: their evidence is `not_evaluated`.
 
+**A text that turns out to be dangerous is withdrawn.** It is written down in [`withdrawals.json`](../withdrawals.json) with the reason and where it can be checked. From then on it is not found, loading it says why, and whoever had it active is told to leave it. The first one, on 29 December 2026, taught beginners to pick wild garlic by its smell without naming the autumn crocus and the lily of the valley, which look like it and can kill. A reader found it: if you see another, [open an issue](https://github.com/gonzalezpazmonica/open-capability-catalog/issues).
+
 Several methods from Savia Labs rest on small experiments or synthetic data; where it matters, the text says so.
 
 Those on law, tax, people, electricity, robots and security carry their own notice when loaded. Spanish tax ones come from a source with official links, but many are not signed by an accountant. Legal ones may miss recent case law.
