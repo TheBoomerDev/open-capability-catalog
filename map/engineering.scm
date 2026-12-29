@@ -1,5 +1,5 @@
 # Engineering
-> 5d865d2d681d | 655 Capabilities | entry points only; `map engineering/<subdomain>` lists the rest
+> 5168a61048a4 | 656 Capabilities | entry points only; `map engineering/<subdomain>` lists the rest
 
 ## engineering/electronics (81) — Electronics and boards
 design-electronic-circuit — Takes an idea to schematic, components, board and test, with calculated margins, datasheets and verification…
@@ -26,7 +26,7 @@ program-robots — Develops control, perception and tasks for robots, starting i
 ## engineering/simulation (66) — Industrial simulation and signals
 acquire-signals-and-telemetry — Designs sensor readings and industrial telemetry with units, quality, calibration and time, without turning…
 ## engineering/civil (32) — Civil and structural
-## engineering/industrial (143) — Manufacturing and quality
+## engineering/industrial (144) — Manufacturing and quality
 troubleshoot-a-process-unit — Finds why a distillation column, reactor, exchanger or other unit of a plant has lost purity, yield or…
 write-a-maintenance-procedure — Writes or reviews the procedure for maintaining equipment whose failure matters (nuclear, chemical,…
 ## engineering/materials (23) — Materials and metallurgy

@@ -26,7 +26,7 @@ Coverage says which lines run. A mutant says whether anyone would notice they ar
 
 ## Prioritise
 
-Authorisation, money, input validation, deletion, concurrency and restore. For security controls, the most useful mutant is removing the control: if nothing fails, it was not tested.
+In a large code base, start with the functions that are at once **branched and hardly covered**: each change there is a guess. Then, by what they protect: Authorisation, money, input validation, deletion, concurrency and restore. For security controls, the most useful mutant is removing the control: if nothing fails, it was not tested.
 
 ## Traps
 

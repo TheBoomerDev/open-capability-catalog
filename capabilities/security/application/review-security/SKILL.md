@@ -45,6 +45,6 @@ Models tend to see flaws and exaggerate their severity. A dangerous pattern is a
 
 ## 4. Report and look for siblings
 
-For each confirmed one: who attacks, steps, effect, `file:line`, minimal fix and a test that blocks it. Look for the same cause in the rest of the code. List what you did not review: silence is read as approval.
+For each confirmed one: who attacks, steps, effect, `file:line`, minimal fix and a test that blocks it. Severity goes **on the scale of whoever owns the system**. If they have none, say who can do what and with which harm, and let them rank it: an invented scale looks like a decision that nobody took. Look for the same cause in the rest of the code. List what you did not review: silence is read as approval.
 
 Do not publish an unfixed flaw or include real secrets in the report.

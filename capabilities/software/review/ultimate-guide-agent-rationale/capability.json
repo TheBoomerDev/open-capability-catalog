@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "FlorianBruniaux",
+ "id": "ultimate-guide-agent-rationale",
+ "version": "1.0.0",
+ "name": "agent-rationale",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+  "commit": "4b938e776bad3e961f0d922df22465f2632176a9",
+  "path": "examples/skills/agent-rationale/SKILL.md"
+ },
+ "family": {
+  "purpose": "Record why each hunk of an agent-written commit looks the way it does (intent, rejected alternative, risk, evidence, open question) in git notes under refs/notes/rationale, anchored by hunk hash, so a reviewer can read it beside the diff and see when a note went stale. Use after committing agent-written code that a human will review. Not for commit messages, PR descriptions or AI attribution metrics.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for commit messages, PR descriptions or AI attribution metrics."
+  ]
+ },
+ "semantics": [
+  "examples/skills/agent-rationale/SKILL.md"
+ ],
+ "procedure": [
+  "examples/skills/agent-rationale/SKILL.md"
+ ],
+ "judgment": [
+  "examples/skills/agent-rationale/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "examples/skills/agent-rationale/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "examples/skills/agent-rationale/SKILL.md"
+ }
+}

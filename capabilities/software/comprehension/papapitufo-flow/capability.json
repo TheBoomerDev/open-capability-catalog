@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "papapitufo",
+ "id": "papapitufo-flow",
+ "version": "1.0.0",
+ "name": "flow",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/papapitufo/atlas",
+  "commit": "5a78bc12acae1819afd3a2b26f15be842b8e0a86",
+  "path": "skills/flow/SKILL.md"
+ },
+ "family": {
+  "purpose": "Draw one path through the code (a request, a turn, a job, a sync) as a step-by-step node graph, built from a real example and published as a private interactive page. Boxes are stages with their function bodies; numbered arrows are the calls and replies in order, each opening the payload it carries; arrow keys step through with the data moving. Use when the user types /flow, asks how a module or feature works end to end, asks to \"show me the flow\", \"trace what happens when…\", \"walk me through a request/turn/job\", or wants an existing flow refreshed after code changes.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/flow/SKILL.md"
+ ],
+ "procedure": [
+  "skills/flow/SKILL.md"
+ ],
+ "judgment": [
+  "skills/flow/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/flow/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/flow/SKILL.md"
+ }
+}

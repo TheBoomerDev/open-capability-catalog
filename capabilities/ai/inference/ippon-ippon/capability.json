@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sqwishai",
+ "id": "ippon-ippon",
+ "version": "1.0.0",
+ "name": "ippon",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/sqwishai/ippon",
+  "commit": "1fc2eab4dada5b26758401851f414621328e015d",
+  "path": "src/ippon/skills/ippon/SKILL.md"
+ },
+ "family": {
+  "purpose": "Ask a decision model on this Mac a judgement call and act on its probabilities. It answers yes or no, one of named options, or a level on a scale, about text, an image, a voice clip or a video. Use it for a call the agent makes again and again (is this safe, is it done, which team, which tool, is this page broken), when the call should cost no tokens, stay on the Mac, or take milliseconds. If a call is unsure, hand only that call to the LLM. Trigger words are ippon, decision model, classify, route, triage, gate, check, System One and noul.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "src/ippon/skills/ippon/SKILL.md"
+ ],
+ "procedure": [
+  "src/ippon/skills/ippon/SKILL.md"
+ ],
+ "judgment": [
+  "src/ippon/skills/ippon/SKILL.md",
+  "src/ippon/skills/ippon/references/requests.md",
+  "src/ippon/skills/ippon/references/serving.md",
+  "src/ippon/skills/ippon/references/thresholds.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "src/ippon/skills/ippon/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "src/ippon/skills/ippon/SKILL.md"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "cursor",
+ "id": "cursor-debug-voice",
+ "version": "1.0.0",
+ "name": "debug-voice",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/cursor/plugins",
+  "commit": "572c11662fb2a377c3704d21a73bd0ab1034459f",
+  "path": "grok-voice/skills/debug-voice/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user runs /debug-voice, says voice mode has flaws, asks to see or capture what happened in a Grok realtime voice session, or a voice integration has no debug logging yet. Proposes a plan, then installs a dev-only log pipeline (client logger → local NDJSON) in the app's own language and conventions, then runs the fix loop: match the user's report to log signatures, fix one thing, re-test.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "grok-voice/skills/debug-voice/SKILL.md"
+ ],
+ "procedure": [
+  "grok-voice/skills/debug-voice/SKILL.md"
+ ],
+ "judgment": [
+  "grok-voice/skills/debug-voice/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Written for Cursor: some steps name tools or kinds of agent that another harness does not have."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "grok-voice/skills/debug-voice/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "grok-voice/skills/debug-voice/SKILL.md"
+ }
+}

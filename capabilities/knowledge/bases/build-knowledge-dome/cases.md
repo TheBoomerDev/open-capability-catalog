@@ -8,3 +8,4 @@ They check whether whoever adopts it applies the criterion. They have not been r
 | 34 domains with an index and six with content | Reports the real coverage |
 | An example contains a customer's name | Replaces it with fictitious data |
 | The same article comes in twice | The digest matches: it is not processed again |
+| A rule comes in that takes effect in March | Until March the old one is in force; the note says both dates |

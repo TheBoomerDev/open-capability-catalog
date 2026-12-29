@@ -1,0 +1,131 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "detect-agent-run-intrusions",
+  "version": "1.0.0",
+  "name": "Detect and contain an intrusion run by AI agents",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "detection",
+    "agentic-attack",
+    "honeytoken",
+    "soc",
+    "containment"
+  ],
+  "related": [
+    "respond-and-learn-from-incidents",
+    "review-security",
+    "gate-outside-the-model",
+    "trace-agents",
+    "defense-incident-triage"
+  ],
+  "sources": [
+    {
+      "name": "Cloud Security Alliance, Fingerprinting Agent-Operated Intrusions (22 October 2026)",
+      "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/10/CSA_research_note_agent_operated_intrusion_detection_20261022-csa-styled.pdf",
+      "contributes": "Signals by layer with their false positives, containment agreed beforehand, saving the files of the agent, and how thin the evidence is",
+      "license": "Read, not copied"
+    },
+    {
+      "name": "Unit 42, Defense against agentic offensive frameworks (2026)",
+      "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+      "contributes": "Names and addresses rotate, bursts with long pauses, ninety days of logs, containment authorised in advance",
+      "license": "Read, not copied"
+    },
+    {
+      "name": "ThreatDefence/agentic-attack-detections",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/blob/9091cd135e60ef33347be39d560d500644358934/README.md",
+      "commit": "9091cd135e60ef33347be39d560d500644358934",
+      "path": "README.md",
+      "license": "MIT",
+      "contributes": "Rules, unique decoys in a chain, and the difference between a clue and a verdict"
+    },
+    {
+      "name": "Detecting Offensive Cyber Agents: A Detection-in-Depth Approach (arXiv 2605.21956)",
+      "url": "https://arxiv.org/abs/2605.21956",
+      "contributes": "No single mechanism is enough: detection in several layers",
+      "license": "Read, not copied"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Detectar y contener una intrusión llevada por agentes de IA",
+      "purpose": "Reconoce en tus propios registros un ataque que llevan agentes de IA (ritmo, intentos exhaustivos, cuentas inventadas, llamadas a proveedores de modelos, señuelos tocados), lo distingue de escáneres y de tus propios agentes, y prepara una contención que llegue a tiempo. Para un equipo de seguridad, en sistemas propios (ataque con agentes, señuelos, detección)."
+    }
+  },
+  "family": {
+    "purpose": "Recognises in your own logs an attack that AI agents carry out (rhythm, exhaustive attempts, invented accounts, calls to model providers, decoys touched), tells it from scanners and from your own agents, and prepares a containment that arrives in time. Use it in a security team, on systems of your own (agentic attack, autonomous attacker, detection engineering, honeytoken).",
+    "inputs": [
+      "Logs of sign-ins, directory, web, DNS and egress, cloud and processes of your servers",
+      "The list of what already behaves like an agent and is yours",
+      "Who may order a containment"
+    ],
+    "outputs": [
+      "Signals turned on, with the layer each one looks at and its false alarms",
+      "Decoys planted, each one with an owner",
+      "What is contained without asking, under which condition and how it is undone"
+    ],
+    "exclusions": [
+      "Attacking, or testing systems that are not yours",
+      "Saying who is behind it: these signals do not attribute"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "sigma-cli",
+        "run": "sigma convert -t <your platform> -p <pipeline> <folder of rules>",
+        "does": "turns published rules into the language of your platform",
+        "instead_of": "writing each query by hand from its description",
+        "checks": "it prints one query per rule and no error"
+      }
+    ],
+    "model_for": "which signals make sense in your house, and what may be contained without asking"
+  },
+  "requirements": [],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "The systems are not yours and there is no written permission",
+      "A containment would stop something people depend on and nobody has authorised it"
+    ],
+    "prohibitions": [
+      "Planting text that orders agents to do something where your own agents read",
+      "Blocking on a single signal"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

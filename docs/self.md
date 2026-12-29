@@ -65,6 +65,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
+| growth | The licence that counts is the closest to the skill, and one that is not open is never taken for open | `test_licences.test_a_file_that_is_not_open_is_never_taken_for_open` |
 | growth | What an author changes is brought as a proposal, with what deserves a look first, and approved by whoever merges it | `test_refresh.test_it_is_brought_as_a_proposal` |
 | growth | The scan of GitHub gives each repository a reason, finds the author behind a copy and approves nothing | `test_scan.test_a_copy_belongs_to_its_author` |
 | growth | A publisher that signs its skills is taken at its signature, or not taken | `test_signatures.test_a_changed_file_is_not_signed` |

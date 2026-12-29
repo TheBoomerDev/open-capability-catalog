@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "githubnext",
+ "id": "pdd-pal-proving",
+ "version": "1.0.0",
+ "name": "pal-proving",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/githubnext/pdd-kit",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "path": "apps/skills/core/pal-proving/SKILL.md"
+ },
+ "family": {
+  "purpose": "The PAL annotation language for proving C with F* and Pulse: which annotation (_array, _out, _nullable, _plain...), struct _refine invariants, loop _invariant and break, _ghost_stmt and _include_pulse helpers, existentials, and tracing an F* error in PAL's generated Func_*.fst back to the C. Use for how to write or fix a PAL annotation or why a PAL proof is stuck; pulse-c holds pdd-kit's C workflow.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/pal-proving/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/pal-proving/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/pal-proving/SKILL.md",
+  "apps/skills/core/pal-proving/references/stuck-proofs.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A proof is about the specification that was written, not about what was meant. Have the specification read by whoever knows the problem."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/pal-proving/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/pal-proving/SKILL.md"
+ }
+}

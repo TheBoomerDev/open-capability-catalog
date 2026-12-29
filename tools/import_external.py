@@ -5,7 +5,8 @@ The catalogue keeps the declaration, the commit and the digest of each file. The
 repository: the client downloads it when the Capability is loaded and checks the digests.
 Reads Git blobs, so the result does not depend on local configuration. Runs nothing.
 
-  python tools/import_external.py --sources DIR     # DIR/<owner>+<repository>
+  python tools/import_external.py --sources DIR                 # DIR/<owner>+<repository>
+  python tools/import_external.py --sources DIR --only a/b c/d  # only those; the rest stays as it is
 """
 import argparse, collections, hashlib, json, os, posixpath, re, shutil, subprocess, sys
 from pathlib import Path
@@ -172,6 +173,17 @@ def inspect(repo, paths, reviewed):
     return files, texts, downloads
 
 
+def nearest_licence(repo, path):
+    """The licence file closest to the skill, going up: a folder may be under other terms than the rest of its repository."""
+    folder = posixpath.dirname(path)
+    files = sorted(p for p, x in repo.tree.items() if x[0] in ("100644", "100755") and re.match(r"(licen[sc]e|copying)", posixpath.basename(p), re.I))
+    while True:
+        found = next((p for p in files if posixpath.dirname(p) == folder), None)
+        if found or not folder:
+            return found
+        folder = posixpath.dirname(folder)
+
+
 def exclusions(desc):
     sentences = re.split(r"(?<=[.!?])\s+", desc)
     return [f.strip() for f in sentences if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
@@ -224,7 +236,6 @@ def build(repo_name, s, folder, reviewed):
     decls, rejections = {}, []
     prov = s.get("prefix") or PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
     repo = Repository(folder, s["commit"])
-    repo_license = next((p for p in sorted(repo.tree) if "/" not in p and re.match(r"(licen[sc]e|copying)", p, re.I)), None)
     m = {"repository": f"https://github.com/{repo_name}", "commit": s["commit"], "files": {}, "skills": {}}
     ids, cited, by_name = {}, {}, {}
     for name, path in s["skills"].items():
@@ -247,7 +258,7 @@ def build(repo_name, s, folder, reviewed):
             base = posixpath.dirname(path)
             out = out + tuple(sorted({posixpath.relpath(p, base) for p in dropped if not p.endswith(".sig")})[:4])
             terms = s.get("terms", {})  # a source whose texts do not follow the licence at its root
-            lic = terms.get("file") or next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
+            lic = terms.get("file") or nearest_licence(repo, path)
             if not lic:
                 raise Rejection("no licence file")
             paths |= {lic} | {p for p in repo.tree if "/" not in p and re.match(r"(notice|third_party)", p, re.I)}
@@ -322,8 +333,12 @@ def approved_texts():
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--sources", required=True)
-    sources = Path(a.parse_args().sources)
+    a.add_argument("--only", nargs="+", metavar="OWNER/REPOSITORY")
+    o = a.parse_args()
+    sources = Path(o.sources)
     sel, rejections, reviewed = json.loads(SELECTION.read_text("utf-8")), [], approved_texts()
+    if o.only:
+        sel = {name: sel[name] for name in o.only}
     decls, manifests = {}, {}
     for repo_name, s in sorted(sel.items()):
         manifests[repo_name], more, no = build(repo_name, s, sources / repo_name.replace("/", "+"), reviewed)
@@ -332,10 +347,13 @@ def main():
     if rejections:
         sys.exit("Rejected; fix the selection:\n  " + "\n  ".join(rejections))
     where = {cid: place(cid) for cid in decls}  # fail here, before deleting anything
+    mine = {name.replace("/", "+") for name in sel}
     for f in list(OUTPUT.glob("*/*/*/remote.json")):
-        shutil.rmtree(f.parent)
+        if not o.only or json.loads(f.read_text("utf-8"))["source"] in mine:
+            shutil.rmtree(f.parent)
     for f in (ROOT / "sources").glob("*+*.json"):
-        f.unlink()
+        if not o.only or f.stem in mine:
+            f.unlink()
     for repo_name, m in manifests.items():
         write(repo_name, m, decls, where)
     print(f"{len(decls)} imported from {len(manifests)} repositories. ", dict(collections.Counter(d["license"] for d in decls.values())))

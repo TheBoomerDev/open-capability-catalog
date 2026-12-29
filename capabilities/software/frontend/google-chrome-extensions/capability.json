@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "GoogleChrome",
+ "id": "google-chrome-extensions",
+ "version": "1.0.0",
+ "name": "chrome-extensions",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/GoogleChrome/modern-web-guidance",
+  "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+  "path": "skills/chrome-extensions/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build and publish Chrome Extensions using Manifest V3 best practices. Use this skill whenever the user asks to create, modify, debug, or understand Chrome browser extensions, add-ons, or anything involving the Chrome Extensions API. Trigger on mentions of: 'Chrome extension', 'browser extension', 'manifest.json', 'content script', 'service worker' (in browser context), 'popup' (in browser extension context), 'side panel', 'chrome.* API', 'declarativeNetRequest', 'omnibox', 'context menu' (in extension context), 'userScripts', 'user script', 'script manager', or any request to build functionality that integrates with the Chrome browser UI. Also trigger for publishing to the Chrome Web Store: 'publish extension', preparing an extension for publishing, responding to a review rejection, writing permission justifications, or drafting a privacy policy.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/chrome-extensions/SKILL.md"
+ ],
+ "procedure": [
+  "skills/chrome-extensions/SKILL.md"
+ ],
+ "judgment": [
+  "skills/chrome-extensions/SKILL.md",
+  "skills/chrome-extensions/references/extensions/api-calling.md",
+  "skills/chrome-extensions/references/extensions/auth-identity.md",
+  "skills/chrome-extensions/references/extensions/content-scripts.md",
+  "skills/chrome-extensions/references/extensions/context-menus.md",
+  "skills/chrome-extensions/references/extensions/csp-sandbox.md",
+  "skills/chrome-extensions/references/extensions/declarative-net-request.md",
+  "skills/chrome-extensions/references/extensions/devtools.md",
+  "skills/chrome-extensions/references/extensions/icons.md",
+  "skills/chrome-extensions/references/extensions/media-capture.md",
+  "skills/chrome-extensions/references/extensions/message-passing.md",
+  "skills/chrome-extensions/references/extensions/omnibox.md",
+  "skills/chrome-extensions/references/extensions/permissions.md",
+  "skills/chrome-extensions/references/extensions/popup-ui.md",
+  "skills/chrome-extensions/references/extensions/prompt-api.md",
+  "skills/chrome-extensions/references/extensions/service-worker.md",
+  "skills/chrome-extensions/references/extensions/side-panel.md",
+  "skills/chrome-extensions/references/extensions/storage.md",
+  "skills/chrome-extensions/references/extensions/tab-management.md",
+  "skills/chrome-extensions/references/extensions/user-scripts.md",
+  "skills/chrome-extensions/references/webstore/chromewebstore-template.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/chrome-extensions/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/chrome-extensions/SKILL.md"
+ }
+}

@@ -10,3 +10,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | Exogenous Training | Independence of origins | Own |
 | [ASReview/asreview](https://github.com/ASReview/asreview/tree/18ccb07f8e4e437345d5837eba80cefe21d7fed0) | Screening by priority and when to stop | Apache-2.0 |
 | [KalarisLabs/research-agent-skills](https://github.com/KalarisLabs/research-agent-skills/blob/70ef23d4f0a7c380772db25bc9ba83a44739ab67/skills/reproducibility-statement/SKILL.md) | What a reproducible report declares | MIT |
+| [jordan-gibbs/hyperresearch](https://github.com/jordan-gibbs/hyperresearch/blob/ea74a73af425b7ab855864be9fdb6355de90d2bd/src/hyperresearch/skills/hyperresearch-14-5-cite-check.md) | Whether the citation supports its sentence, checked on the text that will be delivered | MIT |

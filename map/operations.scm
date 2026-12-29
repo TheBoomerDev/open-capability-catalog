@@ -1,5 +1,5 @@
 # Operations
-> b49ec4497d98 | 510 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
+> edb118caaeb1 | 511 Capabilities | entry points only; `map operations/<subdomain>` lists the rest
 
 ## operations/kubernetes (83) — Kubernetes
 operate-kubernetes — Reviews workloads, network, storage and upgrades of a cluster on EKS, AKS, GKE or your own, avoiding common…
@@ -20,5 +20,5 @@ recover-service — Designs backups, restore and continuity with measurable obje
 respond-and-learn-from-incidents — Guides an incident from the first alert to the postmortem and its follow-up: severity, roles, mitigation,…
 ## operations/networking (77) — Networks
 diagnose-network — Locates failures of DNS, TLS, IPv6, MTU, routes or firewalls layer by layer, with tests that tell causes…
-## operations/automation (17) — Workflow automation
+## operations/automation (18) — Workflow automation
 n8n-workflow-patterns — Proven workflow architectural patterns from real n8n workflows. Use when building new workflows, designing…

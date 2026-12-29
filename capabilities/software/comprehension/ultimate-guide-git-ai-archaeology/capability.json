@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "FlorianBruniaux",
+ "id": "ultimate-guide-git-ai-archaeology",
+ "version": "1.0.0",
+ "name": "git-ai-archaeology",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+  "commit": "4b938e776bad3e961f0d922df22465f2632176a9",
+  "path": "examples/skills/git-ai-archaeology/SKILL.md"
+ },
+ "family": {
+  "purpose": "Git-history archaeology of a repository's AI coding harness (Copilot, Claude Code, Codex, Cursor, MCP, skills, agents, hooks). Use to date when each AI config appeared, trace how it spread, churned or was abandoned across modules, measure AI-assisted commits over time, or derive maturity phases. Not for auditing the current config or generic git stats.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for auditing the current config or generic git stats."
+  ]
+ },
+ "semantics": [
+  "examples/skills/git-ai-archaeology/SKILL.md"
+ ],
+ "procedure": [
+  "examples/skills/git-ai-archaeology/SKILL.md"
+ ],
+ "judgment": [
+  "examples/skills/git-ai-archaeology/SKILL.md",
+  "examples/skills/git-ai-archaeology/references/reading-grid.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "examples/skills/git-ai-archaeology/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "examples/skills/git-ai-archaeology/SKILL.md"
+ }
+}

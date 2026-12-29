@@ -7,7 +7,7 @@ description: "Improves speed or consumption from measurements, not hunches, and 
 
 1. **Set the goal.** Which operation, with which data, on which machine and what figure would be enough. Use percentiles: the average hides those who suffer most.
 2. **Measure the baseline.** Same environment, several repetitions, note the variation. Data of realistic size.
-3. **Find where the time goes** with a profiler, the query plan or the network waterfall. Split the total: if a part weighs 5 %, fixing it will not be noticed.
+3. **Find where the time goes** with a profiler, the query plan or the network waterfall. Split the total: if a part weighs 5 %, fixing it will not be noticed. Say what the limit is now; if you cannot, you do not know what you measured, and it may be the program that generates the load.
 4. **Formulate a cause** and predict how much it will improve.
 5. **Change one thing** and repeat the same measurement.
 6. **Decide.** If the improvement does not exceed the variation, undo the change.
@@ -33,7 +33,9 @@ Do not do it. Do it once. Do it in batches. Do it later. Do it in parallel. Cach
 ## Traps
 
 - Comparing with a warm cache in one version and a cold one in the other. Alternate the order.
-- Measuring in development mode.
+- Measuring in development mode, or one side tuned and the other as it comes: that compares settings.
+- A gain larger than the weight of what was changed. Something else was measured: a cache, an error, work that did not happen.
+- Fast answers that are errors. Count failures and check that the outputs are right.
 - Optimising a test unlike real use.
 - Gaining speed by losing accuracy, without saying so.
 

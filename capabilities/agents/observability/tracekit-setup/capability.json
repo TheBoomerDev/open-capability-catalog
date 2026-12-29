@@ -1,0 +1,71 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Cygnux-Labs",
+ "id": "tracekit-setup",
+ "version": "1.0.0",
+ "name": "tracekit-setup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Cygnux-Labs/Tracekit",
+  "commit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
+  "path": "plugin/skills/tracekit-setup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Sets up Tracekit (open source, MIT; PyPI package tracekit-ai) for the coding agent you are running in, after a read-only look at the past week and a yes from the person. Tracekit checks every tool call before it runs, holds risky ones until a person approves, and signs each call into a tamper-evident record that verifies offline. Use when the person asks to set up or install Tracekit, or wants an audit trail, approvals or proof of what Claude Code, Codex, Copilot CLI, Cursor, Gemini CLI, OpenCode, Kilo Code, goose, Qwen Code, Factory Droid, Antigravity, Crush, Cline, Devin or another coding agent did.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tracekit-setup/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tracekit-setup/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tracekit-setup/SKILL.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "tracekit-ai 1.7.0 or later; Python 3.9 or later; uv or pip."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tracekit-setup/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tracekit-setup/SKILL.md"
+ }
+}

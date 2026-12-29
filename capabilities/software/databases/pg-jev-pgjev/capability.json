@@ -1,0 +1,85 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "realZachi",
+ "id": "pg-jev-pgjev",
+ "version": "1.0.0",
+ "name": "pgjev",
+ "kind": "skill",
+ "license": "PostgreSQL",
+ "origin": {
+  "repository": "https://github.com/realZachi/pg-jev",
+  "commit": "e3450d44f7f6745aa2d728c9289b9ca4a6feda9a",
+  "path": ".agents/skills/pgjev/SKILL.md"
+ },
+ "family": {
+  "purpose": "Install, configure, query and explain pgjev (the `jev` PostgreSQL extension that filters, ranks and classifies rows with plain-language conditions via TypeSafe's Jev model). Use this skill whenever a user mentions pgjev, pg-jev, the jev extension, `jev()`, `jev_prob`, `jev_choice`, `jev_score`, a \"natural-language WHERE clause\", \"ask my Postgres table a question\", classifying or scoring rows with AI inside Postgres, or hits an error starting with `jev:`. Covers \"install pgjev on my server / in Docker\", \"write a query that picks rows where …\", \"what can jev do\", cost and performance questions, and troubleshooting, with scripts that check the server, install the extension and run a smoke test.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  ".agents/skills/pgjev/SKILL.md"
+ ],
+ "procedure": [
+  ".agents/skills/pgjev/SKILL.md"
+ ],
+ "judgment": [
+  ".agents/skills/pgjev/SKILL.md",
+  ".agents/skills/pgjev/references/functions.md",
+  ".agents/skills/pgjev/references/how-it-works.md",
+  ".agents/skills/pgjev/references/install.md",
+  ".agents/skills/pgjev/references/query-patterns.md",
+  ".agents/skills/pgjev/references/settings.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  },
+  {
+   "id": "env-typesafe-api-key",
+   "description": "Environment variable `TYPESAFE_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs superuser rights in PostgreSQL and sends the rows it judges to an outside service. Try it with made-up data and ask before pointing it at real ones."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": ".agents/skills/pgjev/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  },
+  {
+   "concept": "env-typesafe-api-key",
+   "resolved_by": "requirement:env-typesafe-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": ".agents/skills/pgjev/SKILL.md"
+ }
+}

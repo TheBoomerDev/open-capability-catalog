@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "githubnext",
+ "id": "pdd-setup",
+ "version": "1.0.0",
+ "name": "pdd-setup",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/githubnext/pdd-kit",
+  "commit": "74543c6415e80b6c2c367ef8100eaeee650cc80d",
+  "path": "apps/skills/core/pdd-setup/SKILL.md"
+ },
+ "family": {
+  "purpose": "Set up Lean and Lake or each unit's proof backend (Verus, LemmaScript, Gobra, Pulse for C or C#, TLA+) and connect verified code to the host application or library. Use when setting up verification in a repository, installing a backend toolchain, setting a crate or package up for in-place proofs, or before planning or proving in a project that isn't set up.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "apps/skills/core/pdd-setup/SKILL.md"
+ ],
+ "procedure": [
+  "apps/skills/core/pdd-setup/SKILL.md"
+ ],
+ "judgment": [
+  "apps/skills/core/pdd-setup/SKILL.md",
+  "apps/skills/core/pdd-setup/references/verus.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "A proof is about the specification that was written, not about what was meant. Have the specification read by whoever knows the problem."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "apps/skills/core/pdd-setup/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "apps/skills/core/pdd-setup/SKILL.md"
+ },
+ "related": [
+  "pdd-create-plan-artifact",
+  "pdd-gobra",
+  "pdd-lean4",
+  "pdd-plan",
+  "pdd-pulse-csharp",
+  "pdd-tla",
+  "pdd-verus",
+  "pdd-voice"
+ ]
+}

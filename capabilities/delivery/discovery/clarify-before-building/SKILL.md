@@ -15,6 +15,10 @@ description: "Finds out what is wanted and why before building, with only the qu
 
 Read what the person pointed to and the code or documents involved. Facts are yours to find. Decisions are theirs. Never ask what the project already answers, and do not reopen what is settled.
 
+## Which problem is it?
+
+The same words may name several. “The page is slow” can be a heavy query, a cold start or a blocked thread. Name the two or three it could be, each **with the term its trade uses** and the sign that tells it from the others, and look for that sign before choosing. The right term also finds better help.
+
 ## Ask in rounds
 
 1. Draw the decisions as a tree: some depend on others.
@@ -39,4 +43,4 @@ Write the desired result **without naming the solution**. If it would still be v
 
 ## Deliver
 
-A short summary: what will be done, for whom, what will not, decisions with their reason, assumptions and how it will be verified. Ask for confirmation once. After the “yes”, stop asking.
+A short summary: what will be done, for whom, what will not, decisions with their reason, assumptions and how it will be verified. Keep apart **what was looked up**, with where, from **what the person decided**: next time the first is checked again, because it may have changed, and the second is not asked again. Ask for confirmation once. After the “yes”, stop asking.

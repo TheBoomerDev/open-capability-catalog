@@ -34,6 +34,10 @@ If each run records which data it read and wrote, with their version, correcting
 
 By default, record sizes, identifiers and digests. If you need the text: sampled, redacted **before it leaves the process**, with limited access and expiry. Prompts, documents and tool outputs usually carry personal data and keys. Never record private reasoning as if it were an explanation: it is not proof of the cause.
 
+## What the record proves
+
+That something was done, not that it was right: a run that edited files and ran no test does not carry the same state as one that did. A gap is shown as a gap. What happened in it is not deduced, and “no events” is not “nothing happened”.
+
 ## Look at
 
 | Question | Measure |

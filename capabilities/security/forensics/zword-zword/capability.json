@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "sai2fast",
+ "id": "zword-zword",
+ "version": "1.0.0",
+ "name": "zword",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/sai2fast/zword",
+  "commit": "9b04013f2ab58af864e59cea741462840e4b6b98",
+  "path": "skills/zword/SKILL.md"
+ },
+ "family": {
+  "purpose": "Analyse, decompile and search compiled binaries, firmware and app packages with Zword, through the zword-mcp MCP tools or the zword command line. Use when asked what an executable, library, kernelcache, IPSW, dyld shared cache, APK or other binary does; to find a function, string, constant, byte or instruction pattern; to list callers, callees or cross-references; to decompile a function to pseudocode backed by its original bytes; or to decompile a whole binary with a sweep.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/zword/SKILL.md"
+ ],
+ "procedure": [
+  "skills/zword/SKILL.md"
+ ],
+ "judgment": [
+  "skills/zword/SKILL.md",
+  "skills/zword/references/cli.md",
+  "skills/zword/references/containers.md",
+  "skills/zword/references/results.md",
+  "skills/zword/references/tools.md"
+ ],
+ "requirements": [
+  {
+   "id": "missing-resources",
+   "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: src/, benchmarks/, docs/, CHANGELOG.md, tests/. Install the original to have them."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "For analysing files one has the right to analyse. It reads them and does not run them."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/zword/SKILL.md"
+  },
+  {
+   "concept": "missing-resources",
+   "resolved_by": "requirement:missing-resources"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/zword/SKILL.md"
+ }
+}

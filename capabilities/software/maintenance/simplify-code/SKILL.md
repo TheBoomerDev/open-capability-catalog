@@ -24,7 +24,8 @@ No interfaces with a single implementation, options nobody uses, wrappers that o
 2. Understand why it is like that: history, comments, issues. The odd sometimes protects from something.
 3. One kind of change at a time, with tests green in between: delete the dead, merge duplicates, flatten conditions, rename.
 4. Prefer deleting to adding. If the result is longer or cleverer, undo it.
-5. Do not touch what is outside the request.
+5. What looks unreachable may be called by a name built at run time, a configuration or a plugin. Search for the name as text, and check what is delivered, not only that it compiles.
+6. Do not touch what is outside the request.
 
 **Signs of automatic code:** comments that repeat the line, checks for impossible cases, a `try` that swallows everything, single-use helper functions, unnecessary conversions, names such as `data`, `helper` or `manager`.
 

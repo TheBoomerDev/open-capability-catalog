@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "FlorianBruniaux",
+ "id": "ultimate-guide-eval-hooks",
+ "version": "1.0.0",
+ "name": "eval-hooks",
+ "kind": "skill",
+ "license": "CC-BY-SA-4.0",
+ "origin": {
+  "repository": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+  "commit": "4b938e776bad3e961f0d922df22465f2632176a9",
+  "path": "examples/skills/eval-hooks/SKILL.md"
+ },
+ "family": {
+  "purpose": "Audit Claude Code and Codex hooks for validity, safety, and correctness across settings.json, hooks.json, config.toml, plugin, and skill or agent frontmatter hooks. Resolves each command, checks event names, handler types, matchers, exit-code and JSON decision strategy, and timeouts against each host's documented rules, then reviews hooks one by one. Use when setting up hooks, debugging a hook that never fires, never blocks, or hangs the agent, or doing a periodic hooks hygiene pass. Not for writing a new hook from scratch.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for writing a new hook from scratch."
+  ]
+ },
+ "semantics": [
+  "examples/skills/eval-hooks/SKILL.md"
+ ],
+ "procedure": [
+  "examples/skills/eval-hooks/SKILL.md"
+ ],
+ "judgment": [
+  "examples/skills/eval-hooks/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "examples/skills/eval-hooks/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "examples/skills/eval-hooks/SKILL.md"
+ }
+}

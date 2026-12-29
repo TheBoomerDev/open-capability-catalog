@@ -22,6 +22,8 @@ For each requirement:
 5. **Possible.** Check against the real code, the contract of the other system and the physical or legal limit. Do not trust that a named function exists.
 6. **Origin.** Requirement, decision or assumption? Assumptions are listed and someone accepts them.
 
+**Have it said back first.** Give the text alone, without the conversation behind it, to another person or a clean session, and ask what will be built, in their own words, before any criticism. Where they get it wrong, the text is ambiguous and there is nothing to argue. What you know and it does not say is missing.
+
 ## 3. Read it as a whole
 
 - Contradictions between requirements, or with an earlier decision.

@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "ScottDuncanAI",
+ "id": "pid-to-kg",
+ "version": "1.0.0",
+ "name": "pid-to-kg",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph",
+  "commit": "ceb1388aaf64b0ca9892f625d71630e16e065877",
+  "path": "skills/pid-to-kg/SKILL.md"
+ },
+ "family": {
+  "purpose": "Converts P&IDs (piping and instrumentation diagrams) and PFDs in PDF form, either vector or scanned, into a process knowledge graph covering equipment connectivity (upstream/downstream), instrument locations and measured variables, and control loops. Output is JSON plus a DuckDB file plus an LLM-ready Markdown summary plus a validated DEXPI 2.0.1 XML file. Use when the user wants to digitize, extract, analyze or build a knowledge graph or context layer from P&IDs, or asks what is upstream/downstream of a piece of equipment, which sensors measure what, or how a plant's control loops are structured.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/pid-to-kg/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pid-to-kg/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pid-to-kg/SKILL.md",
+  "skills/pid-to-kg/references/dexpi/2.0.1/SOURCE.md",
+  "skills/pid-to-kg/references/extraction_procedure.md",
+  "skills/pid-to-kg/references/isa_5_1.md",
+  "skills/pid-to-kg/references/ontology.md",
+  "skills/pid-to-kg/references/symbol_guide.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "The graph is a reading of a drawing. A process engineer checks it before it is used for a decision in a plant."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/pid-to-kg/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pid-to-kg/SKILL.md"
+ }
+}

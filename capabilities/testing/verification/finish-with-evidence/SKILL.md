@@ -32,6 +32,7 @@ Counts, percentages, existence of files and “no test skipped” are verified w
 ## Signs of a false finish
 
 - Zero tests run also ends green.
+- A check that never started, because an earlier step failed, counted as passed. It is *not run*, and it is listed.
 - A test was deleted, skipped or relaxed along the way.
 - An exception was swallowed, or there is a `|| true`.
 - A lost reply is not a rejection. Check whether the effect happened before repeating it.

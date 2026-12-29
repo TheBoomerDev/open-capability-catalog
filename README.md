@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,088 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,271 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 **[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -15,7 +15,7 @@ It is the practical side of the thesis [*Exogenous Training*](docs/thesis/Exogen
 
 ## What is inside
 
-Classified by 25 domains and 190 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
+Classified by 25 domains and 191 subdomains of knowledge, and reachable by [profession](catalog/professions.md):
 
 | Build | Run | Know | Organise | Make | Work on site |
 |---|---|---|---|---|---|
@@ -23,9 +23,9 @@ Classified by 25 domains and 190 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 188 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 192 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
-| 466 external repositories | 9,967 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
+| 520 external repositories | 10,146 | Unchanged and under their author's licence. Downloaded from the original repository only when used, at a pinned commit |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
@@ -47,7 +47,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 433 of the 466 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,437 of the 11,088 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 483 of the 520 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,615 of the 11,271 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 Every Monday the pinned commits are compared with what their authors have published since. What changed arrives [as a proposal](docs/selection.md#keep-the-sources-up-to-date), with what deserves a look first, and only a person approves it.
 
@@ -120,6 +120,8 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
 | Checking links or looking for secrets page by page | [`check-markdown-links`](capabilities/software/documentation/check-markdown-links/), [`scan-secrets`](capabilities/security/application/scan-secrets/) |
 | Judging by eye how much review a change deserves | [`classify-change-risk`](capabilities/software/review/classify-change-risk/) |
+| Trusting that the quotes of a report are literal | [`check-quotes`](capabilities/knowledge/documents/check-quotes/) |
+| Learning from lost traffic what a new version of the site broke | [`compare-page-signals`](capabilities/business/marketing/compare-page-signals/) |
 | Working out how many bars to buy | [`plan-bar-cuts`](capabilities/trades/crafts/plan-bar-cuts/) |
 | Adding up a nutrition label by hand | [`calculate-nutrition-label`](capabilities/primary/food/calculate-nutrition-label/) |
 | Filling in a rota or a delivery round by eye | [`optimise-with-a-solver`](capabilities/science/mathematics/optimise-with-a-solver/), with OR-Tools |
@@ -191,7 +193,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,088 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,271 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
@@ -220,10 +222,10 @@ Right answer among the first three, by words alone and by words and meaning, ove
 |---|---:|---:|
 | Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
 | Requests by other authors, first sample (85) | 73 % | 74 % |
-| Intents from Savia, mostly in Spanish (114) | 61 % | 61 % |
-| Symptoms, as whoever has the problem tells them (155) | 75 % | 90 % |
+| Intents from Savia, mostly in Spanish (114) | 60 % | 61 % |
+| Symptoms, as whoever has the problem tells them (155) | 75 % | 89 % |
 | Everyday words, English and Spanish (56) | 48 % | 77 % |
-| Task named as a specialist would (38) | 95 % | 100 % |
+| Task named as a specialist would (38) | 92 % | 100 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
 
 The first row is the fairest. The everyday ones and those of the trades were used for tuning or written beside their routes, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).

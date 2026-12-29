@@ -11,6 +11,8 @@ A skill is text an agent will obey. Treat it as code you are going to run.
 
 Original repository, full commit and digest of each file. No branches or tags. Aggregators copy: go to the source. What is installed later must match byte for byte.
 
+Review **what will be installed, by the way it will be installed**. The package of a registry, a tag and the main branch may hold different things, and the verdict is only worth for the one that was opened.
+
 ## 2. Rights
 
 Licence of the repository **and of the folder itself**, which is sometimes different. Without a licence there is no permission to copy. Watch for non-commercial use, share-alike and trademarks. Learning an idea and writing it in your own words is different from adapting the text; cite the source in both cases.
@@ -33,7 +35,7 @@ Look for:
 - more permissions than its purpose explains;
 - symbolic links and binaries.
 
-A warning is resolved by **reading the context**: many skills quote those sentences to defend against them. If the scanner fails, it is rejected. Being clean for the scanner does not guarantee it is safe.
+A warning is resolved by **reading the context**: many skills quote those sentences to defend against them. If the scanner fails, it is rejected. Being clean for the scanner does not guarantee it is safe, and a serious warning that nobody can explain is not lowered because the author is known.
 
 ## 4. Overlap
 
@@ -50,7 +52,7 @@ When merging, if two criteria clash, find in which case each is right. A list wi
 
 ## 5. Quality
 
-Is it clear when to use it and when not? Does it add something the model does not already do? Is it alive? Does it work outside the harness where it was born? Try one case with it and without it.
+Do the files, programs and other skills it names exist for whoever receives it, and not only on the machine of its author? Is it clear when to use it and when not? Does it add something the model does not already do? Is it alive? Does it work outside the harness where it was born? Try one case with it and without it.
 
 ## 6. Adapt to another place
 

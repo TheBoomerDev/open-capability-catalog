@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Cygnux-Labs",
+ "id": "tracekit-graph",
+ "version": "1.0.0",
+ "name": "tracekit-graph",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Cygnux-Labs/Tracekit",
+  "commit": "6aee805b50ac01ecbfbf7ee959ad44cde5c55856",
+  "path": "plugin/skills/tracekit-graph/SKILL.md"
+ },
+ "family": {
+  "purpose": "Answer questions about what AI agents did across runs (which runs changed a file, who approved them, which hosts they reached, what a denied or held call was, what caused what) from Tracekit's graph.json, citing the signed record behind each answer, instead of reading agent logs or transcripts. Use when someone asks about agent activity, approvals, hosts, secrets, rules or findings across runs, or mentions tracekit graph, graph.json or GRAPH_REPORT.md.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugin/skills/tracekit-graph/SKILL.md"
+ ],
+ "procedure": [
+  "plugin/skills/tracekit-graph/SKILL.md"
+ ],
+ "judgment": [
+  "plugin/skills/tracekit-graph/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugin/skills/tracekit-graph/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugin/skills/tracekit-graph/SKILL.md"
+ }
+}

@@ -41,7 +41,7 @@ Whoever enters reads the index first, then one or two notes, and only then a sou
 1. Is it new? Compare the digest with what is already there.
 2. Store the source and read it whole. If you could not, write it down.
 3. Look for the notes it affects: **update before creating**. One good source usually touches several.
-4. If it contradicts a note, keep both with their dates and mark the conflict.
+4. If it contradicts a note, keep both with their dates and mark the conflict. If it **replaces** it, as a new rule does from its date, the note gives the one in force and the old one stays as history, with until when it held: a search must not bring it back as current.
 5. Index and log.
 
 ## Sources

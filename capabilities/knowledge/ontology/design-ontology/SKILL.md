@@ -46,6 +46,10 @@ When moving the graph to another store, compare before and after: number of node
 
 A responsible person, a version and a change log. Whatever a model generates enters as a draft and is certified by a person. A retired term is marked and points to its replacement; its identifier is not reused.
 
+If it has to answer about data, tie each concept to the table and the column that hold it: “customer who left” is a definition **and** a filter. Whoever may not read the table does not see the link.
+
+What a program brings from a wiki or a glossary stays in a layer of its own, with its source and its date, until somebody promotes it. Where the two differ, the certified definition wins. A load that would empty most of a source stops and asks: the source was probably cut.
+
 ## Smells
 
 A class for every possible value. Hierarchies over five levels deep with no questions using them. Relations called “related to”. A model that copies the current tables with their flaws.
