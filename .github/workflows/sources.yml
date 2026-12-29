@@ -1,0 +1,86 @@
+name: Sources up to date
+# Every week, what the authors changed since the commit each source is pinned to. It leaves a branch and an issue with
+# the summary. Nothing is approved here: a person opens the pull request and merges it.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions: {}
+concurrency: sources
+jobs:
+  look:
+    # It reads what others wrote, so it can change nothing here.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      brought: ${{ steps.bring.outputs.brought }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-build.txt onnxruntime==1.29.0 tokenizers==0.23.3
+      - name: Bring what changed
+        id: bring
+        run: |
+          mkdir out
+          python tools/refresh.py --bring --report out/report.md
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --quiet || echo "brought=yes" >> "$GITHUB_OUTPUT"
+      - name: Index and vectors
+        if: steps.bring.outputs.brought == 'yes'
+        run: |
+          python tools/catalog.py index
+          npm pack --silent researchbook-e5-multi@1.0.0  # the encoder; its digest is checked before using it
+          tar -xzf researchbook-e5-multi-*.tgz -C "$RUNNER_TEMP" && rm researchbook-e5-multi-*.tgz
+          python tools/build_vectors.py --model "$RUNNER_TEMP/package"
+          python tools/catalog.py index
+          mv out "$RUNNER_TEMP/out"
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/out/changes.patch"
+      - if: steps.bring.outputs.brought == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/out
+          retention-days: 7
+  propose:
+    needs: look
+    if: needs.look.outputs.brought == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: sources-weekly
+    steps:
+      - name: Is there one still waiting?
+        id: waiting
+        run: test -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq '.[].number')" || echo "yes=yes" >> "$GITHUB_OUTPUT"
+      - if: steps.waiting.outputs.yes != 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - if: steps.waiting.outputs.yes != 'yes'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: proposal
+          path: ${{ runner.temp }}/out
+      - name: Leave the branch and say so
+        if: steps.waiting.outputs.yes != 'yes'
+        run: |
+          git switch -c "$BRANCH"
+          # Only where a source can reach: neither the programs nor the tests nor this file.
+          git apply --index --include='sources/*' --include='capabilities/*' --include='catalog/*' --include='map/*' --include='search/*' \
+            --include='.well-known/*' --include=index.json --include=CATALOG.md --include=README.md "$RUNNER_TEMP/out/changes.patch"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Sources up to date"
+          git push --force origin "$BRANCH"
+          title="Sources up to date: some to approve"
+          { echo "[Open the pull request](https://github.com/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1&title=Sources%20up%20to%20date). Opening it runs the tests; merging it approves what is below."
+            echo; cat "$RUNNER_TEMP/out/report.md"; } > "$RUNNER_TEMP/body.md"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"; gh issue comment "$number" --body "Looked at again: the summary above is new."
+          else gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"; fi

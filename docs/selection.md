@@ -164,7 +164,26 @@ python tools/scan_github.py propose --model FOLDER   # that of build_vectors.py
 
 What it does not see: methods that are not in a `SKILL.md`, repositories outside GitHub, and little-known authors, who often write the best about a trade. Stars measure fame.
 
-## Update or add a source
+## Keep the sources up to date
+
+Each source is pinned to a commit, so a correction by its author does not arrive by itself. On 29 December 2026, a few days after pinning them, 177 of the 466 had moved. 63 had changed something adopted: 323 skills were different and 15 lacked some file.
+
+```bash
+python tools/refresh.py                              # what changed. Touches nothing, and takes half a minute
+python tools/refresh.py --bring --report report.md   # brings it to this copy, with the summary for whoever approves
+python tools/catalog.py index
+python tools/build_vectors.py --model FOLDER         # only the purposes that changed
+python tools/catalog.py index
+```
+
+- Only a source that changed something adopted moves to its new commit. The rest stay as they are, and nobody has to approve them again.
+- What it brings passes the same filter as the first time. If a skill no longer exists, or a text shows a sign of risk, the whole source stays at its commit and the summary says why.
+- The summary puts first what is new and deserves a look: programs, addresses that a program or a command calls, commands that install or delete, keys, texts that leave out the person, and licences. An address that is only cited is not there. It looks for signs, it does not read: a harmful sentence without any of them goes among the texts.
+- **Nothing approves itself.** Whoever merges the pull request approves the new commit of the sources that were already approved.
+
+[`sources.yml`](../.github/workflows/sources.yml) does it every Monday. It leaves a branch and an issue with the summary and a link to open the pull request. The part that reads what others wrote has no permission to change anything.
+
+## Add a source
 
 The selection is in [`sources/selection.json`](../sources/selection.json): repository, commit, licence and skills.
 
@@ -174,4 +193,4 @@ python tools/import_external.py --sources /tmp/sources            # needs every 
 python tools/catalog.py index
 ```
 
-The importer stops if a skill breaks the rules or has no domain. Changing the commit makes each person confirm that source again, and cancels its approval.
+The importer stops if a skill breaks the rules or has no domain. Changing the commit makes each person confirm that source again, unless the new one is approved.

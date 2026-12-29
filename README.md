@@ -45,6 +45,8 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 The maintainer has approved 433 of the 466 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,437 of the 11,088 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. What is not under an open licence always waits, even from an approved source: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
+Every Monday the pinned commits are compared with what their authors have published since. What changed arrives [as a proposal](docs/selection.md#keep-the-sources-up-to-date), with what deserves a look first, and only a person approves it.
+
 Every file is checked against its digest, so you get exactly the text of that commit. That says nothing about whether it is correct or safe: it went through an automatic filter and nobody has read all of it. To decide source by source, remove from your copy of the file the ones you do not want, and confirm others with `capabilities.py trust <owner>/<repository>`.
 
 A Capability never grants permissions. Keep your harness asking before it publishes, spends, deletes or uses secrets.

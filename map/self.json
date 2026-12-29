@@ -53,9 +53,10 @@
   "growth": {
    "short": "importers and training",
    "does": "Brings in what others wrote and trains the senses. Only the maintainer uses it",
-   "modules": ["import_external", "import_savia", "build_vectors", "train_encoder", "signatures", "scan_github"], "commands": [], "uses": ["map", "senses", "skeleton", "trades", "exchange", "hands"],
+   "modules": ["import_external", "import_savia", "build_vectors", "train_encoder", "signatures", "scan_github", "refresh"], "commands": [], "uses": ["map", "senses", "skeleton", "trades", "exchange", "hands"],
    "writes": "`capabilities/`, `sources/`, `shared/` and `search/` of this repository",
    "promises": [{"says": "What it brings is tied to a commit and a digest", "test": "test_external.test_approved_match_manifests"},
+                {"says": "What an author changes is brought as a proposal, with what deserves a look first, and approved by whoever merges it", "test": "test_refresh.test_it_is_brought_as_a_proposal"},
                 {"says": "The scan of GitHub gives each repository a reason, finds the author behind a copy and approves nothing", "test": "test_scan.test_a_copy_belongs_to_its_author"},
                 {"says": "A publisher that signs its skills is taken at its signature, or not taken", "test": "test_signatures.test_a_changed_file_is_not_signed"}]
   },
