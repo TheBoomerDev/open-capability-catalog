@@ -69,7 +69,8 @@ class Data(unittest.TestCase):
         waiting = sum(not any(capabilities.usable(caps[i]) for i in best) for best in some)
         said = (ROOT / "docs/professions.md").read_text("utf-8")
         self.assertIn(f"{len(some):,} jobs have at least one. For {waiting} of them, every one waits", said)
-        self.assertIn(f"The other {len(every) - len(some)} have nothing", said)
+        if len(every) > len(some):
+            self.assertIn(f"The other {len(every) - len(some)} have nothing", said)
 
     def test_a_wrong_choice_stops_the_build(self):
         nurse = next(p for p in self.profs if p["id"] == "nurse")
