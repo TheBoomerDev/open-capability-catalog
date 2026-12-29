@@ -30,6 +30,10 @@ Evidence: run / not run
 Pending: what is missing and what would settle it
 ```
 
+Few folders: a note belongs to several subjects, and a property or a link says so better than its place. The same property is called the same in every kind of note, and dates go year-month-day.
+
+Link each thing the first time it appears, even if its note does not exist yet. **The missing note that most links ask for is the next one to write.**
+
 **Facts and proposals are kept apart.** “Documented” is not “tested”. A recipe nobody has run says so. Every figure, date or quote in a note must be found literally in its source: that can be checked with a program.
 
 ## The index decides what is read
@@ -62,6 +66,8 @@ Assign the level before writing. A public dome carries no customers, people, int
 
 ## Upkeep
 
-A responsible person per domain. Review broken links, orphan and expired notes, and contradictions. Correct with a date and say what changed. Remove what is false in all its copies.
+A responsible person per domain. Two notes on the same thing under different names are joined, and the old name stays as an alias. Review broken links, orphan and expired notes, and contradictions. Correct with a date and say what changed. Remove what is false in all its copies.
+
+With Obsidian or a folder of Markdown, the `obsidian-wiki-*` family does it with a program: bringing in, asking, finding duplicates and keeping what an agent writes apart until someone accepts it.
 
 Test: can someone new, or an agent without context, answer the ten questions with the dome alone?

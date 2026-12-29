@@ -40,3 +40,5 @@ Counts, percentages, existence of files and “no test skipped” are verified w
 ## Deliver
 
 First what is missing or went wrong, with its cost. Then what is done, each thing with its proof. Use “unchecked” when it applies: it is a valid answer.
+
+Close with the decisions you took without being sure, each with the alternative you set aside. Leave out those with a clear answer: the list says where to look.

@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Ar9av",
+ "id": "obsidian-wiki-narrate",
+ "version": "1.0.0",
+ "name": "wiki-narrate",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Ar9av/obsidian-wiki",
+  "commit": "773fc55a79a2cd639e4472fcde6653ea82d90ddf",
+  "path": "skills/wiki-narrate/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turn a wiki topic into a cited Markdown briefing, plain-language explanation, or progressive lecture. Use this skill for topic-based briefing, explanation, and lecture requests that must stay within the evidence compiled in an Obsidian vault.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/wiki-narrate/SKILL.md"
+ ],
+ "procedure": [
+  "skills/wiki-narrate/SKILL.md"
+ ],
+ "judgment": [
+  "skills/wiki-narrate/SKILL.md",
+  "skills/wiki-narrate/references/voices.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Its program (`pip install obsidian-wiki`) is optional and does the mechanical part cheaper. Its `setup` registers two session hooks and writes rules into the global instructions of every agent on the machine, unless told `--no-hooks --no-rules`. What reads an agent's history copies it into notes: review them before sharing the vault."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/wiki-narrate/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/wiki-narrate/SKILL.md"
+ }
+}

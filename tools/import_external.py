@@ -29,7 +29,7 @@ PREFIX = {"Agents365-ai": "agents365", "K-Dense-AI": "k-dense", "Orchestra-Resea
              "petrkindlmann": "qa", "testobsessed": "exploratory", "BerriAI": "litellm", "vllm-project": "vllm", "mawero83": "sre",
              "ContextJet-ai": "llmobs", "k8s-servant": "k8s", "bouob": "itil", "anmolg1997": "incidents", "Siddhant-K-code": "agent-trace",
              "akaion-ai": "annona", "Gentleman-Programming": "engram", "Graphify-Labs": "graphify", "Astro-Han": "karpathy", "serradura": "okf",
-             "joshuaswarren": "remnic", "eliransu": "digital-brain", "huytieu": "cog", "datadog-labs": "datadog", "axiomhq": "axiom",
+             "joshuaswarren": "remnic", "huytieu": "cog", "datadog-labs": "datadog", "axiomhq": "axiom",
              "alchaincyf": "huashu", "honeycombio": "honeycomb", "ollygarden": "otel", "sybil-solutions": "sybil", "tt-a1i": "tt"}
 MAX_FILES, MAX_FILE, MAX_TOTAL = 450, 10 * 2**20, 20 * 2**20
 ENV_VAR = re.compile(r"\b([A-Z][A-Z0-9]*_(?:API_KEY|API_TOKEN|TOKEN|SECRET_KEY|ACCESS_KEY))\b")
@@ -292,7 +292,7 @@ def build(repo_name, s, folder, reviewed):
                                 "why": f"no root certificate for {repo_name.split('/')[0]} in sources/keys"}
             sl = slug(name)
             cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-            decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, " ".join(x for x in (s.get("notice"), terms.get("notice")) if x) or None, out, card, signed)
+            decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, " ".join(x for x in (s.get("notice"), s.get("notices", {}).get(name), terms.get("notice")) if x) or None, out, card, signed)
         except Rejection as e:
             rejections.append(f"{repo_name} {name}: {e}")
             continue

@@ -66,6 +66,7 @@ class Tests(unittest.TestCase):
         # They write under ~/.capability-catalog; loading also downloads. A client may approve read-only tools unasked.
         self.assertEqual([n for n in ("load_capability", "read_resource", "savia_status") if hints[n]["readOnlyHint"]], [])
         self.assertTrue(hints["load_capability"]["openWorldHint"])
+        self.assertEqual([n for n, h in hints.items() if h["destructiveHint"]], [])  # none loses anything of the person
         self.assertIn("alpha", r[3]["result"]["content"][0]["text"])
         self.assertTrue(r[4]["result"]["isError"])
         self.assertEqual(r[5]["error"]["code"], -32601)
@@ -108,6 +109,7 @@ class Tests(unittest.TestCase):
             r = subprocess.run([*CLI, "guard", "--command", "ls -la"], env=env, text=True, capture_output=True, encoding="utf-8")
             self.assertEqual(r.returncode, 2, broken)
             self.assertNotIn("Traceback", r.stderr, broken)
+            self.assertIn(str(other / ".claude/settings.json"), r.stderr)  # which file to repair
 
     def test_connect_keeps_existing_config(self):
         p = self.tmp / "project"
@@ -118,7 +120,15 @@ class Tests(unittest.TestCase):
                 self.assertEqual(self.cli("connect", h, "--project", str(p), "--guards").returncode, 0)
         self.assertEqual(set(json.loads((p / ".mcp.json").read_text())["mcpServers"]), {"other", "capability-catalog"})
         self.assertEqual((p / ".codex/config.toml").read_text().count("[mcp_servers.capability-catalog]"), 1)
-        self.assertEqual(len(json.loads((p / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]), 1)
+        settings = lambda: json.loads((p / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]
+        self.assertEqual([h["onFailure"] for g in settings() for h in g["hooks"]], ["block"])
+        self.assertNotIn("onFailure", (p / ".codex/hooks.json").read_text())  # Codex does not know it
+        for before, after in ((None, "block"), ("continue", "continue")):  # the one installed by an earlier version, and what the person chose
+            groups = settings()
+            groups[0]["hooks"][0].pop("onFailure") if before is None else groups[0]["hooks"][0].update(onFailure=before)
+            (p / ".claude/settings.json").write_text(json.dumps({"hooks": {"PreToolUse": groups}}))
+            self.assertEqual(self.cli("connect", "claude", "--project", str(p), "--guards").returncode, 0)
+            self.assertEqual([h["onFailure"] for g in settings() for h in g["hooks"]], [after])
         sys.path.insert(0, str(ROOT / "tools"))
         import capabilities as c, server
         # However the agent arrives, it is told that a person validates and answers.

@@ -90,7 +90,7 @@ ANTHROPIC_API_KEY=… python3 $C mini --api anthropic --model YOUR_MODEL --key-e
 python3 $C mini --api text --url … --model …                                                      # models without tool calling
 ```
 
-It reads freely inside the project and asks before editing or running anything; `--allow 'pytest*'` and `--edit` give permission beforehand. What it always sends is about 540 tokens. Details in [its Capability](../capabilities/agents/harness/mini-harness/SKILL.md).
+It reads freely inside the project and asks before editing or running anything; `--allow 'pytest*'` and `--edit` give permission beforehand. The pattern is compared with the whole order, so that one lets through anything `pytest` accepts; `'pytest tests/unit'` lets through that and nothing else. What it always sends is about 540 tokens. Details in [its Capability](../capabilities/agents/harness/mini-harness/SKILL.md).
 
 ## Skills from other repositories
 
@@ -130,7 +130,7 @@ An open session sees new Capabilities without restarting. Files of the base that
 
 Savia blocks dangerous actions through hooks. Outside Savia there are two levels:
 
-- **Automatic**, in Claude Code and Codex: add `--guards` when connecting. Codex asks you to trust the hooks with `/hooks`.
+- **Automatic**, in Claude Code and Codex: add `--guards` when connecting. Codex asks you to trust the hooks with `/hooks`. If the guardrails cannot be read, nothing runs until a person repairs the file that the message names. In Claude Code, from version 2.1.295, nothing runs either if the check hangs or cannot start. Whoever connected before gets it by connecting again.
 - **Voluntary**, in the rest: the bridge skill asks the model to check `capabilities.py guard --command "…"`. A model can forget, so this does not replace the harness permissions.
 
 Six terminal guardrails apply, the same ones Savia uses with Codex. They are strict: for instance, they only allow `git push` to `agent/*` branches. With `--every`, all the `PreToolUse` ones are evaluated.

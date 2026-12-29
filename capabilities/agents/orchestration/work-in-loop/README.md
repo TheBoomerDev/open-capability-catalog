@@ -1,6 +1,6 @@
 # Work in a loop
 
-Designs a cycle in which an agent repeats work by itself with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work (agent loop, ralph, unattended, autoresearch).
+Designs a loop in which an agent repeats work by itself, or watches something and speaks only when it changes, with small tasks, state on disk, external checks and stop conditions. Use it for long, overnight or continuous-improvement autonomous work and for alerts (agent loop, ralph, unattended, autoresearch, monitor, watch).
 
 - [Instructions](SKILL.md)
 - [Test cases](cases.md)
