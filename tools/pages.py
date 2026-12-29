@@ -92,12 +92,12 @@ def engine(caps, at):
         reserved[at[i]] = [name, signs.index(words) if words else None]
     source = lambda patterns: [x.pattern for x in patterns]
     return {"stop": sorted(c.STOPWORDS), "syn": c.SYN, "route": c.ROUTE, "signal": c.SIGNAL, "purpose": c.PURPOSE, "words": c.WORDS, "silent": c.SILENT,
-            "weak": c.WEAK, "door": c.DOOR, "tied": c.TIED, "said": c.SAID, "idle": source(intent.IDLE), "bans": source(intent.BANS), "quote": intent.QUOTE.pattern,
+            "weak": c.WEAK, "door": c.DOOR, "job": c.JOB, "urgent": [c.URGENT, [n for n, x in enumerate(caps) if (x["domain"], x["subdomain"]) == ("life", "emergencies")]], "tied": c.TIED, "said": c.SAID, "idle": source(intent.IDLE), "bans": source(intent.BANS), "quote": intent.QUOTE.pattern,
             "wording": intent.WORDING.pattern, "apart": intent.APART.pattern, "longest": semantic.LONGEST,
             "glossary": glossary(), "others": sorted(intent.OTHERS), "english": sorted(intent.ENGLISH),
             "extra": {n: [" ".join(x.get("tags", [])), x.get("summary", ""), [[v["name"], v["purpose"]] for v in x.get("locales", {}).values()]]
                       for n, x in enumerate(caps) if x.get("tags") or x.get("summary") or x.get("locales")},
-            "routes": {at[i]: said for i, said in routes.items() if i in at}, "gathers": {at[x["id"]]: [at[i] for i in x["improves"] if i in at] for x in caps if x.get("improves")},
+            "routes": {at[i]: said for i, said in routes.items() if i in at}, "asked": [[*texts, [at[i] for i in serve]] for texts, serve in c._cache["jobs"]], "gathers": {at[x["id"]]: [at[i] for i in x["improves"] if i in at] for x in caps if x.get("improves")},
             "built": [n for n, x in enumerate(caps) if x.get("sources")], "off": [n for n, x in enumerate(caps) if x["status"] != "active"],
             "signs": signs, "reserved": reserved}
 
@@ -108,15 +108,22 @@ def glossary():
 
 
 def meanings(caps):
-    """The vectors in the order of the catalogue: for each one, its purposes and then its needs. `counts` says how many."""
+    """The vectors in the order of the catalogue: for each one, its purposes and then its needs. `counts` says how many.
+    Behind them, those of each job, which several may serve."""
     vectors, counts, body = semantic.Vectors(semantic.Encoder()), [], bytearray()
+
+    def put(texts):
+        for text in texts:
+            v, _, discount = vectors.of(text)
+            body.extend(round(discount * 10000).to_bytes(2, "little", signed=True) + array.array("b", v).tobytes())
+
     for x in caps:
         purposes = [semantic.purpose_text(x), *semantic.local_texts(x)]
         needs = c._cache["routes"].get(x["id"], [])
         counts += [len(purposes), len(needs)]
-        for text in (*purposes, *needs):
-            v, _, discount = vectors.of(text)
-            body += round(discount * 10000).to_bytes(2, "little", signed=True) + array.array("b", v).tobytes()
+        put((*purposes, *needs))
+    for texts, _ in c._cache["jobs"]:
+        put(texts)
     return counts, bytes(body)
 
 
@@ -171,7 +178,8 @@ def build(out, commit):
     save("pieces.gz", (semantic.FOLDER / "pieces.tsv").read_bytes(), packed=True)
     save("meanings.gz", vectors, packed=True)
     es = json.loads((WEB / "es.json").read_text("utf-8"))
-    save("es.json", {"domains": es["domains"], "sectors": es["sectors"], "trades": {i: {**x, "jobs": [proper(j) for j in x["jobs"]]} for i, x in es["trades"].items()},
+    said = professions.said()
+    save("es.json", {"domains": es["domains"], "sectors": es["sectors"], "trades": {i: {"name": name, "jobs": [proper(x["es"][0]) for x in said[i]]} for i, name in es["trades"].items()},
                      "caps": {n: [x["locales"]["es"]["name"], x["locales"]["es"]["purpose"]] for n, x in enumerate(caps) if "es" in x.get("locales", {})}})
     for source, rows in files(caps, state).items():
         save(f"files/{source}.json", rows)

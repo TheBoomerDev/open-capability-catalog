@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import graph, intent, licences, parts, semantic, taxonomy
+import graph, intent, licences, parts, professions, semantic, taxonomy
 
 ROOT = Path(__file__).resolve().parent.parent
 POOL, MANIFEST = ROOT / "shared/savia", ROOT / "shared/savia.json"
@@ -48,7 +48,7 @@ def index():
     if _cache.get("stamp") != stamp:
         caps = json.loads(f.read_text("utf-8"))["capabilities"]
         routes = taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))
-        _cache.update(stamp=stamp, caps={c["id"]: c for c in caps}, routes=routes, listed=caps)
+        _cache.update(stamp=stamp, caps={c["id"]: c for c in caps}, routes=routes, jobs=professions.asked(ROOT), listed=caps)
         _cache.pop("bm", None)
     return _cache["caps"]
 
@@ -57,8 +57,11 @@ def words_ready():
     """The words of every Capability take longer to prepare than anything else, and only a search needs them."""
     index()
     if "bm" not in _cache:
-        routes = _cache["routes"]
-        _cache.update(bm=prepare(_cache["listed"], routes), signals=[(i, frozenset(terms(s))) for i, ss in routes.items() for s in ss])
+        routes, needs = _cache["routes"], {i: list(said) for i, said in _cache["routes"].items()}
+        for texts, serve in _cache["jobs"]:
+            for i in serve:
+                needs.setdefault(i, []).extend(texts)
+        _cache.update(bm=prepare(_cache["listed"], needs), signals=[(i, frozenset(terms(s))) for i, ss in routes.items() for s in ss])
     return _cache["bm"]
 
 
@@ -180,28 +183,39 @@ def by_words(query, kind=None):
 PURPOSE, WORDS, SILENT, WEAK, DOOR = .5, .3, .4, .62, .02
 SAID = .4  # weight of the person's own words when they come beside the task named by a specialist
 TIED = .1  # taken from what is written for the users of one product when nobody has named it
+JOB = .08  # taken from the likeness to a job: it says what is wanted, and the method that serves it is one step further. Anything
+# from .06 to .1 gave the same; with nothing taken, the trades covered what has its own needs written down.
+URGENT = .08  # given to what is done in an emergency: offered in vain it costs a line; missed, it may cost a life. .05 and .1 gave the same
 OUTSIDE = .2  # taken from what is out of the fields named for the task; anything from .1 to .5 gave the same
 
 
 def by_meaning(query, kind=None):
     """{identifier: likeness}. A Capability is compared by its purpose and by its closest need, and its own purpose counts
-    as one more need: otherwise the few entry points with needs written down would cover the rest."""
+    as one more need: otherwise the few entry points with needs written down would cover the rest. Its needs are the ones
+    of its routes and the jobs of the trades that it was chosen for, as people ask for them."""
     caps = index()
     if "vectors" not in _cache:
         _cache["vectors"] = semantic.Vectors(semantic.Encoder())
     if _cache.get("compared") is not caps:
         of, routes = _cache["vectors"].of, _cache["routes"]
         _cache.update(compared=caps, meanings={i: ([of(semantic.purpose_text(c)), *map(of, semantic.local_texts(c))],
-                                                   [of(s) for s in routes.get(i, [])]) for i, c in caps.items()})
+                                                   [of(s) for s in routes.get(i, [])]) for i, c in caps.items()},
+                      asked=[([of(t) for t in texts], serve) for texts, serve in _cache["jobs"]],
+                      urgent={i for i, c in caps.items() if (c["domain"], c["subdomain"]) == ("life", "emergencies")})
     q = _cache["vectors"].encoder.encode(query)
     if q is None:
         return {}
-    out = {}
+    out, jobs = {}, {}
+    for texts, serve in _cache["asked"]:
+        like = max(semantic.similarity(q, v) for v in texts) - JOB
+        for i in serve:
+            jobs[i] = max(jobs.get(i, -1), like)
     for i, (purposes, needs) in _cache["meanings"].items():
         if caps[i]["status"] == "active" and kind in (None, caps[i]["kind"]):
             purpose = max(semantic.similarity(q, v) for v in purposes)
             guard = caps[i]["kind"] == "guard" and kind != "guard"  # triggered through `guard`; they rarely answer a request
-            out[i] = PURPOSE * purpose + max([purpose, *(semantic.similarity(q, v) for v in needs)]) - (.5 if guard else 0)
+            need = max([purpose, jobs.get(i, -1), *(semantic.similarity(q, v) for v in needs)])
+            out[i] = PURPOSE * purpose + need + (URGENT if i in _cache["urgent"] else 0) - (.5 if guard else 0)
     return out
 
 
@@ -1008,7 +1022,6 @@ Check a delicate terminal command first. Exit code 2 means you must not run it:
 def profession(name=None, detect=False, limit=12):
     """Which Capabilities serve a trade, or which trade the person's words point to."""
     sys.modules.setdefault("capabilities", sys.modules[__name__])
-    import professions
     if not name:
         return professions.listing()
     if detect:

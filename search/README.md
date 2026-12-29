@@ -9,8 +9,8 @@
 ## How it works
 
 1. The query goes through the small encoder. `tools/semantic.py` does it with the standard library alone.
-2. It is compared with the purpose of each Capability, in English and in its original language, and with each need in `map/routes.scm`.
-3. `score = 0.5 × purpose + best(need, purpose) + 0.3 / position by words`, plus 0.02 for an entry point. A low best score returns nothing; a middling one adds a notice.
+2. It is compared with the purpose of each Capability, in English and in its original language, with each need in `map/routes.scm` and with how people ask for the jobs it was chosen for, in `map/said.json`.
+3. `score = 0.5 × purpose + best(need, job − 0.08, purpose) + 0.3 / position by words`, plus 0.02 for an entry point and 0.08 for what is done in an emergency. A low best score returns nothing; a middling one adds a notice.
 4. What is written for the users of one product loses 0.1 when nobody has named the product: asked for “debug an intermittent error”, the general method goes before the one of a library. The product is recognised because the name in front of the identifier is a proper name in its own purpose. The same goes for a narrow trade, such as structuring funds: `narrow` in `map/taxonomy.json` lists by which words it is asked for.
 5. With `--said`, the person's own words are searched too: `score = 0.4 × their words + 0.6 × the task`. Each one finds things the other misses.
 6. With `--field`, what is out of the domains named loses 0.2. Any value from 0.1 to 0.5 gave the same.
@@ -31,7 +31,10 @@ The small encoder learned to give 312,458 texts the vector the full model gives 
 
 - **Expanding results through the graph made them worse** or left them the same, so relations only serve to navigate.
 - **Needs alone did harm.** With a bonus only for the entry points that have needs written down, hits on Savia's intents fell from 58 % to 29 %. Counting each purpose as one more need fixed it.
-- **Said only in Spanish**, over the 60 intentions of `tests/data/intentions.json`, the right one came first 43 times and among the first three 48; before the glossary, 38 and 45. With the task in English beside it, 57 and 59: translating still finds more. A dictionary learned from the translated jobs gave the same as the one written by hand, and a table of phrases never helped.
+- **Said only in Spanish**, over the 60 intentions of `tests/data/intentions.json`, the right one came first 44 times and among the first three 48; before the glossary, 38 and 45. With the task in English beside it, 58 and 59: translating still finds more. A dictionary learned from the translated jobs gave the same as the one written by hand, and a table of phrases never helped.
+- **How people ask for each job** (`map/said.json`) made the difference where nobody had written it: of 72 errands of the trades said in Spanish, the method chosen for the job came among the first three 18 times without it and 61 with it. [How it was measured, and why that is optimistic](../docs/professions.md#how-people-ask-for-it). On questions of other origins it left things as they were: 56 of 68 in the group kept apart, against 55.
+- **A job counts a little less than a need of its own.** With both at the same height, the trades covered what already had its needs written: the intentions in Spanish fell from 48 to 47 and the requests from 63 to 60. Taking 0.08 from the job brought them back; anything from 0.06 to 0.1 gave the same.
+- **One text for all the ways of asking for a job**, in each language, found the same as one for each way, with a quarter of the vectors.
 - **It loses little to the full model**: 86 % against 91 % on the everyday queries.
 
 ## Limits

@@ -16,6 +16,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `map/routes.scm` | Entry points and the words people use to ask for them. Edited by hand |
 | `map/professions.json` | Trades, their names in English and Spanish and the jobs they ask for. Edited by hand |
 | `map/serves.json` | What serves each of those jobs, chosen by reading the candidates. Edited by hand; the ranking is generated |
+| `map/said.json` | How people ask for each of those jobs, in Spanish and English. The search compares with it. Edited by hand |
 | `map/ontology.json` | Node types and allowed relations of the graph |
 | `map/self.json` | Portrait of the catalogue: organs, uses and promises, each with its test. The build fails if it no longer matches the code |
 | `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |

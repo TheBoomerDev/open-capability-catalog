@@ -117,6 +117,7 @@ noscript p { padding: 1rem var(--side); }
 .group > li > p, .group small { color: var(--soft); font-size: .9375rem; line-height: 1.42; }
 .group > li > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .1rem; }
 .group small { display: block; margin-top: .3rem; font-size: .8125rem; }
+.group > li > .use { color: var(--ink); }
 .group > li:has(> .sign) { padding-left: 4.4rem; }
 .group > li:has(> .sign)::before { left: 4.4rem; }
 .group > li > .sign ~ p { display: block; white-space: nowrap; text-overflow: ellipsis; }
@@ -132,7 +133,7 @@ noscript p { padding: 1rem var(--side); }
 /* A page: results, a sector, a trade, a field or a method */
 .page { max-width: 46rem; margin: auto; padding: 1.75rem var(--side) 4rem; }
 .page > .lead { margin-top: .8rem; }
-.page > .note { margin-top: .8rem; }
+.page > .note, .page > .use { margin-top: .8rem; }
 .page > .group, .page > .folds { margin-top: 1.4rem; }
 .page > h2 { margin: 2.4rem 0 .8rem; }
 .page > h2 + .group { margin-top: 0; }
@@ -140,7 +141,10 @@ noscript p { padding: 1rem var(--side); }
 .job { margin-top: 2.4rem; }
 .job > .note { margin: .5rem 0 0; }
 .job > .group { margin-top: .8rem; }
-.more { display: block; margin: 1rem auto 0; padding: .7rem 1.3rem; border-radius: 99rem; background: var(--fill); font-size: .9375rem; font-weight: 500; }
+.more { display: block; width: fit-content; margin: 1rem auto 0; padding: .7rem 1.3rem; border-radius: 99rem; background: var(--fill); font-size: .9375rem; font-weight: 500; text-decoration: none; }
+.calls { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.8rem 0 3rem; }
+.calls a { display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.6rem; border-radius: 99rem; background: var(--ink); color: var(--on-ink); font-weight: 600; text-decoration: none; }
+.calls + p .more { margin: 0; }
 
 details + details { border-top: 1px solid var(--line); }
 summary { display: flex; align-items: center; gap: .8rem; padding: 1rem 1rem 1rem 1.2rem; font-weight: 600; letter-spacing: -.016em; cursor: pointer; list-style: none; }

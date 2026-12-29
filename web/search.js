@@ -36,11 +36,14 @@ export class Engine {
   }
 
   prepare() {
-    const { extra, routes, route } = this.e;
+    const { extra, routes, asked, route } = this.e;
+    // What people say when they want it: the needs of its routes and the jobs it was chosen for.
+    const needs = new Map(Object.entries(routes).map(([n, said]) => [Number(n), [...said]]));
+    for (const [name, ways, nombre, maneras, serve] of asked) for (const n of serve) needs.set(n, [...(needs.get(n) || []), name, ways, nombre, maneras]);
     this.docs = this.caps.map((cap, n) => {
       const d = new Map();
       const [tags, summary, locales] = extra[n] || ['', '', []];
-      const texts = [[cap[1], 4], [tags, 1.5], [cap[2], 2], [summary, 1], [(routes[n] || []).join(' '), route]];
+      const texts = [[cap[1], 4], [tags, 1.5], [cap[2], 2], [summary, 1], [(needs.get(n) || []).join(' '), route]];
       for (const [name, purpose] of locales) texts.push([name, 4], [purpose, 2]);
       for (const [text, weight] of texts) for (const t of this.terms(text)) d.set(t, (d.get(t) || 0) + weight);
       let total = 0;
@@ -128,8 +131,8 @@ export class Engine {
     const dim = this.encoder.meta.output;
     const body = this.vectors;
     const view = new DataView(body.buffer, body.byteOffset);
-    const { counts, purpose } = this.e;
-    let at = 0;
+    const { counts, purpose, asked, job: further, urgent: [sooner, emergencies] } = this.e;
+    let at = counts.reduce((a, x) => a + x, 0) * (dim + 2); // the jobs go behind the Capabilities
     const like = () => {
       let dot = 0;
       let size = 0;
@@ -142,12 +145,22 @@ export class Engine {
       at += dim + 2;
       return dot / (Math.sqrt(size) || 1) - discount;
     };
+    const jobs = new Map(); // for each Capability, how close the closest job that it serves is, and which one
+    asked.forEach((job, k) => {
+      const close = Math.max(like(), like(), like(), like()) - further;
+      for (const n of job[4]) if (close > (jobs.get(n)?.[0] ?? -1)) jobs.set(n, [close, k]);
+    });
+    at = 0;
+    this.why = new Map();
     for (let n = 0; n < this.caps.length; n++) {
       let most = -Infinity;
       for (let k = counts[2 * n]; k > 0; k--) most = Math.max(most, like());
       let need = most;
       for (let k = counts[2 * n + 1]; k > 0; k--) need = Math.max(need, like());
-      if (!this.off.has(n)) out.set(n, purpose * most + need - (this.caps[n][8] === 'guard' ? 0.5 : 0));
+      const [close, job] = jobs.get(n) || [-1];
+      if (close > need) this.why.set(n, job);
+      need = Math.max(need, close);
+      if (!this.off.has(n)) out.set(n, purpose * most + need + (emergencies.includes(n) ? sooner : 0) - (this.caps[n][8] === 'guard' ? 0.5 : 0));
     }
     return out;
   }
@@ -230,7 +243,10 @@ export class Engine {
   // `said` are the person's own words beside the task in English: each one finds what the other misses.
   answers(text, said, limit) {
     const { silent, weak, said: share } = this.e;
-    const answer = ({ scores, confidence }) => ({ found: this.ranked(scores).slice(0, limit), confidence, weak: confidence < weak, meaning: true });
+    const answer = ({ scores, confidence }) => {
+      const found = this.ranked(scores).slice(0, limit);
+      return { found, why: found.map((n) => this.why.get(n) ?? -1), confidence, weak: confidence < weak, meaning: true };
+    };
     const other = said && said.trim().toLowerCase() !== text.trim().toLowerCase() && !this.idle(said);
     if (!this.encoder) {
       if (this.idle(other ? said : text)) return { found: [], confidence: 0, idle: true };
@@ -249,6 +265,29 @@ export class Engine {
     return this.idle(text) ? { found: [], confidence: 0, idle: true } : answer(this.scored(text));
   }
 }
+
+// Somebody may be talking about harming themselves, or about somebody who is: the page answers that before any method.
+// What is only a way of speaking, or an accident, is taken out first. In doubt it answers: that costs whoever was after a method one tap.
+const SELF = '(myself|himself|herself|themselves|themself)';
+const FIGURATIVE = [
+  '(matar|morir)(me|se|te)? (a \\w+[aei]r|de (risa|hambre|sed|calor|frio|sueno|verguenza|aburrimiento|viej[oa]))',
+  'vivir (sol[oa]|de|del|en|con (mis?|sus?))(?! este mundo)',
+  `(without|avoid|not) (hurting|harming|cutting|killing) ${SELF}`,
+  '(live|be here) (in|with my|near|on|at|alone|off)',
+];
+const CRISIS = [
+  '(suicid|autolesi|self.?harm)\\w*',
+  'matar(me|se)', '(me|se) (quiero|quiere|queria|voy a|va a) (matar|morir)', '(quitar(me|se)|quitado|quito) la vida', 'quitar(me|se) de en medio', 'acabar con (mi|su) vida', 'cortar(me|se) las venas',
+  '(quiero|quiere|queria|ganas de|deseo|desea) morir(me|se)?', 'no (quiero|quiere) (seguir )?(viv(ir|iendo)|en este mundo|viv[oa]|con vida)', '(motivos?|razon|razones|ganas) (para|de) (seguir )?viv(ir|iendo)',
+  'no .{0,20}sentido a (la vida|vivir)', 'mejor (muert[oa]|sin mi(?! \\w))',
+  '(quiero|quiere|queria|ganas de|impulsos? de|dej\\w+ de|piens[oa] en|voy a|va a|amenaza con) hacer(me|se) dano', '(hacer(me|se)|me hago|se hace) dano (a (mi|si) mism[oa]|a proposito|adrede)',
+  '(me corto|se corta) (los brazos|las munecas|a proposito|la piel)',
+  `kill(ing|s)? ${SELF}`, `(hurting|harming|cutting) ${SELF}`, `(wants?|wanna|urges?|thoughts?|trying|going|tries|threatens) (to |of )?(hurt|harm|cut) ${SELF}`,
+  '(end|ending|take|taking) (my|his|her|their) (own )?(life|lives)(?! (insurance|savings))', 'end it all', '(wants? to|wanna) die', 'wish (i|he|she) (was|were) dead', 'better off (dead|without me)',
+  "(don'?t|do not|doesn'?t|does not|no longer) (wants? to|wanna) (live|be alive|exist|be here|wake up)", 'reasons? to live',
+];
+const [figurative, serious] = [[FIGURATIVE, 'g'], [CRISIS, '']].map(([ways, how]) => new RegExp(`\\b(${ways.join('|')})\\b`, how));
+export const crisis = (text) => serious.test(text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/’/g, "'").replace(figurative, ' '));
 
 function root(p) {
   if (p.endsWith('s') && p.length > 4) p = p.slice(0, -1);

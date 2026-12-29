@@ -1,6 +1,7 @@
 // The page: a search, the trades by sector and, for each method, the way to take it away. No library and no server:
 // what the person types stays on their device, and the only outside address is the repository of each author.
 import { ICONS } from './icons.js?v=EDITION';
+import { crisis } from './search.js?v=EDITION';
 import { bring, pack, split } from './take.js?v=EDITION';
 
 const [TAKE, COPY, TERMINAL, WAITS] = [0, 1, 2, 3];
@@ -19,6 +20,7 @@ const TEXTS = {
     examples: 'Por ejemplo',
     search: 'Buscar',
     private: 'Se busca en tu dispositivo: esta página no envía lo que escribes a ningún sitio.',
+    serves: 'Sirve para: ',
     trades: 'Por oficio',
     yours: 'Escribe tu oficio',
     browse: 'Explorar',
@@ -30,9 +32,13 @@ const TEXTS = {
     weak: 'Nada encaja del todo. Esto es lo más cercano: prueba a nombrar la tarea como lo haría alguien del oficio.',
     nothing: 'No hay nada para eso. Prueba con otras palabras o mira por oficio.',
     idle: 'Escribe qué hay que hacer y te digo qué método sirve.',
-    loading: 'Cargando el buscador. Son unos 10 MB, solo la primera vez.',
+    loading: 'Cargando el buscador. Son unos 11 MB, solo la primera vez.',
     refining: 'Ordenado solo por palabras. Se afina en cuanto termine de cargar.',
     wordsOnly: 'Ordenado solo por palabras: el resto del buscador no se ha podido cargar.',
+    alone: 'No te quedes a solas con esto',
+    talk: 'Si hay peligro ahora mismo, llama al 112 o al número de emergencias de tu país. En España, el 024 atiende a cualquier hora a quien piensa en el suicidio y a quien se preocupa por alguien.',
+    call: [['Llamar al 024', '024'], ['Llamar al 112', '112']],
+    anyway: 'Buscar métodos',
     failed: 'No se ha podido cargar. Comprueba la conexión y vuelve a intentarlo.',
     asWell: (q) => `Buscado también en inglés, que es la lengua del catálogo: «${q}».`,
     translate: 'Buscar mejor: que mi navegador lo traduzca aquí (descarga el idioma una vez)',
@@ -90,6 +96,7 @@ const TEXTS = {
     examples: 'For example',
     search: 'Search',
     private: 'The search runs on your device: this page does not send what you type anywhere.',
+    serves: 'For: ',
     trades: 'By trade',
     yours: 'Type your trade',
     browse: 'Browse',
@@ -101,9 +108,13 @@ const TEXTS = {
     weak: 'Nothing fits completely. These are the closest: try naming the task as somebody in the trade would.',
     nothing: 'There is nothing for that. Try other words, or look by trade.',
     idle: 'Type what has to be done, to see which method helps.',
-    loading: 'Loading the search. It is about 10 MB, only the first time.',
+    loading: 'Loading the search. It is about 11 MB, only the first time.',
     refining: 'Ordered by words only. It gets better as soon as the rest has loaded.',
     wordsOnly: 'Ordered by words only: the rest of the search could not be loaded.',
+    alone: 'You do not have to face this alone',
+    talk: 'If there is danger right now, call your emergency number. There is somebody to talk to at any hour, also if you are worried about someone: 988 in the United States and Canada, 116 123 in the United Kingdom and Ireland, 024 in Spain.',
+    call: [['Call 988', '988'], ['Call 116 123', '116123'], ['Call 024', '024']],
+    anyway: 'Search for methods',
     failed: 'It could not be loaded. Check your connection and try again.',
     asWell: (q) => `Also searched in English: “${q}”.`,
     translate: 'Search better: let my browser translate it here (it downloads the language once)',
@@ -280,6 +291,10 @@ function icon(name) {
 
 const link = (href, label) => h('a', { href, rel: 'noopener' }, label);
 const back = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
+const warning = (what) => {
+  const [title, why] = CAUTIONS[what]?.[lang] || [];
+  return title ? h('p', { class: 'caution' }, icon('alert'), h('span', {}, h('b', {}, title), why)) : null;
+};
 // A line of a list. The link is the name; the whole line answers to it.
 const row = (href, name, note, sign) => h('li', {}, sign ? h('span', { class: 'sign' }, icon(sign)) : null, h('a', { href }, name), note ? h('p', {}, note) : null, icon('next'));
 
@@ -289,6 +304,8 @@ const sectorName = (s) => (lang === 'es' ? es.sectors[s] : pretty(s));
 // “Medicina, cirugía, DevOps”: one capital, except where the name has its own.
 const inOne = (names) => names.map((x, n) => (n && !/^\S+\p{Lu}/u.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ');
 const jobName = (x, n) => (lang === 'es' ? es.trades[x[0]].jobs[n] : x[4][n][0]);
+// The jobs of the trades in the order of the search, which says for which of them it brings each method.
+const jobAt = (k) => home.trades.flatMap((x) => x[4].map((_, n) => [x, n]))[k];
 
 function cover(by) {
   const form = searchForm('', 'q');
@@ -343,17 +360,24 @@ function sector(name) {
     h('ul', { class: 'group' }, ones.map((x) => row(go('oficio', x[0]), tradeName(x), `${pretty(jobName(x, 0))}, ${x[4].slice(1, 3).map((_, n) => jobName(x, n + 1)).join(', ')}…`))))];
 }
 
-function item(caps, n, sources, note = true) {
+function item(caps, n, sources, note = true, job = null) {
   const { name, purpose, own } = words(caps, n);
   const cap = caps[n];
   const why = cap[HOW] === TERMINAL ? t.terminal : cap[HOW] === WAITS ? t.waits : cap[SOURCE] < 0 ? '' : sources[cap[SOURCE]][0];
-  return h('li', {}, h('a', { href: go('metodo', cap[ID]) }, name), h('p', { lang: own ? lang : 'en' }, purpose), note && why ? h('small', {}, why) : null, icon('next'));
+  return h('li', {}, h('a', { href: go('metodo', cap[ID]) }, name), job ? h('p', { class: 'use' }, t.serves, jobName(...job)) : null,
+    h('p', { lang: own ? lang : 'en' }, purpose), note && why ? h('small', {}, why) : null, icon('next'));
 }
 
 const able = (caps) => (n) => caps[n][HOW] === TAKE || caps[n][HOW] === COPY;
 
-async function results(query) {
+async function results(query, anyway) {
+  // Whoever speaks of harming themselves is not after a list of methods. A professional who is can still ask for it.
+  if (crisis(query) && !anyway) {
+    return [h('section', { class: 'page' }, h('h1', { 'data-title': query }, t.alone), h('p', { class: 'lead' }, t.talk),
+      h('div', { class: 'calls' }, t.call.map(([label, number]) => h('a', { href: `tel:${number}` }, label))), h('p', {}, h('a', { class: 'more', href: go('buscar', query, 'todo') }, t.anyway)))];
+  }
   const said = h('p', { class: 'lead', role: 'status' }, level ? '' : t.loading);
+  const first = h('div');
   const also = h('p', { class: 'note' });
   const list = h('ul', { class: 'group' }, [1, 2, 3].map(() => h('li', { class: 'ghost' }, h('i'), h('i'), h('i'))));
   const after = h('div');
@@ -377,14 +401,16 @@ async function results(query) {
     const rest = r.found.slice(0, 50).filter((n) => !able(caps)(n));
     const shown = all ? r.found : good;
     said.textContent = r.idle ? t.idle : !shown.length ? t.nothing : !r.meaning ? (level === 'words only' ? t.wordsOnly : t.refining) : r.weak ? t.weak : t.results;
-    list.replaceChildren(...shown.slice(0, size).map((n) => item(caps, n, sources)));
+    const jobs = new Map(r.found.map((n, k) => [n, r.why?.[k] >= 0 ? jobAt(r.why[k]) : null]));
+    list.replaceChildren(...shown.slice(0, size).map((n) => item(caps, n, sources, true, jobs.get(n))));
     list.hidden = !shown.length;
+    if (!first.firstChild && shown.slice(0, 3).some((n) => home.domains[caps[n][FIELD]][3][caps[n][PLACE]][0] === 'emergencies')) first.append(warning('danger'));
     after.replaceChildren(
       ...(shown.length > size ? [h('button', { class: 'more', onclick: () => { size += 20; show(r); } }, t.more)] : []),
       ...(!all && rest.length && r.meaning ? [h('p', {}, h('button', { class: 'more', onclick: () => { all = true; show(r); } }, t.hidden(rest.length)))] : []));
   }
   better(false);
-  return [h('section', { class: 'page' }, h('h1', { 'data-title': query }, t.found), said, also, list, after)];
+  return [h('section', { class: 'page' }, h('h1', { 'data-title': query }, t.found), said, first, also, list, after)];
 }
 
 async function trade(id, at) {
@@ -477,11 +503,12 @@ async function method(id) {
     reading.textContent = t.bringing;
     text().then((x) => { reading.textContent = x; }, (e) => { reading.textContent = /^digest/.test(e.message) ? t.changed : t.unreachable; });
   } }, h('summary', {}, t.read, icon('next')), reading);
-  const [title, why] = CAUTIONS[caution(fieldId, placeId)]?.[lang] || [];
+  const uses = home.trades.flatMap((x) => x[4].flatMap(([, found], k) => (found.includes(n) ? [h('a', { href: go('oficio', x[0], k) }, jobName(x, k))] : []))).slice(0, 4);
   const part = (heading, lines) => (lines.length ? [h('h2', {}, heading), h('ul', { class: 'group', lang: 'en' }, lines.map((x) => h('li', {}, x)))] : []);
-  return [h('article', { class: 'page method' }, back(go('materia', fieldId), fieldName(cap[FIELD])), h('h1', {}, name), h('p', { class: 'lead', lang: own ? lang : 'en' }, purpose),
+  return [h('article', { class: 'page method' }, back(go('materia', fieldId), fieldName(cap[FIELD])), h('h1', {}, name), uses.length ? h('p', { class: 'use' }, t.serves, uses.flatMap((x, k) => (k ? ['; ', x] : [x])), '.') : null,
+    h('p', { class: 'lead', lang: own ? lang : 'en' }, purpose),
     can && !own && t.english ? h('p', { class: 'note' }, t.english) : null,
-    title ? h('p', { class: 'caution' }, icon('alert'), h('span', {}, h('b', {}, title), why)) : null,
+    warning(caution(fieldId, placeId)),
     can ? h('div', { class: 'actions' }, said, h('div', {}, copying,
       cap[HOW] === TAKE ? h('button', { onclick: save, 'aria-label': t.zip }, icon('download'), h('span', { class: 'long' }, t.zip), h('span', { class: 'short' }, t.short)) : null))
       : h('p', { class: 'caution' }, icon('alert'), h('span', {}, cap[HOW] === TERMINAL ? [t.terminal, ' ', link(`${GITHUB}/${home.repository}/blob/main/docs/connect.md`, t.howTerminal)] : [t.waits, ' ', link(original, t.origin)])),

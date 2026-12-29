@@ -48,11 +48,11 @@ class Teacher:
 
 
 def wanted():
-    """Texts that search compares, by group: purposes, purposes in other languages, and the needs of routes and professions."""
+    """Texts that search compares, by group: purposes, purposes in other languages, and the needs: of routes, of professions and of their jobs, as people ask for them."""
     caps = json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"]
     needs = taxonomy.routes((ROOT / "map/routes.scm").read_text("utf-8"))
     return [[semantic.purpose_text(c) for c in caps], [x for c in caps for x in semantic.local_texts(c)],
-            list(dict.fromkeys([*(s for ss in needs.values() for s in ss), *professions.job_texts()]))]
+            list(dict.fromkeys([*(s for ss in needs.values() for s in ss), *professions.job_texts(), *(t for texts, _ in professions.asked() for t in texts)]))]
 
 
 def missing():

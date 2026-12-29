@@ -65,7 +65,8 @@ class Site(unittest.TestCase):
     def test_spanish_is_complete(self):
         es = json.loads((ROOT / "web/es.json").read_text("utf-8"))
         self.assertEqual({d: set(v["subdomains"]) for d, v in es["domains"].items()}, {d: set(v["subdomains"]) for d, v in taxonomy.DOMAINS.items()})
-        self.assertEqual({i: len(x["jobs"]) for i, x in es["trades"].items()}, {p["id"]: len(p["jobs"]) for p in professions.professions()})
+        self.assertEqual(set(es["trades"]), {p["id"] for p in professions.professions()})
+        self.assertEqual({i: len(x["jobs"]) for i, x in self.data["es"]["trades"].items()}, {p["id"]: len(p["jobs"]) for p in professions.professions()})
         self.assertEqual(set(es["sectors"]), {p["sector"] for p in professions.professions()})
         app = (ROOT / "web/app.js").read_text("utf-8")
         texts = re.search(r"const TEXTS = \{\n(.*?)\n\};", app, re.S)[1]
@@ -112,6 +113,17 @@ class Site(unittest.TestCase):
             self.assertEqual(theirs["found"], ours, q)
             if ours:
                 self.assertAlmostEqual(theirs["confidence"], c._cache["confidence"], 5, q)
+
+    @unittest.skipUnless(NODE, "it needs node")
+    def test_whoever_speaks_of_harming_themselves_is_answered_first(self):
+        yes = ["no quiero seguir viviendo", "no quiero vivir en este mundo", "me quiero morir", "quiero morirme", "quiero matarme a mí misma", "mi hijo se quiere matar", "se quitó la vida", "mi hija se corta los brazos", "mi hermana se hace daño a propósito",
+               "cómo dejo de hacerme daño", "ya no tengo ganas de vivir", "no le veo sentido a la vida", "estarían mejor sin mí", "prevención del suicidio en el instituto", "no quiero vivir con este dolor",
+               "I want to die", "she wants to kill herself", "how do I stop hurting myself", "I don’t want to be here anymore", "my son is cutting himself", "taking his own life", "no reason to live", "self-harm in teenagers"]
+        no = ["matarme a trabajar", "morirme de risa", "matar pulgones", "quitar de en medio los trastos", "mi padre no quiere vivir solo", "no quiero vivir de alquiler", "levantar peso sin hacerme daño", "estaría mejor sin mi coche",
+              "que los niños no puedan hacerse daño con el enchufe", "me he cortado con un cuchillo", "la pintura hace daño a la madera", "seguro de vida",
+              "kill a process", "end of life of a product", "I cut myself with a knife", "lift boxes without hurting myself", "I don't want to live in the city", "end my life insurance"]
+        code = "import { crisis } from %s; console.log(JSON.stringify(%s.map(crisis)));" % (json.dumps((self.out / "search.js").as_uri()), json.dumps(yes + no))
+        self.assertEqual(json.loads(self.node(["--input-type=module", "-e", code])), [True] * len(yes) + [False] * len(no))
 
     @unittest.skipUnless(NODE, "it needs node")
     def test_the_zip_is_a_skill_that_claude_accepts(self):
