@@ -247,7 +247,9 @@ class Building(unittest.TestCase):
     def test_the_documents_state_the_weights_in_use(self):
         doc, search = (ROOT / "docs/professions.md").read_text("utf-8"), (ROOT / "search/README.md").read_text("utf-8")
         self.assertIn(professions.formula(), doc)
-        self.assertIn(f"{c.PURPOSE} × purpose + best(need, purpose) + {c.WORDS} / position", search)
+        self.assertIn(f"{c.PURPOSE} × purpose + best(need, job, purpose) + {c.WORDS} / position", search)
+        self.assertIn(f"plus {c.DOOR} for an entry point and {c.URGENT} for what is done in an emergency", search)
+        self.assertIn(f"less {c.JOB}, or less what the {c.CROWD} closest have in common when it is more: `mean − {c.LEVEL}`", search)
         self.assertIn(f"{c.SAID} × their words + {1 - c.SAID:.1f} × the task", search)
 
     def test_a_domain_that_cannot_travel_says_why(self):

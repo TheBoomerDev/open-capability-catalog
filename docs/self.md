@@ -46,6 +46,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 |---|---|---|
 | senses | It works without the full model and without network | `test_semantic.test_a_text_without_vector_still_works` |
 | senses | It does not get worse without anyone noticing | `test_capabilities.test_search_quality` |
+| senses | What is said when a life is at risk leads to first aid before anything else | `test_capabilities.test_an_emergency_goes_first` |
 | senses | A greeting, a pause or a cancellation starts no work, and a real request is never taken for one | `test_intentions.test_a_real_request_is_never_taken_for_silence` |
 | map | Every relation follows the ontology | `test_semantic.test_catalogue_follows_the_ontology` |
 | hands | No external text is loaded without a confirmed source and a matching digest | `test_external.test_altered_remote` |
@@ -76,5 +77,6 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | exchange | What is read from another site is a proposal until a person approves the source | `test_discovery.test_what_is_read_is_only_a_proposal` |
 | trades | What serves each job was chosen by reading. Something new that resembles a job is proposed, not chosen | `test_professions.test_what_comes_in_is_proposed_not_chosen` |
 | trades | The ranking only points at Capabilities that exist and are active | `test_professions.test_ranking_points_at_live_capabilities` |
+| trades | Whoever asks for a job in everyday words, in Spanish or English, is led to what was chosen for it | `test_professions.test_every_job_says_how_people_ask_for_it` |
 | trades | A trade is recognised by its name in English or Spanish, and by how its work is described | `test_professions.test_detects_a_trade_from_its_words` |
 | trades | Fit weighs more than popularity | `test_professions.test_fit_weighs_more_than_demand` |

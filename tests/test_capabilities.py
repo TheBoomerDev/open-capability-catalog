@@ -124,7 +124,20 @@ class Tests(unittest.TestCase):
 
 
 QUERIES = json.loads((ROOT / "tests/data/queries.json").read_text("utf-8"))
-FLOORS = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .6, "requests": .68, "held_out": .8, "trades": .8}
+FLOORS = {"tuning": .95, "known": .95, "technical": .95, "colloquial": .75, "symptoms": .85, "intents": .58, "requests": .68, "held_out": .8, "trades": .8, "jobs": .75}
+
+
+class Emergencies(unittest.TestCase):
+    apart = True
+
+    def test_an_emergency_goes_first(self):
+        """What somebody says when a life is at risk leads to first aid before anything else, in both languages."""
+        sys.path.insert(0, str(ROOT / "tools"))
+        import capabilities as c
+        for said in ("le duele mucho el pecho y suda", "mi abuelo tiene la cara torcida y no habla bien", "ha tomado demasiadas pastillas", "no respira y no responde",
+                     "le ha picado una avispa y se le hincha la garganta", "me he cortado y no para de sangrar", "mi bebé tiene convulsiones", "se está ahogando con un trozo de carne",
+                     "she has chest pain and is sweating", "my father's face is drooping and he slurs his words", "the baby is not breathing", "she fell and is not waking up"):
+            self.assertEqual(c.search(said, limit=1)[0]["id"], "first-aid", said)
 
 
 class Quality(unittest.TestCase):

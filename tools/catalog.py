@@ -288,8 +288,9 @@ def build_index(root=ROOT):
     index = '{"profile":"octp/0.2-draft","capabilities":[\n' + rows + "\n]}\n"
     if root == ROOT:
         check_readme(entries, professions.professions())
-        bad = professions.mistakes(entries, professions.professions())
-        require(not bad, "map/serves.json: " + "; ".join(bad[:5]))
+        trades = professions.professions()
+        for file, bad in (("serves", professions.mistakes(entries, trades)), ("said", professions.unsaid(trades))):
+            require(not bad, f"map/{file}.json: " + "; ".join(bad[:5]))
     pages = render_catalogue(entries)
     return {"index.json": index, **pages, **render_map(root, entries), **(render_self() if root == ROOT else {})}
 

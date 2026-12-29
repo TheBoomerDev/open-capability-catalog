@@ -53,6 +53,16 @@ class Data(unittest.TestCase):
         self.assertGreater(sum(any(capabilities.usable(caps[i]) for i in best) for best in every) / len(every), .88)
         self.assertEqual(jobs["nurse"][0][0], "practice-nursing-care-plan")
 
+    def test_every_job_says_how_people_ask_for_it(self):
+        """In both languages, and whoever uses one of those ways finds what was chosen for the job."""
+        self.assertEqual(professions.unsaid(self.profs), [])
+        jobs = [(texts, serves) for (_, serves), texts in zip(professions.asked(), (x for ways in professions.said().values() for x in ways)) if serves]
+        # One word may lead anywhere (“licence”, “conditions”): it takes a few to say what is wanted.
+        ways = [(way, serves) for texts, serves in jobs for language in ("es", "en") for way in texts[language][1:] if len(capabilities.terms(way)) > 2][::60]
+        hits = [any(c["id"] in serves for c in capabilities.search(way, limit=3)) for way, serves in ways]
+        self.assertGreater(len(hits), 20)
+        self.assertGreater(sum(hits) / len(hits), .85)
+
     def test_the_document_says_the_figures_of_the_data(self):
         caps, every = capabilities.index(), [best for x in professions.chosen().values() for best in x]
         some = [best for best in every if best]

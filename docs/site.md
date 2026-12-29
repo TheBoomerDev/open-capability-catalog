@@ -6,7 +6,7 @@
 |---|---|
 | Look by trade | The trades by sector, or typing yours; each one with the jobs it is asked for and the [methods chosen for each](professions.md#what-serves-each-job) |
 | Look by field | The domains of the catalogue and, inside, all the methods that can be taken |
-| Search | The same search as the client, on your device |
+| Search | The same search as the client, on your device. Each result says, in your language, which job it serves |
 | Copy a method | It copies the text with a few lines before it: answer in my language, ask before assuming, do nothing that cannot be undone, and say at the end what I have to check |
 | Download it as a skill | A `.zip` with all its files, to upload in Claude or in ChatGPT |
 
@@ -15,6 +15,8 @@
 Only what could be loaded without asking: methods of approved sources, at their approved commit, and with a licence for everybody. The rest is shown on request, with the reason: programs and Savia's methods need a terminal, and what waits for approval is linked at its origin. A method that uses files of its neighbours can be copied but not downloaded, since the folder would not work alone.
 
 Where a mistake does harm (health, emergencies, law, money, electricity, machines, security) the page says it before the button.
+
+If what is typed sounds like an emergency, first aid comes first and the page says to call. If somebody speaks of harming themselves, there is no list of methods: there are the numbers to call, and a button for the professional who was after a method. Both are recognised by their words, in Spanish and English, so something may escape them.
 
 ## What leaves your device
 
@@ -26,9 +28,9 @@ Claude rejects a skill whose header has a field outside the format, and one of e
 
 ## In Spanish
 
-Sectors, trades, jobs and fields are translated by hand in [`web/es.json`](../web/es.json). The methods stay in English: an assistant understands them and answers in Spanish, and the copied text asks for it.
+Sectors, trades and fields are translated by hand in [`web/es.json`](../web/es.json), and the jobs are named in Spanish in [`map/said.json`](../map/said.json). The methods stay in English: an assistant understands them and answers in Spanish, and the copied text asks for it.
 
-What you type in Spanish is searched as it is, and if it finds little, again with its everyday words in English ([`map/glossary.json`](../map/glossary.json)). If the browser has a translator of its own that works on the device, as Chrome does, the task goes in English beside your words, which finds more. The search never waits for it. [What each way finds](../search/README.md#what-was-measured).
+What you type in Spanish is compared with [how people ask for each job](professions.md#how-people-ask-for-it) and with the methods. If it finds little, it is searched again with its everyday words in English ([`map/glossary.json`](../map/glossary.json)). If the browser has a translator of its own that works on the device, as Chrome does, the task goes in English beside your words, which finds more. The search never waits for it. [What each way finds](../search/README.md#what-was-measured).
 
 ## How it is made
 
@@ -40,7 +42,7 @@ python tools/pages.py --out site && python -m http.server -d site
 
 ## Limits
 
-- The first search downloads about 10 MB. Until it arrives, results are ordered by words only, and the page says so.
+- The first search downloads about 11 MB. Until it arrives, results are ordered by words only, and the page says so.
 - The order is a guess by a small encoder. What nobody has written yet appears as such, with a link to search for the closest.
 - Copying and downloading were tried in Chromium, and the `.zip` was opened with two programs. It has not been uploaded to Claude nor to ChatGPT, whose menus may also change.
 - The translator was tried with a simulated one: the browser used for the tests has the name and does not answer.

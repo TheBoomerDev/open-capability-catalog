@@ -183,10 +183,10 @@ An agent that forgets and searches in another language is told so before the res
 
 | What is searched | First | Among three |
 |---|---:|---:|
-| Your words, in Spanish | 38 | 45 |
-| Your words, in English | 46 | 52 |
+| Your words, in Spanish | 44 | 48 |
+| Your words, in English | 46 | 53 |
 | The task as a specialist would name it, in English | 51 | 57 |
-| **That task and your words in Spanish** | 57 | 59 |
+| **That task and your words in Spanish** | 58 | 59 |
 | **That task and your words in English** | 55 | 59 |
 
 The weight of each voice was chosen on this same sample, so the last rows are optimistic. A greeting, a pause or a “do nothing” starts nothing. The instruction travels with the catalogue: in the skill a host installs, in the MCP tools and in `AGENTS.md`.
@@ -213,22 +213,23 @@ The map follows the layered `.scm` files of Savia. It is generated from the decl
 Modelled on the retrieval of Savia Vaults, without a server or anything to install:
 
 - **Words**: BM25 over names, purposes and needs, in English and Spanish.
-- **Meaning**: a 4 MB encoder, distilled from an open multilingual model, compares the query with what each Capability is for and with [what people say when they need it](map/routes.scm). It runs in plain Python, on your machine, in about a third of a second.
+- **Meaning**: a 4 MB encoder, distilled from an open multilingual model, compares the query with what each Capability is for and with what people say when they need it: [the needs of each entry point](map/routes.scm) and [how they ask for each job of 216 trades](docs/professions.md#how-people-ask-for-it), in Spanish and English. It runs in plain Python, on your machine, in about half a second.
 - **Graph**: [typed relations](map/ontology.json) checked on every build. They explain and navigate (`map review-code --depth 2`). Only one changes the ranking: a synthesis stands for the ones it gathers. The others were tried and made it worse, as had already been measured in Savia Vaults.
 
 Right answer among the first three, by words alone and by words and meaning, over [the queries in the repository](tests/data/queries.json):
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
-| Requests by other authors, kept apart until the end (68) | 78 % | 81 % |
-| Requests by other authors, first sample (85) | 73 % | 74 % |
-| Intents from Savia, mostly in Spanish (114) | 60 % | 61 % |
-| Symptoms, as whoever has the problem tells them (155) | 75 % | 89 % |
-| Everyday words, English and Spanish (56) | 48 % | 77 % |
+| Requests by other authors, kept apart until the end (68) | 78 % | 82 % |
+| Requests by other authors, first sample (85) | 72 % | 74 % |
+| Intents from Savia, mostly in Spanish (114) | 61 % | 60 % |
+| Symptoms, as whoever has the problem tells them (155) | 71 % | 90 % |
+| Everyday words, English and Spanish (56) | 50 % | 79 % |
 | Task named as a specialist would (38) | 92 % | 100 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
+| Errands of 72 jobs drawn by lot, in everyday Spanish (72) | 92 % | 83 % |
 
-The first row is the fairest. The everyday ones and those of the trades were used for tuning or written beside their routes, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).
+The first row is the fairest. The everyday ones and those of the trades and their jobs were used for tuning or written by the hand that wrote what is searched, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).
 
 ## The thesis
 
