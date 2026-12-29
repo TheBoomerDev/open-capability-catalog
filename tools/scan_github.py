@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import licences
-from import_external import SIGNALS, frontmatter
+from import_external import frontmatter
+from signals import SIGNALS
 
 OUT = ROOT / "sources/scan.json"
 STATE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "open-capability-catalog/scan"

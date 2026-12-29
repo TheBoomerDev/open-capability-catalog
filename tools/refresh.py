@@ -11,10 +11,11 @@ Each source is pinned to a commit. Its author goes on correcting it, and here no
 Reads Git objects: nothing of what it brings is run. What it leaves is a proposal. A source approved at one commit is
 approved at the next only when a person merges it. Afterwards: tools/catalog.py index and tools/build_vectors.py.
 """
-import argparse, collections, concurrent.futures, datetime, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, concurrent.futures, datetime, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import amendments
 import import_external as bring
 from taxonomy import place
 
@@ -158,6 +159,10 @@ def take(found, s, old, reviewed):
         return {"stays": [x.split(" ", 1)[1] for x in no]}
     if set(m["skills"]) != set(old["skills"]):
         return {"stays": ["its skills would change their identifier"]}
+    try:
+        renewed = {cid: renew(cid, d, m, box, after) for cid, d in decls.items() if (ROOT / amendments.FOLDER / f"{cid}.json").is_file()}
+    except (amendments.Wrong, KeyError) as e:
+        return {"stays": [f"what this catalogue corrects in it has changed, so somebody has to read it again: {e}"]}
     report = {}
     for cid, v in m["skills"].items():
         was = old["skills"][cid]["files"]
@@ -167,8 +172,20 @@ def take(found, s, old, reviewed):
         plus, minus, why = signs(a, b)
         if old["skills"][cid]["license"] != v["license"]:
             why["licence"] = [v["license"]]
+        if cid in renewed:
+            why["corrected here"] = [f"{len(renewed[cid]['changes'])} changes still find their passage"]
         report[cid] = {"plus": plus, "minus": minus, "why": why}
-    return {"manifest": m, "decls": decls, "report": report}
+    return {"manifest": m, "decls": decls, "report": report, "renewed": renewed}
+
+
+def renew(cid, d, m, box, after):
+    """The amendment of a skill, sealed to the new text of its author, if the passages it corrects are still there."""
+    a = amendments.read(cid, ROOT)
+    try:
+        return {**a, "seal": amendments.seal(a, d["entrypoints"]["operational"], m["commit"], lambda p: git(box, "cat-file", "blob", after[p]),
+                                             lambda p: f"{m['repository']}/blob/{m['commit']}/{urllib.parse.quote(p)}")}
+    except amendments.Wrong as e:
+        raise amendments.Wrong(f"{cid}, {e}") from None
 
 
 def brief(items, most=4):
@@ -256,6 +273,8 @@ def main():
         for cid in where:
             shutil.rmtree(bring.OUTPUT / where[cid] / cid)
         bring.write(n, t["manifest"], t["decls"], where)
+        for a in t["renewed"].values():
+            amendments.write(a, ROOT)
     if done:
         new = {n: t["manifest"]["commit"] for n, t in done.items()}
         rewrite(bring.SELECTION, lambda d: [d[n].update(commit=c) for n, c in new.items()])

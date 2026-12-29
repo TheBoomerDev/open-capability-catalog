@@ -74,7 +74,7 @@ jobs:
         run: |
           git switch -c "$BRANCH"
           # Only where a source can reach: neither the programs nor the tests nor this file.
-          git apply --index --include='sources/*' --include='capabilities/*' --include='catalog/*' --include='map/*' --include='search/*' \
+          git apply --index --include='sources/*' --include='capabilities/*' --include='catalog/*' --include='map/*' --include='search/*' --include='amendments/*' \
             --include='.well-known/*' --include=index.json --include=CATALOG.md --include=README.md "$RUNNER_TEMP/out/changes.patch"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Sources up to date"
           git push --force origin "$BRANCH"

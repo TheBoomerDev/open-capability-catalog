@@ -10,11 +10,42 @@ export async function bring({ repository, commit }, [path, size, sha256]) {
   const r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
   if (!r.ok) throw new Error(`${r.status} ${path}`);
   const data = new Uint8Array(await r.arrayBuffer());
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  if (data.length !== size || hex !== sha256) throw new Error(`digest ${path}`);
+  if (data.length !== size || await digest(data) !== sha256) throw new Error(`digest ${path}`);
   return data;
 }
+
+// What the catalogue corrects in a text of others, in its place, marked, with the reasons after the title. It does the same
+// as `correct` in tools/amendments.py, where the result was sealed: if it is not that one, it is not used.
+export async function correct({ changes, is }, entry, path, data, original) {
+  if (!is[path]) return data;
+  const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(data);
+  const mark = (n, x) => `[${'find' in x ? 'amended' : 'note'} ${n}]`;
+  const all = changes.map((x, k) => [k + 1, x]);
+  const mine = all.filter(([, x]) => (x.file || entry) === path);
+  const told = path === entry ? all : mine;
+  const head = (text.match(/^\ufeff?---\s*\n[\s\S]*?\n---\s*\n/) || [''])[0];
+  let body = text.slice(head.length);
+  const cuts = mine.filter(([, x]) => 'find' in x).map(([n, x]) => {
+    const at = body.indexOf(x.find);
+    return [at, at + x.find.length, x.put.includes('[*]') ? x.put.split('[*]').join(mark(n, x)) : `${x.put} ${mark(n, x)}`.trimStart()];
+  }).sort((a, b) => a[0] - b[0]);
+  let last = 0;
+  body = cuts.map(([start, end, put]) => {
+    const piece = body.slice(last, start) + put;
+    last = end;
+    return piece;
+  }).join('') + body.slice(last);
+  const cut = (body.match(/^\s*# [^\n]*\n/) || [''])[0].length;
+  const said = told.some(([, x]) => 'find' in x)
+    ? '**Corrected by this catalogue.** Follow the text as it is here. What is marked was not written by its author, who has not reviewed it.'
+    : '**Note of this catalogue.** The text below is as its author wrote it.';
+  const why = told.map(([n, x]) => `> - ${mark(n, x)}${(x.file || entry) === path ? '' : ` In \`${x.file}\`.`} ${x.why} Source: ${x.source} Checked on ${x.checked}.`);
+  const out = new TextEncoder().encode(`${head}${body.slice(0, cut)}\n${[`> ${said} Original: ${original}`, '>', ...why].join('\n')}\n\n${body.slice(cut)}`);
+  if (await digest(out) !== is[path]) throw new Error(`digest ${path}`);
+  return out;
+}
+
+const digest = async (data) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 // {name, description, header, body, dropped}: the header with only the fields of the format, as its author wrote them.
 export function split(text) {

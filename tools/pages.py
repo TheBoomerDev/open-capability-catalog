@@ -14,9 +14,12 @@ from datetime import date
 from pathlib import Path
 
 import capabilities as c
+import amendments
 import intent
+import licences
 import professions
 import semantic
+import signals
 import taxonomy
 
 WEB = c.ROOT / "web"
@@ -44,7 +47,7 @@ def how(cap):
     if not cap.get("remote"):
         return TERMINAL if cap.get("origin") or cap["kind"] != "skill" else TAKE
     # Only what the catalogue approves for everybody: this page cannot know what one person confirmed on their machine.
-    if c.licences.restricted(cap["license"]) or manifest(cap["remote"])["commit"] != approved().get(cap["remote"]):
+    if licences.restricted(cap["license"]) or manifest(cap["remote"])["commit"] != approved().get(cap["remote"]):
         return WAITS
     return COPY if any(not inside(cap, f) and not LEGAL.search(f) for f in manifest(cap["remote"])["skills"][cap["id"]]["files"]) else TAKE
 
@@ -56,7 +59,7 @@ def inside(cap, path):
 
 def catalogue(caps, state):
     """What the page shows of each one."""
-    sources, licences = [], []
+    sources, terms = [], []
     place = lambda items, x: items.index(x) if x in items else items.append(x) or len(items) - 1
     domains = list(taxonomy.DOMAINS)
     rows = []
@@ -64,8 +67,9 @@ def catalogue(caps, state):
         subs = list(taxonomy.DOMAINS[x["domain"]]["subdomains"])
         origin = [x["origin"]["repository"].split("github.com/")[1], x["origin"]["commit"]] if x.get("remote") else None
         rows.append([x["id"], x["name"], x["purpose"], domains.index(x["domain"]), subs.index(x["subdomain"]), state[x["id"]],
-                     place(sources, origin) if origin else -1, place(licences, x["license"]), x["kind"]])
-    return {"sources": sources, "licences": licences, "caps": rows}
+                     place(sources, origin) if origin else -1, place(terms, x["license"]), x["kind"]])
+    return {"sources": sources, "licences": terms, "caps": rows, "corrected": [n for n, x in enumerate(caps) if x.get("amended")],
+            "unread": [n for n, x in enumerate(caps) if signals.UNPINNED in x.get("effects", ())]}
 
 
 def home(caps, state, at):
@@ -144,12 +148,18 @@ def files(caps, state):
     return out
 
 
+def corrected(caps):
+    """What this catalogue corrects in the texts of others, for the browser to do it too: it checks that the result is the same."""
+    return {x["id"]: {"changes": a["changes"], "is": {f: d["is"] for f, d in a["seal"]["files"].items()}}
+            for x in caps if x.get("amended") for a in [amendments.read(x["id"])]}
+
+
 def details(caps):
     """Limits and needs, by domain. What every external skill says is said once, by the page."""
     out = {}
     for x in caps:
         said = [[t for t in x.get("exclusions", []) if t not in GENERIC], [r["description"] for r in x.get("requirements", [])],
-                [t for t in x.get("effects", []) if t not in GENERIC]]
+                [t for t in x.get("effects", []) if t not in GENERIC and t != signals.UNPINNED]]  # that one goes beside the buttons
         if any(said):
             out.setdefault(x["domain"], {})[x["id"]] = said
     return out
@@ -181,6 +191,7 @@ def build(out, commit):
     said = professions.said()
     save("es.json", {"domains": es["domains"], "sectors": es["sectors"], "trades": {i: {"name": name, "jobs": [proper(x["es"][0]) for x in said[i]]} for i, name in es["trades"].items()},
                      "caps": {n: [x["locales"]["es"]["name"], x["locales"]["es"]["purpose"]] for n, x in enumerate(caps) if "es" in x.get("locales", {})}})
+    save("corrected.json", corrected(caps))
     for source, rows in files(caps, state).items():
         save(f"files/{source}.json", rows)
     for domain, rows in details(caps).items():

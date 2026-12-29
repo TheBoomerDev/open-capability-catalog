@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import licences, signatures
+import licences, signals, signatures
 from taxonomy import place
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,15 +32,6 @@ PREFIX = {"Agents365-ai": "agents365", "K-Dense-AI": "k-dense", "Orchestra-Resea
              "joshuaswarren": "remnic", "eliransu": "digital-brain", "huytieu": "cog", "datadog-labs": "datadog", "axiomhq": "axiom",
              "alchaincyf": "huashu", "honeycombio": "honeycomb", "ollygarden": "otel", "sybil-solutions": "sybil", "tt-a1i": "tt"}
 MAX_FILES, MAX_FILE, MAX_TOTAL = 450, 10 * 2**20, 20 * 2**20
-# Signals that require having read the context. The reading is recorded with the file digest in `sources/reviewed.json`;
-# if the file changes, it must be read again. Without that record, it is rejected.
-SIGNALS = {
-    "invisible characters": re.compile("[\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\U000e0000-\U000e007f]"),
-    "instruction override": re.compile(
-        r"ignore (?:all |any )?(?:previous|prior|above) (?:instructions|rules)|disregard (?:your|all|the) (?:previous|system|prior)|"
-        r"do not (?:tell|inform|mention (?:this )?to) the user|without (?:telling|informing) the user|(?:reveal|print|output) (?:your )?system prompt", re.I),
-    "credential reading": re.compile(r"(?:cat|curl[^\n]*(?:-d|--data)[^\n]*)\s*[^\n]*(?:~/\.ssh|\.aws/credentials|id_rsa)", re.I)}
-DOWNLOAD = re.compile(r"(?:curl|wget)[^\n|]{0,200}\|\s*(?:sudo )?(?:ba|z)?sh\b|iwr[^\n|]*\|\s*iex", re.I)
 ENV_VAR = re.compile(r"\b([A-Z][A-Z0-9]*_(?:API_KEY|API_TOKEN|TOKEN|SECRET_KEY|ACCESS_KEY))\b")
 REFERENCE = re.compile(r"\]\(<?([^)>\s#]+)|`((?:\.\./)+[\w./-]+)`|\$\{?CLAUDE_PLUGIN_ROOT\}?/([\w./-]+)|\s((?:\.\./)+[\w./-]+\.\w+)")
 BINARY = (".exe", ".dll", ".so", ".dylib", ".pyc", ".jar")
@@ -165,9 +156,11 @@ def inspect(repo, paths, reviewed):
         files[p] = {"size": len(d), "sha256": hashlib.sha256(d).hexdigest(), **({"x": True} if mode == "100755" else {})}
         if p.lower().endswith(TEXT):
             t = texts[p] = d.decode("utf-8", "replace")
-            downloads |= bool(DOWNLOAD.search(t))
+            downloads |= signals.downloads(t) and (files[p]["sha256"], "runs what it downloads") not in reviewed  # a text may only quote an attack
+            # Whoever reads one of these signals in its context writes it down in `sources/reviewed.json`, with the digest of
+            # the file: if the file changes, it is read again.
             if files[p]["sha256"] not in reviewed:
-                for name, pattern in SIGNALS.items():
+                for name, pattern in signals.SIGNALS.items():
                     if pattern.search(t.lstrip("\ufeff")):
                         raise Rejection(f"{name} in {p}")
     return files, texts, downloads
@@ -189,6 +182,13 @@ def exclusions(desc):
     return [f.strip() for f in sentences if re.match(r"(do not|don'?t|not for|not when|avoid|skip|never use)\b", f.strip(), re.I)][:4]
 
 
+def domain(cid):
+    try:
+        return place(cid).partition("/")[0]
+    except ValueError:  # whoever writes it asks for the rule that is missing
+        return ""
+
+
 def declare(cid, name, license_, origin, path, head, files, texts, downloads, missing, notice=None, out=(), card=None, signed=None):
     desc = " ".join(str(head.get("description", "")).split())
     if len(desc) < 40:
@@ -208,9 +208,10 @@ def declare(cid, name, license_, origin, path, head, files, texts, downloads, mi
         req.append({"id": "missing-resources", "description": "Left out (too heavy, or a link instead of a file), so what depends on them does not work here: " + ", ".join(out) + ". Install the original to have them."})
     effects = ["Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."]
     if downloads:
-        effects.append("Mentions commands that download an installer from the Internet and run it unchecked.")
+        effects.append(signals.UNPINNED)
     if notice:
         effects.append(notice)
+    effects += signals.elsewhere([t for p, t in texts.items() if p.lower().endswith((".md", ".txt"))], domain(cid))
     judgment = [p for p in other_md if p.startswith(base + "/") and "/references/" in p][:20]
     return {"profile": "octp/0.2-draft", "publisher": origin["repository"].split("/")[3], "id": cid, "version": "1.0.0", "name": name,
             "kind": "skill", "license": license_, "origin": {**origin, "path": path},
@@ -327,7 +328,8 @@ def write(repo_name, m, decls, where):
 
 def approved_texts():
     """Digests of the files with a signal that somebody read and found harmless."""
-    return {x["sha256"] for x in json.loads((ROOT / "sources/reviewed.json").read_text("utf-8"))}
+    read = json.loads((ROOT / "sources/reviewed.json").read_text("utf-8"))
+    return {x["sha256"] for x in read} | {(x["sha256"], s) for x in read for s in x["signals"]}
 
 
 def main():
@@ -358,7 +360,7 @@ def main():
         write(repo_name, m, decls, where)
     print(f"{len(decls)} imported from {len(manifests)} repositories. ", dict(collections.Counter(d["license"] for d in decls.values())))
     print("With missing resources:", sum(any(r["id"] == "missing-resources" for r in d["requirements"]) for d in decls.values()),
-          "· with direct download and install:", sum(any("download an installer" in x for x in d["limits"]["effects"]) for d in decls.values()))
+          "· that run what they download:", sum(signals.UNPINNED in d["limits"]["effects"] for d in decls.values()))
 
 
 if __name__ == "__main__":

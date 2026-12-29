@@ -22,6 +22,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `search/` | Encoder and vectors. Built by `tools/train_encoder.py` and `tools/build_vectors.py`; see its README |
 | `.well-known/agent-skills/index.json` | What this catalogue publishes for any client. Generated |
 | `sources/selection.json` | External repositories, commit and chosen skills |
+| `amendments/` | What this catalogue corrects in the texts of others, one file for each. Sealed with `tools/amendments.py` |
 | `sources/keys/` | Root certificates of the publishers that sign. Only a person adds one |
 | `sources/wellknown.json` | Proposals read from another publisher's site. Not a source until approved |
 | `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
@@ -39,6 +40,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 - Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
 - The client uses only the standard library and must run on Python 3.9.
 - Adding a source to `sources/approved.json`, or a root certificate to `sources/keys/`, goes through a pull request that a person merges.
+- A text of others that is wrong is corrected with an amendment, with its official source and its date. Never touch their copy, nor write in their repository. See [`docs/amendments.md`](docs/amendments.md).
 - A publisher's signature that does not hold is a rejection, never a warning. See [`docs/federation.md`](docs/federation.md).
 - Nothing private: no secrets, personal data, or names of private repositories.
 

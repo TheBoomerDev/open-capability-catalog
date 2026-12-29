@@ -24,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import discovery  # noqa: E402
-from import_external import SIGNALS, exclusions, frontmatter, slug  # noqa: E402
+from import_external import exclusions, frontmatter, slug  # noqa: E402
+from signals import SIGNALS  # noqa: E402
 
 PROPOSALS = ROOT / "sources/wellknown.json"
 PATHS = (".well-known/agent-skills/index.json", ".well-known/skills/index.json")
