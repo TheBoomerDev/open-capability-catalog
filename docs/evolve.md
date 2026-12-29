@@ -34,6 +34,8 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **A line per candidate is cheap.** It costs about 40 tokens; a method that does not serve, about a thousand, and it also misleads.
 
+**A long method is read by parts.** 564 of the methods take more than 6,000 tokens, 7,829 in the middle one. The first load gives the opening, the sections that limit it (when not to use it, what never to do) and a line for each part: 638 tokens in the middle one, 1,442 or less in nine of ten. Whoever follows it asks for the parts it needs. No text is left out in silence: what limits and does not fit is marked to be read before acting. Whether agents choose the right parts has not been measured.
+
 **Few things at a time.** Up to four jobs and 6,000 tokens of method. The budget is a limit: a method that does not fit waits, and the plan says with which `--budget` it would enter. `--add` keeps the one already agreed.
 
 **Nothing worse takes the place of the right one.** If its source is unconfirmed or it has failed here before, the line says so, and nothing replaces it in silence.

@@ -196,6 +196,7 @@ The agent does not read 11,088 descriptions. It goes down by levels and stops wh
 | Everything in a subdomain | `map software/review` | depends on size |
 | Relations of one Capability | `map review-code` | ~224 tokens |
 | The method | `load --brief review-code` | ~600 tokens |
+| A long method, by parts | `load --brief unreal-ue-gameplay-framework`, then `--part 3,5` | ~640 to start, instead of ~7,800 |
 
 The map follows the layered `.scm` files of Savia. It is generated from the declarations and from [`map/routes.scm`](map/routes.scm), and CI fails if it is out of date.
 

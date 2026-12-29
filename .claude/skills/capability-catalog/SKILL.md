@@ -10,7 +10,7 @@ python3 tools/capabilities.py evolve "<goal>" --job "<field>: <job>" --done-when
 python3 tools/capabilities.py evolve --add --pick 1a --pick 2b             # you choose among the candidates it shows
 python3 tools/capabilities.py search --brief "boiler fault finding" --said "la caldera no calienta" --field trades   # the specialist's English, and their own words
 python3 tools/capabilities.py map                                          # if search misses: domains, then `map software`
-python3 tools/capabilities.py load --brief debug-root-cause
+python3 tools/capabilities.py load --brief debug-root-cause                # a long one gives its opening, its limits and a list of parts: --part 3,5
 python3 tools/capabilities.py profession "midwife"                         # when you know the person's trade, or their words for it
 ```
 

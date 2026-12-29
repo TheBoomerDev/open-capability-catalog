@@ -22,7 +22,7 @@ SYSTEM = """You are an agent that finishes tasks in {project}. Answer in the per
 - No more tools to use? Reply: that is your final answer."""
 T = {"type": "string"}
 TOOLS = {
-    "catalog": ("`search` a capability naming the task in technical English, or `load` one by id. If search misses, `map`: \"\" lists domains, then one domain.", {"search": T, "load": T, "map": T}, []),
+    "catalog": ("`search` a capability naming the task in technical English, or `load` one by id; a long one lists its parts, to load by `part`: \"3,5\". If search misses, `map`: \"\" lists domains, then one domain.", {"search": T, "load": T, "part": T, "map": T}, []),
     "read": ("Read a file or list a folder. `pattern` (regex) returns only matching lines.",
              {"path": T, "start": {"type": "integer"}, "lines": {"type": "integer"}, "pattern": T}, ["path"]),
     "edit": ("Replace `before`, which must be unique, with `after`. Without `before`, create the file.", {"path": T, "before": T, "after": T}, ["path", "after"]),
@@ -313,9 +313,9 @@ class Agent:
             raise Failure("DENIED: .git is not edited by hand")
         return p
 
-    def h_catalog(self, search=None, load=None, map=None):
+    def h_catalog(self, search=None, load=None, map=None, part=""):
         if load:
-            t = self.catalog.load(load, brief=True)
+            t = self.catalog.load(load, brief=True, part=part, ask="`part`: \"3,5\"")
             if load not in self.loaded:
                 self.loaded.append(load)
             cap = int(self.window * .4) * 4
