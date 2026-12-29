@@ -36,7 +36,12 @@ def work(names):
     return names, done.testsRun, len(done.skipped), done.wasSuccessful(), out.getvalue(), time.time() - start
 
 
+# After a commit, Git may tidy up in the background, and its files come and go while a test looks at the folder.
+QUIET = {"GIT_CONFIG_COUNT": "2", "GIT_CONFIG_KEY_0": "maintenance.auto", "GIT_CONFIG_VALUE_0": "false", "GIT_CONFIG_KEY_1": "gc.auto", "GIT_CONFIG_VALUE_1": "0"}
+
+
 def main():
+    os.environ.update(QUIET)
     sys.path.insert(0, str(HERE))
     start, units = time.time(), share()
     ran = skipped = 0
