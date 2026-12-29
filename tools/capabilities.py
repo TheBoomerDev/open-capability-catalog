@@ -185,6 +185,8 @@ SAID = .4  # weight of the person's own words when they come beside the task nam
 TIED = .1  # taken from what is written for the users of one product when nobody has named it
 JOB = .08  # taken from the likeness to a job: it says what is wanted, and the method that serves it is one step further. Anything
 # from .06 to .1 gave the same; with nothing taken, the trades covered what has its own needs written down.
+CROWD, LEVEL = 20, .27  # among a thousand jobs some are close by chance. When a task is close to many, what counts is what one of them stands
+# out by, over the mean of the closest 20. Without this, “mass and energy balances” brought quantum physics by its words “energy” and “calculation”.
 URGENT = .08  # given to what is done in an emergency: offered in vain it costs a line; missed, it may cost a life. .05 and .1 gave the same
 OUTSIDE = .2  # taken from what is out of the fields named for the task; anything from .1 to .5 gave the same
 
@@ -206,10 +208,11 @@ def by_meaning(query, kind=None):
     if q is None:
         return {}
     out, jobs = {}, {}
-    for texts, serve in _cache["asked"]:
-        like = max(semantic.similarity(q, v) for v in texts) - JOB
+    likes = [max(semantic.similarity(q, v) for v in texts) for texts, _ in _cache["asked"]]
+    less = max(JOB, sum(sorted(likes)[-CROWD:]) / CROWD - LEVEL)
+    for like, (_, serve) in zip(likes, _cache["asked"]):
         for i in serve:
-            jobs[i] = max(jobs.get(i, -1), like)
+            jobs[i] = max(jobs.get(i, -1), like - less)
     for i, (purposes, needs) in _cache["meanings"].items():
         if caps[i]["status"] == "active" and kind in (None, caps[i]["kind"]):
             purpose = max(semantic.similarity(q, v) for v in purposes)

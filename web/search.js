@@ -131,7 +131,7 @@ export class Engine {
     const dim = this.encoder.meta.output;
     const body = this.vectors;
     const view = new DataView(body.buffer, body.byteOffset);
-    const { counts, purpose, asked, job: further, urgent: [sooner, emergencies] } = this.e;
+    const { counts, purpose, asked, job: [further, crowd, level], urgent: [sooner, emergencies] } = this.e;
     let at = counts.reduce((a, x) => a + x, 0) * (dim + 2); // the jobs go behind the Capabilities
     const like = () => {
       let dot = 0;
@@ -146,9 +146,10 @@ export class Engine {
       return dot / (Math.sqrt(size) || 1) - discount;
     };
     const jobs = new Map(); // for each Capability, how close the closest job that it serves is, and which one
+    const likes = asked.map(() => Math.max(like(), like(), like(), like()));
+    const less = Math.max(further, [...likes].sort((a, b) => b - a).slice(0, crowd).reduce((a, x) => a + x, 0) / crowd - level);
     asked.forEach((job, k) => {
-      const close = Math.max(like(), like(), like(), like()) - further;
-      for (const n of job[4]) if (close > (jobs.get(n)?.[0] ?? -1)) jobs.set(n, [close, k]);
+      for (const n of job[4]) if (likes[k] - less > (jobs.get(n)?.[0] ?? -1)) jobs.set(n, [likes[k] - less, k]);
     });
     at = 0;
     this.why = new Map();

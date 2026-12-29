@@ -224,10 +224,10 @@ Right answer among the first three, by words alone and by words and meaning, ove
 | Requests by other authors, first sample (85) | 72 % | 74 % |
 | Intents from Savia, mostly in Spanish (114) | 61 % | 60 % |
 | Symptoms, as whoever has the problem tells them (155) | 71 % | 90 % |
-| Everyday words, English and Spanish (56) | 50 % | 80 % |
+| Everyday words, English and Spanish (56) | 50 % | 79 % |
 | Task named as a specialist would (38) | 92 % | 100 % |
 | Trades: what is wrong at home, in the car or in the field (52) | 100 % | 100 % |
-| Errands of 72 jobs drawn by lot, in everyday Spanish (72) | 92 % | 85 % |
+| Errands of 72 jobs drawn by lot, in everyday Spanish (72) | 92 % | 83 % |
 
 The first row is the fairest. The everyday ones and those of the trades and their jobs were used for tuning or written by the hand that wrote what is searched, so their figures are optimistic. Search may also suggest something weak when nothing is needed, and says that it is weak. [Method and limits](search/README.md).
 
