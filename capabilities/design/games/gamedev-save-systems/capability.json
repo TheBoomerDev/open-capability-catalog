@@ -8,11 +8,11 @@
  "license": "Apache-2.0",
  "origin": {
   "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
-  "commit": "2edd54a2af7234030770e862b155057df79988be",
+  "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
   "path": "skills/disciplines/save-systems/SKILL.md"
  },
  "family": {
-  "purpose": "Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes and versioned migration. Use for save/load or a continue button, or saves that corrupt after a crash or break after a patch. Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`).",
+  "purpose": "Engine-neutral save and load (Godot and Python code): what to serialize, slots, autosave, atomic writes, versioned migration. Use for save/load, a continue button, saves that corrupt after a crash or break after a patch, saves from two devices, daily rewards, leaderboard scores. Not for `roblox-datastores`, data assets (`godot-resources`, `unity-scriptableobjects`) or genre screens (`rpg`, `visual-novel`).",
   "inputs": [
    "The person's request and the context they point to"
   ],
@@ -20,7 +20,7 @@
    "Result described in the original instructions"
   ],
   "exclusions": [
-   "Not for Roblox DataStores (`roblox-datastores`), data assets (`godot-resources`, `unity-scriptableobjects`) or genre save screens (`rpg`, `visual-novel`)."
+   "Not for `roblox-datastores`, data assets (`godot-resources`, `unity-scriptableobjects`) or genre screens (`rpg`, `visual-novel`)."
   ]
  },
  "semantics": [
@@ -31,9 +31,15 @@
  ],
  "judgment": [
   "skills/disciplines/save-systems/SKILL.md",
+  "skills/disciplines/save-systems/references/online-state.md",
   "skills/disciplines/save-systems/references/versioning-and-migration.md"
  ],
- "requirements": [],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
  "limits": {
   "effects": [
    "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
@@ -55,6 +61,10 @@
   {
    "concept": "instructions",
    "resolved_by": "skills/disciplines/save-systems/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
   }
  ],
  "entrypoints": {

@@ -193,7 +193,7 @@ What it does not see: methods that are not in a `SKILL.md`, repositories outside
 
 ## Keep the sources up to date
 
-Each source is pinned to a commit, so a correction by its author does not arrive by itself. On 29 December 2026, a few days after pinning them, 177 of the 466 had moved. 63 had changed something adopted: 323 skills were different and 15 lacked some file.
+Each source is pinned to a commit, so a correction by its author does not arrive by itself. On 29 December 2026, a few days after pinning them, 177 of the 466 had moved. 63 had changed something adopted: 323 skills were different and 15 lacked some file. The first update was brought that same day: 66 sources and 335 skills.
 
 ```bash
 python tools/refresh.py                              # what changed. Touches nothing, and takes half a minute
