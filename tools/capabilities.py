@@ -88,12 +88,17 @@ SYNONYMS = {"revisar": "review", "revision": "review", "revisa": "review", "codi
              "ciberseguridad": "security", "ataque": "attack", "contratar": "hiring", "ensenar": "teaching", "presupuesto": "budget", "calendario": "calendar", "fusionar": "merge"}
 
 
-def terms(t):
+def words_of(t):
+    """The words that say something, without accents."""
     t = t.lower()
     if not t.isascii():
         t = "".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c))
     t = t.replace("c#", "dotnet").replace(".net", " dotnet").replace("programar en ", "developer ")
-    return [root(p) for p in re.findall(r"[a-z0-9]+", t) if p not in STOPWORDS and (len(p) > 1 or p.isdigit())]
+    return [p for p in re.findall(r"[a-z0-9]+", t) if p not in STOPWORDS and (len(p) > 1 or p.isdigit())]
+
+
+def terms(t):
+    return [root(p) for p in words_of(t)]
 
 
 @functools.lru_cache(1 << 17)
@@ -260,7 +265,29 @@ def foreign(ident, text):
     return ident in foreigners(text)
 
 
-def search(query, kind=None, limit=8, said=None, beside="", field=()):
+def glossed(text):
+    """A request in Spanish, word by word in English. It is no translation, but it says “boiler” where nobody had."""
+    if "glossary" not in _cache:
+        spanish = json.loads((ROOT / "map/glossary.json").read_text("utf-8"))["es"]
+        _cache["glossary"] = {r: english for word, english in reversed(spanish.items()) for r in terms(word)}
+    known = {w: _cache["glossary"].get(root(w)) for w in words_of(text)}
+    return " ".join(dict.fromkeys(english or w for w, english in known.items())) if any(known.values()) else ""
+
+
+def search(query, kind=None, limit=8, said=None, field=()):
+    """Best first. If a request that is not in English finds little by itself, it is tried again with its words in
+    English beside it. A task named by whoever understands it still finds more: that is what `said` is for."""
+    found = answers(query, kind, limit, said, field=field)
+    if said or _cache["confidence"] >= WEAK or not intent.not_english(query):
+        return found
+    before, rough = {k: _cache.get(k) for k in ("scores", "confidence", "firsts")}, glossed(query)
+    better = rough and answers(rough, kind, limit, said=query, field=field)
+    if not better:
+        _cache.update(before)
+    return better or found
+
+
+def answers(query, kind=None, limit=8, said=None, beside="", field=()):
     """Best first. Words and meaning add up; the graph only decides that a synthesis stands for the ones it gathers.
 
     `field` are the domains where a specialist would look, named by whoever understands the task. Working them out here,
@@ -269,9 +296,9 @@ def search(query, kind=None, limit=8, said=None, beside="", field=()):
     misses, so their scores are blended."""
     caps = index()
     if said and said.strip().lower() != query.strip().lower() and not intent.idle(said):
-        search(said, kind, 1, beside=query, field=field)
+        answers(said, kind, 1, beside=query, field=field)
         theirs = _cache["scores"]
-        found = search(query, kind, 1, beside=said, field=field)
+        found = answers(query, kind, 1, beside=said, field=field)
         mine = _cache["scores"]
         if theirs and found:
             both = {i: SAID * theirs.get(i, 0) + (1 - SAID) * mine.get(i, 0) for i in {*theirs, *mine}}

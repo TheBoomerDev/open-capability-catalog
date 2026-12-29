@@ -74,6 +74,13 @@ class Finding(unittest.TestCase):
 class Language(unittest.TestCase):
     """The catalogue is in English and the program cannot translate: it has to say so to whoever can."""
 
+    def test_without_a_translator_it_still_finds(self):
+        """The everyday words of map/glossary.json, only when what was said finds little. A floor, not a goal."""
+        found = [([x["id"] for x in c.search(i["es"], limit=3)], i["right"]) for i in DATA["intentions"]]
+        self.assertGreaterEqual(sum(f[0] in right for f, right in found if f), 42)
+        self.assertGreaterEqual(sum(bool({*f} & {*right}) for f, right in found), 48)
+        self.assertEqual([c.glossed(t) for t in ("arreglar una tubería", "limpiar xyzzy", "xyzzy")], ["fix pipe", "clean xyzzy", ""])
+
     def test_it_is_recognised(self):
         texts = json.loads((ROOT / "tests/data/intentions.json").read_text("utf-8"))["intentions"]
         self.assertGreaterEqual(sum(intent.not_english(x["es"]) for x in texts), 57)

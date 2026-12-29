@@ -2,7 +2,7 @@
 
 **Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,088 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
-[Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
+**[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
 A **Capability** is a versioned representation of a practice that another system can take in, put to the test and withdraw without changing the parameters of its model.
 
@@ -30,6 +30,10 @@ Classified by 25 domains and 190 subdomains of knowledge, and reachable by [prof
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
 
 [How they were chosen and what was left out](docs/selection.md).
+
+## Use it without a terminal
+
+**[The site](https://gonzalezpazmonica.github.io/open-capability-catalog/)** has a directory of trades and the same search. You copy a method into Claude, ChatGPT or the assistant you use, or download it as a skill. There is nothing to install and what you type stays on your device. [What it offers, what it holds back and how it is made](docs/site.md).
 
 ## Use it from any harness
 

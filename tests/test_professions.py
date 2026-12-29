@@ -40,9 +40,18 @@ class Data(unittest.TestCase):
 
     @unittest.skipUnless(professions.can_rank(), "the ranking needs numpy")
     def test_a_catalogue_without_capabilities_does_not_break_the_build(self):
-        order, caps = professions.rank([], self.profs)
+        order, caps, serves = professions.rank([], self.profs)
+        self.assertEqual([len(p["jobs"]) for p in self.profs], [len(serves[p["id"]]) for p in self.profs])
         self.assertEqual(caps, {})
         self.assertEqual(sorted(order), sorted(p["id"] for p in self.profs))
+
+    def test_each_job_has_what_anybody_can_load(self):
+        caps, jobs = capabilities.index(), professions.read_jobs()
+        self.assertEqual({p["id"]: len(p["jobs"]) for p in self.profs}, {i: len(x) for i, x in jobs.items()})
+        listed = [i for x in jobs.values() for best in x for i in best]
+        self.assertTrue(all(capabilities.usable(caps[i]) for i in set(listed)))
+        self.assertGreater(sum(bool(best) for x in jobs.values() for best in x) / sum(map(len, jobs.values())), .95)
+        self.assertIn("practice-nursing-care-plan", jobs["nurse"][0][:2])
 
     def test_the_map_matches_the_data(self):
         """`catalog.py index --check` is what keeps it so; here only that nobody edited it by hand."""
