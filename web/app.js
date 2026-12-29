@@ -1,10 +1,13 @@
-// The page: a directory of trades, a search and, for each method, the way to take it away. No library and no server:
+// The page: a search, the trades by sector and, for each method, the way to take it away. No library and no server:
 // what the person types stays on their device, and the only outside address is the repository of each author.
+import { ICONS } from './icons.js?v=EDITION';
 import { bring, pack, split } from './take.js?v=EDITION';
 
 const [TAKE, COPY, TERMINAL, WAITS] = [0, 1, 2, 3];
 const [ID, NAME, PURPOSE, FIELD, PLACE, HOW, SOURCE, LICENCE] = [0, 1, 2, 3, 4, 5, 6, 7];
 const GITHUB = 'https://github.com';
+// On the first screen, jobs of very different trades: [trade, which of its jobs].
+const EXAMPLES = [['freelancer', 2], ['teacher', 0], ['lawyer', 0], ['job-seeker', 2], ['homemaker', 2], ['electrician', 3]];
 
 const TEXTS = {
   es: {
@@ -13,15 +16,16 @@ const TEXTS = {
     title: 'Métodos para que tu asistente de IA haga bien tu trabajo',
     lead: 'Busca lo que necesitas hacer o mira en tu oficio. Te llevas el método y se lo das a Claude, a ChatGPT o al que uses. Es gratis y abierto.',
     ask: '¿Qué necesitas hacer?',
-    example: 'preparar una reclamación',
+    examples: 'Por ejemplo',
     search: 'Buscar',
     private: 'Se busca en tu dispositivo: esta página no envía lo que escribes a ningún sitio.',
     trades: 'Por oficio',
-    yours: 'Escribe el tuyo',
-    index: 'Índice alfabético',
+    yours: 'Escribe tu oficio',
+    browse: 'Explorar',
     noTrade: (q) => `Ningún oficio se llama «${q}». Prueba con otro nombre, o cuenta en el buscador lo que necesitas hacer.`,
     fields: 'Por materia',
-    methods: (n) => (n === 1 ? '1 método' : `${n.toLocaleString('es')} métodos`),
+    methods: (n) => (n === 1 ? '1 método' : `${n.toLocaleString('es')}\u00a0métodos`),
+    found: 'Resultados',
     results: 'Lo que más se parece, por orden.',
     weak: 'Nada encaja del todo. Esto es lo más cercano: prueba a nombrar la tarea como lo haría alguien del oficio.',
     nothing: 'No hay nada para eso. Prueba con otras palabras o mira por oficio.',
@@ -41,7 +45,9 @@ const TEXTS = {
     notHere: '¿No está lo tuyo? Cuéntalo en el buscador, con tus palabras.',
     english: 'El texto está en inglés. Tu asistente lo entiende y te contesta en español.',
     copy: 'Copiar el método',
+    done: 'Copiado',
     zip: 'Descargar como skill (.zip)',
+    short: 'Skill',
     bringing: 'Trayendo el texto de su autor…',
     copied: 'Copiado. Pégalo en tu asistente y cuéntale tu caso.',
     saved: (n) => `Descargado: ${n}.zip`,
@@ -81,15 +87,16 @@ const TEXTS = {
     title: 'Methods that help your AI assistant do your job well',
     lead: 'Search for what you need to do, or look up your trade. Take the method and give it to Claude, ChatGPT or the one you use. It is free and open.',
     ask: 'What do you need to do?',
-    example: 'prepare a claim',
+    examples: 'For example',
     search: 'Search',
     private: 'The search runs on your device: this page does not send what you type anywhere.',
     trades: 'By trade',
-    yours: 'Type yours',
-    index: 'Alphabetical index',
+    yours: 'Type your trade',
+    browse: 'Browse',
     noTrade: (q) => `No trade is called “${q}”. Try another name, or tell the search what you need to do.`,
     fields: 'By field',
-    methods: (n) => (n === 1 ? '1 method' : `${n.toLocaleString('en')} methods`),
+    methods: (n) => (n === 1 ? '1 method' : `${n.toLocaleString('en')}\u00a0methods`),
+    found: 'Results',
     results: 'The closest ones, in order.',
     weak: 'Nothing fits completely. These are the closest: try naming the task as somebody in the trade would.',
     nothing: 'There is nothing for that. Try other words, or look by trade.',
@@ -109,7 +116,9 @@ const TEXTS = {
     notHere: 'Not there? Tell the search what you need, in your own words.',
     english: '',
     copy: 'Copy the method',
+    done: 'Copied',
     zip: 'Download as a skill (.zip)',
+    short: 'Skill',
     bringing: 'Bringing the text from its author…',
     copied: 'Copied. Paste it into your assistant and tell it your case.',
     saved: (n) => `Downloaded: ${n}.zip`,
@@ -202,7 +211,7 @@ const flat = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const fieldName = (n) => (lang === 'es' ? es.domains[home.domains[n][0]].title : home.domains[n][1]);
 const placeName = (n, p) => (lang === 'es' ? es.domains[home.domains[n][0]].subdomains[home.domains[n][3][p][0]] : home.domains[n][3][p][1]);
 const tradeName = (x) => (lang === 'es' ? es.trades[x[0]].name : pretty(x[1]));
-const words = (caps, n) => (lang === 'es' && es.caps[n] ? { name: es.caps[n][0], purpose: es.caps[n][1], own: true } : { name: pretty(caps[n][NAME]), purpose: caps[n][PURPOSE] });
+const words = (caps, n) => (lang === 'es' && es.caps[n] ? { name: pretty(es.caps[n][0]), purpose: es.caps[n][1], own: true } : { name: pretty(caps[n][NAME]), purpose: caps[n][PURPOSE] });
 
 // --- Search ---------------------------------------------------------------------------------------
 
@@ -248,108 +257,105 @@ async function inEnglish(text, download) {
 }
 
 function searchForm(value, id) {
-  const input = h('input', { type: 'search', id, name: 'q', value, placeholder: t.example, autocomplete: 'off', enterkeyhint: 'search', 'aria-label': t.ask });
+  const input = h('input', { type: 'search', id, name: 'q', value, placeholder: t.ask, autocomplete: 'off', enterkeyhint: 'search', 'aria-label': t.ask });
   return h('form', { class: 'search', role: 'search', onsubmit: (e) => {
     e.preventDefault();
     if (!input.value.trim()) return input.focus();
     input.blur();
     travel(go('buscar', input.value.trim()));
-  } }, input, h('button', {}, t.search));
+  } }, input, h('button', { 'aria-label': t.search }, icon('search')));
 }
+
+// --- Pieces ---------------------------------------------------------------------------------------
+
+function icon(name) {
+  const made = (tag, props, ...inside) => {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(props)) e.setAttribute(k, v);
+    e.append(...inside);
+    return e;
+  };
+  return made('svg', { viewBox: '0 0 24 24', class: 'icon', 'aria-hidden': 'true' }, ...ICONS[name].map(([tag, props]) => made(tag, props)));
+}
+
+const link = (href, label) => h('a', { href, rel: 'noopener' }, label);
+const back = (href, label) => h('a', { class: 'back', href }, icon('back'), label);
+// A line of a list. The link is the name; the whole line answers to it.
+const row = (href, name, note, sign) => h('li', {}, sign ? h('span', { class: 'sign' }, icon(sign)) : null, h('a', { href }, name), note ? h('p', {}, note) : null, icon('next'));
 
 // --- Views ----------------------------------------------------------------------------------------
 
-function cover() {
-  const letters = new Map();
-  const list = home.trades.map((x) => ({ x, name: tradeName(x), said: [...x[3], x[1], tradeName(x)].map(flat) }))
-    .sort((a, b) => a.name.localeCompare(b.name, lang));
-  for (const one of list) {
-    const letter = flat(one.name)[0].toUpperCase();
-    if (!letters.has(letter)) letters.set(letter, []);
-    letters.get(letter).push(one);
-  }
-  const from = h('span');
-  const to = h('span');
-  const none = h('p', { class: 'none', hidden: true, role: 'status' });
-  const sections = [...letters].map(([letter, ones]) => {
-    const items = ones.map((one) => Object.assign(one, { li: h('li', {}, h('a', { href: go('oficio', one.x[0]) }, one.name)) }));
-    return { letter, ones: items, node: h('section', { class: 'letter', 'aria-label': letter }, h('h3', { class: 'condensed', 'aria-hidden': 'true' }, letter), h('ul', {}, items.map((o) => o.li))) };
-  });
-  const thumbs = h('nav', { class: 'thumbs', 'aria-label': t.index }, sections.map((s) => {
-    s.thumb = h('button', { type: 'button', onclick: () => {
-      s.node.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      s.ones.find((o) => !o.li.hidden)?.li.firstChild.focus({ preventScroll: true });
-    } }, s.letter);
-    return s.thumb;
-  }));
-  const guide = h('div', { class: 'guide', 'aria-hidden': 'true' }, from, to);
-  const filter = h('input', { type: 'search', autocomplete: 'off', oninput: () => {
+const sectorName = (s) => (lang === 'es' ? es.sectors[s] : pretty(s));
+// “Medicina, cirugía, DevOps”: one capital, except where the name has its own.
+const inOne = (names) => names.map((x, n) => (n && !/^\S+\p{Lu}/u.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ');
+const jobName = (x, n) => (lang === 'es' ? es.trades[x[0]].jobs[n] : x[4][n][0]);
+
+function cover(by) {
+  const form = searchForm('', 'q');
+  const sectors = new Map();
+  for (const x of home.trades) sectors.set(x[2], [...(sectors.get(x[2]) || []), x]);
+  const list = h('ul', { class: 'group two' }, [...sectors].map(([s, ones]) => row(go('sector', s), sectorName(s), inOne(ones.map(tradeName)), s)));
+
+  const known = home.trades.map((x) => ({ x, name: tradeName(x), said: [...x[3], x[1], tradeName(x)].map(flat) }));
+  const none = h('p', { class: 'note', role: 'status' });
+  const box = h('div', {}, list);
+  const filter = h('input', { type: 'search', autocomplete: 'off', placeholder: t.yours, 'aria-label': t.yours, oninput: () => {
     const q = flat(filter.value.trim());
-    let any = false;
-    for (const s of sections) {
-      for (const o of s.ones) o.li.hidden = q && !o.said.some((w) => w.startsWith(q) || w.includes(` ${q}`));
-      s.node.hidden = s.ones.every((o) => o.li.hidden);
-      s.thumb.hidden = s.node.hidden;
-      any ||= !s.node.hidden;
-    }
-    none.hidden = any;
-    none.textContent = any ? '' : t.noTrade(filter.value.trim());
-    follow();
+    const ones = known.filter((o) => o.said.some((w) => w.startsWith(q) || w.includes(` ${q}`)))
+      .sort((a, b) => flat(b.name).startsWith(q) - flat(a.name).startsWith(q) || a.name.localeCompare(b.name, lang));
+    box.replaceChildren(...(!q ? [list] : ones.length ? [h('ul', { class: 'group two' }, ones.map(({ x, name }) => row(go('oficio', x[0]), name, sectorName(x[2]))))] : []));
+    none.textContent = q && !ones.length ? t.noTrade(filter.value.trim()) : '';
   } });
-  const directory = h('section', { class: 'directory', 'aria-labelledby': 'trades' },
-    h('header', {}, h('h2', { id: 'trades', class: 'condensed' }, t.trades), h('label', {}, t.yours, filter)), guide, sections.map((s) => s.node), none);
 
-  // The guide words say which trades are in sight, and the thumb index in which letter.
-  let waiting = false;
-  const follow = () => {
-    if (waiting) return;
-    waiting = true;
-    requestAnimationFrame(() => {
-      waiting = false;
-      if (!directory.isConnected) return;
-      const top = guide.getBoundingClientRect().bottom;
-      const box = directory.getBoundingClientRect();
-      thumbs.classList.toggle('on', box.top < innerHeight * 0.7 && box.bottom > innerHeight * 0.4);
-      const seen = sections.flatMap((s) => s.ones).filter(({ li }) => {
-        const r = li.getBoundingClientRect();
-        return !li.hidden && r.height && r.bottom > top && r.top < innerHeight;
-      }).sort((a, b) => a.name.localeCompare(b.name, lang));
-      from.textContent = seen.length ? seen[0].name : '';
-      to.textContent = seen.length > 1 ? seen.at(-1).name : '';
-      const now = sections.find((s) => !s.node.hidden && s.node.getBoundingClientRect().bottom > top + 24);
-      for (const s of sections) s === now ? s.thumb.setAttribute('aria-current', 'true') : s.thumb.removeAttribute('aria-current');
-    });
-  };
-  addEventListener('scroll', follow, { passive: true });
-  addEventListener('resize', follow);
-  leave = () => {
-    removeEventListener('scroll', follow);
-    removeEventListener('resize', follow);
-  };
-  follow();
+  const views = [['', t.trades, h('div', {}, h('div', { class: 'filter' }, icon('search'), filter), box, none)],
+    ['materias', t.fields, h('ul', { class: 'group two' }, home.domains.map((d, n) => {
+      const many = d[3].reduce((a, x) => a + x[2], 0);
+      return many ? row(go('materia', d[0]), fieldName(n), `${lang === 'es' ? es.domains[d[0]].when : d[2]}. ${t.methods(many)}.`) : null;
+    }))]];
+  const tabs = views.map(([where, label]) => h('a', { href: go(...(where ? [where] : [''])), onclick: (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    history.replaceState(null, '', e.currentTarget.href);
+    now = location.hash;
+    choose(where);
+  } }, label));
+  const choose = (chosen) => views.forEach(([where, , view], n) => {
+    view.hidden = where !== chosen;
+    if (view.hidden) tabs[n].removeAttribute('aria-current');
+    else tabs[n].setAttribute('aria-current', 'true');
+  });
+  choose(by);
 
-  const fields = h('section', { class: 'fields' }, h('h2', { class: 'condensed' }, t.fields), h('ul', {}, home.domains.map((d, n) => {
-    const many = d[3].reduce((a, x) => a + x[2], 0);
-    return many ? h('li', {}, h('a', { href: go('materia', d[0]) }, fieldName(n)), h('span', {}, `${lang === 'es' ? es.domains[d[0]].when : d[2]}. ${t.methods(many)}.`)) : null;
-  })));
-  return [h('section', { class: 'cover' }, h('h1', { class: 'condensed' }, t.title),
-    h('div', {}, h('p', { class: 'lead' }, t.lead), h('label', { for: 'q' }, t.ask), searchForm('', 'q'), h('p', { class: 'private' }, t.private))),
-  directory, thumbs, fields];
+  // Once the search has gone up, the bar has one.
+  const seen = new IntersectionObserver(([x]) => $('top').classList.toggle('searching', !x.isIntersecting), { rootMargin: '-64px 0px 0px' });
+  enter = () => seen.observe(form);
+  leave = () => seen.disconnect();
+  return [h('section', { class: 'hero' }, h('h1', {}, t.title), h('p', { class: 'lead' }, t.lead), form,
+    h('ul', { class: 'examples', 'aria-label': t.examples }, EXAMPLES.map(([id, n]) => h('li', {}, h('a', { href: go('oficio', id, n) }, pretty(jobName(home.trades.find((x) => x[0] === id), n)))))),
+    h('p', { class: 'note' }, t.private)),
+  h('section', { class: 'browse' }, h('nav', { class: 'switch', 'aria-label': t.browse }, tabs), views.map(([, , view]) => view))];
+}
+
+function sector(name) {
+  const ones = home.trades.filter((x) => x[2] === name);
+  if (!ones.length) return lost();
+  return [h('section', { class: 'page' }, back('#/', t.trades), h('h1', {}, sectorName(name)),
+    h('ul', { class: 'group' }, ones.map((x) => row(go('oficio', x[0]), tradeName(x), `${pretty(jobName(x, 0))}, ${x[4].slice(1, 3).map((_, n) => jobName(x, n + 1)).join(', ')}…`))))];
 }
 
 function item(caps, n, sources, note = true) {
   const { name, purpose, own } = words(caps, n);
   const cap = caps[n];
   const why = cap[HOW] === TERMINAL ? t.terminal : cap[HOW] === WAITS ? t.waits : cap[SOURCE] < 0 ? '' : sources[cap[SOURCE]][0];
-  return h('li', {}, h('a', { href: go('metodo', cap[ID]) }, name), h('p', { lang: own ? lang : 'en' }, purpose), note && why ? h('span', { class: 'note' }, why) : null);
+  return h('li', {}, h('a', { href: go('metodo', cap[ID]) }, name), h('p', { lang: own ? lang : 'en' }, purpose), note && why ? h('small', {}, why) : null, icon('next'));
 }
 
 const able = (caps) => (n) => caps[n][HOW] === TAKE || caps[n][HOW] === COPY;
 
 async function results(query) {
-  const said = h('p', { class: 'note', role: 'status' }, level ? '' : t.loading);
+  const said = h('p', { class: 'lead', role: 'status' }, level ? '' : t.loading);
   const also = h('p', { class: 'note' });
-  const list = h('ul', { class: 'found' });
+  const list = h('ul', { class: 'group' }, [1, 2, 3].map(() => h('li', { class: 'ghost' }, h('i'), h('i'), h('i'))));
   const after = h('div');
   const { caps, sources } = await load('catalog.json');
   let size = 10;
@@ -362,6 +368,7 @@ async function results(query) {
     if (english) ask(english, query, show);
   };
   function show(r) {
+    list.hidden = r.failed;
     if (r.failed) {
       said.textContent = t.failed;
       return;
@@ -371,26 +378,28 @@ async function results(query) {
     const shown = all ? r.found : good;
     said.textContent = r.idle ? t.idle : !shown.length ? t.nothing : !r.meaning ? (level === 'words only' ? t.wordsOnly : t.refining) : r.weak ? t.weak : t.results;
     list.replaceChildren(...shown.slice(0, size).map((n) => item(caps, n, sources)));
+    list.hidden = !shown.length;
     after.replaceChildren(
       ...(shown.length > size ? [h('button', { class: 'more', onclick: () => { size += 20; show(r); } }, t.more)] : []),
       ...(!all && rest.length && r.meaning ? [h('p', {}, h('button', { class: 'more', onclick: () => { all = true; show(r); } }, t.hidden(rest.length)))] : []));
   }
   better(false);
-  return [h('section', { class: 'page' }, h('h1', { class: 'condensed' }, query), said, also, list, after)];
+  return [h('section', { class: 'page' }, h('h1', { 'data-title': query }, t.found), said, also, list, after)];
 }
 
-async function trade(id) {
+async function trade(id, at) {
   const x = home.trades.find((y) => y[0] === id);
   if (!x) return lost();
   const { caps, sources } = await load('catalog.json');
-  const jobs = x[4].map(([name, found], n) => {
-    const job = lang === 'es' ? es.trades[id].jobs[n] : name;
-    if (!found.length) return h('li', {}, h('h2', {}, pretty(job)), h('p', { class: 'note' }, t.noJob, ' ', h('a', { href: go('buscar', job) }, t.tryIt), '.'));
+  const jobs = x[4].map(([, found], n) => {
+    const job = jobName(x, n);
     const ready = found.some(able(caps));
-    return h('li', {}, h('h2', {}, pretty(job)), ready ? null : h('p', { class: 'note' }, t.notFromHere(found.length)),
-      h('ul', { class: 'found' }, found.map((k) => item(caps, k, sources, !ready))));
+    return h('section', { class: 'job' }, h('h2', {}, pretty(job)),
+      ready ? null : h('p', { class: 'note' }, found.length ? t.notFromHere(found.length) : [t.noJob, ' ', h('a', { href: go('buscar', job) }, t.tryIt), '.']),
+      found.length ? h('ul', { class: 'group' }, found.map((k) => item(caps, k, sources, !ready))) : null);
   });
-  return [h('section', { class: 'page' }, h('h1', { class: 'condensed' }, tradeName(x)), h('p', { class: 'note' }, t.jobs), h('ul', { class: 'jobs' }, jobs), h('p', {}, t.notHere))];
+  if (jobs[at]) enter = () => jobs[at].scrollIntoView();
+  return [h('section', { class: 'page' }, back(go('sector', x[2]), sectorName(x[2])), h('h1', {}, tradeName(x)), h('p', { class: 'lead' }, t.jobs), jobs, h('p', { class: 'note' }, t.notHere))];
 }
 
 async function field(id) {
@@ -405,13 +414,13 @@ async function field(id) {
       const mine = caps.map((_, k) => k).filter((k) => caps[k][FIELD] === n && caps[k][PLACE] === p && able(caps)(k))
         .sort((a, b) => (caps[a][SOURCE] >= 0) - (caps[b][SOURCE] >= 0) || words(caps, a).name.localeCompare(words(caps, b).name, lang));
       let size = 15;
-      const draw = () => box.replaceChildren(h('ul', { class: 'found' }, mine.slice(0, size).map((k) => item(caps, k, sources))),
+      const draw = () => box.replaceChildren(h('ul', { class: 'group' }, mine.slice(0, size).map((k) => item(caps, k, sources))),
         ...(mine.length > size ? [h('button', { class: 'more', onclick: () => { size += 45; draw(); } }, t.more)] : []));
       draw();
-    } }, h('summary', {}, placeName(n, p), h('span', {}, `  ${t.methods(many)}`)), box);
+    } }, h('summary', {}, placeName(n, p), h('span', {}, t.methods(many)), icon('next')), box);
     return open;
   });
-  return [h('section', { class: 'page' }, h('h1', { class: 'condensed' }, fieldName(n)), h('p', {}, lang === 'es' ? es.domains[id].when : home.domains[n][2], '.'), h('div', { class: 'found' }, places))];
+  return [h('section', { class: 'page' }, back('#/materias', t.fields), h('h1', {}, fieldName(n)), h('p', { class: 'lead' }, lang === 'es' ? es.domains[id].when : home.domains[n][2], '.'), h('div', { class: 'folds' }, places))];
 }
 
 async function method(id) {
@@ -448,6 +457,8 @@ async function method(id) {
     if (typeof ClipboardItem === 'function') await navigator.clipboard.write([new ClipboardItem({ 'text/plain': whole.then((x) => new Blob([x], { type: 'text/plain' })) })]);
     else await navigator.clipboard.writeText(await whole);
     said.textContent = t.copied;
+    label('done', t.done);
+    setTimeout(label, 2500, 'copy', t.copy);
   });
   const save = busy(async () => {
     const found = await Promise.all(files[1].map(async (f) => [f[0], await bring({ repository, commit }, f)]));
@@ -457,31 +468,37 @@ async function method(id) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     said.textContent = t.saved(made.name);
   });
+  const copying = h('button', { onclick: copy });
+  const label = (sign, words) => copying.replaceChildren(icon(sign), words);
+  label('copy', t.copy);
   const reading = h('pre', { lang: 'en' });
   const read = h('details', { ontoggle: () => {
     if (!read.open || reading.textContent) return;
     reading.textContent = t.bringing;
     text().then((x) => { reading.textContent = x; }, (e) => { reading.textContent = /^digest/.test(e.message) ? t.changed : t.unreachable; });
-  } }, h('summary', {}, t.read), reading);
+  } }, h('summary', {}, t.read, icon('next')), reading);
   const [title, why] = CAUTIONS[caution(fieldId, placeId)]?.[lang] || [];
-  const part = (heading, lines) => (lines.length ? [h('h2', {}, heading), h('ul', { class: 'plain', lang: 'en' }, lines.map((x) => h('li', {}, x)))] : []);
-  const link = (href, label) => h('a', { href, rel: 'noopener' }, label);
-  return [h('article', { class: 'page method' }, h('h1', { class: 'condensed' }, name), h('p', { class: 'lead', lang: own ? lang : 'en' }, purpose),
+  const part = (heading, lines) => (lines.length ? [h('h2', {}, heading), h('ul', { class: 'group', lang: 'en' }, lines.map((x) => h('li', {}, x)))] : []);
+  return [h('article', { class: 'page method' }, back(go('materia', fieldId), fieldName(cap[FIELD])), h('h1', {}, name), h('p', { class: 'lead', lang: own ? lang : 'en' }, purpose),
     can && !own && t.english ? h('p', { class: 'note' }, t.english) : null,
-    title ? h('p', { class: 'caution' }, h('b', {}, title), why) : null,
-    can ? [h('div', { class: 'actions' }, h('button', { onclick: copy }, t.copy), cap[HOW] === TAKE ? h('button', { onclick: save }, t.zip) : null), said,
-      h('p', { class: 'note' }, t.person)] : h('p', { class: 'said' }, cap[HOW] === TERMINAL ? [t.terminal, ' ', link(`${GITHUB}/${home.repository}/blob/main/docs/connect.md`, t.howTerminal)] : [t.waits, ' ', link(original, t.origin)]),
-    can ? [h('h2', {}, t.use), h('ol', {}, t.steps.slice(0, cap[HOW] === TAKE ? 3 : 1).map(([who, what, help]) => h('li', {}, h('b', {}, who), what, help ? [' ', link(help, t.help)] : null))),
+    title ? h('p', { class: 'caution' }, icon('alert'), h('span', {}, h('b', {}, title), why)) : null,
+    can ? h('div', { class: 'actions' }, said, h('div', {}, copying,
+      cap[HOW] === TAKE ? h('button', { onclick: save, 'aria-label': t.zip }, icon('download'), h('span', { class: 'long' }, t.zip), h('span', { class: 'short' }, t.short)) : null))
+      : h('p', { class: 'caution' }, icon('alert'), h('span', {}, cap[HOW] === TERMINAL ? [t.terminal, ' ', link(`${GITHUB}/${home.repository}/blob/main/docs/connect.md`, t.howTerminal)] : [t.waits, ' ', link(original, t.origin)])),
+    can ? [h('p', { class: 'note' }, t.person), h('h2', {}, t.use),
+      h('ul', { class: 'group' }, t.steps.slice(0, cap[HOW] === TAKE ? 3 : 1).map(([who, what, help]) => h('li', {}, h('b', {}, who), what, help ? [' ', link(help, t.help)] : null))),
       others.length || cap[HOW] === COPY ? h('p', { class: 'note' }, cap[HOW] === COPY ? t.textOnly : t.withFiles(others.length)) : null] : null,
     part(t.not, details[0]), part(t.needs, details[1]), part(t.touches, details[2]),
-    h('h2', {}, t.whose), h('p', {}, cap[SOURCE] < 0 ? t.own : t.theirs(repository, licences[cap[LICENCE]]), ' ', link(original, t.origin)),
-    h('p', { class: 'note' }, fieldName(cap[FIELD]), ', ', placeName(cap[FIELD], cap[PLACE]).toLowerCase(), '. ', cap[ID]), can ? h('div', { class: 'found' }, read) : null)];
+    h('h2', {}, t.whose), h('div', { class: 'group' }, h('p', {}, cap[SOURCE] < 0 ? t.own : t.theirs(repository, licences[cap[LICENCE]]), ' ', link(original, t.origin)),
+      h('p', { class: 'note' }, fieldName(cap[FIELD]), ', ', placeName(cap[FIELD], cap[PLACE]).toLowerCase(), '. ', cap[ID])),
+    can ? h('div', { class: 'folds' }, read) : null)];
 }
 
-const lost = () => [h('section', { class: 'page' }, h('p', {}, t.missing), h('p', {}, h('a', { href: '#/' }, t.home)))];
+const lost = () => [h('section', { class: 'page' }, back('#/', t.home), h('p', { class: 'lead' }, t.missing))];
 
 // --- Moving around -------------------------------------------------------------------------------------
 
+let enter = () => {}; // what a view does when it is already on the page, and when it goes
 let leave = () => {};
 let forward = false;
 let now = '';
@@ -494,50 +511,62 @@ function travel(to) {
 
 function frame(sheet, query) {
   document.documentElement.lang = lang;
-  document.body.classList.toggle('sheet', sheet);
   $('skip').textContent = t.skip;
   $('skip').onclick = (e) => {
     e.preventDefault();
     $('main').focus();
   };
-  $('top').replaceChildren(h('div', { class: 'bar' }, h('a', { href: '#/' }, 'Open Capability Catalog'), h('button', { type: 'button', lang: lang === 'es' ? 'en' : 'es', onclick: () => {
-    lang = lang === 'es' ? 'en' : 'es';
-    t = TEXTS[lang];
-    try {
-      localStorage.setItem('lang', lang);
-    } catch { /* it lasts until the page is closed */ }
-    draw();
-  } }, t.other)), ...(sheet ? [searchForm(query, 'q')] : []));
+  const other = lang === 'es' ? 'en' : 'es';
+  $('top').classList.toggle('searching', sheet);
+  $('top').replaceChildren(h('div', { class: 'bar' },
+    h('a', { class: 'brand', href: '#/', 'aria-label': 'Open Capability Catalog' }, h('img', { src: 'icon.svg', alt: '', width: 28, height: 28 }), h('span', {}, 'Open Capability Catalog')),
+    searchForm(query, sheet ? 'q' : null),
+    h('button', { type: 'button', class: 'other', lang: other, 'aria-label': t.other, onclick: () => {
+      lang = other;
+      t = TEXTS[lang];
+      try {
+        localStorage.setItem('lang', lang);
+      } catch { /* it lasts until the page is closed */ }
+      draw();
+    } }, h('span', { class: 'long' }, t.other), h('span', { class: 'short' }, other.toUpperCase()))));
   const repo = `${GITHUB}/${home.repository}`;
   $('foot').replaceChildren(h('p', {}, t.person, ' ', h('a', { href: `${repo}/blob/main/DISCLAIMER.md` }, t.legal)), h('p', {}, t.about(home.take.toLocaleString(lang)), ' ', h('a', { href: repo }, t.code)));
 }
 
 async function draw() {
   const here = location.hash;
-  const [view, value] = here.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return ''; } });
-  const back = !forward;
+  const [view, ...values] = here.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return ''; } });
+  const returned = !forward;
   forward = false;
   if (now) heights.set(now, scrollY);
   leave();
-  leave = () => {};
+  enter = leave = () => {};
   let made;
   try {
     [home, es] = await Promise.all([load('home.json'), lang === 'es' ? load('es.json') : es]);
-    const views = { buscar: results, oficio: trade, materia: field, metodo: method };
-    const sheet = view in views && value;
-    frame(Boolean(sheet), view === 'buscar' ? value : '');
-    made = sheet ? await views[view](value) : cover();
+    const views = { buscar: results, oficio: trade, sector, materia: field, metodo: method };
+    const sheet = Boolean(view in views && values[0]);
+    frame(sheet, view === 'buscar' ? values[0] : '');
+    made = sheet ? await views[view](...values) : cover(view === 'materias' ? view : '');
   } catch {
-    made = [h('section', { class: 'page' }, h('p', {}, t.failed))];
+    made = [h('section', { class: 'page' }, h('p', { class: 'lead' }, t.failed))];
   }
   if (location.hash !== here) return;
-  $('main').replaceChildren(...made.filter(Boolean));
-  const heading = $('main').querySelector('h1');
-  document.title = view && heading ? `${heading.textContent} | Open Capability Catalog` : 'Open Capability Catalog';
   const first = !now;
   now = here || '#/';
-  scrollTo(0, back ? heights.get(now) || 0 : 0);
-  if (!first) $('main').focus({ preventScroll: true });
+  const show = () => {
+    $('main').replaceChildren(...made.filter(Boolean));
+    const heading = $('main').querySelector('h1');
+    document.title = view && heading ? `${heading.dataset.title || heading.textContent} | Open Capability Catalog` : 'Open Capability Catalog';
+    const height = returned ? heights.get(now) || 0 : 0;
+    scrollTo(0, height);
+    enter();
+    if (height) scrollTo(0, height);
+    if (!first) $('main').focus({ preventScroll: true });
+  };
+  // The old page fades into the new one, if the browser knows how and the person has not asked for stillness.
+  if (first || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) show();
+  else document.startViewTransition(show).ready.catch(() => {}); // if another one begins before it ends
 }
 
 history.scrollRestoration = 'manual';
