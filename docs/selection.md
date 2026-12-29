@@ -61,6 +61,8 @@ The result was 106 adopted sources, plus the judgement of others in the synthese
     - **Official guides** of Chrome, FastAPI, FastMCP, RustGIS and Spanner's code graph.
     - The rest, one to eight each: satellite images, plant diagrams, tests with personas, history and maps of code, evaluation of skills, records of what an agent did, post-quantum cryptography, video, local models.
 
+    The maintainer approved 51 of the 55 that same day. The other four do something by their very purpose that each person decides on their own machine: running a model without permission prompts (`sybil-solutions/skill-distill`), deleting files (`sidharthrajaram/walle`), sending rows of a database to a service (`realZachi/pg-jev`) and sending parts of past sessions to a model (`microsoft/SkillOpt`).
+
     What repeated a method of ours was not adopted: its missing criterion went to it. **Nineteen methods improved that way**, each with its source in `provenance.md`.
 
     Three questions had no good answer in any of them, and were written here: taking data out of documents without losing where each one comes from (`extract-data-with-its-source` and the tool `check-quotes`), recognising an intrusion run by agents (`detect-agent-run-intrusions`), and knowing whether a new version breaks what search engines see (the tool `compare-page-signals`).
