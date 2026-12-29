@@ -216,7 +216,7 @@ Modelled on the retrieval of Savia Vaults, without a server or anything to insta
 - **Meaning**: a 4 MB encoder, distilled from an open multilingual model, compares the query with what each Capability is for and with what people say when they need it: [the needs of each entry point](map/routes.scm) and [how they ask for each job of 216 trades](docs/professions.md#how-people-ask-for-it), in Spanish and English. It runs in plain Python, on your machine, in about half a second.
 - **Graph**: [typed relations](map/ontology.json) checked on every build. They explain and navigate (`map review-code --depth 2`). Only one changes the ranking: a synthesis stands for the ones it gathers. The others were tried and made it worse, as had already been measured in Savia Vaults.
 
-Right answer among the first three, by words alone and by words and meaning, over [the queries in the repository](tests/data/queries.json):
+Expected answer among the first three, by words alone and by words and meaning, over [the queries in the repository](tests/data/queries.json). A result counts when its identifier starts with one given for the query, which may be a prefix such as `savia-`. In the two rows of requests by other authors, any Capability in the domain or subdomain given for the query also counts:
 
 | Queries | Words | Words and meaning |
 |---|---:|---:|
