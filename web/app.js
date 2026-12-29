@@ -404,7 +404,9 @@ async function results(query, anyway) {
     const jobs = new Map(r.found.map((n, k) => [n, r.why?.[k] >= 0 ? jobAt(r.why[k]) : null]));
     list.replaceChildren(...shown.slice(0, size).map((n) => item(caps, n, sources, true, jobs.get(n))));
     list.hidden = !shown.length;
-    if (!first.firstChild && shown.slice(0, 3).some((n) => home.domains[caps[n][FIELD]][3][caps[n][PLACE]][0] === 'emergencies')) first.append(warning('danger'));
+    // Only when it is the first one and fits: with a warning over whatever mentions a house or a river, nobody would heed it.
+    const top = caps[shown[0]];
+    first.replaceChildren(...(top && !r.weak && home.domains[top[FIELD]][3][top[PLACE]][0] === 'emergencies' ? [warning('danger')] : []));
     after.replaceChildren(
       ...(shown.length > size ? [h('button', { class: 'more', onclick: () => { size += 20; show(r); } }, t.more)] : []),
       ...(!all && rest.length && r.meaning ? [h('p', {}, h('button', { class: 'more', onclick: () => { all = true; show(r); } }, t.hidden(rest.length)))] : []));
