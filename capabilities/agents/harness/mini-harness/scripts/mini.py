@@ -516,7 +516,7 @@ def main():
             else:
                 print(text or f"Error: {error}")
                 c = a.tally
-                print(f"[{c['turns']} turns · {c['entry']} input tokens, {c['cache']} cached · {c['output']} output · {a.session}]", file=sys.stderr)
+                print(f"[{c['turns']} turns · {c['input']} input tokens, {c['cache']} cached · {c['output']} output · {a.session}]", file=sys.stderr)
             if o.task:
                 sys.exit(codigo)
             task = ""

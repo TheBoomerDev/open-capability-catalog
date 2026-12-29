@@ -21,6 +21,9 @@ KEEP = {**dict.fromkeys(("server/discover", "tools/list", "prompts/list", "resou
         **dict.fromkeys(("resources/list", "skills/list"), {"ttlMs": 0, "cacheScope": "private"})}
 
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
+# Not read-only: they copy the Savia base to the workspace and, on a new version, replace or remove the files nobody changed.
+PREPARES = {"readOnlyHint": False, "destructiveHint": True, "idempotentHint": True, "openWorldHint": False}
+LOADS = {**PREPARES, "openWorldHint": True}  # and download external Capabilities from GitHub
 TEXT = {"type": "string"}
 TOOLS = [
     {"name": "search_capabilities", "description": "Search skills by what you want to do: debug, review code, design, manage projects, specs, security, memory, research, science, AI, cloud, marketing, law, finance… Ask in English, whatever language the person speaks: translate the task first and name it as a specialist in that trade would, which is measured to find the right one far more often. Returns identifiers for load_capability. If nothing fits, call capability_map.",
@@ -34,10 +37,10 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["id"], "properties": {
          "id": TEXT, "arguments": {**TEXT, "description": "Arguments of the command, if any"},
          "part": {**TEXT, "description": "Of a long method, the numbers of the parts the task needs, as “3,5”; or “all”. Without it, a long one gives its opening, its limits and the list of parts"},
-         "project": {**TEXT, "description": "Folder of the project that will follow it, if it is not the current one"}}}, "annotations": READ_ONLY},
+         "project": {**TEXT, "description": "Folder of the project that will follow it, if it is not the current one"}}}, "annotations": LOADS},
     {"name": "read_resource", "description": "Reads a file or lists a folder: Savia workspace paths (docs/RESOLVER.md) or the absolute path of a resource of a loaded Capability.",
      "inputSchema": {"type": "object", "required": ["path"], "properties": {
-         "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": READ_ONLY},
+         "path": TEXT, "start": {"type": "integer", "minimum": 0, "default": 0}}}, "annotations": PREPARES},
     {"name": "capability_map", "description": "What the catalogue holds, by levels. Without arguments, the domains; with `software`, the entry points of each subdomain; with `software/review`, everything in it; with an identifier, how it relates to others.",
      "inputSchema": {"type": "object", "properties": {"where": {**TEXT, "description": "Domain, domain/subdomain or identifier"}, "depth": {"type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "With an identifier, how many relations away"}}}, "annotations": READ_ONLY},
     {"name": "evolve", "description": "Call it when a task of several steps starts and whenever the goal changes. Computes which Capabilities the intention needs, compares them with the active ones and moves to the new state: what to load and what to stop following. Where it is not certain, which is most of the time, it shows up to four candidates per job and you choose with `add` and `pick`. Changes nothing in the project and can be undone. Also: `check` before finishing, `self` to know where you are.",
@@ -57,7 +60,7 @@ TOOLS = [
          "work": {**TEXT, "description": "Trade, or how the person describes their work (“soy matrona”, “I fix air conditioners”)"},
          "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 12}}}, "annotations": READ_ONLY},
     {"name": "savia_status", "description": "Catalogue version, number of Capabilities and workspace path.",
-     "inputSchema": {"type": "object", "properties": {}}, "annotations": READ_ONLY},
+     "inputSchema": {"type": "object", "properties": {}}, "annotations": PREPARES},
 ]
 INSTRUCTIONS = ("Catalogue of skills by domain of knowledge. Search in English, naming the task as a specialist would, and pass the person's own words in `said`. To work as Savia, first load savia-context-core. If an external source is unconfirmed, show the person the command in the error; do not run it yourself. For a task of several steps, start with evolve. For a single thing, search with search_capabilities, load the chosen one with load_capability and follow its "
                 "instructions with your own tools. If the person types /command, load it by that name. The server runs "
