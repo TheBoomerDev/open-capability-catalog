@@ -168,7 +168,7 @@ def inspect(repo, paths, reviewed):
             if files[p]["sha256"] not in reviewed:
                 for name, pattern in SIGNALS.items():
                     if pattern.search(t.lstrip("\ufeff")):
-                        raise Rejection(f"{name} en {p}")
+                        raise Rejection(f"{name} in {p}")
     return files, texts, downloads
 
 
@@ -219,87 +219,116 @@ def declare(cid, name, license_, origin, path, head, files, texts, downloads, mi
             "entrypoints": {"operational": path}}
 
 
+def build(repo_name, s, folder, reviewed):
+    """(manifest, {identifier: declaration}, rejections) of one source, read from its clone at the commit of the selection."""
+    decls, rejections = {}, []
+    prov = s.get("prefix") or PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
+    repo = Repository(folder, s["commit"])
+    repo_license = next((p for p in sorted(repo.tree) if "/" not in p and re.match(r"(licen[sc]e|copying)", p, re.I)), None)
+    m = {"repository": f"https://github.com/{repo_name}", "commit": s["commit"], "files": {}, "skills": {}}
+    ids, cited, by_name = {}, {}, {}
+    for name, path in s["skills"].items():
+        try:
+            if path not in repo.tree:
+                raise Rejection("its path does not exist at that commit")
+            paths, missing = gather(repo, path)
+            # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is
+            # said in the requirements. `exclude` does the same for every skill of the source, by path fragment.
+            out = tuple(s.get("leave_out", {}).get(name, ()))
+            dropped = {p for p in paths if any(x in p for x in s.get("exclude", []))}
+            paths = {p for p in paths - dropped if not out or not p.startswith(out)}
+            # `unresolved`: dead citations that have been read and are examples or a secondary link.
+            # Those naming a sibling in the selection (`other.md`) are linked further down.
+            siblings = {f for f in missing if posixpath.basename(f)[:-3] in s["skills"]}
+            cited[name] = {posixpath.basename(f)[:-3] for f in siblings}
+            missing -= siblings
+            if missing and name not in s.get("unresolved", []):
+                raise Rejection("cites files that do not exist in its repository: " + ", ".join(sorted(missing)[:4]))
+            base = posixpath.dirname(path)
+            out = out + tuple(sorted({posixpath.relpath(p, base) for p in dropped if not p.endswith(".sig")})[:4])
+            terms = s.get("terms", {})  # a source whose texts do not follow the licence at its root
+            lic = terms.get("file") or next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
+            if not lic:
+                raise Rejection("no licence file")
+            paths |= {lic} | {p for p in repo.tree if "/" not in p and re.match(r"(notice|third_party)", p, re.I)}
+            files, texts, downloads = inspect(repo, paths, reviewed)
+            head = frontmatter(texts[path])
+            declared = " ".join(str(head.get("license") or "").split())
+            decided = terms.get("licence") or s.get("licences", {}).get(name)  # read by a person and written in the selection
+            try:
+                license_, basis = (decided, "decision") if decided else licences.resolve(declared, repo.read(lic).decode("utf-8", "replace"), s["license"])
+            except licences.Conflict as e:
+                raise Rejection(f"licence: {e}")
+            # The publisher's own card, where there is one: owner, licence, dependencies and known risks.
+            card = next((p for p in sorted(files) if posixpath.dirname(p) == base
+                         and re.fullmatch(r"(skill|plugin)-card\.md", posixpath.basename(p), re.I)), None)
+            # And its signature, where it signs. A signature that does not hold is a rejection, not a warning.
+            signed, sig_note = None, None
+            sig = next((p for p in repo.tree if posixpath.dirname(p) == base and p.endswith(".sig")), None)
+            if sig:
+                root = ROOT / "sources/keys" / f"{repo_name.split('/')[0].lower()}.pem"
+                if root.is_file():
+                    try:
+                        kept, uncovered, _ = signatures.verdict(repo.read(sig), root.read_bytes(),
+                                                               {posixpath.relpath(p, base): repo.read(p) for p in files if p.startswith(base + "/")})
+                    except signatures.Unsigned as e:
+                        raise Rejection(f"the publisher's signature does not hold: {e}")
+                    signed = {"file": posixpath.relpath(sig, base), "verdict": "verified", "covered": len(kept),
+                              **({"not_covered": uncovered[:8]} if uncovered else {})}
+                else:
+                    sig_note = {"file": posixpath.relpath(sig, base), "verdict": "present, not checked",
+                                "why": f"no root certificate for {repo_name.split('/')[0]} in sources/keys"}
+            sl = slug(name)
+            cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
+            decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, " ".join(x for x in (s.get("notice"), terms.get("notice")) if x) or None, out, card, signed)
+        except Rejection as e:
+            rejections.append(f"{repo_name} {name}: {e}")
+            continue
+        ids[path] = by_name[name] = cid
+        m["files"].update(files)
+        m["skills"][cid] = {"license": lic, "basis": basis, **({"declared": declared[:160]} if declared and declared != license_ else {}), "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
+    for cid, e in m["skills"].items():
+        own_name = decls[cid]["name"]
+        rel = {ids[p] for p in e["files"] if p in ids} | {by_name[n] for n in cited[own_name] if n in by_name}
+        rel -= {cid}
+        if rel:
+            decls[cid]["related"] = sorted(rel)
+    for x in (repo.batch, repo.check):
+        x.stdin.close()
+        x.stdout.close()
+        x.wait()
+    return m, decls, rejections
+
+
+def write(repo_name, m, decls, where):
+    """Its manifest and the card of each of its Capabilities."""
+    f = repo_name.replace("/", "+")
+    lines = ",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}" for k, v in sorted(m["files"].items()))
+    head = json.dumps({k: m[k] for k in ("repository", "commit")}, indent=1)[:-2]
+    skills = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in sorted(m["skills"].items()))
+    (ROOT / "sources" / f"{f}.json").write_text(f'{head},\n "skills": {{\n{skills}\n }},\n "files": {{\n{lines}\n }}\n}}\n', "utf-8")
+    for cid in m["skills"]:
+        d = OUTPUT / where[cid] / cid
+        d.mkdir(parents=True)
+        (d / "capability.json").write_text(json.dumps(decls[cid], ensure_ascii=False, indent=1) + "\n", "utf-8")
+        (d / "remote.json").write_text(json.dumps({"source": f, "skill": cid}) + "\n", "utf-8")
+
+
+def approved_texts():
+    """Digests of the files with a signal that somebody read and found harmless."""
+    return {x["sha256"] for x in json.loads((ROOT / "sources/reviewed.json").read_text("utf-8"))}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--sources", required=True)
     sources = Path(a.parse_args().sources)
-    sel, rejections, total = json.loads(SELECTION.read_text("utf-8")), [], 0
-    reviewed = {x["sha256"] for x in json.loads((ROOT / "sources/reviewed.json").read_text("utf-8"))}
+    sel, rejections, reviewed = json.loads(SELECTION.read_text("utf-8")), [], approved_texts()
     decls, manifests = {}, {}
     for repo_name, s in sorted(sel.items()):
-        prov = s.get("prefix") or PREFIX.get(repo_name.split("/")[0], slug(repo_name.split("/")[0]))
-        repo = Repository(sources / repo_name.replace("/", "+"), s["commit"])
-        repo_license = next((p for p in sorted(repo.tree) if "/" not in p and re.match(r"(licen[sc]e|copying)", p, re.I)), None)
-        m = {"repository": f"https://github.com/{repo_name}", "commit": s["commit"], "files": {}, "skills": {}}
-        ids, cited, by_name = {}, {}, {}
-        for name, path in s["skills"].items():
-            try:
-                if path not in repo.tree:
-                    raise Rejection("the path does not exist in the pinned commit")
-                paths, missing = gather(repo, path)
-                # `leave_out`: optional parts of the skill, too heavy to download file by file, or symbolic links. It is
-                # said in the requirements. `exclude` does the same for every skill of the source, by path fragment.
-                out = tuple(s.get("leave_out", {}).get(name, ()))
-                dropped = {p for p in paths if any(x in p for x in s.get("exclude", []))}
-                paths = {p for p in paths - dropped if not out or not p.startswith(out)}
-                # `unresolved`: dead citations that have been read and are examples or a secondary link.
-                # Those naming a sibling in the selection (`other.md`) are linked further down.
-                siblings = {f for f in missing if posixpath.basename(f)[:-3] in s["skills"]}
-                cited[name] = {posixpath.basename(f)[:-3] for f in siblings}
-                missing -= siblings
-                if missing and name not in s.get("unresolved", []):
-                    raise Rejection("cites files that do not exist in its repository: " + ", ".join(sorted(missing)[:4]))
-                base = posixpath.dirname(path)
-                out = out + tuple(sorted({posixpath.relpath(p, base) for p in dropped if not p.endswith(".sig")})[:4])
-                terms = s.get("terms", {})  # a source whose texts do not follow the licence at its root
-                lic = terms.get("file") or next((p for p in sorted(paths) if posixpath.dirname(p) == base and re.match(r"licen[sc]e", posixpath.basename(p), re.I)), None) or repo_license
-                if not lic:
-                    raise Rejection("no licence file")
-                paths |= {lic} | {p for p in repo.tree if "/" not in p and re.match(r"(notice|third_party)", p, re.I)}
-                files, texts, downloads = inspect(repo, paths, reviewed)
-                head = frontmatter(texts[path])
-                declared = " ".join(str(head.get("license") or "").split())
-                decided = terms.get("licence") or s.get("licences", {}).get(name)  # read by a person and written in the selection
-                try:
-                    license_, basis = (decided, "decision") if decided else licences.resolve(declared, repo.read(lic).decode("utf-8", "replace"), s["license"])
-                except licences.Conflict as e:
-                    raise Rejection(f"licence: {e}")
-                # The publisher's own card, where there is one: owner, licence, dependencies and known risks.
-                card = next((p for p in sorted(files) if posixpath.dirname(p) == base
-                             and re.fullmatch(r"(skill|plugin)-card\.md", posixpath.basename(p), re.I)), None)
-                # And its signature, where it signs. A signature that does not hold is a rejection, not a warning.
-                signed, sig_note = None, None
-                sig = next((p for p in repo.tree if posixpath.dirname(p) == base and p.endswith(".sig")), None)
-                if sig:
-                    root = ROOT / "sources/keys" / f"{repo_name.split('/')[0].lower()}.pem"
-                    if root.is_file():
-                        try:
-                            kept, uncovered, _ = signatures.verdict(repo.read(sig), root.read_bytes(),
-                                                                   {posixpath.relpath(p, base): repo.read(p) for p in files if p.startswith(base + "/")})
-                        except signatures.Unsigned as e:
-                            raise Rejection(f"the publisher's signature does not hold: {e}")
-                        signed = {"file": posixpath.relpath(sig, base), "verdict": "verified", "covered": len(kept),
-                                  **({"not_covered": uncovered[:8]} if uncovered else {})}
-                    else:
-                        sig_note = {"file": posixpath.relpath(sig, base), "verdict": "present, not checked",
-                                    "why": f"no root certificate for {repo_name.split('/')[0]} in sources/keys"}
-                sl = slug(name)
-                cid = sl if sl.startswith(prov + "-") else f"{prov}-{sl}"
-                decls[cid] = declare(cid, name, license_, {"repository": m["repository"], "commit": s["commit"]}, path, head, files, texts, downloads, missing, " ".join(x for x in (s.get("notice"), terms.get("notice")) if x) or None, out, card, signed)
-            except Rejection as e:
-                rejections.append(f"{repo_name} {name}: {e}")
-                continue
-            ids[path] = by_name[name] = cid
-            m["files"].update(files)
-            m["skills"][cid] = {"license": lic, "basis": basis, **({"declared": declared[:160]} if declared and declared != license_ else {}), "files": sorted(files), **({"signature": signed or sig_note} if (signed or sig_note) else {})}
-        for cid, e in m["skills"].items():
-            own_name = decls[cid]["name"]
-            rel = {ids[p] for p in e["files"] if p in ids} | {by_name[n] for n in cited[own_name] if n in by_name}
-            rel -= {cid}
-            if rel:
-                decls[cid]["related"] = sorted(rel)
-        manifests[repo_name] = m
-        total += len(m["skills"])
+        manifests[repo_name], more, no = build(repo_name, s, sources / repo_name.replace("/", "+"), reviewed)
+        decls.update(more)
+        rejections += no
     if rejections:
         sys.exit("Rejected; fix the selection:\n  " + "\n  ".join(rejections))
     where = {cid: place(cid) for cid in decls}  # fail here, before deleting anything
@@ -308,17 +337,8 @@ def main():
     for f in (ROOT / "sources").glob("*+*.json"):
         f.unlink()
     for repo_name, m in manifests.items():
-        f = repo_name.replace("/", "+")
-        lines = ",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}" for k, v in sorted(m["files"].items()))
-        head = json.dumps({k: m[k] for k in ("repository", "commit")}, indent=1)[:-2]
-        skills = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in sorted(m["skills"].items()))
-        (ROOT / "sources" / f"{f}.json").write_text(f'{head},\n "skills": {{\n{skills}\n }},\n "files": {{\n{lines}\n }}\n}}\n', "utf-8")
-        for cid in m["skills"]:
-            d = OUTPUT / where[cid] / cid
-            d.mkdir(parents=True)
-            (d / "capability.json").write_text(json.dumps(decls[cid], ensure_ascii=False, indent=1) + "\n", "utf-8")
-            (d / "remote.json").write_text(json.dumps({"source": f, "skill": cid}) + "\n", "utf-8")
-    print(f"{total} imported from {len(manifests)} repositories. ", dict(collections.Counter(d["license"] for d in decls.values())))
+        write(repo_name, m, decls, where)
+    print(f"{len(decls)} imported from {len(manifests)} repositories. ", dict(collections.Counter(d["license"] for d in decls.values())))
     print("With missing resources:", sum(any(r["id"] == "missing-resources" for r in d["requirements"]) for d in decls.values()),
           "· with direct download and install:", sum(any("download an installer" in x for x in d["limits"]["effects"]) for d in decls.values()))
 

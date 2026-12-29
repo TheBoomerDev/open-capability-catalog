@@ -4,7 +4,7 @@
 
 ## Before adding one
 
-Search first: `python tools/capabilities.py search "what it does"`. If one already serves that purpose, improve it with your judgement and add the source to `sources` and `provenance.md`. A new Capability covers a gap. If the text is someone else's, follow [this process](docs/selection.md#update-or-add-a-source).
+Search first: `python tools/capabilities.py search "what it does"`. If one already serves that purpose, improve it with your judgement and add the source to `sources` and `provenance.md`. A new Capability covers a gap. If the text is someone else's, follow [this process](docs/selection.md#add-a-source).
 
 ## Steps
 

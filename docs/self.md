@@ -62,6 +62,7 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |
+| growth | What an author changes is brought as a proposal, with what deserves a look first, and approved by whoever merges it | `test_refresh.test_it_is_brought_as_a_proposal` |
 | growth | The scan of GitHub gives each repository a reason, finds the author behind a copy and approves nothing | `test_scan.test_a_copy_belongs_to_its_author` |
 | growth | A publisher that signs its skills is taken at its signature, or not taken | `test_signatures.test_a_changed_file_is_not_signed` |
 | exchange | What is published would be accepted by a client, and nothing external is republished | `test_discovery.test_the_published_index_is_what_a_client_accepts` |
