@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import time
@@ -422,7 +423,8 @@ def report(old, new, notes, moved):
         out.append("No finish line set: agree on one and pass it with --done-when.")
     pending = [i for i in of if not of[i]["loaded"]]
     if moved and pending:
-        out.append(f"Next: load --brief {pending[0]}. Load the others when their step arrives. Before finishing: evolve --check.")
+        elsewhere = "" if new["project"] == str(root_of()) else f" --project {shlex.quote(new['project'])}"  # a server keeps no memory of it
+        out.append(f"Next: load --brief {pending[0]}{elsewhere}. Load the others when their step arrives. Before finishing: evolve --check{elsewhere}.")
     return "\n".join(out)
 
 

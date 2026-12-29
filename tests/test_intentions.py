@@ -1,5 +1,5 @@
 """From what a person says to the method the agent ends up following. Data and findings from an outside test."""
-import json, os, subprocess, sys, tempfile, unittest
+import json, os, shlex, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -215,11 +215,12 @@ class State(unittest.TestCase):
         away = self.tmp / "away"
         away.mkdir()
         calls = [("evolve", {"intention": "Compare documents", "pick": ["compare-json"], "project": str(self.project)}),
-                 ("load_capability", {"id": "compare-json"}), ("evolve", {"action": "check", "project": str(self.project)}),
+                 ("load_capability", {"id": "compare-json", "project": str(self.project)}), ("evolve", {"action": "check", "project": str(self.project)}),
                  ("evolve", {"action": "check", "project": str(away)})]
         ask = "".join(json.dumps({"jsonrpc": "2.0", "id": n, "method": "tools/call", "params": {"name": a, "arguments": b}}) + "\n" for n, (a, b) in enumerate(calls))
         r = subprocess.run([sys.executable, str(ROOT / "tools/capabilities.py"), "mcp"], cwd=away, env=env, input=ask, capture_output=True, text=True)
         said = [json.loads(x)["result"]["content"][0]["text"] for x in r.stdout.splitlines()]
+        self.assertIn(f"load --brief compare-json --project {shlex.quote(str(self.project))}", said[0])  # the server does not remember it
         self.assertIn("compare-json must leave", said[2])
         self.assertIn("Nothing is active", said[3])
 
