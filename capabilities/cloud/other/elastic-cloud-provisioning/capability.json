@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-cloud-provisioning",
+ "version": "1.0.0",
+ "name": "cloud-provisioning",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/cloud/provisioning/SKILL.md"
+ },
+ "family": {
+  "purpose": "Provision and operate Elastic Cloud infrastructure: create, connect to, update, and delete Serverless projects (Elasticsearch, Observability, Security); manage traffic filters (IP and AWS PrivateLink network security); and manage the lifecycle of Elastic Cloud Hosted deployments. Use when creating or performing day-2 operations on serverless projects or hosted deployments, or restricting their network access.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/cloud/provisioning/SKILL.md"
+ ],
+ "procedure": [
+  "skills/cloud/provisioning/SKILL.md"
+ ],
+ "judgment": [
+  "skills/cloud/provisioning/SKILL.md",
+  "skills/cloud/provisioning/references/api-reference.md",
+  "skills/cloud/provisioning/references/cli-operations.md",
+  "skills/cloud/provisioning/references/credentials-and-context.md",
+  "skills/cloud/provisioning/references/hosted-deployments.md",
+  "skills/cloud/provisioning/references/mcp-operations.md",
+  "skills/cloud/provisioning/references/traffic-filters.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires the `elastic` CLI (>= 0.2) with `cloud serverless` and `cloud hosted` support and network access to the Elastic Cloud API (api.elastic-cloud.com). Serverless operations apply to Elastic Cloud Serverless; deployment operations apply to Elastic Cloud Hosted. Depends on a configured Cloud context (see cloud-onboarding)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/cloud/provisioning/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/cloud/provisioning/SKILL.md"
+ }
+}

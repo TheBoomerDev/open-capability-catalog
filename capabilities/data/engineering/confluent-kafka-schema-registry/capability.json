@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confluentinc",
+ "id": "confluent-kafka-schema-registry",
+ "version": "1.0.0",
+ "name": "kafka-schema-registry",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confluentinc/agent-skills",
+  "commit": "e127e024075414d3dcf06a33f5dfd9306d99ca98",
+  "path": "skills/kafka-schema-registry/SKILL.md"
+ },
+ "family": {
+  "purpose": "Scan a project to identify Kafka applications, extract schemas from data models, tag PII fields, generate Terraform for Confluent Schema Registry registration, and produce a migration report with rollout ordering. Use this skill when a user asks to analyze a folder or repo for Kafka usage, extract schemas, audit producer/consumer configurations, or generate Terraform for Schema Registry.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/kafka-schema-registry/SKILL.md"
+ ],
+ "procedure": [
+  "skills/kafka-schema-registry/SKILL.md"
+ ],
+ "judgment": [
+  "skills/kafka-schema-registry/SKILL.md",
+  "skills/kafka-schema-registry/references/categorization.md",
+  "skills/kafka-schema-registry/references/code-migration.md",
+  "skills/kafka-schema-registry/references/detection-patterns.md",
+  "skills/kafka-schema-registry/references/report-template.md",
+  "skills/kafka-schema-registry/references/schema-inference.md",
+  "skills/kafka-schema-registry/references/terraform-templates.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/kafka-schema-registry/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/kafka-schema-registry/SKILL.md"
+ }
+}

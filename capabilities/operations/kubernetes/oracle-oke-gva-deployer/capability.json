@@ -1,0 +1,72 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oracle",
+ "id": "oracle-oke-gva-deployer",
+ "version": "1.0.0",
+ "name": "oke-gva-deployer",
+ "kind": "skill",
+ "license": "UPL-1.0",
+ "origin": {
+  "repository": "https://github.com/oracle/skills",
+  "commit": "c49153f27308b7cfafa2eb8c583bf22b18d20b88",
+  "path": "oci/oke/skills/oke-gva-deployer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill when the user asks to enable, deploy, or configure Generic VNIC Attachment (GVA) for OCI Kubernetes Engine (OKE), create node pools with secondary VNIC profiles, review update plans for existing GVA node pools, map Application Resources to workloads, or explain GVA functionality, constraints, and scheduling behavior. Do not use it for general OKE incident RCA or for deploying Multus test pods after a GVA node pool already exists; use oke-troubleshooter or oke-multihome-deployer for those surfaces.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use it for general OKE incident RCA or for deploying Multus test pods after a GVA node pool already exists; use oke-troubleshooter or oke-multihome-deployer for those surfaces."
+  ]
+ },
+ "semantics": [
+  "oci/oke/skills/oke-gva-deployer/SKILL.md"
+ ],
+ "procedure": [
+  "oci/oke/skills/oke-gva-deployer/SKILL.md"
+ ],
+ "judgment": [
+  "oci/oke/skills/oke-gva-deployer/SKILL.md",
+  "oci/oke/skills/oke-gva-deployer/references/gva.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "oci/oke/skills/oke-gva-deployer/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "oci/oke/skills/oke-gva-deployer/SKILL.md"
+ }
+}

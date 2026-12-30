@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-elasticsearch-search-relevance",
+ "version": "1.0.0",
+ "name": "elasticsearch-search-relevance",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md"
+ },
+ "family": {
+  "purpose": "Improve Elasticsearch search relevance for content and catalog indices: pin or promote results with query rules (correct rule type, criteria, and rule-query wiring) and tune organic ranking with multi_match, field boosts, and analysis grounded in the index mapping. Use when search results rank poorly, a specific document must appear first for a query, or the user asks to tune full-text matching — not for ES|QL analytics, index ingest, or cluster health.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md"
+ ],
+ "procedure": [
+  "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md"
+ ],
+ "judgment": [
+  "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md",
+  "skills/elasticsearch/elasticsearch-search-relevance/references/cli-operations.md",
+  "skills/elasticsearch/elasticsearch-search-relevance/references/mcp-operations.md",
+  "skills/elasticsearch/elasticsearch-search-relevance/references/multi-match-tuning.md",
+  "skills/elasticsearch/elasticsearch-search-relevance/references/query-rules-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Elasticsearch 8.10 or later (query rules), self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless. Requires the `elastic` CLI ≥ 0.2 with `stack es` support."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/elasticsearch/elasticsearch-search-relevance/SKILL.md"
+ }
+}

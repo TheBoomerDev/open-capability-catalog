@@ -1,0 +1,95 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-getting-started",
+ "version": "1.0.0",
+ "name": "neo4j-getting-started",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-getting-started-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Orchestrates zero-to-running-app in 8 stages — prerequisites → context → provision → model → load → explore → query → build. Each stage reads its own reference file. Supports HITL and fully autonomous operation. Use when starting a new Neo4j project from scratch, provisioning Aura, generating synthetic data, building a notebook or app, or running the full onboarding pipeline. Time budget ≤15 min autonomous, ≤90 min HITL. Does NOT cover Cypher query authoring — use neo4j-cypher-skill. Does NOT cover driver upgrades or Cypher migration — use neo4j-migration-skill. Does NOT cover CLI/admin tasks on an existing DB — use neo4j-cli-tools-skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-getting-started-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-getting-started-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-getting-started-skill/SKILL.md",
+  "neo4j-getting-started-skill/references/0-prerequisites.md",
+  "neo4j-getting-started-skill/references/1-context.md",
+  "neo4j-getting-started-skill/references/2-provision.md",
+  "neo4j-getting-started-skill/references/3-model.md",
+  "neo4j-getting-started-skill/references/4-load.md",
+  "neo4j-getting-started-skill/references/5-explore.md",
+  "neo4j-getting-started-skill/references/6-query.md",
+  "neo4j-getting-started-skill/references/7-build.md",
+  "neo4j-getting-started-skill/references/capabilities/cypher-authoring.md",
+  "neo4j-getting-started-skill/references/capabilities/execute-cypher.md",
+  "neo4j-getting-started-skill/references/capabilities/kg-from-documents.md",
+  "neo4j-getting-started-skill/references/capabilities/mcp-config.md",
+  "neo4j-getting-started-skill/references/choose-engine.md",
+  "neo4j-getting-started-skill/references/domain-patterns.md",
+  "neo4j-getting-started-skill/references/quick-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  },
+  {
+   "id": "compatibility",
+   "description": "claude-code, cursor, windsurf, any-agent-with-bash"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Tells you to download a program from the Internet and run it as it is that day: it may have changed since it was read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-getting-started-skill/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-getting-started-skill/SKILL.md"
+ }
+}

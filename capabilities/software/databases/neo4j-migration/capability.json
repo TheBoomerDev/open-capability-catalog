@@ -1,0 +1,69 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-migration",
+ "version": "1.0.0",
+ "name": "neo4j-migration",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-migration-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Migrates Neo4j driver code and Cypher queries from older versions (4.x, 5.x) to current (2025.x/2026.x, Cypher 25). Covers Python, JavaScript/Node.js, Java, .NET, and Go drivers — package renames, removed APIs, version requirements, diff-ready fixes. Also handles Cypher syntax migration — QPE paths, CALL subqueries, id() → elementId(), PERIODIC COMMIT → CALL IN TRANSACTIONS, and all Cypher 25 removals. Does NOT write new Cypher queries — use neo4j-cypher-skill. Does NOT cover DB administration or server ops — use neo4j-cli-tools-skill. Does NOT provision new Neo4j instances — use neo4j-getting-started-skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-migration-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-migration-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-migration-skill/SKILL.md",
+  "neo4j-migration-skill/references/cypher-queries.md",
+  "neo4j-migration-skill/references/dotnet-driver.md",
+  "neo4j-migration-skill/references/go-driver.md",
+  "neo4j-migration-skill/references/java-driver.md",
+  "neo4j-migration-skill/references/javascript-driver.md",
+  "neo4j-migration-skill/references/python-driver.md",
+  "neo4j-migration-skill/references/relational-to-graph.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-migration-skill/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-migration-skill/SKILL.md"
+ }
+}

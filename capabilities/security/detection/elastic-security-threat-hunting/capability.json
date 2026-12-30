@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-security-threat-hunting",
+ "version": "1.0.0",
+ "name": "security-threat-hunting",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/security/threat-hunting/SKILL.md"
+ },
+ "family": {
+  "purpose": "Hypothesis-driven threat hunting in Elastic Security using iterative ES|QL exploration. Covers IOC search, anomaly identification, baseline comparison, lateral movement tracking, and turning hunt findings into cases and detection rules. Use when running a proactive hunt, investigating suspicious activity patterns, searching for indicators of compromise, or looking for rare events in security telemetry.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/security/threat-hunting/SKILL.md"
+ ],
+ "procedure": [
+  "skills/security/threat-hunting/SKILL.md"
+ ],
+ "judgment": [
+  "skills/security/threat-hunting/SKILL.md",
+  "skills/security/threat-hunting/references/cli-operations.md",
+  "skills/security/threat-hunting/references/hunting-guide.md",
+  "skills/security/threat-hunting/references/mcp-operations.md",
+  "skills/security/threat-hunting/references/query-templates.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Elasticsearch 8.x or 9.x — self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless — with endpoint or other security data indexed. Requires the `elastic` CLI with `es` support."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/security/threat-hunting/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/security/threat-hunting/SKILL.md"
+ }
+}

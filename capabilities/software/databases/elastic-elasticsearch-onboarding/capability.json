@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-elasticsearch-onboarding",
+ "version": "1.0.0",
+ "name": "elasticsearch-onboarding",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/elasticsearch/elasticsearch-onboarding/SKILL.md"
+ },
+ "family": {
+  "purpose": "Help developers new to Elasticsearch get from zero to a working search experience. Guide them through understanding their intent, mapping their data, and building a search experience with best practices baked in. Use this when the user shows intent to build search-related functionality, asks about Elasticsearch-related concepts for their use case, or expresses the need for help getting started with Elasticsearch. Also use this when the user wants to search, monitor, or analyze logs, metrics, or security events, so they can be redirected to Elastic's Observability or Security solution.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/elasticsearch/elasticsearch-onboarding/SKILL.md"
+ ],
+ "procedure": [
+  "skills/elasticsearch/elasticsearch-onboarding/SKILL.md"
+ ],
+ "judgment": [
+  "skills/elasticsearch/elasticsearch-onboarding/SKILL.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/catalog-ecommerce/ecommerce.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/cli-operations.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/cluster-access/cluster-access.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/code-generation/code-generation.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/elasticsearch-onboarding-playbook.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/keyword-search/keyword-search.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/mcp-operations.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/rag-chatbot/rag-chatbot.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/search-ui/search-ui.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/use-case-library/use-case-library.md",
+  "skills/elasticsearch/elasticsearch-onboarding/references/vector-hybrid-search/vector-hybrid-search.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Elasticsearch 8.x or 9.x, self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless. Requires the `elastic` CLI with `stack es` support for cluster reads and writes."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/elasticsearch/elasticsearch-onboarding/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/elasticsearch/elasticsearch-onboarding/SKILL.md"
+ }
+}

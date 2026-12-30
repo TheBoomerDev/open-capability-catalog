@@ -1,0 +1,100 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "find-doc-section",
+  "version": "1.0.0",
+  "name": "Find the section of the documentation",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "documentation",
+    "search",
+    "section",
+    "html",
+    "markdown",
+    "offline"
+  ],
+  "tool": {
+    "usage": "FOLDER [WORDS…] [--read PAGE#SECTION] [--top N] [--limit N]",
+    "sample": [
+      "docs",
+      "rinse",
+      "the",
+      "filters"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Buscar el apartado de la documentación",
+      "purpose": "Busca en una carpeta de documentación, en Markdown o HTML, los apartados que hablan de algo, e imprime solo el que hace falta. Para consultar un manual, una wiki o la documentación de un proyecto sin leer páginas enteras ni gastar tokens; encuentra singular y plural, con y sin tildes, y los nombres del código."
+    }
+  },
+  "family": {
+    "purpose": "Finds in a folder of documentation, in Markdown or HTML, the sections that speak of something, and prints only the one that is needed. Use it to look something up in a manual, a wiki or the docs of a project without reading whole pages (offline docs search, find a passage, table of contents; singular and plural, with or without accents, and names in code).",
+    "inputs": [
+      "A folder with the documentation",
+      "What is looked for, in the language of those pages"
+    ],
+    "outputs": [
+      "The sections that speak of it, best first, with the titles above each one and a line of its text",
+      "The text of one section, with its code and tables, and what its page says of its version or date"
+    ],
+    "exclusions": [
+      "Finding by meaning: it looks for the words, so try the ones the author would use",
+      "Pages that a browser builds with JavaScript, PDF and Word"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. With ten questions over 106 web pages, on 30 December 2026, the section that answered was among the first three in nine, and what was printed was 7 % of those pages. Judged by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "code-outline",
+    "check-markdown-links",
+    "look-up-java"
+  ]
+}

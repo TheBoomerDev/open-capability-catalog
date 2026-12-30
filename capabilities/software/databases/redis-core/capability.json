@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "redis",
+ "id": "redis-core",
+ "version": "1.0.0",
+ "name": "redis-core",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/redis/agent-skills",
+  "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+  "path": "skills/redis-core/SKILL.md"
+ },
+ "family": {
+  "purpose": "Core Redis modeling guidance — choose the right data structure (String, Hash, List, Set, Sorted Set, JSON, Stream, Vector Set) and use consistent colon-separated key names. Use when designing a Redis data model, caching objects, deciding between Hash and JSON, building counters, leaderboards, membership sets, or session stores, or when reviewing/cleaning up Redis key naming.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/redis-core/SKILL.md"
+ ],
+ "procedure": [
+  "skills/redis-core/SKILL.md"
+ ],
+ "judgment": [
+  "skills/redis-core/SKILL.md",
+  "skills/redis-core/references/choose-data-structure.md",
+  "skills/redis-core/references/key-naming.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/redis-core/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/redis-core/SKILL.md"
+ }
+}

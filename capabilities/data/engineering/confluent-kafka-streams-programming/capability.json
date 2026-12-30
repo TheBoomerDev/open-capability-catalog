@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confluentinc",
+ "id": "confluent-kafka-streams-programming",
+ "version": "1.0.0",
+ "name": "kafka-streams-programming",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confluentinc/agent-skills",
+  "commit": "e127e024075414d3dcf06a33f5dfd9306d99ca98",
+  "path": "skills/kafka-streams-programming/SKILL.md"
+ },
+ "family": {
+  "purpose": "Architect, build, and debug Kafka Streams apps (JVM-embedded stream processing). Use when user mentions KStream, KTable, topology, TopologyTestDriver, StreamsBuilder, interactive queries, GlobalKTable, joins/windows/aggregations, or debugging issues (rebalancing, state stores, lag, deserialization errors). Also use when user wants to optimize Kafka Streams for WarpStream or tune Kafka Streams client configuration for WarpStream. Do NOT trigger for Flink, connectors, CDC, or plain producer/consumer.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT trigger for Flink, connectors, CDC, or plain producer/consumer."
+  ]
+ },
+ "semantics": [
+  "skills/kafka-streams-programming/SKILL.md"
+ ],
+ "procedure": [
+  "skills/kafka-streams-programming/SKILL.md"
+ ],
+ "judgment": [
+  "skills/kafka-streams-programming/SKILL.md",
+  "skills/kafka-streams-programming/references/architecture.md",
+  "skills/kafka-streams-programming/references/build-templates.md",
+  "skills/kafka-streams-programming/references/cli-commands.md",
+  "skills/kafka-streams-programming/references/config-baseline.md",
+  "skills/kafka-streams-programming/references/debugging.md",
+  "skills/kafka-streams-programming/references/docker-compose.md",
+  "skills/kafka-streams-programming/references/production-hardening.md",
+  "skills/kafka-streams-programming/references/schema-patterns.md",
+  "skills/kafka-streams-programming/references/topology-patterns.md",
+  "skills/kafka-streams-programming/references/verification.md",
+  "skills/kafka-streams-programming/references/warpstream-optimization.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/kafka-streams-programming/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/kafka-streams-programming/SKILL.md"
+ }
+}
