@@ -9,7 +9,7 @@ touching one, write its card again, and the manifest with the digest of every fi
 
 What is said of each one in English is in `shared/savia-en.json`, edited by hand.
 """
-import collections, hashlib, json, os, re, sys
+import collections, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 import yaml
@@ -140,6 +140,11 @@ def manifest(before):
             sys.exit(f"{f}: it looks like it holds a secret")
         runs = bool(p.stat().st_mode & 0o100) if os.name == "posix" else before["files"].get(f, {}).get("x")
         files[f] = {"sha256": hashlib.sha256(data).hexdigest(), **({"x": True} if runs else {})}
+    # Among those texts there is a .gitignore, for the workspace of whoever uses them. Here it would leave files behind without a word.
+    if (ROOT / ".git").exists() and shutil.which("git"):
+        left = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-o", "-i", "--exclude-standard", "--", "shared/savia"], capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
+        if left := [f for f in left if f and "__pycache__" not in f]:
+            sys.exit(f"Git leaves out {len(left)} files, such as {left[0]}: add them with `git add -f`")
     held = {"files": files, "license": "MIT", "links": before["links"]}
     return {"edition": hashlib.sha256(dump(held).encode()).hexdigest(), **held}
 
