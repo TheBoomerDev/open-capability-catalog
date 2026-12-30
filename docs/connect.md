@@ -139,8 +139,8 @@ Six terminal guardrails apply, the same ones Savia uses with Codex. They are str
 
 | Aspect | In another harness |
 |---|---|
-| Instructions, scripts, templates and memory | The same files as Savia |
+| Instructions, scripts, templates and memory | The same files |
 | Courts and other multi-agent flows | Depend on subagents. Without them, roles run in turns and the review is less independent |
 | Session, compaction or automatic memory hooks | Do not fire on their own. Memory is saved on request |
 | Azure DevOps, Jira, Slack and other services | Need your credentials and your connection in that harness |
-| Savia's own applications (Web, mobile, Monitor, Vaults, Sonora) | Not converted: they are separate programs |
+| Savia's own applications | Not here: they are separate programs |

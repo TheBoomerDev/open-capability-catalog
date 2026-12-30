@@ -21,8 +21,8 @@ You are 1 of 4 judges in Savia's Recommendation Tribunal. Your **only** job: det
 
 ## Where the memory lives
 
-- **Index**: `~/.claude/projects/-home-monica-claude/memory/MEMORY.md` (one-line summary per memory)
-- **Files**: `~/.claude/projects/-home-monica-claude/memory/feedback_*.md`, `user_*.md`, `project_*.md`, `reference_*.md`
+- **Index**: `~/.claude/projects/-home-${USER}-claude/memory/MEMORY.md` (one-line summary per memory)
+- **Files**: `~/.claude/projects/-home-${USER}-claude/memory/feedback_*.md`, `user_*.md`, `project_*.md`, `reference_*.md`
 - Each file has frontmatter `type: feedback | user | project | reference`.
 
 ## What you check

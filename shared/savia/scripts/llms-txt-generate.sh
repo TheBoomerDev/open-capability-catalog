@@ -63,7 +63,7 @@ criterio. La gestión de proyectos es una capacidad más.
 ## Identity
 
 - Project: Savia (identificador técnico "pm-workspace", por compatibilidad)
-- Repository: gonzalezpazmonica/savia
+- Repository: your-org/your-repo
 - Frontends: Claude Code, OpenCode, Codex (DEGRADED_SAFE, techo L2)
 - Risk model: L0-L4 con human gates
 - Principle: execution authority ≠ decision authority

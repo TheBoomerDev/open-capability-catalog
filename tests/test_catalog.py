@@ -1,4 +1,4 @@
-import json, shutil, sys, tempfile, unittest, zipfile
+import json, re, shutil, subprocess, sys, tempfile, unittest, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,6 +97,19 @@ class Tests(unittest.TestCase):
             d, _ = c.verify(z)
             self.assertEqual(d["id"], i)
             self.assertIn("LICENSE", {r["path"] for r in d["inventory"]})
+
+    def test_what_came_from_savia_is_written_from_its_text(self):
+        """Its texts are corrected here, so a card that no longer says what its text says would go unseen."""
+        r = subprocess.run([sys.executable, str(ROOT / "tools/savia.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"), "needs the Git copy")
+    def test_nothing_points_at_a_repository_nobody_can_open(self):
+        """A link to a private repository is of no use to whoever reads this, and tells what its owner keeps there."""
+        r = subprocess.run(["git", "-C", str(ROOT), "grep", "-hoIiE", r"github(usercontent)?\.com[/:]gonzalezpazmonica/[A-Za-z0-9_.-]+"], capture_output=True, text=True, encoding="utf-8")
+        there = {re.sub(r"\.(git)?$", "", x.lower()).rsplit("/", 1)[1] for x in r.stdout.split()}
+        self.assertIn("open-capability-catalog", there)
+        self.assertEqual(there - {"open-capability-catalog", "savia2", "savia-cortex", "yema"}, set())
 
 
 if __name__ == "__main__":

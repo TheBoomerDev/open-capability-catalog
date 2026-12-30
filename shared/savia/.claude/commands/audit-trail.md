@@ -44,7 +44,7 @@ Mantener un registro **append-only e inmutable** de todas las acciones ejecutada
 ```json
 {
   "timestamp": "2026-03-02T10:15:30Z",
-  "user": "monica-gonzalez",
+  "user": "ana-ruiz",
   "command": "sprint-status",
   "context": "Proyecto: sala-reservas, Sprint: 2026-04",
   "action_type": "query",
@@ -68,7 +68,7 @@ Mantener un registro **append-only e inmutable** de todas las acciones ejecutada
 
 **Entrada típica en pantalla:**
 ```
-─ 2026-03-02 10:15:30 │ monica │ /sprint-status
+─ 2026-03-02 10:15:30 │ ana │ /sprint-status
    Proyecto: sala-reservas | Sprint: 2026-04
    → 12 items completados, 5 bloqueados
    Confianza: 95% | Éxito ✓
@@ -86,7 +86,7 @@ Mantener un registro **append-only e inmutable** de todas las acciones ejecutada
 **Por tipo:**
 ```
 /audit-trail --filter action sprint-status   # Solo /sprint-status
-/audit-trail --filter user monica            # Solo acciones de monica
+/audit-trail --filter user ana            # Solo acciones de ana
 /audit-trail --filter project sala-reservas  # Solo este proyecto
 ```
 

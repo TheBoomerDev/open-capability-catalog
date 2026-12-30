@@ -21,7 +21,7 @@ Ver `.claude/profiles/context-map.md`.
 ## Prerequisitos
 
 - `gh` CLI instalado y autenticado con permisos de maintainer
-- Repositorio clonado con acceso push a `gonzalezpazmonica/pm-workspace`
+- Repositorio clonado con acceso push a `your-org/your-repo`
 - `scripts/review-community.sh` presente y ejecutable
 
 ## Subcomandos

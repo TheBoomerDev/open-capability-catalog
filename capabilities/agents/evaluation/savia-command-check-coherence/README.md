@@ -5,6 +5,6 @@ Validate that a spec, report, or code output actually matches its stated objecti
 - **Kind:** command
 - **Instructions:** [`.claude/commands/check-coherence.md`](../../../../shared/savia/.claude/commands/check-coherence.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-command-check-coherence`.

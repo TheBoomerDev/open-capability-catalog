@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# learning-recall.sh — SCL-003/SCL-008: authority-filtered SaviaLearning recall.
+# learning-recall.sh — SCL-003/SCL-008: authority-filtered recall of the lessons vault.
 # SE-515 S1: la fila del log lleva los criterios devueltos (`returned_criteria`)
 # y el resultado (`outcome`: ok | no_vault | no_cli | error), también cuando sale con 3.
 # Exit: 0 ok (con o sin aciertos) · 2 uso · 3 sin cúpula o sin CLI · 4 error del buscador o
@@ -229,7 +229,7 @@ QUERY=""
 TOP=5
 MIN_SCORE="${SCL_RECALL_MIN_SCORE:-5}"
 MODE="shadow"
-VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/SaviaLearning}"
+VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/lessons}"
 CRITERIO="${SCL_CRITERIO_PATH:-$ROOT/CRITERIO.md}"
 NODE_BIN="${SCL_NODE_PATH:-}"
 JSON=false

@@ -21,7 +21,7 @@ if systemctl list-unit-files 2>/dev/null | grep -q '^savia-bridge\.service'; the
   log "sudo restart failed — falling through"
 fi
 
-# User service fallback (works while monica is logged in or linger enabled)
+# User service fallback (works while ana is logged in or linger enabled)
 if systemctl --user list-unit-files 2>/dev/null | grep -q '^savia-bridge\.service'; then
   log "user unit found — restarting via systemctl --user"
   if systemctl --user restart savia-bridge 2>>"$LOG_FILE"; then

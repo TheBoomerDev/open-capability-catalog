@@ -5,6 +5,6 @@ Guardrail “ast-quality-gate-hook”: checks code quality through the syntax tr
 - **Kind:** guardrail, instructions in Spanish
 - **Instructions:** [`.claude/hooks/ast-quality-gate-hook.sh`](../../../../shared/savia/.claude/hooks/ast-quality-gate-hook.sh)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-guard-ast-quality-gate-hook`.

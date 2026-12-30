@@ -14,7 +14,7 @@ Uso:
   scripts/opencode-gates-real.py [--engine v2|v1|both] [--v2-bin RUTA] [--v1-bin RUTA] [--json] [--keep] [--pin] [--plugin DIR]
 
 Salida: 0 todo bien | 1 algun fallo | 77 sin binario del motor pedido (omitido).
-Binarios: v2 = --v2-bin, $OPENCODE_V2_BIN, ~/.cache/savia-space/engines/*/opencode, opencode2 o opencode
+Binarios: v2 = --v2-bin, $OPENCODE_V2_BIN, opencode2 o opencode
 en PATH; v1 = --v1-bin, $OPENCODE_V1_BIN, opencode en PATH (si es 1.x).
 """
 import argparse
@@ -56,7 +56,6 @@ def find_engine(flavor, explicit):
     major = 2 if flavor == "v2" else 1
     candidates = [explicit, os.environ.get(f"OPENCODE_{flavor.upper()}_BIN")]
     if flavor == "v2":
-        candidates += sorted(glob.glob(os.path.expanduser("~/.cache/savia-space/engines/*/opencode")), reverse=True)
         candidates += [shutil.which("opencode2")]
     candidates += [shutil.which("opencode")]
     for c in candidates:

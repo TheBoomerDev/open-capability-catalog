@@ -10,14 +10,14 @@ token_budget: 700
 
 ## Principio
 
-Savia, sus cúpulas y Savia Labs se construyen con necesidad propia, fuentes
+Savia, sus cúpulas y su investigación se construyen con necesidad propia, fuentes
 públicas y pruebas propias. Nada entra por vía de un entorno profesional ajeno
 al proyecto.
 
 ## Prohibido
 
 Ningún agente usa, pide, resume, reformula ni incorpora a Savia, a sus cúpulas
-ni a Savia Labs información de un entorno profesional ajeno al proyecto:
+ni a su investigación información de un entorno profesional ajeno al proyecto:
 documentos, código, datos, procesos, configuraciones, métricas o decisiones.
 Tampoco anonimizada, generalizada ni «inspirada en».
 

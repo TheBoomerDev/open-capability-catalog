@@ -34,4 +34,4 @@ To withdraw an edition, add to `withdrawals.json` an object with `publisher`, `i
 
 ## Generated content
 
-Do not edit by hand `shared/`, folders starting with `savia-`, folders with `remote.json` or the manifests in `sources/`: they are regenerated. Fix the original in Savia and [convert it again](docs/format.md#convert-a-new-version-of-savia).
+Do not edit by hand folders starting with `savia-`, folders with `remote.json` or the manifests in `sources/`: they are regenerated. What came from Savia is corrected in its text, in `shared/savia/`, and [its card is written again](docs/format.md#correct-a-text-that-came-from-savia).

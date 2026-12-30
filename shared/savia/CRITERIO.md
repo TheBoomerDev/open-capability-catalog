@@ -138,9 +138,9 @@ CRIT-013 — Sin metricas internas ni hardware en publico
   enforcement: solo-criterio
   provenance: INFERRED
 
-CRIT-014 — VASS sin relacion con Savia
+CRIT-014 — Savia no es de ningun empleador
   dureza: linea_roja | constitucion: T3
-  principio: Ningun documento ni contenido menciona a VASS como creador, origen o parte de Savia. Savia es proyecto personal e independiente.
+  principio: Ningun documento ni contenido menciona a una empresa donde se haya trabajado como creadora, origen o parte de Savia. Savia es proyecto personal e independiente.
   evidencia: regla explicita; transicion 2026-07.
   enforcement: solo-criterio
   provenance: INFERRED

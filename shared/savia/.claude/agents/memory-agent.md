@@ -29,7 +29,7 @@ Cuando el usuario pregunta por algo pasado:
 2. Buscar en estas rutas (en orden):
     - `~/.savia-memory/auto/MEMORY.md` — índice canónico (principal)
     - `~/.savia-memory/sessions/` — snapshots de sesión
-    - `~/.claude/projects/-home-monica-claude/memory/*.md` — legacy (migración pendiente)
+    - `~/.claude/projects/-home-${USER}-claude/memory/*.md` — legacy (migración pendiente)
    - `tasks/lessons.md` — lecciones aprendidas
    - Salida de `bash scripts/memory-store.sh search {termino}` si existe el script
 3. Combinar y resumir resultados relevantes en 2-5 líneas

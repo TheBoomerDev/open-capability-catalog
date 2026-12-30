@@ -26,7 +26,7 @@ Búsqueda flexible y poderosa en el audit trail usando lenguaje natural, filtros
 | `{query}` | string | Consulta: natural language, regex (`/pattern/`), o palabra clave |
 | `--from` | date | Fecha inicio (YYYY-MM-DD) |
 | `--to` | date | Fecha fin (YYYY-MM-DD) |
-| `--user` | string | Filtrar por usuario (p.e. `monica` busca entradas de monica) |
+| `--user` | string | Filtrar por usuario (p.e. `ana` busca entradas de ana) |
 | `--action` | string | Filtrar por tipo: `query`, `modify`, `recommend`, `decision`, `generate` |
 | `--lang` | string | `es` (español), `en` (inglés) |
 
@@ -64,8 +64,8 @@ Búsqueda flexible y poderosa en el audit trail usando lenguaje natural, filtros
 /audit-search "error" --action modify --from 2026-03-01 --to 2026-03-02
 # Busca errores en modificaciones entre esas fechas
 
-/audit-search "sala-reservas" --user monica --action decision
-# Decisiones tomadas por monica en sala-reservas
+/audit-search "sala-reservas" --user ana --action decision
+# Decisiones tomadas por ana en sala-reservas
 
 /audit-search "deprecated" --user * --action recommend
 # Todas las recomendaciones que mencionan "deprecated"
@@ -84,7 +84,7 @@ Búsqueda flexible y poderosa en el audit trail usando lenguaje natural, filtros
    Sprint: 2026-04 | Acción: 3 items priorización
    Confianza: 92% | ✓ Éxito
 
-─ 2026-02-27 09:15 │ monica │ /sprint-replan
+─ 2026-02-27 09:15 │ ana │ /sprint-replan
    Sprint: 2026-04 | Acción: redistribución capacidad
    Confianza: 88% | ✓ Éxito
 

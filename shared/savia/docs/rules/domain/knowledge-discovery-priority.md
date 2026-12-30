@@ -11,7 +11,7 @@ spec: SE-335
 Al resolver una pregunta de conocimiento, consultar SIEMPRE en este orden y no saltar:
 
 1. **Cúpulas de conocimiento (SaviaVaults MCP)**: `vault_search`, `vault_read`, `vault_graph`.
-   Domos: savia-docs (reglas, specs, decisiones), SaviaLearning (lecciones), SaviaLabs (experimentos).
+   Domos: `workspace-docs` (reglas, specs, decisiones), `lessons` (lecciones), `research` (experimentos).
 2. **Capas de memoria**: `~/.savia-memory/auto/MEMORY.md` + `bash scripts/memory-store.sh recall`.
 3. **Grafo de código**: codebase-memory (`search_graph`/`trace_path`) o codegraph.
 4. **Grep/glob a ficheros**: SOLO último recurso — literales, config, no-código, o cuando 1-3 no cubren el caso.

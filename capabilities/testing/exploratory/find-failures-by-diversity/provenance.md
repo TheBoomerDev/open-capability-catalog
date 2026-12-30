@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Labs | Directed coverage versus random, with a first design invalidated by an excessive budget | Own |
+| The author's experiments | Directed coverage versus random, with a first design invalidated by an excessive budget | Own |

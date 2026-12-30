@@ -10,20 +10,21 @@ Conflicto → Papeleta SMAC (obligatoria en despidos individuales)
          → Suspende plazo de caducidad 20 días hábiles
          → Acto de conciliación ante el SMAC
               ├── Acuerdo → Fin (sin juicio)
-              └── Sin acuerdo / Sin avenencia → Apertura plazo judicial
+              └── Sin acuerdo / Sin avenencia → Se reanudan los días que quedaban
 ```
 
 ### Fase 1 — SMAC (Servicio de Mediación, Arbitraje y Conciliación)
 
 - **Plazo para acudir**: el trabajador debe presentar papeleta antes de que caduque su acción
 - **Plazo de caducidad del despido**: 20 días hábiles desde la fecha de efectos del despido
-- **Efecto de la papeleta**: suspende el plazo desde su presentación hasta que se celebra el acto
+- **Efecto de la papeleta**: suspende el plazo hasta el acto, o 15 días hábiles si no se celebra antes
 - **Coste**: gratuito para el trabajador; sin representación letrada obligatoria
 - **Duración**: el acto se celebra en 15-30 días hábiles (varía por SMAC territorial)
 
 ### Fase 2 — Juzgado de lo Social (JS)
 
-- **Plazo para interponer demanda**: 20 días hábiles desde el acto de conciliación sin acuerdo
+- **Plazo para demandar**: los mismos 20 días hábiles desde el despido (art. 103.1 LRJS). Al día siguiente
+  del acto se reanudan los que quedaban; NO empiezan otros 20 (art. 65.1 LRJS)
 - **Duración media**: 6-18 meses (varía enormemente por juzgado y CCAA)
 - **Coste trabajador**: tarifa fija de abogado + procurador si contratan (no obligatorio)
 - **Coste empresa**: honorarios de abogado + riesgo de salarios de tramitación
@@ -33,7 +34,7 @@ Conflicto → Papeleta SMAC (obligatoria en despidos individuales)
 ### Fase 3 — Tribunal Superior de Justicia (TSJ)
 
 - **Recurso de suplicación**: cabe contra sentencias del JS en determinadas materias
-- **Plazo**: 10 días hábiles desde la notificación para anunciar el recurso
+- **Plazo**: 5 días hábiles desde la notificación para anunciarlo (art. 194 LRJS); luego 10 para formalizarlo (art. 195)
 - **Requisito**: depósito de 300 € y consignación de la condena (si la hay)
 - **Duración**: 1-3 años adicionales
 
@@ -70,9 +71,9 @@ Ejemplo:
 ### Régimen transitorio (contratos antes de 12/02/2012)
 
 ```
-Período hasta 11/02/2012: 45 días/año (máx. 42 mensualidades del período anterior)
-Período desde 12/02/2012: 33 días/año (máx. 24 mensualidades del período posterior)
-La suma de ambos períodos no puede superar 720 días ni 42 mensualidades
+Período hasta 11/02/2012: 45 días/año
+Período desde 12/02/2012: 33 días/año
+Tope de la suma: 720 días. Si el primer período ya los supera, vale solo ese, máx. 42 mensualidades (DT 11.ª ET)
 ```
 
 ### Despido objetivo procedente (art. 53 ET)
@@ -91,9 +92,9 @@ de tramitación desde la fecha de despido hasta la readmisión efectiva.
 
 ### Señales para negociar (favorecer acuerdo)
 
-- El despido tiene vicios formales claros (hechos vagos, prescripción, falta de audiencia sindical)
+- El despido tiene vicios formales claros (hechos vagos, prescripción, sin audiencia previa o expediente)
 - La empresa no tiene documentación sólida de los hechos
-- El trabajador es representante sindical (riesgo de nulidad muy alto)
+- El trabajador es representante: si es improcedente, elige él la readmisión (art. 56.4 ET)
 - El coste de un juicio largo supera la indemnización de improcedente
 - La relación laboral no tiene retorno posible (readmisión disfuncional)
 - Hay urgencia económica para el trabajador

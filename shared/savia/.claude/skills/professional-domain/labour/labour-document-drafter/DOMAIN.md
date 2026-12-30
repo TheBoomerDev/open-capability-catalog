@@ -8,14 +8,16 @@
 | Artículo | Contenido | Relevancia |
 |---|---|---|
 | Art. 54 ET | Causas de despido disciplinario | Lista tasada: indisciplina, ofensas, embriaguez, acoso, disminución rendimiento |
-| Art. 55 ET | Forma del despido disciplinario | Carta escrita con causa y fecha de efectos; sin requisito de firma |
-| Art. 52 ET | Causas de despido objetivo | Ineptitud, inadaptación, causas ETOP (económicas/técnicas/organizativas/productivas), absentismo |
+| Art. 55 ET | Forma del despido disciplinario | Carta escrita con causa y fecha de efectos; sin requisito de firma. Expediente contradictorio si es representante; audiencia a los delegados sindicales si consta que está afiliado. Defecto de forma → IMPROCEDENTE (55.4) |
+| Art. 7 Convenio 158 OIT | Audiencia previa | Se oye al trabajador antes de decidir, en todo despido disciplinario. Exigible desde la STS 1250/2024, de 18 de noviembre |
+| Art. 52 ET | Causas de despido objetivo | Ineptitud, inadaptación, causas ETOP (económicas/técnicas/organizativas/productivas). El absentismo dejó de ser causa en 2020 (Ley 1/2020) |
 | Art. 53 ET | Forma del despido objetivo | Comunicación escrita + preaviso 15 días + puesta a disposición simultánea de 20 días/año |
 | Art. 56 ET | Despido improcedente | Indemnización = 33 días/año trabajado, máx. 24 mensualidades (desde 2012) |
 | Art. 49.1.a ET | Extinción por mutuo acuerdo | Requiere voluntad libre y consciente; no genera desempleo si es "baja voluntaria" |
 | Art. 58 ET | Faltas y sanciones | Graduación: leve, grave, muy grave; deben estar tipificadas en convenio |
 | Art. 60 ET | Prescripción de faltas | Leve: 10 días; Grave: 20 días; Muy grave: 60 días desde conocimiento (máx. 6 meses desde comisión) |
-| Art. 68 ET | Garantías representante sindical | Expediente contradictorio OBLIGATORIO; omisión → NULIDAD del despido |
+| Art. 68 ET | Garantías del representante | Expediente contradictorio en sanciones graves o muy graves (68.a) |
+| Art. 56.4 ET | Despido improcedente de un representante | Elige él: readmisión o indemnización; en ambos casos con salarios de tramitación |
 
 ## Estructura: Carta de despido disciplinario (art. 54-55 ET)
 
@@ -41,7 +43,7 @@
 
 1. **Hechos vagos** — "incumplimiento reiterado de obligaciones" sin fecha/hora/lugar específicos
 2. **Falta prescrita** — más de 60 días desde el conocimiento empresarial en falta muy grave
-3. **Omisión audiencia sindical** — si el trabajador es representante: NULIDAD (no solo improcedencia)
+3. **Falta de audiencia previa o de expediente contradictorio** — defecto de forma: improcedencia, no nulidad
 4. **Causas no tipificadas** — invocar conductas no previstas en art. 54 ET ni en el convenio
 
 ## Estructura: Despido objetivo (art. 52-53 ET)
@@ -59,10 +61,11 @@
 
 ```
 1. Comunicación escrita con causa concreta y documentada
-2. Preaviso de 15 días (o sustitución por salarios de tramitación)
+2. Preaviso de 15 días (o abono del salario de esos días)
 3. Puesta a disposición SIMULTÁNEA de indemnización: 20 días/año, máx. 12 meses
    (el pago simultáneo es requisito de forma, no de fecha; su omisión → improcedencia)
 4. Concesión de licencia de 6 horas semanales durante el preaviso para buscar empleo
+5. Copia del escrito a la representación legal si la causa es ETOP (art. 53.1.c ET)
 ```
 
 ## Estructura: Acuerdo de extinción (art. 49.1.a ET)
@@ -95,7 +98,7 @@ El dies a quo (día de inicio) es la fecha en que la empresa **conoce** los hech
 no la fecha de comisión. Si la empresa tarda en investigar, el plazo empieza cuando
 concluye la investigación interna (criterio STSJ frecuente).
 
-## Garantías del representante sindical (art. 68 ET)
+## Garantías del representante (arts. 55.1, 56.4 y 68 ET)
 
 ### Trabajadores con mandato de representación
 
@@ -112,12 +115,13 @@ Paso 3: Recoger las alegaciones por escrito
 Paso 4: Emitir la carta de despido tras valorar las alegaciones
 ```
 
-**Consecuencia de omisión**: El despido es NULO (art. 68 ET), no solo improcedente.
-El trabajador tiene derecho a la readmisión obligatoria, con el pago de los salarios
-de tramitación durante todo el proceso.
+**Consecuencia de omisión**: el despido es IMPROCEDENTE (art. 55.4 ET). La opción es del
+trabajador; si no elige, se entiende la readmisión, y cobra salarios de tramitación en ambos
+casos (art. 56.4 ET). Es NULO si vulnera la libertad sindical u otro derecho fundamental (55.5).
 
 ## Referencia a SMAC
 
 Antes de acudir al Juzgado de lo Social, el trabajador debe presentar papeleta de
 conciliación ante el SMAC (Servicio de Mediación, Arbitraje y Conciliación).
-La presentación suspende el plazo de caducidad de 20 días hábiles para impugnar el despido.
+La presentación suspende el plazo de caducidad de 20 días hábiles para impugnar el despido:
+al día siguiente del acto se reanudan los que quedaban, no empiezan otros 20 (art. 65.1 LRJS).

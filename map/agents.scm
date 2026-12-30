@@ -1,5 +1,5 @@
 # AI agents
-> 025021e613d0 | 571 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
+> 28f49c131d99 | 570 Capabilities | entry points only; `map agents/<subdomain>` lists the rest
 
 ## agents/harness (51) — Harnesses and frameworks
 prepare-a-repository-for-agents — Audits whether a repository is ready for coding agents (clean install, a check that runs the program,…
@@ -42,6 +42,6 @@ measure-sycophancy — Checks whether a model gives in to pressure without argum
 calibrate-and-defer — Adjusts how much to trust a judgement by past hits and evidence, and decides whether to act, ask for data,…
 ## agents/observability (44) — Traces and cost of agents
 trace-agents — Instruments agents and LLM applications to follow each run from request to result: calls, tools, handoffs,…
-## agents/savia (36) — Savia itself
+## agents/savia (35) — Savia itself
 savia-skill-savia-school — Adapts the workspace to a school environment with minors.
 savia-context-core — Identity, principles, critical rules and autonomy limits of Savia. Load at the start of each session that…

@@ -24,7 +24,7 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 | Origin | Capabilities | |
 |---|---:|---|
 | This catalogue | 225 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
-| [Savia](https://github.com/gonzalezpazmonica/savia) | 933 | Faithful conversion. Cards in English; the instructions of 740 are in Spanish |
+| Savia | 933 | Skills, commands, agents and guardrails of the workspace where this catalogue began. Their texts live here now. Cards in English; the instructions of 740 are in Spanish |
 | 529 external repositories | 10,310 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
 > **Where a mistake does harm** (health, emergencies, electricity, law, tax, machines) they are support. They do not replace emergency services or a qualified person.
@@ -259,6 +259,6 @@ The formal model is in part III of the thesis; how it is written here, in [docs/
 
 ## Licence and disclaimer
 
-[MIT](LICENSE) for the code and the Capabilities written here. The thesis is [CC BY 4.0](docs/thesis/LICENSE). Savia is MIT, and the third-party components it includes keep their own licences. External Capabilities keep their author's, shown in each one; some require attribution, sharing alike or publishing changes.
+[MIT](LICENSE) for the code and the Capabilities written here. The thesis is [CC BY 4.0](docs/thesis/LICENSE). What came from Savia is MIT too, and the third-party components among it keep their own licences. External Capabilities keep their author's, shown in each one; some require attribution, sharing alike or publishing changes.
 
 The [disclaimer](DISCLAIMER.md) ([en español](DISCLAIMER.es.md)) covers all of it, without adding conditions to any licence.

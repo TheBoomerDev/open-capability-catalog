@@ -5,6 +5,6 @@ Digests meeting transcripts (VTT, DOCX, TXT): people, business context and actio
 - **Kind:** agent, instructions in Spanish
 - **Instructions:** [`.opencode/agents/meeting-digest.md`](../../../../shared/savia/.opencode/agents/meeting-digest.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-meeting-digest`.

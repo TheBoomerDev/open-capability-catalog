@@ -27,7 +27,7 @@ Outputs:
 |---|---|---|
 | Transcript → MD esqueleto | `scripts/meetings_auto_digest.py` | **Determinista basico**. Ingiere `**/*.vtt` y `**/*.transcript.txt` (recap-panel scrolling) recursivamente. Genera digest minimo: speakers, total_lines, preview, tail. NO invoca el agente meeting-digest — eso es manual sobre el fichero fuente cuando se necesita action items / decisiones / riesgos. |
 
-Salida: `projects/{slug}_main/{slug}-monica/meetings/YYYYMMDD-{titulo}.md`.
+Salida: `projects/{slug}_main/{slug}-{user}/meetings/YYYYMMDD-{titulo}.md`.
 
 **Importante**: el digest determinista NO sustituye al agente `meeting-digest`. El agente
 produce digests ricos con action items, decisiones y riesgos cruzando con el contexto del
@@ -49,7 +49,7 @@ proyecto. Workflow recomendado:
 
 Idempotente: misma entrada → misma salida (modulo timestamp). Stub vs rich digests se distinguen automáticamente por count de checkboxes detectados.
 
-Salida: `projects/{slug}_main/{slug}-monica/reports/radar/YYYYMMDD-HHMM-radar.md`.
+Salida: `projects/{slug}_main/{slug}-{user}/reports/radar/YYYYMMDD-HHMM-radar.md`.
 
 ### F4 — Sync determinista (PENDING.md auto-update)
 

@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Federation, policy evaluation, revocation and pipelines | Own |
+| The author's notes | Federation, policy evaluation, revocation and pipelines | Own |

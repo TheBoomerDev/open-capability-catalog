@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Labs | Supervision, control and recalibration; measurement of declared confidence and of deferrals | Own |
+| The author's experiments | Supervision, control and recalibration; measurement of declared confidence and of deferrals | Own |

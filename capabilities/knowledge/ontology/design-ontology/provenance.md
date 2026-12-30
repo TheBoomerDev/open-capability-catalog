@@ -8,7 +8,7 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [01clauding/claude-ontology-skill](https://github.com/01clauding/claude-ontology-skill/blob/83580144b48276d69b71a69a70a77ece0448e939/skills/ontology/SKILL.md) | Seven-step method | MIT |
 | [SuperChason/ontology-driven-ai-data-management-skills](https://github.com/SuperChason/ontology-driven-ai-data-management-skills/blob/76184c45fb60a49683b46c256be7a7fd1d459c4b/skills/ontology-model-multilayer-quality-gate/SKILL.md) | Layered quality control | MIT |
 | [ontology-of-everything/concept-skills](https://github.com/ontology-of-everything/concept-skills) | Concept design | Apache-2.0 |
-| Savia Domains | Glossary with SKOS fields, drafts and human certification | Own |
+| The author's notes | Glossary with SKOS fields, drafts and human certification | Own |
 | [RDFLib/pySHACL](https://github.com/RDFLib/pySHACL/tree/e1967ac1222045f4d66b6bbb61d27a91ac26ca37) | Reports of constraints on RDF | Apache-2.0 |
 | [microsoft/postgres-skills](https://github.com/microsoft/postgres-skills/blob/b10cde4de34568635468280fe3ac6ce4ba9f50e2/plugin/skills/pg-graph/SKILL.md) | Checks when moving a graph | MIT |
 | [unitycatalog/unitycatalog](https://github.com/unitycatalog/unitycatalog/blob/b71d00c6a4ce56a24d05c8c3d056de25d1f749cf/docs/usage/ontology.md) | A learned layer and a certified one, concepts tied to their table, and a load that would empty a source stops | Apache-2.0 |

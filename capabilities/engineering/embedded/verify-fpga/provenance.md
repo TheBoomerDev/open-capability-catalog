@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Toolchains by family and the meaning of each kind of proof | Own |
+| The author's notes | Toolchains by family and the meaning of each kind of proof | Own |

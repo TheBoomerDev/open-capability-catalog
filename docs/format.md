@@ -54,19 +54,20 @@ The idea comes from Savia's maps: `.scm` (which capability serves an intent), `.
 
 ## Shared base †
 
-Many Savia skills use the same scripts, which find each other by path. Instead of repeating them in each folder, `shared/savia/` keeps a single copy with the original layout and `shared/savia.json` records the commit and the digest of each file.
+Many Savia skills use the same scripts, which find each other by path. Instead of repeating them in each folder, `shared/savia/` keeps a single copy with the original layout and `shared/savia.json` records the digest of each file.
 
 `shared.json`, next to `capability.json`, says which files the Capability takes. Packing resolves them and the ZIP comes out with them inside. The closure follows the direct citations of the instructions and everything the code needs. Documents cited by other documents are resolved in the workspace, which is why it appears as a requirement.
 
-### Convert a new version of Savia
+### Correct a text that came from Savia
+
+Savia was the workspace where these methods were born. It is not public; [Savia2](https://github.com/gonzalezpazmonica/Savia2) takes its place. Since 30 December 2026 the texts live here, without what belonged to its own development. Correct them in `shared/savia/` and write their cards again:
 
 ```bash
-git clone --depth 1 https://github.com/gonzalezpazmonica/savia /tmp/savia
-python tools/import_savia.py /tmp/savia
+python tools/savia.py
 python tools/catalog.py index
 ```
 
-Before publishing, raise `VERSION` in the importer and add to `shared/savia-en.json` the English purpose of whatever is new. The conversion reads the clone without running it, stops if it detects possible secrets, and leaves in `shared/savia-report.json` the references it cannot resolve. There are 117 Capabilities with one; most point to files that do not exist in Savia either, or that are created on use.
+It writes each card from its text and the digest of every file, and stops if it finds what looks like a secret. `--check` writes nothing and says what is out of date; a test runs it. The English purpose of each one is in `shared/savia-en.json`, by hand. Before publishing, raise `VERSION` in the tool. Some texts still cite files of that workspace that are not here, such as its specifications: they are not needed to follow the method.
 
 Requirements and effects are deduced from the original text by patterns, so some may be missing or superfluous.
 

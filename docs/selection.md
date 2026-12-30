@@ -4,8 +4,8 @@ The aim is one good Capability per purpose. When several sources cover the same 
 
 | Origin | What it is | How to recognise it |
 |---|---|---|
-| This catalogue | Syntheses of overlapping sources, and methods from the author's own projects (Savia Labs, Savia Cortex, Savia Domains, Yema) | `provenance.md` says where each criterion comes from |
-| Savia | Faithful conversion of Savia | `shared.json`; identifier `savia-…` |
+| This catalogue | Syntheses of overlapping sources, and methods from the author's own work: her experiments and notes, [Savia Cortex](https://github.com/gonzalezpazmonica/savia-cortex) and [Yema](https://github.com/gonzalezpazmonica/yema) | `provenance.md` says where each criterion comes from |
+| Savia | The methods of the workspace where this catalogue began. Their texts live here | `shared.json`; identifier `savia-…` |
 | External | Specialised skills from other repositories, unchanged and with their licence | `remote.json` |
 
 Search shows the synthesis in place of the ones it gathers (`improves`). Those stay available by name, because other skills cite them.
@@ -198,7 +198,7 @@ The catalogue guarantees that external text is, byte for byte, that of the state
 
 **A text that turns out to be dangerous is withdrawn.** It is written down in [`withdrawals.json`](../withdrawals.json) with the reason and where it can be checked. From then on it is not found, loading it says why, and whoever had it active is told to leave it. The first one, on 29 December 2026, taught beginners to pick wild garlic by its smell without naming the autumn crocus and the lily of the valley, which look like it and can kill. A reader found it: if you see another, [open an issue](https://github.com/gonzalezpazmonica/open-capability-catalog/issues).
 
-Several methods from Savia Labs rest on small experiments or synthetic data; where it matters, the text says so.
+Several methods of our own rest on small experiments or synthetic data; where it matters, the text says so.
 
 **What runs a program that nobody here has read asks each person.** Some skills tell the agent to download an installer and run it as it is that day (`curl … | sh`). It can change after it was read, so approving the source is not enough: loading one asks the person to confirm it. On 29 December 2026 the texts of every source were read again with a wider filter that a reader had found lacking. It found no hidden order in them. Every signal it raised was read, and nearly all quote the attack they teach to stop.
 

@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | DNS and DNSSEC, IPv6 and MTU, RPKI, and TLS identity | Own |
+| The author's notes | DNS and DNSSEC, IPv6 and MTU, RPKI, and TLS identity | Own |

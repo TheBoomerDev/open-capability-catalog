@@ -4,7 +4,7 @@
 // .claude/settings.json instead of parsing the TS source.
 //
 // The plugin never writes it while loading: the install dir is part of the
-// engine fingerprint (Savia Space pluginSetHash), and a write per load turned
+// engine fingerprint (the desktop app's pluginSetHash), and a write per load turned
 // every engine start into ENGINE_INTEGRITY DEGRADED. opencode-install.sh runs
 // this file as a CLI; the content is deterministic (no timestamp) and the file
 // is only rewritten when the bindings change.

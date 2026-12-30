@@ -15,7 +15,7 @@ spec: SCL-001
 | Recurso | Path | Notas |
 |---|---|---|
 | Learning proposals (local) | `docs/learning-proposals/` | Artefacto markdown versionado (fuente local, CRIT-003) |
-| **Cúpula SaviaLearning** | `vaults/SaviaLearning/learning/` | Persistencia cross-instancia (SCL-002). Git-backed, entidad `learning_proposal` en el grafo |
+| **Cúpula de lecciones** | `vaults/lessons/learning/` | Persistencia cross-instancia (SCL-002). Git-backed, entidad `learning_proposal` en el grafo |
 | Lifecycle ledger | `output/learning-loop/lifecycle.jsonl` | Transiciones de estado auditadas |
 | Rollback ledger | `output/learning-loop/rollback.jsonl` | Reversiones con causa registrada |
 | Graph index | `output/learning-loop/graph-index.jsonl` | Índice local (SCL-001); el grafo real vive en SaviaVaults |
@@ -23,32 +23,31 @@ spec: SCL-001
 
 ## Persistencia y federación (SCL-002)
 
-- **Persistir**: `learning-proposal.sh --persist` (o `learning-persist.sh --file <p>`) escribe la lección en la cúpula `SaviaLearning` con frontmatter `entity.type: learning_proposal` + `relations` (PROPOSES_CHANGE, EVIDENCE_FROM, MEASURED_BY) + wikilinks → indexada en el grafo de SaviaVaults.
+- **Persistir**: `learning-proposal.sh --persist` (o `learning-persist.sh --file <p>`) escribe la lección en la cúpula de lecciones (`lessons`) con frontmatter `entity.type: learning_proposal` + `relations` (PROPOSES_CHANGE, EVIDENCE_FROM, MEASURED_BY) + wikilinks → indexada en el grafo de SaviaVaults.
 - **Consumir (cross-instancia)**: `learning-federate.sh --list` lista lecciones de la cúpula; `--import <id>` las trae como propuesta local `INFERRED` (shadow, sin efecto), pendiente de `human_authored`. NUNCA auto-activa (CRIT-031).
 - **Federación cross-dome (SCL-007)**: `learning-federate.sh --share <id> --to <url>` envía la lección a otra instancia vía A2A `/share`; `--search-remote` consulta `/search`. La receptora importa como `INFERRED` (shadow), nunca auto-activa.
 - **Auto-descubrimiento (SCL-009)**: `federation-discover.sh --check` registra las instancias del pool y actualiza su salud vía `/health`; `learning-federate.sh` sin `--url` usa la primera sana.
 - **Reconciliación (SCL-010)**: `learning-reconcile.sh` detecta lecciones duplicadas/conflictivas entre instancias y las clasifica en el árbol 3-bucket (evolution|auto-resolve|conflict-doc); solo propone, no muta (CRIT-031).
-- **SaviaVaults es el servidor; `example-context`, `savia-docs` y `SaviaLearning` son cúpulas.** Las lecciones de SCL van SOLO a `SaviaLearning`.
+- **SaviaVaults es el servidor; `example-context`, `workspace-docs` y `lessons` son cúpulas.** Las lecciones de SCL van SOLO a `lessons`.
 
-### Política de publicidad (CRIT-001, decisión 2026-08-21)
+### Política de publicidad (CRIT-001)
 
-Este workspace es un repo **público** en `gonzalezpazmonica/pm-workspace`.
-`docs/learning-proposals/` (fuente local versionada) es visible en el repo
-público; `labs/` (experimentos) es gitignored y repo local **sin remote**.
+Si el repositorio del workspace es **público**, `docs/learning-proposals/` (fuente
+local versionada) también lo es; `labs/` (experimentos) queda fuera de git o en un
+repo local **sin remote**.
 
 **Regla**: en `docs/learning-proposals/` solo se publican LPs **sanitizadas** —
 la lección genérica, sin datos del experimento (métricas, puntuaciones, modelo
 de inferencia, run-XXX, nombres de línea de investigación). El detalle completo
-vive en el vault `SaviaLearning` (privado) y en `labs/` (privado). El
+vive en el vault de lecciones (privado) y en `labs/` (privado). El
 `evidence_hash` apunta a evidencia sanitizada o se omite el path del run.
 
-Antes de mergear una LP derivada de Savia Labs: verificar que NO contenga
-paths de `labs/`, puntuaciones, modelo, ni datos del experimento. Decisión de
-la operadora 2026-08-21: "solo LPs sanitizadas".
+Antes de mergear una LP derivada de un experimento: verificar que NO contenga
+paths de `labs/`, puntuaciones, modelo, ni datos del experimento.
 
 ## Recall operativo (SCL-003 + SCL-005)
 
-- **Recuperar en sombra**: `learning-recall.sh --query "<contexto>"` consulta SaviaLearning (BM25) y registra coincidencias sin influir. `INFERRED`, `proposed` y `canary` nunca emiten contexto.
+- **Recuperar en sombra**: `learning-recall.sh --query "<contexto>"` consulta la cúpula de lecciones (BM25) y registra coincidencias sin influir. `INFERRED`, `proposed` y `canary` nunca emiten contexto.
 - **Recall híbrido (SCL-005)**: `learning-recall.sh --hybrid` fusiona búsqueda léxica y semántica para encontrar sinónimos. El ranking híbrido pasa por el mismo filtro de autoridad; no eleva propuestas ni expone sus snippets.
 - **Inyección autorizada**: `--mode effective` solo devuelve el `principio` de una entrada `CRIT-XXX` con `provenance: human_authored` cuando una propuesta `active/human_authored` la enlaza mediante `criterion_id`. El snippet de la propuesta nunca se inyecta.
 - **Hook dual**: `.claude/hooks/learning-recall-hook.sh` sirve a Claude Code y OpenCode mediante `savia-gates`. Acepta `content` y `prompt_text`, emite JSON canónico y falla abierto en menos de 5s.
@@ -65,10 +64,7 @@ proposed (shadow) → canary → active → superseded
 - **active** (`provenance: human_authored`): solo influye si enlaza un criterio humano activo verificable.
 - **superseded**: tombstone + cuarentena (CRIT-024). Nunca se borra.
 
-## Mapeo de autonomía SCL ↔ Levels of AGI (política 2026-08-21)
-
-Autorizado por la operadora (LP-20260821-71880b47, active). Detalle completo
-en `labs/notebook/20260821-sagi-research-agi.md` (privado).
+## Mapeo de autonomía SCL ↔ Levels of AGI
 
 | SCL (Savia) | DeepMind autonomy | Gate |
 |---|---|---|
@@ -121,7 +117,7 @@ Pesos 0.5/0.3/0.2. Determinista y agnóstica a modelo (inputs escalares, nunca i
   escrituras fuera del sustrato, CONSTITUCION invariante tras N ciclos.
 - PURE_BASH: corre idéntico bajo cualquier frontend.
 
-## Sustrato antes que LLM (LP-20260823-l11-run3)
+## Sustrato antes que LLM
 
 Criterio/memoria inyectan el sustrato (recall CRITERIO + lessons) antes del
 LLM; el modelo aislado no lo mantiene (SCL-011 `LEER → decidir`). Confirma P2/P3.

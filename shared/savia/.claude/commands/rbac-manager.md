@@ -62,7 +62,7 @@ Output: tabla de eventos + estadísticas (total, denegaciones, usuarios con + de
 
 Ejemplo:
 ```
-/rbac-manager audit --user monica-gonzalez --from 2026-03-01
+/rbac-manager audit --user ana-ruiz --from 2026-03-01
 ```
 
 ### `/rbac-manager check {user} {command} [--project proj]`

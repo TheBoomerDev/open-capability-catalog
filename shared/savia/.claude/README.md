@@ -32,4 +32,4 @@ Para configurar el workspace, sigue las instrucciones en [SETUP.md](../docs/SETU
 
 ---
 
-*Repositorio: https://github.com/gonzalezpazmonica/pm-workspace*
+*Repositorio: https://github.com/your-org/your-repo*

@@ -30,7 +30,7 @@ TEST_MODE="${MERGE_SPRINT_TEST_MODE:-0}"
 if [[ "$TEST_MODE" == 1 || "$TEST_MODE" == 2 ]]; then
   HOME_MS="${MERGE_SPRINT_HOME:-}"
   POLICY="${MERGE_SPRINT_POLICY:-$ROOT/config/merge-sprint-policy.conf}"
-  REPO="${MERGE_SPRINT_REPO:-gonzalezpazmonica/savia}"
+  REPO="${MERGE_SPRINT_REPO:-your-org/your-repo}"
   ORCH="${MERGE_SPRINT_ORCHESTRATOR:-savia-orchestrator savia-orquestadora}"
   GITROOT="${MERGE_SPRINT_GIT_ROOT:-$ROOT}"
   BASE="${MERGE_SPRINT_BASE:-main}"
@@ -40,7 +40,7 @@ else
   # Environment values must not redirect policy, repository, base, or git operations.
   HOME_MS="$HOME/.savia/merge-sprint"
   POLICY="$ROOT/config/merge-sprint-policy.conf"
-  REPO="gonzalezpazmonica/savia"
+  REPO="your-org/your-repo"
   ORCH="savia-orchestrator savia-orquestadora"
   GITROOT="$ROOT"
   BASE=main

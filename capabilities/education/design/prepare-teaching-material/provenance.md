@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Labs | Own teaching package, classified as public and pending teacher review | Own |
+| The author's experiments | Own teaching package, classified as public and pending teacher review | Own |

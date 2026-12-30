@@ -5,6 +5,6 @@ Imports an architecture diagram and generates features, PBIs and tasks in Azure 
 - **Kind:** command, instructions in Spanish
 - **Instructions:** [`.claude/commands/diagram-import.md`](../../../../shared/savia/.claude/commands/diagram-import.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-command-diagram-import`.

@@ -26,16 +26,11 @@ actuación, sensórica, visión artificial y la capa de interfaz agente↔hardwa
 
 | Para | Lee este path |
 |---|---|
-| Plan RBT (verticales V1-V6, fases F1-F4, ejes A-H) | `labs/research/savia-domains-robotica-plan-20260828.md` (vault SaviaLabs) |
 | Criterio de evaluación/recomendación (9 dimensiones + CRIT-001) | `docs/domains/robotics/ROBOTICS-CRITERIO-20260828.md` |
-| Estándar MHS (drivers agente↔hardware, evidencia de campo) | vault SaviaDomains `robotica/RBT/mhs-model-hardware-standard-20260829.md` |
-| Índice cúpula RBT (notas + cross-dominio) | vault SaviaDomains `robotica/RBT/INDEX.md` |
-| Cúpula automatización industrial (PLC/SCADA) | vault SaviaDomains `robotica/AUT/INDEX.md` |
-| Hipótesis Labs (puerta al mundo físico) | vault SaviaLabs `labs/hypotheses/robotica-puerta-al-mundo-fisico.md` |
 | Seguridad humana-robot (estándares) | ISO 10218 · ISO/TS 15066 (industria/cobots); fall-safe cuidado de personas |
 
 **Reglas duras**:
-- Cúpulas SaviaLabs/SaviaDomains se leen/escriben SOLO por MCP (`savia-vaults_*`),
+- Cúpulas de investigación y de dominios se leen/escriben SOLO por MCP (`savia-vaults_*`),
   nunca por filesystem.
 - CRIT-001: jamás enviar datos del mundo físico (vídeo, mapas, telemetría N3+)
   a proveedor cloud; todo el stack corre local.
@@ -110,7 +105,7 @@ Validar en sim (MuJoCo/ROS2) → deploy → operar local
 ## Outputs esperados
 
 - Diseño/spec ejecutable de la solución (HW+SW+interfaz agente).
-- Nota en cúpula RBT/AUT (MCP `vault_write`) con la decisión de diseño.
+- Nota en la cúpula del dominio (MCP `vault_write`) con la decisión de diseño.
 - Código/skills reutilizables (drivers, recipes de control, skills de manejo).
 
 ## Memory hooks

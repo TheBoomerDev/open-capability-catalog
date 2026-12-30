@@ -2,7 +2,7 @@
 //
 // Port of `.claude/hooks/learning-recall-hook.sh` for OpenCode v1.14+.
 // Runs on `chat.message`: when a new user message arrives, extracts the text,
-// queries SaviaLearning via scripts/learning-recall.sh in `effective` mode,
+// queries the lessons vault via scripts/learning-recall.sh in `effective` mode,
 // and injects the applicable human-authorized criteria as a synthetic text
 // part prepended to the user message.
 //

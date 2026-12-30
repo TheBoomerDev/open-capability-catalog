@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Labs | A two-way corpus tried with a local model and a cloud one | Own |
+| The author's experiments | A two-way corpus tried with a local model and a cloud one | Own |

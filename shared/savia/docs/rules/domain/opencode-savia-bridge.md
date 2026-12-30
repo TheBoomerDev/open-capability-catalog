@@ -39,7 +39,7 @@ bash scripts/opencode-install.sh --dry-run
 bash scripts/opencode-install.sh --uninstall
 ```
 
-La instalación (`opencode-install.sh`) genera el manifest `~/.savia/opencode/plugins/savia-gates/manifest.json` que la herramienta de parity-audit usa para detectar gaps; es determinista y se regenera con `bun scripts/opencode-plugin/savia-gates/lib/manifest.ts`. El plugin no escribe en su directorio al cargarse: forma parte de la huella del motor (pluginSetHash de Savia Space).
+La instalación (`opencode-install.sh`) genera el manifest `~/.savia/opencode/plugins/savia-gates/manifest.json` que la herramienta de parity-audit usa para detectar gaps; es determinista y se regenera con `bun scripts/opencode-plugin/savia-gates/lib/manifest.ts`. El plugin no escribe en su directorio al cargarse: forma parte de la huella del motor (pluginSetHash de la aplicación de escritorio).
 
 ## Arquitectura
 

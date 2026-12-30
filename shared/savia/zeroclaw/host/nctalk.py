@@ -31,7 +31,7 @@ def send_message(text, room_token=None):
     url = cfg.get("NC_URL", "http://localhost")
     user = cfg.get("NC_USER", "savia")
     passwd = cfg.get("NC_PASS", "")
-    token = room_token or cfg.get("NC_TALK_TOKEN_MONICA", "")
+    token = room_token or cfg.get("NC_TALK_TOKEN_OWNER", "")
     if not token or not passwd: return False
     # Split into chunks of 4000 chars (Talk safe limit)
     chunks = [text[i:i+4000] for i in range(0, len(text), 4000)] if text else [""]
@@ -60,7 +60,7 @@ def read_messages(room_token=None, limit=5):
     cfg = _load_config()
     if not cfg: return []
     url, user, passwd = cfg.get("NC_URL","http://localhost"), cfg.get("NC_USER","savia"), cfg.get("NC_PASS","")
-    token = room_token or cfg.get("NC_TALK_TOKEN_MONICA", "")
+    token = room_token or cfg.get("NC_TALK_TOKEN_OWNER", "")
     if not token or not passwd: return []
     endpoint = f"{url}/ocs/v2.php/apps/spreed/api/v1/chat/{token}?format=json&limit={limit}&lookIntoFuture=0"
     auth = base64.b64encode(f"{user}:{passwd}".encode()).decode()
@@ -78,7 +78,7 @@ def wait_for_message(room_token=None, timeout=30, last_id=0):
     cfg = _load_config()
     if not cfg: return [], last_id
     url, user, passwd = cfg.get("NC_URL","http://localhost"), cfg.get("NC_USER","savia"), cfg.get("NC_PASS","")
-    token = room_token or cfg.get("NC_TALK_TOKEN_MONICA","")
+    token = room_token or cfg.get("NC_TALK_TOKEN_OWNER","")
     if not token or not passwd: return [], last_id
     endpoint = (f"{url}/ocs/v2.php/apps/spreed/api/v1/chat/{token}?format=json"
                 f"&limit=5&lookIntoFuture=1&timeout={timeout}&lastKnownMessageId={last_id}")

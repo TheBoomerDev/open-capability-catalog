@@ -25,4 +25,4 @@ note: it changes code and no tests
 - **Keep in mind:** it judges by names, so a dangerous line in a harmless file goes unnoticed. What it does not recognise is high. The files that govern an agent (Claude, Codex, Gemini, Cursor, Copilot, OpenCode, MCP) are all critical. `--rule critical:config/limits/*` adds a rule of your project, which goes before the rest.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.
 
-The idea of grading a change to decide its review comes from [Savia](https://github.com/gonzalezpazmonica/savia/blob/8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd/scripts/risk-tier.py). The rules here are new and fit any repository.
+The idea of grading a change to decide its review comes from [Savia](../../../../shared/savia/scripts/risk-tier.py). The rules here are new and fit any repository.

@@ -84,7 +84,7 @@ que escala a su padre según la cadena normativa (SE-332). Emite artifact
 - **Política de reintento**: NO reintentar — la escalación es la salida.
 - **Acción del orquestador**: resolver el padre (`handback-resolve.sh`), reanudar
   desde `contexto_ref`, registrar `handback_to` en el audit trail.
-- **Ejemplo**: `"handback: escalado_desde=overnight-sprint escalado_a=@monica"`
+- **Ejemplo**: `"handback: escalado_desde=overnight-sprint escalado_a=@ana"`
 
 ## Almacenamiento
 

@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Sample contract, OPC UA states and bench testing | Own |
+| The author's notes | Sample contract, OPC UA states and bench testing | Own |

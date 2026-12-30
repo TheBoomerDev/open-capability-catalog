@@ -22,9 +22,9 @@ from datetime import datetime, timezone
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SCRIPT_DIR)
-DEFAULT_VAULT = os.path.join(ROOT, "vaults", "Fronesia")
+DEFAULT_VAULT = os.path.join(ROOT, "vaults", "phronesis")
 
-# L23 taxonomía (IDs de dominio válidos) — fuente docs/domains/savia-domains-catalog.md
+# Taxonomía de dominios (IDs válidos)
 L23_DOMAINS = {
     "PUA", "CON", "LEG", "CMP", "BNK", "INS", "FNC", "CTR", "SFT", "AID",
     "CYB", "TLC", "ELC", "SEM", "RBT", "AUT", "EDU", "EVA", "POW", "REN",
@@ -192,12 +192,12 @@ def validate(case: dict) -> list:
         errs.append("deliberacion: al menos 1 pregunta")
     dom = case.get("dominio")
     if not dom or (isinstance(dom, list) and not dom) or (isinstance(dom, str) and not dom.strip()):
-        errs.append("dominio: al menos 1 (L23)")
+        errs.append("dominio: al menos 1")
     else:
         doms = dom if isinstance(dom, list) else [dom]
         for d in doms:
             if d.strip().upper() not in L23_DOMAINS:
-                errs.append(f"dominio no-L23: {d}")
+                errs.append(f"dominio desconocido: {d}")
     if str(case.get("nivel", "N2")).upper() not in VALID_NIVEL:
         errs.append(f"nivel inválido: {case.get('nivel')} (solo N1/N2)")
     cons = case.get("consequence", {}) or {}

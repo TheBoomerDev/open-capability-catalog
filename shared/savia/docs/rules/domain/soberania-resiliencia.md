@@ -3,9 +3,9 @@ context_tier: L2
 token_budget: 700
 ---
 
-# Regla: Hoja de ruta de soberanía y resiliencia (L26 · SE-344)
+# Regla: Hoja de ruta de soberanía y resiliencia (SE-344)
 
-> Línea Savia Evolution (Labs L26, validada 2026-08-27). CRIT-001 rector.
+> Validada el 2026-08-27. CRIT-001 rector.
 
 ## Principios
 
@@ -24,7 +24,7 @@ token_budget: 700
 |---|---|---|
 | 1 | Soberanía de datos: CRIT-001 + N-levels + destilación FxC | ✅ activo |
 | 2 | Soberanía de inferencia: savia-dual (failover local) + PMA como banco de pruebas (SE-347) | ⚠️ parcial — falta modelo local ≥8B usable |
-| 3 | Resiliencia de criterio: cúpula Fronesia + loop `fronema.py train` (predict→reveal→calibrate) | ✅ SE-344 implementado |
+| 3 | Resiliencia de criterio: cúpula de frónesis + loop `fronema.py train` (predict→reveal→calibrate) | ✅ SE-344 implementado |
 | 4 | Anti-atrofia: práctica deliberada preservada — al automatizar una decisión, designar ventanas donde la operadora conserva la ejecución | pendiente (con E4) |
 
 ## Métricas de impacto (medibles en el workspace)
@@ -36,6 +36,5 @@ token_budget: 700
 
 ## Referencias
 
-- L26: `labs/research/l26-evolution-20260827.md` · `labs/hypotheses/l26-savia-evolution.md`
 - FxC: `docs/rules/domain/fronesis-destilacion.md` · `docs/specs/SE-344-*.spec.md`
 - SE-346 (enrutamiento) · savia-dual · sovereignty-auditor

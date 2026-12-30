@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Recovery contract and particulars of S3, SQL, Kubernetes and Velero | Own |
+| The author's notes | Recovery contract and particulars of S3, SQL, Kubernetes and Velero | Own |

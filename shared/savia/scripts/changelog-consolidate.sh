@@ -165,7 +165,7 @@ mv "$tmp" "$CHANGELOG"
 
 # Add link line.
 prev_version=$(grep -m1 -oE '^\[[0-9]+\.[0-9]+\.[0-9]+\]:' "$CHANGELOG" | head -1 | tr -d '[]:')
-link_line="[$NEW_VERSION]: https://github.com/gonzalezpazmonica/pm-workspace/compare/v${prev_version}...v${NEW_VERSION}"
+link_line="[$NEW_VERSION]: https://github.com/your-org/your-repo/compare/v${prev_version}...v${NEW_VERSION}"
 
 # Find the first link line and insert our new link above it.
 first_link_line=$(grep -nE '^\[[0-9]+\.[0-9]+\.[0-9]+\]:' "$CHANGELOG" | head -1 | cut -d: -f1)

@@ -37,7 +37,8 @@ metadata:
 |---|---|
 | `testigos` | Personas que pueden corroborar los hechos |
 | `sanciones_previas` | Antecedentes disciplinarios del trabajador |
-| `es_representante` | Si el empleado tiene mandato sindical (activa garantía art. 68 ET) |
+| `es_representante` | Si es representante legal o delegado sindical (exige expediente contradictorio, arts. 55.1 y 68.a ET) |
+| `audiencia_previa` | Cuándo se oyó al trabajador sobre los hechos y qué alegó (obligatoria en todo despido disciplinario) |
 
 ## Outputs producidos
 
@@ -53,15 +54,18 @@ metadata:
 - Representación en juicio ni asesoramiento procesal
 - Garantía de que el documento supera control judicial
 
-## Garantías especiales (art. 68 ET)
+## Garantías antes del despido disciplinario
 
-Si `es_representante: true`, la skill BLOQUEA el borrador y emite:
+**Siempre**: audiencia previa al trabajador (art. 7 del Convenio 158 de la OIT; Tribunal Supremo, STS 1250/2024, de 18 de noviembre). Sin su fecha, el borrador lleva `[TRÁMITE OBLIGATORIO: audiencia previa]`.
+
+**Si `es_representante: true`**, la skill BLOQUEA el borrador y emite:
 
 ```
-ALERTA CRÍTICA: El trabajador tiene mandato de representante sindical.
-La omisión de apertura de expediente contradictorio (audiencia previa)
-causa NULIDAD del despido (art. 68 ET). Requiere intervención de
-abogado laboralista ANTES de cualquier actuación.
+ALERTA CRÍTICA: El trabajador es representante legal o delegado sindical.
+Sin expediente contradictorio el despido es IMPROCEDENTE (art. 55.1 y 55.4 ET),
+y es él quien elige entre readmisión e indemnización (art. 56.4 ET).
+Es NULO si además vulnera la libertad sindical (art. 55.5 ET). Requiere
+intervención de abogado laboralista ANTES de cualquier actuación.
 ```
 
 ## Relación con otras skills
@@ -74,4 +78,5 @@ abogado laboralista ANTES de cualquier actuación.
 
 - `DOMAIN.md` — marco legal, estructura de documentos, plazos de prescripción
 - `prompt.md` — instrucciones de generación para el modelo
+- `plantillas.md` — cartas de despido disciplinario y objetivo
 - `docs/rules/domain/professional-domain-disclaimer.md` — disclaimer completo

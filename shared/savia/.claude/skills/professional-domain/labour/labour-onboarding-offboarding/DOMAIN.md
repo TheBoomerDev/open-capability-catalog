@@ -7,8 +7,8 @@
 
 | Acción | Plazo | Sistema | Consecuencia de incumplimiento |
 |---|---|---|---|
-| **Alta en Seguridad Social** | ANTES del inicio de actividad | Sistema RED / SEDESS | Infracción muy grave LISOS — sanción 6.251 € a 187.515 € por trabajador |
-| Comunicación contratación | Mismo día de inicio | CONTRAT@ (SEPE) | Infracción leve — sanción hasta 625 € |
+| **Alta en Seguridad Social** | ANTES del inicio de actividad | Sistema RED / SEDESS | Infracción grave (art. 22.2 LISOS) — 3.750 € a 12.000 € por trabajador |
+| Comunicación contratación | 10 días desde que se concierta (art. 8.3 ET) | CONTRAT@ (SEPE) | Infracción leve — sanción hasta 625 € |
 | Formalizar contrato | Antes del inicio (o en el mismo día) | — | Presunción de contrato indefinido si hay retraso |
 | Retención IRPF | Antes del primer pago de nómina | AEAT (modelo 145 firmado) | Responsabilidad tributaria del pagador |
 
@@ -51,7 +51,7 @@ Documentos a archivar:
 | Acción | Plazo | Sistema | Consecuencia de incumplimiento |
 |---|---|---|---|
 | **Baja en Seguridad Social** | 3 días naturales desde la baja | Sistema RED / SEDESS | Infracción grave — cotización continúa corriendo |
-| **Certificado de empresa (SEPE)** | Día hábil siguiente a la baja | CERTIFIC@ o SEPE | El trabajador no puede solicitar el paro; reclamación posible |
+| **Certificado de empresa (SEPE)** | Día hábil siguiente a la baja; el tope legal son 10 días (art. 27 RD 625/1985) | CERTIFIC@ o SEPE | El trabajador no puede solicitar el paro; reclamación posible |
 | Liquidación y finiquito | No hay plazo legal fijo, pero debe ser "en la fecha de baja o inmediata" | — | Mora si se demora injustificadamente |
 | Comunicación a CONTRAT@ | Mismo día de finalización | CONTRAT@ (SEPE) | Infracción leve |
 

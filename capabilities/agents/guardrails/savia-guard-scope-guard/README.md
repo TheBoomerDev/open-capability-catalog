@@ -5,6 +5,6 @@ Guardrail “scope-guard”: detects files changed outside the scope of the acti
 - **Kind:** guardrail, instructions in Spanish
 - **Instructions:** [`.claude/hooks/scope-guard.sh`](../../../../shared/savia/.claude/hooks/scope-guard.sh)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-guard-scope-guard`.

@@ -10,7 +10,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 FRO="$ROOT/scripts/fronema.py"
 [[ -f "$FRO" ]] || exit 0
-VAULT="${SAVIA_FRONESIS_VAULT:-$ROOT/vaults/Fronesia}"
+VAULT="${SAVIA_FRONESIS_VAULT:-$ROOT/vaults/phronesis}"
 [[ -d "$VAULT" ]] || exit 0
 
 # Puntos de frónesis típicos: PR create / merge / push de rama con consecuencias

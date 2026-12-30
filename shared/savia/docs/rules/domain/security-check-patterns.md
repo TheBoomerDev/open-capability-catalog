@@ -53,7 +53,7 @@ git check-ignore -q FICHERO && echo "ignorado" || echo "rastreado"
 Búsqueda de emails reales:
 ```bash
 git diff --cached | grep "^+" | grep -v "^\+\+\+" | grep -iE \
-  "([a-zA-Z0-9._%+-]+@(?!empresa\.com|cliente\.com|cliente-beta\.com|contoso\.com|example\.com|gonzalezpazmonica)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})"
+  "([a-zA-Z0-9._%+-]+@(?!empresa\.com|cliente\.com|cliente-beta\.com|contoso\.com|example\.com|your-org)[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})"
 ```
 
 Patrones adicionales:
@@ -65,7 +65,7 @@ Patrones adicionales:
 
 ```bash
 git diff --cached | grep "^+" | grep -v "^\+\+\+" | grep -iE \
-  "(https?://(?!github\.com/gonzalezpazmonica|dev\.azure\.com/MI-ORGANIZACION|shields\.io)[a-zA-Z0-9.-]+\.(azure\.com|visualstudio\.com|gitlab\.com|bitbucket\.org)/[a-zA-Z0-9/_-]+)"
+  "(https?://(?!github\.com/your-org|dev\.azure\.com/MI-ORGANIZACION|shields\.io)[a-zA-Z0-9.-]+\.(azure\.com|visualstudio\.com|gitlab\.com|bitbucket\.org)/[a-zA-Z0-9/_-]+)"
 ```
 
 ## SEC-6 — Ficheros que nunca deben estar staged

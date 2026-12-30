@@ -21,7 +21,7 @@ token_budget: 721
 
 Cada entrada:
 ```json
-{"timestamp":"2026-03-03T14:30:00Z","type":"time","amount":637.5,"currency":"EUR","user":"@monica","task_id":"TASK-2026-0042","description":"7.5h dev @ €85/h"}
+{"timestamp":"2026-03-03T14:30:00Z","type":"time","amount":637.5,"currency":"EUR","user":"@ana","task_id":"TASK-2026-0042","description":"7.5h dev @ €85/h"}
 {"timestamp":"2026-03-05T09:00:00Z","type":"expense","amount":250.00,"currency":"EUR","user":"@carlos","description":"AWS services — March"}
 {"timestamp":"2026-03-10T16:45:00Z","type":"adjustment","amount":-50.00,"currency":"EUR","user":"@admin","description":"Correction: duplicate entry"}
 ```

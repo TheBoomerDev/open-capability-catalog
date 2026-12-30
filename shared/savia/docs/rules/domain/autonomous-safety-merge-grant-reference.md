@@ -20,7 +20,7 @@ Pedir el grant no basta y Savia no puede emitirlo sola:
    vigencia (`issued_epoch`, `expires_epoch`). Sin remoto identificable o sin
    poder leer la cabeza, exit 2.
 2. La operadora la firma con su clave ed25519 **privada**, que vive en su móvil
-   o en Savia Space y nunca en el equipo de los agentes:
+   o en la aplicación de escritorio y nunca en el equipo de los agentes:
    `ssh-keygen -Y sign -f <clave> -n savia-operator-grant <petición>`.
 3. `operator-grant.sh grant --scope merge --signature <petición>.sig` (o
    `--signature -` pegando la firma) verifica e incorpora la firma.
@@ -54,7 +54,7 @@ saliera de ahí, la firma dejaría de probar nada sobre ella.
 
 ### Alta de la clave (procedimiento manual de la operadora)
 
-1. En el móvil (p. ej. Termux) o en Savia Space:
+1. En el móvil (p. ej. Termux) o en la aplicación de escritorio:
    `ssh-keygen -t ed25519 -f ~/.ssh/savia-grant -C savia-grant`, con frase de paso.
 2. Copiar SOLO la pública (`savia-grant.pub`) y añadir una línea a
    `config/operator-grant-signers`:

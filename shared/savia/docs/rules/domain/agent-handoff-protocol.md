@@ -70,7 +70,7 @@ sin re-derivar contexto.
 ---
 handback:
   escalado_desde: overnight-sprint        # modo | agente que escaló (required)
-  escalado_a: "@monica"                   # padre resuelto por handback-resolve.sh (required)
+  escalado_a: "@ana"                   # padre resuelto por handback-resolve.sh (required)
   motivo: guardrail_rechazo               # recurso_no_disponible | guardrail_rechazo | modelo_mismatch | otro
   contexto_ref:                           # reference-first — rutas, no contenido (required, ≥1)
     - output/agent-runs/overnight-20260816-fix-x/run-record.jsonl

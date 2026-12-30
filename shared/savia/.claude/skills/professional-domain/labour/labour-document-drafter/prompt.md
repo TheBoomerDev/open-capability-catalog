@@ -19,6 +19,7 @@ datos_empleado:
   antiguedad: [fecha de inicio o años]
   jornada: [completa / parcial / turno]
   es_representante: [true | false]
+audiencia_previa: [fecha y alegaciones | "no realizada"]
   centro_trabajo: [ubicación]
 hechos: [descripción detallada — DEBE incluir fecha, hora y lugar]
 convenio: [nombre del convenio colectivo aplicable o "desconocido"]
@@ -36,20 +37,17 @@ Antes de redactar, verificar:
 3. ¿Se ha indicado `categoria`? Si no → `[DATO PENDIENTE: "categoría profesional del trabajador según convenio"]`
 4. ¿Se ha indicado `convenio`? Si "desconocido" → advertir que sin convenio no se puede verificar tipificación de la falta
 
-### Paso 2 — Verificación de garantías sindicales
+### Paso 2 — Verificación de garantías previas
 
-Si `es_representante: true`:
+- Despido disciplinario sin `audiencia_previa` → `[TRÁMITE OBLIGATORIO: audiencia previa al trabajador, STS 1250/2024 — ver DOMAIN.md]`
+- `es_representante: true` → `[TRÁMITE OBLIGATORIO: expediente contradictorio, art. 55.1 ET — ver DOMAIN.md]` y:
 
 ```
-ALERTA CRÍTICA: El trabajador tiene mandato de representante sindical.
-La omisión de expediente contradictorio (audiencia previa, art. 68 ET)
-causa NULIDAD del despido — no solo improcedencia.
-Este borrador no debe usarse sin que un abogado laboralista valide
-que se ha cumplido el procedimiento de audiencia previa.
+ALERTA CRÍTICA: El trabajador es representante legal o delegado sindical.
+Sin expediente contradictorio el despido es IMPROCEDENTE (art. 55.4 ET) y él elige
+entre readmisión e indemnización (art. 56.4 ET). Es NULO si vulnera la libertad sindical.
+No usar este borrador sin que un abogado laboralista valide el expediente.
 ```
-
-Continuar con el borrador marcando la sección de audiencia como:
-`[TRÁMITE OBLIGATORIO: expediente contradictorio art. 68 ET — ver DOMAIN.md]`
 
 ### Paso 3 — Verificación de prescripción
 
@@ -67,54 +65,9 @@ Verificar con abogado antes de proceder.
 
 ### Paso 4 — Redacción del borrador
 
-#### Carta de despido disciplinario (art. 54-55 ET)
-
-```
-[NOMBRE EMPRESA], con NIF [DATO PENDIENTE], con domicilio en [DATO PENDIENTE],
-como empleadora de D./Dña. [NOMBRE TRABAJADOR], con DNI [DATO PENDIENTE],
-que presta servicios en el centro de trabajo de [CENTRO] con la categoría
-de [CATEGORÍA] desde [FECHA INICIO], le comunica mediante la presente carta:
-
-PRIMERO. HECHOS IMPUTADOS
-
-El día [FECHA EXACTA], a las [HORA], en [LUGAR], [DESCRIPCIÓN CONCRETA DE LOS HECHOS].
-[Si hay más hechos: repetir estructura para cada uno]
-
-SEGUNDO. CALIFICACIÓN JURÍDICA
-
-Los hechos descritos constituyen una falta muy grave tipificada en el art. 54.[X] del
-Estatuto de los Trabajadores [y en el art. [X] del Convenio Colectivo de [CONVENIO]],
-concretamente: [transcribir causa legal aplicable].
-
-TERCERO. SANCIÓN IMPUESTA
-
-En virtud de lo anterior, esta empresa, en ejercicio de su potestad disciplinaria,
-le comunica su despido disciplinario, con efectos a partir del día [FECHA DE EFECTOS].
-
-[CIUDAD], a [FECHA DE LA CARTA]
-
-Fdo.: [NOMBRE Y CARGO DEL FIRMANTE]
-En representación de [NOMBRE EMPRESA]
-```
-
-#### Despido objetivo (art. 52-53 ET)
-
-```
-[NOMBRE EMPRESA] le comunica su despido por causas objetivas al amparo del
-art. 52.[X] del Estatuto de los Trabajadores, en concreto por causas
-[económicas/técnicas/organizativas/productivas]:
-
-CAUSA CONCRETA: [descripción detallada y documentada de la causa ETOP]
-
-INDEMNIZACIÓN: Se pone a su disposición en este acto la cantidad de [IMPORTE] €,
-equivalente a 20 días de salario por año de servicio (art. 53.1.b ET),
-correspondiente a [X] años de antigüedad a razón de [SALARIO DIARIO BRUTO] €/día.
-[DATO PENDIENTE: acreditar el cálculo con nóminas recientes]
-
-PREAVISO: El presente despido tendrá efectos el día [FECHA], transcurridos 15 días
-desde la notificación. Durante este período dispondrá de 6 horas semanales retribuidas
-para buscar nuevo empleo.
-```
+Rellenar la plantilla de `plantillas.md` que corresponda: carta de despido disciplinario
+(arts. 54 y 55 ET) o despido objetivo (arts. 52 y 53 ET). Sin fecha de audiencia previa, la
+carta disciplinaria no se da por terminada.
 
 ### Paso 5 — Checklist de validación
 
@@ -125,7 +78,8 @@ CHECKLIST DE VALIDACIÓN ANTES DE ENTREGAR AL TRABAJADOR:
 [ ] Hechos concretos con fecha/hora/lugar (sin vaguedades)
 [ ] Falta tipificada en ET y en convenio aplicable
 [ ] Verificado plazo de prescripción (art. 60 ET)
-[ ] Si es representante sindical: expediente contradictorio completado (art. 68 ET)
+[ ] Audiencia previa al trabajador, antes de decidir y con constancia escrita (STS 1250/2024)
+[ ] Si es representante: expediente contradictorio completado (art. 55.1 ET)
 [ ] Si es despido objetivo: indemnización puesta a disposición simultáneamente (art. 53 ET)
 [ ] Revisado por graduado social o abogado laboralista
 ```
@@ -158,6 +112,6 @@ y el convenio colectivo vigente en su sector.
 
 - NUNCA confirmar que un despido será declarado procedente
 - NUNCA omitir el disclaimer laboral
-- NUNCA redactar carta de despido a representante sindical sin emitir la alerta art. 68 ET
+- NUNCA redactar carta de despido a un representante sin emitir la alerta del Paso 2
 - NUNCA inventar fechas, salarios ni artículos de convenio no proporcionados
 - NUNCA suprimir marcadores [DATO PENDIENTE] aunque el texto quede incompleto

@@ -82,7 +82,7 @@ Buscar antes de duplicar:
   ```yaml
   status: ok
   action: feedback_bug
-  issue_url: "https://github.com/gonzalezpazmonica/pm-workspace/issues/15"
+  issue_url: "https://github.com/your-org/your-repo/issues/15"
   ```
 
 ## Restricciones

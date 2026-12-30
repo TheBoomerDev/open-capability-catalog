@@ -677,11 +677,11 @@ def state():
 def prepare_workspace():
     """Put the Savia base in the workspace without overwriting what the person has changed."""
     m = json.loads(MANIFEST.read_text("utf-8"))
-    if state().get("commit") == m["commit"]:
+    if state().get("edition") == m["edition"]:
         return state()
     with lock():
         previous = state()
-        if previous.get("commit") == m["commit"]:
+        if previous.get("edition") == m["edition"]:
             return previous
         before, conflicts = previous["files"], []
         for path, d in m["files"].items():
@@ -720,7 +720,7 @@ def prepare_workspace():
         if not (WORKSPACE / ".git").exists() and shutil.which("git"):
             # Many scripts find the root through git. It is a local repository, with no remote.
             subprocess.run(["git", "init", "-q", "-b", "main", str(WORKSPACE)], check=False, capture_output=True)
-        new = {"commit": m["commit"], "files": {r: d["sha256"] for r, d in m["files"].items()}, "conflicts": conflicts}
+        new = {"edition": m["edition"], "files": {r: d["sha256"] for r, d in m["files"].items()}, "conflicts": conflicts}
         (WORKSPACE / STATE).write_text(json.dumps(new), "utf-8")
         return new
 
@@ -961,7 +961,7 @@ def summary():
     sources = sorted({c["remote"] for c in index().values() if c.get("remote")})
     return "\n".join([f"Catalogue: {ROOT}", f"Confirmed external sources: {sum(map(confirmed, sources))} of {len(sources)}", f"Capabilities: {sum(tally.values())} ({', '.join(f'{k} {v}' for k, v in sorted(tally.items()))})",
                       f"With a deterministic route written down: {sum(1 for c in index().values() if (c.get('determinism') or {}).get('tools'))}",
-                      f"Savia: commit {st['commit'][:12]}", f"Workspace: {WORKSPACE}",
+                      f"Texts of Savia: edition {st['edition'][:12]}", f"Workspace: {WORKSPACE}",
                       f"Files with local changes, not updated: {len(st['conflicts'])}", *[f"  {c}" for c in st["conflicts"][:20]]])
 
 
@@ -1206,7 +1206,7 @@ def update():
         raise Failure("the catalogue could not be updated: " + r.stderr.strip())
     st = prepare_workspace()
     import harness
-    return f"Catalogue up to date. Savia: commit {st['commit'][:12]}; {len(st['conflicts'])} files with local changes kept." + harness.refresh()
+    return f"Catalogue up to date. Texts of Savia: edition {st['edition'][:12]}; {len(st['conflicts'])} files with local changes kept." + harness.refresh()
 
 
 def main():

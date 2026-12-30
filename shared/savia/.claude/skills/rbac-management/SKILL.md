@@ -40,7 +40,7 @@ Asignar un rol a un usuario con auditoría.
 ```
 ✅ carlos-mendoza asignado como PM (scope: global)
    Rol anterior: Contributor
-   Cambio: 2026-03-05T10:15:00Z por monica-gonzalez
+   Cambio: 2026-03-05T10:15:00Z por ana-ruiz
 ```
 
 ## Flujo 2: Revoke role
@@ -77,7 +77,7 @@ Tabla con resultados:
 ```
 | Timestamp | User | Command | Allowed | Role | Reason |
 |-----------|------|---------|---------|------|--------|
-| 2026-03-05T10:00 | monica | sprint-plan | true | PM | — |
+| 2026-03-05T10:00 | ana | sprint-plan | true | PM | — |
 | 2026-03-05T10:30 | carlos | infra-create | false | Contributor | Admin only |
 ```
 
@@ -97,7 +97,7 @@ Verificar si un usuario puede ejecutar un comando.
 
 **Salida:**
 ```
-✅ monica-gonzalez CAN sprint-plan
+✅ ana-ruiz CAN sprint-plan
    Rol: PM | Scope: global | Permiso: PM+
 
 ❌ carlos-mendoza CANNOT infra-create

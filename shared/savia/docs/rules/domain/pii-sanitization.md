@@ -23,10 +23,10 @@ git-ignorados (`*.local.md`, `CLAUDE.local.md`, `active-user.md`).
 | Categoría          | Ejemplo prohibido              | Alternativa genérica            |
 |--------------------|-------------------------------|---------------------------------|
 | Nombre real        | la usuaria, González              | alice, bob, admin               |
-| Handle GitHub      | gonzalezpazmonica             | your-handle, org-name           |
-| Nombre de empresa  | AIrquiTech                    | test-org, acme-corp, test company repo |
+| Handle GitHub      | ana-ruiz                      | your-handle, org-name           |
+| Nombre de empresa  | Mi Empresa, S.L.              | test-org, acme-corp, test company repo |
 | Email personal     | user@gmail.com                | user@example.com                |
-| URL con handle     | github.com/gonzalezpazmonica/ | github.com/your-org/            |
+| URL con handle     | github.com/ana-ruiz/          | github.com/your-org/            |
 | DNI/NIE/IBAN       | cualquiera                    | NUNCA, ni como ejemplo          |
 
 ---
@@ -63,7 +63,7 @@ Antes de commit/push, verificar que NO aparecen PII:
 ```bash
 # Buscar PII en ficheros staged (excluir .local.md y .git/)
 git diff --cached --name-only | \
-  xargs grep -ilE '(AIrquiTech|gonzalezpazmonica|mónica)' 2>/dev/null | \
+  xargs grep -ilE '(mi empresa|ana-ruiz)' 2>/dev/null | \
   grep -v '\.local\.md$' | grep -v 'CONTRIBUTORS' | grep -v '\.git/'
 # Si devuelve resultados → PARAR y sanitizar
 ```

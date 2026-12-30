@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# vaults-freshness.sh — ¿Va la cúpula savia-docs por detrás de la documentación del repo?
+# vaults-freshness.sh — ¿Va la cúpula workspace-docs por detrás de la documentación del repo?
 # Uso: bash scripts/vaults-freshness.sh [--path <cúpula>] [--max-hours N] [--ref REV] [--summary]
-#   --path       cúpula a medir (defecto: ${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/savia-docs)
+#   --path       cúpula a medir (defecto: ${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/workspace-docs)
 #   --max-hours  atraso tolerado antes de STALE (defecto 168 = 1 semana)
 #   --ref        revisión del repo contra la que se mide (defecto main, u origin/main si no hay
 #                main local): la que lee el temporizador, no el HEAD de la copia de trabajo
@@ -35,7 +35,7 @@ done
 if [[ "$REF" == -* ]]; then
   echo "vaults-freshness: --ref necesita una revisión, no una opción" >&2; exit 64
 fi
-VAULT_PATH="${VAULT_PATH:-${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/savia-docs}"
+VAULT_PATH="${VAULT_PATH:-${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/workspace-docs}"
 # La orden recomendada lee de la misma ref que se mide; sin --ref, de main, como el temporizador.
 SYNC_CMD="bash projects/savia-vaults/scripts/index-docs.sh --ref ${REF:-main}"
 
@@ -50,14 +50,14 @@ if [[ ! -d "$VAULT_PATH" ]]; then
   exit 3
 fi
 if ! git -C "$VAULT_PATH" rev-parse --git-dir >/dev/null 2>&1; then
-  warn "Cúpula savia-docs: UNKNOWN (sin git, no se puede medir). Sincroniza: $SYNC_CMD"
+  warn "Cúpula workspace-docs: UNKNOWN (sin git, no se puede medir). Sincroniza: $SYNC_CMD"
   [[ $SUMMARY -eq 0 ]] && echo "Status: UNKNOWN"
   exit 2
 fi
 
 SNAP="$(git -C "$VAULT_PATH" log -1 --grep='^index: Savia documentation snapshot' --format='%ct %H' 2>/dev/null)"
 if [[ -z "$SNAP" ]]; then
-  warn "Cúpula savia-docs: UNKNOWN (nunca sincronizada con el repo). Sincroniza: $SYNC_CMD"
+  warn "Cúpula workspace-docs: UNKNOWN (nunca sincronizada con el repo). Sincroniza: $SYNC_CMD"
   [[ $SUMMARY -eq 0 ]] && echo "Status: UNKNOWN (ningún snapshot index-docs en la cúpula)"
   exit 2
 fi
@@ -80,14 +80,14 @@ for cand in "${CANDIDATES[@]}"; do
   REF_SHA=""
 done
 if [[ -z "$REF_SHA" ]]; then
-  warn "Cúpula savia-docs: UNKNOWN (la revisión '${REF:-main}' no existe en $ROOT; indica otra con --ref)"
+  warn "Cúpula workspace-docs: UNKNOWN (la revisión '${REF:-main}' no existe en $ROOT; indica otra con --ref)"
   [[ $SUMMARY -eq 0 ]] && echo "Status: UNKNOWN (revisión de origen inexistente)"
   exit 2
 fi
 
 ORIGIN_TS="$(git -C "$ROOT" log -1 --format=%ct "$REF_SHA" -- "${SYNCED_PATHS[@]}" 2>/dev/null || true)"
 if ! [[ "$ORIGIN_TS" =~ ^[0-9]+$ ]]; then
-  warn "Cúpula savia-docs: UNKNOWN (no se pudo leer el historial de docs/ en $ROOT)"
+  warn "Cúpula workspace-docs: UNKNOWN (no se pudo leer el historial de docs/ en $ROOT)"
   [[ $SUMMARY -eq 0 ]] && echo "Status: UNKNOWN (repo origen ilegible)"
   exit 2
 fi
@@ -103,7 +103,7 @@ SNAP_DATE="$(date -d "@$SNAP_TS" +%Y-%m-%d 2>/dev/null || echo "$SNAP_TS")"
 say "Último snapshot: $SNAP_DATE · atraso respecto a docs/: ${LAG_H} h (${LAG_D} d)${PENDING}"
 
 if [[ $LAG_H -gt $MAX_HOURS ]]; then
-  warn "Cúpula savia-docs atrasada ${LAG_D} días respecto a docs/ (STALE, snapshot $SNAP_DATE${PENDING}). Sincroniza: $SYNC_CMD"
+  warn "Cúpula workspace-docs atrasada ${LAG_D} días respecto a docs/ (STALE, snapshot $SNAP_DATE${PENDING}). Sincroniza: $SYNC_CMD"
   [[ $SUMMARY -eq 0 ]] && echo "Status: STALE (>${MAX_HOURS} h de atraso)"
   exit 1
 elif [[ $LAG_H -gt 24 ]]; then

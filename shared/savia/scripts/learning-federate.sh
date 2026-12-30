@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # learning-federate.sh — SCL-002/007: consume y comparte lecciones aprendidas
-# de la cúpula SaviaLearning.
+# de la cúpula lessons.
 #
 # - Import (SCL-002): trae una lección de la cúpula como propuesta local
 #   INFERRED (shadow, sin efecto), pendiente de human_authored. NUNCA auto-activa.
@@ -25,7 +25,7 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/SaviaLearning}"
+VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/lessons}"
 OUTPUT_DIR="${SCL_PROPOSALS_DIR:-$ROOT/docs/learning-proposals}"
 LIST_ONLY=false
 IMPORT_ID=""
@@ -157,7 +157,7 @@ if [[ -n "$SHARE_ID" ]]; then
     -d "$PAYLOAD" "$REMOTE_URL/share" 2>/dev/null) || true
   if echo "$RESP" | grep -q '"path"'; then
     echo "SHARED: learning/${SHARE_ID}.md → $REMOTE_URL"
-    echo "source_dome: SaviaLearning"
+    echo "source_dome: lessons"
     exit 0
   fi
   echo "ERROR: share fallo — respuesta: ${RESP:-sin respuesta}" >&2
@@ -219,7 +219,7 @@ criterion_id: $(yq "$CRITERION_ID")
 evidence_hash: $(yq "$EHASH")
 created_utc: $CREATED_UTC
 federated: true
-source_dome: SaviaLearning
+source_dome: lessons
 ---
 
 # Learning Proposal $IMPORT_ID (federada)
@@ -247,5 +247,5 @@ EOF
 
 echo "IMPORTED: $LOCAL_FILE"
 echo "id: $IMPORT_ID"
-echo "source_dome: SaviaLearning"
+echo "source_dome: lessons"
 exit 0

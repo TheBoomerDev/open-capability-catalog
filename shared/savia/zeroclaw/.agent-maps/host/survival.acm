@@ -17,7 +17,7 @@ Three phases in order of severity: LATIDO (internal heartbeat) → RESPIRACION (
 - **Purpose**: The three survival phases (phase_latido, phase_respiracion, phase_despertar)
 - **phase_respiracion**: checks Talk (`nctalk.send_message` import) + bridge via `remote_host.is_reachable()` + `is_bridge_running()`. If bridge is down, calls `restart_bridge()`. Marks `remote:unreachable` in details when unreachable.
 - **phase_despertar**: uses `remote_host.wake_claude()` to remotely start Claude Code
-- **Escalation**: after `MAX_BREATH_FAILURES` consecutive failures → `_notify_monica()` sends SOS to Nextcloud Talk
+- **Escalation**: after `MAX_BREATH_FAILURES` consecutive failures → `_notify_owner()` sends SOS to Nextcloud Talk
 - **Failure mode observed**: if `remote-host-config` missing, every breath returns `remote:unreachable` → loop sends SOS repeatedly until la usuaria intervenes
 - **Import guard**: `except ImportError: s["details"].append("remote_host:not_configured")` — handles missing deps gracefully
 
@@ -52,7 +52,7 @@ Three phases in order of severity: LATIDO (internal heartbeat) → RESPIRACION (
 - `savia-watchdog.service`: active
 - `~/.savia/remote-host-config`: **NOT PRESENT** → `is_reachable()` returns False → every breath emits `remote:unreachable` → SOS loop in la usuaria's Talk room
 - Suggested remediation paths (NOT YET APPLIED — requires human decision):
-  1. Create `~/.savia/remote-host-config` pointing to localhost (Claude Code runs locally on Lima)
+  1. Create `~/.savia/remote-host-config` pointing to localhost (Claude Code runs on this same machine)
   2. OR modify `survival_phases.phase_respiracion` to short-circuit when Claude Code runs on same host
   3. OR start the missing local service that remote_host is designed to reach
 - **Root cause pending**: la usuaria's note "savia claw necesita de un servicio que no fue arrancado tras el reboot por fallo de energía" — the missing service has not yet been identified

@@ -23,7 +23,7 @@
 // (sweepOrphans): solo directorios reales del mismo uid con ese nombre; los enlaces, los nombres
 // sin PID (formato anterior) y lo de otros usuarios no se tocan.
 //
-// Mismo diseño que Savia Space (crates/space-hooks/src/trusted.rs). Sin bwrap no hay aislamiento
+// Mismo diseño que la aplicación de escritorio. Sin bwrap no hay aislamiento
 // y el modo fijado bloquea todo (fail-closed). Límites: la copia sale del disco en la primera
 // carga (no de HEAD); no cubre `.venv` (lo fija guard-pin solo como fichero `bin/activate`) ni lo
 // que un hook lea fuera de esos directorios.

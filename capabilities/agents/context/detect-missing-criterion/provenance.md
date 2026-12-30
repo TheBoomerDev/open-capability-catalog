@@ -4,4 +4,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Labs | Divergence between instances, with synthetic data; taxonomy of stalls and blind second reading | Own |
+| The author's experiments | Divergence between instances, with synthetic data; taxonomy of stalls and blind second reading | Own |

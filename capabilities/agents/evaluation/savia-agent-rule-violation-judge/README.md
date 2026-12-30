@@ -5,6 +5,6 @@ Recommendation Tribunal judge — detects when a draft recommendation violates c
 - **Kind:** agent
 - **Instructions:** [`.opencode/agents/rule-violation-judge.md`](../../../../shared/savia/.opencode/agents/rule-violation-judge.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-rule-violation-judge`.

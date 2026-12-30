@@ -6,4 +6,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 |---|---|---|
 | Savia | Delivery flow, gates and closing the knowledge cycle | Own |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Practice by phases with agents | MIT |
-| Savia Domains | Promotion, provenance and recovery | Own |
+| The author's notes | Promotion, provenance and recovery | Own |

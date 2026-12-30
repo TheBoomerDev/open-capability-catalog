@@ -77,7 +77,7 @@ TOTAL=$((TOTAL + 1))
 mkdir -p "$SANDBOX/docs"
 echo ".env" > "$SANDBOX/.gitignore"
 touch "$SANDBOX/.env"
-PAY_ENVREF='ver config.'"local"'/ y perfiles en .claude/profiles/users/monica/'
+PAY_ENVREF='ver config.'"local"'/ y perfiles en .claude/profiles/users/ana/'
 printf '%s' "{\"tool_input\":{\"file_path\":\"docs/notes.md\",\"content\":\"$PAY_ENVREF\"}}" \
   | CLAUDE_PROJECT_DIR="$ROOT" timeout 10 bash "$HOOKS/block-gitignored-references.sh" >/dev/null 2>&1
 rc=$?

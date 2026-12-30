@@ -15,7 +15,7 @@ do_init() {
   cat > "$repo_dir/README.md" <<EOF
 # ${org_name} — Company Savia
 
-Shared knowledge repository for **${org_name}**, powered by [Company Savia](https://github.com/gonzalezpazmonica/pm-workspace).
+Shared knowledge repository for **${org_name}**, powered by [Company Savia](https://github.com/your-org/your-repo).
 
 ## Structure
 

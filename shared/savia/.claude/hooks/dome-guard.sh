@@ -18,13 +18,13 @@ set -uo pipefail
 # `workdir` que no es texto, payload sin `cwd`), deniega si la sesión es de nube y hay una cúpula N3 o
 # superior, y pregunta en el resto; nunca deja pasar.
 # El registro (base y .local) también está protegido: el motor no lo escribe.
-# Delegación: SAVIA_DOME_GUARD=space (Savia Space decide con su guard nativo) o
+# Delegación: SAVIA_DOME_GUARD=space (la aplicación de escritorio decide con su guard nativo) o
 # SAVIA_GATES_PIN=1 (modo mediado, rige SE-434) → el hook no decide.
 # Registro: SAVIA_SPACE_DOMES_FILE (si falta el fichero, ilegible) o
 # $CLAUDE_PROJECT_DIR/projects/savia-vaults/savia-vaults.domes.json (+ .local.json).
 # Límite conocido: es un guard léxico. Una ruta montada en tiempo de ejecución dentro de un guion
 # (`python3 -c "open('gall'+'inero/a','w')"`, variables calculadas) no se ve. La defensa en profundidad
-# es el sandbox del motor o el modo mediado de Savia Space (SE-434), no este hook.
+# es el sandbox del motor o el modo mediado de la aplicación de escritorio, no este hook.
 
 LIB_DIR="$(dirname "${BASH_SOURCE[0]}")/lib"
 if [[ -f "$LIB_DIR/profile-gate.sh" ]]; then

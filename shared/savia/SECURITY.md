@@ -36,7 +36,7 @@ No envio datos a ningun servidor. No hay analytics, no hay tracking, no hay phon
 Si descubres un problema de seguridad (un script que filtra credenciales, un comando que expone datos en logs, o una configuración insegura por defecto), **NO abras un issue publico**.
 
 En su lugar, usa el reporte privado de vulnerabilidades de GitHub:
-<https://github.com/gonzalezpazmonica/savia/security/advisories/new>
+<https://github.com/gonzalezpazmonica/open-capability-catalog/security/advisories/new>
 
 1. Abre el enlace (o, en el repositorio, **Security** > **Report a vulnerability**)
 2. Describe el problema, pasos para reproducirlo, e impacto potencial

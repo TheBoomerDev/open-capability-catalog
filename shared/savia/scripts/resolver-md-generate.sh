@@ -178,7 +178,7 @@ build_full_default() {
 
 | Sinónimo / alias | Target canónico | Notas |
 |---|---|---|
-| "investiga", "experimento", "hipótesis", "preregistro" | skill:savia-labs | |
+| "investiga", "experimento", "hipótesis", "preregistro" | skill:research-lab | |
 | "investigación técnica", "evaluar herramienta nueva" | skill:tech-research-agent | Doble opt-in SPEC-186 |
 | "buscar en la web", "estado del arte" | skill:web-research | |
 

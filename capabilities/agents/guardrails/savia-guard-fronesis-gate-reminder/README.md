@@ -5,6 +5,6 @@ Guardrail “fronesis-gate-reminder”: reminds of the points that need human ju
 - **Kind:** guardrail, instructions in Spanish
 - **Instructions:** [`.claude/hooks/fronesis-gate-reminder.sh`](../../../../shared/savia/.claude/hooks/fronesis-gate-reminder.sh)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-guard-fronesis-gate-reminder`.

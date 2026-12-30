@@ -5,7 +5,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AUTO_MEM="$HOME/.claude/projects/-home-monica-claude/memory"
+AUTO_MEM="$HOME/.claude/projects/-home-${USER:-user}-claude/memory"
 SAVIA_DIR="$HOME/.savia"
 MEMORY_PYTHON="${SAVIA_MEMORY_PYTHON:-$SAVIA_DIR/venv/bin/python}"
 [[ -x "$MEMORY_PYTHON" ]] || MEMORY_PYTHON="$SAVIA_DIR/venv/Scripts/python.exe"

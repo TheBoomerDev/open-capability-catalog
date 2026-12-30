@@ -56,7 +56,7 @@ Para consultas sobre memoria Savia global (entities + relations tipadas):
 ```bash
 bash scripts/knowledge-graph.sh query "SE-162"
 bash scripts/knowledge-graph.sh query "pm-workspace" --limit 30
-bash scripts/knowledge-graph.sh impact "Monica" --depth 2
+bash scripts/knowledge-graph.sh impact "Ana" --depth 2
 bash scripts/knowledge-graph.sh entities --type skill
 ```
 
