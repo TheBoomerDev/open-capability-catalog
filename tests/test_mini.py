@@ -104,6 +104,17 @@ class Mini(unittest.TestCase):
         a.work("x")
         self.assertIn("DENIED", self.results(a)[0])
 
+    def test_a_rule_writes_out_its_options(self):
+        p = mini.Permissions(["pytest*", "npm test", "cat *"])
+        for cmd in ("pytest", "pytest tests/test_a.py", "npm test", "cat a.txt"):
+            self.assertTrue(p.rule(cmd), cmd)
+        # --basetemp empties the folder it is given.
+        for cmd in ("pytest --basetemp=/home/u/Documents", "pytest -p plugin", "npm test --script-shell=sh", "npm install", "cat", "cat -v a.txt"):
+            self.assertIsNone(p.rule(cmd), cmd)
+        self.assertTrue(mini.Permissions(["pytest -x *"]).rule("pytest -x tests/test_a.py"))
+        self.assertTrue(mini.Permissions(["pytest"]).rule("pytest"))
+        self.assertIsNone(mini.Permissions(["pytest"]).rule("pytest tests/test_a.py"))
+
     def test_person_sees_what_they_approve(self):
         seen = []
         a = self.agent([("run", {"cmd": "echo hello > b.txt"}), ("run", {"cmd": "echo no"}), "ok"],

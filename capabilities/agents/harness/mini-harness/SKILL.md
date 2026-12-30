@@ -35,7 +35,7 @@ The key is never an argument: `--key-env NAME` says which variable holds it.
 
 ## Permissions
 
-Reading inside the project is free, except for files that look like secrets. Editing and running are asked for, or allowed at start-up with `--edit` and `--allow PATTERN`. A pattern covers one simple command, without pipes or chaining. With nobody at the terminal, what is not allowed is denied. The text of a Capability never widens permissions.
+Reading inside the project is free, except for files that look like secrets. Editing and running are asked for, or allowed at start-up with `--edit` and `--allow PATTERN`. A pattern covers one simple command, without pipes or chaining: the program, then its arguments word by word, and a final `*` also takes more of them. A wildcard never takes an option, which the pattern writes out: `pytest*` allows `pytest tests/test_a.py` but asks for `pytest --basetemp=…`; `--allow 'pytest -x *'` allows `pytest -x tests/test_a.py`. With nobody at the terminal, what is not allowed is denied. The text of a Capability never widens permissions.
 
 ## Limits
 
