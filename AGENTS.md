@@ -27,6 +27,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `sources/wellknown.json` | Proposals read from another publisher's site. Not a source until approved |
 | `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
 | `shared/savia/` | Texts of the Capabilities that came from Savia. They live here: correct them here and run `python tools/savia.py`, which writes their cards. Partly in Spanish |
+| `programs/savia-vaults/` | A program of its own, in TypeScript, with its guide, its tests and its build. The rule of the standard library is for the client, not for it |
 | `index.json`, `CATALOG.md`, `catalog/`, other `map/*.scm` | Generated: `python tools/catalog.py index` |
 
 ## Rules

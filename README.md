@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,697 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,698 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 **[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -23,7 +23,7 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 230 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 231 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | Savia | 933 | Skills, commands, agents and guardrails of the workspace where this catalogue began. Their texts live here now. Cards in English; the instructions of 740 are in Spanish |
 | 538 external repositories | 10,534 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
@@ -47,7 +47,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 501 of the 538 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,845 of the 11,697 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 501 of the 538 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,846 of the 11,698 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 **A wrong text is corrected here, and its author's repository is left alone.** 81 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
 
@@ -165,6 +165,12 @@ Search marks those results `[route]`, and the ranking prefers them when two Capa
 the catalogue only describes: the command is read as text, and the harness decides whether to run it, under its own
 permissions. A Capability whose whole purpose is judgement says so instead, with the reason. **[How it works](docs/determinism.md)**
 
+## It keeps what you know
+
+[Savia Vaults](programs/savia-vaults/) comes with the catalogue: folders of Markdown under Git that any agent searches, by words and by meaning, reads, writes and cites over MCP, on your own machine. Each one has a level of confidentiality, and what is restricted does not reach a cloud model.
+
+It is a program of its own, for Node 22.13 or later. The catalogue does not need it, nor does it need the catalogue. How an agent works with it is in [`serve-knowledge-domes`](capabilities/knowledge/bases/serve-knowledge-domes/), and what to write in it, in [`build-knowledge-dome`](capabilities/knowledge/bases/build-knowledge-dome/).
+
 ## It federates
 
 The catalogue publishes what it wrote itself at `/.well-known/agent-skills/index.json` (schema 0.2.0), so any client
@@ -196,7 +202,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,697 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,698 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
