@@ -44,7 +44,7 @@ Ambos ficheros están en `.gitignore` (`.flow-data/rates.json` y `**/.rates.loca
 
 Schema per entry:
 ```json
-{"date":"2026-03-03","user":"@monica","task_id":"TASK-2026-0042","project":"sala-reservas","hours":7.5,"notes":"API auth refactor","billable":true}
+{"date":"2026-03-03","user":"@ana","task_id":"TASK-2026-0042","project":"sala-reservas","hours":7.5,"notes":"API auth refactor","billable":true}
 ```
 
 Fields:

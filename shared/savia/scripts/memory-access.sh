@@ -12,13 +12,13 @@
 #   - Idempotent on missing fields (creates them with defaults)
 #
 # Env:
-#   MEMORY_DIR (default: ~/.claude/projects/-home-monica-claude/memory)
+#   MEMORY_DIR (default: ~/.claude/projects/-home-${USER:-user}-claude/memory)
 #
 # Reference: docs/propuestas/SE-073-memory-index-cap-tiered.md
 
 set -uo pipefail
 
-MEMORY_DIR="${MEMORY_DIR:-$HOME/.claude/projects/-home-monica-claude/memory}"
+MEMORY_DIR="${MEMORY_DIR:-$HOME/.claude/projects/-home-${USER:-user}-claude/memory}"
 
 if [[ $# -lt 1 ]]; then
   echo "Usage: memory-access.sh <basename>" >&2

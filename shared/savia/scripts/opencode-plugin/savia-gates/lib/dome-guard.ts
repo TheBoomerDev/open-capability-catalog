@@ -1,7 +1,7 @@
 // dome-guard.ts — Guard de cúpulas en el motor (SE-436 S5, D30-4): regla nativa de savia-gates.
 //
 // Gemelo del hook de Claude Code `.claude/hooks/dome-guard.sh` (núcleo `.claude/hooks/lib/dome_guard.py`),
-// ambos portados de `crates/space-orchestrator/src/dome_guard.rs` de Savia Space @ 9137d4f (ronda 5), más
+// ambos portados del guard nativo de la aplicación de escritorio, más
 // dos reglas propias: un cwd de sesión dentro de una cúpula la toca siempre y el registro no lo escribe el
 // motor. Misma entrada, misma decisión y mismo motivo: tests/hooks/test-dome-guard-parity.bats. Cualquier cambio aquí va también allí.
 //
@@ -31,7 +31,7 @@
 //
 // Límite conocido: es un guard léxico. Una ruta montada en tiempo de ejecución dentro de un guion
 // (`python3 -c "open('gall'+'inero/a','w')"`, variables calculadas) no se ve. La defensa en profundidad es el
-// sandbox del motor o el modo mediado de Savia Space (SE-434).
+// sandbox del motor o el modo mediado de la aplicación de escritorio.
 //
 // Límite de la concesión diaria (decisión de la operadora, 2026-12-03, «Límite declarado»): el guard es léxico y la
 // concesión no es infalsificable. Un agente con el mismo usuario puede fabricar un fichero válido con formas que no
@@ -136,7 +136,7 @@ function fileNotice(f: string): string {
 }
 
 export const REGISTRY_NOTICE =
-  "el registro de cúpulas no lo cambia el motor: lo cambia la persona desde Savia Space o con savia-vaults dome create"
+  "el registro de cúpulas no lo cambia el motor: lo cambia la persona desde la aplicación de escritorio o con savia-vaults dome create"
 export const PAYLOAD_NOTICE = "la llamada no se puede leer; no se sabe si toca una cúpula"
 export const UNKNOWN_TOOL_NOTICE =
   "el guard no conoce esta herramienta y una de sus rutas toca una cúpula; si escribe, usa una propuesta: Guardar como nota"
@@ -2209,7 +2209,7 @@ export function askCard(verdict: DomeVerdict, input: unknown, tool: unknown): st
 }
 
 /**
- * Lo que aplica savia-gates. Con `SAVIA_DOME_GUARD=space` decide el guard nativo de Savia Space (que conoce
+ * Lo que aplica savia-gates. Con `SAVIA_DOME_GUARD=space` decide el guard nativo de la aplicación de escritorio (que conoce
  * proveedor, adjuntos y concesiones); con `SAVIA_GATES_PIN=1` (modo mediado) rige SE-434. Un fallo
  * inesperado pregunta, como el hook bash cuando su núcleo falla.
  */

@@ -8,7 +8,7 @@ set -uo pipefail
 #   bash scripts/context-rotation.sh monthly  # Consolidate + enforce 25KB cap
 #   bash scripts/context-rotation.sh status   # Show rotation state and memory size
 
-MEMORY_DIR="${MEMORY_DIR:-$HOME/.claude/projects/-home-monica-claude/memory}"
+MEMORY_DIR="${MEMORY_DIR:-$HOME/.claude/projects/-home-${USER:-user}-claude/memory}"
 MEMORY_INDEX="$MEMORY_DIR/MEMORY.md"
 SESSION_HOT="$MEMORY_DIR/session-hot.md"
 ARCHIVE_DIR="$MEMORY_DIR/archive"

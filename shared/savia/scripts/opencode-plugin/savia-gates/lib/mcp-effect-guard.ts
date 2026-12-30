@@ -5,7 +5,7 @@
 // nada: se traduce el nombre de la tool al vocabulario del catálogo y se lanza el núcleo con
 // `--frontend opencode`. Paridad: tests/hooks/test-se508-mcp-guard-parity.bats.
 //
-// Lo único propio de OpenCode es la delegación en Savia Space (spec, punto 5): el núcleo la aplica si
+// Lo único propio de OpenCode es la delegación en la aplicación de escritorio (spec, punto 5): el núcleo la aplica si
 // recibe `--pin-fixed` (el pin de guards está fijado en ESTE proceso del plugin, guard-pin.ts) y
 // SAVIA_GATES_PIN=1 está en el entorno. Nunca para merge ni en un run sin persona.
 //

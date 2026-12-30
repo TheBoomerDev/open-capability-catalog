@@ -22,7 +22,7 @@
 ```markdown
 ---
 id: "20260303-100000-12345"
-from: "monica"
+from: "ana"
 to: "carlos"
 date: "2026-03-03T10:00:00Z"
 subject: "Sprint review agenda"
@@ -42,7 +42,7 @@ Focus on the new API endpoints.
 ---
 id: "20260303-103000-12346"
 from: "carlos"
-to: "monica"
+to: "ana"
 date: "2026-03-03T10:30:00Z"
 subject: "Re: Sprint review agenda"
 priority: "normal"
@@ -77,7 +77,7 @@ Work from home that day.
 ```markdown
 ---
 id: "20260303-110000-12347"
-from: "monica"
+from: "ana"
 to: "carlos"
 date: "2026-03-03T11:00:00Z"
 subject: "Credentials for staging"

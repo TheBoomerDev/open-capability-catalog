@@ -5,6 +5,6 @@ Guardrail “pre-llm-tabular-detect”: detects tabular data before calling the 
 - **Kind:** guardrail
 - **Instructions:** [`.claude/hooks/pre-llm-tabular-detect.sh`](../../../../shared/savia/.claude/hooks/pre-llm-tabular-detect.sh)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-guard-pre-llm-tabular-detect`.

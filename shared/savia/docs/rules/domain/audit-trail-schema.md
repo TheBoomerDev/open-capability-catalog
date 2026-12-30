@@ -71,7 +71,7 @@ Cada línea es un JSON con estos campos obligatorios:
 
 ### Por usuario
 ```bash
-grep '"user": "@monica' .audit-trail/actions.jsonl | jq '.result'
+grep '"user": "@ana' .audit-trail/actions.jsonl | jq '.result'
 ```
 Listar todas las acciones de un usuario con su resultado.
 

@@ -5,6 +5,6 @@ Drafts Spanish labour documents (disciplinary letters, dismissal, termination) w
 - **Kind:** skill, instructions in Spanish
 - **Instructions:** [`.claude/skills/professional-domain/labour/labour-document-drafter/SKILL.md`](../../../../shared/savia/.claude/skills/professional-domain/labour/labour-document-drafter/SKILL.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-skill-labour-document-drafter`.

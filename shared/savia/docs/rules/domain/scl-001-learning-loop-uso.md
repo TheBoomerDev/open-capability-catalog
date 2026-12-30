@@ -24,7 +24,7 @@ bash scripts/learning-report.sh --window W34 --captured N --activated M \
   --p-consistent-before X --p-consistent-after Y
 # S4 — guard de agnosticismo
 bash scripts/learning-guard.sh --loop-dir scripts/ [--expect-constitution-sha256 <hash previo a los ciclos>]
-# SCL-004 — divergencia grafo-modelo (Labs L1)
+# SCL-004 — divergencia grafo-modelo
 bash scripts/learning-divergence.sh --claim "<declaracion>" --graph-query "<tema>" \
   --threshold 0.6 [--propose]
 # SCL-006 + SE-497 S7 (D4) — autonomía por evidencia combinada (informativa)

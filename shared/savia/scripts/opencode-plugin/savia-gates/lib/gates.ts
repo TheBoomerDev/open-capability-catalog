@@ -107,7 +107,7 @@ export async function createGates(init: GatesInit, flavor: Flavor) {
   }
 
   // manifest.json lo genera la instalación (lib/manifest.ts): cargar no escribe en el directorio
-  // del plugin, que forma parte de la huella del motor (pluginSetHash de Savia Space).
+  // del plugin, que forma parte de la huella del motor (pluginSetHash de la aplicación de escritorio).
   await auditLog({ event: "plugin-loaded", root, flavor, events: Object.keys(hookMap).length })
 
   // Self-heal: kill hook processes left behind by dead opencode instances

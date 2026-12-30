@@ -20,7 +20,7 @@
 # Scope merge (LAW-HUMAN-002, firma asimétrica): Savia no puede emitirlo sola.
 # `grant --scope merge` deja una petición sin firmar (~/.savia/grants/
 # merge.request); la operadora la firma con su clave ed25519 privada, que vive
-# en su móvil o en Savia Space y nunca en este equipo
+# en su móvil o en la aplicación de escritorio y nunca en este equipo
 # (`ssh-keygen -Y sign -n savia-operator-grant`), y `grant --scope merge
 # --signature FICHERO|-` la incorpora. `check` verifica la firma con
 # `ssh-keygen -Y verify` contra la clave pública versionada en
@@ -137,7 +137,7 @@ Rules:
   - grantor = active user slug (active-user.md). NEVER "self".
   - autonomy:* source express-request; merge source operator-signature.
   - merge: `grant --context` only writes a pending request (exit 4). The
-    operator signs it with her ed25519 key (phone or Savia Space, never this
+    operator signs it with her ed25519 key (phone or the desktop app, never this
     machine): ssh-keygen -Y sign -f KEY -n savia-operator-grant REQUEST
     and `grant --scope merge --signature REQUEST.sig` attaches it. check
     verifies it against config/operator-grant-signers.

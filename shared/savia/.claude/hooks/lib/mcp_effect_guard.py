@@ -42,7 +42,7 @@ from urllib.parse import urlsplit
 OBSERVE_UNTIL = "2026-11-24"
 
 # Referencia del catálogo: URL fija, nunca un nombre de remoto. Un fork la cambia con una PR en su fork.
-CANONICAL_REMOTE = "https://github.com/gonzalezpazmonica/savia.git"
+CANONICAL_REMOTE = "https://github.com/your-org/your-repo.git"
 
 CATALOG_PATH = "config/mcp-effect-catalog.yaml"
 HOSTS_PATH = "config/webfetch-allow-hosts"
@@ -564,7 +564,7 @@ def _decide(raw: bytes, root: str, env, frontend: str, pin_fixed: bool, auto: bo
     if (frontend == "opencode" and pin_fixed and env.get("SAVIA_GATES_PIN") == "1" and not auto
             and cls in ("write", "unknown", "webfetch", "websearch")):
         return Verdict("pass", "", {"tool": tool, "class": cls, "decision": "delegated",
-                                    "summary": "decisión delegada en Savia Space"})
+                                    "summary": "decisión delegada en la aplicación de escritorio"})
 
     # 6. reglas
     if cls == "read_only":

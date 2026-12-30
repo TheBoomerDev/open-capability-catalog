@@ -55,7 +55,7 @@ Severidad: CRITICAL
 ### Slack
 ```
 🚨 AUDIT ALERT — High Risk
-User: monica | Command: /infrastructure-apply --env PRO
+User: ana | Command: /infrastructure-apply --env PRO
 Timestamp: 2026-03-02 15:30 UTC | Severity: ⛔ CRITICAL
 ```
 

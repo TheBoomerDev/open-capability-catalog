@@ -26,7 +26,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 | `sources/keys/` | Root certificates of the publishers that sign. Only a person adds one |
 | `sources/wellknown.json` | Proposals read from another publisher's site. Not a source until approved |
 | `sources/approved.json` | Sources the maintainer trusts. Only a person approves them |
-| `shared/savia/` | Verbatim copy of Savia. Partly in Spanish |
+| `shared/savia/` | Texts of the Capabilities that came from Savia. They live here: correct them here and run `python tools/savia.py`, which writes their cards. Partly in Spanish |
 | `index.json`, `CATALOG.md`, `catalog/`, other `map/*.scm` | Generated: `python tools/catalog.py index` |
 
 ## Rules
@@ -37,7 +37,7 @@ Skill: `.claude/skills/capability-catalog/SKILL.md`. In short: `python3 tools/ca
 - A new module, command or promise goes in `map/self.json`.
 - Keep the README and `docs/` current in the same change. The build checks the figures the README states (Capabilities, domains, professions, sources and how many are approved) and fails when they drift.
 - Search before adding. Same purpose: improve the existing one and record the source. Different purpose: new folder.
-- Do not edit by hand anything generated, `shared/`, folders with `remote.json`, or folders starting with `savia-`.
+- Do not edit by hand anything generated, folders with `remote.json`, or folders starting with `savia-`, which `tools/savia.py` writes from `shared/savia/`.
 - The client uses only the standard library and must run on Python 3.9.
 - Adding a source to `sources/approved.json`, or a root certificate to `sources/keys/`, goes through a pull request that a person merges.
 - A text of others that is wrong is corrected with an amendment, with its official source and its date. Never touch their copy, nor write in their repository. See [`docs/amendments.md`](docs/amendments.md).

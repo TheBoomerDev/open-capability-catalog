@@ -4,5 +4,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Event semantics, vocabulary and asynchronous capture | Own |
+| The author's notes | Event semantics, vocabulary and asynchronous capture | Own |
 | [GS1, EPCIS and CBV](https://ref.gs1.org/standards/epcis/2.0.1/) | Event standard | Own |

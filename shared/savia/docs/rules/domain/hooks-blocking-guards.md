@@ -11,7 +11,7 @@ token_budget: 855
 ## Qué significa `blocking: true`
 
 Es una clave opcional de cada hook en `.claude/settings.json`. Solo la interpreta
-Savia Space en **modo mediado** (D23-5, fail-closed): si un hook marcado sale con un
+La aplicación de escritorio en **modo mediado** (D23-5, fail-closed): si un hook marcado sale con un
 código distinto de 0 o 2, muere por señal, agota su `timeout` o no se puede lanzar,
 Space **bloquea** la herramienta con la causa. Sin la marca, ese mismo fallo es un
 error no bloqueante que solo queda en la traza (contrato de Claude Code).

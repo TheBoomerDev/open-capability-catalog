@@ -92,8 +92,8 @@ if [[ -n "$line" && "$line" != "$exp"* ]]; then
 fi
 
 # ── 4. URLs legacy nuevas en fuentes de identidad (allowlist: histórico/compat)
-# Los badges/installs deben apuntar a gonzalezpazmonica/savia
-bad_urls=$(grep -rn "gonzalezpazmonica/pm-workspace" "$ROOT/README.md" 2>/dev/null | grep -vEi "origin|history|históric|legacy|compatibility|compatibilidad" | head -3)
+# Los badges/installs deben apuntar a your-org/your-repo
+bad_urls=$(grep -rn "your-org/old-name" "$ROOT/README.md" 2>/dev/null | grep -vEi "origin|history|históric|legacy|compatibility|compatibilidad" | head -3)
 [[ -n "$bad_urls" ]] && { echo "FAIL: URLs legacy como identidad actual en README.md:"; echo "$bad_urls"; FAILS=$((FAILS+1)); }
 
 # ── 5. Identidad de máquina (CLAUDE.md/AGENTS.md) reciben Savia
@@ -110,7 +110,7 @@ fi
 
 
 # ── 7. URLs operativas legacy NO permitidas (raw / actions / clone / cd) ──
-LEG=$(grep -rn "github.com/gonzalezpazmonica/pm-workspace" "$ROOT"/README*.md 2>/dev/null | grep -viE "histor|origin|legacy|antes|nac|born|nacio" | head -3)
+LEG=$(grep -rn "github.com/your-org/old-name" "$ROOT"/README*.md 2>/dev/null | grep -viE "histor|origin|legacy|antes|nac|born|nacio" | head -3)
 [[ -n "$LEG" ]] && { echo "FAIL: URLs operativas legacy pm-workspace en README*:"; echo "$LEG"; FAILS=$((FAILS+1)); }
 
 # ── 8. Contadores uniformes: las 9 traducciones == canonical de README.md ──

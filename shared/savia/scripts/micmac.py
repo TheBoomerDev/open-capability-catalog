@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""micmac.py — L30-F1: micro-MICMAC local (stdlib puro, determinista).
+"""micmac.py — micro-MICMAC local (stdlib puro, determinista).
 
 Matriz de influencias directas M (enteros 0..scale, diagonal nula; filas
 influyen a columnas) -> clasificacion indirecta por potencias sucesivas
@@ -12,7 +12,6 @@ con la media de influencia y de dependencia como ejes (>= media = alto).
 Influencia y dependencia se publican como % del total de S_k; la
 clasificacion directa (sobre M) acompaña a cada variable.
 
-Preregistro: labs/roadmaps/l30-prospectiva-sistemica.md (F1, prueba P1).
 CRIT-001: 100% local, sin red, salida determinista (sin timestamps).
 
 Uso:
@@ -171,7 +170,7 @@ def self_test():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="micro-MICMAC local (L30-F1)")
+    ap = argparse.ArgumentParser(description="micro-MICMAC local")
     ap.add_argument("--matrix", help="fixture JSON con variables + matrix")
     ap.add_argument("--json", dest="json_out", help="escribe resultado a fichero")
     ap.add_argument("--self-test", action="store_true")

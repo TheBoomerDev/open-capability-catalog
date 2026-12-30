@@ -5,6 +5,6 @@ Writes and validates executable specs for spec-driven development, from a task o
 - **Kind:** agent, instructions in Spanish
 - **Instructions:** [`.opencode/agents/sdd-spec-writer.md`](../../../../shared/savia/.opencode/agents/sdd-spec-writer.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-sdd-spec-writer`.

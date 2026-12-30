@@ -39,7 +39,7 @@ repo-raíz/
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gonzalezpazmonica/pm-workspace"
+    "url": "https://github.com/your-org/your-repo"
   }
 }
 ```

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mactor.py — L30-F1: micro-MACTOR local (stdlib puro, determinista).
+"""mactor.py — micro-MACTOR local (stdlib puro, determinista).
 
 Simplificacion de MACTOR (Godet): no usa la matriz de influencias entre
 actores (MID) ni la escala -3..+3 de posiciones; trabaja con 2-6 actores,
@@ -13,7 +13,6 @@ posicion por eje (0..1), stake por eje (0..1, default 0.5) y poder
 - Zona de acuerdo: centroide ponderado por poder + spread por eje
   (max - min de posiciones, sin ponderar).
 
-Preregistro: labs/roadmaps/l30-prospectiva-sistemica.md (F1, prueba P2).
 CRIT-001: 100% local, sin red, salida determinista.
 
 Uso:
@@ -128,7 +127,7 @@ def self_test():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="micro-MACTOR local (L30-F1)")
+    ap = argparse.ArgumentParser(description="micro-MACTOR local")
     ap.add_argument("--actors", help="fixture JSON con axes + actors")
     ap.add_argument("--threshold", type=float, default=0.7,
                     help="umbral de convergencia para alianza, 0..1 (default 0.7)")

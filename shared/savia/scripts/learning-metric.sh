@@ -6,8 +6,8 @@ export LC_ALL=C
 #
 # Componentes (todos computables, ver spec):
 #   - p_consistent        (SE-292 S6): fracción de ejecuciones consistentes
-#   - divergencia         (Labs L1): distancia grafo-modelo, 0=solo, 1=max
-#   - ignorancia_resuelta (Labs L2): certificados resueltos / total
+#   - divergencia         : distancia grafo-modelo, 0=solo, 1=max
+#   - ignorancia_resuelta : certificados resueltos / total
 #
 # Determinismo (AC-3.1): misma entrada → misma L. Sin fechas, sin azar.
 # Agnosticismo (AC-3.5): L no depende del modelo que ejecutó — inputs son

@@ -10,7 +10,7 @@ bucle sin tope. Esta skill concentra el criterio de elección y los fallos opera
 ## Conceptos de dominio
 
 - **Harness**: todo lo que rodea al modelo en un agente (prompts, herramientas, hooks, memoria, bucle, verificación). Guías (antes de actuar) y sensores (después).
-- **Metaharness**: harness que lanza harnesses con una ficha cada uno. Experimental (línea de investigación L39).
+- **Metaharness**: harness que lanza harnesses con una ficha cada uno. Experimental.
 - **Postcondición**: comprobación sobre el artefacto, independiente de lo que el agente diga.
 - **Marca de fin**: fichero que el agente escribe al terminar, aunque falle.
 - **Tope de agentes simultáneos**: parámetro de política de cuenta y de máquina.

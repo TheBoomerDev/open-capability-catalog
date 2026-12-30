@@ -81,7 +81,7 @@ library:
       avg_duration: "8min"
       uses: 15
     tags: ["release", "deployment"]
-    author: "monica-gonzalez"
+    author: "ana-ruiz"
     versions: ["g1", "g2", "g3"]
 ```
 

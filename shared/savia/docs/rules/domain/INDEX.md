@@ -260,7 +260,7 @@ Auto-generated. 329 files / 39 cats. Regen: `bash scripts/rules-domain-index.sh`
 | Other | [`slm-training-pipeline.en.md`](./slm-training-pipeline.en.md) | SLM Training Pipeline — Software Scaffolding |
 | Other | [`slm-training-pipeline.md`](./slm-training-pipeline.md) | SLM Training Pipeline — Software Scaffolding |
 | Other | [`smart-frontmatter.md`](./smart-frontmatter.md) | Smart Command Frontmatter — Advanced Fields |
-| Other | [`soberania-resiliencia.md`](./soberania-resiliencia.md) | Regla: Hoja de ruta de soberanía y resiliencia (L26 · SE-344) |
+| Other | [`soberania-resiliencia.md`](./soberania-resiliencia.md) | Regla: Hoja de ruta de soberanía y resiliencia (SE-344) |
 | Other | [`source-tracking.md`](./source-tracking.md) | Source Tracking — Trazabilidad de Fuentes |
 | Other | [`surrogate-router.md`](./surrogate-router.md) | Regla: Surrogate Router — decidir cuándo confiar en lo barato vs ejecutar lo caro |
 | Other | [`team-structure.md`](./team-structure.md) | Regla: Estructura Multi-Equipo |

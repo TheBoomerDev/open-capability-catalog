@@ -26,7 +26,7 @@ Displays Savia's personality profile, current health score, and the top 3 pendin
 
 1. **Read identity & roadmap files**
    - Load `.claude/savia-identity.md`
-   - Load `.claude/savia-roadmap.md`
+   - Load the roadmap of the project, if it has one (`docs/ROADMAP.md`)
 
 2. **Extract current status**
    - Version, health score, grade, tests, skills, agents
@@ -67,7 +67,7 @@ Health: 88% (Grade B) | 199 tests | 68 skills | 33 agents
   3. Mobile app kickoff (Android, Flutter/Supabase)
 
 📚 Full profile: .claude/savia-identity.md
-📍 Roadmap: .claude/savia-roadmap.md
+📍 Roadmap: docs/ROADMAP.md
 ```
 
 **With --json flag:**
@@ -107,6 +107,5 @@ Health: 88% (Grade B) | 199 tests | 68 skills | 33 agents
 ## See Also
 
 - `/savia-identity.md` — Full personality profile
-- `/savia-roadmap.md` — Complete roadmap and decision log
 - `bash scripts/workspace-health.sh` — Detailed health metrics
 - `/profile-show` — User profile equivalent

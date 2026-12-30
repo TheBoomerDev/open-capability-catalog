@@ -300,7 +300,7 @@ PY
 }
 
 # ── SE-407 S2: estado limpio al cerrar (advisory) ─────────────────────────
-# ── Frescura de la cúpula savia-docs (advisory, nunca bloquea; ~50 ms, también en --quick) ──
+# ── Frescura de la cúpula workspace-docs (advisory, nunca bloquea; ~50 ms, también en --quick) ──
 # Solo git local. Silencio si la cúpula no existe en esta máquina (CI, otros operadores).
 check_vault_freshness() {
   local msg

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# index-docs.sh — Sincroniza la documentación pública de Savia con la cúpula savia-docs.
+# index-docs.sh — Sincroniza la documentación pública de Savia con la cúpula workspace-docs.
 # Uso: index-docs.sh [repo_root] [vault_path] [--branch NOMBRE] [--ref REV]
 #   repo_root   repo de Savia (defecto: $SAVIA_ROOT o el repo de este script)
-#   vault_path  cúpula destino (defecto: ${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/savia-docs)
+#   vault_path  cúpula destino (defecto: ${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/workspace-docs)
 #   --branch    commitea en esa rama del repo de la cúpula, mediante un worktree temporal:
 #               la rama principal y el árbol vivo de la cúpula no se tocan.
 #   --ref       commit del repo de Savia del que se lee (defecto HEAD). El temporizador usa
 #               --ref main: una rama de trabajo sin fusionar no llega a la cúpula.
 # Solo se copian ficheros VERSIONADOS de docs/ y de la raíz, leídos del commit de --ref y no del
-# disco, sin symlinks (a savia-docs solo va lo público);
+# disco, sin symlinks (a workspace-docs solo va lo público);
 # lo retirado del origen se retira de docs/ y root/ en la cúpula. El commit lleva el trailer
 # `Source-Commit: <sha>`, que scripts/vaults-freshness.sh usa para medir el atraso.
 # Copyright (c) 2026 Savia. MIT License.
@@ -31,7 +31,7 @@ done
 DEFAULT_ROOT="$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null || echo "$PROJECT_DIR/../..")"
 # El argumento explícito manda sobre el entorno (antes el entorno pisaba al argumento).
 SAVIA_ROOT="${POS[0]:-${SAVIA_ROOT:-$DEFAULT_ROOT}}"
-VAULT_PATH="${POS[1]:-${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/savia-docs}"
+VAULT_PATH="${POS[1]:-${SAVIA_VAULTS_DIR:-$HOME/savia/vaults}/workspace-docs}"
 
 if ! git -C "$SAVIA_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
   echo "index-docs: $SAVIA_ROOT no es un repo git; sin él no se sabe qué es público (fail-closed)" >&2
@@ -217,4 +217,4 @@ echo "    Copiados: $INDEXED ficheros · retirados: $REMOVED · omitidos por tip
 echo "    Commit:   $COMMITTED${BRANCH:+ (rama $BRANCH)}"
 echo "    Cúpula:   $VAULT_PATH"
 echo ""
-echo "    Reindexar el RAG: savia-vaults rag sync --dome savia-docs"
+echo "    Reindexar el RAG: savia-vaults rag sync --dome workspace-docs"

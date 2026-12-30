@@ -65,7 +65,7 @@ va firmado.
 Savia no puede emitir el grant sola: `operator-grant.sh grant` deja una
 petición canónica (id, `grantor`, `scope`, `repo`, `resource`, `head_sha`,
 vigencia) en `~/.savia/grants/merge.request` y sale con 4. La operadora la
-firma con su clave ed25519 **privada** (móvil o Savia Space, nunca el equipo de
+firma con su clave ed25519 **privada** (móvil o la aplicación de escritorio, nunca el equipo de
 los agentes) y `grant --signature` incorpora la firma. `check` verifica cada
 campo y la firma contra el fichero de firmantes **de `origin/main`** (nunca la
 copia de trabajo): sin esa raíz, o con un grant alterado, de otra petición,

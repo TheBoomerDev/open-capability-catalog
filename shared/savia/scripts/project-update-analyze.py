@@ -1,8 +1,8 @@
 """project-update-analyze.py — F3 deterministic consolidator.
 
 Reads F1 outputs from ~/.savia/project-update-tmp/<slug>/ and F2 digests
-from projects/<slug>_main/<slug>-monica/meetings/. Produces a single
-radar markdown file under projects/<slug>_main/<slug>-monica/reports/radar/.
+from projects/<slug>_main/<slug>-<user>/meetings/. Produces a single
+radar markdown file under projects/<slug>_main/<slug>-<user>/reports/radar/.
 
 Pure deterministic: regex + cross-reference. No LLM. Idempotent: running
 twice with same inputs produces identical body (timestamp differs only).

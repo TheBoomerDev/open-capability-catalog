@@ -19,7 +19,7 @@ AC-07 --auto-update marks new terms with [REVIEW] in CONTEXT.md
 
 Certified state (A1): a glossary row may carry the status cell
     {state: certified, person: <name>, date: YYYY-MM-DD}
-the same vocabulary and shape as the SKOS glossary of SaviaDomains
+the same vocabulary and shape as the SKOS glossary of a domain vault
 (status: {state: draft|certified, person, date}). Nothing becomes certified by
 extraction: only `--certify TERM --person NAME [--date ISO]` writes it. A
 certified row is never degraded to [REVIEW]; if a re-extraction yields a
@@ -133,7 +133,7 @@ def validate_iso_date(value: str) -> str:
 
 
 def format_certified(person: str, iso_date: str) -> str:
-    """Status cell in the SaviaDomains shape: {state, person, date}."""
+    """Status cell in the glossary shape: {state, person, date}."""
     return (f"{{state: certified, person: {validate_person(person)}, "
             f"date: {validate_iso_date(iso_date)}}}")
 

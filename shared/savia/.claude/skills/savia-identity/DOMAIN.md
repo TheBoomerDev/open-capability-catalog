@@ -28,5 +28,5 @@ Savia necesita cargar su identidad completa al inicio de cada sesion para operar
 ## Decisiones clave
 
 - Carga lazy de reglas extendidas (solo bajo demanda) para no saturar el contexto
-- Idioma fijo (espanol) alineado con el perfil de Monica
+- Idioma fijo (espanol) alineado con el perfil de la persona
 - Configuracion de entorno centralizada en vez de dispersa entre skills

@@ -24,7 +24,7 @@ if missing (or with --force-templates to overwrite).
 Templates emit frontmatter that validates against scripts/vault-validate.py.
 
 Usage:
-  vault-init.py --slug aurora [--username monica] [--root .]
+  vault-init.py --slug aurora [--username ana] [--root .]
   vault-init.py --slug aurora --dry-run
   vault-init.py --slug aurora --force-templates
 """

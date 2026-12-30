@@ -8,7 +8,7 @@
 set -euo pipefail
 
 # ── Constantes ──────────────────────────────────────────────────────
-REPO_OWNER="gonzalezpazmonica"
+REPO_OWNER="${SAVIA_REPO_OWNER:-your-org}"
 REPO_NAME="pm-workspace"
 REPO_FULL="$REPO_OWNER/$REPO_NAME"
 WORKSPACE_DIR="${PM_WORKSPACE_ROOT:-$HOME/claude}"

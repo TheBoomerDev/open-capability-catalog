@@ -5,6 +5,6 @@ Checks that staged changes meet the workspace rules before a commit; if somethin
 - **Kind:** agent, instructions in Spanish
 - **Instructions:** [`.opencode/agents/commit-guardian.md`](../../../../shared/savia/.opencode/agents/commit-guardian.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-commit-guardian`.

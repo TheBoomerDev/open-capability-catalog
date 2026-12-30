@@ -654,7 +654,7 @@ if [[ ${#CLASSIFY_INPUT} -gt 50 || -n "${FRAG_TEXT:-}" ]]; then
           reason="$REASON" target="$NORM_PATH" retention_days=180 >/dev/null 2>&1 || true
       fi
     fi
-    # Destino N3/N4 protegido (Labs/cúpulas, privados): solo se exime
+    # Destino N3/N4 protegido (investigación y cúpulas, privados): solo se exime
     # confidential_high_confidence; hard_block_deterministic y las regex de
     # secretos de arriba siguen bloqueando. Nunca en un destino N1 (público).
     if [[ "$ACTION" == "BLOCK" && "$REASON" == "confidential_high_confidence" && "$IS_N1_DEST" != "true" ]] \

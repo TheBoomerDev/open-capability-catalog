@@ -4,7 +4,7 @@
 # Modo: idempotente, no-destructivo, max 200 líneas en MEMORY.md
 #
 # SE-073 alignment: path canónico es ~/.savia-memory/auto/ (no el legacy
-# ~/.claude/projects/-home-monica-claude/memory). Si se pasa un argumento
+# ~/.claude/projects/-home-${USER:-user}-claude/memory). Si se pasa un argumento
 # explícito, se respeta; en otro caso, se usa el canónico actual.
 set -euo pipefail
 

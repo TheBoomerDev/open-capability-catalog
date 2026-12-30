@@ -4,7 +4,7 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| [gonzalezpazmonica/savia](https://github.com/gonzalezpazmonica/savia/blob/8cf541cf0a3ceb37fa66ee3d27f4ca03a8571ecd/docs/specs/SE-401-intent-to-effect-execution-architecture.spec.md) | Intention, decision, authority, execution and verification kept apart; learning that proposes and never grants; a model of itself that tells what is declared from what is found | MIT |
+| Savia | Intention, decision, authority, execution and verification kept apart; learning that proposes and never grants; a model of itself that tells what is declared from what is found | MIT |
 | [tt-a1i/archify](https://github.com/tt-a1i/archify/blob/f12ba73ab145b6461fd81f23adfa4c603d2d16f8/.agents/skills/archify-tuning/SKILL.md) | Removing one rule before adding another, and writing only to files whose ownership is known | Apache-2.0 |
 | [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/blob/0129d834c3f03effb7567ab54560ab67c5aa4048/skills/self-improvement-loops/SKILL.md) | The smallest edit that changes the decision, and keeping the parent when the result is unclear | MIT |
 | [DenisSergeevitch/agents-best-practices](https://github.com/DenisSergeevitch/agents-best-practices/blob/da245f8cbfc4c358e8c3cde61dbb703bd40292bc/references/self-refining-recursive-harnesses.md) | An authority boundary the harness cannot edit | MIT |

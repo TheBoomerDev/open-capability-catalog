@@ -5,6 +5,6 @@ External 5th judge of the Code Review Court — wraps qodo-ai/pr-agent OSS (SPEC
 - **Kind:** agent
 - **Instructions:** [`.opencode/agents/pr-agent-judge.md`](../../../../shared/savia/.opencode/agents/pr-agent-judge.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-pr-agent-judge`.

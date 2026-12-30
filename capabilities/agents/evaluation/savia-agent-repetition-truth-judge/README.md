@@ -5,6 +5,6 @@ Recommendation Tribunal judge — detects user claims repeated and assumed true 
 - **Kind:** agent
 - **Instructions:** [`.opencode/agents/repetition-truth-judge.md`](../../../../shared/savia/.opencode/agents/repetition-truth-judge.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-repetition-truth-judge`.

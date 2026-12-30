@@ -1645,7 +1645,7 @@ def stream_cli_response(message: str, session_id: str = None,
 # --- HTTP Server ---
 
 # Hostname -> constant rendered in the header (never the client's string).
-_CORS_LOCAL_HOSTNAMES = {"localhost": "localhost", "lima": "lima"}
+_CORS_LOCAL_HOSTNAMES = {"localhost": "localhost"}
 # Loopback, RFC 1918 and the 100.64/10 range Tailscale-style VPNs use.
 _CORS_NETWORKS = tuple(ipaddress.IPv4Network(n) for n in (
     "127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
@@ -1745,7 +1745,7 @@ class SaviaBridgeHandler(http.server.BaseHTTPRequestHandler):
         """Origin permitido, reconstruido (nunca el texto del cliente)."""
         origin = self.headers.get("Origin")
         if not self.open_mode and not self.allowed_origins:
-            # Política por defecto: bucle local (incluido ::1), red local y lima.
+            # Política por defecto: bucle local (incluido ::1) y red local.
             return _allowed_cors_origin(origin or "") or bridge_auth.origin_allowed(
                 origin, frozenset(), False)
         return bridge_auth.origin_allowed(origin, self.allowed_origins, self.open_mode)

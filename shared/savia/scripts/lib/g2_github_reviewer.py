@@ -68,7 +68,7 @@ TOOL_DIRS = ("/usr/bin", "/usr/local/bin")
 # origin leído con el entorno limpio tiene que coincidir; si no, falla cerrado. Constante
 # versionada: cambiarla es un cambio de código revisado, no de entorno. Admite el nombre
 # actual y el histórico del mismo repositorio.
-ANCHOR_REPOS = ("gonzalezpazmonica/pm-workspace", "gonzalezpazmonica/savia")
+ANCHOR_REPOS = ("your-org/your-repo",)
 # Variables del llamante que cambian qué repositorio, qué cuenta o qué binario ve G2. Si
 # aparece alguna, G2 no sigue: lo dice y bloquea (además de no pasárselas a git ni a gh).
 GIT_BENIGN = {"GIT_EDITOR", "GIT_PAGER", "GIT_SEQUENCE_EDITOR", "GIT_TERMINAL_PROMPT",

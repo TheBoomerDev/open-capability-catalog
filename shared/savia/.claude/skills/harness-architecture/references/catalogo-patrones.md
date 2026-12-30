@@ -13,7 +13,7 @@ Etiquetas de evidencia: ver `SKILL.md`. Fuentes por clave en `fuentes.md`.
 | 6 | Productor + verificador | Hay que fiarse de un resultado | medio | Mismo sesgo si es el mismo modelo | A3, A10 [O]; SE-228/SE-433 [E] |
 | 7 | Inicializadora + sesiones incrementales | El proyecto supera una ventana de contexto | medio | Estado en ficheros mal mantenido | A2 |
 | 8 | Bucle con criterio externo (estilo Ralph) | Backlog grande de tareas mecánicas con test | alto sin tope | Bucle infinito, trabajo de relleno | C2 |
-| 9 | Metaharness (**experimental**) | Ver `metaharness.md` | alto | Capa extra sin ganancia demostrada | L39, propuesta |
+| 9 | Metaharness (**experimental**) | Ver `metaharness.md` | alto | Capa extra sin ganancia demostrada | propuesta |
 | 10 | Meta-agente que diseña harnesses (ADAS, harness2) | Solo offline y con batería de evaluación | muy alto (4k ejecuciones por tarea, autodeclarado) | Autoedición sin gobierno | G1, C5 |
 
 ## Reglas de elección

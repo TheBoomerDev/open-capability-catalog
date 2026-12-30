@@ -4,7 +4,7 @@ title: "Criterio en robótica — cómo evaluar y recomendar robots (general + d
 doc_type: domain-knowledge
 status: published
 confidentiality: N1
-source: "Savia Domains RBT — síntesis de criterio experto (sin experimentos con hardware)"
+source: "síntesis de criterio experto (sin experimentos con hardware)"
 tags: [robotics, criterio, evaluacion, domesticos, robotica, recomendacion, privacy]
 created_at: 2026-08-28
 ---
@@ -173,6 +173,6 @@ casa para tareas reales hoy (madurez insuficiente).
 
 ## 8. Próximos pasos (sin experimentos)
 
-- Mantener esta base de criterio como documento vivo de la cúpula RBT.
+- Mantener esta base de criterio como documento vivo.
 - Cuando la operadora pida "qué robot para mi casa", aplicar §5 con su perfil
   real y emitir recomendación (esta capacidad es el uso previsto).

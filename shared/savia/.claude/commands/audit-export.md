@@ -47,7 +47,7 @@ Exportar el audit trail en formatos estándar para que auditores externos, regul
   "entries": [
     {
       "timestamp": "2026-03-02T10:15:30Z",
-      "user": "monica-gonzalez",
+      "user": "ana-ruiz",
       "command": "sprint-status",
       "action_type": "query",
       "result": "success",
@@ -61,8 +61,8 @@ Exportar el audit trail en formatos estándar para que auditores externos, regul
 
 ```csv
 timestamp,user,command,action_type,result,confidence,project
-2026-03-02T10:15:30Z,monica-gonzalez,sprint-status,query,success,0.95,sala-reservas
-2026-03-02T10:20:15Z,monica-gonzalez,pbi-create,modify,success,0.92,sala-reservas
+2026-03-02T10:15:30Z,ana-ruiz,sprint-status,query,success,0.95,sala-reservas
+2026-03-02T10:20:15Z,ana-ruiz,pbi-create,modify,success,0.92,sala-reservas
 ```
 
 ### 3. PDF (Compliance officers)

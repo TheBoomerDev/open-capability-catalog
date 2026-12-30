@@ -20,7 +20,7 @@ Era 38: v2.12.1
 ### 1. Log — Registrar horas
 
 ```bash
-/cost-center log --user @monica --date 2026-03-03 --task TASK-2026-0042 --project sala-reservas --hours 7.5 --billable
+/cost-center log --user @ana --date 2026-03-03 --task TASK-2026-0042 --project sala-reservas --hours 7.5 --billable
 ```
 
 - Validar: user, project, hours ≥ 0.5

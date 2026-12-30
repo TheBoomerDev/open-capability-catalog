@@ -79,7 +79,7 @@ Status values: `stable`, `[REVIEW]`, `[INCONSISTENT]`, `certified`.
 
 ## Estado `certified` (A1)
 
-Origen del formato: el glosario SKOS de SaviaDomains, donde cada término lleva
+Origen del formato: el glosario SKOS de una cúpula de dominio, donde cada término lleva
 `status: {state: draft|certified, person, date}`. Esta skill usa el mismo
 vocabulario y la misma forma, sin variantes; en la tabla la celda de estado es:
 

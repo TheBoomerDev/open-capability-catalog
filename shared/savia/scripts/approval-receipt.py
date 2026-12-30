@@ -140,7 +140,7 @@ def validar_objeto(tipo, obj):
             raise invalido(c, "id de delegación fuera de la lista blanca")
         if obj["accion"] == "grant":
             if set(obj) != campos_grant or not isinstance(obj["repos"], list) or not obj["repos"] \
-                    or any(r not in ("gonzalezpazmonica/savia", "gonzalezpazmonica/savia-cortex") for r in obj["repos"]):
+                    or any(r not in ("your-org/your-repo", "your-org/your-memory-repo") for r in obj["repos"]):
                 raise invalido(c, "repos de la delegación fuera de la lista blanca")
             if obj["tiers"] != [1, 2, 3, 4] or type(obj["max_merges_per_day"]) is not int \
                     or not 1 <= obj["max_merges_per_day"] <= 40:

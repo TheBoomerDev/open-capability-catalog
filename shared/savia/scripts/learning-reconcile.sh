@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # learning-reconcile.sh — SCL-010: reconciliación de lecciones duplicadas/conflictivas.
 #
-# Detecta pares candidatos entre learning proposals de SaviaLearning y los
+# Detecta pares candidatos entre learning proposals de lessons y los
 # clasifica en el árbol 3-bucket (SPEC-183 / reconciliation-decision-tree):
 #   evolution | auto-resolve | conflict-doc
 #
@@ -16,7 +16,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VAULT="${SCL_VAULT:-$ROOT/vaults/SaviaLearning}"
+VAULT="${SCL_VAULT:-$ROOT/vaults/lessons}"
 LEARN_DIR="$VAULT/learning"
 REPORT="$ROOT/output/learning-loop/reconcile.jsonl"
 SIM_THRESHOLD="${SCL_RECONCILE_THRESHOLD:-0.55}"

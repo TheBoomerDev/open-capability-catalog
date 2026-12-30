@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""savia-catalog.py — Local data-asset catalog with lineage (SE-342 S1 / Labs L17).
+"""savia-catalog.py — Local data-asset catalog with lineage (SE-342 S1).
 
 Registers data assets (dataset -> feature -> model -> report) with a
 confidentiality level (N1-N4b) and directed lineage edges, stored in the same
@@ -232,7 +232,7 @@ def build_parser():
 def main(argv=None) -> int:
     argv = argv if argv is not None else sys.argv[1:]
     if "--version" in argv:
-        print("savia-catalog.py 0.1.0 (SE-342 S1 / L17)")
+        print("savia-catalog.py 0.1.0 (SE-342 S1)")
         return 0
     args = build_parser().parse_args(argv)
     return args.fn(args)

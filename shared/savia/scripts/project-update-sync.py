@@ -1,7 +1,7 @@
 """project-update-sync.py — F4 deterministic PENDING.md updater.
 
 Reads the most recent radar markdown file produced by F3 and appends NEW
-action items to projects/<slug>_main/<slug>-monica/notes/PENDING.md under
+action items to projects/<slug>_main/<slug>-<user>/notes/PENDING.md under
 the "Acciones esta semana" section. Dedup is based on case-folded action
 text (with the source label stripped). Idempotent: re-running does nothing.
 

@@ -257,13 +257,13 @@ def main():
     root = Path(args.root)
     if not root.is_dir() or args.sample < 0:
         ap.error("--root debe ser un directorio y --sample no puede ser negativo")
-    vault = Path(args.vault) if args.vault else root / "vaults/SaviaLearning"
+    vault = Path(args.vault) if args.vault else root / "vaults/lessons"
 
     def lp_active(meta):
         return field(meta, "lifecycle") == "active"
 
     loaders = {
-        "savialearning": lambda: markdown_store(vault / "learning", lp_active),
+        "lessons": lambda: markdown_store(vault / "learning", lp_active),
         "propuestas": lambda: markdown_store(root / "docs/learning-proposals", lp_active),
         "lesson_pipeline": lambda: markdown_store(
             Path(args.lessons_dir) if args.lessons_dir else root / "output/lessons",
@@ -282,7 +282,7 @@ def main():
         unreadable = unreadable or bad > 0
         if name == "criterio":  # reglas, no lecciones: fuera del total unico
             continue
-        kind = "lp" if name in ("savialearning", "propuestas") else name
+        kind = "lp" if name in ("lessons", "propuestas") else name
         for row in rows or []:
             unique.setdefault((kind, row["id"]), row)  # la cupula manda sobre la copia
 

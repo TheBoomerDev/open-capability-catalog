@@ -5,6 +5,6 @@ Shows the logs of an Azure Pipelines build: stages, errors, warnings and duratio
 - **Kind:** command, instructions in Spanish
 - **Instructions:** [`.claude/commands/pipeline-logs.md`](../../../../shared/savia/.claude/commands/pipeline-logs.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-command-pipeline-logs`.

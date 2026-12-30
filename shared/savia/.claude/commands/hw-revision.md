@@ -85,7 +85,7 @@ Cada revisión contiene:
 {
   "version": "REV-A",
   "created": "2026-03-06T10:30:00Z",
-  "author": "monica",
+  "author": "ana",
   "description": "Primera revisión",
   "changes": ["Diseño inicial"],
   "tags": ["prototype"],
@@ -93,7 +93,7 @@ Cada revisión contiene:
   "schematic_refs": ["sch/power.kicad_sch", "sch/signal.kicad_sch"],
   "test_results": ["test/power-supply-test.pdf"],
   "sign_offs": [
-    {"role": "design", "date": "2026-03-06", "person": "monica"},
+    {"role": "design", "date": "2026-03-06", "person": "ana"},
     {"role": "review", "date": "2026-03-07", "person": "engineer"}
   ]
 }

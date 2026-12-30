@@ -92,10 +92,11 @@ CREATE INDEX IF NOT EXISTS idx_ent_project ON entities(project_id);
 
 # Spec IDs: SE-NNN, SPEC-NNN, SPEC-NNN-SLUG
 RE_SPEC   = re.compile(r'\b((?:SE|SPEC)-\d{3}(?:-[A-Z0-9_-]+)?)\b', re.I)
-# Person names in memory: "Monica", "monica", user slugs
-RE_PERSON = re.compile(r'\bMonica\b|\bmonica\b')
+# Person names in memory: SAVIA_PERSON_NAMES="Ana,Luis" says which ones to recognise
+_PERSONS = [n.strip() for n in os.environ.get("SAVIA_PERSON_NAMES", "Ana").split(",") if n.strip()]
+RE_PERSON = re.compile(r'\b(?:' + '|'.join(map(re.escape, _PERSONS)) + r')\b', re.I) if _PERSONS else re.compile(r'(?!)')
 # Project names
-RE_PROJECT = re.compile(r'\b(pm-workspace|trazabios|savia(?:-web|-mobile|-hub)?|homelab|dotnet-microservices-home-lab)\b', re.I)
+RE_PROJECT = re.compile(r'\b(pm-workspace|savia(?:-web|-mobile|-hub)?|homelab)\b', re.I)
 # Tools / platforms
 RE_TOOL   = re.compile(r'\b(Azure\s*DevOps|GitHub|OpenCode|Claude\s*Code|SaviaClaw|LocalAI|DeepSeek|Jira|SQLite|Terraform|Docker)\b', re.I)
 # Skills (present in .claude/skills/)
@@ -292,8 +293,8 @@ def extract_entities_from_text(text: str) -> list[tuple[str, str]]:
     for m in RE_SPEC.findall(text):
         etype = "spec" if m.upper().startswith("SPEC-") else "spec"
         found.append((m.upper(), etype))
-    if RE_PERSON.search(text):
-        found.append(("Monica", "person"))
+    for m in RE_PERSON.findall(text):
+        found.append((m.title(), "person"))
     for m in RE_PROJECT.findall(text):
         found.append((m.lower(), "project"))
     for m in RE_TOOL.findall(text):

@@ -89,7 +89,7 @@ class Tests(unittest.TestCase):
         run()
         state = json.loads((other / ".capability-state.json").read_text())
         (other / "CRITERIO.md").write_text("my criterion")
-        state["commit"] = "previous"
+        state["edition"] = "previous"
         (other / ".capability-state.json").write_text(json.dumps(state))
         self.assertIn("CRITERIO.md", run())
         self.assertEqual((other / "CRITERIO.md").read_text(), "my criterion")

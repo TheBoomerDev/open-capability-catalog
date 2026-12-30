@@ -2,7 +2,7 @@
 > hash: sha256:587eda5cc5ab6bc7 | generated: 2026-04-10 | project: savia-claw
 
 Savia Claw: autonomous daemon connecting the ZeroClaw ESP32 hardware to Claude Code.
-Runs on "Lima" as `saviaclaw.service`. 37 Python modules in `zeroclaw/host/`.
+Runs on the host as `saviaclaw.service`. 37 Python modules in `zeroclaw/host/`.
 Provides survival system, voice I/O, nextcloud/teams comms, and meeting orchestration.
 
 ## Navigation by Layer
@@ -22,7 +22,7 @@ Provides survival system, voice I/O, nextcloud/teams comms, and meeting orchestr
 
 ## Key Architecture Decisions
 
-- **Hardware-first**: ZeroClaw ESP32 is the physical presence; Lima hosts the brain (Python daemon)
+- **Hardware-first**: ZeroClaw ESP32 is the physical presence; the server hosts the brain (Python daemon)
 - **Survival over uptime**: SaviaClaw self-heals via LATIDO → RESPIRACION → DESPERTAR phases
 - **Dual meeting channel**: same consciousness drives physical (ZeroClaw mic) and Teams meetings
 - **Radical privacy**: `remote-host-config` and all credentials live in `~/.savia/*` (never in repo)

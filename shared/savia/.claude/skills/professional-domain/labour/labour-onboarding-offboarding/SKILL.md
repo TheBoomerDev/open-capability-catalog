@@ -64,8 +64,8 @@ En todo proceso ONBOARDING, emitir siempre en posición destacada:
 ALERTA CRÍTICA — ALTA SS:
 El alta en la Seguridad Social (Sistema RED o SEDESS) debe realizarse
 ANTES del inicio de la actividad laboral, con el trabajador aún no incorporado.
-Un trabajador que empieza sin alta previa constituye una infracción muy grave
-de la LISOS (art. 22.2), con sanción de 6.251 € a 187.515 € por trabajador.
+Un trabajador que empieza sin alta previa constituye una infracción grave
+de la LISOS (art. 22.2), con sanción de 3.750 € a 12.000 € por trabajador.
 Además, en caso de accidente laboral sin alta previa, la empresa asume la
 responsabilidad directa de todas las prestaciones.
 ```
@@ -80,3 +80,4 @@ responsabilidad directa de todas las prestaciones.
 
 - `DOMAIN.md` — plazos duros de alta/baja, componentes del finiquito, tipos de contrato
 - `prompt.md` — instrucciones de generación para el modelo
+- `plantillas.md` — contrato simplificado y finiquito

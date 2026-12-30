@@ -5,7 +5,7 @@ The text is new. The sources contribute criterion; their wording has not been co
 | Source | What it contributes | Licence |
 |---|---|---|
 | Savia | Entry conditions for external skills | Own |
-| Savia Labs | Immutable commit and byte-by-byte verification | Own |
+| The author's experiments | Immutable commit and byte-by-byte verification | Own |
 | [getsentry/skills](https://github.com/getsentry/skills/blob/6bc9c0e69772c3511c424a063e78f396566927dd/skills/skill-scanner/SKILL.md) | Risk signals in skills | Apache-2.0 |
 | Exogenous Training | Closure, provenance and conflict between editions | Own |
 | [aboutcode-org/license-expression](https://github.com/aboutcode-org/license-expression/tree/2efada20a05837dd573fa6852fbc0974939f2b14) | Complete licence expressions | Apache-2.0 |

@@ -1,6 +1,6 @@
 # Metaharness: harness que lanza harnesses — EXPERIMENTAL
 
-**Estado: línea de investigación abierta (L39), sin confirmar.** No es una recomendación general.
+**Estado: línea de investigación abierta, sin confirmar.** No es una recomendación general.
 Esta referencia describe la idea para decidir con criterio, no para adoptarla.
 
 ## Evidencia disponible [E]

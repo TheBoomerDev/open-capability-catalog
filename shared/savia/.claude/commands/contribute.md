@@ -76,7 +76,7 @@ Ver PRs e issues abiertos del usuario:
   ```yaml
   status: ok
   action: contribute_pr
-  url: "https://github.com/gonzalezpazmonica/pm-workspace/pull/42"
+  url: "https://github.com/your-org/your-repo/pull/42"
   ```
 
 ## Restricciones

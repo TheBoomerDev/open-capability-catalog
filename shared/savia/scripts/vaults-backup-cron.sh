@@ -30,7 +30,7 @@
 #   bash scripts/vaults-backup-cron.sh --status         # estado
 #
 # Cúpulas requeridas: una cúpula requerida ausente cuenta como fallo (exit 1) cada noche.
-# Si una máquina no debe tenerla, decláralo: SAVIA_BACKUP_OPTIONAL_DOMES="savia-docs,..."
+# Si una máquina no debe tenerla, decláralo: SAVIA_BACKUP_OPTIONAL_DOMES="workspace-docs,..."
 #
 # Salida: 0 OK · 1 fallo
 set -uo pipefail
@@ -73,7 +73,7 @@ nc_push() {
 
 # Estrutura: projects/savia-vaults/dist/cli/... el backup del servidor vive en
 # vaults/<dome>; cada dome es un repo git propio.
-DOMES=("SaviaLabs" "SaviaLearning" "savia-docs")
+DOMES=("research" "lessons" "workspace-docs")
 # Cúpulas que pueden faltar sin que sea un fallo (lista separada por espacios o comas).
 # Por defecto todas son requeridas: un origen ausente no es un backup hecho.
 OPTIONAL_DOMES="${SAVIA_BACKUP_OPTIONAL_DOMES:-}"
@@ -231,7 +231,7 @@ case "${1:-run}" in
       case "$code" in
         200|207) echo "nextcloud: OK — conexión operativa" ;;
         401|403) echo "nextcloud: credenciales rechazadas"; fail=1 ;;
-        000)     echo "nextcloud: host sin respuesta (¿Lima offline?)"; fail=1 ;;
+        000)     echo "nextcloud: host sin respuesta (¿está apagado?)"; fail=1 ;;
         *)       echo "nextcloud: respuesta inesperada"; fail=1 ;;
       esac
     fi

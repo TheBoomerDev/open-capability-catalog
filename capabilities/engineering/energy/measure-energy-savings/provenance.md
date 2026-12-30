@@ -4,5 +4,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 
 | Source | What it contributes | Licence |
 |---|---|---|
-| Savia Domains | Baseline, validation, scope 2 and falsifiers | Own |
+| The author's notes | Baseline, validation, scope 2 and falsifiers | Own |
 | [GHG Protocol](https://ghgprotocol.org/scope-2-guidance) | Location-based and market-based calculation | Own |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard de cúpulas (SE-436 S5, D30-4): núcleo del hook dome-guard.sh.
 
-Port de `crates/space-orchestrator/src/dome_guard.rs` de Savia Space @ 9137d4f, ronda 5 (y del
+Port del guard nativo de la aplicación de escritorio (y del
 subconjunto de su `shell.rs` que necesita). Más estricto que el original en dos puntos que Space no
 necesita: un cwd de sesión dentro de una cúpula la toca siempre (en Space el proyecto es el workspace) y
 el registro de cúpulas (base y local) no lo escribe el motor. Gemelo TypeScript: `scripts/opencode-plugin/savia-gates/lib/dome-guard.ts`.
@@ -64,7 +64,7 @@ WRITE_NOTICE = ("Usa una propuesta: Guardar como nota. El motor no escribe en un
                 "la propuesta la revisa la persona")
 UNKNOWN_NOTICE = ("la orden toca una cúpula y no es una lectura conocida; si escribe, usa una propuesta: "
                   "Guardar como nota")
-REGISTRY_NOTICE = ("el registro de cúpulas no lo cambia el motor: lo cambia la persona desde Savia Space "
+REGISTRY_NOTICE = ("el registro de cúpulas no lo cambia el motor: lo cambia la persona desde la aplicación de escritorio "
                    "o con savia-vaults dome create")
 GRANT_NOTICE = ("la concesión diaria de una cúpula no la crea el motor: la crea la persona con "
                 "scripts/dome-grant.sh y confirmando este aviso")

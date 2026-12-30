@@ -361,7 +361,7 @@ def check_readme(entries, profs):
     ready = [x for x in sources if approved.get(x.replace("+", "/")) == external(x)["commit"]]
     loads = sum("remote" not in e or (e["remote"] in ready and not signals.personal(e)) for e in entries)
     for said in (f"| This catalogue | {number(sum('remote' not in e and 'origin' not in e for e in entries))} |",
-                 f"| {number(sum('origin' in e and 'remote' not in e for e in entries))} | Faithful conversion",
+                 f"| Savia | {number(sum('origin' in e and 'remote' not in e for e in entries))} |",
                  f"| {len(sources)} external repositories | {number(sum('remote' in e for e in entries))} |",
                  f"approved {len(ready)} of the {len(sources)} external sources",
                  f"{number(loads)} of the {number(len(entries))} Capabilities load"):

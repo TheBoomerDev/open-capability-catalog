@@ -73,7 +73,7 @@ Los otros 90 skills no tienen campo `compatibility`. Anadirlo es mecanico
 - `$CLAUDE_PROJECT_DIR` sin fallback → **CERRADO** en `run-hook.sh` (SPEC-OPC-VENDOR-REFS 2026-06-06)
 - `@anthropic-ai/claude-code` → es el nombre real del paquete npm, no es lock-in
 - `call_claude()` hardcodeado en SaviaClaw → migrado a `llm_backend.py` (OpenCode + DeepSeek, Era 193)
-- Nombre del servidor ("Lima") en codigo y docs → reemplazado por "host" (PII cleanup, Era 193)
+- Nombre del servidor en codigo y docs → reemplazado por "host" (PII cleanup, Era 193)
 
 ### Lazy Loading & Context — OK
 

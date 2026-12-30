@@ -53,7 +53,7 @@ def phase_respiracion(state: dict, run_llm_fn=None) -> dict:
 
     state["last_breath"] = time.time()
     if state["consecutive_breath_failures"] >= MAX_BREATH_FAILURES:
-        _notify_monica("respiracion", s)
+        _notify_owner("respiracion", s)
     return s
 
 
@@ -86,11 +86,11 @@ def phase_despertar(state: dict, run_llm_fn=None) -> dict:
 
     state["last_wakeup"] = time.time()
     if state["consecutive_wakeup_failures"] >= MAX_WAKEUP_FAILURES:
-        _notify_monica("despertar", s)
+        _notify_owner("despertar", s)
     return s
 
 
-def _notify_monica(phase: str, status: dict) -> None:
+def _notify_owner(phase: str, status: dict) -> None:
     """Escala a la usuaria cuando el sistema de supervivencia no puede auto-curarse."""
     reasons = {
         "respiracion": "no puedo comunicarme con el LLM local",

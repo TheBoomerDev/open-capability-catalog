@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # learning-persist.sh — SCL-002: persiste una learning proposal en la cúpula
-# SaviaLearning de SaviaVaults como nota con entidad tipada + relaciones + wikilinks.
+# lessons de SaviaVaults como nota con entidad tipada + relaciones + wikilinks.
 #
-# La cúpula es git-backed: escribir el markdown en vaults/SaviaLearning/learning/
+# La cúpula es git-backed: escribir el markdown en vaults/lessons/learning/
 # registra la nota (storage) y el frontmatter entity/relations la indexa en el
 # grafo consultable (graph/query). El fichero en docs/learning-proposals/
 # sigue siendo la fuente local; la cúpula es la persistencia cross-instancia.
@@ -21,7 +21,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 FILE=""
-VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/SaviaLearning}"
+VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/lessons}"
 DO_COMMIT=false
 DRY_RUN=false
 
@@ -168,7 +168,7 @@ fi
 printf '%s\n' "$NOTE" > "$VAULT_FILE"
 
 if $DO_COMMIT; then
-  git -C "$VAULT" add "$VAULT_REL" 2>/dev/null && git -C "$VAULT" commit -qm "learning(SCL-002): persist $ID in SaviaLearning" 2>/dev/null \
+  git -C "$VAULT" add "$VAULT_REL" 2>/dev/null && git -C "$VAULT" commit -qm "learning(SCL-002): persist $ID in lessons" 2>/dev/null \
     || echo "WARN: vault git commit fallo (cúpula no es repo git o sin cambios)"
 fi
 

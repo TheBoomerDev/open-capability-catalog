@@ -15,7 +15,7 @@ metadata:
 
 # Prospectiva Básica
 
-Base de skill generada en L30-F1. Análisis estructural 100% local
+Análisis estructural 100% local
 (stdlib Python, sin red, determinista — CRIT-001).
 
 ## Authoritative Paths
@@ -24,9 +24,8 @@ Base de skill generada en L30-F1. Análisis estructural 100% local
 |---|---|
 | Micro-MICMAC | `scripts/micmac.py` |
 | Micro-MACTOR | `scripts/mactor.py` |
-| Fixtures de referencia | `tests/fixtures/l30-prospectiva/` |
-| Tests | `tests/test-prospectiva-basica.bats`, `tests/test_micmac.py`, `tests/test_mactor.py`, `tests/bats/test-l30-prospectiva.bats` |
-| Preregistro | `labs/roadmaps/l30-prospectiva-sistemica.md` (no versionado en este repo) |
+| Fixtures de referencia | `tests/fixtures/` |
+| Tests | `tests/test-prospectiva-basica.bats`, `tests/test_micmac.py`, `tests/test_mactor.py` |
 
 ## MICMAC — qué variables mover
 
@@ -76,9 +75,7 @@ argumentos inválidos o salida no escribible · 1 `--self-test` fallido.
 - El encuadre de variables y actores es **input humano**: el método no
   sustituye el juicio de quien define la matriz (R4 del preregistro).
 - Análisis estático: no adapta el sistema; complementar con vigilancia (V4).
-- Una sola corrida no valida nada: las predicciones se backtestean (L30-F3).
+- Una sola corrida no valida nada: las predicciones se backtestean.
 
 ## Related
 
-- Roadmap: `labs/roadmaps/l30-prospectiva-sistemica.md` (F2: caso real, F3: backtesting)
-- Mapa de verificación: `docs/harness-map.md` (L28)

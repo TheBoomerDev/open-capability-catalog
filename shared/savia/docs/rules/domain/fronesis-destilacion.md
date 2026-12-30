@@ -6,7 +6,7 @@ token_budget: 800
 # Regla: Destilación de fronemas (SE-344 · CRIT-001)
 
 > Protocolo obligatorio antes de registrar cualquier fronema. La cúpula
-> Frónesis (`vaults/Fronesia/`) solo contiene **versiones destiladas N2**.
+> Frónesis (`vaults/phronesis/`) solo contiene **versiones destiladas N2**.
 
 ## Principio
 
@@ -31,7 +31,7 @@ en la cúpula N2; el original N4 no se mueve ni se exporta.
 7. **Límites**: cuándo NO aplica.
 8. **Fuente**: origen (postmortem, gate, sesión) — SIN identificar persona.
 9. **Nivel**: `N1` o `N2`. NUNCA N3/N4/N4b (el CLI lo bloquea).
-10. **Dominio**: IDs L23 (el CLI valida).
+10. **Dominio**: IDs de la taxonomía (el CLI valida).
 
 ## Uso
 
@@ -50,4 +50,4 @@ manual de frónesis.
 ## Referencias
 
 - Spec: `docs/specs/SE-344-fronesis-como-codigo.spec.md`
-- Cúpula: `vaults/Fronesia/` · `scripts/fronema.py` · CRIT-001
+- Cúpula: `vaults/phronesis/` · `scripts/fronema.py` · CRIT-001

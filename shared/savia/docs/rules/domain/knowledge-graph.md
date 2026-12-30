@@ -19,8 +19,8 @@ regla→spec) multiplica la precisión de recall sin cambiar las fuentes.
 
 | Tipo | Ejemplos |
 |---|---|
-| `project` | pm-workspace, trazabios, savia-web |
-| `person` | Monica |
+| `project` | pm-workspace, my-project, savia-web |
+| `person` | Ana |
 | `spec` | SE-162, SPEC-090 |
 | `rule` | architectural-vocabulary, skill-maturity-kanban |
 | `skill` | caveman, knowledge-graph |

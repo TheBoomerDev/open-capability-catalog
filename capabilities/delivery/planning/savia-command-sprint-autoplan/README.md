@@ -5,6 +5,6 @@ Intelligent sprint planning: suggests the best composition from backlog and capa
 - **Kind:** command, instructions in Spanish
 - **Instructions:** [`.claude/commands/sprint-autoplan.md`](../../../../shared/savia/.claude/commands/sprint-autoplan.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-command-sprint-autoplan`.

@@ -62,7 +62,7 @@ Las palabras clave siguen siendo una heurística: no juzgan la calidad del texto
 
 **Query examples**:
 ```
-/governance-enterprise audit-trail --user @monica --since 2026-02-01
+/governance-enterprise audit-trail --user @ana --since 2026-02-01
 /governance-enterprise audit-trail --action delete --from 2026-01 --to 2026-03
 /governance-enterprise audit-trail --target pbi --result failure
 ```

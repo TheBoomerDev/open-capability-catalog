@@ -5,6 +5,6 @@ Queries a project's code twin to explain classes and services, simulate changes 
 - **Kind:** agent, instructions in Spanish
 - **Instructions:** [`.opencode/agents/code-twin-agent.md`](../../../../shared/savia/.opencode/agents/code-twin-agent.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-code-twin-agent`.

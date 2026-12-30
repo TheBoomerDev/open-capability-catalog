@@ -418,8 +418,7 @@ def _is_numeric(v):
 
 
 # ── L21 / SE-342 S5: predicción asistida local ──────────────────────────
-# Decisión de la hypothesis l21: sklearn clásico local (PyCaret/AutoGluon
-# evaluados en el roadmap Labs). Determinista (semilla fija), cero egress.
+# sklearn clásico local (se evaluaron PyCaret y AutoGluon). Determinista (semilla fija), cero egress.
 def run_predict(argv):
     """tabular-profile.py predict --target COL [--categorical] FILE
 

@@ -38,23 +38,21 @@ Convenio colectivo de empresa
 Contrato individual de trabajo
 ```
 
-### Excepción post-2012 (art. 84.2 ET — Reforma Laboral)
+### Excepción: prioridad del convenio de empresa (art. 84.2 ET, redacción del RDL 32/2021)
 
-El convenio de empresa PREVALECE sobre el sectorial en las siguientes materias,
-aunque el sectorial sea más favorable para el trabajador:
+El convenio de empresa PREVALECE sobre el sectorial solo en estas materias, aunque el
+sectorial sea más favorable. El SALARIO dejó de ser una de ellas con esa reforma.
 
 | Materia | Prevalencia empresa |
 |---|---|
-| Salario base y complementos salariales | Sí |
-| Abono o compensación de horas extra | Sí |
-| Horario y distribución del tiempo de trabajo | Sí |
-| Régimen de trabajo a turnos | Sí |
-| Sistema de clasificación profesional | Sí |
-| Modalidades de contratación | Sí |
-| Medidas para favorecer la conciliación | Sí |
+| Salario base y complementos salariales | NO (suprimido por el RDL 32/2021) |
+| Horas extra (abono o compensación) y retribución específica de turnos | Sí |
+| Horario, distribución del tiempo, turnos y planificación de vacaciones | Sí |
+| Adaptación de la clasificación profesional | Sí |
+| Adaptación de las modalidades de contratación | Sí |
+| Corresponsabilidad y conciliación | Sí |
 
-**Excepción a la excepción**: El convenio sectorial puede prohibir expresamente
-la inaplicación del convenio de empresa en estas materias.
+El convenio sectorial **no puede** disponer de esta prioridad (art. 84.2 ET, último párrafo).
 
 ### Cláusula de inaplicación (descuelgue — art. 82.3 ET)
 
@@ -124,9 +122,10 @@ de la falta. Sancionar una falta leve como muy grave es impugnable.
 
 | Permiso | Días ET (mínimo) |
 |---|---|
-| Matrimonio o pareja de hecho (si equipara convenio) | 15 días |
-| Nacimiento / adopción | 2 días (ampliados por convenio frecuentemente) |
-| Fallecimiento familiar 1º grado | 2-4 días (según distancia) |
+| Matrimonio o registro de pareja de hecho | 15 días naturales |
+| Accidente o enfermedad graves, hospitalización o cirugía con reposo (hasta 2.º grado, pareja o conviviente) | 5 días |
+| Fallecimiento | Lo cambió el RDL 42/2026, de 24 de noviembre: leer el art. 37.3 en vigor |
+| Nacimiento / adopción | No es un permiso: suspensión del contrato (art. 48 ET) |
 | Traslado domicilio | 1 día |
 | Deberes inexcusables (jurado, tribunal, etc.) | Tiempo necesario |
 | Exámenes prenatales y técnicas de preparación al parto | Tiempo necesario |

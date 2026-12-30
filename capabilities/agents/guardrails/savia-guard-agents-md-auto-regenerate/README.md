@@ -5,6 +5,6 @@ Guardrail “agents-md-auto-regenerate”: regenerates AGENTS.md when its source
 - **Kind:** guardrail
 - **Instructions:** [`.claude/hooks/agents-md-auto-regenerate.sh`](../../../../shared/savia/.claude/hooks/agents-md-auto-regenerate.sh)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-guard-agents-md-auto-regenerate`.

@@ -22,7 +22,7 @@ GenericAgent estableció el axioma: **el contenido de memoria debe estar acompa�
   - `user:explicit` — user told agent to remember X
 - Sources blacklisted (rechazo automático): `speculation`, `plan`, `intent`, `draft`, `hypothesis`.
 
-### Para `Write` a `~/.claude/projects/-home-monica-claude/memory/*.md` (auto-memory)
+### Para `Write` a `~/.claude/projects/-home-${USER}-claude/memory/*.md` (auto-memory)
 
 Hook `memory-verified-gate.sh` (PreToolUse) acepta el write si el contenido contiene **al menos uno** de:
 
@@ -45,7 +45,7 @@ Si ninguna match → write bloqueado con mensaje didáctico.
 `SAVIA_VERIFIED_MEMORY_DISABLED=true` desactiva ambos gates. Solo para:
 - Migration scripts (grandfathering)
 - Test setup (legacy fixtures)
-- Casos donde Monica explícitamente pida bypass
+- Casos donde la persona pida explícitamente el bypass
 
 NO usar como atajo casual. Si caes en la tentación, lee `feedback_root_cause_always` antes de continuar.
 
@@ -71,7 +71,7 @@ bash scripts/memory-store.sh save \
 # Por petición explícita del usuario
 bash scripts/memory-store.sh save \
   --type feedback \
-  --title "Monica prefers terse responses" \
+  --title "Ana prefers terse responses" \
   --content "no trailing summaries" \
   --source user:explicit
 ```

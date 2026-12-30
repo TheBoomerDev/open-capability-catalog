@@ -5,6 +5,6 @@ Autonomous E2E testing of web apps against live instances. Use PROACTIVELY when:
 - **Kind:** agent
 - **Instructions:** [`.opencode/agents/web-e2e-tester.md`](../../../../shared/savia/.opencode/agents/web-e2e-tester.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-web-e2e-tester`.

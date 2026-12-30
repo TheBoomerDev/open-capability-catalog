@@ -40,13 +40,13 @@ python scripts/extract-teams-transcripts.py --port 9223 --out-dir /tmp/test
 # Procesar todos los chats de reunión
 python scripts/extract-teams-transcripts.py \
   --port 9223 \
-  --out-dir projects/{slug}_main/{slug}-monica/meetings/raw \
+  --out-dir projects/{slug}_main/{slug}-{user}/meetings/raw \
   --batch
 
 # Procesar un chat específico (match diacritic-insensitive)
 python scripts/extract-teams-transcripts.py \
   --port 9223 \
-  --out-dir projects/{slug}_main/{slug}-monica/meetings/raw \
+  --out-dir projects/{slug}_main/{slug}-{user}/meetings/raw \
   --substring "Demo OCV"
 ```
 

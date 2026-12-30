@@ -5,6 +5,6 @@ Recommendation Tribunal judge — when draft falls in a domain the active user m
 - **Kind:** agent
 - **Instructions:** [`.opencode/agents/expertise-asymmetry-judge.md`](../../../../shared/savia/.opencode/agents/expertise-asymmetry-judge.md)
 - **Evidence:** not evaluated outside Savia
-- **Origin:** Savia, commit `8cf541cf0a3c` (MIT)
+- **Origin:** Savia (MIT). Its text lives in this catalogue
 
 Load it with `python tools/capabilities.py load savia-agent-expertise-asymmetry-judge`.

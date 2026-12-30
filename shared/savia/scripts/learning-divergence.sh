@@ -2,7 +2,7 @@
 # learning-divergence.sh — SCL-004 L1: divergencia grafo-modelo como instrumento
 # del bucle de aprendizaje.
 #
-# Mide la distancia entre lo que la cúpula SaviaLearning/Grafos de SaviaVaults
+# Mide la distancia entre lo que la cúpula de lecciones y los grafos de SaviaVaults
 # AFIRMA sobre un tema y lo que el modelo DECLARÓ en su output. Divergencia alta
 # → el modelo contradice/ignora el conocimiento persistido → propuesta de
 # revisión (trigger divergence).
@@ -20,7 +20,6 @@
 # Exit codes: 0 divergencia <= threshold, 1 divergencia > threshold (disparo),
 #             2 usage
 #
-# Ref: docs/specs/SCL-004-labs-instrumentos.spec.md
 # PURE_BASH — sin bindings de frontend.
 
 set -uo pipefail
@@ -35,7 +34,7 @@ THRESHOLD="${SCL_DIVERGENCE_THRESHOLD:-0.6}"
 PROPOSE=false
 JSON=false
 OUTPUT_DIR="${SCL_PROPOSALS_DIR:-$ROOT/docs/learning-proposals}"
-VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/SaviaLearning}"
+VAULT="${SCL_VAULT_DIR:-$ROOT/vaults/lessons}"
 
 usage() {
   awk 'NR>1 && /^#/ {sub(/^# ?/,""); print; next} NR>1 {exit}' "${BASH_SOURCE[0]}"
@@ -109,12 +108,12 @@ if $PROPOSE && $TRIGGERED; then
   if [[ -f "$PROP" ]]; then
     EVIDENCE_REF=""
     if [[ -n "$GRAPH_QUERY" ]]; then
-      EVIDENCE_REF="$ROOT/vaults/SaviaLearning/learning"
+      EVIDENCE_REF="$ROOT/vaults/lessons/learning"
     fi
     TS=$(date -u +%Y%m%d%H%M%S)
     echo "divergence-evidence" > "$OUTPUT_DIR/.divergence-$TS.ev"
     bash "$PROP" \
-      --origin "Labs L1: divergencia grafo-modelo $DIVERGENCE_NUM > umbral $THRESHOLD" \
+      --origin "divergencia grafo-modelo $DIVERGENCE_NUM > umbral $THRESHOLD" \
       --evidence "$OUTPUT_DIR/.divergence-$TS.ev" \
       --diagnosis "el modelo declaro algo que el grafo no respalda o contradice" \
       --change "revisar alineacion modelo-grafo" \

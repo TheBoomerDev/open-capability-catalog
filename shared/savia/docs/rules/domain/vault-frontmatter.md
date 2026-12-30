@@ -104,7 +104,7 @@ NUNCA → Bypass con sed/echo > para evitar el hook
 
 ```bash
 # Validar un fichero concreto
-python3 scripts/vault-validate.py --check projects/my-project_main/my-project-monica/vault/pbi/AB-1234.md
+python3 scripts/vault-validate.py --check projects/my-project_main/my-project-ana/vault/pbi/AB-1234.md
 
 # Validar texto vía stdin (usado por el hook)
 cat fichero.md | python3 scripts/vault-validate.py --check-text - --path projects/.../vault/pbi/X.md --quiet

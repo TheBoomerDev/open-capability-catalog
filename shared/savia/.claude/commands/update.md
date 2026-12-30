@@ -46,7 +46,7 @@ Voz de Savia (agente): responder en YAML:
 status: UPDATE_AVAILABLE  # o UP_TO_DATE
 current_version: "v0.35.0"
 latest_version: "v0.36.0"
-changelog_url: "https://github.com/gonzalezpazmonica/pm-workspace/releases/tag/v0.36.0"
+changelog_url: "https://github.com/your-org/your-repo/releases/tag/v0.36.0"
 ```
 
 ### `/update install`
