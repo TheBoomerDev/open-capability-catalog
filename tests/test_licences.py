@@ -1,5 +1,5 @@
 """A licence is read, never guessed."""
-import json, sys, unittest
+import hashlib, json, sys, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -9,6 +9,43 @@ import capabilities as c, licences as l
 
 APACHE = "Apache License\nVersion 2.0, January 2004\nhttp://www.apache.org/licenses/"
 MIT = "MIT License\n\nCopyright (c) 2026 Somebody\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software"
+# LICENSE.md of matlab/matlab-agentic-toolkit at 691c1d0e, and LICENSE of tekartik/sqflite at 53fcd924, as their manifests keep them.
+MATHWORKS = """Copyright 2026 The MathWorks, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. In all cases, the software is, and all modifications and derivatives of the software shall be, licensed to you solely for use in conjunction with MathWorks products and service offerings.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+"""
+BSD2 = """BSD 2-Clause License
+
+Copyright (c) 2019, Alexandre Roux Tekartik
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+"""
 
 
 class Tests(unittest.TestCase):
@@ -38,6 +75,17 @@ class Tests(unittest.TestCase):
                 with self.assertRaisesRegex(l.Conflict, "not an open one", msg=text):
                     l.resolve(header, text, "MIT")
         self.assertEqual(l.resolve("", MIT + " and associated documentation. Not under the Elastic License.".rjust(1600), "MIT"), ("MIT", "file"))
+
+    def test_a_licence_kept_to_one_product_is_not_open(self):
+        """BSD-2-Clause with a third condition: only for use with MathWorks products. A person decides, as with reserved rights."""
+        self.assertEqual([hashlib.sha256(x.encode()).hexdigest()[:16] for x in (MATHWORKS, BSD2)], ["97de97afab4fd62d", "c81f9454cf3107c1"])
+        for header in ("https://www.mathworks.com/content/dam/mathworks/license/pmrl/license.md", "", "BSD-2-Clause"):
+            with self.assertRaisesRegex(l.Conflict, "limits its use", msg=header):
+                l.resolve(header, MATHWORKS, "BSD-2-Clause")
+        self.assertEqual(l.resolve("", BSD2, "MIT"), ("BSD-2-Clause", "file"))
+        for text, limits in {"only for use with Acme products": True, "may only be used in conjunction with Acme": True,
+                             "You are solely responsible for determining the appropriateness of using": False}.items():
+            self.assertEqual(bool(l.LIMITED.search(text)), limits, text)
 
     def test_approval_does_not_reach_what_is_not_open(self):
         closed = next(x for x in c.index().values() if l.restricted(x["license"]) and x.get("remote"))
