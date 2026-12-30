@@ -35,6 +35,8 @@ What depends on judgement goes where the reviewer reads, not in the instructions
 
 ## Before generalising
 
+Say first **what failed**: the method, whoever followed it, or something around them, such as a permission, the network, a missing program or another version. Only the first one teaches anything about the method, and only about the edition that was used.
+
 Propose two explanations of the same error and find the case that separates them. Write the **scope** where it holds, the source and what would make it expire. If it is not clear which one is right, store the doubt as a doubt.
 
 ## Write it

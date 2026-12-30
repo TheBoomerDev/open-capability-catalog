@@ -18,7 +18,7 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 | Work | `load --brief` | The model, with its own tools and permissions |
 | Check before finishing | `evolve --check` | The model shows the evidence |
 | Go back | `evolve --undo` | Anyone. The last 20 states are kept |
-| Note how it went | `evolve --outcome ok --witness test` | Whoever saw it |
+| Note how it went, one by one if they differ | `evolve --outcome fail --of <id> --witness test` | Whoever saw it |
 
 `evolve --plan` shows the change without making it.
 
@@ -42,13 +42,19 @@ what you want -> jobs (the model) -> self + search + budget (computed) -> new st
 
 **What is pending is not forgotten.** What did not fit, what waits for its source and what nobody serves stay in the state. `--check` lists them as not done, along with the conditions under which each method stops and asks a person. They leave when they are served, or with `--add --without "<the job>"`.
 
-**What is withdrawn does not come back.** The state keeps the version and digest of each method. If one is withdrawn, `--undo` does not restore it and `--check` asks to leave it; if its text changes, `--check` asks to load it again.
+**What is withdrawn does not come back.** If a method is withdrawn, `--undo` does not restore it and `--check` asks to leave it.
+
+**A method is more than its text.** The state keeps which edition was read: the digest of its text, that of the files it brings (programs, tables, templates) and that of its terms (limits, requirements, licence). If one of the three changes, `--check` says which one and asks to load it again. What does not reach whoever follows it, such as its search words, makes no new edition.
 
 **Always with a way back.** In [another study](https://arxiv.org/abs/2604.25850), only 11.8 % of the regressions the agent predicted were right. It is safer to undo than to trust the forecast.
 
 **Experience lowers and never grants.** After three verified failures, without successes that offset them, a method no longer enters alone, and its line says it. Successes give no permission and no preference. The word of the agent about its own work does not count. The idea comes from Savia: learning proposes, a person decides.
 
-**What matters is that it is followed.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why `self` says what is active and was never loaded, and `--check` repeats at the end what each method had to leave.
+**A failure is of whoever failed.** With several methods loaded, it has to be named with `--of`: the one that found the right page is not to blame for the build. What a permission, the network or a missing program did not let happen is `blocked`: nothing is noted until it can be tried. Each outcome counts once, also if the work goes on with `--add`.
+
+**And of the edition that was read.** When a method changes, its old failures are a precedent and not a verdict. They stay in sight until the new edition works once, so that another number does not clean the record.
+
+**What matters is that it is followed.** In [a study with several models](https://arxiv.org/abs/2605.30621), which one updated the harness mattered little: at most 3.1 points. What did matter was that the model loaded the method and kept following it. That is why `self` says what is active and was never loaded, and `--check` repeats at the end everything each method had to leave and what it must never do. For a method of others it names the headings where the text says how the result is checked: 39 of every 100 have one.
 
 **The graph does not choose here either.** Taking into account the relations between jobs was tried with 55 jobs from 20 goals: 42 right at best, against 39 without it. Too little to justify it, with [so few cases](../tests/data/goals.json). Showing the alternatives when it is not sure does help.
 

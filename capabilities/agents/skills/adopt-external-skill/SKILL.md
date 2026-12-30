@@ -35,7 +35,7 @@ Look for:
 - more permissions than its purpose explains;
 - symbolic links and binaries.
 
-A warning is resolved by **reading the context**: many skills quote those sentences to defend against them. If the scanner fails, it is rejected. Being clean for the scanner does not guarantee it is safe, and a serious warning that nobody can explain is not lowered because the author is known.
+A warning is resolved by **reading the context**: many skills quote those sentences to defend against them. If the scanner fails, it is rejected. Being clean for the scanner does not guarantee it is safe, and a serious warning that nobody can explain is not lowered because the author is known. A signature proves who published those bytes, not that they are safe or that they may act.
 
 ## 4. Overlap
 

@@ -77,6 +77,22 @@ class Correcting(unittest.TestCase):
         with self.assertRaisesRegex(c.Failure, "not the text that was reviewed; nothing is loaded"):
             c.fetch("eva+kit", "eva-demo")
 
+    def test_a_text_of_others_says_its_date(self):
+        """And what a new year does to it, if it is about law or accounting."""
+        day = datetime.date
+        self.cap.update(domain="law", subdomain="tax")
+        with mock.patch.object(c.professions, "commits", lambda: {"eva/kit": "2026-12-14"}):
+            self.assertIn("third-party text of 2026-12-14: it is method", c.instructions("eva-demo", brief=True))
+            self.assertIn("(MIT, 2026-12-14), unchanged text.", c.instructions("eva-demo"))
+            self.assertEqual(c.outdated(self.cap, day(2026, 12, 31)), "")
+            said = c.outdated(self.cap, day(2027, 1, 1))
+            self.assertIn("look up the ones of 2027", said)
+            with mock.patch.object(c, "outdated", lambda cap: said):
+                self.assertIn(said, c.instructions("eva-demo", brief=True))
+                self.assertIn(said, c.instructions("eva-demo"))
+            self.cap.update(domain="software", subdomain="web")
+            self.assertEqual(c.outdated(self.cap, day(2027, 1, 1)), "")
+
     def test_whoever_loads_it_is_told(self):
         self.put(fixed())
         brief = c.instructions("eva-demo", brief=True)

@@ -39,6 +39,8 @@ Ten good tasks are enough to start.
 
 Alternating order, clean sessions, several repetitions. Also count failed runs and the times the skill did not trigger.
 
+A run that the environment or the judge broke is **no result**: neither a zero nor a pass. List it apart, and draw nothing from a variant that lost many that way.
+
 - Report hits, **critical failures apart**, cost, time and human interventions. An average can hide an unacceptable failure.
 - Give intervals. Zero failures in twenty independent cases is still compatible with a risk close to 14 %.
 - “No difference is seen” does not mean “they are equal”.
