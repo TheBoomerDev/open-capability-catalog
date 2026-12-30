@@ -85,7 +85,7 @@ python3 tools/capabilities.py profession nurse
 python3 tools/capabilities.py profession "soy fontanero"
 ```
 
-216 professions and 1,078 jobs, from a midwife to a welder, each with the Capabilities that serve its jobs, chosen by reading and ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
+216 professions and 1,079 jobs, from a midwife to a welder, each with the Capabilities that serve its jobs, chosen by reading and ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
 ## It adapts to what you want
 
@@ -170,6 +170,12 @@ permissions. A Capability whose whole purpose is judgement says so instead, with
 [Savia Vaults](programs/savia-vaults/) comes with the catalogue: folders of Markdown under Git that any agent searches, by words and by meaning, reads, writes and cites over MCP, on your own machine. Each one has a level of confidentiality, and what is restricted does not reach a cloud model.
 
 It is a program of its own, for Node 22.13 or later. The catalogue does not need it, nor does it need the catalogue. How an agent works with it is in [`serve-knowledge-domes`](capabilities/knowledge/bases/serve-knowledge-domes/), and what to write in it, in [`build-knowledge-dome`](capabilities/knowledge/bases/build-knowledge-dome/).
+
+## It brings in another agent, without tools
+
+Your agent can ask another one for a draft or a second opinion: Claude Code, Codex, Copilot, OpenCode or a model on your machine. [`delegate-to-another-harness`](capabilities/agents/orchestration/delegate-to-another-harness/) gives it a text and nothing else. You see who will do it, what it will see and who pays before it goes, and what comes back is a proposal to check.
+
+A client is not used until it has been tried. A false model on your own machine asks for every tool the client offers, to run a command, read a file and write another, and none of it may happen. Those four pass with the options used here and fail without them. Every Monday it is [tried again](.github/workflows/clients.yml) with their latest versions.
 
 ## It federates
 

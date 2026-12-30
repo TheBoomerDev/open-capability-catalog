@@ -1,0 +1,24 @@
+{
+ "pays": ["local", "subscription"],
+ "seconds": 300,
+ "prefer": {
+  "patch": ["codex-team", "claude-team"],
+  "minutes": ["on-this-machine", "claude-team"],
+  "review": ["codex-team", "claude-team"],
+  "*": ["claude-team", "codex-team"]
+ },
+ "routes": {
+  "claude-team": {
+   "cli": "claude", "model": "claude-sonnet-5", "family": "claude", "provider": "anthropic", "account": "team",
+   "pays": "subscription", "key_env": "CLAUDE_CODE_OAUTH_TOKEN", "data": ["public"], "until": "2027-06-30"
+  },
+  "codex-team": {
+   "cli": "codex", "model": "gpt-6.2-sol", "family": "gpt", "provider": "openai", "account": "team",
+   "pays": "subscription", "home": "~/delegates/codex", "data": ["public"], "until": "2027-06-30"
+  },
+  "on-this-machine": {
+   "cli": "other", "program": "~/delegates/ask_local.py", "untried": true, "model": "qwen3:30b", "family": "qwen", "provider": "local", "account": "none",
+   "pays": "local", "data": ["public", "internal", "restricted", "local-only"], "until": "2027-06-30"
+  }
+ }
+}

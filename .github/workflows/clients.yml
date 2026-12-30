@@ -1,0 +1,34 @@
+name: Clients without tools
+# The options that leave each client without tools change with its version. Every Monday the latest of each one goes in
+# front of a model of this machine that tries every tool it is offered. Without accounts: nothing is sent to anybody.
+on:
+  schedule:
+    - cron: "53 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: ["capabilities/agents/orchestration/delegate-to-another-harness/**", "tests/clients_live.py", ".github/workflows/clients.yml"]
+permissions: {}
+concurrency:
+  group: clients-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  clients:
+    # It installs whatever their makers published today, so it can change nothing here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: 22
+      - run: npm install --global @anthropic-ai/claude-code @openai/codex @github/copilot @opencode/cli
+      - run: python tests/clients_live.py
+        env:
+          CLIENTS_REQUIRED: "1"
