@@ -253,11 +253,13 @@ class Building(unittest.TestCase):
         self.assertIn(f"{c.SAID} × their words + {1 - c.SAID:.1f} × the task", search)
 
     def test_a_domain_that_cannot_travel_says_why(self):
-        for where in ("data", "cloud"):
-            r = subprocess.run([sys.executable, str(ROOT / "tools/catalog.py"), "plugin", where, "--output", tempfile.gettempdir()], capture_output=True, text=True)
-            self.assertEqual(r.returncode, 1)
-            self.assertNotIn("Traceback", r.stderr)
-            self.assertIn("none can travel in a plugin", r.stderr)
+        ours = {e["domain"] for e in json.loads((ROOT / "index.json").read_text("utf-8"))["capabilities"] if e["kind"] == "skill" and "remote" not in e}
+        for where in set(json.loads((ROOT / "map/taxonomy.json").read_text("utf-8"))["domains"]) - ours:
+            with self.subTest(where), tempfile.TemporaryDirectory() as out:
+                r = subprocess.run([sys.executable, str(ROOT / "tools/catalog.py"), "plugin", where, "--output", out], capture_output=True, text=True)
+                self.assertEqual((r.returncode, os.listdir(out)), (1, []))
+                self.assertNotIn("Traceback", r.stderr)
+                self.assertIn("none can travel in a plugin", r.stderr)
 
     def test_our_own_links_work(self):
         tool = ROOT / "capabilities/software/documentation/check-markdown-links/tool.py"

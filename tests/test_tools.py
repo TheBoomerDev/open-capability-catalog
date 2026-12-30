@@ -1,5 +1,5 @@
 """The tools of the catalogue keep their word. This is the only place where they run."""
-import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unittest
+import hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -382,7 +382,7 @@ class Tests(unittest.TestCase):
         ask = "SELECT SUM(amount) AS total FROM v"
         code, out = self.run_tool("query-table", ask, "v.csv")
         self.assertEqual(code, 1)
-        self.assertIn("repeat with --decimal ,", out)
+        self.assertIn("with a decimal comma: --decimal , reads them as numbers", out)
         self.assertIn("1014.25", self.run_tool("query-table", ask, "v.csv", "--decimal", ",")[1])
         self.assertIn("decimal comma", self.run_tool("profile-table", "v.csv")[1])
         for tool, args in (("query-table", ("SELECT * FROM w", "w.csv")), ("profile-table", ("w.csv",))):
@@ -390,6 +390,83 @@ class Tests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("row 2 has 3 fields", out)
         self.assertEqual(self.run_tool("profile-table", "t.csv")[0], 0)  # an empty extra field loses nothing
+
+    def test_a_point_that_may_separate_thousands(self):
+        """1.250 is 1250 in half the world. Whoever knows the file says it; the program does not guess."""
+        self.write(v__csv="client;amount;weight;big\nA;1.250;1.250;1.250.000\nB;980;0.125;2.000\n", j__json='[{"a":"1.250","code":"007"},{"a":"300","code":"12"}]')
+        ask = lambda sql, *more, f="v.csv": self.run_tool("query-table", sql, f, *more)
+        for sql in ("SELECT sum(amount) FROM v", "SELECT client FROM v WHERE amount > 1000", "SELECT client FROM v ORDER BY amount", "SELECT v.amount*2 FROM v"):
+            code, out = ask(sql)
+            self.assertEqual(code, 1, sql)
+            self.assertIn("1.250 can be 1250 (--decimal ,) or 1.25 (--decimal .)", out)
+        self.assertIn("2230", ask("SELECT sum(amount) FROM v", "--decimal", ",")[1])
+        self.assertIn("981.25", ask("SELECT sum(amount) FROM v", "--decimal", ".")[1])
+        code, out = ask("SELECT client, amount FROM v")  # what is only shown, is shown as it was written
+        self.assertEqual((code, "A\t1.250\n" in out, "note: `amount`" in out), (0, True, True))
+        self.assertEqual(ask("SELECT count(*) FROM v")[1], "count(*)\n2\n(1 rows)\n")
+        for mark in ((), ("--decimal", ","), ("--decimal", ".")):  # with 0.125 in the column there is no doubt
+            self.assertIn("1.375", ask("SELECT sum(weight) FROM v", *mark)[1])
+        self.assertIn("points between the thousands", ask("SELECT sum(big) FROM v", "--decimal", ".")[1])
+        self.assertIn("1252000", ask("SELECT sum(big) FROM v", "--decimal", ",")[1])
+        self.assertIn("1.250 can be 1250", self.run_tool("profile-table", "v.csv")[1])
+        self.assertIn("1550\t007", ask("SELECT sum(a), min(code) FROM j", "--decimal", ",", f="j.json")[1])  # and a code in JSON is still a code
+
+    def test_the_same_person_is_found_and_relatives_are_kept_apart(self):
+        """Invented families: they share surname, address and telephone, and there are twins. One in three people is written down twice, with mistakes."""
+        r = random.Random(3)
+        first = "Ana Bruno Clara Diego Elena Fabio Gala Hugo Irene Jaime Laura Mario Nuria Oscar Paula Quim Rosa Saul Tania Ulises Vera Xavier Yago Zoe".split()
+        last = "Abad Barros Castro Duran Esteve Ferro Gil Haro Iglesias Jurado Lago Mera Nieto Otero Prado Quiroga Rey Souto Tena Ulloa Vidal Yuste Zamora Aldao".split()
+        day = lambda: f"{r.randint(1950, 2015)}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}"
+        slip = lambda w, i: w[:i] + w[i + 1] + w[i] + w[i + 2:]
+        people, rows = [], []
+        for house in range(60):
+            home = (f"Calle {r.choice(last)} {r.randint(1, 200)}", f"6{r.randrange(10**8):08d}")
+            surname, twins = f"{r.choice(last)} {r.choice(last)}", day()
+            births = [day(), twins, twins] if house % 5 == 0 else [day(), day(), day()]
+            people += [(f"{house}-{k}", name, surname, birth, *home) for k, (name, birth) in enumerate(zip(r.sample(first, 3), births))]
+        for n, (who, name, surname, birth, address, phone) in enumerate(people):
+            rows.append((who, name, surname, birth, address, phone))
+            if n % 3 == 0:
+                y, m, d = birth.split("-")
+                rows.append((who, *r.choice([(slip(name, 1), surname), (name, surname.split()[0]), (surname, name)]), f"{d}/{m}/{y}", "", "+34 " + phone))
+        r.shuffle(rows)
+        book = lambda rows, head: "\n".join([head, *(",".join((str(k), *row)) for k, row in enumerate(rows))]) + "\n"
+        self.write(all__csv=book(rows, "n,who,name,surname,birth,address,phone"), once__csv=book(people, "n,who,name,surname,birth,address,phone"),
+                   a__csv=book(people[:90], "n,who,name,surname,birth,address,phone"), b__csv=book(people[60:], "n,who,first,last,born,address,phone"))
+        fields = ("--compare", "name,surname,birth:date,address,phone:digits")
+        ask = lambda f, *more: self.run_tool("match-records", *f, *more, "--limit", "0")
+        pairs = lambda out: {(x[0], x[1]): x[3] for x in (l.split("\t") for l in out.splitlines()) if len(x) > 4 and x[0] != "a"}
+        whose = {str(k): row[0] for k, row in enumerate(rows)}
+        code, out = ask(["all.csv"], *fields, "--shared", "surname,address,phone", "--id", "n")
+        found = pairs(out)
+        same = [p for p, verdict in found.items() if verdict == "same"]
+        self.assertEqual((code, [p for p in same if whose[p[0]] != whose[p[1]]]), (0, []))
+        self.assertGreaterEqual(len(same), 55)  # of the 60 that are there
+        self.assertNotIn("Ana", out)  # the data of the people stay in the file
+        self.assertIn(" | ", ask(["all.csv"], *fields, "--shared", "surname,address,phone", "--show")[1])
+        # Without saying what families share, brothers pass for one person: it is not taken for granted, and it is seen.
+        code, out = ask(["all.csv"], *fields)
+        self.assertEqual(code, 1)
+        self.assertIn("two brothers pass for one person", out)
+        self.assertIn("if they can be relatives or colleagues", ask(["all.csv"], *fields, "--shared", "none")[1])
+        # Nobody is repeated: nobody is found.
+        self.assertIn("same: 0 pairs", ask(["once.csv"], *fields, "--shared", "surname,address,phone")[1])
+        # Two files, with other names for the columns.
+        code, out = ask(["a.csv", "b.csv"], "--compare", "name=first,surname=last,birth=born:date,address,phone:digits", "--shared", "surname,address,phone", "--id", "who", "--block", "birth,phone")
+        self.assertEqual((code, sorted(p for p, verdict in pairs(out).items() if verdict == "same")), (0, sorted((x[0], x[0]) for x in people[60:90])))
+        self.assertEqual(pairs(out).get(("20-1", "20-2")), "look")  # twins: somebody has to look
+
+    def test_what_it_cannot_match_is_said(self):
+        self.write(d__csv="name,birth,code\nAna Rey,03/04/1990,7\nRey Ana,1990-04-03,7\nEva Gil,no,9\n", wide__csv="a,b\n1,2\n1,2,3\n", twice__csv="a,a\n1,2\n3,4\n", one__csv="a,b\n1,2\n",
+                   big__csv="a,b\n" + "".join(f"{k},{k}\n" for k in range(1800)))
+        ask = lambda f, *more: self.run_tool("match-records", f, "--compare", more[0], "--shared", *(more[1:] or ("none",)))
+        code, out = ask("d.csv", "name,birth:date,code:exact")
+        self.assertEqual((code, "of birth, 1 could not be read" in out), (0, True))
+        for f, more, said in (("wide.csv", ("a,b",), "row 3 has 3 values and the header 2"), ("twice.csv", ("a,b",), "2 columns “a”"), ("one.csv", ("a,b",), "one record"),
+                              ("d.csv", ("name,age",), "no column “age”"), ("d.csv", ("name",), "two fields or more"), ("d.csv", ("name,code", "name,code"), "nothing tells one from another"),
+                              ("d.csv", ("name,code:number",), "not a kind"), ("big.csv", ("a,b",), "too many to compare all")):
+            code, out = ask(f, *more)
+            self.assertEqual((code, said in out), (1, True), out)
 
     def test_values_that_only_look_the_same(self):
         self.write(m__json='[{"x":1},{"x":"1"}]', a__json='{"n":0.1234567890123456789,"k":1.0}', b__json='{"n":0.1234567890123456790,"k":1}')

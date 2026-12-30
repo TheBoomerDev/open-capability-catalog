@@ -14,12 +14,13 @@ csv.field_size_limit(1 << 24)
 
 
 COMMA = re.compile(r"-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d+")  # 10,50 or 1.234,50
+GROUPED = re.compile(r"-?[1-9]\d{0,2}(?:\.\d{3})+")  # 1.250, which is 1250 in half the world and 1.25 in the other half
 
 
 def cell(v, decimal="."):
     v = v.strip()
     if decimal == ",":
-        if COMMA.fullmatch(v) or re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+", v):
+        if COMMA.fullmatch(v) or GROUPED.fullmatch(v):
             v = v.replace(".", "").replace(",", ".")
         elif "." in v:
             return v
@@ -30,8 +31,34 @@ def cell(v, decimal="."):
     return v if v else None
 
 
-def load(path, decimal="."):
-    """(columns, rows) of a CSV, TSV, JSON list or JSON lines file. Codes with leading zeros stay as text."""
+def settle(names, rows, decimal, typed=False):
+    """(columns, rows, {column: a value of it} for the ones kept as text because they can be misread).
+
+    A column whose numbers have a decimal comma, or whose points could also separate thousands, is not a number until
+    somebody who knows the file says it with `decimal`. One with 10.5 or 0.125 has already said it: there, a point marks
+    decimals. What came `typed`, as in JSON, is only read again if it is one of the first."""
+    odd, point = {}, set()
+    for i, name in enumerate(names):
+        text = [r[i] for r in rows if r[i] and isinstance(r[i], str)]
+        comma, grouped = (max(filter(x.fullmatch, text), key=lambda v: v.count("."), default=None) for x in (COMMA, GROUPED))
+        if any(re.fullmatch(r"-?\d+\.\d+", v) and not GROUPED.fullmatch(v) for v in text):
+            point.add(name)
+        elif (comma or grouped) and all(re.fullmatch(r"-?\d+", v) or COMMA.fullmatch(v) or GROUPED.fullmatch(v) for v in text):
+            odd[name] = comma or grouped
+    kept = {n: v for n, v in odd.items() if decimal is None or decimal == "." and ("," in v or v.count(".") > 1)}
+    read = lambda n, v: v if not isinstance(v, str) or n in kept or typed and n not in odd else cell(v, "." if n in point else decimal or ".")
+    return names, [[read(n, v) for n, v in zip(names, r)] for r in rows], kept
+
+
+def how(value):
+    """What to say of a column kept as text."""
+    if "," in value or value.count(".") > 1:
+        return f"with {'a decimal comma' if ',' in value else 'points between the thousands'}: --decimal , reads them as numbers"
+    return f"because {value} can be {value.replace('.', '')} (--decimal ,) or {float(value)} (--decimal .)"
+
+
+def load(path, decimal=None):
+    """What `settle` gives for a CSV, TSV, JSON list or JSON lines file. Codes with leading zeros stay as text."""
     raw = Path(path).read_bytes()
     try:
         body = raw.decode("utf-8-sig")
@@ -46,7 +73,7 @@ def load(path, decimal="."):
         data = [d if isinstance(d, dict) else {"value": d} for d in data]
         names = list(dict.fromkeys(k for d in data for k in d))
         flat = lambda v: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
-        return names, [[flat(d.get(k)) for k in names] for d in data]
+        return settle(names, [[flat(d.get(k)) for k in names] for d in data], decimal, typed=True)
     first = body.split("\n", 1)[0]
     mark = "\t" if ending == ".tsv" else max(",;\t|", key=first.count)
     rows = [r for r in csv.reader(io.StringIO(body), delimiter=mark) if r]
@@ -61,18 +88,7 @@ def load(path, decimal="."):
     for n, r in enumerate(rows[1:], 2):
         if any(v.strip() for v in r[width:]):
             raise ValueError(f"row {n} has {len(r)} fields and the header {width}: fix the file, or the extra ones would be lost ({'; '.join(r)[:80]})")
-    return names, [[cell(v, decimal) for v in (r + [""] * width)[:width]] for r in rows[1:]]
-
-
-def commas(names, rows):
-    """Columns whose every value is a number written with a decimal comma. They were kept as text."""
-    found = []
-    for i, name in enumerate(names):
-        values = [r[i] for r in rows if r[i] is not None]
-        text = [v for v in values if isinstance(v, str)]
-        if text and all(COMMA.fullmatch(v) if isinstance(v, str) else isinstance(v, (int, float)) for v in values):
-            found.append(name)
-    return found
+    return settle(names, [[v.strip() or None for v in (r + [""] * width)[:width]] for r in rows[1:]], decimal)
 
 
 def kind(values):
@@ -90,15 +106,14 @@ def kind(values):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file")
-    p.add_argument("--decimal", choices=(".", ","), default=".", help="decimal mark of the numbers in CSV files; with a comma, 1.234,50 is 1234.5")
+    p.add_argument("--decimal", choices=(".", ","), help="decimal mark of the numbers written as text; with a comma, 1.234,50 is 1234.5. Needed if 1.250 could be 1250")
     a = p.parse_args()
     try:
-        names, rows = load(a.file, a.decimal)
+        names, rows, kept = load(a.file, a.decimal)
     except (OSError, ValueError, RecursionError, csv.Error) as e:
         sys.exit(f"error: {e}")
     repeated = len(rows) - len({json.dumps(r) for r in rows})
     print(f"{len(rows)} rows, {len(names)} columns, {repeated} repeated rows")
-    written = commas(names, rows)
     short = lambda v: re.sub(r"\s+", " ", str(v))[:40]
     for i, name in enumerate(names):
         values = [r[i] for r in rows if r[i] is not None]
@@ -115,8 +130,8 @@ def main():
             parts.append("top " + ", ".join(f"{short(v)} ({n})" for v, n in top))
         elif values and len(tally) == len(rows) > 1:
             parts.append("unique")
-        if name in written:
-            parts.append("numbers with a decimal comma: repeat with --decimal ,")
+        if name in kept:
+            parts.append(f"numbers kept as text, {how(kept[name])}")
         print(f"- {short(name)}: " + "; ".join(parts))
 
 

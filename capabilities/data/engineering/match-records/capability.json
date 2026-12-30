@@ -1,0 +1,105 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "match-records",
+  "version": "1.0.0",
+  "name": "Find records of the same person",
+  "kind": "tool",
+  "license": "MIT",
+  "tags": [
+    "record-linkage",
+    "deduplication",
+    "entity-resolution",
+    "fuzzy-matching",
+    "csv",
+    "customers"
+  ],
+  "tool": {
+    "usage": "FILE [FILE2] --compare FIELD[:text|date|digits|exact],… --shared FIELD,…|none [--block KEY,…] [--id FIELD] [--groups] [--show] [--limit N]",
+    "sample": [
+      "members.csv",
+      "--compare",
+      "name,surname,birth:date,address,phone:digits",
+      "--shared",
+      "surname,address,phone",
+      "--id",
+      "member"
+    ]
+  },
+  "locales": {
+    "es": {
+      "name": "Encontrar fichas de la misma persona",
+      "purpose": "Encuentra en un CSV, o entre dos, las fichas que probablemente son de la misma persona, empresa o cosa cuando no comparten un identificador: nombres con erratas, un apellido que falta, día y mes cambiados, otro teléfono. Para buscar clientes, pacientes, socios o proveedores repetidos, o para cruzar dos listas; separa a hermanos, mellizos y padres con hijos del mismo nombre, y deja lo dudoso para que alguien lo mire."
+    }
+  },
+  "family": {
+    "purpose": "Finds in one CSV, or between two, the records that are probably the same person, firm or thing when they share no identifier: names with typos, a surname missing, day and month swapped, another telephone. Use it to look for repeated customers, patients, members or suppliers, or to join two lists; it keeps brothers, twins, and a father and son of the same name apart, and leaves the doubtful for somebody to look at (record linkage, entity resolution, deduplication, fuzzy matching).",
+    "inputs": [
+      "One CSV or two, with at least two fields that tell one from another",
+      "Which of those fields relatives or colleagues have in common"
+    ],
+    "outputs": [
+      "Pairs taken for the same and pairs to look at, with their chance and how each field compares, by row number or identifier",
+      "How many mistakes it expects, and what each field proves"
+    ],
+    "exclusions": [
+      "Joining the records or deciding which value stays: use merge-duplicate-records",
+      "Millions of records: use Splink, which has the same model on a database"
+    ]
+  },
+  "semantics": [
+    "README.md"
+  ],
+  "procedure": [
+    "tool.py"
+  ],
+  "judgment": [
+    "README.md"
+  ],
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later."
+    }
+  ],
+  "limits": {
+    "effects": [],
+    "stop_conditions": [
+      "It prints an error or the output does not fit what was asked"
+    ],
+    "prohibitions": [
+      "Writing files or using the network",
+      "Printing the data of the people in the file, unless --show asks for it"
+    ]
+  },
+  "evidence": {
+    "status": "partial",
+    "scope": "The sample gives the expected output, twice, in every build. On 30 December 2026, with public files whose answer is known: FEBRL 3 (5,000 records, 6,538 true pairs, without the identity number), 98.2 % found and 1 wrong; FEBRL 4 (two files of 5,000), 99.5 % and none wrong; fake_1000 of Splink, much dirtier, 74 % found, 12 % more left to look at and 1 wrong. With 300 invented families, saying what they share, 95 % and none wrong; without saying it, each family came out as one person. Measured by its author.",
+    "resources": [
+      "expected.txt"
+    ]
+  },
+  "needs": [
+    {
+      "concept": "program",
+      "resolved_by": "tool.py"
+    },
+    {
+      "concept": "expected output of the sample",
+      "resolved_by": "expected.txt"
+    },
+    {
+      "concept": "interpreter",
+      "resolved_by": "requirement:program-python3"
+    }
+  ],
+  "entrypoints": {
+    "operational": "README.md"
+  },
+  "related": [
+    "merge-duplicate-records",
+    "profile-table",
+    "query-table",
+    "privacy-record-linkage"
+  ]
+}

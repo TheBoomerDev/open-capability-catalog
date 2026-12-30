@@ -1,6 +1,6 @@
 # Open Capability Catalog
 
-**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,694 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
+**Portable, versioned skills for any AI agent, with their limits and evidence declared.** 11,696 Capabilities in 25 domains and 216 professions, loaded one at a time from Claude Code, Codex, Copilot, any other harness or none.
 
 **[Without a terminal: the site, in Spanish and English](https://gonzalezpazmonica.github.io/open-capability-catalog/)** · [Quick start](#use-it-from-any-harness) · [Browse the catalogue](CATALOG.md) · [Map for agents](map/INDEX.scm) · [`index.json`](index.json) · [Contribute](CONTRIBUTING.md)
 
@@ -23,7 +23,7 @@ Classified by 25 domains and 191 subdomains of knowledge, and reachable by [prof
 
 | Origin | Capabilities | |
 |---|---:|---|
-| This catalogue | 227 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
+| This catalogue | 229 | Written here. Where several sources overlapped, one synthesis gathers the best judgement of each; the rest covers trades that nobody had published |
 | Savia | 933 | Skills, commands, agents and guardrails of the workspace where this catalogue began. Their texts live here now. Cards in English; the instructions of 740 are in Spanish |
 | 538 external repositories | 10,534 | Under their author's licence. Downloaded from the original repository only when used, at a pinned commit. Unchanged, except where a text was wrong and this catalogue [corrects it](docs/amendments.md) |
 
@@ -47,7 +47,7 @@ You need Git, Python 3.9 or later and Bash. Then ask for what you need, or type 
 
 ### Third-party text: read this before connecting
 
-The maintainer has approved 501 of the 538 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,842 of the 11,694 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
+The maintainer has approved 501 of the 538 external sources in [`sources/approved.json`](sources/approved.json), each for one commit. **By cloning the catalogue you accept that list**: your agent can load those skills without asking you to confirm the source. In a clean copy, 9,844 of the 11,696 Capabilities load that way. The rest wait: search and `profession` show them, `evolve` keeps them pending, and only a person at a terminal confirms them. Two things always wait, even from an approved source. One is a skill that tells the agent to download a program and run it as it is that day, because nobody here can have read what it holds. The other is what is not under an open licence: 58 tax texts are free for a person or a small firm and need a paid licence in a larger one, and the 123 MATLAB skills can only be used with MathWorks products, so whoever uses them reads the terms first. [How a licence is read](docs/selection.md#how-a-licence-is-read).
 
 **A wrong text is corrected here, and its author's repository is left alone.** 81 external Capabilities carry an [amendment](docs/amendments.md): the place is marked, the reason and the official source open the text, and the original stays as it came. They began with Spanish deadlines and rates that a reader found out of date.
 
@@ -85,7 +85,7 @@ python3 tools/capabilities.py profession nurse
 python3 tools/capabilities.py profession "soy fontanero"
 ```
 
-216 professions and 1,076 jobs, from a midwife to a welder, each with the Capabilities that serve its jobs, chosen by reading and ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
+216 professions and 1,078 jobs, from a midwife to a welder, each with the Capabilities that serve its jobs, chosen by reading and ranked by fit, demand and freshness. The table says which ones can be loaded and which ones have a source to confirm. An agent that learns what the person does for a living calls `profession_capabilities` once and starts from the methods of that trade; one they left, somebody else's or one they want to hire is not taken for theirs. **[The trades](catalog/professions.md)** · [How the score is built](docs/professions.md)
 
 ## It adapts to what you want
 
@@ -117,6 +117,7 @@ does by construction. It costs more, it cannot be repeated and nobody can check 
 | Sweeping a repository to see what is in it | [`repo-overview`](capabilities/software/comprehension/repo-overview/) |
 | Reading a whole file to find a function | [`code-outline`](capabilities/software/comprehension/code-outline/) |
 | Loading a table into the conversation | [`query-table`](capabilities/data/analysis/query-table/), [`profile-table`](capabilities/data/analysis/profile-table/) |
+| Reading a list to see who is repeated | [`match-records`](capabilities/data/engineering/match-records/) |
 | Reading a log | [`group-log-lines`](capabilities/operations/observability/group-log-lines/) |
 | Reading the output of a test suite | [`summarise-test-results`](capabilities/testing/automation/summarise-test-results/) |
 | Comparing two JSON files by eye | [`compare-json`](capabilities/data/analysis/compare-json/) |
@@ -195,7 +196,7 @@ The weight of each voice was chosen on this same sample, so the last rows are op
 
 ## How an agent decides what to load
 
-The agent does not read 11,694 descriptions. It goes down by levels and stops when it knows enough:
+The agent does not read 11,696 descriptions. It goes down by levels and stops when it knows enough:
 
 | Level | Command | Approximate cost |
 |---|---|---:|
