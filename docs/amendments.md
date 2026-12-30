@@ -61,6 +61,7 @@ One file for each Capability, `amendments/<identifier>.json`:
 | `es` | The same in Spanish, for the site |
 | `source` | Where anybody can check it. The official one, if there is one |
 | `checked` | The day you looked at that source |
+| `by` | Who looked, only if they ask for their name to be there. As they want to be called, and nothing else |
 | `file` | The path in its repository, if it is not the main text of the skill |
 | `label` | In a note, a few words to show beside the name in a search |
 
@@ -72,7 +73,7 @@ python tools/amendments.py show spanish-law-fiscal-procedimiento
 python tools/catalog.py index
 ```
 
-**Nobody is named in them.** What holds a correction is its source, not who noticed.
+**Nobody is named in them unless they ask.** What holds a correction is its source, not who noticed. Whoever wants to answer for having checked it signs with `by`, change by change, and the text says so: “Checked on 2026-12-29 by …”.
 
 **What the build refuses:** a change without a source or without a date, a passage that was edited after being sealed, a text its author has changed, and the same hidden or misleading orders that are refused in the text of others.
 

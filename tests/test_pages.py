@@ -153,7 +153,7 @@ class Site(unittest.TestCase):
         """The browser applies the amendments by itself. The seal says whether the result is the one that was reviewed."""
         entry, notes, where = "kit/SKILL.md", "kit/notes.md", "https://example.org/original"
         said = {"why": "It cost $& more than it said.", "source": "https://example.org/law", "checked": "2026-12-29"}
-        a = {"id": "x", "changes": [{"find": "| plazo | 10 días |", "put": "| plazo | $1 «20» días [*] |", **said}, {"find": "No añadas.", "put": "", **said}, {"file": notes, "find": "agosto", "put": "enero", **said}, said]}
+        a = {"id": "x", "changes": [{"find": "| plazo | 10 días |", "put": "| plazo | $1 «20» días [*] |", **said}, {"find": "No añadas.", "put": "", **said}, {"file": notes, "find": "agosto", "put": "enero", "by": "Eva Ruiz", **said}, said]}
         texts = {entry: "\ufeff---\nname: demo\n---\n\n# Título\n\nUno.\r\n\n| plazo | 10 días |\n\nNo añadas.\n", notes: "Cuenta agosto.\n"}
         want = {f: amendments.correct(a, entry, f, text, where) for f, text in texts.items()}
         seal = {f: hashlib.sha256(x.encode()).hexdigest() for f, x in want.items()}
