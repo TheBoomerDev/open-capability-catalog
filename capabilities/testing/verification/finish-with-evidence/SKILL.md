@@ -24,6 +24,7 @@ A successful write does not prove the deliverable works. Each claim needs its ow
 | The agent finished | Its diff and the tests, reviewed by you | Its success message |
 | Requirements are met | A point-by-point list | Everything green |
 | It is published | The remote shows that commit | The command gave no error |
+| The screen does it | One capture for each claim, reached as a person would: clicking and typing | A state set by hand, or the capture of a step that failed |
 
 ## Claims checked with code
 

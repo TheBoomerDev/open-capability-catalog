@@ -18,7 +18,7 @@ One call. Then a fixed flow. Then an agent with a loop. Then several. Go up only
 | **Loop** | When it goes on, what counts as progress and what stops it: turns, spend, time, repetition |
 | **Tools** | Few and not overlapping. Clear names, short paginated answers, errors that say what to do |
 | **Context** | The minimum fixed; the rest on demand. Large results to a file |
-| **State** | Event log outside the model, to resume after a crash |
+| **State** | Event log outside the model, to resume after a crash: `keep-agent-runs-going` |
 | **Permissions** | Who authorises each kind of effect. Outside the model |
 | **Isolation** | Files, network, credentials and processes. Credentials outside the box |
 | **Check** | A command the agent can run to know whether it is doing well |

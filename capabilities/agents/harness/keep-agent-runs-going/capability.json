@@ -1,0 +1,150 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "keep-agent-runs-going",
+ "version": "1.0.0",
+ "name": "Keep an agent's run going after a cut",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "durable-execution",
+  "resume",
+  "crash-recovery",
+  "harness",
+  "idempotency",
+  "lease"
+ ],
+ "related": [
+  "design-agent-harness",
+  "hand-off-and-resume",
+  "build-execution-kernel",
+  "temporal-developer",
+  "pdd-tla",
+  "stand-in-for-external-services"
+ ],
+ "sources": [
+  {
+   "name": "n8n-io/werk",
+   "url": "https://github.com/n8n-io/werk/blob/8b3ea9b9bcf42ab27e6dd9410091049b40d86fc2/docs/design/durable-threads.md",
+   "commit": "8b3ea9b9bcf42ab27e6dd9410091049b40d86fc2",
+   "path": "docs/design/durable-threads.md",
+   "license": "Apache-2.0",
+   "contributes": "One owner, an inbox, the call cut halfway, the limit of tries, killing at every save and taking each rule out"
+  },
+  {
+   "name": "Resume Means Resume (S. Khan, 2026)",
+   "url": "https://arxiv.org/abs/2608.03836",
+   "license": "Cited, nothing copied",
+   "contributes": "What frameworks do after a real kill, with their versions"
+  },
+  {
+   "name": "Measuring Session State Recovery for Crashed LLM Agents (Suneja et al., 2026)",
+   "url": "https://arxiv.org/abs/2612.00477",
+   "license": "Cited, nothing copied",
+   "contributes": "What starting again costs, and saving each result before handing it over"
+  },
+  {
+   "name": "How to do distributed locking (M. Kleppmann, 2016)",
+   "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+   "license": "Cited, nothing copied",
+   "contributes": "Whoever keeps the data checks the token of the owner"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Que un agente siga tras un corte",
+   "purpose": "Hace que la ejecución de un agente sobreviva a una caída, un reinicio, un portátil que se duerme o una conexión perdida, sin perder un mensaje ni hacer nada dos veces: qué guardar y cuándo, un solo dueño a la vez, un buzón para los demás, qué hacer con una acción cortada a la mitad, cuándo dejar de intentarlo, y cómo demostrarlo matando el proceso en cada paso. Para construir o revisar un arnés, un bot o un agente de larga duración del que alguien depende."
+  }
+ },
+ "family": {
+  "purpose": "Makes the run of an agent survive a crash, a restart, a sleeping laptop or a lost connection, without losing a message or doing anything twice: what to save and when, one owner at a time, an inbox for the rest, what to do with an action cut halfway, when to stop trying, and how to prove it by killing the process at every step. Use it to build or review a harness, a bot or a long-running agent that somebody depends on (durable execution, resume, checkpoint, crash recovery, idempotency, lease, fencing token).",
+  "inputs": [
+   "What the run does outside and who can go on with it",
+   "The code that runs the loop, or the framework and its version"
+  ],
+  "outputs": [
+   "What is saved, in which order, and what happens after each kind of cut",
+   "A check that kills the process at every point and passes"
+  ],
+  "exclusions": [
+   "Leaving a handoff for another session or person: use hand-off-and-resume",
+   "A workflow engine you already have: use its own skill, such as temporal-developer"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md",
+  "scripts/threads.py",
+  "scripts/cut_everywhere.py"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "determinism": {
+  "tools": [
+   {
+    "name": "cut everywhere",
+    "run": "python3 scripts/cut_everywhere.py",
+    "does": "kills the process at each point where it can be cut, goes on, and says what a person would notice; then takes each rule out",
+    "instead_of": "reasoning about which order of events breaks it",
+    "checks": "it ends with 0 faults with every rule and one for each rule taken out"
+   }
+  ],
+  "model_for": "how much of this the run needs, and what is outside and cannot be undone"
+ },
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` (3.9 or later, no packages) for the reference and its check."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "The check writes in a temporary folder and kills only the processes it starts."
+  ],
+  "stop_conditions": [
+   "The effect outside cannot be recognised or checked, and repeating it does harm: a person decides",
+   "A workflow engine already solves it"
+  ],
+  "prohibitions": [
+   "Promising “exactly once” for something outside that does not recognise a key",
+   "Running again by itself a call that was cut and may have taken effect"
+  ]
+ },
+ "evidence": {
+  "status": "partial",
+  "scope": "The reference was killed at each of its 20 points, and cut at each two of them, without a fault; and each of its six rules, taken out, gives one. It runs in every build. Its effect on the code an agent writes with this method has not been measured.",
+  "resources": [
+   "scripts/cut_everywhere.py"
+  ]
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "a reference to adapt",
+   "resolved_by": "scripts/threads.py"
+  },
+  {
+   "concept": "the proof",
+   "resolved_by": "scripts/cut_everywhere.py"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

@@ -10,4 +10,5 @@ The text is new. The sources contribute criterion; their wording has not been co
 | The author's experiments | Measurement of judges against deterministic checkers | Own |
 | [mercedes-benz/transforge](https://github.com/mercedes-benz/transforge/blob/3704629aebae93a81fca0749b78b88f9d72490e7/skills/verification-evidence/SKILL.md) | If the install fails before the scan, the scan was not run | EPL-2.0 |
 | [davidondrej/cloudroom](https://github.com/davidondrej/cloudroom/blob/7e0617837b030e991210b1b2b210bcdf81a3d929/skills/decisions/SKILL.md) | Listing only the decisions one is unsure of | Apache-2.0 |
+| [n8n-io/werk](https://github.com/n8n-io/werk/blob/8b3ea9b9bcf42ab27e6dd9410091049b40d86fc2/.agents/skills/verify-werk/SKILL.md) | A capture for each claim, reached by the path of the person | Apache-2.0 |
 | The author's review of this catalogue, 30 December 2026 | Two checks that disagree are both told | Own |
