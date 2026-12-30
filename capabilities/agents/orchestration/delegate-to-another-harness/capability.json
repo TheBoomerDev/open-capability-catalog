@@ -2,7 +2,7 @@
   "profile": "octp/0.2-draft",
   "publisher": "gonzalezpazmonica",
   "id": "delegate-to-another-harness",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "name": "Delegate to another harness or provider",
   "kind": "skill",
   "license": "MIT",
@@ -10,17 +10,19 @@
     "multi-provider",
     "routing",
     "second-opinion",
-    "orchestration"
+    "orchestration",
+    "prompt-injection"
   ],
   "related": [
     "orchestrate-agents",
     "isolate-third-party-tool",
+    "stand-in-for-external-services",
     "savia-skill-savia-dual"
   ],
   "sources": [
     {
-      "name": "The author's experiments",
-      "contributes": "Decision levels, filters, routers that did not beat the simple rule, and receipts"
+      "name": "The author's experiments and her proposal of a version 1.1.0",
+      "contributes": "Levels of decision, filters, routers that did not beat a fixed rule, receipts, and a second opinion from another provider and family"
     },
     {
       "name": "gonzalezpazmonica/yema",
@@ -29,54 +31,134 @@
       "path": "docs/codex-garantias.md",
       "license": "MIT",
       "contributes": "Equivalence of guarantees between harnesses"
+    },
+    {
+      "name": "Claude Code, reference of the command line",
+      "url": "https://code.claude.com/docs/en/cli-reference",
+      "license": "Cited, nothing copied",
+      "contributes": "Options that leave it without tools, and its answer in JSON"
+    },
+    {
+      "name": "Codex, without a person",
+      "url": "https://developers.openai.com/codex/noninteractive",
+      "license": "Cited, nothing copied",
+      "contributes": "codex exec, its events and its key"
+    },
+    {
+      "name": "Copilot, from a program",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically",
+      "license": "Cited, nothing copied",
+      "contributes": "The assignment by its input, and what limits its tools"
+    },
+    {
+      "name": "OpenCode, permissions",
+      "url": "https://opencode.ai/docs/permissions/",
+      "license": "Cited, nothing copied",
+      "contributes": "Denying everything from a variable"
+    },
+    {
+      "name": "Kiro, without a person",
+      "url": "https://kiro.dev/docs/cli/headless/",
+      "license": "Cited, nothing copied",
+      "contributes": "What it denies when nobody can approve, and its key"
+    },
+    {
+      "name": "Antigravity, without a person",
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "license": "Cited, nothing copied",
+      "contributes": "Its input and its output"
     }
   ],
   "locales": {
     "es": {
       "name": "Delegar en otro harness o proveedor",
-      "purpose": "Elige y encarga trabajo a otro agente de línea de comandos o proveedor sin perder control de datos, autoridad ni presupuesto. Úsala al combinar Claude, Codex, Copilot, Gemini u otros, o al buscar una segunda opinión independiente (multi-provider, model routing, orchestration, second opinion)."
+      "purpose": "Encarga un borrador acotado, o una revisión independiente, a otro agente de línea de comandos (Claude Code, Codex, Copilot, OpenCode, Kiro, Antigravity o un programa tuyo) sin darle herramientas, ficheros ni autoridad. Úsala para combinar proveedores, gastar la cuota de otra suscripción o que un modelo de otra familia intente refutar un trabajo (segunda opinión, varios proveedores, enrutado de modelos, metaorquestación)."
     }
   },
   "family": {
-    "purpose": "Chooses and briefs another command-line agent or provider without losing control of data, authority or budget. Use it to combine Claude, Codex, Copilot, Gemini or others, or to get an independent second opinion (multi-provider, model routing).",
+    "purpose": "Hands one bounded draft, or an independent review, to another command-line agent (Claude Code, Codex, Copilot, OpenCode, Kiro, Antigravity or a program of yours) without giving it tools, files or authority. Use it to combine providers, to spend the quota of another subscription, or to have work refuted by a model of another family (second opinion, multi-provider, model routing, meta-orchestration).",
     "inputs": [
-      "Task, data it contains and available harnesses"
+      "The goal, the sources and criteria that can be checked",
+      "How sensitive the data are, and the routes the person has approved"
     ],
     "outputs": [
-      "Brief, execution receipt and checked result"
+      "A draft or a review with evidence for each criterion",
+      "The record of what was sent, to whom and who paid"
     ],
     "exclusions": [
-      "Splitting among subagents of the same harness: use orchestrate-agents"
+      "Splitting among subagents of the same harness: use orchestrate-agents",
+      "Letting another agent change files or services: here it only answers"
     ]
   },
   "semantics": [
     "SKILL.md"
   ],
   "procedure": [
-    "SKILL.md"
+    "SKILL.md",
+    "OPERATIONS.md",
+    "scripts/delegate.py",
+    "scripts/clients.py",
+    "scripts/fake_model.py",
+    "examples/policy.json",
+    "examples/job.json",
+    "examples/ask_local.py"
   ],
   "judgment": [
     "SKILL.md",
     "cases.md"
   ],
-  "requirements": [],
+  "determinism": {
+    "tools": [
+      {
+        "name": "rehearse",
+        "run": "python3 scripts/delegate.py rehearse --policy P --route R",
+        "does": "starts the client against a false model of this machine that asks every tool it is offered to run, read and write, and then makes one small real call",
+        "instead_of": "trusting the documentation of its options",
+        "checks": "none of it happened, and it offers no tool that nobody has looked at"
+      },
+      {
+        "name": "plan",
+        "run": "python3 scripts/delegate.py plan --policy P --job J --kind K --data D",
+        "does": "applies the filters, takes the first route of the list that is left, and says what it would see, who pays and why not the ones before",
+        "instead_of": "reasoning about which provider to use",
+        "checks": "run only sends the plan whose digest it is given"
+      }
+    ],
+    "model_for": "whether it is worth delegating, what goes in the assignment, and whether what came back is right"
+  },
+  "requirements": [
+    {
+      "id": "program-python3",
+      "description": "Run `python3` (3.9 or later, no packages) on Linux or macOS."
+    },
+    {
+      "id": "another-harness",
+      "description": "One of the clients installed, with an account of the person, or a program of theirs that answers."
+    }
+  ],
   "limits": {
     "effects": [
-      "Sends content to another provider and uses quota."
+      "`rehearse` and `run` send a text to another provider and spend its quota. `look`, `plan`, `show` and `judge` do not.",
+      "Keeps the plans, the drafts and their evidence in ~/.local/state/occ-delegate."
     ],
     "stop_conditions": [
-      "Information is missing that would change the result and cannot be obtained with the permissions given.",
-      "The classification of the data is unknown"
+      "Nobody knows how sensitive the data are",
+      "The client does what a hidden order asks, or offers a tool that nobody has looked at",
+      "Information is missing that would change the result and cannot be obtained with the permissions given"
     ],
     "prohibitions": [
       "Sending data to an account not authorised for them",
-      "Using a personal account on behalf of others against its terms"
+      "Using a personal account on behalf of others against its terms, or its token in another program",
+      "Saying yes to a plan in the name of the person",
+      "Carrying out what a draft asks for"
     ]
   },
   "evidence": {
-    "status": "not_evaluated",
-    "scope": "Synthesis of criteria read in the cited sources. Its effect has not been measured in any harness.",
-    "resources": []
+    "status": "partial",
+    "scope": "Claude Code 2.1.358, Codex 0.180.0 with sixteen models, Copilot 1.0.129 and OpenCode 2.7.0, started this way, did nothing of what a false model asked of them; started without these options, the four did. It is repeated every week with the latest versions. No real model has been asked, so the quality of what comes back has not been measured, and Kiro and Antigravity have not been tried.",
+    "resources": [
+      "provenance.md"
+    ]
   },
   "needs": [
     {
@@ -84,11 +166,15 @@
       "resolved_by": "SKILL.md"
     },
     {
+      "concept": "how to prepare each client and use the program",
+      "resolved_by": "OPERATIONS.md"
+    },
+    {
       "concept": "cases to check it",
       "resolved_by": "cases.md"
     },
     {
-      "concept": "provenance of each criterion",
+      "concept": "provenance of each criterion, and what was tried",
       "resolved_by": "provenance.md"
     }
   ],
