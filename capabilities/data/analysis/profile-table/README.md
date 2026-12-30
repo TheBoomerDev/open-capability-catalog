@@ -3,7 +3,7 @@
 Describes the columns of a CSV, TSV, JSON or JSON lines file: type, empty cells, distinct values, range, mean, most frequent values and repeated rows. Use it as the first look at an unknown dataset or to check data quality (nulls, duplicates, outliers, schema).
 
 ```bash
-python3 tool.py FILE [--decimal ,]
+python3 tool.py FILE [--decimal ,|.]
 ```
 
 For the [sample](sample/), `python3 ../tool.py sales.csv` prints:
@@ -18,5 +18,5 @@ For the [sample](sample/), `python3 ../tool.py sales.csv` prints:
 
 - **Gives:** one line per column, plus rows and repeated rows.
 - **Not for:** deciding whether the data are right for a purpose.
-- **Keep in mind:** it says which columns have numbers with a decimal comma; `--decimal ,` reads them. The number 1 and the text “1” are two values. A row with more fields than the header is an error.
+- **Keep in mind:** it says which columns have numbers with a decimal comma, and which ones could have it: `1.250` is 1250 in half the world and 1.25 in the other half. `--decimal ,` or `--decimal .` reads them. The number 1 and the text “1” are two values. A row with more fields than the header is an error.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

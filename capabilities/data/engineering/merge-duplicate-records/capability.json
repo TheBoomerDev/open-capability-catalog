@@ -1,0 +1,120 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "merge-duplicate-records",
+ "version": "1.0.0",
+ "name": "Join repeated records without confusing anybody",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "deduplication",
+  "entity-resolution",
+  "golden-record",
+  "master-data",
+  "record-linkage",
+  "customers"
+ ],
+ "related": [
+  "match-records",
+  "profile-table",
+  "query-table",
+  "privacy-record-linkage",
+  "cx-customer-identity-resolution"
+ ],
+ "sources": [
+  {
+   "name": "Quality assessment in data linkage (Government of the United Kingdom, 2020)",
+   "url": "https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage",
+   "contributes": "Known pairs of both kinds, unions that cannot be, comparing the joined with the rest, and the limit of a review",
+   "license": "Open Government Licence v3.0; cited, nothing copied"
+  },
+  {
+   "name": "moj-analytical-services/splink",
+   "url": "https://github.com/moj-analytical-services/splink/tree/0f7d6296c8d6678675f9d25cabd5d194476159b8",
+   "commit": "0f7d6296c8d6678675f9d25cabd5d194476159b8",
+   "contributes": "A model that learns its weights from the file itself, and the way for large data",
+   "license": "MIT"
+  },
+  {
+   "name": "Types of processing that require an impact assessment (Spanish Data Protection Agency, 2019)",
+   "url": "https://www.aepd.es/documento/listas-dpia-es-35-4.pdf",
+   "contributes": "Crossing records of different purposes or controllers counts as one criterion of two",
+   "license": "Cited, nothing copied"
+  },
+  {
+   "name": "Regulation (EU) 2016/679",
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+   "contributes": "Purpose, accuracy, objection, erasure and impact assessment",
+   "license": "Cited, nothing copied"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Unir fichas repetidas sin confundir a nadie",
+   "purpose": "Une las fichas repetidas de una persona, empresa o producto, o dos listas sin identificador común, sin confundir a nadie con otro y de forma que cada unión se pueda deshacer: qué cuenta como la misma, cuánta seguridad pedir según el daño de cada error, quién mira las dudosas, qué dato se queda y si se pueden cruzar los datos. Para limpiar un fichero de clientes, pacientes, socios o proveedores, o juntar dos sistemas."
+  }
+ },
+ "family": {
+  "purpose": "Joins the repeated records of a person, firm or product, or two lists with no common identifier, so that nobody is confused with somebody else and every union can be undone: what counts as the same, how sure to be by the harm of each error, who sees the doubtful ones, which value stays, and whether the data may be crossed. Use it to clean a file of customers, patients, members or suppliers, or to join two systems (deduplication, entity resolution, golden record, master data, record linkage).",
+  "inputs": [
+   "The files, what they are for and who answers for them",
+   "Which fields tell one from another and which are shared by those who live or work together"
+  ],
+  "outputs": [
+   "A table from each record to its person that can be undone, with the rule for each field",
+   "How many were joined, seen by a person and left out, and the errors found in a sample"
+  ],
+  "exclusions": [
+   "Finding the pairs: match-records does it",
+   "Crossing data between organisations that may not show them to each other: privacy-record-linkage"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Changes the records that others use, if the union is applied"
+  ],
+  "stop_conditions": [
+   "Nobody can say what the crossing is for or on what basis",
+   "A union of patients, debts or sanctions that no person has seen",
+   "There is no way to undo it"
+  ],
+  "prohibitions": [
+   "Deleting the originals",
+   "Giving the records to a model for it to decide who is who"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "Synthesis of criteria read in the cited sources and of the tests of match-records. Its effect has not been measured in any harness.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each criterion",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

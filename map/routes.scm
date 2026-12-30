@@ -179,6 +179,10 @@ query-table: total by month from a csv, join two csv files, sql over a spreadshe
 profile-table: what is in this csv, empty cells and duplicates in a dataset, column types; qué hay en este csv, celdas vacías y duplicados, tipos de las columnas
 compare-json: differences between two json files, what changed in this configuration; diferencias entre dos json, qué ha cambiado en esta configuración
 
+# data/engineering
+match-records: who is repeated in this list, find duplicate customers in a csv, join two lists without a common id, same person with a typo in the name; quién está repetido en esta lista, buscar clientes duplicados en un csv, cruzar dos listas sin un identificador común, la misma persona con una errata en el nombre
+merge-duplicate-records: merge duplicate customers, one record per patient, which address do I keep, join the customer files of two companies; unificar clientes duplicados, una sola ficha por paciente, con qué dirección me quedo, juntar los clientes de dos empresas
+
 # operations/kubernetes
 operate-kubernetes: pod does not start, crashloopbackoff, upgrade cluster, eks, aks, gke, networkpolicy, the container restarts all the time; pod no arranca, crashloopbackoff, actualizar clúster, eks, aks, gke, networkpolicy, el contenedor se reinicia continuamente
 

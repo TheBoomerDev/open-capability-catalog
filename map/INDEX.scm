@@ -1,12 +1,12 @@
 # Capability map
-> b251c9cccc25 | 11693 Capabilities | next: map/<domain>.scm
+> 2375d7e04eb3 | 11695 Capabilities | next: map/<domain>.scm
 
 software (851) — Write, change, review or understand code
 testing (392) — Decide what to test, write tests or judge a test suite
 delivery (402) — Define what to build, plan it and follow it up
 agents (573) — Design, direct, limit or evaluate agents
 ai (595) — Train, serve, compare or apply models
-data (238) — Move, query, analyse or show data
+data (240) — Move, query, analyse or show data
 operations (539) — Deploy, observe, connect or recover systems
 cloud (309) — The request names a cloud or one of its services
 security (742) — Prevent, find or respond to security problems
