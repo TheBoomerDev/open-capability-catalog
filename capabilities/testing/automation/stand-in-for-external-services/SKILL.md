@@ -38,6 +38,12 @@ Check the **result an outsider would see**: charges, messages, state. Not which 
 
 The double copies what the service was on one date. Write that down, together with the version of the contract. Every so often run a handful of the same tests against the real test environment; if they differ, the double is the one that is wrong.
 
-## 5. Say what it does not prove
+## 5. A model is an outside service too
+
+An application with agents is tested with a model that plays written turns: what it has to receive, what it says or which tool it calls. It costs nothing and always does the same. If it receives something else, or the turns run out, the test fails there and says so.
+
+Write also its failures: too many requests, an error, a silence, an answer cut halfway. This proves your program, not the judgement of the model: for that, `evaluate-agents`.
+
+## 6. Say what it does not prove
 
 Login pages, fraud, extra verification, certificates, real quotas and times. That needs a short test in the provider's environment. State it with the result: “passes with doubles” is not “works with the provider”.
