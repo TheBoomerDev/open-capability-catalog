@@ -239,7 +239,7 @@ def slate(job, avoid, seen, said=None, field=()):
 
     It decides alone only when two signals that do not look at each other, the words and the meaning, put the same one
     first, well ahead of the next. On the checked-in goal benchmark (20 goals, 55 labelled jobs; run
-    `python tools/evaluate_goals.py`), it decided alone on 12 and the first candidate was correct in all 12.
+    `python tests/evaluate_goals.py`), it decided alone on 12 and the first candidate was correct in all 12.
     It deferred on 43; the first candidate was correct in 21, and a correct one was in the slate in 44
     of 55 jobs. The earlier 493-request figure has no matching checked-in split or evaluator, so it is
     omitted. There, whoever reads the task chooses: a line per candidate costs less than loading a
