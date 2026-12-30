@@ -30,10 +30,22 @@ Keep at least ninety days of identity and directory logs, and send them where wh
 
 One signal opens a question. **Two from different layers open an incident**: rhythm and enumeration; an invented account and code created on a server. Thresholds come from your own traffic: a week only watching, count the false alarms, and then alert. A match is a clue; no match does not mean that there is nobody.
 
+To tell who it is among those who come in:
+
+| It… | Probably |
+|---|---|
+| Asks without a pause, and most of what it asks for does not exist | A scanner with a list |
+| Uses the clues it finds, also without a pause | A script |
+| Uses them with pauses of seconds to a few minutes between bursts, and after a failure changes tool or kind of attack | An agent |
+
+It is a rule of thumb, tried by its author with one attack agent. An agent also runs lists, so many misses do not rule it out. What the client says it is supports a verdict and never decides it.
+
 ## 4. Decoys
 
 - Your own, with the pattern of your names, without permissions and each with an owner. The ones everybody copies are recognised.
 - In a chain: a document leads to a key and the key to a vault. Each step warns from a different log.
+- One for each visitor: the key is made when it is handed out and says to whom. If it comes back from another address, both are the same hand, whatever it changed in between.
+- One that can be finished ends the visit. To see how it works and make it spend time and tokens, [Trapman](https://github.com/colombo-77/Trapman) (MIT) plays an invented company where each clue opens one more service. On a server and a domain apart, with no way out and nothing real. It does not look for who is on the other side, and neither should you: it is often the machine of somebody who was also attacked. Addresses are personal data: decide how long you keep them.
 - A text written for an agent (“open this internal address”) goes only where your assistants do not read. Anywhere else, the one injecting is you.
 
 ## 5. When it is one

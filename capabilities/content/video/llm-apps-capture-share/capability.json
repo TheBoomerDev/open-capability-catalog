@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-capture-share",
+ "version": "1.0.0",
+ "name": "capture-share",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "4082f608ab28736d6be3fb695fdc1b3ad1befd84",
+  "path": "plugins/open-capture/skills/capture-share/SKILL.md"
+ },
+ "family": {
+  "purpose": "Uploads approved demo videos or screenshots and formats single-item or Before/After Markdown for GitHub pull requests and GitLab merge requests. Use this skill after a user has reviewed and approved a local open-capture draft.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/open-capture/skills/capture-share/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/open-capture/skills/capture-share/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/open-capture/skills/capture-share/SKILL.md",
+  "plugins/open-capture/skills/capture-share/references/github.md",
+  "plugins/open-capture/skills/capture-share/references/gitlab.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-gitlab-token",
+   "description": "Environment variable `GITLAB_TOKEN`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It uploads to the pull request: only after the person has seen the draft and said yes."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/open-capture/skills/capture-share/SKILL.md"
+  },
+  {
+   "concept": "env-gitlab-token",
+   "resolved_by": "requirement:env-gitlab-token"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/open-capture/skills/capture-share/SKILL.md"
+ },
+ "related": [
+  "llm-apps-capture-edit"
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "gonzalezpazmonica",
+ "id": "keep-a-dnn-site",
+ "version": "1.0.0",
+ "name": "Keep, upgrade and extend a DNN site",
+ "kind": "skill",
+ "license": "MIT",
+ "tags": [
+  "dnn",
+  "dotnetnuke",
+  "cms",
+  "dotnet-framework",
+  "upgrade",
+  "telerik",
+  "web-api"
+ ],
+ "related": [
+  "migrate-and-retire",
+  "compare-page-signals",
+  "respond-and-learn-from-incidents",
+  "review-security"
+ ],
+ "sources": [
+  {
+   "name": "dnnsoftware/Dnn.Platform",
+   "url": "https://github.com/dnnsoftware/Dnn.Platform/tree/74c269c83ccff16af1c71b90119b88d2fdc470d1",
+   "commit": "74c269c83ccff16af1c71b90119b88d2fdc470d1",
+   "path": "DNN Platform",
+   "license": "MIT",
+   "contributes": "What the code does: default permission of an action, what each attribute checks, versions, logs and what is going to be removed"
+  },
+  {
+   "name": "DNNCommunity/DNNDocs",
+   "url": "https://github.com/DNNCommunity/DNNDocs/tree/5622becafcbf893659abe6b094a2752a044af9e9",
+   "commit": "5622becafcbf893659abe6b094a2752a044af9e9",
+   "path": "content/getting-started/setup",
+   "license": "MIT",
+   "contributes": "The path of the upgrade, how it is done before and after 10.2.0, requirements and Telerik"
+  },
+  {
+   "name": "Security advisories of DNN",
+   "url": "https://github.com/dnnsoftware/Dnn.Platform/security/advisories",
+   "license": "Cited, nothing copied",
+   "contributes": "Which versions correct what"
+  },
+  {
+   "name": "CISA, known exploited vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2017-9822",
+   "license": "Cited, nothing copied",
+   "contributes": "Which holes are being used"
+  }
+ ],
+ "locales": {
+  "es": {
+   "name": "Mantener, actualizar y ampliar un sitio DNN",
+   "purpose": "Mantiene, actualiza y amplía una web hecha con DNN (DotNetNuke), el gestor de contenidos de .NET: dice lo expuesta que está una versión antigua, planifica la actualización salto a salto con marcha atrás, encuentra los módulos que se van a romper, y escribe módulos y acciones de Web API que solo hacen lo que su usuario puede. Para un DNN viejo, antes de pasar a DNN 10, o para escribir o revisar un módulo (DotNetNuke, Telerik, SqlDataProvider, DnnApiController)."
+  }
+ },
+ "family": {
+  "purpose": "Keeps, upgrades and extends a website made with DNN (DotNetNuke), the .NET content manager: says how exposed an old version is, plans the upgrade hop by hop with a way back, finds the modules that will break, and writes modules and Web API actions that only do what their user may. Use it with an old DNN site, before going to DNN 10, or to write or review a DNN module (DotNetNuke, Telerik, SqlDataProvider, DnnApiController).",
+  "inputs": [
+   "The version of the site, its modules and whether it is on the Internet",
+   "The code of your own modules, if there are any"
+  ],
+  "outputs": [
+   "How exposed it is today, and what to do first",
+   "The hops of the upgrade, with what each one needs and how to go back",
+   "The modules that will break and what to correct in yours"
+  ],
+  "exclusions": [
+   "Another .NET content manager",
+   "Moving the site to something else: use migrate-and-retire"
+  ]
+ },
+ "semantics": [
+  "SKILL.md"
+ ],
+ "procedure": [
+  "SKILL.md"
+ ],
+ "judgment": [
+  "SKILL.md",
+  "cases.md"
+ ],
+ "determinism": {
+  "tools": [
+   {
+    "name": "find what uses Telerik",
+    "run": "grep -l Telerik bin/*.dll",
+    "does": "lists the assemblies that name Telerik, which are the modules that stop working in DNN 10",
+    "instead_of": "asking each maker or trying the modules one by one",
+    "checks": "after taking it out, it only lists files that are no longer in use"
+   },
+   {
+    "name": "compile against the new version",
+    "run": "dotnet add package DotNetNuke.Core --version <target> && dotnet build",
+    "does": "makes the compiler name each call that is going away, with its replacement and the version in which it goes",
+    "instead_of": "reading the code looking for old calls",
+    "checks": "it builds without obsolete warnings, or with the ones you accept written down"
+   }
+  ],
+  "model_for": "what to do with a site that may have been broken into, which modules are worth keeping, and whether to stay or leave"
+ },
+ "requirements": [
+  {
+   "id": "a-windows-copy",
+   "description": "A copy of the site on Windows with IIS and SQL Server, to rehearse each hop."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "It guides changes in a live site: each hop rewrites its files and its database."
+  ],
+  "stop_conditions": [
+   "There is no backup of files and database of the same moment that has been restored once",
+   "The site may have been broken into and nobody has looked",
+   "A module that is needed has no version for the next hop"
+  ],
+  "prohibitions": [
+   "Upgrading in production what has not been rehearsed on a copy",
+   "Attacking the site to see whether it is vulnerable",
+   "Starting a copy that can write to real people"
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "scope": "The facts were checked in the code of DNN 10.5.0 and in its documentation. No site has been upgraded with this method.",
+  "resources": []
+ },
+ "needs": [
+  {
+   "concept": "procedure and criterion",
+   "resolved_by": "SKILL.md"
+  },
+  {
+   "concept": "cases to check it",
+   "resolved_by": "cases.md"
+  },
+  {
+   "concept": "provenance of each fact",
+   "resolved_by": "provenance.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "SKILL.md",
+  "cognitive": "SKILL.md"
+ }
+}

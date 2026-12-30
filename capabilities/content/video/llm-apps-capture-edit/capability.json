@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-capture-edit",
+ "version": "1.0.0",
+ "name": "capture-edit",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "4082f608ab28736d6be3fb695fdc1b3ad1befd84",
+  "path": "plugins/open-capture/skills/capture-edit/SKILL.md"
+ },
+ "family": {
+  "purpose": "Turns a raw screen or browser recording into a review-ready demo video using a declarative Screenplay v1 JSON file with smooth camera zoom, speedups, concise captions, highlights, two-pass privacy redactions, and cover frame selection. Use this skill after recording raw footage to inspect, edit, validate, render, and visually review a demo video.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/open-capture/skills/capture-edit/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/open-capture/skills/capture-edit/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/open-capture/skills/capture-edit/SKILL.md",
+  "plugins/open-capture/skills/capture-edit/references/screenplay-contract.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs the program open-capture, from the same repository (`plugins/open-capture`, then `npm link`), with Node 22 or later and ffmpeg."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/open-capture/skills/capture-edit/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/open-capture/skills/capture-edit/SKILL.md"
+ },
+ "related": [
+  "llm-apps-capture-share"
+ ]
+}

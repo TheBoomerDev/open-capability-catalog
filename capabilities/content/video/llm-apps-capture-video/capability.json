@@ -1,0 +1,67 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-capture-video",
+ "version": "1.0.0",
+ "name": "capture-video",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "4082f608ab28736d6be3fb695fdc1b3ad1befd84",
+  "path": "plugins/open-capture/skills/capture-video/SKILL.md"
+ },
+ "family": {
+  "purpose": "Records raw demo footage from a desktop display/window or an automated Chromium browser session, capturing synchronized pointer and keyboard timing for screenplay editing. Use this skill when recording a feature walkthrough, bug reproduction, or interactive UI flow with open-capture.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/open-capture/skills/capture-video/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/open-capture/skills/capture-video/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/open-capture/skills/capture-video/SKILL.md",
+  "plugins/open-capture/skills/capture-video/references/action-timing.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "It needs the program open-capture, from the same repository (`plugins/open-capture`, then `npm link`), with Node 22 or later and ffmpeg. It records the screen: close first what nobody should see."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/open-capture/skills/capture-video/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/open-capture/skills/capture-video/SKILL.md"
+ },
+ "related": [
+  "llm-apps-capture-edit"
+ ]
+}

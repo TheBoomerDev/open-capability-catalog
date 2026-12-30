@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "Shubhamsaboo",
+ "id": "llm-apps-capture-plan",
+ "version": "1.0.0",
+ "name": "capture-plan",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+  "commit": "4082f608ab28736d6be3fb695fdc1b3ad1befd84",
+  "path": "plugins/open-capture/skills/capture-plan/SKILL.md"
+ },
+ "family": {
+  "purpose": "Creates a concise, text-only 3-step demo shot list before any recording or screenshot begins. Use this skill when the user wants to plan a PR demo, choose between a video and a screenshot, check for sensitive data on screen, or outline what a visual demo should prove.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "plugins/open-capture/skills/capture-plan/SKILL.md"
+ ],
+ "procedure": [
+  "plugins/open-capture/skills/capture-plan/SKILL.md"
+ ],
+ "judgment": [
+  "plugins/open-capture/skills/capture-plan/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "plugins/open-capture/skills/capture-plan/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "plugins/open-capture/skills/capture-plan/SKILL.md"
+ },
+ "related": [
+  "llm-apps-capture-edit",
+  "llm-apps-capture-screenshot",
+  "llm-apps-capture-share",
+  "llm-apps-capture-video"
+ ]
+}
