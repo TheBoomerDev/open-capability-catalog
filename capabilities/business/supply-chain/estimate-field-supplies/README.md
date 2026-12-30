@@ -21,5 +21,5 @@ The rates are yours: heat, effort, altitude and illness raise the water. Contain
 
 - **Gives:** totals with reserve, weight, loads and quantity per resupply.
 - **Not for:** deciding the rates: those come from your tables, the heat and the effort.
-- **Keep in mind:** the rates are yours. Those in the sample are an example, not a recommendation.
+- **Keep in mind:** the rates are yours. Those in the sample are an example, not a recommendation. Quantities are rounded up to whole units: half a kit is one kit.
 - It only reads and uses no network. `python3 tool.py --help` lists its options.

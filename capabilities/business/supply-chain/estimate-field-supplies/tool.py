@@ -36,6 +36,8 @@ def main():
         if [n for n in ("item", "rate", "unit", "by") if n not in (rows.fieldnames or [])]:
             raise ValueError("the columns are item, rate, unit and by")
         lines = []
+        # Rounded up, so that half a kit is one kit and not none; round() first, so that 3.0000000000000004 is 3.
+        up = lambda q: math.ceil(round(q, 6))
         for r in rows:
             where, by = f"line {rows.line_num}", (r["by"] or "").strip().lower()
             if by not in BY:
@@ -45,7 +47,7 @@ def main():
             times = lambda days: {"person-day": a.people * days, "person": a.people, "vehicle-km": km, "day": days, "once": 1}[by]
             rate = number(r["rate"] or "", where)
             weight = number(r["kg"], where) if (r.get("kg") or "").strip() else None
-            lines.append((r["item"], rate * times(a.days + reserve), r["unit"], weight, rate * times(a.resupply) if a.resupply and "day" in by else None))
+            lines.append((r["item"], up(rate * times(a.days + reserve)), r["unit"], weight, up(rate * times(a.resupply)) if a.resupply and "day" in by else None))
         if not lines:
             raise ValueError("there are no items")
     except (OSError, ValueError, csv.Error) as e:

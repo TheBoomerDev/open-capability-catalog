@@ -97,7 +97,8 @@ def main():
     a.add_argument("--fiscal", type=int, default=1, choices=range(1, 13), metavar="MONTH", help="month the business year begins (1)")
     a = a.parse_args()
     try:
-        zone = ZoneInfo(a.zone)
+        # UTC needs no time zone database, which Python on Windows does not bring.
+        zone = dt.timezone.utc if a.zone == "UTC" else ZoneInfo(a.zone)
         today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(zone).date()
         start, end, how = resolve(a.window, today, 6 if a.week_starts == "sunday" else 0, a.fiscal)
     except (ValueError, OSError, KeyError, OverflowError) as e:

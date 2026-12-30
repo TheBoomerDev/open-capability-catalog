@@ -11,7 +11,7 @@ def main():
     p.add_argument("start", help="YYYY-MM-DD")
     p.add_argument("end", help="YYYY-MM-DD, or a number of working days")
     p.add_argument("--off", nargs="+", default=[], help="holidays, YYYY-MM-DD")
-    p.add_argument("--off-file", help="text file with holidays; other text is ignored")
+    p.add_argument("--off-file", help="text file with holidays, YYYY-MM-DD; other text is ignored, but dates only in another order are an error")
     # A negative number of days is a value, not an option.
     p._negative_number_matcher = re.compile(r"-\d+$")
     a = p.parse_args()
@@ -19,7 +19,12 @@ def main():
         listed = list(a.off)
         if a.off_file:
             with open(a.off_file, encoding="utf-8") as f:
-                listed += re.findall(r"\b\d{4}-\d\d-\d\d\b", f.read())
+                text = f.read()
+            found = re.findall(r"\b\d{4}-\d\d-\d\d\b", text)
+            # A file written in another order would give no holiday without a word, and the count would look right.
+            if not found and (other := re.search(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{4}\b", text)):
+                raise ValueError(f"{a.off_file}: “{other[0]}” is not YYYY-MM-DD; write the holidays as YYYY-MM-DD")
+            listed += found
         off, start = {date.fromisoformat(d) for d in listed}, date.fromisoformat(a.start)
         works = lambda d: d.weekday() < 5 and d not in off
         if re.fullmatch(r"-?\d+", a.end):
