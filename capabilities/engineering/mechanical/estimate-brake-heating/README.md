@@ -3,7 +3,7 @@
 Estimates the average temperature of a brake disc after one stop and after a series, from mass, speed, share of the axle and mass of the disc, and says at which stop it passes a limit. Use it for repeated stops, fade test, descent or sizing a disc (thermal load, kinetic energy).
 
 ```bash
-python3 tool.py --mass KG --from KMH --axle-share S --disc KG [--stops N --every S --cooling W/K] [--limit C]
+python3 tool.py --mass KG --from KMH --axle-share S --disc KG [--stops N --every S --cooling S] [--limit C]
 ```
 
 For example, `python3 tool.py --mass 1800 --from 100 --axle-share .7 --disc 7 --stops 10 --every 45 --cooling 400 --limit 500` prints:

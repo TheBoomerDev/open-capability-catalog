@@ -367,11 +367,44 @@ class Tests(unittest.TestCase):
         self.assertIn("0.1234567890123456789 -> 0.1234567890123456790", out)
 
     def test_every_agent_is_governed_the_same(self):
-        for path in (".claude/settings.json", ".codex/config.toml", ".gemini/settings.json", "GEMINI.md", ".vscode/mcp.json", "opencode.json"):
+        for path in (".claude/settings.json", ".codex/config.toml", ".gemini/settings.json", "GEMINI.md", ".vscode/mcp.json", "opencode.json",
+                     ".claude/skills/x/SKILL.md", ".claude/agents/reviewer.md", ".claude/commands/x.md"):
             self.assertIn("risk: critical", self.run_tool("classify-change-risk", path)[1], path)
         self.assertIn("risk: medium", self.run_tool("classify-change-risk", "app/config.toml")[1])
         self.assertIn("rule of this project", self.run_tool("classify-change-risk", "app/config.toml", "--rule", "critical:app/*.toml")[1])
         self.assertEqual(self.run_tool("classify-change-risk", "a.py", "--rule", "huge:a.py")[0], 2)
+
+    def test_a_claim_is_kept_by_its_figure_and_sulphites_are_not_guessed(self):
+        box = self.sample("calculate-nutrition-label")
+        label = lambda *a: self.run_tool("calculate-nutrition-label", "recipe.csv", "specs.csv", *a, cwd=box)[1]
+        self.assertIn("reached, at most 0.90 g", label("--compare", "salt=1.2"))  # 1.2 × 0.75, not 0.89
+        self.assertIn("no more energy than the reference: not checked", label("--compare", "sugars=8"))
+        specs = (box / "specs.csv").read_text("utf-8")
+        (box / "specs.csv").write_text(specs.replace("5,mg,0\n", "5,mg,\n"), "utf-8")
+        self.assertIn("sulphites: no figure for tomato", label())
+        (box / "specs.csv").write_text("\n".join(r.rsplit(",", 1)[0] for r in specs.splitlines()) + "\n", "utf-8")
+        self.assertNotIn("sulphites", label())  # without the column, sulphites are not looked at
+
+    def test_half_a_kit_is_one_kit(self):
+        self.write(r__csv="item,rate,unit,by,kg\nfirst aid kits,0.02,kit,person,4\nsoap,0.1,bar,person,0.1\n")
+        out = self.run_tool("estimate-field-supplies", "r.csv", "--people", "25", "--days", "1")[1]
+        self.assertIn("first aid kits: 1 kit, 4 kg", out)
+        self.assertIn("soap: 3 bar", self.run_tool("estimate-field-supplies", "r.csv", "--people", "30", "--days", "1")[1])
+
+    def test_holidays_in_another_order_are_not_skipped(self):
+        self.write(off__txt="25/12/2026\n01/01/2027\n", iso__txt="# updated 01/12/2026\n2026-12-25\n2027-01-01\n2027-01-06\n", empty__txt="",
+                   span__txt="2026-12-24/2026-12-26\n2027-01-01\n")
+        days = lambda name: self.run_tool("count-working-days", "2026-12-21", "2027-01-08", "--off-file", name)
+        code, out = days("off.txt")
+        self.assertEqual(code, 1)
+        self.assertIn("“25/12/2026” is not YYYY-MM-DD", out)
+        self.assertEqual(days("iso.txt"), (0, "12 working days in 19 days: 4 at weekends, 3 holidays\n"))
+        self.assertEqual(days("empty.txt")[0], 0)
+        self.assertEqual(days("span.txt")[0], 0)  # its ISO dates are read; nothing is taken for d/m/yyyy
+
+    def test_utc_needs_no_time_zone_database(self):
+        out = self.run_tool("resolve-time-window", "el trimestre pasado", "--today", "2026-12-27")[1]
+        self.assertIn(">= 2026-07-01T00:00:00+00:00 and < 2026-10-01T00:00:00+00:00", out)
 
     def test_underlined_headings_are_headings(self):
         self.write(a__md="First part\n===========\n\nSecond\n------\n\n[one](#first-part) [two](#second) [no](#third)\n\n- item\n---\n")

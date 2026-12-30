@@ -16,7 +16,7 @@ ADVICE = {
 # Whole words of the path, so that `author` is not `auth`. The first rule that fits gives the reason.
 RULES = [
     ("critical", "decides what runs or who may do it", r"(^|/)(\.github/workflows|\.circleci|\.gitlab-ci\.yml|azure-pipelines[^/]*|jenkinsfile|codeowners)(/|$)"),
-    ("critical", "instructions, permissions or hooks of an agent", r"(^|/)(claude\.md|agents\.md|gemini\.md|\.cursorrules|\.claude/(settings[^/]*\.json|hooks/.*)|\.codex/.*|\.gemini/(settings\.json|hooks/.*)|\.mcp\.json|\.(cursor|vscode)/mcp\.json|\.cursor/(rules/.*|hooks\.json)|opencode\.jsonc?|\.github/copilot-instructions\.md)$"),
+    ("critical", "instructions, permissions or hooks of an agent", r"(^|/)(claude\.md|agents\.md|gemini\.md|\.cursorrules|\.claude/(settings[^/]*\.json|(hooks|skills|agents|commands)/.*)|\.codex/.*|\.gemini/(settings\.json|hooks/.*)|\.mcp\.json|\.(cursor|vscode)/mcp\.json|\.cursor/(rules/.*|hooks\.json)|opencode\.jsonc?|\.github/copilot-instructions\.md)$"),
     ("critical", "infrastructure", r"\.(tf|tfvars|bicep)$|(^|/)(terraform|infra|infrastructure|k8s|kubernetes|helm|charts)/"),
     ("critical", "production", r"(^|[/._-])(prod|production)([/._-]|$)"),
     ("high", "a secret or a key", r"(^|/)\.env(\.|$)|\.(pem|key|pfx|p12)$|(^|[/._-])(secrets?|credentials?)([/._-]|$)"),
