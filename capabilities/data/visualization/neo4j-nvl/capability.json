@@ -1,0 +1,91 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-nvl",
+ "version": "1.0.0",
+ "name": "neo4j-nvl",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-nvl-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Neo4j Visualization Library (NVL) — framework-agnostic graph rendering for the browser. Covers @neo4j-nvl/base (NVL class, nodes/relationships, Canvas vs WebGL renderer), @neo4j-nvl/interaction-handlers (zoom, pan, drag, click, hover, box/lasso select, keyboard) and @neo4j-nvl/react (InteractiveNvlWrapper, BasicNvlWrapper, StaticPictureWrapper). Use when rendering a Neo4j graph in a browser, feeding driver results through nvlResultTransformer, choosing Canvas vs WebGL, clustering or laying out nodes, wiring node/relationship/cluster interactions, or embedding NVL in React, Vite or vanilla JS apps. Does NOT handle Cypher authoring — use neo4j-cypher-skill. Does NOT handle driver lifecycle, sessions or executeQuery setup — use neo4j-driver-javascript-skill. Does NOT handle the pre-styled GraphVisualization embed — use @neo4j-ndl/react.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-nvl-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-nvl-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-nvl-skill/SKILL.md",
+  "neo4j-nvl-skill/references/api/base/classes/NVL.md",
+  "neo4j-nvl-skill/references/api/base/functions/getZoomTargetForNodePositions.md",
+  "neo4j-nvl-skill/references/api/base/index.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/CircularOptions.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/ClusteringOptions.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/ExternalCallbacks.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/ForceDirectedOptions.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/HierarchicalOptions.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/HitTargetCluster.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/HitTargetNode.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/HitTargetRelationship.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/Node.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/NvlMouseEvent.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/NvlOptions.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/NvlWindow.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/Point.md",
+  "neo4j-nvl-skill/references/api/base/interfaces/Relationship.md",
+  "neo4j-nvl-skill/references/api/base/type-aliases/CanvasRendererType.md",
+  "neo4j-nvl-skill/references/api/base/type-aliases/Cluster.md",
+  "neo4j-nvl-skill/references/api/base/type-aliases/ClusterByFn.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "@neo4j-nvl packages 2.x; React 19 for @neo4j-nvl/react; browsers with Canvas2D and WebGL2"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-nvl-skill/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-nvl-skill/SKILL.md"
+ }
+}

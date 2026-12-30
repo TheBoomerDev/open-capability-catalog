@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confluentinc",
+ "id": "confluent-msk-migration",
+ "version": "1.0.0",
+ "name": "msk-migration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confluentinc/agent-skills",
+  "commit": "e127e024075414d3dcf06a33f5dfd9306d99ca98",
+  "path": "skills/msk-migration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use this skill to assess and plan a migration from AWS MSK (Managed Streaming for Apache Kafka) to Confluent Cloud. Triggers on user intent like \"migrate MSK to Confluent Cloud\", \"move off MSK\", \"MSK to CC cutover\", \"Zero-Cut migration from MSK\", \"kcp scan my MSK\", or any discussion of MSK-to-CC assessment, planning, cluster sizing, Cluster Linking setup, Gateway-based switchover, or post-cutover validation. Do NOT trigger for non-MSK Kafka sources (open-source Kafka, Aiven, Confluent Platform, Redpanda) — this skill is MSK-only. Do NOT trigger for greenfield Confluent Cloud projects with no existing Kafka source. Do NOT trigger for general Kafka programming questions (producer/consumer code, Kafka Streams) unrelated to migration.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT trigger for non-MSK Kafka sources (open-source Kafka, Aiven, Confluent Platform, Redpanda) — this skill is MSK-only.",
+   "Do NOT trigger for greenfield Confluent Cloud projects with no existing Kafka source.",
+   "Do NOT trigger for general Kafka programming questions (producer/consumer code, Kafka Streams) unrelated to migration."
+  ]
+ },
+ "semantics": [
+  "skills/msk-migration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/msk-migration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/msk-migration/SKILL.md",
+  "skills/msk-migration/references/assess.md",
+  "skills/msk-migration/references/kcp-commands.md",
+  "skills/msk-migration/references/mcp-integration.md",
+  "skills/msk-migration/references/plan.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/msk-migration/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/msk-migration/SKILL.md"
+ }
+}

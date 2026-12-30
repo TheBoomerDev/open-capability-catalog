@@ -1,0 +1,77 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mongodb",
+ "id": "mongodb-search-and-ai",
+ "version": "1.0.0",
+ "name": "mongodb-search-and-ai",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mongodb/agent-skills",
+  "commit": "8ac2ad547e92e29c2c4e4ceb692088a214e14967",
+  "path": "skills/mongodb-search-and-ai/SKILL.md"
+ },
+ "family": {
+  "purpose": "Covers everything about search in MongoDB: Atlas Search (full-text), Vector Search (semantic), and Hybrid Search. Use this skill for ANY question about MongoDB search, including open-ended and explanatory ones asked before the user has any data or use case — 'how does search work in MongoDB?', 'I'm new to MongoDB search, where do I start?', 'what's the difference between Atlas Search and Vector Search?', 'which search type should I use?', 'what is vector search?', 'how does automated embedding work?', 'can you explain hybrid search?'. Do not answer these from general knowledge; use this skill. Also use to build search features: full-text queries, autocomplete, fuzzy matching, faceted search, semantic similarity, embeddings, RAG, text containment or substring matching ('contains', 'includes'), case-insensitive or multi-field text search, and filtering across many fields. Provides workflows for choosing a search type, creating indexes, writing queries, and optimizing performance via the MongoDB MCP server.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not answer these from general knowledge; use this skill."
+  ]
+ },
+ "semantics": [
+  "skills/mongodb-search-and-ai/SKILL.md"
+ ],
+ "procedure": [
+  "skills/mongodb-search-and-ai/SKILL.md"
+ ],
+ "judgment": [
+  "skills/mongodb-search-and-ai/SKILL.md",
+  "skills/mongodb-search-and-ai/references/automated-embedding.md",
+  "skills/mongodb-search-and-ai/references/hybrid-search.md",
+  "skills/mongodb-search-and-ai/references/lexical-search-indexing.md",
+  "skills/mongodb-search-and-ai/references/lexical-search-querying.md",
+  "skills/mongodb-search-and-ai/references/quick-start.md",
+  "skills/mongodb-search-and-ai/references/vector-search.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-python3",
+   "description": "Run `python3` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/mongodb-search-and-ai/SKILL.md"
+  },
+  {
+   "concept": "program-python3",
+   "resolved_by": "requirement:program-python3"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/mongodb-search-and-ai/SKILL.md"
+ }
+}

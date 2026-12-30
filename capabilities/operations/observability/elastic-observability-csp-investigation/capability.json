@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-observability-csp-investigation",
+ "version": "1.0.0",
+ "name": "observability-csp-investigation",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/observability/csp-investigation/SKILL.md"
+ },
+ "family": {
+  "purpose": "Investigate cloud-provider (CSP) service issues — AWS today (the reasoning applies to any AWS service; schema and failure signatures are deepest for RDS, Lambda, SQS, ALB, EC2), and in future GCP and Azure — using OTel-schema cloud metrics in Elastic. Use when diagnosing cloud-resource problems, whether alert-triggered or ad hoc: database connection/CPU/memory pressure, function error rates and throttling, queue backlog and consumer lag, load-balancer 5xx, instance saturation. Correlates the resource under investigation against its own baseline, classifies the failure mode, and rules out co-occurring but unrelated conditions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/observability/csp-investigation/SKILL.md"
+ ],
+ "procedure": [
+  "skills/observability/csp-investigation/SKILL.md"
+ ],
+ "judgment": [
+  "skills/observability/csp-investigation/SKILL.md",
+  "skills/observability/csp-investigation/references/aws.md",
+  "skills/observability/csp-investigation/references/cli-operations.md",
+  "skills/observability/csp-investigation/references/mcp-operations.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires the `elastic` CLI (>= 0.2) with an Elasticsearch context, and cloud-provider metrics ingested through EDOT (the OpenTelemetry `awscloudwatch` receiver) into `metrics-aws.<service>.otel-*` data streams. The base floor is Elasticsearch 8.11 or later, or Serverless; every query is ES|QL. Alert-state and SLO lookups additionally need a Kibana context on the same deployment. Read-only."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/observability/csp-investigation/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/observability/csp-investigation/SKILL.md"
+ }
+}

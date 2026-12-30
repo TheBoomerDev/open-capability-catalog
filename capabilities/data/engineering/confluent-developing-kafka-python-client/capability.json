@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confluentinc",
+ "id": "confluent-developing-kafka-python-client",
+ "version": "1.0.0",
+ "name": "developing-kafka-python-client",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confluentinc/agent-skills",
+  "commit": "e127e024075414d3dcf06a33f5dfd9306d99ca98",
+  "path": "skills/developing-kafka-python-client/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when the user wants to build a Python Kafka producer or consumer, add Schema Registry to existing Python code, migrate from raw JSON to schema-backed serialization, or scaffold a confluent-kafka-python project for Confluent Cloud, local Docker, or WarpStream. Also use when user wants to optimize Python Kafka client configuration for WarpStream.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/developing-kafka-python-client/SKILL.md"
+ ],
+ "procedure": [
+  "skills/developing-kafka-python-client/SKILL.md"
+ ],
+ "judgment": [
+  "skills/developing-kafka-python-client/SKILL.md",
+  "skills/developing-kafka-python-client/references/multi-event-guide.md",
+  "skills/developing-kafka-python-client/references/readme-template.md",
+  "skills/developing-kafka-python-client/references/schema-generation-rules.md",
+  "skills/developing-kafka-python-client/references/warpstream-optimization.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-sr-api-key",
+   "description": "Environment variable `SR_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/developing-kafka-python-client/SKILL.md"
+  },
+  {
+   "concept": "env-sr-api-key",
+   "resolved_by": "requirement:env-sr-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/developing-kafka-python-client/SKILL.md"
+ }
+}

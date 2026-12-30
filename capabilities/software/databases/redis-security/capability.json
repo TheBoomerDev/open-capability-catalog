@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "redis",
+ "id": "redis-security",
+ "version": "1.0.0",
+ "name": "redis-security",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/redis/agent-skills",
+  "commit": "74708dab4b3f81a9845803c3f642a4f7d443af69",
+  "path": "skills/redis-security/SKILL.md"
+ },
+ "family": {
+  "purpose": "Redis security guidance covering authentication (requirepass and ACL users), TLS, ACL-based least-privilege access control, restricting network exposure via bind and protected-mode, firewall rules, and disabling dangerous commands. Use when deploying Redis to production, defining ACL users for an application, configuring TLS connections, locking down a Redis instance behind a firewall, or auditing a Redis deployment for security hardening.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/redis-security/SKILL.md"
+ ],
+ "procedure": [
+  "skills/redis-security/SKILL.md"
+ ],
+ "judgment": [
+  "skills/redis-security/SKILL.md",
+  "skills/redis-security/references/acls.md",
+  "skills/redis-security/references/auth.md",
+  "skills/redis-security/references/network.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/redis-security/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/redis-security/SKILL.md"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-kibana-dashboards",
+ "version": "1.0.0",
+ "name": "kibana-dashboards",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/kibana/kibana-dashboards/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and manage Kibana Dashboards and Lens visualizations. Use when you need to define dashboards and visualizations declaratively, version control them, automate their deployment, or improve layout, sections, controls, or chart design.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/kibana/kibana-dashboards/SKILL.md"
+ ],
+ "procedure": [
+  "skills/kibana/kibana-dashboards/SKILL.md"
+ ],
+ "judgment": [
+  "skills/kibana/kibana-dashboards/SKILL.md",
+  "skills/kibana/kibana-dashboards/references/chart-design.md",
+  "skills/kibana/kibana-dashboards/references/chart-types-reference.md",
+  "skills/kibana/kibana-dashboards/references/cli-operations.md",
+  "skills/kibana/kibana-dashboards/references/color-palettes.md",
+  "skills/kibana/kibana-dashboards/references/custom-content.md",
+  "skills/kibana/kibana-dashboards/references/dashboard-api-reference.md",
+  "skills/kibana/kibana-dashboards/references/dashboard-design.md",
+  "skills/kibana/kibana-dashboards/references/esql-patterns.md",
+  "skills/kibana/kibana-dashboards/references/lens-api-reference.md",
+  "skills/kibana/kibana-dashboards/references/mcp-operations.md",
+  "skills/kibana/kibana-dashboards/references/troubleshooting.md",
+  "skills/kibana/kibana-dashboards/references/vega.md",
+  "skills/kibana/kibana-dashboards/references/version-gated-settings.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Kibana 9.4 or later (Dashboards and Visualizations APIs) with matching Elasticsearch, self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless. Requires the `elastic` CLI ≥ 0.4 with `stack kb` support (dedicated `dashboards` and `visualizations` commands)."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/kibana/kibana-dashboards/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/kibana/kibana-dashboards/SKILL.md"
+ }
+}

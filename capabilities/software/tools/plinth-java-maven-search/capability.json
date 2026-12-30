@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "jabrena",
+ "id": "plinth-java-maven-search",
+ "version": "1.0.0",
+ "name": "java-maven-search",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/jabrena/plinth",
+  "commit": "bfe1c9f66621054c460fa776467a2288cda1dc0a",
+  "path": "skills/114-java-maven-search/SKILL.md"
+ },
+ "family": {
+  "purpose": "Routes Maven version questions to the right workflow by choosing project-local update report interpretation for a user’s own pom.xml, or Maven artifact discovery from maintainer-approved structured evidence. Use when interpreting dependency, plugin, or property update reports; finding Maven coordinates; verifying groupId artifactId version; browsing versions from approved evidence; or constructing artifact URLs without fetching remote content. Part of Plinth Toolkit",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/114-java-maven-search/SKILL.md"
+ ],
+ "procedure": [
+  "skills/114-java-maven-search/SKILL.md"
+ ],
+ "judgment": [
+  "skills/114-java-maven-search/SKILL.md",
+  "skills/114-java-maven-search/references/114-maven-central-search.md",
+  "skills/114-java-maven-search/references/114-maven-project-version-updates.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/114-java-maven-search/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/114-java-maven-search/SKILL.md"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-observability-service-reliability",
+ "version": "1.0.0",
+ "name": "observability-service-reliability",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/observability/service-reliability/SKILL.md"
+ },
+ "family": {
+  "purpose": "Design and operate service reliability targets in Elastic Observability: choose an SLI type and a defensible target, pick a time window and budgeting method, create and maintain SLOs through the Kibana API, attach burn-rate alert rules, and decide when an SLO is the wrong instrument and a threshold rule, anomaly job, or synthetics monitor is right. Use when defining or reviewing SLOs and error budgets, tuning burn-rate alerting, reducing alert noise, or setting up availability monitoring for a user-facing endpoint.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/observability/service-reliability/SKILL.md"
+ ],
+ "procedure": [
+  "skills/observability/service-reliability/SKILL.md"
+ ],
+ "judgment": [
+  "skills/observability/service-reliability/SKILL.md",
+  "skills/observability/service-reliability/references/burn-rate-rules.md",
+  "skills/observability/service-reliability/references/cli-gaps.md",
+  "skills/observability/service-reliability/references/cli-operations.md",
+  "skills/observability/service-reliability/references/documentation.md",
+  "skills/observability/service-reliability/references/mcp-operations.md",
+  "skills/observability/service-reliability/references/sli-field-validation.md",
+  "skills/observability/service-reliability/references/slo-api-schemas.md",
+  "skills/observability/service-reliability/references/slo-design-choices.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Kibana 8.x or 9.x with a matching Elasticsearch cluster (self-managed, Elastic Cloud Hosted, or Serverless) and the Observability solution enabled. The cluster must have nodes carrying both the `transform` and `ingest` roles, since every SLO is backed by a continuous transform. Needs the `elastic` CLI >= 0.2 with `stack kb` and `stack es` support. Synthetics SLIs additionally require the Synthetics app and at least one configured monitor location."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/observability/service-reliability/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/observability/service-reliability/SKILL.md"
+ }
+}

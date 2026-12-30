@@ -1,0 +1,81 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-kibana-alerting-rules",
+ "version": "1.0.0",
+ "name": "kibana-alerting-rules",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/kibana/kibana-alerting-rules/SKILL.md"
+ },
+ "family": {
+  "purpose": "Create and manage Kibana alerting rules and the action policies that notify on their alerts, for both Universal Alerting and classic alerting. Use when the user wants to be alerted or notified about conditions in their data, change where or how often alerts notify (including snoozing notifications), edit, enable, disable, or delete existing rules or action policies, or list existing alerting, including managing rules with Terraform. Not for Security detection rules.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Not for Security detection rules."
+  ]
+ },
+ "semantics": [
+  "skills/kibana/kibana-alerting-rules/SKILL.md"
+ ],
+ "procedure": [
+  "skills/kibana/kibana-alerting-rules/SKILL.md"
+ ],
+ "judgment": [
+  "skills/kibana/kibana-alerting-rules/SKILL.md",
+  "skills/kibana/kibana-alerting-rules/references/classic-actions-connectors-terraform.md",
+  "skills/kibana/kibana-alerting-rules/references/classic-rule-types.md",
+  "skills/kibana/kibana-alerting-rules/references/classic-rules.md",
+  "skills/kibana/kibana-alerting-rules/references/cli-operations.md",
+  "skills/kibana/kibana-alerting-rules/references/common-pitfalls.md",
+  "skills/kibana/kibana-alerting-rules/references/mcp-operations.md",
+  "skills/kibana/kibana-alerting-rules/references/universal-action-policies.md",
+  "skills/kibana/kibana-alerting-rules/references/universal-matching-grouping-throttle.md",
+  "skills/kibana/kibana-alerting-rules/references/universal-rules.md",
+  "skills/kibana/kibana-alerting-rules/references/universal-workflow-destinations.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Classic rules: Kibana 8.x or 9.x and every Elastic Cloud Serverless project. Universal Alerting: Kibana 9.6 or later, or Serverless Observability projects, with the `alerting:v2:enabled` advanced setting on (default); action policies need Kibana Workflows and an Enterprise or trial license. Self-managed, Elastic Cloud Hosted, or Serverless. Requires the `elastic` CLI with `stack kb` support."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/kibana/kibana-alerting-rules/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/kibana/kibana-alerting-rules/SKILL.md"
+ }
+}

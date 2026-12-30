@@ -1,0 +1,62 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oracle",
+ "id": "oracle-oci-enterprise-ai",
+ "version": "1.0.0",
+ "name": "oci-enterprise-ai",
+ "kind": "skill",
+ "license": "UPL-1.0",
+ "origin": {
+  "repository": "https://github.com/oracle/skills",
+  "commit": "c49153f27308b7cfafa2eb8c583bf22b18d20b88",
+  "path": "oci/enterprise-ai/SKILL.md"
+ },
+ "family": {
+  "purpose": "Oracle Enterprise AI guidance for building, deploying, securing, estimating cost for, and integrating AI models, agents, RAG, Responses API workflows, custom or imported models, fine-tuning, model endpoints, private endpoints, vector stores, File Search, Code Interpreter, MCP tools, SQL Search, hosted agentic applications, and Oracle platform integrations. Use when the user asks for OCI Generative AI, Enterprise AI Models, Enterprise AI Agents, governed GenAI applications, agentic workflows, RAG on Oracle Cloud, OCI Generative AI pricing or cost estimator inputs, or a simplified path across OCI, Autonomous Database, APEX, and other Oracle services.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "oci/enterprise-ai/SKILL.md"
+ ],
+ "procedure": [
+  "oci/enterprise-ai/SKILL.md"
+ ],
+ "judgment": [
+  "oci/enterprise-ai/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "oci/enterprise-ai/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "oci/enterprise-ai/SKILL.md"
+ }
+}

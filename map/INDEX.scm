@@ -1,20 +1,20 @@
 # Capability map
-> aaf4e3c06a33 | 11467 Capabilities | next: map/<domain>.scm
+> ffc83f2e23ba | 11673 Capabilities | next: map/<domain>.scm
 
-software (736) — Write, change, review or understand code
-testing (374) — Decide what to test, write tests or judge a test suite
+software (850) — Write, change, review or understand code
+testing (392) — Decide what to test, write tests or judge a test suite
 delivery (402) — Define what to build, plan it and follow it up
-agents (570) — Design, direct, limit or evaluate agents
-ai (576) — Train, serve, compare or apply models
-data (218) — Move, query, analyse or show data
-operations (513) — Deploy, observe, connect or recover systems
-cloud (302) — The request names a cloud or one of its services
-security (731) — Prevent, find or respond to security problems
-knowledge (171) — Investigate, organise or keep knowledge
+agents (572) — Design, direct, limit or evaluate agents
+ai (582) — Train, serve, compare or apply models
+data (238) — Move, query, analyse or show data
+operations (534) — Deploy, observe, connect or recover systems
+cloud (309) — The request names a cloud or one of its services
+security (742) — Prevent, find or respond to security problems
+knowledge (172) — Investigate, organise or keep knowledge
 content (673) — Write, present, draw, or produce audio and video
 design (602) — Interfaces, scenes and games
 business (1351) — Run, fund, sell or grow an organisation
-law (596) — Rules, contracts, personal data and taxes
+law (602) — Rules, contracts, personal data and taxes
 people (189) — Hire, support, develop or look after people
 education (383) — Prepare, teach or assess learning
 science (868) — Prove, compute, experiment or find scientific evidence

@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-elasticsearch-query-optimization",
+ "version": "1.0.0",
+ "name": "elasticsearch-query-optimization",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md"
+ },
+ "family": {
+  "purpose": "Diagnose slow Elasticsearch Query DSL searches and propose measured fixes. Use when a search is slow, profile output shows an expensive clause, exact-match filters sit in scoring context, or leading wildcards dominate latency. Ground every recommendation in search profiling — move non-scoring clauses to filter context, eliminate leading wildcards, and re-profile to confirm improvement.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md"
+ ],
+ "procedure": [
+  "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md"
+ ],
+ "judgment": [
+  "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md",
+  "skills/elasticsearch/elasticsearch-query-optimization/references/cli-operations.md",
+  "skills/elasticsearch/elasticsearch-query-optimization/references/mcp-operations.md",
+  "skills/elasticsearch/elasticsearch-query-optimization/references/query-optimization-reference.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Elasticsearch 8.x or 9.x, self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless; relies on the search profiling API available on all deployment types. Requires the `elastic` CLI ≥ 0.2 with `stack es` support."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/elasticsearch/elasticsearch-query-optimization/SKILL.md"
+ }
+}

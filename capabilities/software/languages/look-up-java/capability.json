@@ -1,0 +1,122 @@
+{
+  "profile": "octp/0.2-draft",
+  "publisher": "gonzalezpazmonica",
+  "id": "look-up-java",
+  "version": "1.0.0",
+  "name": "Look up Java",
+  "kind": "skill",
+  "license": "MIT",
+  "tags": [
+    "java",
+    "jvm",
+    "spring",
+    "jakarta",
+    "reference"
+  ],
+  "related": [
+    "find-doc-section",
+    "plinth-java-concurrency",
+    "plinth-java-profiling-detect",
+    "copilot-java-springboot",
+    "copilot-java-hibernate-jpa",
+    "copilot-javax-to-jakarta-migration"
+  ],
+  "sources": [
+    {
+      "name": "karlete/javadevbible",
+      "url": "https://github.com/karlete/javadevbible/tree/7c76ff19d9e4b5d016b56b793fb45803a2f2bb08/javabible/topics",
+      "commit": "7c76ff19d9e4b5d016b56b793fb45803a2f2bb08",
+      "path": "javabible/topics",
+      "license": "MIT",
+      "contributes": "The 106 topics that it looks up, each with the version and the day it was checked"
+    }
+  ],
+  "locales": {
+    "es": {
+      "name": "Consultar dudas de Java",
+      "purpose": "Responde una duda de Java, la JVM, Spring, Jakarta EE o persistencia con una referencia comprobada, leyendo solo el apartado que habla de ello, y dice para qué versión vale. Para saber cómo funciona algo, qué versión lo trajo o qué cambia al actualizar, y para preparar una entrevista (hilos virtuales, recolector de basura, genéricos, records, streams, Optional, JPA, Kafka, Flyway, de Java 8 a 27)."
+    }
+  },
+  "family": {
+    "purpose": "Answers a question about Java, the JVM, Spring, Jakarta EE or persistence from a checked reference, reading only the section that speaks of it, and says for which version it holds. Use it to know how something works, which version brought it or what changes when upgrading, and to study for an interview (virtual threads, garbage collection, generics, records, streams, Optional, JPA, Kafka, Flyway, Java 8 to 27).",
+    "inputs": [
+      "The question",
+      "The version of Java and of the framework, or the project where it can be read"
+    ],
+    "outputs": [
+      "The answer for that version, with the page and the section it comes from",
+      "Against which version and on what day that page was checked, and what remains to be confirmed in the official source"
+    ],
+    "exclusions": [
+      "Changing code: each matter has its own method",
+      "Kotlin, Scala or Android"
+    ]
+  },
+  "semantics": [
+    "SKILL.md"
+  ],
+  "procedure": [
+    "SKILL.md"
+  ],
+  "judgment": [
+    "SKILL.md",
+    "cases.md"
+  ],
+  "determinism": {
+    "tools": [
+      {
+        "name": "find-doc-section",
+        "run": "find-doc-section javabible/topics <two or three words> && find-doc-section javabible/topics --read <page>#<section>",
+        "does": "finds the section and prints only that one — a tool of this catalogue, `load find-doc-section` for its usage",
+        "instead_of": "reading whole pages, or answering from memory",
+        "checks": "it prints the version against which the page was checked"
+      }
+    ],
+    "model_for": "choosing the words of the search, fitting the answer to the version of the person and seeing what has to be confirmed"
+  },
+  "requirements": [
+    {
+      "id": "program-git",
+      "description": "`git`, to bring the reference once (10 MB)."
+    },
+    {
+      "id": "program-python3",
+      "description": "`python3` 3.9 or later, for the tool that finds the section."
+    }
+  ],
+  "limits": {
+    "effects": [
+      "Downloads the reference once, at a fixed commit."
+    ],
+    "stop_conditions": [
+      "Two searches bring nothing: the reference does not cover it.",
+      "A release depends on the answer and the official source has not been looked at."
+    ],
+    "prohibitions": [
+      "Giving for good in their version what the page says of another"
+    ]
+  },
+  "evidence": {
+    "status": "not_evaluated",
+    "scope": "The search was tried with ten questions; the answers of a model with it have not been measured. Three of the 106 pages were read and no mistake was found.",
+    "resources": []
+  },
+  "needs": [
+    {
+      "concept": "procedure and criterion",
+      "resolved_by": "SKILL.md"
+    },
+    {
+      "concept": "cases to check it",
+      "resolved_by": "cases.md"
+    },
+    {
+      "concept": "provenance of each criterion",
+      "resolved_by": "provenance.md"
+    }
+  ],
+  "entrypoints": {
+    "operational": "SKILL.md",
+    "cognitive": "SKILL.md"
+  }
+}

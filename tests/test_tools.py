@@ -52,6 +52,38 @@ class Tests(unittest.TestCase):
         shutil.copytree(ROOT / TOOLS[name]["path"] / "sample", box)
         return box
 
+    def test_a_section_is_found_by_its_words_and_read_alone(self):
+        docs = self.sample("find-doc-section") / "docs"
+        run = lambda *a: self.run_tool("find-doc-section", str(docs), *a)
+        # Singular and plural, accents and the pieces of a name in code are the same word.
+        (docs / "es.md").write_text("# Máquina\n\n## Averías\n\nEl depósito gotea.\n", "utf-8")
+        for said, where in (("averia", "es.md#averías"), ("depositos", "es.md#averías"), ("cartridges", "setup/install.html#water")):
+            with self.subTest(said):
+                self.assertTrue(run(said)[1].startswith(where), run(said)[1])
+        # What looks like a heading inside code is not one, and a menu is not text.
+        self.assertIn("care.md  Caring for the coffee machine (4 sections)", run()[1])
+        self.assertNotIn("[without", run("connect", "tap")[1].split("\n")[1])
+        self.assertIn("[without: rinse]", run("rinse", "tap", "slowly")[1])
+        code, out = run("--read", "care.md#error-codes")
+        self.assertEqual(code, 0)
+        self.assertTrue(out.startswith("[Caring for the coffee machine] Checked with firmware 3.2."))
+        self.assertIn("| E4 | The filters are blocked | Rinse the filter |", out)
+        self.assertNotIn("Never use soap", out)
+
+    def test_a_long_section_says_what_was_left_and_only_its_folder_is_read(self):
+        docs = self.sample("find-doc-section") / "docs"
+        (docs / "long.md").write_text("# Long\n\n## One\n\n```\n" + "line of code\n" * 90 + "```\n\n### Inside\n\nEnd.\n", "utf-8")
+        out = self.run_tool("find-doc-section", str(docs), "--read", "long.md#one", "--limit", "300")[1]
+        self.assertEqual(out.count("```"), 2)
+        self.assertRegex(out, r"cut at 300 of \d+ characters: --limit 0 prints it whole, or read one of its parts: inside\]")
+        self.assertIn("### Inside", self.run_tool("find-doc-section", str(docs), "--read", "long.md#one", "--limit", "0")[1])
+        (self.tmp / "secret.md").write_text("# Secret\n", "utf-8")
+        for page in ("../../secret.md", str(self.tmp / "secret.md"), "nothing.md", "care.md#nothing"):
+            with self.subTest(page):
+                code, out = self.run_tool("find-doc-section", str(docs), "--read", page)
+                self.assertEqual(code, 1)
+                self.assertNotIn("# Secret", out)
+
     def test_a_timetable_with_a_ghost_stop_is_not_valid(self):
         box = self.sample("validate-transit-feed") / "feed"
         stops = (box / "stops.txt").read_text("utf-8")

@@ -1,0 +1,80 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-agent-memory",
+ "version": "1.0.0",
+ "name": "neo4j-agent-memory",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-agent-memory-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build, upgrade, or document graph-native agent memory with neo4j-agent-memory Python 0.9.0 or Neo4j Agent Memory Service (NAMS) at memory.neo4jlabs.com. Use for MemoryClient, MemorySettings, Bolt vs NAMS, session distillation, hybrid context retrieval, POLE+O ontologies, reasoning traces, context graphs, the memory MCP server, and framework integrations such as LangChain and Pydantic AI. Does NOT handle GraphRAG pipelines — use neo4j-graphrag-skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-agent-memory-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-agent-memory-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-agent-memory-skill/SKILL.md",
+  "neo4j-agent-memory-skill/references/session-distillation.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-memory-api-key",
+   "description": "Environment variable `MEMORY_API_KEY`, if that integration is used."
+  },
+  {
+   "id": "env-openai-api-key",
+   "description": "Environment variable `OPENAI_API_KEY`, if that integration is used."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-agent-memory-skill/SKILL.md"
+  },
+  {
+   "concept": "env-memory-api-key",
+   "resolved_by": "requirement:env-memory-api-key"
+  },
+  {
+   "concept": "env-openai-api-key",
+   "resolved_by": "requirement:env-openai-api-key"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-agent-memory-skill/SKILL.md"
+ }
+}

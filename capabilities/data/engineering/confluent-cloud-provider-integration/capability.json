@@ -1,0 +1,78 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "confluentinc",
+ "id": "confluent-cloud-provider-integration",
+ "version": "1.0.0",
+ "name": "confluent-cloud-provider-integration",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/confluentinc/agent-skills",
+  "commit": "e127e024075414d3dcf06a33f5dfd9306d99ca98",
+  "path": "skills/confluent-cloud-provider-integration/SKILL.md"
+ },
+ "family": {
+  "purpose": "Guide a user through setting up and validating a Confluent Cloud provider integration, so fully-managed connectors and Tableflow reach cloud provider (CSP) resources via a short-lived assumed identity, not long-term access keys. Covers AWS (IAM AssumeRole), Azure (Entra ID multi-tenant app plus service principal), and Google Cloud (service account impersonation), with state tracking across the Confluent and CSP UIs/CLIs. Use when a user says \"set up/create a provider integration\", \"provider integration for an S3 / DynamoDB / GCS / BigQuery connector\", \"connect a connector without access keys\", \"IAM role for a Confluent connector\", \"Entra ID service principal for Confluent\", or asks about provider.integration.id or authentication.method. Do NOT trigger for configuring a connector that already has a working integration, for Confluent RBAC or API-key management, for CDC or Tableflow pipelines end-to-end, or for authoring an agent skill; this skill stops once the integration is created and validated.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do NOT trigger for configuring a connector that already has a working integration, for Confluent RBAC or API-key management, for CDC or Tableflow pipelines end-to-end, or for authoring an agent skill; this skill stops once the integration is created and validated."
+  ]
+ },
+ "semantics": [
+  "skills/confluent-cloud-provider-integration/SKILL.md"
+ ],
+ "procedure": [
+  "skills/confluent-cloud-provider-integration/SKILL.md"
+ ],
+ "judgment": [
+  "skills/confluent-cloud-provider-integration/SKILL.md",
+  "skills/confluent-cloud-provider-integration/references/aws-permission-policies.md",
+  "skills/confluent-cloud-provider-integration/references/aws.md",
+  "skills/confluent-cloud-provider-integration/references/azure-permission-policies.md",
+  "skills/confluent-cloud-provider-integration/references/azure.md",
+  "skills/confluent-cloud-provider-integration/references/common.md",
+  "skills/confluent-cloud-provider-integration/references/gcp-permission-policies.md",
+  "skills/confluent-cloud-provider-integration/references/gcp.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires the Confluent CLI (`confluent`) logged in to Confluent Cloud, and a Confluent Cloud user with the OrganizationAdmin or EnvironmentAdmin role. Cloud-side steps use the AWS Console or AWS CLI, Azure Portal or Azure CLI (`az`), or Google Cloud Console or gcloud CLI depending on the target CSP."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/confluent-cloud-provider-integration/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/confluent-cloud-provider-integration/SKILL.md"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oracle",
+ "id": "oracle-oci-functions-deploy",
+ "version": "1.0.0",
+ "name": "oci-functions-deploy",
+ "kind": "skill",
+ "license": "UPL-1.0",
+ "origin": {
+  "repository": "https://github.com/oracle/skills",
+  "commit": "c49153f27308b7cfafa2eb8c583bf22b18d20b88",
+  "path": "oci/functions/oci-functions-deploy/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build, configure, scaffold, and deploy OCI Functions from a local machine using a dependency-first, Fn-context-guided flow with argv-safe mutation execution, nonce-scoped confirmations, and a canonical lowercase machine-readable contract. Use when asked to validate/install Fn, OCI CLI, and Docker, configure or create Fn contexts, validate OCI session and Docker registry auth from Fn context values, choose or create a Functions application, scaffold Java, Python, or Node functions, and deploy them. Network creation is supported only as an explicit advanced branch.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "oci/functions/oci-functions-deploy/SKILL.md"
+ ],
+ "procedure": [
+  "oci/functions/oci-functions-deploy/SKILL.md"
+ ],
+ "judgment": [
+  "oci/functions/oci-functions-deploy/SKILL.md",
+  "oci/functions/oci-functions-deploy/references/cidr-sizing.md",
+  "oci/functions/oci-functions-deploy/references/functions-vcn-requirements.md",
+  "oci/functions/oci-functions-deploy/references/oci-functions-quickstart.md"
+ ],
+ "requirements": [
+  {
+   "id": "program-bash",
+   "description": "Run `bash` for the bundled scripts."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "oci/functions/oci-functions-deploy/SKILL.md"
+  },
+  {
+   "concept": "program-bash",
+   "resolved_by": "requirement:program-bash"
+  }
+ ],
+ "entrypoints": {
+  "operational": "oci/functions/oci-functions-deploy/SKILL.md"
+ }
+}

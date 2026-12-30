@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-driver-javascript",
+ "version": "1.0.0",
+ "name": "neo4j-driver-javascript",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-driver-javascript-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Neo4j JavaScript/TypeScript Driver v6 — driver lifecycle, executeQuery, managed transactions (executeRead/executeWrite), session.run, Integer handling, JSON serialization, record access, async/await patterns, TypeScript types, error handling, and connection setup for Node.js and browser. Use when writing JS/TS code that connects to Neo4j — neo4j.driver(), executeQuery, executeRead, executeWrite, session.run, neo4j.int, record.get, Integer, BookmarkManager, bolt://, neo4j+s://. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT cover driver version migration — use neo4j-migration-skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-driver-javascript-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-driver-javascript-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-driver-javascript-skill/SKILL.md",
+  "neo4j-driver-javascript-skill/references/advanced-patterns.md",
+  "neo4j-driver-javascript-skill/references/browser-usage.md",
+  "neo4j-driver-javascript-skill/references/data-types.md",
+  "neo4j-driver-javascript-skill/references/property-encryption.md",
+  "neo4j-driver-javascript-skill/references/rxjs-session.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "neo4j-driver v6; Node.js >=18; TypeScript supported via bundled types"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-driver-javascript-skill/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-driver-javascript-skill/SKILL.md"
+ }
+}

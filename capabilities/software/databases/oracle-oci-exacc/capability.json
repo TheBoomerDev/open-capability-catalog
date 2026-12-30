@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oracle",
+ "id": "oracle-oci-exacc",
+ "version": "1.0.0",
+ "name": "oci-exacc",
+ "kind": "skill",
+ "license": "UPL-1.0",
+ "origin": {
+  "repository": "https://github.com/oracle/skills",
+  "commit": "c49153f27308b7cfafa2eb8c583bf22b18d20b88",
+  "path": "oci/database-cloud-services/exacc/SKILL.md"
+ },
+ "family": {
+  "purpose": "Inspect and inventory Oracle Exadata Cloud@Customer (ExaCC) through the OCI API MCP server. Covers Exadata infrastructure, VM cluster networks, VM clusters and their maintenance history, DB servers, unallocated capacity, and infrastructure and Grid Infrastructure versions.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "oci/database-cloud-services/exacc/SKILL.md"
+ ],
+ "procedure": [
+  "oci/database-cloud-services/exacc/SKILL.md"
+ ],
+ "judgment": [
+  "oci/database-cloud-services/exacc/SKILL.md",
+  "oci/database-cloud-services/exacc/references/oci-api-mcp-server.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "oci/database-cloud-services/exacc/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "oci/database-cloud-services/exacc/SKILL.md"
+ }
+}

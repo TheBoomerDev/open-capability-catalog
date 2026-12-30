@@ -1,0 +1,68 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "oracle",
+ "id": "oracle-terraform-oci-module-security-zone",
+ "version": "1.0.0",
+ "name": "terraform-oci-module-security-zone",
+ "kind": "skill",
+ "license": "UPL-1.0",
+ "origin": {
+  "repository": "https://github.com/oracle/skills",
+  "commit": "c49153f27308b7cfafa2eb8c583bf22b18d20b88",
+  "path": "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Generate or update Terraform configuration only for OCI Security Zones with the upstream `oci-landing-zones/terraform-oci-modules-security/tree/main/security-zones` folder. Use for Cloud Guard Security Zone recipes and Security Zones when requests must be mapped to the documented module, inputs collected and validated, and `main.tf`, `variables.tf`, and `terraform.tfvars` produced. Never deploy, run Terraform, or generate other security services, Cloud Guard targets, detectors, responders, IAM, or network resources.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md"
+ ],
+ "procedure": [
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md"
+ ],
+ "judgment": [
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/input-collection.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/lifecycle-safety.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/main-tf-map.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/module.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/terraform-sources.md",
+  "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/references/validation.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "oci/oci-landing-zone-terraform-module/terraform-oci-module-security-zone-skill/SKILL.md"
+ }
+}

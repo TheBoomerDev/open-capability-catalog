@@ -1,13 +1,13 @@
 # Testing and quality
-> ceb246dcdbd7 | 374 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
+> 4d1631f143b7 | 392 Capabilities | entry points only; `map testing/<subdomain>` lists the rest
 
-## testing/strategy (65) — Strategy, risk and metrics
-## testing/design (21) — Test design and cases
+## testing/strategy (66) — Strategy, risk and metrics
+## testing/design (22) — Test design and cases
 test-first — Develops behaviour in short cycles: a failing test, the minimal code and clean-up. Use it to add a feature,…
-## testing/automation (142) — Automated tests and tools
+## testing/automation (156) — Automated tests and tools
 summarise-test-results — Reads JUnit XML or .NET TRX result files and prints the totals, each failure with its message and the…
 stand-in-for-external-services — Tests whatever talks to a payment, mail, login or any other outside service without its real keys: chooses…
-## testing/performance (36) — Performance and load
+## testing/performance (38) — Performance and load
 measure-performance — Improves speed or consumption from measurements, not hunches, and stops it getting worse later. Use it for…
 ## testing/regression (26) — Regression, flakiness and triage
 triage-and-prevent-regressions — Sorts incoming failures, removes duplicates, assigns severity and turns each fixed bug into a guard that…

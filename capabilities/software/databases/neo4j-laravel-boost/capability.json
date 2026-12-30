@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "neo4j-contrib",
+ "id": "neo4j-laravel-boost",
+ "version": "1.0.0",
+ "name": "neo4j-laravel-boost",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/neo4j-contrib/neo4j-skills",
+  "commit": "021e77a7809563d5df79ebb04fa801be52942026",
+  "path": "neo4j-laravel-boost-skill/SKILL.md"
+ },
+ "family": {
+  "purpose": "Use when adding Neo4j MCP tools and app knowledge graph to Laravel 12/13 via neo4j/laravel-boost — container:graph, neo4j-boost:setup/doctor/cursor-config, driver/STDIO/HTTP transport, get-schema/read-cypher/write-cypher, get-class-dependency-graph, contribute-graph-knowledge. Does NOT handle neo4j-php/neo4j-laravel app data access (DB::connection, Neo4jModel, migrations) — out of scope for this skill; use package docs or neo4j-driver-php-skill for raw ClientBuilder. Does NOT handle Cypher query authoring — use neo4j-cypher-skill. Does NOT handle standalone MCP server setup — use neo4j-mcp-skill.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "neo4j-laravel-boost-skill/SKILL.md"
+ ],
+ "procedure": [
+  "neo4j-laravel-boost-skill/SKILL.md"
+ ],
+ "judgment": [
+  "neo4j-laravel-boost-skill/SKILL.md",
+  "neo4j-laravel-boost-skill/references/boost-configuration.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "neo4j-laravel-boost-skill/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "neo4j-laravel-boost-skill/SKILL.md"
+ }
+}

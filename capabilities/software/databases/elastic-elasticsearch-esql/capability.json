@@ -1,0 +1,73 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-elasticsearch-esql",
+ "version": "1.0.0",
+ "name": "elasticsearch-esql",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/elasticsearch/elasticsearch-esql/SKILL.md"
+ },
+ "family": {
+  "purpose": "Write and run ES|QL (Elasticsearch Query Language) queries: discover the schema, choose commands the cluster version supports, and execute them through the elastic CLI. Use when the user wants to query, search, or analyze Elasticsearch data, aggregate logs or metrics (including TS and PROMQL on time series data streams), translate Query DSL to ES|QL, or build ES|QL for Kibana charts and dashboards.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/elasticsearch/elasticsearch-esql/SKILL.md"
+ ],
+ "procedure": [
+  "skills/elasticsearch/elasticsearch-esql/SKILL.md"
+ ],
+ "judgment": [
+  "skills/elasticsearch/elasticsearch-esql/SKILL.md",
+  "skills/elasticsearch/elasticsearch-esql/references/cli-operations.md",
+  "skills/elasticsearch/elasticsearch-esql/references/mcp-operations.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Elasticsearch 8.14 or later, self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless; individual ES|QL commands and functions are version-gated by their docs applies-to tags. Requires the `elastic` CLI ≥ 0.2 with `stack es` support."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/elasticsearch/elasticsearch-esql/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/elasticsearch/elasticsearch-esql/SKILL.md"
+ }
+}

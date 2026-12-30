@@ -1,0 +1,76 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "elastic",
+ "id": "elastic-security-ml-integrations",
+ "version": "1.0.0",
+ "name": "security-ml-integrations",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/elastic/agent-skills",
+  "commit": "73360597b91126b30626295178c943d6df685795",
+  "path": "skills/security/ml-integrations/SKILL.md"
+ },
+ "family": {
+  "purpose": "Install and manage Elastic security ML integration packages (beaconing, ded, dga, lmd, pad, problemchild, security_ai). Handles the full lifecycle: pre-flight checks, Fleet package install, component templates, ingest pipelines, transforms, data views, ML anomaly detection jobs, and detection rules. Use when a user asks to install, set up, check the status of, or troubleshoot a security ML integration package, including the technical preview Security for AI package.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/security/ml-integrations/SKILL.md"
+ ],
+ "procedure": [
+  "skills/security/ml-integrations/SKILL.md"
+ ],
+ "judgment": [
+  "skills/security/ml-integrations/SKILL.md",
+  "skills/security/ml-integrations/references/README.md",
+  "skills/security/ml-integrations/references/cli-operations.md",
+  "skills/security/ml-integrations/references/install-examples.md",
+  "skills/security/ml-integrations/references/mcp-operations.md",
+  "skills/security/ml-integrations/references/package-capabilities.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Kibana 9.4+ with Fleet, ML, and Security (Security for AI requires Kibana 9.6+); a Platinum, Enterprise, or trial license (or Serverless); manage_ml; and the elastic CLI ≥ 0.5."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/security/ml-integrations/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/security/ml-integrations/SKILL.md"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "mongodb",
+ "id": "mongodb-query-optimizer",
+ "version": "1.0.0",
+ "name": "mongodb-query-optimizer",
+ "kind": "skill",
+ "license": "Apache-2.0",
+ "origin": {
+  "repository": "https://github.com/mongodb/agent-skills",
+  "commit": "8ac2ad547e92e29c2c4e4ceb692088a214e14967",
+  "path": "skills/mongodb-query-optimizer/SKILL.md"
+ },
+ "family": {
+  "purpose": "Help with MongoDB query optimization and indexing. Use only when the user asks for optimization or performance: \"How do I optimize this query?\", \"How do I index this?\", \"Why is this query slow?\", \"Can you fix my slow queries?\", \"What are the slow queries on my cluster?\", etc. Do not invoke for general MongoDB query writing unless user asks for performance or index help. Prefer indexing as optimization strategy. Use MongoDB MCP when available.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not invoke for general MongoDB query writing unless user asks for performance or index help."
+  ]
+ },
+ "semantics": [
+  "skills/mongodb-query-optimizer/SKILL.md"
+ ],
+ "procedure": [
+  "skills/mongodb-query-optimizer/SKILL.md"
+ ],
+ "judgment": [
+  "skills/mongodb-query-optimizer/SKILL.md",
+  "skills/mongodb-query-optimizer/references/aggregation-optimization.md",
+  "skills/mongodb-query-optimizer/references/antipattern-examples.md",
+  "skills/mongodb-query-optimizer/references/core-indexing-principles.md",
+  "skills/mongodb-query-optimizer/references/update-query-examples.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Best with MongoDB MCP server. Uses collection-indexes and explain when the connection string works; uses Atlas Performance Advisor when Atlas API is configured. Without either, suggest indexes from query shape only. User creates indexes in Atlas or migrations unless tooling allows otherwise."
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/mongodb-query-optimizer/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/mongodb-query-optimizer/SKILL.md"
+ }
+}
