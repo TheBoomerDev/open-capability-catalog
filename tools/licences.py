@@ -2,8 +2,8 @@
 
 A licence is never guessed from a few letters. The header counts if it is a complete expression of known identifiers; if
 it points at a file, or says nothing, the file is read. If the header reserves rights and the file does not, nobody here
-decides: the skill is rejected until a person looks at it. What is not an open licence is marked, and the client does
-not load it on the maintainer's approval alone.
+decides: the skill is rejected until a person looks at it. So is one whose file keeps its use to one product or service.
+What is not an open licence is marked, and the client does not load it on the maintainer's approval alone.
 """
 import re
 
@@ -19,6 +19,10 @@ KNOWN.update({"agpl-3.0": "AGPL-3.0-only", "gpl-2.0": "GPL-2.0-only", "gpl-3.0":
 RESERVED = re.compile(r"proprietary|all rights reserved|non-?commercial|\bNC\b|\bND\b|MITNC|source.available|confidential|commercial licen[cs]e", re.I)
 # Published source, but not an open licence. Their texts open like this, and what the rest of the repository says does not cover them.
 CLOSED = re.compile(r"server side public license|business source license|elastic license|polyform|commons clause|attribution-noncommercial|noderivatives", re.I)
+# Terms that keep the use to one product or service. Unlike CLOSED they are a clause, not a title: they come after a
+# standard text and are read in the whole file. `RESERVED` is not read there, because “All rights reserved” opens many BSD texts.
+LIMITED = re.compile(r"\b(?:solely|only|exclusively) for use (?:in conjunction |in connection |together )?with\b|"
+                     r"\bfor use only (?:in conjunction |in connection )?with\b|\bmay (?:only|solely) be used (?:in conjunction |in connection )?with\b", re.I)
 HEADS = (("Apache-2.0", r"apache license,? version 2\.0, january 2004|^apache license,? (?:version )?2\.0\b|licensed under the apache license, version 2\.0"),
          ("AGPL-3.0-only", r"gnu affero general public license version 3"), ("LGPL-3.0-only", r"gnu lesser general public license version 3"),
          ("LGPL-2.1-only", r"gnu lesser general public license version 2\.1"),
@@ -90,6 +94,8 @@ def resolve(declared, file_text, default=None):
         raise Conflict(f"its header says “{declared[:80]}” and its licence file says {file or 'something else'}")
     if closed := CLOSED.search(str(file_text or "")[:1500]):
         raise Conflict(f"its licence file is not an open one: “{closed[0]}”")
+    if limits := LIMITED.search(flat := " ".join(str(file_text or "").split())):
+        raise Conflict(f"its licence file limits its use: “{flat[limits.start():limits.start() + 80]}”")
     if said:
         return said, "header"
     if file:
