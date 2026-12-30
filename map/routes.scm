@@ -29,6 +29,7 @@ hermes-rest-graphql-debug: the api returns 401, the api gives a 500 error, it wo
 simplify-code: messy code, hard to read, refactor, duplicated code, clean up code, too complicated, the same code is repeated in many places, a huge file nobody wants to touch, make this easier to understand, tidy this up without changing what it does; código complicado, enrevesado, difícil de leer, refactorizar, duplicado, limpiar código, el mismo código repetido en muchos sitios, un archivo enorme que nadie quiere tocar, haz esto más fácil de entender, ordena esto sin cambiar lo que hace
 migrate-and-retire: retire an endpoint, deprecate, remove old version, migrate version, upgrade framework, stop supporting the old version without breaking customers, move to the new library, switch off an old feature; retirar endpoint, deprecar, quitar versión antigua, migrar versión, actualizar framework, pasar de una versión a otra, dejar de mantener la versión antigua sin romper a nadie, pasar a la nueva librería, apagar una función vieja
 keep-a-dnn-site: dnn, dotnetnuke, upgrade an old dotnetnuke website, move to dnn 10, dnn module, telerik in dnn, dnn web api action; dnn, dotnetnuke, actualizar un dotnetnuke viejo, pasar a dnn 10, módulo de dnn, quitar telerik, web hecha en dnn
+llm-apps-project-graveyard: abandoned side projects, which old project should i finish, why do i never finish my projects; proyectos abandonados, proyectos que dejé a medias, qué proyecto viejo retomo, por qué no acabo nunca mis proyectos
 connect-or-retire: dead code, unused code, nobody uses it, half finished features, is this still being used by anyone, can I delete this file; código muerto, nadie lo usa, sin usar, funciones a medias, qué sobra, esto lo usa alguien todavía, puedo borrar este archivo
 
 # software/comprehension
@@ -308,6 +309,8 @@ cli-anything-musescore: sheet music, music notation; partitura, notación musica
 owoevan-dev-music-production: compose music, melody, soundtrack; componer música, melodía, banda sonora
 
 # content/video
+llm-apps-capture-video: record a demo of a visual change for a pull request, show reviewers what changed on the screen, screen recording of a new feature; grabar una demo para la pr, enseñar en vídeo lo que cambia en la pantalla, grabar la pantalla de una función nueva
+llm-apps-capture-screenshot: before and after screenshots, compare two versions of a screen in a pull request, highlight what changed in a capture; capturas de antes y después, comparar dos versiones de una pantalla en la pr, señalar en una captura lo que ha cambiado
 kajisho5-ffmpeg-skill: cut a video, join videos, convert video, compress video, burn subtitles, extract audio, join clips and add captions, remove the beginning of the video; cortar vídeo, unir vídeos, convertir vídeo, comprimir vídeo, subtítulos en el vídeo, extraer audio, junta clips y pon rótulos, quita el principio del vídeo
 cli-anything-obs-studio: obs scenes, set up streaming, record screen with obs; escenas de obs, configurar directo, grabar pantalla con obs
 break-down-a-script-to-act-it: I have an audition on Friday and two pages, how do I play this scene, my character is angry the whole time, learn a monologue, record a self-tape; tengo un casting el viernes y dos páginas, cómo interpreto esta escena, mi personaje está enfadado todo el rato, aprenderme un monólogo, grabar un self-tape
