@@ -90,7 +90,7 @@ ANTHROPIC_API_KEY=… python3 $C mini --api anthropic --model YOUR_MODEL --key-e
 python3 $C mini --api text --url … --model …                                                      # models without tool calling
 ```
 
-It reads freely inside the project and asks before editing or running anything; `--allow 'pytest*'` and `--edit` give permission beforehand. The pattern is compared with the whole order, so that one lets through anything `pytest` accepts; `'pytest tests/unit'` lets through that and nothing else. What it always sends is about 540 tokens. Details in [its Capability](../capabilities/agents/harness/mini-harness/SKILL.md).
+It reads freely inside the project and asks before editing or running anything; `--allow 'pytest*'` and `--edit` give permission beforehand. A rule names the program and its arguments; a wildcard never stands for an option, so `pytest*` takes `pytest tests/test_a.py` and asks for `pytest --basetemp=…`; `'pytest tests/unit'` lets through that and nothing else. What it always sends is about 540 tokens. Details in [its Capability](../capabilities/agents/harness/mini-harness/SKILL.md).
 
 ## Skills from other repositories
 
