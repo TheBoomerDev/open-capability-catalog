@@ -1,6 +1,6 @@
 # savia-vaults
 
-Works with SaviaVaults: context domes, federated search, hybrid RAG, MCP servers, backups and confidentiality.
+Works with SaviaVaults: context domes, hybrid RAG, MCP servers, backups and confidentiality.
 
 - **Kind:** skill, instructions in Spanish
 - **Instructions:** [`.claude/skills/savia-vaults/SKILL.md`](../../../../shared/savia/.claude/skills/savia-vaults/SKILL.md)

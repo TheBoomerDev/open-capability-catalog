@@ -68,6 +68,6 @@ Assign the level before writing. A public dome carries no customers, people, int
 
 A responsible person per domain. Two notes on the same thing under different names are joined, and the old name stays as an alias. Review broken links, orphan and expired notes, and contradictions. Correct with a date and say what changed. Remove what is false in all its copies.
 
-With Obsidian or a folder of Markdown, the `obsidian-wiki-*` family does it with a program: bringing in, asking, finding duplicates and keeping what an agent writes apart until someone accepts it.
+So that agents search it by meaning, with levels and users, `serve-knowledge-domes` brings a program. With Obsidian or a folder of Markdown, the `obsidian-wiki-*` family has another: bringing in, asking, finding duplicates and keeping what an agent writes apart until someone accepts it.
 
 Test: can someone new, or an agent without context, answer the ten questions with the dome alone?

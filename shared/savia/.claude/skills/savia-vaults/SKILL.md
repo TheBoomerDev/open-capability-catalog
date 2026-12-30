@@ -1,7 +1,7 @@
 ---
 layer: peripheral
 name: savia-vaults
-description: "Usar cuando se interactua con SaviaVaults — cupulas de contexto, busqueda federada, RAG hibrido (Savia RAG), servidores MCP/A2A, backups, confidencialidad. Triggers: 'crea una cupula', 'indexa documentacion', 'busca en los vaults', 'busqueda semantica', 'rag en las cupulas', 'reindexa embeddings', 'federate este dome', 'backup del conocimiento', 'nivel de confidencialidad', 'gestiona cupulas', 'context dome', 'savia-vaults CLI'. NOT para diseno de arquitectura de conocimiento (usar context-dome-manager agent)."
+description: "Usar cuando se interactua con SaviaVaults — cupulas de contexto, RAG hibrido (Savia RAG), servidores MCP/A2A, backups, confidencialidad. Triggers: 'crea una cupula', 'indexa documentacion', 'busca en los vaults', 'busqueda semantica', 'rag en las cupulas', 'reindexa embeddings', 'backup del conocimiento', 'nivel de confidencialidad', 'gestiona cupulas', 'context dome', 'savia-vaults CLI'. NOT para diseno de arquitectura de conocimiento (usar context-dome-manager agent)."
 metadata:
   # --- metadata.savia.* (SE-333) ---
   savia.category: knowledge-management
@@ -9,12 +9,14 @@ metadata:
   savia.context: project
   savia.priority: high
   savia.recommends: "context-dome, knowledge-graph, ubiquitous-language"
-  savia.tags: "vaults, cupulas, contexto, federacion, mcp, a2a, backup, confidencialidad, rag, embeddings"
+  savia.tags: "vaults, cupulas, contexto, mcp, a2a, backup, confidencialidad, rag, embeddings"
 ---
 
 # SaviaVaults — Operacion de Cupulas de Contexto
 
 Gestiona cupulas de contexto via CLI `savia-vaults` y MCP tools de SaviaVaults.
+
+El programa y su guía están en `programs/savia-vaults/` del catálogo, junto a `shared/`. Se instala desde allí con `npm ci && npm run build && npm link`.
 
 ## Comandos esenciales
 
@@ -28,10 +30,6 @@ savia-vaults search "query" [--json]                  # BM25 de una cúpula; par
 
 # Servidores (por defecto solo 127.0.0.1)
 savia-vaults serve --transport mcp|a2a|http [--port <n>] [--host <h>] [--domes <fichero>]
-
-# Federación
-savia-vaults federate add <id> <url> [--token <t>] [--weight <n>]
-savia-vaults federate list|remove|health
 
 # Backups
 savia-vaults backup create [--path <dir>]
@@ -103,8 +101,6 @@ savia-vaults files list|show|text|get|rm|reprocess|gc ... --dome <cúpula>
 
 **Crear cupula desde docs**: `savia-vaults dome create mi-docs --path ./docs` → `savia-vaults rag sync --dome mi-docs` (si tiene `rag.enabled`) → `savia-vaults serve --transport mcp`
 
-**Federar dos cupulas**: Máquina A: `savia-vaults user create agente-b --service` y `savia-vaults serve --transport a2a --host 0.0.0.0` (fuera de loopback exige usuarios). Máquina B: `savia-vaults federate add alpha http://IP:8923 --token <token de agente-b>` → `savia-vaults federate health`
-
 **Backup**: `savia-vaults backup create --path ./docs` → restaurar con `savia-vaults backup restore <id> --target /tmp/restaurado`
 
 ## MCP Tools
@@ -115,7 +111,6 @@ savia-vaults files list|show|text|get|rm|reprocess|gc ... --dome <cúpula>
 
 - NO borrar dome sin backup previo
 - NO exponer domes N3-N4 sin usuarios (A2A y HTTP no arrancan fuera de loopback sin ellos; `SAVIA_VAULTS_TOKEN` está obsoleto)
-- NO federar en bucle (A→B→C→A). Max 1 hop
 - NO modificar `.savia-vault/` a mano. Usa la CLI `savia-vaults`.
 - NO indexar `.git` o `node_modules` (el sandbox los excluye)
 - NO poner `SAVIA_RAG_HOME` dentro de un repo git (el servicio se niega: el índice copia texto)

@@ -252,6 +252,7 @@ investigate-with-open-sources: is this video real and where was it filmed, find 
 hermes-rss-feeds: latest posts of this blog, does this site have a feed, latest versions of a repository; últimas entradas de este blog, tiene rss esta web, últimas versiones de un repositorio
 
 # knowledge/bases
+serve-knowledge-domes: search my notes and documents by meaning without the cloud, let my agents search my notes, share one memory between several agents, install savia vaults, keep confidential notes away from cloud models; buscar en mis notas y documentos por significado sin la nube, que mis agentes busquen en mis notas, compartir una memoria entre varios agentes, instalar savia vaults, que lo confidencial no llegue a modelos de nube
 build-knowledge-dome: organise notes, second brain, knowledge base, digital brain, personal wiki, obsidian, document what we know, I have notes everywhere and never find anything, put all I know in one place; organizar notas, segundo cerebro, base de conocimiento, digital brain, wiki personal, obsidian, documentar lo que sabemos, tengo apuntes por todas partes y nunca encuentro nada, juntar lo que sé en un solo sitio
 withdraw-a-source: delete a document from the knowledge base, right to be forgotten, retracted document; borrar un documento de la base, derecho al olvido, documento retractado
 obsidian-markdown: obsidian note; nota de obsidian
