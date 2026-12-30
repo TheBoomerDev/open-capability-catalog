@@ -1,0 +1,82 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pydantic",
+ "id": "pydantic-ai-harness",
+ "version": "1.0.0",
+ "name": "pydantic-ai-harness",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pydantic/skills",
+  "commit": "4de843281f5c2799548c39162b248141db03d39d",
+  "path": "skills/pydantic-ai-harness/SKILL.md"
+ },
+ "family": {
+  "purpose": "Extend Pydantic AI agents with capabilities from pydantic-ai-harness -- the Coder coding agent, file and shell tools in local or sandboxed workspaces (Modal, E2B, Render, Sprites, Daytona, boxd, AgentCore, smolvm, BoxLite), Code Mode, sub-agents and planning, model routing, memory and skills, context compaction, guardrails and spend limits, web research and browsers, hosted SaaS integrations, step persistence, and background agents on Render Workflows. Use when the user mentions pydantic-ai-harness or pydantic_ai_harness, imports a harness capability such as Coder, CodeMode, FileSystem, Shell, SubAgents, ModelRouter, Memory, or ToolGuardrail, or wants a Pydantic AI agent that edits files, runs commands or agent-written Python, delegates, routes work between models, remembers, manages long context, stays within limits, or runs model and tool operations as chained Render task runs.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/pydantic-ai-harness/SKILL.md"
+ ],
+ "procedure": [
+  "skills/pydantic-ai-harness/SKILL.md"
+ ],
+ "judgment": [
+  "skills/pydantic-ai-harness/SKILL.md",
+  "skills/pydantic-ai-harness/references/CODE-MODE.md",
+  "skills/pydantic-ai-harness/references/CODING-AND-WORKSPACES.md",
+  "skills/pydantic-ai-harness/references/CONTEXT-MANAGEMENT.md",
+  "skills/pydantic-ai-harness/references/CONTROL-AND-SAFETY.md",
+  "skills/pydantic-ai-harness/references/DELEGATION-AND-PLANNING.md",
+  "skills/pydantic-ai-harness/references/HOSTED-INTEGRATIONS.md",
+  "skills/pydantic-ai-harness/references/KNOWLEDGE-AND-MEMORY.md",
+  "skills/pydantic-ai-harness/references/RESEARCH-AND-BROWSING.md",
+  "skills/pydantic-ai-harness/references/RUNTIME-AND-EXTENSION.md",
+  "skills/pydantic-ai-harness/references/TESTING-AND-DEBUGGING.md"
+ ],
+ "requirements": [
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.11+"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Logfire and the Pydantic AI Gateway are services of Pydantic with an account of their own. Several texts send to newer ones at pydantic.dev, which nobody has read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/pydantic-ai-harness/SKILL.md"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/pydantic-ai-harness/SKILL.md"
+ }
+}

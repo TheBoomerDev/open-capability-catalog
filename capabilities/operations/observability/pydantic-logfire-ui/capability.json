@@ -1,0 +1,63 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pydantic",
+ "id": "pydantic-logfire-ui",
+ "version": "1.0.0",
+ "name": "logfire-ui",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pydantic/skills",
+  "commit": "4de843281f5c2799548c39162b248141db03d39d",
+  "path": "skills/logfire-ui/SKILL.md"
+ },
+ "family": {
+  "purpose": "Open or return Logfire project pages, live views, trace links, and Explore pages without querying telemetry first. Use this skill when the user asks to \"open in Logfire\", \"show in the live view\", \"open Explore\", \"open the UI\", \"show in Codex\", \"use the browser\", \"give me a link\", or asks for a Logfire GUI/browser/live-view presentation of a project, time range, service, span, trace, log, or filter. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/logfire-ui/SKILL.md"
+ ],
+ "procedure": [
+  "skills/logfire-ui/SKILL.md"
+ ],
+ "judgment": [
+  "skills/logfire-ui/SKILL.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Logfire and the Pydantic AI Gateway are services of Pydantic with an account of their own. Several texts send to newer ones at pydantic.dev, which nobody has read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/logfire-ui/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/logfire-ui/SKILL.md"
+ }
+}

@@ -65,6 +65,8 @@ An arrow means “uses”. It was read from the imports of the code: if one is m
 | will | The maintainer's approval does not reach what is not under an open licence: each person reads its terms | `test_licences.test_approval_does_not_reach_what_is_not_open` |
 | will | Nothing pending is forgotten when closing | `test_intentions.test_closing_says_when_a_person_is_needed` |
 | will | Experience can lower a Capability, never grant it anything | `test_evolve.test_only_verified_failures_lower` |
+| will | A failure is of the method that led to it, and of the edition that was read | `test_evolve.test_what_an_edition_did_is_not_a_verdict_on_the_next` |
+| will | A change in anything a method uses is noticed, not only in its text | `test_evolve.test_a_change_in_anything_it_uses_is_noticed` |
 | will | This portrait matches the code | `test_evolve.test_portrait_matches_the_code` |
 | skeleton | A withdrawn edition is marked everywhere | `test_catalog.test_withdrawal` |
 | growth | What it brings is tied to a commit and a digest | `test_external.test_approved_match_manifests` |

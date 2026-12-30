@@ -14,6 +14,9 @@ HEADING = re.compile(r"(#{1,6})\s+(\S.*?)\s*#*\s*$")
 # What must be known before acting, whatever part is chosen.
 LIMIT = re.compile(r"\b(when not|not to use|do not|don.t|never|must not|limits?|limitations?|boundar\w+|safety|caution|warnings?|guardrails?|prohibit\w*|forbidden|"
                    r"refuse|refer out|before acting|before you|red lines?|hard rules?|deprecated|disclaimer|stop conditions?|escalat\w+)\b", re.I)
+# Where a method says how its result is checked or handed over. Four in ten of the external ones have such a heading.
+CLOSING = re.compile(r"\b(check ?lists?|verification|verify|self[- ](?:check|review)|before (?:you )?(?:finish|submit|deliver|hand|commit|ship|present|return)\w*|definition of done|done (?:when|means)|"
+                     r"(?:acceptance|success) criteria|quality (?:gates?|checks?|bar)|deliverables?|output (?:format|contract)|final (?:check|review))\b|^outputs?$", re.I)
 
 
 def tokens(text):
@@ -96,6 +99,12 @@ def opening(text, ask):
     if tokens(start) > OPENING:
         start = start[:OPENING * 4].rsplit("\n", 1)[0] + "\n\n(The opening goes on: part 0.)"
     return "\n".join(lines) + "\n\n" + "\n\n".join([start, *(parts[n][1] for n in sorted(kept))]).strip()
+
+
+def closing(text):
+    """[(number of its part, title)] of the last headings that say how the result is checked or handed over. A short text has no parts to ask for."""
+    found = [(str(n), t) for n, (t, _) in enumerate(split(text)[1], 1)] if splits(text) else [("", t) for *_, t in headings(text)]
+    return [(n, short(t, 60)) for n, t in found if CLOSING.search(t)][-3:]
 
 
 def pick(text, wanted):

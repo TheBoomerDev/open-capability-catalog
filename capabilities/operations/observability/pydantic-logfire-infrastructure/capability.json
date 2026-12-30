@@ -1,0 +1,64 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pydantic",
+ "id": "pydantic-logfire-infrastructure",
+ "version": "1.0.0",
+ "name": "logfire-infrastructure",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pydantic/skills",
+  "commit": "4de843281f5c2799548c39162b248141db03d39d",
+  "path": "skills/logfire-infrastructure/SKILL.md"
+ },
+ "family": {
+  "purpose": "Monitor hosts, Docker containers, Kubernetes clusters, database/queue/cache servers, and cloud-provider metrics with Pydantic Logfire — no application code required. Use this skill whenever the user asks to \"monitor my host/server/VM\", \"monitor my Docker containers\", \"monitor my Kubernetes cluster\", \"send infrastructure metrics to Logfire\", \"watch my database/Postgres/Redis/MongoDB/Kafka\", \"collect cloud metrics\" (AWS/GCP), or mentions the OpenTelemetry Collector in the context of Logfire. This is infrastructure only — for instrumenting APPLICATION CODE (traces, logs, AI/agent spans) use the logfire-instrumentation skill instead.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/logfire-infrastructure/SKILL.md"
+ ],
+ "procedure": [
+  "skills/logfire-infrastructure/SKILL.md"
+ ],
+ "judgment": [
+  "skills/logfire-infrastructure/SKILL.md",
+  "skills/logfire-infrastructure/references/collector/host-and-infra-metrics.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Logfire and the Pydantic AI Gateway are services of Pydantic with an account of their own. Several texts send to newer ones at pydantic.dev, which nobody has read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/logfire-infrastructure/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/logfire-infrastructure/SKILL.md"
+ }
+}

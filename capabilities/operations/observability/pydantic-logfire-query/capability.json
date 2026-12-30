@@ -1,0 +1,65 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pydantic",
+ "id": "pydantic-logfire-query",
+ "version": "1.0.0",
+ "name": "logfire-query",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pydantic/skills",
+  "commit": "4de843281f5c2799548c39162b248141db03d39d",
+  "path": "skills/logfire-query/SKILL.md"
+ },
+ "family": {
+  "purpose": "Query and analyze Logfire telemetry data — traces, logs, spans, metrics, summaries, and SQL results. Use this skill when the user asks to \"query logfire\", \"search traces\", \"find logs\", \"query data\", \"search spans\", \"look up errors in logfire\", \"get metrics from logfire\", \"analyze telemetry\", \"summarize errors\", \"find root cause\", or add Logfire querying capabilities to code. Do not use this skill for direct Logfire UI, browser, live-view, Explore-page, or link-opening requests; use logfire-ui instead. If \"show\" or \"view\" wording is ambiguous, ask whether the user wants a UI view or query analysis.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Do not use this skill for direct Logfire UI, browser, live-view, Explore-page, or link-opening requests; use logfire-ui instead."
+  ]
+ },
+ "semantics": [
+  "skills/logfire-query/SKILL.md"
+ ],
+ "procedure": [
+  "skills/logfire-query/SKILL.md"
+ ],
+ "judgment": [
+  "skills/logfire-query/SKILL.md",
+  "skills/logfire-query/references/client-usage.md",
+  "skills/logfire-query/references/schema.md"
+ ],
+ "requirements": [],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Logfire and the Pydantic AI Gateway are services of Pydantic with an account of their own. Several texts send to newer ones at pydantic.dev, which nobody has read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/logfire-query/SKILL.md"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/logfire-query/SKILL.md"
+ }
+}

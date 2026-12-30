@@ -248,6 +248,7 @@ python tools/build_vectors.py --model FOLDER         # only the purposes that ch
 python tools/catalog.py index
 ```
 
+- A text says of what day it is: whoever loads it reads the date of the commit it comes from. If it is about law or accounting and the year has changed since, it also asks for the rates, thresholds and deadlines of the new one, so nobody has to remember it on 1 January.
 - Only a source that changed something adopted moves to its new commit. The rest stay as they are, and nobody has to approve them again.
 - What it brings passes the same filter as the first time. If a skill no longer exists, or a text shows a sign of risk, the whole source stays at its commit and the summary says why.
 - The summary puts first what is new and deserves a look: programs, addresses that a program or a command calls, commands that install or delete, keys, texts that leave out the person, and licences. An address that is only cited is not there. It looks for signs, it does not read: a harmful sentence without any of them goes among the texts.

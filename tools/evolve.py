@@ -25,7 +25,8 @@ BUDGET, JOBS, KEPT = 6000, 4, 20  # tokens of method, jobs per intention, states
 SLATE = 4  # candidates put in sight for a job
 AHEAD = .35  # how far ahead of the next one the first has to be for the program to decide alone
 ENOUGH_FAILURES, TRUST = 3, .4  # when a Capability stops being proposed first
-OUTCOMES, WITNESSES = ("ok", "fail"), ("person", "test", "agent")
+OUTCOMES, WITNESSES = ("ok", "fail", "blocked"), ("person", "test", "agent")
+PIECES = {"digest": "its text", "files": "a file it brings", "terms": "its limits or its requirements"}  # what makes an edition, as `edition` keeps it
 HOSTS = (("CLAUDECODE", "Claude Code"), ("CODEX_SANDBOX", "Codex"), ("CODEX_THREAD_ID", "Codex"), ("OPENCODE", "OpenCode"),
          ("CURSOR_AGENT", "Cursor"), ("GEMINI_CLI", "Gemini CLI"), ("COPILOT_CLI", "GitHub Copilot"))
 PROGRAMS = ("git", "gh", "python3", "node", "docker", "kubectl", "terraform", "dotnet", "java", "go", "cargo", "ffmpeg", "blender")
@@ -158,11 +159,22 @@ def experience():
     return recall(HOME / "experience.json", {})
 
 
+def tally(e, mark):
+    """(outcomes of this edition, the ones of the earlier editions). Once an edition works, what came before it no longer counts."""
+    own, before = {k: e.get(k, 0) for k in ("ok", "fail")}, e.get("before", {})
+    if e.get("edition") in (None, mark):
+        return own, before
+    return {"ok": 0, "fail": 0}, own if own["ok"] else {k: n + before.get(k, 0) for k, n in own.items()}
+
+
 def doubtful(ident, seen):
-    """Whether verified failures advise against proposing it first. Successes never raise it: they only offset failures."""
-    e = seen.get(ident, {})
-    ok, fail = e.get("ok", 0), e.get("fail", 0)
-    return fail >= ENOUGH_FAILURES and (1 + ok) / (2 + ok + fail) < TRUST
+    """What verified failures say against proposing it first, or nothing. Successes never raise it: they only offset failures.
+    What an earlier edition did is a precedent and not a verdict: it is said until the one of now works once."""
+    if ident not in seen or ident not in c.index():
+        return ""
+    bad = lambda t: t.get("fail", 0) >= ENOUGH_FAILURES and (1 + t["ok"]) / (2 + t["ok"] + t["fail"]) < TRUST
+    own, before = tally(seen[ident], stamp(edition(c.index()[ident])))
+    return "has failed here before" if bad(own) else "an earlier edition failed here" if bad(before) and not own["ok"] else ""
 
 
 def whole(cap):
@@ -182,13 +194,24 @@ def cost(cap):
 
 
 def edition(cap):
-    """What tells one edition of a method from another: its version and the digest of its text."""
-    if cap.get("remote"):
-        mark = c.contents(cap)[cap["entry"]]["sha256"]
-    else:
-        f = (c.ROOT / "shared/savia" / cap["entry"]) if cap.get("origin") else c.ROOT / cap["path"] / cap["entry"]
-        mark = hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else ""
-    return {"version": cap["version"], "digest": mark[:16]}
+    """What tells one edition of a Capability from another: its text, the files it brings and its terms, each with its digest to say
+    which one changed. What does not reach whoever follows it, such as its search words or its relations, does not make an edition."""
+    files = c.pieces(cap)
+    terms = {k: cap.get(k) for k in ("license", "requirements", "effects", "exclusions", "determinism")}
+    if not cap.get("remote"):
+        card = json.loads((c.ROOT / cap["path"] / "capability.json").read_text("utf-8"))
+        terms.update(limits=card["limits"], outputs=card["family"]["outputs"])
+    short = lambda x: hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    return {"version": cap["version"], "digest": files.pop(cap["entry"], "")[:16], "files": short(files), "terms": short(terms)}
+
+
+def stamp(a):
+    return ".".join(a.get(k, "") for k in PIECES)
+
+
+def changed(a, now):
+    """What is no longer as it was when it was read. An older state kept only the digest of the text, and the rest is not guessed."""
+    return [said for k, said in PIECES.items() if a.get(k, now[k]) != now[k]]
 
 
 def gone(ident):
@@ -267,7 +290,7 @@ def card(ident, seen):
     cap = c.index()[ident]
     first, all_ = cost(cap), whole(cap)
     marks = [f"~{first}" + (f" of {all_}, by parts" if first < all_ else "")] + (["tool"] if cap["kind"] == "tool" or (cap.get("determinism") or {}).get("tools") else []) \
-        + ([] if ready(cap) else ["unconfirmed source"]) + (["has failed here before"] if doubtful(ident, seen) else []) \
+        + ([] if ready(cap) else ["unconfirmed source"]) + [x for x in [doubtful(ident, seen)] if x] \
         + ([c.amended(cap).strip(" ()")] if cap.get("amended") else [])
     if cap["kind"] != "tool":
         marks += [f"with the tool {x}" for x in cap.get("related", ()) if c.index().get(x, {}).get("kind") == "tool"][:1]
@@ -343,8 +366,7 @@ def plan(project, intention, jobs=(), done_when="", budget=None, add=False, pick
         used += tokens
         same = before.get(cap["id"], {})
         now = edition(cap)
-        active.append({"id": cap["id"], "job": job, "jobs": [job], "tokens": tokens, **now,
-                       "loaded": bool(same.get("loaded")) and same.get("digest", now["digest"]) == now["digest"]})
+        active.append({"id": cap["id"], "job": job, "jobs": [job], "tokens": tokens, **now, "loaded": bool(same.get("loaded")) and not changed(same, now)})
 
     slates = {job: slate(job, avoid, seen, said if len(todo) == 1 else None, where.get(job, ())) for job in todo}
     for job, (options, *_) in slates.items():  # whoever names one of its candidates has already chosen for that job
@@ -409,15 +431,16 @@ def report(old, new, notes, moved):
     if any(g["why"] in UNSERVED for g in new["gaps"]):
         out.append("If none does it and it will come back, or it is a program you do not know: load --brief learn-a-missing-capability.")
     out += [f"! {x}" for x in notes]
+    some = lambda what: " ".join(what[:4]) + (f" And {len(what) - 4} more, said when each one is loaded." if len(what) > 4 else "")
     missing = sorted({m for i in of for m in c.missing(caps[i]) if not m.startswith("`.claude")})
     if missing:
-        out.append("Missing here: " + " ".join(missing[:4]))
+        out.append("Missing here: " + some(missing))
     unready = [i for i in of if not ready(caps[i])]
     if unready:
         out.append(f"Unconfirmed source, the person decides: {', '.join(unready)}")
     effects = list(dict.fromkeys(e for i in enter for e in caps[i]["effects"] if not e.startswith("Follows third-party")))
     if effects:
-        out.append("What it may touch (this grants no permission): " + " ".join(effects[:4]))
+        out.append("What it may touch (this grants no permission): " + some(effects))
     if new["done_when"]:
         out.append(f"Done when: {new['done_when']}")
     elif moved and new["active"]:
@@ -431,7 +454,7 @@ def report(old, new, notes, moved):
 
 def shape(st):
     """Everything that makes two states the same one: what is followed and for what, what is pending and the limit."""
-    return (st["intention"], st["done_when"], st.get("budget"), [(a["id"], a.get("digest"), sorted(jobs_of(a))) for a in st["active"]],
+    return (st["intention"], st["done_when"], st.get("budget"), [(a["id"], stamp(a), sorted(jobs_of(a))) for a in st["active"]],
             *[sorted((x.get("id", ""), x["job"]) for x in st[k]) for k in ("later", "waiting", "gaps")])
 
 
@@ -484,16 +507,18 @@ def undo(project=None):
 
 
 def loaded(ident, project=None):
-    """The client says which one has been read, so that `check` can tell what was never opened. Never gets in the way."""
+    """The client says which one has been read, and it is the edition of now, so that `check` can tell what was never opened
+    and what has changed since. Never gets in the way."""
     with contextlib.suppress(Exception):
         if not HOME.is_dir():
             return
         project = root_of(project)
         with alone():
             st = current(project)
-            hit = [a for a in st["active"] if a["id"] == ident and not a["loaded"]]
+            read = {**edition(c.index()[ident]), "loaded": True}
+            hit = [a for a in st["active"] if a["id"] == ident and any(a.get(k) != v for k, v in read.items())]
             if hit:
-                hit[0]["loaded"] = True
+                hit[0].update(read)
                 save(folder(project) / "state.json", st)
 
 
@@ -511,43 +536,65 @@ def check(project=None):
         if not a["loaded"]:
             out.append(f"- {a['id']}: active and never loaded. Load it or say why it was not needed.")
             continue
-        if a.get("digest", edition(cap)["digest"]) != edition(cap)["digest"]:
-            out.append(f"- {a['id']}: its text has changed since you loaded it. Load it again.")
+        if odd := changed(a, edition(cap)):
+            out.append(f"- {a['id']}: {' and '.join(odd)} changed since you loaded it. Load it again.")
+            continue
+        if cap.get("remote") or cap.get("origin"):
+            out.append(f"- {a['id']}: go back to its own closing checks{ending(cap)}.")
             continue
         d = json.loads((c.ROOT / cap["path"] / "capability.json").read_text("utf-8"))
-        if cap.get("remote") or cap.get("origin"):
-            out.append(f"- {a['id']}: go back to its own closing checks.")
-            continue
-        out.append(f"- {a['id']} must leave: {'; '.join(d['family']['outputs'][:2])}. Stop and ask a person if: {'; '.join(x.rstrip('.') for x in d['limits']['stop_conditions'])}"
-                   + (f". Never: {'; '.join(d['limits']['prohibitions'][:2])}" if d["limits"]["prohibitions"] else ""))
+        out.append(f"- {a['id']} must leave: {'; '.join(d['family']['outputs'])}. Stop and ask a person if: {'; '.join(x.rstrip('.') for x in d['limits']['stop_conditions'])}"
+                   + (f". Never: {'; '.join(d['limits']['prohibitions'])}" if d["limits"]["prohibitions"] else ""))
     out += [f"- NOT DONE: {x['job']}. {x['id']} did not fit." for x in st["later"]]
     out += [f"- NOT DONE: {x['job']}. {x['id']} waits for a person to confirm {x['source']}." for x in st["waiting"]]
     out += [f"- NOT DONE by any method: {x['job']}. Say how it was solved." for x in st["gaps"]]
-    return "\n".join(out + ["Show the evidence for each line. Then note how it went: evolve --outcome ok|fail --witness person|test|agent."])
+    return "\n".join(out + ["Show the evidence for each line. Then note how it went, one by one with --of if they differ: evolve --outcome ok|fail|blocked --witness person|test."])
 
 
-def outcome(result, witness="agent", project=None):
-    """Notes how it went for what was loaded. Only a person or a test counts, and only to lower: it never grants anything."""
+def ending(cap):
+    """Where a method of others says how it is checked, read from the copy that was loaded. Without network, and in silence if it says nothing."""
+    with contextlib.suppress(OSError, KeyError):
+        base = c.place(cap) if cap.get("remote") else c.POOL
+        found = c.parts.closing(c.body((base / cap["entry"]).read_text("utf-8", "replace"))) if cap["entry"].endswith(".md") else []
+        ask = ",".join(n for n, _ in found if n)
+        return (": " + "; ".join(f"“{t}”" for _, t in found) if found else "") + (f" (`load --brief {cap['id']} --part {ask}`)" if ask else "")
+    return ""
+
+
+def outcome(result, witness="agent", project=None, of=()):
+    """Notes how it went, for each Capability it is said of. Only a person or a test counts, and only to lower: it never grants anything.
+
+    A failure belongs to the method that led to it: with several loaded, it has to be named. What a permission, the network or a
+    missing program did not let happen is `blocked`: it has no outcome yet. Each one is counted once, in the edition that was read."""
     if result not in OUTCOMES or witness not in WITNESSES:
-        raise c.Failure("outcome: ok or fail; witness: person, test or agent")
-    project = root_of(project)
+        raise c.Failure("outcome: ok, fail or blocked; witness: person, test or agent")
+    project, of = root_of(project), [c.resolve_id(i) for i in of]
     with alone():
         st = current(project)
-        used = [a["id"] for a in st["active"] if a["loaded"]]
+        used = [a for a in st["active"] if a["loaded"]]
         if not used:
             raise c.Failure("nothing active was loaded: there is nothing to learn from")
-        if st.get("noted") == st["revision"]:
-            raise c.Failure("the outcome of this state is already noted")
+        if odd := [i for i in of if i not in [a["id"] for a in used]]:
+            raise c.Failure(f"{', '.join(odd)}: not active or never loaded, so there is nothing to learn from")
+        free = [a for a in used if (not of or a["id"] in of) and not a.get("noted") and st.get("noted") != st["revision"]]
+        if not free:
+            raise c.Failure("that outcome is already noted")
+        ids = [a["id"] for a in free]
+        if result == "blocked":
+            return f"Nothing is noted against {', '.join(ids)}: it could not be tried. Tell the person what was missing, and note how it goes when it can be."
+        if result == "fail" and len(free) > 1 and not of:
+            raise c.Failure(f"which one led to it? Say it with --of: {', '.join(ids)}. If a permission, the network or a missing program got in the way, it is --outcome blocked")
         if witness == "agent":
             return "Not noted: an agent is no witness of its own work. Bring a test that ran or the word of the person."
         seen = experience()
-        for i in used:
-            e = seen.setdefault(i, {"ok": 0, "fail": 0})
-            e[result] += 1
+        for a in free:
+            own, before = tally(seen.get(a["id"], {}), stamp(a))
+            seen[a["id"]] = {**own, result: own[result] + 1, "edition": stamp(a), **({"before": before} if before else {})}
+            a["noted"] = True
         save(HOME / "experience.json", seen)
-        save(folder(project) / "state.json", {**st, "noted": st["revision"]})
-    low = [i for i in used if doubtful(i, seen)]
-    return f"Noted ({witness}: {result}) for {', '.join(used)}." + (f" From now on another candidate goes before {', '.join(low)} if there is one." if low else "")
+        save(folder(project) / "state.json", st)
+    worse = [i for i in ids if doubtful(i, seen)]
+    return f"Noted ({witness}: {result}) for {', '.join(ids)}." + (f" From now on another candidate goes before {', '.join(worse)} if there is one." if worse else "")
 
 
 def forget(what, project=None):
@@ -649,7 +696,7 @@ def myself(organ=None, project=None):
     project = root_of(project)
     st, p, caps = current(project), place(project), c.index()
     known = sorted(set(p["skills"]) & (set(caps) | {x["name"] for x in caps.values()}))
-    e, low = experience(), []
+    e = experience()
     low = [i for i in e if doubtful(i, e)]
     changes = "" if p["changes"] is None else f"; {p['changes']} files with uncommitted changes" if p["changes"] else "; no uncommitted changes"
     return "\n".join(x for x in [

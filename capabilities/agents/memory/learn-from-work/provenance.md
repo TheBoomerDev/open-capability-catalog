@@ -9,3 +9,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [gonzalezpazmonica/yema](https://github.com/gonzalezpazmonica/yema/blob/ba51a175641266933d0598df24db0c1c72631d6a/docs/poda.md) | Ladder of remedies | MIT |
 | The author's experiments | A learning log without a recurrence metric does not prove learning | Own |
 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/blob/2047f07bc848a1f92fa28790237092cf3d260427/skills/method/bmad-retrospective/workflow.md) | Lessons with a primary source, and removing before adding | MIT |
+| The author's review of this catalogue, 30 December 2026 | Method, follower or surroundings: what failed, and in which edition | Own |

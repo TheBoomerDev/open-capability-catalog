@@ -205,6 +205,108 @@ class Evolve(unittest.TestCase):
         with self.assertRaisesRegex(c.Failure, "already noted"):
             e.outcome("ok", "person", self.project)
 
+    def small(self):
+        """A catalogue of one Capability, to change it at will."""
+        card = {"limits": {"stop_conditions": ["the rate is not published"], "prohibitions": ["inventing a rate", "rounding before the end", "paying"]}, "family": {"outputs": ["the sheet", "its sources", "what is missing"]}}
+        cap = {"id": "demo", "name": "demo", "version": "1.0.0", "kind": "skill", "status": "active", "license": "MIT", "purpose": "Works out a rate.", "entry": "SKILL.md", "path": "capabilities/demo",
+               "entries": ["LICENSE", "README.md", "SKILL.md", "rates.csv", "scripts/rate.py"], "requirements": [], "effects": [], "exclusions": [], "related": [], "domain": "law", "subdomain": "tax"}
+        for f in cap["entries"]:
+            self.write(f, f"text of {f}\n")
+        self.write("capability.json", json.dumps(card))
+        for k, v in {"ROOT": self.tmp / "catalogue", "index": lambda: {"demo": cap}}.items():
+            m = mock.patch.object(c, k, v)
+            m.start()
+            self.addCleanup(m.stop)
+        return cap, card
+
+    def write(self, f, text):
+        p = self.tmp / "catalogue/capabilities/demo" / f
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, "utf-8")
+
+    def use(self, **k):
+        self.go(jobs=[], pick=["demo"], **k)
+        e.loaded("demo", self.project)
+
+    def test_a_change_in_anything_it_uses_is_noticed(self):
+        """The method is not only its text: a program, a table or a limit also changes what was followed."""
+        cap, card = self.small()
+        self.use()
+        self.assertIn("demo must leave: the sheet; its sources; what is missing. Stop", e.check(self.project))
+        self.assertIn("Never: inventing a rate; rounding before the end; paying", e.check(self.project))
+        for f, text in (("README.md", "for people"), ("LICENSE", "MIT, 2027")):
+            self.write(f, text)
+        cap["related"], cap["tags"] = ["other"], ["rates"]
+        self.assertIn("must leave", e.check(self.project))  # what does not reach whoever follows it changes nothing
+        for f, text, said in (("scripts/rate.py", "print(1)", "a file it brings changed"), ("rates.csv", "21", "a file it brings changed"), ("SKILL.md", "another", "its text changed"),
+                              ("capability.json", json.dumps({**card, "limits": {**card["limits"], "stop_conditions": ["always"]}}), "its limits or its requirements changed")):
+            self.write(f, text)
+            self.assertIn(f"- demo: {said} since you loaded it. Load it again.", e.check(self.project), f)
+            e.loaded("demo", self.project)  # and once it is read again, it is the edition of now
+            self.assertIn("must leave", e.check(self.project), f)
+        # A state kept before the files and the terms were noted says only what it knows.
+        st = e.current(self.project)
+        for k in ("files", "terms"):
+            del st["active"][0][k]
+        e.save(e.folder(self.project) / "state.json", st)
+        self.write("rates.csv", "10")
+        self.assertIn("must leave", e.check(self.project))
+
+    def test_a_failure_is_of_the_method_that_led_to_it(self):
+        both = lambda **k: (self.go(jobs=[], pick=["debug-root-cause", "review-code"], **k), [e.loaded(i, self.project) for i in ("debug-root-cause", "review-code")])
+        both()
+        with self.assertRaisesRegex(c.Failure, "which one led to it.*debug-root-cause, review-code.*blocked"):
+            e.outcome("fail", "test", self.project)
+        with self.assertRaisesRegex(c.Failure, "make-presentations: not active or never loaded"):
+            e.outcome("fail", "test", self.project, ["make-presentations"])
+        self.assertIn("Noted (test: fail) for review-code.", e.outcome("fail", "test", self.project, ["review-code"]))
+        with self.assertRaisesRegex(c.Failure, "already noted"):
+            e.outcome("fail", "person", self.project, ["review-code"])
+        self.go(intention="", add=True, **SLIDES)  # going on with the same work does not count the same outcome twice
+        self.assertIn("for debug-root-cause.", e.outcome("ok", "test", self.project))
+        self.assertEqual({i: (x["ok"], x["fail"]) for i, x in e.experience().items()}, {"review-code": (0, 1), "debug-root-cause": (1, 0)})
+        both(intention="another day")
+        self.assertIn("Nothing is noted against debug-root-cause, review-code: it could not be tried", e.outcome("blocked", "agent", self.project))
+        self.assertEqual({i: (x["ok"], x["fail"]) for i, x in e.experience().items()}, {"review-code": (0, 1), "debug-root-cause": (1, 0)})
+        self.assertIn("Noted (person: ok)", e.outcome("ok", "person", self.project))  # what was stopped can still go well, or badly, later
+
+    def test_what_an_edition_did_is_not_a_verdict_on_the_next(self):
+        """Nor is it forgotten: it is said until the new one works."""
+        self.small()
+        told = lambda: e.doubtful("demo", e.experience())
+        def goes(result, times=1):
+            for n in range(times):
+                self.use(intention=f"{result} {len(told())} {e.current(self.project)['revision']} {n}")
+                e.outcome(result, "test", self.project)
+        goes("fail", 3)
+        self.assertEqual(told(), "has failed here before")
+        self.write("rates.csv", "corrected")
+        self.assertEqual(told(), "an earlier edition failed here")
+        self.assertIn("an earlier edition failed here", e.card("demo", e.experience()))
+        self.write("rates.csv", "corrected again")  # another number does not clean the record
+        goes("fail")
+        self.assertEqual(told(), "an earlier edition failed here")
+        goes("ok")
+        self.assertEqual(told(), "")
+        e.save(e.HOME / "experience.json", {"demo": {"ok": 0, "fail": 3}})  # kept before the editions were
+        self.assertEqual(told(), "has failed here before")
+
+    def test_check_names_where_a_method_of_others_says_how_it_ends(self):
+        self.go(jobs=[], pick=["savia-skill-spec-driven-development"])
+        e.loaded("savia-skill-spec-driven-development", self.project)
+        text = "# A\n\n## Steps\n\nDo it.\n\n```\n## Checklist of the example\n```\n\n## Quality checklist\n\n- [ ] Sources\n\n## Output format\n\nA table.\n"
+        with mock.patch.object(c, "body", lambda t: text):
+            self.assertIn("go back to its own closing checks: “Quality checklist”; “Output format”.", e.check(self.project))
+        long = "# A\n\n" + "\n\n".join(f"## {t}\n\n{'word ' * 6000}" for t in ("Steps", "Text completion", "Verification", "More"))
+        with mock.patch.object(c, "body", lambda t: long):
+            self.assertIn("closing checks: “Verification” (`load --brief savia-skill-spec-driven-development --part 3`).", e.check(self.project))
+        with mock.patch.object(c, "body", lambda t: "Just do it."):
+            self.assertIn("go back to its own closing checks.", e.check(self.project))
+
+    def test_what_is_cut_is_said(self):
+        self.small()[0]["effects"] = [f"Touches {n}." for n in range(6)]
+        self.assertIn("Touches 0. Touches 1. Touches 2. Touches 3. And 2 more, said when each one is loaded.", self.go(jobs=[], pick=["demo"]))
+
     def test_an_unconfirmed_source_is_marked(self):
         with mock.patch.object(c, "confirmed", lambda *a: False):
             self.assertRegex(self.go(jobs=["integrate Stripe payments"], pick=[]), r"stripe-\S+ \(.*unconfirmed source")
@@ -248,6 +350,7 @@ class Evolve(unittest.TestCase):
         run = lambda *a: subprocess.run([sys.executable, str(ROOT / "tools/capabilities.py"), *a], cwd=self.project, env=env, capture_output=True, text=True)
         self.assertIn("State 0 -> 1", run("evolve", "fix a bug", "--job", "software: debug intermittent error", "--pick", "debug-root-cause").stdout)
         self.assertNotIn("(not loaded)", (run("load", "--brief", "debug-root-cause"), run("self"))[1].stdout)
+        self.assertIn("Noted (test: fail) for debug-root-cause.", run("evolve", "--outcome", "fail", "--of", "debug-root-cause", "--witness", "test").stdout)
         self.assertEqual(run("evolve").returncode, 1)
         ask = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "evolve", "arguments": {"action": "check"}}})
         r = subprocess.run([sys.executable, str(ROOT / "tools/capabilities.py"), "mcp"], cwd=self.project, env=env, input=ask + "\n", capture_output=True, text=True)

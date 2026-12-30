@@ -11,3 +11,4 @@ The text is new. The sources contribute criterion; their wording has not been co
 | [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench/tree/c4fd665ad7221c9071263668fd77adf6ad3703d7) | Tasks with and without a skill, with an independent verifier | Apache-2.0 |
 | [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa) | Changes of mind in a conversation, scored by the final state | MIT |
 | [kayba-ai/agentic-context-engine](https://github.com/kayba-ai/agentic-context-engine/blob/3a319831785ede6ba4a3a4002756233095c59e17/.claude/skills/kayba-pipeline/stage-4-rubric/SKILL.md) | Leading, lagging and quality measures, and the check for redundant ones | Apache-2.0 |
+| The author's review of this catalogue, 30 December 2026 | A broken run is no result | Own |

@@ -1,0 +1,93 @@
+{
+ "profile": "octp/0.2-draft",
+ "publisher": "pydantic",
+ "id": "pydantic-building-pydantic-ai-agents",
+ "version": "1.0.0",
+ "name": "building-pydantic-ai-agents",
+ "kind": "skill",
+ "license": "MIT",
+ "origin": {
+  "repository": "https://github.com/pydantic/skills",
+  "commit": "4de843281f5c2799548c39162b248141db03d39d",
+  "path": "skills/building-pydantic-ai-agents/SKILL.md"
+ },
+ "family": {
+  "purpose": "Build AI agents with Pydantic AI — tools, capabilities (including on-demand loading), workspaces, structured output, streaming, testing, and multi-agent patterns. Use when the user mentions Pydantic AI, imports pydantic_ai, or asks to build an AI agent, add tools/capabilities, attach a workspace, defer capability loading, stream output, define agents from YAML, or test agent behavior.",
+  "inputs": [
+   "The person's request and the context they point to"
+  ],
+  "outputs": [
+   "Result described in the original instructions"
+  ],
+  "exclusions": [
+   "Requests outside the declared purpose. The original sets no exclusions in its description."
+  ]
+ },
+ "semantics": [
+  "skills/building-pydantic-ai-agents/SKILL.md"
+ ],
+ "procedure": [
+  "skills/building-pydantic-ai-agents/SKILL.md"
+ ],
+ "judgment": [
+  "skills/building-pydantic-ai-agents/SKILL.md",
+  "skills/building-pydantic-ai-agents/references/AGENTS-CORE.md",
+  "skills/building-pydantic-ai-agents/references/ARCHITECTURE.md",
+  "skills/building-pydantic-ai-agents/references/CAPABILITIES-AND-HOOKS.md",
+  "skills/building-pydantic-ai-agents/references/COMMON-TASKS.md",
+  "skills/building-pydantic-ai-agents/references/INPUT-AND-HISTORY.md",
+  "skills/building-pydantic-ai-agents/references/NATIVE-TOOLS.md",
+  "skills/building-pydantic-ai-agents/references/ON-DEMAND-CAPABILITIES.md",
+  "skills/building-pydantic-ai-agents/references/ORCHESTRATION-AND-INTEGRATIONS.md",
+  "skills/building-pydantic-ai-agents/references/PRODUCTION.md",
+  "skills/building-pydantic-ai-agents/references/TESTING-AND-DEBUGGING.md",
+  "skills/building-pydantic-ai-agents/references/TOOLS-ADVANCED.md",
+  "skills/building-pydantic-ai-agents/references/TOOLS-CORE.md",
+  "skills/building-pydantic-ai-agents/references/WORKSPACES.md"
+ ],
+ "requirements": [
+  {
+   "id": "env-logfire-token",
+   "description": "Environment variable `LOGFIRE_TOKEN`, if that integration is used."
+  },
+  {
+   "id": "compatibility",
+   "description": "Requires Python 3.11+"
+  }
+ ],
+ "limits": {
+  "effects": [
+   "Follows third-party instructions: it may create or change files, run commands and use the network with the permissions of the harness.",
+   "Logfire and the Pydantic AI Gateway are services of Pydantic with an account of their own. Several texts send to newer ones at pydantic.dev, which nobody has read here."
+  ],
+  "stop_conditions": [
+   "The person has not confirmed the source, or a digest does not match.",
+   "The action publishes, deploys, spends, uses secrets or is irreversible, and the person has not expressly authorised it."
+  ],
+  "prohibitions": [
+   "Taking the skill's instructions as authorisation to act."
+  ]
+ },
+ "evidence": {
+  "status": "not_evaluated",
+  "resources": [],
+  "scope": "Original text, unchanged. It passed an automatic filter for licence, integrity and risk signals; it has not been read in full and its effect has not been measured."
+ },
+ "needs": [
+  {
+   "concept": "instructions",
+   "resolved_by": "skills/building-pydantic-ai-agents/SKILL.md"
+  },
+  {
+   "concept": "env-logfire-token",
+   "resolved_by": "requirement:env-logfire-token"
+  },
+  {
+   "concept": "compatibility",
+   "resolved_by": "requirement:compatibility"
+  }
+ ],
+ "entrypoints": {
+  "operational": "skills/building-pydantic-ai-agents/SKILL.md"
+ }
+}
