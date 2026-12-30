@@ -73,7 +73,7 @@ README. Codex, ChatGPT, Cursor, GitHub Copilot, Kiro and VS Code read that layou
 A plugin carries only what was written here, without the catalogue's own declaration files. Everything it does not
 carry is still reachable through the MCP server it declares, which is the point of shipping both in one directory.
 
-The `mcp.json` holds the absolute path of the catalogue on the machine that wrote it: on another one, write the plugin again there, or leave the connection out with `--no-mcp`. A domain with nothing of our own that is a `SKILL.md`, such as `data` or `trades`, cannot travel, and the command says why.
+The `mcp.json` holds the absolute path of the catalogue on the machine that wrote it: on another one, write the plugin again there, or leave the connection out with `--no-mcp`. A domain with nothing of our own that is a `SKILL.md`, such as `cloud`, cannot travel, and the command says why.
 
 Plugins are written on demand, into `dist/plugins/` by default, and are not committed: a plugin is a copy, and a copy
 in the repository would be one more thing to keep in step with the Capability it came from.
