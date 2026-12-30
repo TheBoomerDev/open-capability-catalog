@@ -216,7 +216,27 @@ class Permissions:
             parts = shlex.split(cmd)
         except ValueError:
             return None
-        return parts if parts and any(fnmatch.fnmatchcase(" ".join(parts), r) for r in self.allow) else None
+        return parts if parts and any(covers(r, parts) for r in self.allow) else None
+
+
+def covers(rule, parts):
+    """The program, then its arguments word by word. A final `*` also takes more arguments. A wildcard never takes
+    an option, which the rule writes out: `pytest*` takes `pytest tests/a.py`, not `pytest --basetemp=/home/u`."""
+    try:
+        words = shlex.split(rule)
+    except ValueError:
+        return False
+    more = bool(words) and words[-1].endswith("*")
+    least = len(words)
+    if len(words) > 1 and words[-1] == "*":  # `cat *`: one argument or more
+        words = words[:-1]
+    if not words or len(parts) < least or len(parts) > len(words) and not more:
+        return False
+    if not fnmatch.fnmatchcase(parts[0], words[0]):
+        return False
+    if any(not fnmatch.fnmatchcase(p, w) or p.startswith("-") and not w.startswith("-") for w, p in zip(words[1:], parts[1:])):
+        return False
+    return not any(p.startswith("-") for p in parts[len(words):])
 
 
 # --- Catalogue ------------------------------------------------------------------------------------
