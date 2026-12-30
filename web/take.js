@@ -39,7 +39,7 @@ export async function correct({ changes, is }, entry, path, data, original) {
   const said = told.some(([, x]) => 'find' in x)
     ? '**Corrected by this catalogue.** Follow the text as it is here. What is marked was not written by its author, who has not reviewed it.'
     : '**Note of this catalogue.** The text below is as its author wrote it.';
-  const why = told.map(([n, x]) => `> - ${mark(n, x)}${(x.file || entry) === path ? '' : ` In \`${x.file}\`.`} ${x.why} Source: ${x.source} Checked on ${x.checked}.`);
+  const why = told.map(([n, x]) => `> - ${mark(n, x)}${(x.file || entry) === path ? '' : ` In \`${x.file}\`.`} ${x.why} Source: ${x.source} Checked on ${x.checked}${x.by ? ` by ${x.by}` : ''}.`);
   const out = new TextEncoder().encode(`${head}${body.slice(0, cut)}\n${[`> ${said} Original: ${original}`, '>', ...why].join('\n')}\n\n${body.slice(cut)}`);
   if (await digest(out) !== is[path]) throw new Error(`digest ${path}`);
   return out;

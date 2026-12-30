@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDER = "amendments"
 HEADER = re.compile(r"\A\ufeff?---\s*\n.*?\n---\s*\n", re.S)
 TITLE = re.compile(r"\s*# [^\n]*\n")
-KEYS = {"find", "put", "why", "es", "source", "checked", "file", "label"}
+KEYS = {"find", "put", "why", "es", "source", "checked", "by", "file", "label"}
+NAME = re.compile(r"[^\W\d_](?:[^\W\d_]|[ .'’-]){1,59}")  # whoever signs, as they want to be called: no address and no account
 READABLE = (".md", ".txt")  # a program is not corrected from here: whoever runs it has to see one text
 
 
@@ -47,7 +48,7 @@ def mark(n, change):
 
 def reasons(a, entry, path):
     """A line for each change. The file that is read first tells them all; any other, its own."""
-    return [f"> - {mark(n, x)}{'' if x.get('file', entry) == path else ' In `' + x['file'] + '`.'} {x['why']} Source: {x['source']} Checked on {x['checked']}."
+    return [f"> - {mark(n, x)}{'' if x.get('file', entry) == path else ' In `' + x['file'] + '`.'} {x['why']} Source: {x['source']} Checked on {x['checked']}{' by ' + x['by'] if x.get('by') else ''}."
             for n, x in numbered(a, entry, None if path == entry else path)]
 
 
@@ -118,7 +119,7 @@ def problems(ident, a, cap, files, forbidden=(), today=None):
     out, today = [], (today or datetime.datetime.now(datetime.timezone.utc).date() + datetime.timedelta(1)).isoformat()
     closed = "LicenseRef-" in cap["license"] or re.search(r"-ND\b", cap["license"])
     for n, x in enumerate(a["changes"], 1):
-        said = [x.get(k, "") for k in ("why", "es", "put", "label")]
+        said = [x.get(k, "") for k in ("why", "es", "put", "label", "by")]
         if set(x) - KEYS or ("find" in x) != ("put" in x) or x.get("find") == "" or x.get("find") == x.get("put") and "find" in x:
             out.append(f"{n}: it is `find` and `put`, or neither for a note, with {', '.join(sorted(KEYS - {'find', 'put'}))}")
         if not 20 <= len(x.get("why", "")) <= 700 or any("\n" in t for t in said[:2]):
@@ -127,6 +128,8 @@ def problems(ident, a, cap, files, forbidden=(), today=None):
             out.append(f"{n}: `source` is the address where anybody can check it")
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", x.get("checked", "")) or x["checked"] > today:
             out.append(f"{n}: `checked` is the day somebody looked at that source")
+        if "by" in x and not NAME.fullmatch(x["by"]):
+            out.append(f"{n}: `by` is the name of whoever asked to sign it, and nothing else")
         if len(x.get("label", "")) > 40:
             out.append(f"{n}: `label` goes beside the name in a search: a few words")
         if closed and "find" in x:
